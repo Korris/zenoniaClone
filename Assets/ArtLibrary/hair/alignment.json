@@ -1,0 +1,911 @@
+{
+ "female/high-ponytail": {
+  "0": {
+   "auto_dx": 0.41,
+   "auto_dy": -34.7,
+   "auto_s": 1.2336,
+   "fit_cost": 13.439
+  },
+  "1": {
+   "auto_dx": -4.04,
+   "auto_dy": -34.22,
+   "auto_s": 1.1857,
+   "fit_cost": 13.415
+  },
+  "2": {
+   "auto_dx": -8.24,
+   "auto_dy": -35.16,
+   "auto_s": 1.2414,
+   "fit_cost": 14.289
+  },
+  "3": {
+   "auto_dx": 0.21,
+   "auto_dy": -34.46,
+   "auto_s": 1.1929,
+   "fit_cost": -1.0,
+   "lock": [
+    1.3613,
+    4.06,
+    -24.46
+   ],
+   "note": "29/11 F02 v2n: up-right cell = ChatGPT v3 (nape covered) scaled x0.83 onto the v2 hair outline; locked to the v2 fit"
+  },
+  "4": {
+   "auto_dx": 0.0,
+   "auto_dy": -34.46,
+   "auto_s": 1.1929,
+   "fit_cost": -1.0
+  },
+  "5": {
+   "auto_dx": 0.21,
+   "auto_dy": -34.46,
+   "auto_s": 1.1929,
+   "fit_cost": -1.0,
+   "lock": [
+    1.3613,
+    4.06,
+    -24.46
+   ],
+   "note": "29/11 F02 v2n: up-right cell = ChatGPT v3 (nape covered) scaled x0.83 onto the v2 hair outline; locked to the v2 fit"
+  },
+  "6": {
+   "auto_dx": 11.02,
+   "auto_dy": -36.69,
+   "auto_s": 1.2672,
+   "fit_cost": 14.705
+  },
+  "7": {
+   "auto_dx": 7.7,
+   "auto_dy": -35.1,
+   "auto_s": 1.2,
+   "fit_cost": 13.683
+  }
+ },
+ "female/high-ponytail/back": {
+  "0": {
+   "auto_dx": 0.5,
+   "auto_dy": 0.0,
+   "auto_s": 1.0,
+   "fit_cost": 0.453
+  },
+  "1": {
+   "auto_dx": 0.0,
+   "auto_dy": 0.0,
+   "auto_s": 1.0,
+   "fit_cost": 0.164
+  },
+  "2": {
+   "auto_dx": 0.5,
+   "auto_dy": 0.0,
+   "auto_s": 1.0,
+   "fit_cost": 0.325
+  },
+  "3": {
+   "auto_dx": 0.16,
+   "auto_dy": -0.05,
+   "auto_s": 0.9975,
+   "fit_cost": 0.389
+  },
+  "4": {
+   "auto_dx": 0.0,
+   "auto_dy": 0.0,
+   "auto_s": 1.0,
+   "fit_cost": 0.355
+  },
+  "5": {
+   "auto_dx": 0.0,
+   "auto_dy": 0.0,
+   "auto_s": 1.0,
+   "fit_cost": 0.529
+  },
+  "6": {
+   "auto_dx": 0.5,
+   "auto_dy": 1.0,
+   "auto_s": 1.0,
+   "fit_cost": 0.502
+  },
+  "7": {
+   "auto_dx": 3.0,
+   "auto_dy": 1.0,
+   "auto_s": 1.0,
+   "fit_cost": 1.079
+  }
+ },
+ "female/long-waves": {
+  "0": {
+   "auto_dx": 0.0,
+   "auto_dy": -10.5,
+   "auto_s": 1.0,
+   "fit_cost": 32.966
+  },
+  "1": {
+   "auto_dx": 5.5,
+   "auto_dy": -5.0,
+   "auto_s": 1.0,
+   "fit_cost": 32.92
+  },
+  "2": {
+   "auto_dx": -1.5,
+   "auto_dy": -7.5,
+   "auto_s": 1.0,
+   "fit_cost": 13.195
+  },
+  "3": {
+   "auto_dx": 1.5,
+   "auto_dy": 9.5,
+   "auto_s": 1.0,
+   "fit_cost": 13.441
+  },
+  "4": {
+   "auto_dx": 0.0,
+   "auto_dy": -5.0,
+   "auto_s": 1.0,
+   "fit_cost": -1.0
+  },
+  "5": {
+   "auto_dx": -2.0,
+   "auto_dy": 0.0,
+   "auto_s": 1.0,
+   "fit_cost": 13.6
+  },
+  "6": {
+   "auto_dx": 2.0,
+   "auto_dy": -7.0,
+   "auto_s": 1.0,
+   "fit_cost": 13.215
+  },
+  "7": {
+   "auto_dx": -2.5,
+   "auto_dy": -5.0,
+   "auto_s": 1.0,
+   "fit_cost": 32.7
+  }
+ },
+ "female/long-waves/back": {
+  "0": {
+   "auto_dx": -0.34,
+   "auto_dy": 1.22,
+   "auto_s": 1.0107,
+   "fit_cost": 0.34
+  },
+  "1": {
+   "auto_dx": 0.67,
+   "auto_dy": 0.78,
+   "auto_s": 0.9975,
+   "fit_cost": 0.448
+  },
+  "2": {
+   "auto_dx": 1.16,
+   "auto_dy": 0.56,
+   "auto_s": 0.995,
+   "fit_cost": 0.482
+  },
+  "3": {
+   "auto_dx": 0.66,
+   "auto_dy": 0.78,
+   "auto_s": 0.9975,
+   "fit_cost": 0.391
+  },
+  "4": {
+   "auto_dx": 0.5,
+   "auto_dy": 1.0,
+   "auto_s": 1.0,
+   "fit_cost": 0.662
+  },
+  "5": {
+   "auto_dx": 0.0,
+   "auto_dy": 0.5,
+   "auto_s": 1.0,
+   "fit_cost": 0.56
+  },
+  "6": {
+   "auto_dx": -0.16,
+   "auto_dy": 1.06,
+   "auto_s": 0.995,
+   "fit_cost": 0.593
+  },
+  "7": {
+   "auto_dx": 1.33,
+   "auto_dy": -0.17,
+   "auto_s": 0.9754,
+   "fit_cost": 0.801
+  }
+ },
+ "female/pixie-cut": {
+  "0": {
+   "auto_dx": 9.0,
+   "auto_dy": 23.0,
+   "auto_s": 1.06,
+   "fit_cost": 13.967
+  },
+  "1": {
+   "auto_dx": 6.5,
+   "auto_dy": 23.0,
+   "auto_s": 1.06,
+   "fit_cost": 12.461
+  },
+  "2": {
+   "auto_dx": 6.5,
+   "auto_dy": 23.0,
+   "auto_s": 1.06,
+   "fit_cost": 11.922
+  },
+  "3": {
+   "auto_dx": 20.0,
+   "auto_dy": 14.5,
+   "auto_s": 1.078,
+   "fit_cost": 12.475
+  },
+  "4": {
+   "auto_dx": 1.0,
+   "auto_dy": 13.0,
+   "auto_s": 1.156,
+   "fit_cost": 19.161
+  },
+  "5": {
+   "auto_dx": -19.0,
+   "auto_dy": 11.5,
+   "auto_s": 1.12,
+   "fit_cost": 13.206
+  },
+  "6": {
+   "auto_dx": -5.5,
+   "auto_dy": 23.0,
+   "auto_s": 1.06,
+   "fit_cost": 12.413
+  },
+  "7": {
+   "auto_dx": -2.5,
+   "auto_dy": 22.5,
+   "auto_s": 1.066,
+   "fit_cost": 12.007
+  }
+ },
+ "female/side-braid": {
+  "0": {
+   "auto_dx": 3.0,
+   "auto_dy": -2.5,
+   "auto_s": 1.0,
+   "fit_cost": 13.002
+  },
+  "1": {
+   "auto_dx": 2.0,
+   "auto_dy": 0.5,
+   "auto_s": 1.0,
+   "fit_cost": 4.92
+  },
+  "2": {
+   "auto_dx": -0.5,
+   "auto_dy": 0.0,
+   "auto_s": 1.0,
+   "fit_cost": 1.621
+  },
+  "3": {
+   "auto_dx": 0.0,
+   "auto_dy": 0.0,
+   "auto_s": 1.0,
+   "fit_cost": 1.214
+  },
+  "4": {
+   "auto_dx": -0.5,
+   "auto_dy": -15.5,
+   "auto_s": 1.0,
+   "fit_cost": 13.96
+  },
+  "5": {
+   "auto_dx": 0.0,
+   "auto_dy": 2.5,
+   "auto_s": 1.0,
+   "fit_cost": 1.297
+  },
+  "6": {
+   "auto_dx": 2.0,
+   "auto_dy": 1.5,
+   "auto_s": 1.0,
+   "fit_cost": 1.881
+  },
+  "7": {
+   "auto_dx": 2.0,
+   "auto_dy": 0.5,
+   "auto_s": 1.0,
+   "fit_cost": 5.075
+  }
+ },
+ "female/side-braid/back/left": {
+  "5": {
+   "auto_dx": 14.0,
+   "auto_dy": 5.0,
+   "auto_s": 0.964,
+   "fit_cost": 6.196
+  },
+  "6": {
+   "auto_dx": 8.0,
+   "auto_dy": 5.5,
+   "auto_s": 0.922,
+   "fit_cost": 7.101
+  },
+  "7": {
+   "auto_dx": 2.0,
+   "auto_dy": 4.5,
+   "auto_s": 0.988,
+   "fit_cost": 2.188
+  }
+ },
+ "female/side-braid/left": {
+  "5": {
+   "auto_dx": 2.5,
+   "auto_dy": -0.5,
+   "auto_s": 1.0,
+   "fit_cost": 3.23
+  },
+  "6": {
+   "auto_dx": 0.5,
+   "auto_dy": -1.5,
+   "auto_s": 1.0,
+   "fit_cost": 4.53
+  },
+  "7": {
+   "auto_dx": 1.0,
+   "auto_dy": -1.0,
+   "auto_s": 1.0,
+   "fit_cost": 12.36
+  }
+ },
+ "female/soft-bob": {
+  "0": {
+   "auto_dx": 0.5,
+   "auto_dy": -2.0,
+   "auto_s": 1.0,
+   "fit_cost": 32.279
+  },
+  "1": {
+   "auto_dx": 2.5,
+   "auto_dy": -1.0,
+   "auto_s": 1.0,
+   "fit_cost": 32.72
+  },
+  "2": {
+   "auto_dx": 9.5,
+   "auto_dy": -9.0,
+   "auto_s": 1.054,
+   "fit_cost": 5.789
+  },
+  "3": {
+   "auto_dx": 4.0,
+   "auto_dy": -1.0,
+   "auto_s": 1.0,
+   "fit_cost": 4.857
+  },
+  "4": {
+   "auto_dx": 2.0,
+   "auto_dy": 0.0,
+   "auto_s": 1.012,
+   "fit_cost": 36.269,
+   "mdy": -6.0,
+   "ms": 1.03,
+   "note": "29/11: hair sat ~6 px low on the skull in the up view (skin / outline arc above the bob on Wizard): ms 1.03, mdy -6"
+  },
+  "5": {
+   "auto_dx": -4.0,
+   "auto_dy": -1.0,
+   "auto_s": 1.0,
+   "fit_cost": 5.938
+  },
+  "6": {
+   "auto_dx": -9.0,
+   "auto_dy": -9.0,
+   "auto_s": 1.054,
+   "fit_cost": 6.483
+  },
+  "7": {
+   "auto_dx": -2.0,
+   "auto_dy": 0.0,
+   "auto_s": 1.0,
+   "fit_cost": 32.3
+  }
+ },
+ "female/twin-tails": {
+  "0": {
+   "auto_dx": 0.0,
+   "auto_dy": -10.5,
+   "auto_s": 1.0,
+   "fit_cost": 4.4
+  },
+  "1": {
+   "auto_dx": 2.0,
+   "auto_dy": -2.5,
+   "auto_s": 1.0,
+   "fit_cost": 2.268
+  },
+  "2": {
+   "auto_dx": 1.0,
+   "auto_dy": -10.5,
+   "auto_s": 1.0,
+   "fit_cost": -1.0
+  },
+  "3": {
+   "auto_dx": 1.0,
+   "auto_dy": -10.5,
+   "auto_s": 1.0,
+   "fit_cost": -1.0
+  },
+  "4": {
+   "auto_dx": 0.0,
+   "auto_dy": -10.5,
+   "auto_s": 1.0,
+   "fit_cost": -1.0
+  },
+  "5": {
+   "auto_dx": 1.0,
+   "auto_dy": -10.5,
+   "auto_s": 1.0,
+   "fit_cost": -1.0
+  },
+  "6": {
+   "auto_dx": 1.0,
+   "auto_dy": -10.5,
+   "auto_s": 1.0,
+   "fit_cost": -1.0
+  },
+  "7": {
+   "auto_dx": 1.0,
+   "auto_dy": -3.5,
+   "auto_s": 1.0,
+   "fit_cost": 2.022
+  }
+ },
+ "female/twin-tails/back": {
+  "0": {
+   "auto_dx": 0.5,
+   "auto_dy": -0.11,
+   "auto_s": 0.9947,
+   "fit_cost": 0.418
+  },
+  "1": {
+   "auto_dx": 0.0,
+   "auto_dy": 0.0,
+   "auto_s": 1.0,
+   "fit_cost": 0.486
+  },
+  "2": {
+   "auto_dx": 0.0,
+   "auto_dy": 0.0,
+   "auto_s": 0.994,
+   "fit_cost": 0.517
+  },
+  "3": {
+   "auto_dx": 0.0,
+   "auto_dy": 0.0,
+   "auto_s": 1.0,
+   "fit_cost": 0.375
+  },
+  "4": {
+   "auto_dx": 0.0,
+   "auto_dy": 0.0,
+   "auto_s": 1.0,
+   "fit_cost": 0.406
+  },
+  "5": {
+   "auto_dx": 0.0,
+   "auto_dy": 0.5,
+   "auto_s": 1.0,
+   "fit_cost": 0.512
+  },
+  "6": {
+   "auto_dx": 1.0,
+   "auto_dy": 1.0,
+   "auto_s": 0.994,
+   "fit_cost": 0.715
+  },
+  "7": {
+   "auto_dx": 2.0,
+   "auto_dy": 0.0,
+   "auto_s": 0.988,
+   "fit_cost": 1.206
+  }
+ },
+ "male/curtain": {
+  "0": {
+   "auto_dx": 0.0,
+   "auto_dy": -1.0,
+   "auto_s": 1.0,
+   "fit_cost": 2.138
+  },
+  "1": {
+   "auto_dx": 0.5,
+   "auto_dy": -1.0,
+   "auto_s": 1.0,
+   "fit_cost": 2.158
+  },
+  "2": {
+   "auto_dx": 0.0,
+   "auto_dy": -1.0,
+   "auto_s": 1.0,
+   "fit_cost": 1.417
+  },
+  "3": {
+   "auto_dx": 0.0,
+   "auto_dy": -1.0,
+   "auto_s": 1.0,
+   "fit_cost": 1.427
+  },
+  "4": {
+   "auto_dx": 2.0,
+   "auto_dy": -0.5,
+   "auto_s": 1.018,
+   "fit_cost": 6.522
+  },
+  "5": {
+   "auto_dx": 0.5,
+   "auto_dy": -1.0,
+   "auto_s": 1.0,
+   "fit_cost": 2.507
+  },
+  "6": {
+   "auto_dx": 1.5,
+   "auto_dy": -1.0,
+   "auto_s": 1.0,
+   "fit_cost": 2.402
+  },
+  "7": {
+   "auto_dx": 3.5,
+   "auto_dy": -1.0,
+   "auto_s": 1.0,
+   "fit_cost": 3.24
+  }
+ },
+ "male/low-ponytail": {
+  "0": {
+   "auto_dx": 5.5,
+   "auto_dy": -73.42,
+   "auto_s": 1.375,
+   "fit_cost": 35.777,
+   "lock": [
+    1.0783,
+    0.0,
+    -70.03
+   ],
+   "note": "29/11 M06 front v3reg (v3 shifted +38 px): locked to the v2 fit (s, dx) with dy +4 (gap at the parting / bald crown with s x1.073)"
+  },
+  "1": {
+   "auto_dx": 3.95,
+   "auto_dy": -79.09,
+   "auto_s": 1.3798,
+   "fit_cost": -1.0,
+   "lock": [
+    1.0375,
+    -9.45,
+    -67.97
+   ],
+   "note": "29/11 M06 front v3reg (v3 shifted +38 px): locked to the v2 fit (s, dx) with dy +4 (gap at the parting / bald crown with s x1.073)"
+  },
+  "2": {
+   "auto_dx": 3.95,
+   "auto_dy": -79.09,
+   "auto_s": 1.3798,
+   "fit_cost": -1.0,
+   "lock": [
+    1.0849,
+    -9.05,
+    -78.09
+   ],
+   "note": "29/11 M06 front v3reg (v3 shifted +38 px): locked to the v2 fit (s, dx) with dy +4 (gap at the parting / bald crown with s x1.073)"
+  },
+  "3": {
+   "auto_dx": 3.95,
+   "auto_dy": -79.09,
+   "auto_s": 1.3798,
+   "fit_cost": -1.0,
+   "lock": [
+    1.0783,
+    0.75,
+    -60.03
+   ],
+   "note": "29/11 M06 front v3reg (v3 shifted +38 px): locked to the v2 fit (s, dx) with dy +4 (gap at the parting / bald crown with s x1.073)"
+  },
+  "4": {
+   "auto_dx": 0.0,
+   "auto_dy": -79.09,
+   "auto_s": 1.3798,
+   "fit_cost": -1.0,
+   "lock": [
+    1.0783,
+    0.0,
+    -70.03
+   ],
+   "note": "29/11 M06 front v3reg (v3 shifted +38 px): locked to the v2 fit (s, dx) with dy +4 (gap at the parting / bald crown with s x1.073)"
+  },
+  "5": {
+   "auto_dx": 3.95,
+   "auto_dy": -79.09,
+   "auto_s": 1.3798,
+   "fit_cost": -1.0,
+   "lock": [
+    1.0783,
+    0.75,
+    -60.03
+   ],
+   "note": "29/11 M06 front v3reg (v3 shifted +38 px): locked to the v2 fit (s, dx) with dy +4 (gap at the parting / bald crown with s x1.073)"
+  },
+  "6": {
+   "auto_dx": 3.95,
+   "auto_dy": -79.09,
+   "auto_s": 1.3798,
+   "fit_cost": -1.0,
+   "lock": [
+    1.0716,
+    8.85,
+    -75.7
+   ],
+   "note": "29/11 M06 front v3reg (v3 shifted +38 px): locked to the v2 fit (s, dx) with dy +4 (gap at the parting / bald crown with s x1.073)"
+  },
+  "7": {
+   "auto_dx": 3.95,
+   "auto_dy": -79.09,
+   "auto_s": 1.3798,
+   "fit_cost": -1.0,
+   "lock": [
+    1.05,
+    14.6,
+    -65.4
+   ],
+   "note": "29/11 M06 front v3reg (v3 shifted +38 px): locked to the v2 fit (s, dx) with dy +4 (gap at the parting / bald crown with s x1.073)"
+  }
+ },
+ "male/low-ponytail/back": {
+  "0": {
+   "auto_dx": 0.33,
+   "auto_dy": -0.33,
+   "auto_s": 1.0,
+   "fit_cost": 0.474
+  },
+  "1": {
+   "auto_dx": 0.0,
+   "auto_dy": 0.0,
+   "auto_s": 1.0,
+   "fit_cost": 0.432
+  },
+  "2": {
+   "auto_dx": 0.17,
+   "auto_dy": -0.33,
+   "auto_s": 1.0,
+   "fit_cost": 0.421
+  },
+  "3": {
+   "auto_dx": 0.0,
+   "auto_dy": 0.0,
+   "auto_s": 1.0,
+   "fit_cost": 0.263
+  },
+  "4": {
+   "auto_dx": 0.0,
+   "auto_dy": 0.0,
+   "auto_s": 1.0,
+   "fit_cost": 0.369
+  },
+  "5": {
+   "auto_dx": 0.5,
+   "auto_dy": 0.0,
+   "auto_s": 1.0,
+   "fit_cost": 0.599
+  },
+  "6": {
+   "auto_dx": 0.83,
+   "auto_dy": 0.67,
+   "auto_s": 1.0,
+   "fit_cost": 0.559
+  },
+  "7": {
+   "auto_dx": 1.15,
+   "auto_dy": -1.38,
+   "auto_s": 0.9706,
+   "fit_cost": 1.091
+  }
+ },
+ "male/side-swept": {
+  "0": {
+   "auto_dx": 0.5,
+   "auto_dy": -1.5,
+   "auto_s": 1.0,
+   "fit_cost": 3.671
+  },
+  "1": {
+   "auto_dx": 0.0,
+   "auto_dy": -1.0,
+   "auto_s": 1.0,
+   "fit_cost": 1.684
+  },
+  "2": {
+   "auto_dx": 0.0,
+   "auto_dy": -1.0,
+   "auto_s": 1.0,
+   "fit_cost": 1.093
+  },
+  "3": {
+   "auto_dx": 0.0,
+   "auto_dy": -0.5,
+   "auto_s": 0.994,
+   "fit_cost": 1.439
+  },
+  "4": {
+   "auto_dx": 0.5,
+   "auto_dy": -0.5,
+   "auto_s": 1.0,
+   "fit_cost": 1.107
+  },
+  "5": {
+   "auto_dx": 0.0,
+   "auto_dy": -0.5,
+   "auto_s": 0.994,
+   "fit_cost": 1.723
+  },
+  "6": {
+   "auto_dx": 0.5,
+   "auto_dy": -1.0,
+   "auto_s": 1.0,
+   "fit_cost": 2.028
+  },
+  "7": {
+   "auto_dx": 4.0,
+   "auto_dy": -1.0,
+   "auto_s": 1.0,
+   "fit_cost": 2.515
+  }
+ },
+ "male/soft-crop": {
+  "0": {
+   "auto_dx": 5.5,
+   "auto_dy": -1.0,
+   "auto_s": 1.036,
+   "fit_cost": 5.469
+  },
+  "1": {
+   "auto_dx": 11.5,
+   "auto_dy": -1.5,
+   "auto_s": 1.0,
+   "fit_cost": 4.152
+  },
+  "2": {
+   "auto_dx": 7.0,
+   "auto_dy": -0.5,
+   "auto_s": 1.0,
+   "fit_cost": 3.147
+  },
+  "3": {
+   "auto_dx": 15.0,
+   "auto_dy": 1.0,
+   "auto_s": 1.006,
+   "fit_cost": 3.566
+  },
+  "4": {
+   "auto_dx": 3.5,
+   "auto_dy": 0.5,
+   "auto_s": 1.048,
+   "fit_cost": 11.263
+  },
+  "5": {
+   "auto_dx": -14.5,
+   "auto_dy": 1.0,
+   "auto_s": 1.006,
+   "fit_cost": 4.502
+  },
+  "6": {
+   "auto_dx": -5.5,
+   "auto_dy": -0.5,
+   "auto_s": 1.0,
+   "fit_cost": 3.686
+  },
+  "7": {
+   "auto_dx": -6.5,
+   "auto_dy": -1.5,
+   "auto_s": 1.0,
+   "fit_cost": 4.199
+  }
+ },
+ "male/spiky-tousled": {
+  "0": {
+   "auto_dx": 0.0,
+   "auto_dy": -2.0,
+   "auto_s": 1.0,
+   "fit_cost": 2.584
+  },
+  "1": {
+   "auto_dx": 0.0,
+   "auto_dy": -1.5,
+   "auto_s": 1.0,
+   "fit_cost": 0.973
+  },
+  "2": {
+   "auto_dx": -1.0,
+   "auto_dy": -1.5,
+   "auto_s": 1.0,
+   "fit_cost": 1.34
+  },
+  "3": {
+   "auto_dx": -0.5,
+   "auto_dy": -1.5,
+   "auto_s": 1.0,
+   "fit_cost": 3.988
+  },
+  "4": {
+   "auto_dx": 2.5,
+   "auto_dy": -1.5,
+   "auto_s": 0.928,
+   "fit_cost": 3.842,
+   "lock": [
+    1.0,
+    0.0,
+    -1.5
+   ],
+   "why": "auto fit shrank to 0.93 (placeholder mostly hidden); ChatGPT kept the sent layout -> identity, dy like the other dirs"
+  },
+  "5": {
+   "auto_dx": 0.5,
+   "auto_dy": -1.5,
+   "auto_s": 1.0,
+   "fit_cost": 4.713
+  },
+  "6": {
+   "auto_dx": 3.0,
+   "auto_dy": -1.5,
+   "auto_s": 1.0,
+   "fit_cost": 2.428
+  },
+  "7": {
+   "auto_dx": 3.5,
+   "auto_dy": -1.5,
+   "auto_s": 1.0,
+   "fit_cost": 1.517
+  }
+ },
+ "male/undercut": {
+  "0": {
+   "auto_dx": 2.0,
+   "auto_dy": -1.0,
+   "auto_s": 1.018,
+   "fit_cost": 2.485
+  },
+  "1": {
+   "auto_dx": 3.5,
+   "auto_dy": -6.0,
+   "auto_s": 1.09,
+   "fit_cost": 6.398
+  },
+  "2": {
+   "auto_dx": 3.0,
+   "auto_dy": -1.5,
+   "auto_s": 1.018,
+   "fit_cost": 3.689
+  },
+  "3": {
+   "auto_dx": 1.5,
+   "auto_dy": -1.5,
+   "auto_s": 1.018,
+   "fit_cost": 3.905
+  },
+  "4": {
+   "auto_dx": 3.0,
+   "auto_dy": -6.5,
+   "auto_s": 1.078,
+   "fit_cost": 7.014
+  },
+  "5": {
+   "auto_dx": -2.0,
+   "auto_dy": -1.5,
+   "auto_s": 1.018,
+   "fit_cost": 4.79
+  },
+  "6": {
+   "auto_dx": -2.5,
+   "auto_dy": -2.0,
+   "auto_s": 1.018,
+   "fit_cost": 4.184
+  },
+  "7": {
+   "auto_dx": -1.0,
+   "auto_dy": -6.0,
+   "auto_s": 1.09,
+   "fit_cost": 6.907
+  }
+ }
+}

@@ -1,0 +1,1187 @@
+{
+ "face-cheerful/eyes": {
+  "0": {
+   "auto_dx": -1.29,
+   "auto_dy": -19.09,
+   "auto_s": 1.1411,
+   "fit_cost": 0.211,
+   "inside_nudge": 0
+  },
+  "1": {
+   "auto_dx": -6.05,
+   "auto_dy": -13.65,
+   "auto_s": 1.1362,
+   "fit_cost": 0.0,
+   "inside_nudge": 0
+  },
+  "2": {
+   "auto_dx": -7.63,
+   "auto_dy": -14.1,
+   "auto_s": 1.1362,
+   "fit_cost": 0.0,
+   "inside_nudge": 0
+  },
+  "6": {
+   "auto_dx": 9.73,
+   "auto_dy": -12.7,
+   "auto_s": 1.1362,
+   "fit_cost": 0.0,
+   "inside_nudge": 0
+  },
+  "7": {
+   "auto_dx": 13.95,
+   "auto_dy": -13.15,
+   "auto_s": 1.1362,
+   "fit_cost": 0.0,
+   "inside_nudge": 0
+  }
+ },
+ "face-cheerful/mouth": {
+  "0": {
+   "auto_dx": -0.6,
+   "auto_dy": 7.34,
+   "auto_s": 1.1411,
+   "fit_cost": 0.0,
+   "inside_nudge": 0
+  },
+  "1": {
+   "auto_dx": 6.59,
+   "auto_dy": 16.62,
+   "auto_s": 1.1362,
+   "fit_cost": 0.0,
+   "inside_nudge": 0,
+   "mdy": 1.5,
+   "ms": 0.87
+  },
+  "2": {
+   "auto_dx": 8.1,
+   "auto_dy": 15.33,
+   "auto_s": 1.1362,
+   "fit_cost": 0.0,
+   "inside_nudge": 0,
+   "mdy": 1.5,
+   "ms": 0.87
+  },
+  "6": {
+   "auto_dx": -7.0,
+   "auto_dy": 16.33,
+   "auto_s": 1.1362,
+   "fit_cost": 0.0,
+   "inside_nudge": 0,
+   "mdy": 1.5,
+   "ms": 0.87
+  },
+  "7": {
+   "auto_dx": 0.01,
+   "auto_dy": 17.92,
+   "auto_s": 1.1362,
+   "fit_cost": 0.0,
+   "inside_nudge": 0,
+   "mdy": 1.5,
+   "ms": 0.87
+  }
+ },
+ "face-cool/eyes": {
+  "0": {
+   "auto_dx": -0.38,
+   "auto_dy": -23.41,
+   "auto_s": 1.1287,
+   "fit_cost": 0.129,
+   "inside_nudge": 0
+  },
+  "1": {
+   "auto_dx": -1.27,
+   "auto_dy": -1.67,
+   "auto_s": 1.0515,
+   "fit_cost": 0.0,
+   "inside_nudge": 0,
+   "ms": 0.9
+  },
+  "2": {
+   "auto_dx": -1.56,
+   "auto_dy": -1.73,
+   "auto_s": 1.0515,
+   "fit_cost": 0.0,
+   "inside_nudge": 0,
+   "ms": 0.9
+  },
+  "6": {
+   "auto_dx": 3.66,
+   "auto_dy": -0.33,
+   "auto_s": 1.0515,
+   "fit_cost": 0.0,
+   "inside_nudge": 0,
+   "ms": 0.9
+  },
+  "7": {
+   "auto_dx": 9.17,
+   "auto_dy": -1.17,
+   "auto_s": 1.0515,
+   "fit_cost": 0.0,
+   "inside_nudge": 0,
+   "ms": 0.9
+  }
+ },
+ "face-cool/mouth": {
+  "0": {
+   "auto_dx": -0.04,
+   "auto_dy": 4.7,
+   "auto_s": 1.1287,
+   "fit_cost": 0.0,
+   "inside_nudge": 0
+  },
+  "1": {
+   "auto_dx": -0.5,
+   "auto_dy": 15.18,
+   "auto_s": 1.0515,
+   "fit_cost": 0.0,
+   "inside_nudge": 0
+  },
+  "2": {
+   "auto_dx": -0.09,
+   "auto_dy": 15.5,
+   "auto_s": 1.0515,
+   "fit_cost": 0.0,
+   "inside_nudge": 0
+  },
+  "6": {
+   "auto_dx": 1.19,
+   "auto_dy": 16.5,
+   "auto_s": 1.0515,
+   "fit_cost": 0.0,
+   "inside_nudge": 0
+  },
+  "7": {
+   "auto_dx": 7.1,
+   "auto_dy": 16.48,
+   "auto_s": 1.0515,
+   "fit_cost": 0.0,
+   "inside_nudge": 0
+  }
+ },
+ "face-f-bold/eyes": {
+  "0": {
+   "auto_dx": -1.16,
+   "auto_dy": -17.85,
+   "auto_s": 1.1039,
+   "fit_cost": 0.369,
+   "inside_nudge": 0
+  },
+  "1": {
+   "auto_dx": -5.14,
+   "auto_dy": -13.48,
+   "auto_s": 1.1039,
+   "fit_cost": 0.0,
+   "inside_nudge": 0
+  },
+  "2": {
+   "auto_dx": -6.63,
+   "auto_dy": -13.52,
+   "auto_s": 1.1039,
+   "fit_cost": 0.0,
+   "inside_nudge": 0
+  },
+  "6": {
+   "auto_dx": 8.73,
+   "auto_dy": -12.12,
+   "auto_s": 1.1039,
+   "fit_cost": 0.0,
+   "inside_nudge": 0
+  },
+  "7": {
+   "auto_dx": 13.04,
+   "auto_dy": -12.98,
+   "auto_s": 1.1039,
+   "fit_cost": 0.0,
+   "inside_nudge": 0
+  }
+ },
+ "face-f-bold/mouth": {
+  "0": {
+   "auto_dx": -0.85,
+   "auto_dy": 3.09,
+   "auto_s": 1.1039,
+   "fit_cost": 0.0,
+   "inside_nudge": 0
+  },
+  "1": {
+   "auto_dx": 2.51,
+   "auto_dy": 8.33,
+   "auto_s": 1.1039,
+   "fit_cost": 0.0,
+   "inside_nudge": 0
+  },
+  "2": {
+   "auto_dx": 3.6,
+   "auto_dy": 9.3,
+   "auto_s": 1.1039,
+   "fit_cost": 0.0,
+   "inside_nudge": 0
+  },
+  "6": {
+   "auto_dx": -2.5,
+   "auto_dy": 10.3,
+   "auto_s": 1.1039,
+   "fit_cost": 0.0,
+   "inside_nudge": 0
+  },
+  "7": {
+   "auto_dx": 4.09,
+   "auto_dy": 9.63,
+   "auto_s": 1.1039,
+   "fit_cost": 0.0,
+   "inside_nudge": 0
+  }
+ },
+ "face-f-dreamy/eyes": {
+  "0": {
+   "auto_dx": -0.22,
+   "auto_dy": -16.61,
+   "auto_s": 1.0869,
+   "fit_cost": 0.51,
+   "inside_nudge": 0
+  },
+  "1": {
+   "auto_dx": -3.92,
+   "auto_dy": -13.34,
+   "auto_s": 1.1037,
+   "fit_cost": 0.0,
+   "inside_nudge": 0
+  },
+  "2": {
+   "auto_dx": -5.36,
+   "auto_dy": -16.53,
+   "auto_s": 1.1037,
+   "fit_cost": 0.0,
+   "inside_nudge": 0
+  },
+  "6": {
+   "auto_dx": 7.46,
+   "auto_dy": -15.13,
+   "auto_s": 1.1037,
+   "fit_cost": 0.0,
+   "inside_nudge": 0
+  },
+  "7": {
+   "auto_dx": 11.82,
+   "auto_dy": -12.84,
+   "auto_s": 1.1037,
+   "fit_cost": 0.0,
+   "inside_nudge": 0
+  }
+ },
+ "face-f-dreamy/mouth": {
+  "0": {
+   "auto_dx": -0.58,
+   "auto_dy": 3.28,
+   "auto_s": 1.0869,
+   "fit_cost": 0.0,
+   "inside_nudge": 0
+  },
+  "1": {
+   "auto_dx": 0.63,
+   "auto_dy": 6.84,
+   "auto_s": 1.1037,
+   "fit_cost": 0.0,
+   "inside_nudge": 0
+  },
+  "2": {
+   "auto_dx": 2.19,
+   "auto_dy": 7.68,
+   "auto_s": 1.1037,
+   "fit_cost": 0.0,
+   "inside_nudge": 0
+  },
+  "6": {
+   "auto_dx": -1.09,
+   "auto_dy": 8.68,
+   "auto_s": 1.1037,
+   "fit_cost": 0.0,
+   "inside_nudge": 0
+  },
+  "7": {
+   "auto_dx": 5.97,
+   "auto_dy": 8.14,
+   "auto_s": 1.1037,
+   "fit_cost": 0.0,
+   "inside_nudge": 0
+  }
+ },
+ "face-f-graceful/eyes": {
+  "0": {
+   "auto_dx": -1.24,
+   "auto_dy": -20.53,
+   "auto_s": 1.1835,
+   "fit_cost": 0.231,
+   "inside_nudge": 0
+  },
+  "1": {
+   "auto_dx": -6.74,
+   "auto_dy": -15.0,
+   "auto_s": 1.1835,
+   "fit_cost": 0.0,
+   "inside_nudge": 0
+  },
+  "2": {
+   "auto_dx": -9.62,
+   "auto_dy": -15.26,
+   "auto_s": 1.1835,
+   "fit_cost": 0.0,
+   "inside_nudge": 0
+  },
+  "6": {
+   "auto_dx": 11.72,
+   "auto_dy": -13.86,
+   "auto_s": 1.1835,
+   "fit_cost": 0.0,
+   "inside_nudge": 0
+  },
+  "7": {
+   "auto_dx": 14.64,
+   "auto_dy": -14.5,
+   "auto_s": 1.1835,
+   "fit_cost": 0.0,
+   "inside_nudge": 0
+  }
+ },
+ "face-f-graceful/mouth": {
+  "0": {
+   "auto_dx": -0.19,
+   "auto_dy": -2.05,
+   "auto_s": 1.1835,
+   "fit_cost": 0.0,
+   "inside_nudge": 0
+  },
+  "1": {
+   "auto_dx": -1.39,
+   "auto_dy": 2.26,
+   "auto_s": 1.1835,
+   "fit_cost": 0.0,
+   "inside_nudge": 0
+  },
+  "2": {
+   "auto_dx": -0.96,
+   "auto_dy": 3.33,
+   "auto_s": 1.1835,
+   "fit_cost": 0.0,
+   "inside_nudge": 0
+  },
+  "6": {
+   "auto_dx": 2.06,
+   "auto_dy": 4.33,
+   "auto_s": 1.1835,
+   "fit_cost": 0.0,
+   "inside_nudge": 0
+  },
+  "7": {
+   "auto_dx": 7.99,
+   "auto_dy": 3.56,
+   "auto_s": 1.1835,
+   "fit_cost": 0.0,
+   "inside_nudge": 0
+  }
+ },
+ "face-f-playful/eyes": {
+  "0": {
+   "auto_dx": -0.16,
+   "auto_dy": 0.51,
+   "auto_s": 0.9956,
+   "fit_cost": 0.643,
+   "inside_nudge": 0
+  },
+  "1": {
+   "auto_dx": 0.0,
+   "auto_dy": 0.0,
+   "auto_s": 1.0,
+   "fit_cost": 1.14,
+   "inside_nudge": 0
+  },
+  "2": {
+   "auto_dx": 0.0,
+   "auto_dy": 0.92,
+   "auto_s": 1.0019,
+   "fit_cost": 0.867,
+   "inside_nudge": 0
+  },
+  "6": {
+   "auto_dx": 0.5,
+   "auto_dy": 1.42,
+   "auto_s": 1.0019,
+   "fit_cost": 0.983,
+   "inside_nudge": 0
+  },
+  "7": {
+   "auto_dx": 1.31,
+   "auto_dy": 0.56,
+   "auto_s": 0.9869,
+   "fit_cost": 1.297,
+   "inside_nudge": 0
+  }
+ },
+ "face-f-playful/mouth": {
+  "0": {
+   "auto_dx": -0.16,
+   "auto_dy": 0.51,
+   "auto_s": 0.9956,
+   "fit_cost": 0.603,
+   "inside_nudge": 0
+  },
+  "1": {
+   "auto_dx": 0.0,
+   "auto_dy": 0.0,
+   "auto_s": 1.0,
+   "fit_cost": 1.148,
+   "inside_nudge": 0
+  },
+  "2": {
+   "auto_dx": 0.5,
+   "auto_dy": 0.92,
+   "auto_s": 1.0019,
+   "fit_cost": 0.862,
+   "inside_nudge": 0
+  },
+  "6": {
+   "auto_dx": 0.5,
+   "auto_dy": 0.92,
+   "auto_s": 1.0019,
+   "fit_cost": 0.951,
+   "inside_nudge": 0
+  },
+  "7": {
+   "auto_dx": 1.31,
+   "auto_dy": 0.56,
+   "auto_s": 0.9869,
+   "fit_cost": 1.27,
+   "inside_nudge": 0
+  }
+ },
+ "face-f-radiant/eyes": {
+  "0": {
+   "auto_dx": -1.24,
+   "auto_dy": -17.59,
+   "auto_s": 1.1273,
+   "fit_cost": 0.21,
+   "inside_nudge": 0
+  },
+  "1": {
+   "auto_dx": -5.2,
+   "auto_dy": -12.62,
+   "auto_s": 1.1273,
+   "fit_cost": 0.0,
+   "inside_nudge": 0
+  },
+  "2": {
+   "auto_dx": -7.53,
+   "auto_dy": -13.23,
+   "auto_s": 1.1273,
+   "fit_cost": 0.0,
+   "inside_nudge": 0
+  },
+  "6": {
+   "auto_dx": 9.63,
+   "auto_dy": -11.83,
+   "auto_s": 1.1273,
+   "fit_cost": 0.0,
+   "inside_nudge": 0
+  },
+  "7": {
+   "auto_dx": 13.1,
+   "auto_dy": -12.12,
+   "auto_s": 1.1273,
+   "fit_cost": 0.0,
+   "inside_nudge": 0
+  }
+ },
+ "face-f-radiant/mouth": {
+  "0": {
+   "auto_dx": -0.49,
+   "auto_dy": 0.03,
+   "auto_s": 1.1273,
+   "fit_cost": 0.0,
+   "inside_nudge": 0
+  },
+  "1": {
+   "auto_dx": 2.14,
+   "auto_dy": 5.16,
+   "auto_s": 1.1273,
+   "fit_cost": 0.0,
+   "inside_nudge": 0
+  },
+  "2": {
+   "auto_dx": 2.59,
+   "auto_dy": 4.88,
+   "auto_s": 1.1273,
+   "fit_cost": 0.0,
+   "inside_nudge": 0
+  },
+  "6": {
+   "auto_dx": -1.49,
+   "auto_dy": 5.88,
+   "auto_s": 1.1273,
+   "fit_cost": 0.0,
+   "inside_nudge": 0
+  },
+  "7": {
+   "auto_dx": 4.46,
+   "auto_dy": 6.46,
+   "auto_s": 1.1273,
+   "fit_cost": 0.0,
+   "inside_nudge": 0
+  }
+ },
+ "face-fierce/eyes": {
+  "0": {
+   "auto_dx": -0.25,
+   "auto_dy": -18.49,
+   "auto_s": 1.0961,
+   "fit_cost": 0.161,
+   "inside_nudge": 0
+  },
+  "1": {
+   "auto_dx": -2.36,
+   "auto_dy": -2.1,
+   "auto_s": 1.0624,
+   "fit_cost": 0.0,
+   "inside_nudge": 0,
+   "ms": 0.93
+  },
+  "2": {
+   "auto_dx": -5.52,
+   "auto_dy": -7.07,
+   "auto_s": 1.0624,
+   "fit_cost": 0.0,
+   "inside_nudge": 0
+  },
+  "6": {
+   "auto_dx": 7.62,
+   "auto_dy": -5.67,
+   "auto_s": 1.0624,
+   "fit_cost": 0.0,
+   "inside_nudge": 0
+  },
+  "7": {
+   "auto_dx": 10.26,
+   "auto_dy": -1.6,
+   "auto_s": 1.0624,
+   "fit_cost": 0.0,
+   "inside_nudge": 0,
+   "ms": 0.93
+  }
+ },
+ "face-fierce/mouth": {
+  "0": {
+   "auto_dx": -6.97,
+   "auto_dy": 7.66,
+   "auto_s": 1.0961,
+   "fit_cost": 0.0,
+   "inside_nudge": 0
+  },
+  "1": {
+   "auto_dx": -2.79,
+   "auto_dy": 13.41,
+   "auto_s": 1.0624,
+   "fit_cost": 0.0,
+   "inside_nudge": 0
+  },
+  "2": {
+   "auto_dx": -0.46,
+   "auto_dy": 14.26,
+   "auto_s": 1.0624,
+   "fit_cost": 0.0,
+   "inside_nudge": 0
+  },
+  "6": {
+   "auto_dx": 1.56,
+   "auto_dy": 15.26,
+   "auto_s": 1.0624,
+   "fit_cost": 0.0,
+   "inside_nudge": 0
+  },
+  "7": {
+   "auto_dx": 9.39,
+   "auto_dy": 14.71,
+   "auto_s": 1.0624,
+   "fit_cost": 0.0,
+   "inside_nudge": 0
+  }
+ },
+ "face-innocent/eyes": {
+  "0": {
+   "auto_dx": -0.69,
+   "auto_dy": -21.13,
+   "auto_s": 1.1605,
+   "fit_cost": 0.222,
+   "inside_nudge": 0
+  },
+  "1": {
+   "auto_dx": -4.92,
+   "auto_dy": -8.66,
+   "auto_s": 1.0695,
+   "fit_cost": 0.0,
+   "inside_nudge": 0
+  },
+  "2": {
+   "auto_dx": -8.94,
+   "auto_dy": -10.02,
+   "auto_s": 1.0695,
+   "fit_cost": 0.0,
+   "inside_nudge": 0
+  },
+  "6": {
+   "auto_dx": 11.04,
+   "auto_dy": -8.62,
+   "auto_s": 1.0695,
+   "fit_cost": 0.0,
+   "inside_nudge": 0
+  },
+  "7": {
+   "auto_dx": 12.82,
+   "auto_dy": -8.16,
+   "auto_s": 1.0695,
+   "fit_cost": 0.0,
+   "inside_nudge": 0
+  }
+ },
+ "face-innocent/mouth": {
+  "0": {
+   "auto_dx": 0.01,
+   "auto_dy": 3.93,
+   "auto_s": 1.1605,
+   "fit_cost": 0.0,
+   "inside_nudge": 0
+  },
+  "1": {
+   "auto_dx": 0.82,
+   "auto_dy": 9.04,
+   "auto_s": 1.0695,
+   "fit_cost": 0.0,
+   "inside_nudge": 0
+  },
+  "2": {
+   "auto_dx": 0.37,
+   "auto_dy": 8.88,
+   "auto_s": 1.0695,
+   "fit_cost": 0.0,
+   "inside_nudge": 0
+  },
+  "6": {
+   "auto_dx": 0.73,
+   "auto_dy": 9.88,
+   "auto_s": 1.0695,
+   "fit_cost": 0.0,
+   "inside_nudge": 0
+  },
+  "7": {
+   "auto_dx": 5.78,
+   "auto_dy": 10.34,
+   "auto_s": 1.0695,
+   "fit_cost": 0.0,
+   "inside_nudge": 0
+  }
+ },
+ "face-l2-female/eyes": {
+  "0": {
+   "auto_dx": -1.43,
+   "auto_dy": 2.91,
+   "auto_s": 1.0246,
+   "ey": 0.94,
+   "fit_cost": 0.198,
+   "inside_nudge": 0
+  },
+  "1": {
+   "auto_dx": 11.25,
+   "auto_dy": 9.29,
+   "auto_s": 1.0246,
+   "ey": 0.94,
+   "fit_cost": 0.0,
+   "inside_nudge": -4,
+   "mdx": -1.0
+  },
+  "2": {
+   "auto_dx": 29.13,
+   "auto_dy": 9.71,
+   "auto_s": 1.0246,
+   "ey": 0.91,
+   "fit_cost": 0.0,
+   "inside_nudge": 0
+  },
+  "6": {
+   "auto_dx": -27.03,
+   "auto_dy": 11.11,
+   "auto_s": 1.0246,
+   "ey": 0.91,
+   "fit_cost": 0.0,
+   "inside_nudge": 0
+  },
+  "7": {
+   "auto_dx": -3.35,
+   "auto_dy": 9.79,
+   "auto_s": 1.0246,
+   "ey": 0.94,
+   "fit_cost": 0.0,
+   "inside_nudge": 0,
+   "mdx": 1.0
+  }
+ },
+ "face-l2-female/mouth": {
+  "0": {
+   "auto_dx": -1.15,
+   "auto_dy": 10.66,
+   "auto_s": 1.0246,
+   "ex": 0.8,
+   "fit_cost": 0.0,
+   "inside_nudge": 0
+  },
+  "1": {
+   "auto_dx": 5.5,
+   "auto_dy": 15.11,
+   "auto_s": 1.0246,
+   "ex": 0.8,
+   "fit_cost": 0.0,
+   "inside_nudge": 0
+  },
+  "2": {
+   "auto_dx": 69.67,
+   "auto_dy": 16.1,
+   "auto_s": 1.0246,
+   "ex": 0.8,
+   "fit_cost": 0.0,
+   "inside_nudge": 0
+  },
+  "6": {
+   "auto_dx": -68.57,
+   "auto_dy": 17.1,
+   "auto_s": 1.0246,
+   "ex": 0.8,
+   "fit_cost": 0.0,
+   "inside_nudge": 0
+  },
+  "7": {
+   "auto_dx": 1.1,
+   "auto_dy": 16.41,
+   "auto_s": 1.0246,
+   "ex": 0.8,
+   "fit_cost": 0.0,
+   "inside_nudge": 0
+  }
+ },
+ "face-l2-male/eyes": {
+  "0": {
+   "auto_dx": -1.08,
+   "auto_dy": -15.0,
+   "auto_s": 1.0959,
+   "fit_cost": 0.146,
+   "inside_nudge": 0
+  },
+  "1": {
+   "auto_dx": -4.19,
+   "auto_dy": -10.28,
+   "auto_s": 1.0959,
+   "fit_cost": 0.0,
+   "inside_nudge": 0
+  },
+  "2": {
+   "auto_dx": -6.88,
+   "auto_dy": -9.6,
+   "auto_s": 1.0959,
+   "fit_cost": 0.0,
+   "inside_nudge": 0
+  },
+  "6": {
+   "auto_dx": 8.98,
+   "auto_dy": -8.2,
+   "auto_s": 1.0959,
+   "fit_cost": 0.0,
+   "inside_nudge": 0
+  },
+  "7": {
+   "auto_dx": 12.09,
+   "auto_dy": -9.78,
+   "auto_s": 1.0959,
+   "fit_cost": 0.0,
+   "inside_nudge": 0
+  }
+ },
+ "face-l2-male/mouth": {
+  "0": {
+   "auto_dx": -0.34,
+   "auto_dy": 5.01,
+   "auto_s": 1.0959,
+   "ey": 0.75,
+   "fit_cost": 0.0,
+   "inside_nudge": 0
+  },
+  "1": {
+   "auto_dx": -1.82,
+   "auto_dy": 6.78,
+   "auto_s": 1.0959,
+   "ey": 0.75,
+   "fit_cost": 0.0,
+   "inside_nudge": 0
+  },
+  "2": {
+   "auto_dx": -3.15,
+   "auto_dy": 7.46,
+   "auto_s": 1.0959,
+   "ey": 0.75,
+   "fit_cost": 0.0,
+   "inside_nudge": 0
+  },
+  "6": {
+   "auto_dx": 4.25,
+   "auto_dy": 8.46,
+   "auto_s": 1.0959,
+   "ey": 0.75,
+   "fit_cost": 0.0,
+   "inside_nudge": 0
+  },
+  "7": {
+   "auto_dx": 8.42,
+   "auto_dy": 8.08,
+   "auto_s": 1.0959,
+   "ey": 0.75,
+   "fit_cost": 0.0,
+   "inside_nudge": 0
+  }
+ },
+ "face-mischievous/eyes": {
+  "0": {
+   "auto_dx": -1.21,
+   "auto_dy": -13.43,
+   "auto_s": 1.1086,
+   "fit_cost": 0.293,
+   "inside_nudge": 0
+  },
+  "1": {
+   "auto_dx": -1.87,
+   "auto_dy": -6.9,
+   "auto_s": 1.109,
+   "fit_cost": 0.0,
+   "inside_nudge": 0,
+   "ms": 0.93
+  },
+  "2": {
+   "auto_dx": -5.55,
+   "auto_dy": -11.33,
+   "auto_s": 1.109,
+   "fit_cost": 0.0,
+   "inside_nudge": 0
+  },
+  "6": {
+   "auto_dx": 7.65,
+   "auto_dy": -9.93,
+   "auto_s": 1.109,
+   "fit_cost": 0.0,
+   "inside_nudge": 0
+  },
+  "7": {
+   "auto_dx": 9.77,
+   "auto_dy": -6.4,
+   "auto_s": 1.109,
+   "fit_cost": 0.0,
+   "inside_nudge": 0,
+   "ms": 0.93
+  }
+ },
+ "face-mischievous/mouth": {
+  "0": {
+   "auto_dx": -1.46,
+   "auto_dy": 8.65,
+   "auto_s": 1.1086,
+   "fit_cost": 0.0,
+   "inside_nudge": 0
+  },
+  "1": {
+   "auto_dx": 10.59,
+   "auto_dy": 25.45,
+   "auto_s": 1.109,
+   "fit_cost": 0.0,
+   "inside_nudge": 0,
+   "mdy": 2.0,
+   "ms": 0.72
+  },
+  "2": {
+   "auto_dx": 11.67,
+   "auto_dy": 20.87,
+   "auto_s": 1.109,
+   "fit_cost": 0.0,
+   "inside_nudge": 0,
+   "mdy": 2.0,
+   "ms": 0.8
+  },
+  "6": {
+   "auto_dx": -10.57,
+   "auto_dy": 21.87,
+   "auto_s": 1.109,
+   "fit_cost": 0.0,
+   "inside_nudge": 0,
+   "mdy": 2.0,
+   "ms": 0.8
+  },
+  "7": {
+   "auto_dx": -3.99,
+   "auto_dy": 26.75,
+   "auto_s": 1.109,
+   "fit_cost": 0.0,
+   "inside_nudge": 0,
+   "mdy": 2.0,
+   "ms": 0.72
+  }
+ },
+ "face-original/eyes": {
+  "0": {
+   "auto_dx": -1.15,
+   "auto_dy": -23.34,
+   "auto_s": 1.2039,
+   "fit_cost": 0.065,
+   "inside_nudge": 0
+  },
+  "1": {
+   "auto_dx": -3.31,
+   "auto_dy": -9.89,
+   "auto_s": 1.0799,
+   "fit_cost": 0.0,
+   "inside_nudge": 0
+  },
+  "2": {
+   "auto_dx": -5.05,
+   "auto_dy": -10.9,
+   "auto_s": 1.0799,
+   "fit_cost": 0.0,
+   "inside_nudge": 0
+  },
+  "6": {
+   "auto_dx": 7.15,
+   "auto_dy": -9.5,
+   "auto_s": 1.0799,
+   "fit_cost": 0.0,
+   "inside_nudge": 0
+  },
+  "7": {
+   "auto_dx": 11.21,
+   "auto_dy": -9.39,
+   "auto_s": 1.0799,
+   "fit_cost": 0.0,
+   "inside_nudge": 0
+  }
+ },
+ "face-original/mouth": {
+  "0": {
+   "auto_dx": 0.98,
+   "auto_dy": 18.27,
+   "auto_s": 1.2039,
+   "fit_cost": 0.0,
+   "inside_nudge": 0
+  },
+  "1": {
+   "auto_dx": 4.28,
+   "auto_dy": 12.03,
+   "auto_s": 1.0799,
+   "fit_cost": 0.0,
+   "inside_nudge": 0
+  },
+  "2": {
+   "auto_dx": 0.12,
+   "auto_dy": 12.08,
+   "auto_s": 1.0799,
+   "fit_cost": 0.0,
+   "inside_nudge": 0
+  },
+  "6": {
+   "auto_dx": 0.98,
+   "auto_dy": 13.08,
+   "auto_s": 1.0799,
+   "fit_cost": 0.0,
+   "inside_nudge": 0
+  },
+  "7": {
+   "auto_dx": 2.32,
+   "auto_dy": 13.33,
+   "auto_s": 1.0799,
+   "fit_cost": 0.0,
+   "inside_nudge": 0
+  }
+ },
+ "face-sleepy/eyes": {
+  "0": {
+   "auto_dx": -1.7,
+   "auto_dy": -24.92,
+   "auto_s": 1.1292,
+   "fit_cost": 0.239,
+   "inside_nudge": 0
+  },
+  "1": {
+   "auto_dx": -2.3,
+   "auto_dy": -13.01,
+   "auto_s": 1.1414,
+   "fit_cost": 0.0,
+   "inside_nudge": 0,
+   "ms": 0.9
+  },
+  "2": {
+   "auto_dx": -10.37,
+   "auto_dy": -19.26,
+   "auto_s": 1.1414,
+   "fit_cost": 0.0,
+   "inside_nudge": 0
+  },
+  "6": {
+   "auto_dx": 12.47,
+   "auto_dy": -17.86,
+   "auto_s": 1.1414,
+   "fit_cost": 0.0,
+   "inside_nudge": 0
+  },
+  "7": {
+   "auto_dx": 10.2,
+   "auto_dy": -12.51,
+   "auto_s": 1.1414,
+   "fit_cost": 0.0,
+   "inside_nudge": 0,
+   "ms": 0.9
+  }
+ },
+ "face-sleepy/mouth": {
+  "0": {
+   "auto_dx": -1.38,
+   "auto_dy": 7.63,
+   "auto_s": 1.1292,
+   "fit_cost": 0.0,
+   "inside_nudge": 0
+  },
+  "1": {
+   "auto_dx": 2.46,
+   "auto_dy": 8.6,
+   "auto_s": 1.1414,
+   "fit_cost": 0.0,
+   "inside_nudge": 0
+  },
+  "2": {
+   "auto_dx": -0.8,
+   "auto_dy": 8.39,
+   "auto_s": 1.1414,
+   "fit_cost": 0.0,
+   "inside_nudge": 0
+  },
+  "6": {
+   "auto_dx": 1.9,
+   "auto_dy": 9.39,
+   "auto_s": 1.1414,
+   "fit_cost": 0.0,
+   "inside_nudge": 0
+  },
+  "7": {
+   "auto_dx": 4.14,
+   "auto_dy": 9.9,
+   "auto_s": 1.1414,
+   "fit_cost": 0.0,
+   "inside_nudge": 0
+  }
+ },
+ "hair0": {
+  "0": {
+   "auto_dx": 0.0,
+   "auto_dy": -2.0,
+   "auto_s": 1.0,
+   "fit_cost": 1.484
+  },
+  "1": {
+   "auto_dx": -0.5,
+   "auto_dy": -1.5,
+   "auto_s": 1.0,
+   "fit_cost": 0.674
+  },
+  "2": {
+   "auto_dx": -1.0,
+   "auto_dy": -1.5,
+   "auto_s": 1.0,
+   "fit_cost": 1.02
+  },
+  "3": {
+   "auto_dx": -0.5,
+   "auto_dy": -1.5,
+   "auto_s": 1.0,
+   "fit_cost": 3.748
+  },
+  "4": {
+   "auto_dx": 2.5,
+   "auto_dy": -1.5,
+   "auto_s": 0.928,
+   "fit_cost": 2.822,
+   "lock": [
+    1.0,
+    0.0,
+    -1.5
+   ],
+   "why": "auto fit shrank to 0.93 (placeholder mostly hidden); ChatGPT kept the sent layout -> identity, dy like the other dirs"
+  },
+  "5": {
+   "auto_dx": 1.5,
+   "auto_dy": -1.5,
+   "auto_s": 1.0,
+   "fit_cost": 4.182
+  },
+  "6": {
+   "auto_dx": 3.0,
+   "auto_dy": -1.5,
+   "auto_s": 1.0,
+   "fit_cost": 1.768
+  },
+  "7": {
+   "auto_dx": 4.0,
+   "auto_dy": -1.5,
+   "auto_s": 1.0,
+   "fit_cost": 1.151
+  }
+ },
+ "hair1": {
+  "0": {
+   "auto_dx": 0.0,
+   "auto_dy": -1.5,
+   "auto_s": 1.0,
+   "fit_cost": 2.002
+  },
+  "1": {
+   "auto_dx": 0.0,
+   "auto_dy": -1.0,
+   "auto_s": 1.0,
+   "fit_cost": 1.124
+  },
+  "2": {
+   "auto_dx": 0.0,
+   "auto_dy": -1.0,
+   "auto_s": 1.0,
+   "fit_cost": 0.733
+  },
+  "3": {
+   "auto_dx": 0.0,
+   "auto_dy": -0.5,
+   "auto_s": 0.994,
+   "fit_cost": 0.879
+  },
+  "4": {
+   "auto_dx": 0.5,
+   "auto_dy": -1.0,
+   "auto_s": 1.0,
+   "fit_cost": 0.629
+  },
+  "5": {
+   "auto_dx": 0.0,
+   "auto_dy": -0.5,
+   "auto_s": 0.994,
+   "fit_cost": 1.143
+  },
+  "6": {
+   "auto_dx": 1.0,
+   "auto_dy": -1.0,
+   "auto_s": 1.0,
+   "fit_cost": 1.496
+  },
+  "7": {
+   "auto_dx": 4.0,
+   "auto_dy": -1.0,
+   "auto_s": 1.0,
+   "fit_cost": 1.815
+  }
+ }
+}

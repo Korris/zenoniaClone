@@ -1,0 +1,77 @@
+{
+ "note": "Face landmarks of the APPROVED face 0 (cut from the approved idle, measured 29/11 before the paper-doll faces replaced it): iris centres and mouth centre per Dir8 dir, in face-cell px (320x300, head anchor at 160,170). Every Paper Doll V3 face is placed so its iris centres / mouth centre land here (Tools/trickster_paperdoll_import.py), plus alignment.json manual offsets. Side / 3/4 mouth centres lifted 5 px (29/11, after looking at the composites): the approved smirk's centre sits on the jaw curve, so a wider mouth (Cool's line, Cheerful's open mouth) placed there stuck out past the chin. Side eye moved 4 px back from the profile (29/11 v2: 200.8 -> 196.8, left 121.3 -> 125.3) so the redrawn side eye never touches the outline; v2 3/4 / side redraws are pinned by the near eye / side eye / mouth here at the redraw front's scale (trickster_paperdoll_import.redraw_front_transform).",
+ "dirs": {
+  "0": {
+   "eyes": [
+    [
+     133.6,
+     194.4
+    ],
+    [
+     185.8,
+     193.9
+    ]
+   ],
+   "mouth": [
+    159.9,
+    217.6
+   ]
+  },
+  "1": {
+   "eyes": [
+    [
+     168.2,
+     200.8
+    ],
+    [
+     209.1,
+     205.1
+    ]
+   ],
+   "mouth": [
+    188.3,
+    222.1
+   ]
+  },
+  "2": {
+   "eyes": [
+    [
+     196.8,
+     201.1
+    ]
+   ],
+   "mouth": [
+    203.7,
+    223.1
+   ]
+  },
+  "6": {
+   "eyes": [
+    [
+     125.3,
+     202.5
+    ]
+   ],
+   "mouth": [
+    117.4,
+    224.1
+   ]
+  },
+  "7": {
+   "eyes": [
+    [
+     115.7,
+     206.9
+    ],
+    [
+     159.7,
+     201.3
+    ]
+   ],
+   "mouth": [
+    138.3,
+    223.4
+   ]
+  }
+ }
+}
