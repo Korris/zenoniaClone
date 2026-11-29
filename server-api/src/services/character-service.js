@@ -79,6 +79,7 @@ export function createCharacterService({ db, now, sessionLockSec, maxCharacters 
         state.appearance = {
           stored: true, hairStyle: appearance.hairStyle ?? 0, hairColorIndex: appearance.hairColorIndex,
           outfitColorIndex: appearance.outfitColorIndex, equippedHeadgearId: 0,
+          faceStyle: appearance.faceStyle ?? 0, eyeColorIndex: appearance.eyeColorIndex ?? -1,
         };
       }
       const doc = {

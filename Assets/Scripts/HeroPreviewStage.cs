@@ -39,6 +39,51 @@ namespace ZenoniaProto
         Camera cam;
         int slotCount;
         float slotW = SlotW;
+        /// <summary>What each slot draws: the whole hero, or a creation-screen thumbnail (CharacterCustomizeScreen) standing still with only the bald
+        /// body and its face layers (Face: eyes + brows, mouth) or its hair (Hair: hair + accessory, blank face), never hat / weapons / fist.</summary>
+        public enum ThumbMode { Full, Face, Hair, Eyes, Head }
+        ThumbMode thumb;
+        // per mode, the HeroLayeredView layers (by object name, so a new layer never shifts the list) that stay drawn
+        static readonly string[][] ThumbKeeps =
+        {
+            null,
+            new[] { "L_Body", "L_Face", "L_FaceMouth" },
+            new[] { "L_Body", "L_Hair", "L_HairBack", "L_HairAccessory" },
+            new[] { "L_Face" },                                               // Eyes: the eyes + brows layer alone, floating on the card
+            new[] { "L_Body", "L_Face", "L_FaceMouth", "L_Hair", "L_HairBack", "L_HairAccessory", "L_Headgear" }, // Head: a portrait without gear
+        };
+
+        static SpriteRenderer Layer(SpriteRenderer[] r, string name)
+        {
+            foreach (SpriteRenderer x in r) if (x != null && x.name == name) return x;
+            return null;
+        }
+
+        public void Thumbnails(ThumbMode mode) { thumb = mode; }
+
+        /// <summary>
+        /// uvRect of a crop around a slot's head, span = crop height in skull widths (width = span x aspect) (layered hero with face layers; null otherwise).
+        /// The skull is the face layer's anchor (HeroLayeredView places it on the frame's head anchor), its width the anchor's w in body px.
+        /// dy = crop centre below the anchor in skull widths (the face sits low on a chibi skull).
+        /// </summary>
+        public Rect? HeadUv(int slot, float span, float dy, float aspect = 1f, float dx = 0f)
+        {
+            Entry e;
+            if (!shown.TryGetValue(slot, out e) || e.View.LayeredView == null) return null;
+            SpriteRenderer[] r = e.View.LayeredView.Renderers;
+            HeroLayeredSet set = e.View.LayeredView.Set;
+            SpriteRenderer faceLayer = Layer(r, "L_Face"), hairLayer = Layer(r, "L_Hair");
+            bool useFace = faceLayer != null && faceLayer.sprite != null;
+            SpriteRenderer face = useFace ? faceLayer : hairLayer; // the face layer, else the hair: both sit on the head anchor at the same scale
+            if (face == null) return null;
+            HeroLayeredSet.LayerEntry f = useFace ? set.Face(0) : set.Hair(0);
+            if (face.sprite == null || f == null) return null;
+            // the layer's scale k = anchor width / refW, so refW x k = the anchor's width in body px; every layer sprite is cut at the set's px per unit
+            float skull = f.refW * Mathf.Abs(face.transform.lossyScale.x) / set.Ppu;
+            Vector3 c = face.transform.position + new Vector3(dx * skull, -dy * skull, 0f); // dx: right of the anchor in skull widths (one eye)
+            float side = span * skull, wide = side * aspect, texW = slotCount * slotW; // aspect = crop width / height (eye cards are wide)
+            return new Rect((c.x - Origin.x - wide * 0.5f) / texW, (c.y - (Origin.y - FeetFromBottom) - side * 0.5f) / ViewH, wide / texW, side / ViewH);
+        }
 
         /// <summary>Aspect (width / height) of the whole texture, for sizing the RawImage that shows it.</summary>
         public float Aspect { get { return slotCount * slotW / ViewH; } }
@@ -193,17 +238,24 @@ namespace ZenoniaProto
         {
             if (!cam.enabled) return;
             MatchScreenSize();
-            foreach (Entry e in shown.Values) ShowIdle(e);
+            foreach (Entry e in shown.Values)
+            {
+                ShowIdle(e, thumb != ThumbMode.Full);
+                if (thumb == ThumbMode.Full || e.View.LayeredView == null) continue;
+                SpriteRenderer[] r = e.View.LayeredView.Renderers;
+                string[] keep = ThumbKeeps[(int)thumb];
+                foreach (SpriteRenderer x in r) if (x != null && System.Array.IndexOf(keep, x.name) < 0) x.sprite = null;
+            }
         }
 
         /// <summary>One frame of the slot's idle (a layered body breathes in code, HeroRenderer.Layered; its weapon, fist, hair and hat follow).</summary>
-        static void ShowIdle(Entry e)
+        static void ShowIdle(Entry e, bool still = false)
         {
             HeroRenderer v = e.View;
             v.Dir8 = e.Dir8;
             int dir4 = Dir8Util.ToCardinal(e.Dir8);
             int n = Mathf.Max(1, v.FrameCount("idle", dir4));
-            v.Show("idle", dir4, (int)(Time.unscaledTime * IdleFps) % n, 0, 1f);
+            v.Show("idle", dir4, still ? 0 : (int)(Time.unscaledTime * IdleFps) % n, 0, 1f);
         }
 
         void OnDestroy() { if (texture != null) texture.Release(); }

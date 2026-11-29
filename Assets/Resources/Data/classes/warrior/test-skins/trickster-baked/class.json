@@ -1,0 +1,33 @@
+{
+ "note": "Warrior test skin 'trickster-baked' (Tools/build-warrior-trickster-test-skins.py): idle only, 8 painted rows, sword + shield baked in, no hair layer; anims not listed draw the idle frame with the stand-in motion (HeroRenderer.Layered.cs).",
+ "body": "Data/classes/warrior/test-skins/trickster-baked/body",
+ "fixedOutfit": true,
+ "hair": [
+  {
+   "style": 0,
+   "name": "Spiky",
+   "sheet": "Sprites/classes/warrior/body/trickster-baked/head-0",
+   "mask": "Sprites/classes/warrior/body/trickster-baked/head-0-mask",
+   "cellW": 406,
+   "cellH": 510,
+   "ax": 203.0,
+   "ay": 104.0,
+   "refW": 1
+  },
+  {
+   "style": 1,
+   "name": "Swept",
+   "sheet": "Sprites/classes/warrior/body/trickster-baked/head-1",
+   "mask": "Sprites/classes/warrior/body/trickster-baked/head-1-mask",
+   "cellW": 406,
+   "cellH": 510,
+   "ax": 203.0,
+   "ay": 104.0,
+   "refW": 1
+  }
+ ],
+ "headgear": [],
+ "weapons": [],
+ "grips": [],
+ "hairRamp": "#CE5143,#E76C48,#FDCB73,#FDDC8B,#7A2322"
+}

@@ -27,6 +27,13 @@ namespace ZenoniaProto
         public int gearPlus = -1; // -1 = keep; otherwise every worn piece is set to this enhance level
         public float cameraViewHeight; // TEST: world units the camera shows top to bottom (0 = GameConfig.ViewHeightUnits, 216); smaller = closer, bigger hero
         public float heroScale;        // TEST: heroes in the world drawn this much larger, body + gear + enhance effect (0 or 1 = normal); hitboxes unchanged
+        public string startMap;        // TEST (28/11): offline start map like `--map` (e.g. "frost-hollow"; pre-Taurus maps also turn on --legacy-maps); "" = normal start
+        public string warriorTestSkin; // TEST (28/11): "" = Warrior V3; "trickster" / "pixel" = Trickster-style idle skins; "trickster-modular" = bald body + hair / sword / shield layers (Data/classes/warrior/test-skins/, Tools/build-warrior-trickster-test-skins.py, Tools/build-warrior-trickster-modular-skin.py)
+        public int warriorTestHairStyle;     // TEST (28/11) "trickster-modular": hairstyle 0 = default blond, 1 = second style (H / Shift+H in game cycle style / colour)
+        public string warriorTestHairColor;  // TEST (28/11) "trickster-modular": "" = the skin's own blond, "0".."8" = palettes.json hair colour, "#RRGGBB" = any colour
+        public string warriorTestEyeColor;   // TEST (29/11) "trickster-modular": iris colour "" = the face's own, "0".."7" = class.json eyeRamps (Ctrl+Shift+H in game cycles)
+        public int warriorTestFaceStyle;     // TEST (28/11) "trickster-modular": face style (brows + eyes + mouth layer) 0 = the approved face, 1 = second face (Ctrl+H in game cycles)
+        public string classTestSkin;   // TEST (29/11): test skin of EVERY class that has it (Data/classes/<class>/test-skins/<skin>/, e.g. "trickster-modular": Tools/build-class-trickster-modular-skin.py); warriorTestSkin wins for the Warrior; the warriorTest* hair / face / eye picks apply to all
 
         static DevStartConfig visual;
         static bool visualRead;
@@ -61,6 +68,56 @@ namespace ZenoniaProto
         {
             DevStartConfig c = Visual();
             return c != null && c.heroScale > 0f ? Mathf.Clamp(c.heroScale, 0.5f, 2f) : 1f;
+        }
+
+        /// <summary>dev-start.json startMap (trimmed), or null when unset: Bootstrap treats it as `--map &lt;startMap&gt;` when the command line names no map.</summary>
+        public static string StartMap()
+        {
+            DevStartConfig c = Visual();
+            return c != null && !string.IsNullOrEmpty(c.startMap) && c.startMap.Trim().Length > 0 ? c.startMap.Trim() : null;
+        }
+
+        /// <summary>Warrior test skin from dev-start.json warriorTestSkin ("trickster" / "pixel"), or null for the normal Warrior V3 look.</summary>
+        public static string WarriorTestSkin()
+        {
+            DevStartConfig c = Visual();
+            return c != null && !string.IsNullOrEmpty(c.warriorTestSkin) ? c.warriorTestSkin.Trim().ToLowerInvariant() : null;
+        }
+
+        /// <summary>Test skin for every class from dev-start.json classTestSkin (e.g. "trickster-modular"), or null.</summary>
+        public static string ClassTestSkin()
+        {
+            DevStartConfig c = Visual();
+            return c != null && !string.IsNullOrEmpty(c.classTestSkin) && c.classTestSkin.Trim().Length > 0 ? c.classTestSkin.Trim().ToLowerInvariant() : null;
+        }
+
+        /// <summary>dev-start.json warriorTestHairStyle (0 when unset): the Trickster modular test skin's starting hairstyle.</summary>
+        public static int WarriorTestHairStyle()
+        {
+            DevStartConfig c = Visual();
+            return c != null ? Mathf.Max(0, c.warriorTestHairStyle) : 0;
+        }
+
+        /// <summary>dev-start.json warriorTestFaceStyle (0 when unset): the Trickster modular test skin's starting face style.</summary>
+        public static int WarriorTestFaceStyle()
+        {
+            DevStartConfig c = Visual();
+            return c != null ? Mathf.Max(0, c.warriorTestFaceStyle) : 0;
+        }
+
+        /// <summary>dev-start.json warriorTestEyeColor: -1 (unset / "" / not a number) = the face's own iris colour, else the class.json eyeRamps index.</summary>
+        public static int WarriorTestEyeColor()
+        {
+            DevStartConfig c = Visual();
+            int i;
+            return c != null && c.warriorTestEyeColor != null && int.TryParse(c.warriorTestEyeColor.Trim(), out i) ? Mathf.Max(-1, i) : -1;
+        }
+
+        /// <summary>dev-start.json warriorTestHairColor (trimmed), or null for the skin's own hair colour.</summary>
+        public static string WarriorTestHairColor()
+        {
+            DevStartConfig c = Visual();
+            return c != null && !string.IsNullOrEmpty(c.warriorTestHairColor) && c.warriorTestHairColor.Trim().Length > 0 ? c.warriorTestHairColor.Trim() : null;
         }
 
         /// <summary>Call before a save is restored: loading trims ranks above the SP budget, so the bonus must already count.</summary>

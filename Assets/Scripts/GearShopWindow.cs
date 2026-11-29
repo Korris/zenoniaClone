@@ -100,7 +100,7 @@ namespace ZenoniaProto
         void Fill(string npcId, string npcName, string line)
         {
             seller = npcId;
-            title.text = npcName + "'s Gear";
+            title.text = GivenName(npcName) + "'s Gear"; // "Blacksmith Bram" -> "Bram's Gear": the title stays on one line
             greeting.text = line;
             GearShops.TierRange(npcId, out minTier, out maxTier);
             maxTier = Mathf.Min(maxTier, minTier + MaxTiersShown - 1);
@@ -169,6 +169,14 @@ namespace ZenoniaProto
                 int price = row.HatId > 0 ? HeadgearCatalog.Get(row.HatId).Price : GearCatalog.Price(row.Tier, row.SlotIndex);
                 row.Button.color = p.Gold >= price ? CanBuy : CannotBuy; // still tappable: the refusal says why
             }
+        }
+
+        /// <summary>The villager's own name, the last word of the display name ("Potion Merchant Mira" -> "Mira").</summary>
+        internal static string GivenName(string npcName)
+        {
+            if (string.IsNullOrEmpty(npcName)) return npcName;
+            int sp = npcName.LastIndexOf(' ');
+            return sp >= 0 ? npcName.Substring(sp + 1) : npcName;
         }
     }
 }

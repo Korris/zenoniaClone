@@ -42,7 +42,7 @@ namespace ZenoniaProto.Api
     [Serializable] public class CreateCharacterRequest { public string name, classId; public int slot; } // slot: the empty slot picked on the character select screen (an older server ignores it)
     /// <summary>POST /characters with the look picked on the creation screen (server-api createAppearanceSchema: both colours chosen, no hat). A separate type: JsonUtility always writes a nested object.</summary>
     [Serializable] public class CreateCharacterWithLookRequest { public string name, classId; public int slot; public CreateAppearance appearance; }
-    [Serializable] public class CreateAppearance { public int hairStyle, hairColorIndex, outfitColorIndex; }
+    [Serializable] public class CreateAppearance { public int hairStyle, hairColorIndex, outfitColorIndex, faceStyle, eyeColorIndex = -1; } // face / eye colour: 29/11 (an older server-api refuses them: strict schema)
 
     /// <summary>Summary plus the full persisted state (SaveData shape, same JSON as the offline save).</summary>
     [Serializable]

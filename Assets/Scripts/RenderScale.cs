@@ -12,7 +12,7 @@ namespace ZenoniaProto
     /// Settings > "Resolution": Auto or a fixed 100 / 85 / 70 %; that value is the ceiling. Auto = 100 % native on every graphics level
     /// (ChatGPT "Visual Sharpness V1.0", 24/11/2026, docs/reference/ro3-compare/ro3-sharpness-analysis-chatgpt.txt section V / IX: the old Auto
     /// Medium 85 % + dynamic resolution down to 60 % was the soft "60% auto" look; PC renders native, phones aim at 100 % and only drop when needed).
-    /// Settings > "Dynamic resolution" (default OFF on desktop, on on phones = the "Mobile Balanced" profile): when the frame rate falls under
+    /// Settings > "Dynamic resolution" (default on everywhere since 27/11; it never drops while the frame rate holds): when the frame rate falls under
     /// <see cref="TargetFps"/> the scale steps down 5 % at a time to <see cref="Floor"/> and climbs back when there is headroom (RenderScaleCamera,
     /// hysteresis + back-off so it does not flicker).
     /// Test builds: `--render-scale 0.85` fixes the ceiling for this run, `--dynres off|on` the dynamic switch (FPS runs), neither is saved.
@@ -24,7 +24,7 @@ namespace ZenoniaProto
         public static readonly float[] Steps = { 0f, 1f, 0.85f, 0.7f };
         public static readonly string[] Labels = { "Auto", "100%", "85%", "70%" };
 
-        const string StepKey = "zenonia.gfx.renderScale.v2", DynKey = "zenonia.gfx.dynamicRes.v2"; // v2 (24/11 Sharpness V1.0): back to Auto = native and dynamic off once (old saved 70 % / dynamic on were the blur)
+        const string StepKey = "zenonia.gfx.renderScale.v2", DynKey = "zenonia.gfx.dynamicRes.v3"; // v3 (27/11): dynamic resolution on by default on desktop too, once // v2 (24/11 Sharpness V1.0): back to Auto = native and dynamic off once (old saved 70 % / dynamic on were the blur)
         static bool loaded;
         static int step;
         static bool dynamicOn;
@@ -44,8 +44,10 @@ namespace ZenoniaProto
         /// or let dynamic resolution drop it when the frame rate needs it).</summary>
         public static float ForQuality(GraphicsQuality.Level l) { return 1f; }
 
-        /// <summary>Dynamic resolution when the player never chose: off on desktop (PC High Quality = 100 % native), on on phones (Mobile Balanced).</summary>
-        static bool DefaultDynamic { get { return Application.isMobilePlatform; } }
+        /// <summary>Dynamic resolution when the player never chose.</summary>
+        /// 27/11 (user: "máy ko có vga mà vẫn chơi được"): on everywhere. It only drops while the frame rate is under TargetFps, so a real graphics
+        /// card stays at 100 % native; an integrated GPU on a 3440x1440 screen (57 fps native) keeps 60 instead of stuttering at the vsync cap.
+        static bool DefaultDynamic { get { return true; } }
 
         public static int StepIndex { get { Load(); return step; } }
 

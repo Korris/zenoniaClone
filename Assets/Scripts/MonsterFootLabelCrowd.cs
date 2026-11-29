@@ -52,6 +52,7 @@ namespace ZenoniaProto
             labelled.RemoveAll(m => m == null);
             labelled.Sort((a, b) => a.Feet.y.CompareTo(b.Feet.y));
             kept.Clear();
+            if (NameTags.OwnPlate.width > 0f) kept.Add(NameTags.OwnPlate); // your own plate under your feet (last repaint): a monster's name text never sits under it
             foreach (Monster m in labelled)
             {
                 Rect tab, bar, all;

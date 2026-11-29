@@ -76,7 +76,7 @@ namespace ZenoniaProto
         public static bool Requested(string[] args)
         {
             if (ReleaseBuild.IsRelease) return false; // bots and captures are test tools: a player must not be able to start them from the command line
-            foreach (string flag in new[] { "--class", "--shots", "--record-ultimate", "--record-combo", "--record-walk", "--record-boss", "--record-party", "--record-choreo", "--net-bot", "--record-net", "--hero-select-test", "--record-compare", "--record-rig", "--login-shots", "--appearance-test", "--character-select-test" })
+            foreach (string flag in new[] { "--class", "--shots", "--record-ultimate", "--record-combo", "--record-walk", "--record-boss", "--record-party", "--record-choreo", "--net-bot", "--record-net", "--hero-select-test", "--record-compare", "--record-rig", "--login-shots", "--appearance-test", "--character-select-test", "--create-face-test" })
                 if (Array.IndexOf(args, flag) >= 0) return true;
             return false;
         }
@@ -321,6 +321,7 @@ namespace ZenoniaProto
             if (NetMode.IsClient) { yield return RunNetClient(); yield break; } // online: the server owns the world, the bot only drives the controls
             if (Array.IndexOf(Environment.GetCommandLineArgs(), "--hero-select-test") >= 0) { yield return RunHeroSelectTest(); yield break; }
             if (Array.IndexOf(Environment.GetCommandLineArgs(), "--appearance-test") >= 0) { yield return RunAppearanceTest(); yield break; } // DebugCapture.Appearance.cs
+            if (Array.IndexOf(Environment.GetCommandLineArgs(), "--create-face-test") >= 0) { yield return RunCreateFaceTest(); yield break; } // DebugCapture.CharacterCreateFace.cs
             if (Array.IndexOf(Environment.GetCommandLineArgs(), "--character-select-test") >= 0) { yield return RunCharacterSelectTest(); yield break; } // DebugCapture.CharacterSelect.cs
             if (compareArg != null) { yield return RecordCompare(compareArg); yield break; }
             if (comboArg != null) { yield return RecordCombo(comboArg); yield break; }
@@ -348,6 +349,10 @@ namespace ZenoniaProto
                 }
                 if (hairStyle >= 0) hero.View.HairStyle = hairStyle;
                 if (hairDye >= 0) hero.View.HairDye = hairDye; // --hair-dye N: preset N of hair-dyes.json (layered heads)
+                int faceStyleArg; // --face-style N: face layer style of the Trickster modular test skin (like Ctrl+H)
+                if (int.TryParse(Arg(Environment.GetCommandLineArgs(), "--face-style") ?? "", out faceStyleArg)) hero.View.FaceStyle = faceStyleArg;
+                int eyeColorArg; // --eye-color N: iris colour of the face layer (-1 = the face's own, like Ctrl+Shift+H)
+                if (int.TryParse(Arg(Environment.GetCommandLineArgs(), "--eye-color") ?? "", out eyeColorArg)) hero.View.EyeColor = eyeColorArg;
                 Color customHair;
                 if (hairColor != null && ColorUtility.TryParseHtmlString("#" + hairColor.TrimStart('#'), out customHair)) hero.View.HairColor = (Color32)customHair;
                 if (botArg == "fight") EnableFightBot();

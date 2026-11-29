@@ -6,7 +6,7 @@ namespace ZenoniaProto
     /// <summary>
     /// Graphics quality of the Settings window (user 22/11: "có cách nào cải thiện FPS không, lag quá"): Low / Medium / High, per device (PlayerPrefs),
     /// default Medium on desktop and Low on phones. What each level does:
-    /// - every map: High keeps the project's MSAA (2x on desktop); Medium / Low turn MSAA off (sprites have no hard polygon edges, the 3D map's leaves
+    /// - every map: High keeps the project's MSAA (2x on desktop) on --map3d runs only (27/11: flat 2D gets nothing from it); Medium / Low turn MSAA off (sprites have no hard polygon edges, the 3D map's leaves
     ///   are alpha-tested and get nothing from it); Low also stops forcing anisotropic filtering on every texture.
     /// - 3D maps (Map3D): High = the look the prototype was reviewed with (2 soft cascades 2048, every prop and the terrain cast, all the grass);
     ///   Medium = the static props' sun shadow baked once per map instead of realtime cascades (Map3DBakedShadow), ~70 % of the grass;
@@ -52,7 +52,9 @@ namespace ZenoniaProto
                 projectMsaa = QualitySettings.antiAliasing;
                 projectAniso = QualitySettings.anisotropicFiltering;
             }
-            QualitySettings.antiAliasing = level == Level.High ? projectMsaa : 0;
+            // MSAA only helps the --map3d meshes; flat 2D sprites have no polygon edges, and on a big screen MSAA was ~30 % of the frame on an
+            // integrated GPU (27/11 user: "game hơi nặng", 3440x1440 on a Ryzen iGPU): 2D runs never pay for it, even on High
+            QualitySettings.antiAliasing = level == Level.High && Map3D.Requested ? projectMsaa : 0;
             QualitySettings.anisotropicFiltering = level == Level.Low && projectAniso == AnisotropicFiltering.ForceEnable ? AnisotropicFiltering.Enable : projectAniso;
         }
 

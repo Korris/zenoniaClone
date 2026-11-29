@@ -25,7 +25,7 @@ namespace ZenoniaProto
 
         static readonly Dictionary<string, NpcDef> Defs = new Dictionary<string, NpcDef>
         {
-            { "elderRowan", Def("elderRowan", "Elder Rowan", Down, true, "Welcome to Willowbrook, young one.") }, // Taurus: the village elder, quest giver (art TEMP: the old elder, phase 04)
+            { "elderRowan", Def("elderRowan", "Elder Rowan", Down, true, "Welcome to Willowbrook, young adventurer! Every great journey begins with a small step.", "Come closer, my child. I have a little task to help you begin your adventure.") }, // Taurus: the village elder, quest giver (V5 art 27/11, Tools/build-taurus-v5-npc-sprites.py)
             { "villagerMia", Def("villagerMia", "Mia", Down, false,
                 "Did you know? Spending skill points raises your power a lot.", "Press TAB to open the skill tree.") },
             { "hunterLena", Def("hunterLena", "Hunter Lena", Left, false,
@@ -74,16 +74,16 @@ namespace ZenoniaProto
                 "Spare cards turn into Soul Gems at the Convert page. Socket a gem into your gear for bonus stats, or take it out again for a small fee.",
                 "Card Duel is a 4x4 board with an 8-card deck: place a card, flip the rival cards it beats. It needs another player online, level 30 or higher. In a casual duel the winner takes 1 card from the loser's deck. A draw costs nobody anything.",
                 "Ranked duels take no cards: win to climb the leagues of a 30-day season. Ready? Tap to go on, or press Esc to just leave.") },
-            // Willowbrook Village (Taurus V4, phase 02). TEMP art: old villagers' sheets, phase 04 draws the real ones. Bram: gear shop + the First Upgrade quest; Lumi: dialogue only until the
+            // Willowbrook Village (Taurus V4, phase 02). Own V5 art (27/11/2026, ChatGPT lineup, Tools/build-taurus-v5-npc-sprites.py). Bram: gear shop + the First Upgrade quest; Lumi: dialogue only until the
             // Taurus pet pool exists (phase 08, the gacha is closed); Mira: potion shop; Finn: directions. Elder Rowan and Card Master Orin keep their old ids.
-            { "tauBram", DefArt("tauBram", "Bram the Smith", "carpenterBrol", Down, true,
-                "Steel and leather, nothing fancy, but it holds an edge.", "Bring me stones and gold and I will show you how to strengthen your gear.") },
-            { "tauLumi", DefArt("tauLumi", "Lumi", "villagerMia", Down, false,
-                "Welcome to the Pet Garden! Companions will join your adventures soon.", "Come back when you are a little stronger, and I will introduce you to the little ones.") },
-            { "tauMira", DefArt("tauMira", "Mira the Merchant", "merchantDale", Down, false,
-                "Potions for the road, freshly stocked every morning.", "Gold from the meadow slimes spends just fine here.") },
-            { "tauFinn", DefArt("tauFinn", "Gatekeeper Finn", "guardRook", Down, false,
-                "The south gate leads to Clover Meadows. Stay on the road and you will meet the Clover Slimes first.", "Beyond the meadows the forest grows thick and old. Do not go there before you are ready.") },
+            { "tauBram", Def("tauBram", "Blacksmith Bram", Down, true,
+                "Need better gear? You've come to the right forge!", "Even the finest blade can grow stronger. Let me teach you how to enhance your gear!") },
+            { "tauLumi", Def("tauLumi", "Pet Keeper Lumi", Down, false,
+                "Hello there! Aren't little creatures the sweetest companions?", "Our pet garden isn't quite ready yet. Come back someday for a furry little friend!") },
+            { "tauMira", Def("tauMira", "Potion Merchant Mira", Down, false,
+                "Fresh potions for brave adventurers! A little preparation goes a long way.", "Don't wait until you're in trouble to buy a potion, sweetheart!") },
+            { "tauFinn", Def("tauFinn", "Gatekeeper Finn", Down, false,
+                "The east gate leads to Clover Meadows. Watch out for those little Clover Slimes!", "The ancient forest beyond the meadows is dangerous. Don't venture too far unprepared!") },
             // Oakhaven's blacksmith (world-map-2 step 1): same look as the carpenter, a hammer at the forge.
             { "smithBram", DefArt("smithBram", "Bram", "carpenterBrol", Down, false,
                 "Steel and leather, nothing fancy, but it holds an edge.", "Oakhaven forges plain gear. Good enough until you see higher country.") },

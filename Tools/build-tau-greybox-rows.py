@@ -1,5 +1,5 @@
 #!/usr/bin/env python3
-"""Taurus V4 GREYBOX: rows for Willowbrook Village (V2 100x100 since 25/11/2026, layout in Tools/tau_village_greybox_layout.py) and Clover Meadows (96x64).
+"""Taurus GREYBOX: rows for Willowbrook Village (160x80, V5 "Oakvale Crossing" layout since 27/11/2026 in Tools/tau_village_greybox_layout.py) and Clover Meadows (96x64).
 
   python Tools/build-tau-greybox-rows.py            # rows -> the two map classes, ground / border PNGs, preview + checks
   python Tools/build-tau-greybox-rows.py --check    # only checks (flood fill, road width, camps clear), writes nothing
@@ -38,77 +38,20 @@ def rect(g, x0, y0, x1, y1, c):  # inclusive
             if 0 <= y < len(g) and 0 <= x < len(g[0]): g[y][x] = c
 
 
-# Phase 05 layout (96x64). South to north: Z1 Cloverfield rows 38-60 (C01 C02), Z2 Rabbit Hills rows 27-37 (C03, east) + Z3 Brookside (C04, west bank; the stream is rows 24-26 with ONE
-# bridge on the road), then the north bank rows 1-23: Z4 Mushroom Grove (C05, east), Z5 Bramble Thicket in the north-west (C06 south, C07 north, Brambleback Nest at the far corner), Z6 Elderwood
-# Edge (C08), Z7 Ancient Roots in the north-centre (C09 / C10 either side of the 4-wide corridor to the dungeon door), the closed Gemini gate at the north-east edge.
-BRIDGE = (46, 49, 24, 26)                        # x0, x1, y0, y1
-DOOR = (56, 59, 2)                               # corridor x0, x1 and the row of the door opening (phase 06 puts the portal here)
-NEST = (3, 14, 1, 10)                            # x0, x1, y0, y1 of the Brambleback Nest floor; its mouth is rows 11, x 7-10
-RUNESTONE = (38, 23)                             # quest touch point T-M03 (solid tile, approach from the north bank)
-ANCIENT_ROOTS = (53, 9)                          # quest touch point T-M04
-GEMINI = (88, 91, 6, 11)                         # closed gate block (solid), reached by the east spur
-ZONES = (("m", 40, 91, 15, 23), ("b", 3, 39, 12, 23), ("e", 26, 52, 1, 14), ("r", 40, 91, 1, 14), ("h", 4, 91, 27, 37))   # x0, x1, y0, y1 per ground variant (painted in this order)
-
-
-def wobble(y):
-    return 4 + round(2 * math.sin(y * 0.5)), 91 - round(2 * math.sin(y * 0.37))
+# Clover Meadows V3.1 "Layered Meadow" (27/11/2026): tiers, cliffs, diagonal roads, the sunken stream and its bridge come from Tools/tau_clover_v3_layout.py
+# (ChatGPT layout master, docs/reference/world-design/clover-v2-diagonal/). 'x' = cliff tile (solid) between two tiers.
+import tau_clover_v3_layout as CL   # noqa: E402
+COL["x"] = (0x7A, 0x5E, 0x40)
 
 
 def meadows():
-    W, H = 96, 64
-    g = grid(W, H, "t")
-    for y in range(1, 38):                         # north bank + south bank interiors
-        l, r = wobble(y)
-        for x in range(l, r + 1): g[y][x] = "g"
-    for y in range(38, 61):                        # Z1, unchanged since phase 02
-        f = 3 + round(3 * math.sin(y * 0.45))
-        for x in range(6 + f, 90 - f): g[y][x] = "g"
-    for ch, x0, x1, y0, y1 in ZONES:
-        for y in range(y0, y1 + 1):
-            l, r = wobble(y)
-            for x in range(max(x0, l), min(x1, r) + 1): g[y][x] = ch
-    rect(g, 3, 24, 92, 26, "w")                    # the stream
-    rect(g, NEST[0], NEST[2], NEST[1], NEST[3], "n"); rect(g, 7, 11, 10, 11, "n")
-    for y in range(27, 61):                        # the main road: Z1 wiggle, straight from row 38 up
-        cx = road_cx(y)
-        for x in range(cx - 2, cx + 2): g[y][x] = "d"
-    rect(g, BRIDGE[0], BRIDGE[2], BRIDGE[1], BRIDGE[3], "B")
-    rect(g, 46, 12, 49, 23, "d")                   # north bank road up to the junction
-    rect(g, 5, 12, 59, 15, "d")                    # west-east trunk (to the thicket and the nest) and on to the corridor
-    rect(g, DOOR[0], DOOR[2], DOOR[1], 11, "d")    # the corridor to the dungeon door
-    rect(g, 60, 8, 86, 11, "d")                    # east spur to the closed Gemini gate
-    rect(g, 54, 0, 61, 1, "T")                     # door lintel + arch (solid); the opening row DOOR[2] stays road
-    rect(g, 54, 2, 55, 2, "T"); rect(g, 60, 2, 61, 2, "T")
-    rect(g, GEMINI[0], GEMINI[2], GEMINI[1], GEMINI[3], "T")
-    g[RUNESTONE[1]][RUNESTONE[0]] = "T"
-    rect(g, ANCIENT_ROOTS[0], ANCIENT_ROOTS[1], ANCIENT_ROOTS[0] + 1, ANCIENT_ROOTS[1] + 1, "T")
-    scatter_forest(g)
-    rect(g, 0, 61, W - 1, H - 1, "t")
+    rows, _ = CL.rows()
+    import tau_clover_v3_props_layout as CP   # V5: painted ground, trunk / rock footprints of the plan are row solids (no sprites)
+    g = CP.bake_footprints([list(r) for r in rows])
+    if CP.PAINTED:   # V5: cliff tiles fitted to the installed painting (Tools/clover_rows_from_painting.py)
+        import clover_rows_from_painting as FIT
+        g = FIT.fit(g, CL.rows()[1], CL.ramp_at)
     return g
-
-
-def scatter_forest(g):
-    """Deterministic tree clumps for shape: only where nothing walks (>= 3 tiles from roads, camps, the nest, quest points and the door corridor)."""
-    import random
-    rng = random.Random(24112026)
-    keep = list(camp_rects()) + [(NEST[0] - 1, NEST[1] + 1, NEST[2] - 1, NEST[3] + 2)]
-    near = [(x, y) for y in range(len(g)) for x in range(len(g[0])) if g[y][x] in "dBpTw"]
-    for _ in range(420):
-        x, y = rng.randint(4, 91), rng.randint(1, 59)
-        w, h = rng.choice(((1, 1), (2, 1), (1, 2), (2, 2)))
-        if g[y][x] in "dBpTwt" or any(abs(x - k[0]) <= 3 or True for k in ()): continue
-        if any(k[0] - 3 <= x + w and x <= k[1] + 3 and k[2] - 3 <= y + h and y <= k[3] + 3 for k in keep): continue
-        if min(math.hypot(x - nx, y - ny) for nx, ny in near_sample(near, x, y)) < 3.2: continue
-        if y >= 38 and y < 61: continue            # Z1 stays as phase 02 built it
-        rect(g, x, y, x + w - 1, y + h - 1, "t")
-
-
-def near_sample(near, x, y):
-    return [(nx, ny) for nx, ny in near if abs(nx - x) <= 6 and abs(ny - y) <= 6] or [(-99, -99)]
-
-
-def road_cx(y):
-    return 48 + round(7 * math.sin((60 - min(max(y, 38), 60)) / 22.0 * math.pi))
 
 
 def rows_of(g): return ["".join(r) for r in g]
@@ -186,28 +129,59 @@ def check(name, rows, start, npcs, portals, camp_list=()):
     return not bad
 
 
+def check_terraces(rows):
+    """Village V5 (one raised area, the Guild court): every raised area (VL.TERRACES) is reached only through its stairs: with its stair openings closed, no plateau tile is reachable."""
+    bad = []
+    for t in VL.TERRACES:
+        cut = [list(r) for r in rows]
+        for y in t["wall_rows"]:
+            for s0, s1 in t["stairs"]:
+                for x in range(s0, s1 + 1): cut[y][x] = "T"
+        px0, py0, px1, py1 = t["plateau"]
+        inner = [(x, y) for y in range(py0, py1 + 1) for x in range(px0, px1 + 1) if rows[y][x] not in SOLID]
+        reach = flood(["".join(r) for r in cut], VL.START)   # the Guild court is reached through the middle terrace: closing either stair cuts it off
+        leaks = [p for p in inner if p in reach]
+        if leaks: bad.append("%s plateau reachable without its stairs, e.g. %s" % (t["name"], leaks[:5]))
+        full = flood(rows, VL.START)
+        if not any(p in full for p in inner): bad.append("%s plateau not reachable at all" % t["name"])
+    print("village terraces", "OK" if not bad else "PROBLEMS")
+    for b in bad: print("  PROBLEM", b)
+    return not bad
+
+
 def check_meadows(rows):
-    """Phase 05 extras: the bridge is the only way north, the corridor / nest / quest points are open, 68 monsters in 10 camps."""
+    """V3.1 extras: the stream is crossed only on the bridge, the corridor / nest / quest points / Gemini spur are open, 68 monsters in 10 camps,
+    every tier change goes through a ramp or a stairs rect (no walkable step between two tiers outside them)."""
     bad = []
     H, W = len(rows), len(rows[0])
+    bx0, by0, bx1, by1 = CL.BRIDGE
     cut = [list(r) for r in rows]
-    for y in range(BRIDGE[2], BRIDGE[3] + 1):
-        for x in range(BRIDGE[0], BRIDGE[1] + 1): cut[y][x] = "T"
-    reach = flood(["".join(r) for r in cut], (48, 57))
-    if (48, 20) in reach or (10, 5) in reach: bad.append("north bank reachable without the bridge")
-    full = flood(rows, (48, 57))
-    for name, (x, y) in (("door opening", (DOOR[0], DOOR[2])), ("nest centre", (8, 6)), ("gemini spur end", (GEMINI[0] - 1, 9)),
-                         ("runestone approach", (RUNESTONE[0], RUNESTONE[1] - 1)), ("ancient roots approach", (ANCIENT_ROOTS[0] + 2, ANCIENT_ROOTS[1]))):
+    for y in range(by0, by1 + 1):
+        for x in range(bx0, bx1 + 1):
+            if rows[y][x] == "B": cut[y][x] = "T"
+    reach = flood(["".join(r) for r in cut], CL.START)
+    if (48, 24) in reach or (8, 5) in reach: bad.append("north bank reachable without the bridge")
+    full = flood(rows, CL.START)
+    rs, ra = CL.RUNESTONE, CL.ANCIENT_ROOTS
+    for name, (x, y) in (("door opening", (CL.DOOR[0], CL.DOOR[2])), ("nest centre", (8, 6)), ("gemini spur end", (89, 12)),
+                         ("runestone approach", (rs[0], rs[3] + 1)), ("ancient roots approach", (ra[0], ra[3] + 1))):
         if (x, y) not in full: bad.append(name + " not reachable")
-    for x in range(DOOR[0], DOOR[1] + 1):
-        for y in range(DOOR[2], 16):
+    for x in range(CL.DOOR[0], CL.DOOR[1] + 1):
+        for y in range(CL.DOOR[2], 16):
             if rows[y][x] in SOLID: bad.append("door corridor blocked at %d,%d" % (x, y))
-    for y in range(NEST[2], NEST[3] + 1):
-        for x in range(NEST[0], NEST[1] + 1):
+    nx0, ny0, nx1, ny1 = CL.NEST
+    for y in range(ny0, ny1 + 1):
+        for x in range(nx0, nx1 + 1):
             if rows[y][x] in SOLID: bad.append("nest blocked at %d,%d" % (x, y))
+    _, tier = CL.rows()
+    for y in range(H):
+        for x in range(W):
+            for ax, ay, bx, by in ((x, y, x + 1, y), (x, y, x, y + 1)):
+                if bx >= W or by >= H or rows[ay][ax] in SOLID or rows[by][bx] in SOLID or tier[ay][ax] == tier[by][bx]: continue
+                if not (CL.ramp_at(ax, ay) or CL.ramp_at(bx, by)): bad.append("tier step outside a ramp at %d,%d" % (ax, ay))
     if sum(c[1] for c in camps()) != 68: bad.append("monster total %d, BIBLE says 68" % sum(c[1] for c in camps()))
     print("meadows extras", "OK" if not bad else "PROBLEMS")
-    for b in bad: print("  PROBLEM", b)
+    for b in bad[:30]: print("  PROBLEM", b)
     return not bad
 
 
@@ -233,11 +207,13 @@ def main():
     V, M = village(), meadows()
     vr, mr = rows_of(V), rows_of(M)
     if not only_check:
-        patch(os.path.join(MAPS, "TauWillowbrookVillageMap.cs"), vr); patch(os.path.join(MAPS, "TauCloverMeadowsMap.cs"), mr)
+        patch(os.path.join(MAPS, "TauCloverMeadowsMap.cs"), mr)
+        if "--with-village" in sys.argv: patch(os.path.join(MAPS, "TauWillowbrookVillageMap.cs"), vr)   # village rows only on request (other work edits the village)
     vn, vp = parse_map("TauWillowbrookVillageMap.cs"); mn, mp = parse_map("TauCloverMeadowsMap.cs")
     cl = camps()
     ok = check("village", vr, VL.START, vn, [p for p in vp])
-    ok &= check("meadows", mr, (48, 57), mn, mp, cl)
+    ok &= check_terraces(vr)
+    ok &= check("meadows", mr, CL.START, mn, mp, cl)
     ok &= check_meadows(mr)
     # a camp beside the road keeps at least 3 tiles of distance to any road tile (2 free tiles between)
     road = [(x, y) for y, r in enumerate(mr) for x, c in enumerate(r) if c == "d" and y < 60]

@@ -1,0 +1,88 @@
+{
+ "note": "Warrior test skin 'trickster-baked' (Tools/build-warrior-trickster-test-skins.py): idle only, 8 painted rows, sword + shield baked in, no hair layer; anims not listed draw the idle frame with the stand-in motion (HeroRenderer.Layered.cs).",
+ "cellW": 406,
+ "cellH": 510,
+ "feetY": 498,
+ "bodyPx": 396.73,
+ "sheets": "Sprites/classes/warrior/body/trickster-baked/",
+ "anims": [
+  {
+   "name": "idle",
+   "frames": 1
+  }
+ ],
+ "head": [
+  {
+   "anim": "idle",
+   "dir": 0,
+   "f": 0,
+   "x": 203.0,
+   "y": 104.0,
+   "w": 1,
+   "angle": 0
+  },
+  {
+   "anim": "idle",
+   "dir": 1,
+   "f": 0,
+   "x": 203.0,
+   "y": 104.0,
+   "w": 1,
+   "angle": 0
+  },
+  {
+   "anim": "idle",
+   "dir": 2,
+   "f": 0,
+   "x": 203.0,
+   "y": 104.0,
+   "w": 1,
+   "angle": 0
+  },
+  {
+   "anim": "idle",
+   "dir": 3,
+   "f": 0,
+   "x": 203.0,
+   "y": 104.0,
+   "w": 1,
+   "angle": 0
+  },
+  {
+   "anim": "idle",
+   "dir": 4,
+   "f": 0,
+   "x": 203.0,
+   "y": 104.0,
+   "w": 1,
+   "angle": 0
+  },
+  {
+   "anim": "idle",
+   "dir": 5,
+   "f": 0,
+   "x": 203.0,
+   "y": 104.0,
+   "w": 1,
+   "angle": 0
+  },
+  {
+   "anim": "idle",
+   "dir": 6,
+   "f": 0,
+   "x": 203.0,
+   "y": 104.0,
+   "w": 1,
+   "angle": 0
+  },
+  {
+   "anim": "idle",
+   "dir": 7,
+   "f": 0,
+   "x": 203.0,
+   "y": 104.0,
+   "w": 1,
+   "angle": 0
+  }
+ ]
+}

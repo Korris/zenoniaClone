@@ -127,15 +127,15 @@ namespace ZenoniaProto
         /// <summary>Hairstyle index (head layer prototype: Lv1 body, idle facing down, every class with heads/ art); wraps; 0 = the painted head. Ignored by classes without head art.</summary>
         public int HairStyle
         {
-            get { return headLayer != null ? headLayer.Style : 0; }
-            set { if (headLayer != null) headLayer.Style = value; }
+            get { return HasSkinHair ? SkinHairStyle : headLayer != null ? headLayer.Style : 0; } // a test skin with its own hair layers first (HeroRenderer.LayeredSkinHair.cs)
+            set { if (HasSkinHair) SkinHairStyle = value; else if (headLayer != null) headLayer.Style = value; }
         }
 
         /// <summary>Hair dye cycle index for layered heads (-1 = the style's own colour); local look only.</summary>
         public int HairDye
         {
-            get { return headLayer != null ? headLayer.HairDye : -1; }
-            set { if (headLayer != null) headLayer.HairDye = value; }
+            get { return HasSkinHair ? SkinHairDye : headLayer != null ? headLayer.HairDye : -1; }
+            set { if (HasSkinHair) SkinHairDye = value; else if (headLayer != null) headLayer.HairDye = value; }
         }
 
         /// <summary>Custom hair colour for layered hair (any colour; null = the dye preset / the style's own colour); local look only.</summary>

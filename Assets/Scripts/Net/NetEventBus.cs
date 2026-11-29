@@ -229,6 +229,8 @@ namespace ZenoniaProto
                 HairColor = CharacterAppearanceData.ColorToWire(p.Appearance != null ? p.Appearance.hairColorIndex : -1), // 255 = not chosen: viewers pick from the name hash
                 OutfitColor = CharacterAppearanceData.ColorToWire(p.Appearance != null ? p.Appearance.outfitColorIndex : -1),
                 Headgear = (byte)(p.Appearance != null ? p.Appearance.equippedHeadgearId : 0),
+                FaceStyle = (byte)(p.Appearance != null ? Mathf.Clamp(p.Appearance.faceStyle, 0, CharacterAppearanceData.MaxFaceStyle) : 0),
+                EyeColor = CharacterAppearanceData.ColorToWire(p.Appearance != null ? p.Appearance.eyeColorIndex : -1), // 255 = the face's own iris colour
             };
         }
 

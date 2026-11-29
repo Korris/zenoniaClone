@@ -1,0 +1,15 @@
+{
+ "note": "Warrior test skin 'pixel' (Tools/build-warrior-trickster-test-skins.py): idle only, 8 painted rows, sword + shield baked in, no hair layer; anims not listed draw the idle frame with the stand-in motion (HeroRenderer.Layered.cs).",
+ "cellW": 62,
+ "cellH": 78,
+ "feetY": 75,
+ "bodyPx": 58.78,
+ "sheets": "Sprites/classes/warrior/body/pixel-art-test/",
+ "anims": [
+  {
+   "name": "idle",
+   "frames": 1
+  }
+ ],
+ "head": []
+}

@@ -91,7 +91,7 @@ namespace ZenoniaProto.Api
         {
             string body = look == null
                 ? JsonUtility.ToJson(new CreateCharacterRequest { name = name, classId = classId, slot = slot })
-                : JsonUtility.ToJson(new CreateCharacterWithLookRequest { name = name, classId = classId, slot = slot, appearance = new CreateAppearance { hairStyle = look.hairStyle, hairColorIndex = look.hairColorIndex, outfitColorIndex = look.outfitColorIndex } });
+                : JsonUtility.ToJson(new CreateCharacterWithLookRequest { name = name, classId = classId, slot = slot, appearance = new CreateAppearance { hairStyle = look.hairStyle, hairColorIndex = look.hairColorIndex, outfitColorIndex = look.outfitColorIndex, faceStyle = look.faceStyle, eyeColorIndex = look.eyeColorIndex } });
             return await SendAsync<CharacterDetailResponse>("POST", "/characters", body, true);
         }
 

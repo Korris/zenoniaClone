@@ -5,13 +5,13 @@ namespace ZenoniaProto
 {
     /// <summary>
     /// NameTags: the RO Soft HUD's world labels (02-hud.png). Villagers get an ivory name pill with an icon (hammer = the gear smiths,
-    /// the service face = everyone else) above their heads; your own green name gets the gold emblem on its left and a small HP bar
-    /// under it. IMGUI like the other tags; pills are drawn in three parts (caps keep their round shape, the middle stretches), so
+    /// the service face = everyone else) under their feet (28/11, like the player names; the quest marks keep the space over the head);
+    /// your own green name gets the gold emblem on its left and a small HP bar above it, both under your ring. IMGUI like the other tags; pills are drawn in three parts (caps keep their round shape, the middle stretches), so
     /// the ChatGPT pill art never squashes.
     /// </summary>
     public partial class NameTags
     {
-        const float TopBand = 96f, VillagerHeadY = 30f, PillPadX = 12f, PillGap = 4f; // world units above the feet; pill box model in canvas units
+        const float TopBand = 96f, PillPadX = 12f, PillGap = 4f; // pill box model in canvas units
         GUIStyle pillText;
 
         // RO HUD pieces over the world (chat panel, Wanted banners, boss bar, toasts): IMGUI draws over every uGUI canvas, so a tag
@@ -77,11 +77,11 @@ namespace ZenoniaProto
             foreach (TownNpc n in TownNpc.Villagers)
             {
                 if (n == null || n.Def == null) continue;
-                Vector3 sp = cam.WorldToScreenPoint(View25D.Above(n.Feet.x, n.Feet.y, VillagerHeadY));
-                if (sp.z < 0f || sp.x < -100f || sp.x > Screen.width + 100f || sp.y < -40f || sp.y > Screen.height + 40f) continue;
+                Vector2 foot;
+                if (!FootAnchor(cam, n.Feet, ShadowHalfW, ShadowHalfH, out foot) || foot.x < -100f || foot.x > Screen.width + 100f || foot.y < -40f || foot.y > Screen.height + 40f) continue;
                 var label = new GUIContent(n.Def.Name);
                 float tw = pillText.CalcSize(label).x, w = pad + icon + gap + tw + pad;
-                var r = new Rect(sp.x - w * 0.5f, Screen.height - sp.y - h, w, h);
+                var r = new Rect(foot.x - w * 0.5f, foot.y + FootGapPt * s, w, h);
                 if (r.y < Mathf.Max(TopBand, RoHudBossBar.Bottom + 8f) * s) continue; // IMGUI draws over the HUD: no pill under the status / menu / minimap row
                 if (Occluded(r)) continue; // nor over an RO panel / banner (Occlude)
                 Pill(r, pill);
@@ -91,19 +91,29 @@ namespace ZenoniaProto
             }
         }
 
-        /// <summary>Own plate extras (RO HUD): emblem left of the name rect `name`, HP bar under it; `k` scales them with the name size.</summary>
-        static void DrawOwnPlate(Rect name, HeroController me, float k)
+        // Own plate extras (RO HUD), placed under your feet by DrawOwnName; `k` scales them with the name size (13-point design).
+
+        /// <summary>The gold emblem left of the name rect `name` (zero when the art is missing).</summary>
+        static Rect EmblemRect(Rect name, float k)
         {
+            if (Tex("hud-emblem") == null) return Rect.zero;
             float s = Screen.height / 640f * k, e = 23f * s;
-            Texture2D emblem = Tex("hud-emblem");
-            if (emblem != null) GUI.DrawTexture(new Rect(name.x - e - 2f * s, name.center.y - e * 0.5f, e, e), emblem, ScaleMode.ScaleToFit);
-            Texture2D track = Tex("hud-name-hp-track"), fill = Tex("hud-name-hp-fill");
-            if (track == null || fill == null || me.MaxHp <= 0f) return;
-            float w = 88f * s, h = 8f * s;
-            var r = new Rect(name.center.x - w * 0.5f, name.yMax + 6f * s, w, h);
-            Pill(r, track);
+            return new Rect(name.x - e - 2f * s, name.center.y - e * 0.5f, e, e);
+        }
+
+        /// <summary>The small HP bar centred on `x`, top at `top` (zero when the art is missing or the hero has no HP).</summary>
+        static Rect OwnBarRect(float x, float top, HeroController me, float k)
+        {
+            if (Tex("hud-name-hp-track") == null || Tex("hud-name-hp-fill") == null || me.MaxHp <= 0f) return Rect.zero;
+            float s = Screen.height / 640f * k, w = 88f * s, h = 8f * s;
+            return new Rect(x - w * 0.5f, top, w, h);
+        }
+
+        static void DrawOwnBar(Rect r, HeroController me)
+        {
+            Pill(r, Tex("hud-name-hp-track"));
             float v = Mathf.Clamp01(me.Hp / me.MaxHp);
-            if (v > 0f) Pill(new Rect(r.x + 1f, r.y + 1f, Mathf.Max(h, (w - 2f) * v), h - 2f), fill);
+            if (v > 0f) Pill(new Rect(r.x + 1f, r.y + 1f, Mathf.Max(r.height, (r.width - 2f) * v), r.height - 2f), Tex("hud-name-hp-fill"));
         }
     }
 }

@@ -1,6 +1,6 @@
 """Cuts a ChatGPT prop sheet drawn on flat magenta (#FF00FF, or #00FF00: read from the top-left pixel) into one PNG per prop for MapScenery (first used for the Willowbrook 2.5D forest, 21/11/2026).
 
-    python Tools/cut-magenta-prop-sheet.py <sheet.png> <name1> <name2> ... [--scale 1.0] [--out Assets/Resources/Sprites/village/props]
+    python Tools/cut-magenta-prop-sheet.py <sheet.png> <name1> <name2> ... [--scale 1.0] [--out Assets/Resources/Sprites/village/props] [--strict]
 
 - Props are the large non-magenta blobs (with --grid RxC: everything inside one cell of an R x C layout is one prop), read row by row (top to bottom, then left to right), so names follow the order asked in the prompt.
 - Magenta is keyed out with a soft edge and the pink fringe is despilled (the magenta share is removed from the edge colours).
@@ -23,12 +23,15 @@ def main():
     grid = tuple(int(v) for v in args[args.index("--grid") + 1].split("x")) if "--grid" in args else None
     for flag in ("--scale", "--out", "--grid"):
         if flag in args: i = args.index(flag); del args[i:i + 2]
+    args = [a for a in args if a != "--strict"]
     sheet, names = args[0], args[1:]
     im = np.asarray(Image.open(sheet).convert("RGB")).astype(np.float32)
     R, G, B = im[..., 0], im[..., 1], im[..., 2]
     green = G[2, 2] > 200 and R[2, 2] < 80 and B[2, 2] < 80   # sheet drawn on #00FF00 (purple / pink art, 21/11/2026): key green instead
     # key-ness: magenta = high R and B, low G; green = G above both
-    mag = np.clip(((G - np.maximum(R, B)) if green else (np.minimum(R, B) - G)) - 60, 0, None) / 90.0
+    key = (G - np.maximum(R, B)) if green else (np.minimum(R, B) - G)
+    # --strict (V5 village, 27/11/2026): only near-pure key colour is keyed, so purple roofs / banners on a magenta sheet keep their full alpha
+    mag = np.clip(key - 120, 0, None) / 80.0 if "--strict" in sys.argv else np.clip(key - 60, 0, None) / 90.0
     mag = np.clip(mag, 0, 1)
     alpha = 1 - mag
     solid = (alpha > 0.5).astype(np.uint8)

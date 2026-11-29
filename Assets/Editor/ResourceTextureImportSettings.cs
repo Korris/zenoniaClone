@@ -69,19 +69,25 @@ namespace ZenoniaProto.EditorTools
 
         static bool IsPowerOfTwo(int v) { return v > 0 && (v & (v - 1)) == 0; }
 
-        static bool WantsMips(string path) { return !path.Contains("/tiles/"); }
+        static bool WantsMips(string path) { return !path.Contains("/tiles/") && !IsPixelArt(path); }
+
+        /// <summary>True pixel art (Warrior test skin 28/11, Sprites/classes/warrior/body/pixel-art-test/): point filter, no mipmaps, so every art
+        /// pixel stays a sharp square on screen; Android keeps it uncompressed (ASTC blocks would smear the 1-pixel outlines).</summary>
+        internal static bool IsPixelArt(string path) { return path.Contains("/pixel-art"); }
+
+        static FilterMode FilterFor(string path) { return IsPixelArt(path) ? FilterMode.Point : WantsMips(path) ? FilterMode.Trilinear : FilterMode.Bilinear; }
 
         internal static bool NeedsChange(TextureImporter i, string path)
         {
             bool mips = WantsMips(path);
             return i.mipmapEnabled != mips
-                || i.filterMode != (mips ? FilterMode.Trilinear : FilterMode.Bilinear)
+                || i.filterMode != FilterFor(path)
                 || i.wrapMode != TextureWrapMode.Clamp
                 || i.maxTextureSize != 4096
                 || i.textureCompression != TextureImporterCompression.Uncompressed
                 || !i.alphaIsTransparency
                 || i.npotScale != TextureImporterNPOTScale.None
-                || !AndroidOk(i);
+                || !AndroidOk(i, path);
         }
 
         internal static void Apply(TextureImporter i, string path)
@@ -89,7 +95,7 @@ namespace ZenoniaProto.EditorTools
             bool mips = WantsMips(path);
             i.textureType = TextureImporterType.Default;
             i.mipmapEnabled = mips;
-            i.filterMode = mips ? FilterMode.Trilinear : FilterMode.Bilinear;
+            i.filterMode = FilterFor(path);
             i.wrapMode = TextureWrapMode.Clamp;
             i.maxTextureSize = 4096;
             i.textureCompression = TextureImporterCompression.Uncompressed;
@@ -99,7 +105,7 @@ namespace ZenoniaProto.EditorTools
             TextureImporterPlatformSettings a = i.GetPlatformTextureSettings(Android);
             a.overridden = true;
             a.maxTextureSize = AndroidMaxSize;
-            a.format = AndroidFormat;
+            a.format = IsPixelArt(path) ? TextureImporterFormat.RGBA32 : AndroidFormat;
             a.textureCompression = TextureImporterCompression.Compressed; // with Uncompressed here Unity 6 ignores the ASTC format
             a.compressionQuality = 50;
             i.SetPlatformTextureSettings(a);
@@ -112,10 +118,11 @@ namespace ZenoniaProto.EditorTools
         const int AndroidMaxSize = 2048;
         const TextureImporterFormat AndroidFormat = TextureImporterFormat.ASTC_6x6;
 
-        static bool AndroidOk(TextureImporter i)
+        static bool AndroidOk(TextureImporter i, string path = null)
         {
             TextureImporterPlatformSettings a = i.GetPlatformTextureSettings(Android);
-            return a.overridden && a.maxTextureSize == AndroidMaxSize && a.format == AndroidFormat && a.textureCompression == TextureImporterCompression.Compressed;
+            TextureImporterFormat want = path != null && IsPixelArt(path) ? TextureImporterFormat.RGBA32 : AndroidFormat;
+            return a.overridden && a.maxTextureSize == AndroidMaxSize && a.format == want && a.textureCompression == TextureImporterCompression.Compressed;
         }
     }
 

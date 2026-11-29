@@ -48,7 +48,8 @@ namespace ZenoniaProto
 
         public static bool LiesFlat(string type, PropDef d)
         {
-            return d.FootH == 0 && (d.H <= FlatDecorMaxTiles || type.IndexOf("Bridge", System.StringComparison.Ordinal) >= 0);
+            // house plinths lie under the house (26/11), the plaza compass inlay (27/11) lies on the paving
+            return d.FootH == 0 && (d.H <= FlatDecorMaxTiles || type.IndexOf("Bridge", System.StringComparison.Ordinal) >= 0 || type.IndexOf("Plinth", System.StringComparison.Ordinal) >= 0 || type.IndexOf("Inlay", System.StringComparison.Ordinal) >= 0);
         }
 
         static void BuildProp(Transform parent, MapProp p)
@@ -66,7 +67,8 @@ namespace ZenoniaProto
             // wall runs (the raised terrace's retaining wall, the town wall either side of the gate): one fixed card facing south instead of a billboard
             // per segment, so a turned camera sees a straight wall, not a saw of separately turned pieces (26/11)
             if (views == null && View25D.Active && s != null && IsWallRun(p.Type)) views = new[] { s };
-            sr.sortingOrder = IsClimbStairs(p.Type) && View25D.Active ? GameConfig.GroundOrder + 5 : LiesFlat(p.Type, d) && views == null ? GameConfig.GroundOrder + 4 : GameConfig.OrderBase(y);
+            // stairs draw under every unit in flat 2D too (26/11: y-sorted 4 tiles tall, they covered a hero climbing them)
+            sr.sortingOrder = IsClimbStairs(p.Type) ? GameConfig.GroundOrder + 5 : LiesFlat(p.Type, d) && views == null ? GameConfig.GroundOrder + 4 : GameConfig.OrderBase(y);
             if (s != null)
             {
                 sr.transform.position = new Vector3(x, y, 0f);

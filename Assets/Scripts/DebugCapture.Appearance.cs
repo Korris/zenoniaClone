@@ -96,7 +96,7 @@ namespace ZenoniaProto
         IEnumerator PickColours(int hair, int outfit, string shot)
         {
             bool fixedOutfit = CharacterCustomizeScreen.TestOutfitHidden; // RO Fantasy class bodies: no outfit colour to pick
-            yield return Press(CentreOf("Hair" + hair), false, "hair " + hair);
+            yield return Press(CentreOf("CcHairColor" + hair), false, "hair " + hair);
             if (!fixedOutfit) yield return Press(CentreOf("Outfit" + outfit), false, "outfit " + outfit);
             yield return WaitSeconds(0.4f);
             CharacterAppearanceData l = CharacterCustomizeScreen.TestLook;
@@ -115,7 +115,7 @@ namespace ZenoniaProto
             for (int i = 0; i < n; i++)
             {
                 int before = CharacterCustomizeScreen.TestLook.hairStyle;
-                yield return Press(CentreOf("StyleNext"), false, "next hairstyle");
+                yield return Press(CentreOf("CcHairStyle" + (before + 1) % n), false, "next hairstyle");
                 yield return WaitSeconds(0.4f);
                 int now = CharacterCustomizeScreen.TestLook.hairStyle;
                 A((now == (before + 1) % n ? "PASS" : "FAIL") + " " + cls + ": > steps hairstyle " + before + " -> " + now);

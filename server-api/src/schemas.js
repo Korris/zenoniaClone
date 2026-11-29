@@ -31,6 +31,9 @@ export const createAppearanceSchema = z.object({
   hairStyle: z.number().int().min(0).max(255).default(0),
   hairColorIndex: z.number().int().min(0).max(APPEARANCE_HAIR_COLORS - 1),
   outfitColorIndex: z.number().int().min(0).max(APPEARANCE_OUTFIT_COLORS - 1),
+  // 29/11 Paper Doll V3: the face set (eyes + brows + mouth) and eye colour (-1 = the face's own iris) of a class with face layers.
+  faceStyle: z.number().int().min(0).max(255).default(0),
+  eyeColorIndex: z.number().int().min(-1).max(254).default(-1),
 }).strict();
 
 export const createCharacterSchema = z.object({

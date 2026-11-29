@@ -194,14 +194,21 @@ namespace ZenoniaProto
         /// <summary>Shift+H in test builds: next hair dye (layered heads; local look only, not saved or networked yet).</summary>
         public static bool DyeKeyPressed() { return HPressed(true); }
 
-        static bool HPressed(bool shift)
+        /// <summary>Ctrl+H in test builds: next face style (layered sets with face layers: the Trickster modular test skin; local look only).</summary>
+        public static bool FaceKeyPressed() { return HPressed(false, true); }
+
+        /// <summary>Ctrl+Shift+H in test builds: next eye (iris) colour of the face layer (Trickster modular test skin; local look only).</summary>
+        public static bool EyeKeyPressed() { return HPressed(true, true); }
+
+        static bool HPressed(bool shift, bool ctrl = false)
         {
             if (ReleaseBuild.IsRelease) return false; // test key like E / Q: on in every test build, off in a release
 #if ENABLE_LEGACY_INPUT_MANAGER
-            return Input.GetKeyDown(KeyCode.H) && (Input.GetKey(KeyCode.LeftShift) || Input.GetKey(KeyCode.RightShift)) == shift;
+            return Input.GetKeyDown(KeyCode.H) && (Input.GetKey(KeyCode.LeftShift) || Input.GetKey(KeyCode.RightShift)) == shift
+                && (Input.GetKey(KeyCode.LeftControl) || Input.GetKey(KeyCode.RightControl)) == ctrl;
 #elif ENABLE_INPUT_SYSTEM
             Keyboard kb = Keyboard.current;
-            return kb != null && kb[Key.H].wasPressedThisFrame && kb.shiftKey.isPressed == shift;
+            return kb != null && kb[Key.H].wasPressedThisFrame && kb.shiftKey.isPressed == shift && kb.ctrlKey.isPressed == ctrl;
 #else
             return false;
 #endif

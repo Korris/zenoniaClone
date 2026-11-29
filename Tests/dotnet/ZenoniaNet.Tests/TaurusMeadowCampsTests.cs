@@ -173,11 +173,16 @@ public class TaurusMeadowCampsTests
     [Fact]
     public void TheStreamIsCrossedOnlyOnTheBridgeAndTheBridgeIsOnTheRoad()
     {
-        // every tile of the three stream rows is water except the bridge deck, which lines up with the road on both banks
-        for (int x = 3; x <= 92; x++)
-            for (int y = 24; y <= 26; y++)
-                Assert.True(Tm.CharAt(x, y) == (x >= 46 && x <= 49 ? 'B' : 'w'), "stream tile " + x + "," + y);
-        foreach (int y in new[] { 23, 27 }) for (int x = 46; x <= 49; x++) Assert.Equal('d', Tm.CharAt(x, y));
+        // V3.1 Layered Meadow (Tools/tau_clover_v3_layout.py): the diagonal stream runs across the whole map, the only deck is B1 (x46-49 rows 35-41) on the road
+        for (int x = 2; x <= 93; x++)
+        {
+            bool water = false;
+            for (int y = 30; y <= 46; y++) water |= Tm.CharAt(x, y) == 'w' || Tm.CharAt(x, y) == 'B';
+            Assert.True(water, "the stream crosses column " + x);
+        }
+        for (int y = 0; y < Meadows.Height; y++) for (int x = 0; x < Meadows.Width; x++)
+            if (Tm.CharAt(x, y) == 'B') Assert.True(x >= 46 && x <= 49 && y >= 35 && y <= 41, "bridge deck tile off B1 " + x + "," + y);
+        foreach (int y in new[] { 34, 42 }) for (int x = 46; x <= 49; x++) Assert.Equal('d', Tm.CharAt(x, y));
         // flood from the start with the deck blocked: nothing north of the stream is reachable (Z4-Z7 are behind the bridge)
         var seen = new HashSet<int>();
         var open = new Stack<int>();
@@ -190,8 +195,9 @@ public class TaurusMeadowCampsTests
             if (x < 0 || y < 0 || x >= Meadows.Width || y >= Meadows.Height || Meadows.IsSolidTile(x, y) || Tm.CharAt(x, y) == 'B' || !seen.Add(i)) continue;
             open.Push(i + 1); open.Push(i - 1); open.Push(i + Meadows.Width); open.Push(i - Meadows.Width);
         }
-        Assert.DoesNotContain(seen, i => i / Meadows.Width < 24);
-        Assert.Contains(seen, i => i / Meadows.Width >= 27);
+        Assert.DoesNotContain(24 * Meadows.Width + 48, seen); // the north shelf, the shrine and the nest are behind the bridge
+        Assert.DoesNotContain(6 * Meadows.Width + 57, seen);
+        Assert.Contains(seen, i => i / Meadows.Width >= 42);
     }
 
     [Fact]
@@ -199,7 +205,7 @@ public class TaurusMeadowCampsTests
     {
         for (int y = 2; y <= 15; y++) for (int x = 56; x <= 59; x++) Assert.False(Meadows.IsSolidTile(x, y), "corridor " + x + "," + y);
         Assert.True(Meadows.IsSolidTile(55, 1) && Meadows.IsSolidTile(60, 1) && Meadows.IsSolidTile(54, 0)); // the lintel / arch the portal of phase 06 hangs in
-        HashSet<int> reach = TaurusMapTests.Reach(Meadows, 48, 20);
+        HashSet<int> reach = TaurusMapTests.Reach(Meadows, 48, 24);
         Assert.Contains(2 * Meadows.Width + 57, reach); // the door opening row is reachable
         // the only camps near the corridor are C09 / C10 and neither lets an aggro range onto the road
         foreach (List<Camp> g in Rects().Where(g => g[0].Y <= 12 && g[0].X + g[0].W >= 50 && g[0].X <= 66))
@@ -230,7 +236,7 @@ public class TaurusMeadowCampsTests
     {
         for (int y = 1; y <= 10; y++) for (int x = 3; x <= 14; x++) { Assert.False(Meadows.IsSolidTile(x, y), "nest " + x + "," + y); Assert.Equal('n', Tm.CharAt(x, y)); }
         foreach (List<Camp> g in Rects()) Assert.True(g[0].X > 14 + 3 || g[0].Y > 10 + 3, "a camp inside / against the nest"); // 'at the rim, not in the arena'
-        HashSet<int> reach = TaurusMapTests.Reach(Meadows, 48, 20);
+        HashSet<int> reach = TaurusMapTests.Reach(Meadows, 48, 24);
         Assert.Contains(5 * Meadows.Width + 8, reach); // the middle of the nest, via the trunk road west and the mouth (rows 11)
         string spawn = File.ReadAllText(TaurusMapTests.RepoFile("Assets/Scripts/MapSpawnTable.cs"));
         Assert.Contains("TauBramblebackNestTile = new Vector2Int(8, 5)", spawn);
@@ -251,14 +257,14 @@ public class TaurusMeadowCampsTests
             int tx = int.Parse(m.Groups[1].Value), ty = int.Parse(m.Groups[2].Value), ax = int.Parse(m.Groups[3].Value), ay = int.Parse(m.Groups[4].Value);
             Assert.True(Meadows.IsSolidTile(tx, ty), "touch point stands on a solid tile");
             Assert.False(Meadows.IsSolidTile(ax, ay), "arrival tile is open");
-            Assert.Contains(ay * Meadows.Width + ax, TaurusMapTests.Reach(Meadows, 48, 20));
+            Assert.Contains(ay * Meadows.Width + ax, TaurusMapTests.Reach(Meadows, 48, 24));
         }
         Assert.Equal(2, Regex.Matches(src, "WaypointDef\\((?:TauRunestoneId|TauAncientRootsId)").Count);
         // far from the road (not triggered by walking past) and from every camp rect
-        Assert.True(TaurusMapTests.Dist(38, 23, 46, 23) >= 6.0);
+        Assert.True(TaurusMapTests.Dist(60, 39, 49, 39) >= 6.0); // V3.1 Brook Runestone on the south bank, east of the road
         // the Gemini block at the north-east edge: solid, at the end of the east spur, with no portal in this map
         for (int y = 6; y <= 11; y++) for (int x = 88; x <= 91; x++) Assert.True(Meadows.IsSolidTile(x, y));
-        Assert.Equal('d', Tm.CharAt(86, 9));
+        Assert.Equal('d', Tm.CharAt(89, 12)); // V3.1: R2 ends below the gate, up the Gemini stairs RS6
         Assert.All(Meadows.Portals.Where(p => p.TargetMapId != "tauAncientRootShrine"), p => Assert.Equal(WorldFlags_Start(), p.TargetMapId));
     }
 

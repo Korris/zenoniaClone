@@ -41,6 +41,9 @@ namespace ZenoniaProto
         {
             if (def == null || !LayeredStyleEnabled) return null;
             string cls = def.Name.ToLowerInvariant();
+            string testSkin = (def.Id == HeroClass.Warrior ? TestSkinSet(cls, DevStartConfig.WarriorTestSkin(), "warriorTestSkin") : null)
+                              ?? TestSkinSet(cls, DevStartConfig.ClassTestSkin(), "classTestSkin");
+            if (testSkin != null) return testSkin;
             if (RoFantasyStyleEnabled)
             {
                 bool has;
@@ -48,6 +51,24 @@ namespace ZenoniaProto
                 if (has) return RoFantasyRoot + cls + "/class";
             }
             return "Data/hero-layered/" + cls + "/class";
+        }
+
+        /// <summary>
+        /// TEST (28/11, any class 29/11): class json of a test skin, Data/classes/&lt;cls&gt;/test-skins/&lt;skin&gt;/class (Warrior: dev-start warriorTestSkin
+        /// "trickster" / "pixel" / "trickster-modular"; every class: classTestSkin "trickster-modular", Tools/build-class-trickster-modular-skin.py,
+        /// idle only), or null (unset, or this class has no such skin = its normal look). Walk / attack draw the idle frame with the stand-in motion.
+        /// </summary>
+        static string TestSkinSet(string cls, string skin, string field)
+        {
+            if (skin == null) return null;
+            string path = "Data/classes/" + cls + "/test-skins/" + skin + "/class";
+            bool has;
+            if (!roFantasyHas.TryGetValue(path, out has))
+            {
+                roFantasyHas[path] = has = Resources.Load<TextAsset>(path) != null;
+                if (!has) Debug.LogWarning("[ZenoniaProto] dev-start " + field + " '" + skin + "' has no set at " + path + " (normal look drawn)");
+            }
+            return has ? path : null;
         }
 
         /// <summary>The local player's resolved look (last SetAppearance with local = true), for views of the same hero (bag portrait).</summary>
@@ -86,6 +107,7 @@ namespace ZenoniaProto
             crowdScale = local ? 1f : CrowdScaleMin + CrowdScaleRange * CharacterAppearanceData.Unit(seed, 1);
             crowdPhase = local ? 0f : CharacterAppearanceData.Unit(seed, 2);
             if (!local) breathPhase = crowdPhase * BreathPeriod;
+            if (raw.stored) SkinLookFromSaved(raw); // 29/11: a chosen look (creation screen, save, NetAppearance) drives the face-layer skin, not dev-start
             ApplyLookToLayers();
         }
 
@@ -100,7 +122,11 @@ namespace ZenoniaProto
         void ApplyLookToLayers()
         {
             if (layered == null || Appearance == null) return;
-            layered.SetLook(HeroPalettes.Hair(Appearance.hairColorIndex), HeroPalettes.Outfit(Appearance.outfitColorIndex), Appearance.hairStyle, Appearance.equippedHeadgearId, HeroPalettes.HairRamp(Appearance.hairColorIndex));
+            Color hairC = HeroPalettes.Hair(Appearance.hairColorIndex);
+            Color32[] ramp = HeroPalettes.HairRamp(Appearance.hairColorIndex);
+            int style = Appearance.hairStyle;
+            if (layered.Set.OwnHairRamp != null) SkinHairLook(ref hairC, ref ramp, ref style); // TEST skin with its own hair colour (HeroRenderer.LayeredSkinHair.cs)
+            layered.SetLook(hairC, HeroPalettes.Outfit(Appearance.outfitColorIndex), style, Appearance.equippedHeadgearId, ramp);
         }
 
         /// <summary>Figure scale with the crowd variation (layered heroes only: the other paths keep their exact size).</summary>

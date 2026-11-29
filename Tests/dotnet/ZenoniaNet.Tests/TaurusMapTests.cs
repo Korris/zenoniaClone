@@ -8,7 +8,7 @@ using Xunit;
 using ZenoniaProto;
 using ZenoniaProto.Rpg;
 
-/// <summary>Taurus V4 greybox: Willowbrook Village V2 100x100 (25/11/2026 social hub: central lake + cobbled ring where players gather and sell, six NPCs, south gate) and Clover Meadows 96x64 (Z1 Cloverfield, camps C01 / C02 from MapSpawnTable.cs).</summary>
+/// <summary>Taurus V4: Willowbrook V8 "capital of districts" 96x64 (27/11/2026: one ChatGPT painting in 3x3 windows, walled capital, plaza / palace / market / craftsmen / pet districts, six NPCs, city gate at the end of the south road) and Clover Meadows 96x64 (Z1 Cloverfield, camps C01 / C02 from MapSpawnTable.cs).</summary>
 [Collection("MapRegistry")]
 public class TaurusMapTests
 {
@@ -65,7 +65,7 @@ public class TaurusMapTests
     [Fact]
     public void BothMapsAreLiveWithTheDesignedSizes()
     {
-        Assert.Equal(100, Village.Width); Assert.Equal(100, Village.Height); Assert.False(Village.Hostile);
+        Assert.Equal(96, Village.Width); Assert.Equal(64, Village.Height); Assert.False(Village.Hostile);
         Assert.True(Village.Width <= GameConfig.MaxTilesW && Village.Height <= GameConfig.MaxTilesH); // TileNav / the zone interest grid are sized by the max
         Assert.Equal(96, Meadows.Width); Assert.Equal(64, Meadows.Height); Assert.True(Meadows.Hostile);
         Assert.True(Meadows.Width <= GameConfig.MaxTilesW && Meadows.Height <= GameConfig.MaxTilesH);
@@ -105,7 +105,8 @@ public class TaurusMapTests
                 Assert.True(Reach(target, StartTile(target).x, StartTile(target).y).Contains(p.TargetTy * target.Width + p.TargetTx), "arrival not reachable in " + target.Id);
             }
         }
-        Assert.All(Village.Portals, p => Assert.Equal(TauCloverMeadowsMap.MapId, p.TargetMapId));
+        Assert.All(Village.Portals, p => Assert.Contains(p.TargetMapId, new[] { TauCloverMeadowsMap.MapId, AurelithCapitalMap.MapId })); // city gate + the caravan stop to Aurelith (28/11)
+        Assert.Contains(Village.Portals, p => p.TargetMapId == AurelithCapitalMap.MapId);
         Assert.All(Meadows.Portals.Where(p => p.TargetMapId != TauAncientRootShrineMap.MapId), p => Assert.Equal(Village.Id, p.TargetMapId)); // the other four go to the shrine (phase 06)
     }
 
@@ -122,29 +123,76 @@ public class TaurusMapTests
             Assert.True(Village.IsSolidTile(n.Tx, n.Ty), "an NPC blocks its own tile");
             int open = 0;
             for (int dy = -1; dy <= 1; dy++) for (int dx = -1; dx <= 1; dx++) if (!Village.IsSolidTile(n.Tx + dx, n.Ty + dy)) open++;
-            Assert.True(open >= 5, n.Id + " is boxed in");
+            Assert.True(open >= 3, n.Id + " is boxed in"); // V7: the painted lanes in front of the shops are 2-3 tiles deep
         }
     }
 
     [Fact]
-    public void TheVillageRoadsStayOpenAndCardCornerIsClearOfSpawnsAndTheOakIsSolid()
+    public void TheTradingPlazaTheSouthRoadAndTheGateStayOpen()
     {
-        Assert.True(Village.IsSolidTile(49, 41)); // the old oak (trunk block 48-50 x 40-42) on its island in the central lake
-        for (int y = 59; y <= 89; y++) for (int x = 47; x <= 50; x++) Assert.False(Village.IsSolidTile(x, y), "main road / gate " + x + "," + y);
-        Assert.True(Village.IsSolidTile(51, 48), "the lake is water");
-        for (int x = 34; x <= 45; x++) Assert.False(Village.IsSolidTile(x, 39), "bridge to the island " + x);
-        for (int y = 54; y <= 57; y++) for (int x = 40; x <= 62; x += 4) Assert.False(Village.IsSolidTile(x, y), "plaza south of the lake " + x + "," + y); // where players gather and sell
-        // raised Guild terrace (26/11): retaining wall rows 25-26 x34-63 with the stairs x46-51 open, hedge flanks x32-33 / x64-65 up to the border
-        for (int y = 25; y <= 26; y++)
-            for (int x = 34; x <= 63; x++)
-                Assert.Equal(x < 46 || x > 51, Village.IsSolidTile(x, y));
-        for (int y = 3; y <= 26; y++) foreach (int x in new[] { 32, 33, 64, 65 }) Assert.True(Village.IsSolidTile(x, y), "terrace flank " + x + "," + y);
-        Assert.False(Village.IsSolidTile(48, 22), "terrace court in front of the Guild Hall");
+        // user 27/11: "có quảng trường để người chơi tụ tập": the plaza interior is one open block, no NPC / painted object in it
+        for (int y = 29; y <= 39; y++) for (int x = 40; x <= 56; x++) if (y <= 36 || (x >= 43 && x <= 53)) Assert.False(Village.IsSolidTile(x, y), "plaza " + x + "," + y);
+        for (int y = 40; y <= 48; y++) for (int x = 46; x <= 52; x++) Assert.False(Village.IsSolidTile(x, y), "south road " + x + "," + y);
+        for (int y = 49; y <= 60; y++) for (int x = 44; x <= 53; x++) Assert.True(Village.IsSolidTile(x, y), "under the painted gate arch " + x + "," + y); // the hero would be drawn on the arch
+        foreach (MapPortal p in Village.Portals.Where(q => q.TargetMapId == TauCloverMeadowsMap.MapId)) { Assert.Equal(48, p.Ty); Assert.InRange(p.Tx, 46, 52); } // the exit is the foot of the city gate at the end of the south road
+        Assert.Equal((49, 44), (TauWillowbrookVillageMap.GateArrivalTx, TauWillowbrookVillageMap.GateArrivalTy));
+        for (int y = 12; y <= 19; y++) { Assert.False(Village.IsSolidTile(42, y)); Assert.False(Village.IsSolidTile(54, y)); } // the two painted palace stairs
+        for (int y = 23; y <= 26; y++) Assert.False(Village.IsSolidTile(48, y)); // the stair from the plaza up to the palace landing
+        Assert.Empty(Village.Props); // V7: everything is painted into the ground
         string spawn = File.ReadAllText(RepoFile("Assets/Scripts/MapSpawnTable.cs")); // MapSpawnTable needs Unity: read the source
         Assert.Contains("case TauWillowbrookVillageId: return NoZones;", spawn); // no monsters in the village
         Assert.Contains("case TauCloverMeadowsId: return TauCloverMeadows;", spawn);
         Assert.Contains("case TauWillowbrookVillageId: return null;", spawn); // no boss in the village, never the Frostfang King
         Assert.Contains("case TauCloverMeadowsId: return MonsterDef.TauBramblebackMatriarch;", spawn); // the field boss (phase 05)
+    }
+
+    [Fact]
+    public void TheVillageIsCompactHousesAreAFewSecondsApart()
+    {
+        // user 27/11: "đừng cho user cảm giác đi 1 hồi mới tới 1 cái nhà": the map is no wider than 120 and no walkable tile is more than 12 tiles
+        // (~2.5 s) from a building / wall / landmark tile ('T' in the rows): no big empty stretch to cross
+        Assert.True(Village.Width <= 116 && Village.Height <= 70);
+        var built = new List<Vector2Int>();
+        for (int y = 0; y < Village.Height; y++) for (int x = 0; x < Village.Width; x++) if (((TileMapBase)Village).CharAt(x, y) == 'T') built.Add(new Vector2Int(x, y));
+        for (int y = 0; y < Village.Height; y++)
+            for (int x = 0; x < Village.Width; x++)
+            {
+                if (Village.IsSolidTile(x, y)) continue;
+                int best = int.MaxValue;
+                foreach (Vector2Int t in built) best = Math.Min(best, Math.Max(Math.Abs(t.x - x), Math.Abs(t.y - y)));
+                Assert.True(best <= 12, "tile " + x + "," + y + " is " + best + " tiles from any building");
+            }
+    }
+
+    [Fact]
+    public void TheVillageNpcsStandWhereTheConceptPutsThem()
+    {
+        var want = new Dictionary<string, (int x, int y)> { { "elderRowan", (48, 21) }, { "tauBram", (80, 34) }, { "cardMaster", (18, 29) }, { "tauLumi", (79, 45) }, { "tauMira", (10, 35) }, { "tauFinn", (45, 47) } };
+        var start = StartTile(Village);
+        var all = Reach(Village, start.x, start.y);
+        foreach (MapNpc n in Village.Npcs)
+        {
+            Assert.Equal(want[n.Id], (n.Tx, n.Ty));
+            bool talkable = false; // at least one neighbour reachable from the start
+            foreach (var (dx, dy) in new[] { (1, 0), (-1, 0), (0, 1), (0, -1) })
+                if (all.Contains((n.Ty + dy) * Village.Width + n.Tx + dx)) talkable = true;
+            Assert.True(talkable, n.Id + " cannot be reached");
+        }
+    }
+
+    static HashSet<int> ReachAvoiding(IGameMap map, int sx, int sy, HashSet<int> closed)
+    {
+        var seen = new HashSet<int>();
+        var open = new Stack<int>();
+        open.Push(sy * map.Width + sx);
+        while (open.Count > 0)
+        {
+            int i = open.Pop();
+            int x = i % map.Width, y = i / map.Width;
+            if (x < 0 || y < 0 || x >= map.Width || y >= map.Height || map.IsSolidTile(x, y) || closed.Contains(i) || !seen.Add(i)) continue;
+            open.Push(i + 1); open.Push(i - 1); open.Push(i + map.Width); open.Push(i - map.Width);
+        }
+        return seen;
     }
 
     internal static List<Match> CampRects()
@@ -195,15 +243,16 @@ public class TaurusMapTests
         HashSet<int> reach = Reach(Meadows, s.x, s.y);
         List<Match> camps = CampRects();
         // C01 is nearer the gate than C02 (Slimes only here; the level steps up in later camps)
-        Assert.True(int.Parse(camps[0].Groups[4].Value) > int.Parse(camps[1].Groups[4].Value));
-        Assert.True(reach.Contains(40 * Meadows.Width + 50)); // the road reaches the north end of Z1
-        Assert.False(Meadows.IsSolidTile(48, 20)); // phase 05: the road goes on north of the bridge
+        double Mid(Match c, int gx, int gy) { return Dist(int.Parse(c.Groups[3].Value) + int.Parse(c.Groups[5].Value) / 2, int.Parse(c.Groups[4].Value) + int.Parse(c.Groups[6].Value) / 2, gx, gy); }
+        Assert.True(Mid(camps[0], s.x, s.y) < Mid(camps[1], s.x, s.y)); // V3.1: by distance (C01 east of the gate road, C02 west of it)
+        Assert.Contains(42 * Meadows.Width + 47, reach); // V3.1: the road reaches the south end of the bridge B1
+        Assert.False(Meadows.IsSolidTile(48, 24)); // phase 05: the road goes on north of the bridge
     }
 
     [Fact]
     public void GroundChunksMinimapAndBorderExistForBothMaps()
     {
-        // phase 04 art: Tools/build-tau-25d-ground.py writes <ground>-r{r}c{c}.png at 64 px per tile (also village V2 100x100), the border tile and the minimap (place-tau-25d-props.py --minimap)
+        // phase 04 art: Tools/build-tau-25d-ground.py writes <ground>-r{r}c{c}.png at 64 px per tile (also village V6 116x66), the border tile and the minimap (place-tau-25d-props.py --minimap)
         foreach (IGameMap m in new[] { Village, Meadows })
         {
             const int tilePx = 64;

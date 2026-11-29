@@ -7,7 +7,7 @@ namespace ZenoniaProto
 {
     /// <summary>
     /// Capture flags of the duel with Card Master Orin and the first-PvP question (docs/reference/card-gem-ui/card-tutorial-shots, docs/reference/world-design/greybox-shots/phase03-*). Offline, in Willowbrook next to Orin
-    /// (--map tauWillowbrookVillage --tp 36,19), after Rowan's trial (the quest chain of Taurus V4 is walked through the real QuestLog / PlayerState calls):
+    /// (--map tauWillowbrookVillage --tp 26,32), after Rowan's trial (the quest chain of Taurus V4 is walked through the real QuestLog / PlayerState calls):
     ///   --quest-state deck-offer|deck-active|deck-ready|available|active|ready|done   deck-*: Orin's First Deck; the rest: "The First Card Duel" (available = deck quest done and paid, ready = duel won, done = reward picked)
     ///   --quest-offer / --quest-offer-deck           the quest window of the duel / first-deck offer;   --reward-pick   the "Choose Your Reward Card" screen
     ///   --taurus-cards N                             owns the first N Taurus cards (Album shot);   --orin-ask duel|practice   Orin's question boxes

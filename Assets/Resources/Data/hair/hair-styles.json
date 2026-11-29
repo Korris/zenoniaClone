@@ -1,0 +1,152 @@
+{
+ "note": "Gender hair sets (Tools/build-gender-hair.py, Tools/gender_hair_styles.py). classGender: class -> hair gender; per gender the style list (style = index = H order, name = display name). Cells: 8 grey cells (HeroRecolor Ramp5) on the head anchor, never scaled (w = refW); backSheet = HairBack drawn behind the body.",
+ "classGender": {
+  "warrior": "male",
+  "archer": "male",
+  "mechanic": "male",
+  "fighter": "male",
+  "wizard": "female",
+  "assassin": "female",
+  "cleric": "female"
+ },
+ "male": [
+  {
+   "style": 0,
+   "slug": "spiky-tousled",
+   "name": "Spiky Tousled",
+   "sheet": "Sprites/hair/male/spiky-tousled/front",
+   "cellW": 320,
+   "cellH": 300,
+   "ax": 160,
+   "ay": 170,
+   "refW": 100.0
+  },
+  {
+   "style": 1,
+   "slug": "side-swept",
+   "name": "Side Swept",
+   "sheet": "Sprites/hair/male/side-swept/front",
+   "cellW": 320,
+   "cellH": 300,
+   "ax": 160,
+   "ay": 170,
+   "refW": 100.0
+  },
+  {
+   "style": 2,
+   "slug": "curtain",
+   "name": "Curtain",
+   "sheet": "Sprites/hair/male/curtain/front",
+   "cellW": 320,
+   "cellH": 300,
+   "ax": 160,
+   "ay": 170,
+   "refW": 100.0
+  },
+  {
+   "style": 3,
+   "slug": "soft-crop",
+   "name": "Soft Crop",
+   "sheet": "Sprites/hair/male/soft-crop/front",
+   "cellW": 320,
+   "cellH": 300,
+   "ax": 160,
+   "ay": 170,
+   "refW": 100.0
+  },
+  {
+   "style": 4,
+   "slug": "undercut",
+   "name": "Undercut",
+   "sheet": "Sprites/hair/male/undercut/front",
+   "cellW": 320,
+   "cellH": 300,
+   "ax": 160,
+   "ay": 170,
+   "refW": 100.0
+  },
+  {
+   "style": 5,
+   "slug": "low-ponytail",
+   "name": "Low Ponytail",
+   "sheet": "Sprites/hair/male/low-ponytail/front",
+   "cellW": 320,
+   "cellH": 390,
+   "ax": 160,
+   "ay": 170,
+   "refW": 100.0,
+   "backSheet": "Sprites/hair/male/low-ponytail/back"
+  }
+ ],
+ "female": [
+  {
+   "style": 0,
+   "slug": "soft-bob",
+   "name": "Soft Bob",
+   "sheet": "Sprites/hair/female/soft-bob/front",
+   "cellW": 320,
+   "cellH": 300,
+   "ax": 160,
+   "ay": 170,
+   "refW": 100.0
+  },
+  {
+   "style": 1,
+   "slug": "high-ponytail",
+   "name": "High Ponytail",
+   "sheet": "Sprites/hair/female/high-ponytail/front",
+   "cellW": 320,
+   "cellH": 390,
+   "ax": 160,
+   "ay": 170,
+   "refW": 100.0,
+   "backSheet": "Sprites/hair/female/high-ponytail/back"
+  },
+  {
+   "style": 2,
+   "slug": "twin-tails",
+   "name": "Twin Tails",
+   "sheet": "Sprites/hair/female/twin-tails/front",
+   "cellW": 320,
+   "cellH": 390,
+   "ax": 160,
+   "ay": 170,
+   "refW": 100.0,
+   "backSheet": "Sprites/hair/female/twin-tails/back"
+  },
+  {
+   "style": 3,
+   "slug": "long-waves",
+   "name": "Long Waves",
+   "sheet": "Sprites/hair/female/long-waves/front",
+   "cellW": 320,
+   "cellH": 390,
+   "ax": 160,
+   "ay": 170,
+   "refW": 100.0,
+   "backSheet": "Sprites/hair/female/long-waves/back"
+  },
+  {
+   "style": 4,
+   "slug": "pixie-cut",
+   "name": "Pixie Cut",
+   "sheet": "Sprites/hair/female/pixie-cut/front",
+   "cellW": 320,
+   "cellH": 300,
+   "ax": 160,
+   "ay": 170,
+   "refW": 100.0
+  },
+  {
+   "style": 5,
+   "slug": "side-braid",
+   "name": "Side Braid",
+   "sheet": "Sprites/hair/female/side-braid/front",
+   "cellW": 320,
+   "cellH": 390,
+   "ax": 160,
+   "ay": 170,
+   "refW": 100.0
+  }
+ ]
+}

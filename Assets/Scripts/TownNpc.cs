@@ -5,7 +5,7 @@ using ZenoniaProto.Rpg;
 namespace ZenoniaProto
 {
     /// <summary>
-    /// A villager standing on a tile of the current map: the web's HD idle sheet (192 px frames at 8 px per unit = hero height, 4 idle frames per
+    /// A villager standing on a tile of the current map: the web's HD idle sheet (192 px frames at 8 px per unit; Taurus V5 256 px frames, 4 idle frames per
     /// facing row down / left / right) with a ground shadow. View-only client code, also online: no server state. InRange tells WindowsHost when "Talk" / E works for the
     /// nearest one; Talk() opens the idle chatter (NpcDialogueBox, the villager's face as portrait), or the quest dialogue for a quest giver (ElderNpc, online too: the zone server owns the quest state).
     /// </summary>
@@ -47,7 +47,8 @@ namespace ZenoniaProto
             shadow.color = new Color(0f, 0f, 0f, 0.45f);
             shadow.sortingOrder = order;
             GroundShadowBlobs.Attach(shadow, ShadowKind.Npc, null, 0.45f);
-            Sprite[][] sheet = SpriteSheet.Grid("Sprites/village/npcs/" + def.Art, GameConfig.FramePx, GameConfig.FramePx, GameConfig.FramePpu, new Vector2(0.5f, 0f));
+            // 4 frames x 3 facings, cell = texture / grid at 8 px per unit: old sheets 192 px cells (~20 units tall), Taurus V5 256 px cells (27 units, hero's height on screen)
+            Sprite[][] sheet = SpriteSheet.GridByCount("Sprites/village/npcs/" + def.Art, 4, 3, GameConfig.FramePpu, new Vector2(0.5f, 0f));
             if (sheet != null && sheet.Length > 0)
             {
                 idle = sheet[Mathf.Min(def.Facing, sheet.Length - 1)];
@@ -98,7 +99,7 @@ namespace ZenoniaProto
         }
 
         /// <summary>The 152 px face of a villager (cached; null when the file is missing).</summary>
-        static Sprite Portrait(string art)
+        internal static Sprite Portrait(string art)
         {
             Sprite s;
             if (Portraits.TryGetValue(art, out s) && s != null) return s;

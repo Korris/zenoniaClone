@@ -11,6 +11,23 @@ namespace ZenoniaProto
     {
         const string RootName = "ZenoniaProto";
 
+        /// <summary>
+        /// TEST (28/11): dev-start.json "startMap" acts as `--map &lt;id&gt;` for an offline normal start when the command line names no map.
+        /// A map that only exists with the pre-Taurus maps (Frost Hollow) also turns them on, as `--legacy-maps` would.
+        /// </summary>
+        static string[] WithDevStartMap(string[] cmd, bool captureRun)
+        {
+            string map = DevStartConfig.StartMap();
+            if (map == null || captureRun || !NetMode.IsOffline || Array.IndexOf(cmd, "--map") >= 0) return cmd;
+            if (MapRegistry.FindLaunch(map) == null) ZenoniaProto.Rpg.WorldFlags.LegacyEnabled = true;
+            if (MapRegistry.FindLaunch(map) == null) { Debug.LogWarning("[ZenoniaProto] dev-start startMap '" + map + "' is not a map"); return cmd; }
+            var withMap = new string[cmd.Length + 2];
+            cmd.CopyTo(withMap, 0);
+            withMap[cmd.Length] = "--map";
+            withMap[cmd.Length + 1] = map;
+            return withMap;
+        }
+
         [RuntimeInitializeOnLoadMethod(RuntimeInitializeLoadType.AfterSceneLoad)]
         static void Start()
         {
@@ -22,6 +39,7 @@ namespace ZenoniaProto
             ZenoniaProto.Rpg.SaveStore.FrostHollowRows = FrostHollowLayout.RowCount; // old Frost Hollow saves shift when the map has grown
             bool captureRun = DebugCapture.Requested(cmd);
             if (captureRun) ZenoniaProto.Rpg.WorldFlags.LegacyEnabled = true; // the debug captures and bots were written for the pre-Taurus maps (Frost Hollow's tiles)
+            cmd = WithDevStartMap(cmd, captureRun);
             MapRegistry.ParseLaunch(cmd, captureRun); // --map <id>; offline normal start = MapRegistry.StartMapId (Taurus), --legacy-maps brings the old maps back
             bool headless = NetMode.IsHeadless;
             bool paced = headless || (Application.isBatchMode && !NetMode.IsOffline); // dedicated server and unattended bot clients run at 30 fps, no vsync

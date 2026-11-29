@@ -1,0 +1,400 @@
+{
+ "source": "Assets/ArtLibrary/ui/char-create/src/char-create-kit-chatgpt-1.png",
+ "key": "#FF00FF",
+ "key_mode": "edge",
+ "out": "Assets/Resources/Sprites/ui/char-create/",
+ "borders_file": "Tools/ui-ro-soft-sheets/char-create-borders.json",
+ "contact_dir": "docs/reference/ui/character-creation-appearance/art-contact",
+ "ui_meta": true,
+ "box_hides_blobs": true,
+ "rim_from_body": 2,
+ "flatten_edges": 6,
+ "rows": [
+  [
+   {
+    "name": "panel-tall",
+    "box": [
+     33,
+     32,
+     349,
+     475
+    ],
+    "border": [
+     64,
+     64,
+     64,
+     64
+    ]
+   }
+  ],
+  [
+   {
+    "name": "panel-wide",
+    "box": [
+     373,
+     28,
+     1241,
+     325
+    ],
+    "border": [
+     90,
+     80,
+     90,
+     80
+    ]
+   }
+  ],
+  [
+   {
+    "name": "tray",
+    "box": [
+     1262,
+     76,
+     1740,
+     294
+    ],
+    "border": [
+     30,
+     30,
+     30,
+     30
+    ]
+   }
+  ],
+  [
+   {
+    "name": "card",
+    "box": [
+     404,
+     346,
+     546,
+     480
+    ],
+    "border": [
+     26,
+     26,
+     26,
+     26
+    ]
+   }
+  ],
+  [
+   {
+    "name": "card-selected",
+    "box": [
+     630,
+     343,
+     787,
+     483
+    ],
+    "border": [
+     30,
+     30,
+     30,
+     30
+    ]
+   }
+  ],
+  [
+   {
+    "name": "check",
+    "box": [
+     871,
+     366,
+     970,
+     464
+    ]
+   }
+  ],
+  [
+   {
+    "name": "divider",
+    "box": [
+     1060,
+     389,
+     1676,
+     435
+    ],
+    "border": [
+     40,
+     0,
+     40,
+     0
+    ]
+   }
+  ],
+  [
+   {
+    "name": "step",
+    "box": [
+     65,
+     499,
+     503,
+     593
+    ],
+    "border": [
+     46,
+     10,
+     46,
+     10
+    ]
+   }
+  ],
+  [
+   {
+    "name": "step-active",
+    "box": [
+     532,
+     499,
+     970,
+     593
+    ],
+    "border": [
+     46,
+     10,
+     46,
+     10
+    ]
+   }
+  ],
+  [
+   {
+    "name": "step-chevron",
+    "box": [
+     1032,
+     507,
+     1083,
+     578
+    ]
+   }
+  ],
+  [
+   {
+    "name": "icon-step-class",
+    "box": [
+     1167,
+     497,
+     1267,
+     592
+    ]
+   }
+  ],
+  [
+   {
+    "name": "icon-step-face",
+    "box": [
+     1349,
+     495,
+     1447,
+     593
+    ]
+   }
+  ],
+  [
+   {
+    "name": "icon-step-name",
+    "box": [
+     1528,
+     495,
+     1629,
+     593
+    ]
+   }
+  ],
+  [
+   {
+    "name": "btn-arrow",
+    "box": [
+     39,
+     614,
+     150,
+     725
+    ]
+   }
+  ],
+  [
+   {
+    "name": "btn-blue",
+    "box": [
+     174,
+     620,
+     520,
+     727
+    ],
+    "border": [
+     44,
+     30,
+     44,
+     30
+    ]
+   }
+  ],
+  [
+   {
+    "name": "btn-gold",
+    "box": [
+     544,
+     619,
+     890,
+     727
+    ],
+    "border": [
+     44,
+     30,
+     44,
+     30
+    ]
+   }
+  ],
+  [
+   {
+    "name": "btn-teal",
+    "box": [
+     915,
+     619,
+     1261,
+     727
+    ],
+    "border": [
+     44,
+     30,
+     44,
+     30
+    ]
+   }
+  ],
+  [
+   {
+    "name": "icon-dice",
+    "box": [
+     1292,
+     626,
+     1382,
+     721
+    ]
+   }
+  ],
+  [
+   {
+    "name": "icon-back",
+    "box": [
+     1422,
+     642,
+     1504,
+     709
+    ]
+   }
+  ],
+  [
+   {
+    "name": "icon-next",
+    "box": [
+     1551,
+     636,
+     1606,
+     713
+    ]
+   }
+  ],
+  [
+   {
+    "name": "icon-check",
+    "box": [
+     1651,
+     634,
+     1744,
+     710
+    ]
+   }
+  ],
+  [
+   {
+    "name": "name-field",
+    "box": [
+     29,
+     763,
+     545,
+     850
+    ],
+    "border": [
+     40,
+     0,
+     40,
+     0
+    ]
+   }
+  ],
+  [
+   {
+    "name": "btn-clear",
+    "box": [
+     560,
+     761,
+     651,
+     852
+    ]
+   }
+  ],
+  [
+   {
+    "name": "btn-dice",
+    "box": [
+     674,
+     747,
+     799,
+     865
+    ]
+   }
+  ],
+  [
+   {
+    "name": "icon-info",
+    "box": [
+     826,
+     764,
+     912,
+     850
+    ]
+   }
+  ],
+  [
+   {
+    "name": "error-strip",
+    "box": [
+     936,
+     771,
+     1333,
+     840
+    ],
+    "border": [
+     30,
+     0,
+     30,
+     0
+    ]
+   }
+  ],
+  [
+   {
+    "name": "icon-error",
+    "box": [
+     1348,
+     766,
+     1431,
+     848
+    ]
+   }
+  ],
+  [
+   {
+    "name": "emblem-quill",
+    "box": [
+     1473,
+     749,
+     1732,
+     852
+    ]
+   }
+  ]
+ ]
+}

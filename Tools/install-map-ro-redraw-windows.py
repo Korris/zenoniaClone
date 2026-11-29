@@ -37,8 +37,14 @@ MAPS = {
     "emberfen-marsh":      ((36, 24), (1, 1), V + "emberfen-marsh-ground.png", FULL36),
     "frostfang-den":       ((36, 24), (1, 1), V + "frostfang-den-ground.png", FULL36),
     "thornheart-chamber":  ((24, 16), (1, 1), V + "thornheart-chamber-ground.png", [(0, 0, 24, 16)]),
+    # Clover Meadows V5 painted ground (27/11/2026, Tools/clover-painted-ground.py): 3 x 3 windows of 36 x 24 tiles, 6-tile overlaps
+    "clover-meadows":      ((96, 64), (4, 4), V + "tau-clover-meadows-ground-r{r}c{c}.png",
+                            [(x, y, 36, 24) for y in (0, 20, 40) for x in (0, 30, 60)]),
 }
 LAYOUT_SIZE = (1536, 1024)
+NARROW_SEAM = {"clover-meadows": 0.35}
+FLOW_CAP = {"clover-meadows": 0.0}   # 90 px smeared cliffs / paths into swirls; the rows are fitted to the painting instead   # Clover V5: ChatGPT drew streams / cliffs up to ~2 tiles off: let the smooth flow pull them onto the rows
+CUR_KEY = [None]   # share of the overlap the cross-fade uses
 MAX_FLOW = 24.0     # px at layout size; more than that = ChatGPT moved something, redraw instead
 
 
@@ -108,12 +114,25 @@ def align(red, lay):
                                     (cv2.TERM_CRITERIA_EPS | cv2.TERM_CRITERIA_COUNT, 200, 1e-5), None, 5)
     except cv2.error:
         M = np.eye(2, 3, dtype=np.float32)
+    # Clover V5 (27/11/2026): on plain meadow windows ECC can lock onto nothing and return a wild fit (y scale 1.5, shear 0.25):
+    # accept the affine only when it stays a small correction, else keep the painting as drawn (identity)
+    if abs(M[0, 0] - 1) > 0.08 or abs(M[1, 1] - 1) > 0.08 or abs(M[0, 1]) > 0.06 or abs(M[1, 0]) > 0.06 or abs(M[0, 2]) > 60 or abs(M[1, 2]) > 60:
+        print("  affine rejected (too large):", np.round(M, 3).tolist())
+        M = np.eye(2, 3, dtype=np.float32)
+        try:   # fall back to a pure shift (ChatGPT often draws a whole window 1-2 tiles off)
+            _, M = cv2.findTransformECC(A.astype(np.float32), B.astype(np.float32), M, cv2.MOTION_TRANSLATION,
+                                        (cv2.TERM_CRITERIA_EPS | cv2.TERM_CRITERIA_COUNT, 200, 1e-5), None, 5)
+            if abs(M[0, 2]) > 140 or abs(M[1, 2]) > 140: M = np.eye(2, 3, dtype=np.float32)
+        except cv2.error:
+            M = np.eye(2, 3, dtype=np.float32)
+        print("  shift used:", np.round(M[:, 2], 1).tolist())
     h, w = A.shape
     red1 = cv2.warpAffine(red, M, (w, h), flags=cv2.INTER_LINEAR | cv2.WARP_INVERSE_MAP, borderMode=cv2.BORDER_REFLECT)
     dis = cv2.DISOpticalFlow_create(cv2.DISOPTICAL_FLOW_PRESET_MEDIUM)
     f = dis.calc(A, g(red1), None)
     for k in range(2): f[..., k] = gaussian_filter(f[..., k], 28)
-    mag = np.sqrt((f ** 2).sum(-1)); f *= np.minimum(1, MAX_FLOW / np.maximum(mag, 1e-3))[..., None]
+    mf = FLOW_CAP.get(CUR_KEY[0], MAX_FLOW)
+    mag = np.sqrt((f ** 2).sum(-1)); f *= np.minimum(1, mf / np.maximum(mag, 1e-3))[..., None]
     xs, ys = np.meshgrid(np.arange(w, dtype=np.float32), np.arange(h, dtype=np.float32))
     out = cv2.remap(red1, xs + f[..., 0], ys + f[..., 1], cv2.INTER_LINEAR, borderMode=cv2.BORDER_REFLECT)
     return out, float(np.sqrt((f ** 2).sum(-1)).mean()), M
@@ -138,6 +157,7 @@ def ramp(n, lo_fade, hi_fade):
 
 
 def install(key):
+    CUR_KEY[0] = key
     tw, th, _, _, _, wins = cfg(key)
     W, H = tw * T, th * T
     acc = np.zeros((H, W, 3), np.float32); wsum = np.zeros((H, W), np.float32)
@@ -147,6 +167,7 @@ def install(key):
         if not p: raise SystemExit("missing redraw for window %d" % i)
         print("window", i, os.path.basename(p))
         im = np.asarray(load_aligned(key, i).resize((w * T, h * T), Image.LANCZOS)).astype(np.float32)
+        if key in NARROW_SEAM: im = class_match(key, i, im, wins)
         X0, Y0 = x0 * T, y0 * T
         # fade only on sides that overlap another window: width = the overlap with that neighbour
         def ov(side):
@@ -161,19 +182,94 @@ def install(key):
                 if side == "b" and b < y0 + h < b + d: best = max(best, y0 + h - b)
             return best * T
         wx = ramp(w * T, ov("l"), ov("r")); wy = ramp(h * T, ov("t"), ov("b"))
+        if key in NARROW_SEAM:   # Clover V5: fade only over a ~2-tile band in the middle of each overlap (a 6-tile cross-fade ghosted mismatched cliffs / stairs)
+            band = NARROW_SEAM[key]
+            wx = np.clip((wx - 0.5) / band + 0.5, 0, 1); wy = np.clip((wy - 0.5) / band + 0.5, 0, 1)
         wgt = (wy[:, None] * wx[None, :]); wgt = wgt * wgt * (3 - 2 * wgt)
         sl = (slice(Y0, Y0 + h * T), slice(X0, X0 + w * T))
         placed = wsum[sl] > 0.05
         if placed.sum() > 1000:     # colour-match to what earlier windows already put there
             cur = acc[sl][placed] / wsum[sl][placed][:, None]; new = im[placed]
-            im = (im - new.mean(0)) / (new.std(0) + 1e-3) * cur.std(0) + cur.mean(0)
+            if key in NARROW_SEAM:   # tone handled below (global gain + seam smoothing): the std match turned plain-meadow windows pink
+                pass
+            else:
+                im = (im - new.mean(0)) / (new.std(0) + 1e-3) * cur.std(0) + cur.mean(0)
         acc[sl] += im * wgt[..., None]; wsum[sl] += wgt
     hole = wsum < 1e-4
     out = np.where(hole[..., None], base, acc / np.maximum(wsum, 1e-4)[..., None])
+    if key in NARROW_SEAM: out = smooth_seams(out, wins)
     write_ground(key, Image.fromarray(np.clip(out, 0, 255).astype(np.uint8)))
 
 
+REF_MEAN = {}
+CLASS_STATS = {}
+
+
+def class_masks(key, x0, y0, w, h):
+    """Soft per-class pixel masks of a window from the map rows: water (w / B), grass (g h m b e n), stone terraces (r), road (d)."""
+    import cv2
+    cs = open(os.path.join(ROOT, "Assets", "Scripts", "Maps", CS[key]), encoding="utf-8").read()
+    i = cs.index("string[] Rows"); rows = re.findall(r'"([^"]+)"', cs[i:cs.index("};", i)])
+    out = {}
+    for name, chars in (("water", "w"), ("grass", "ghmben"), ("stone", "r"), ("road", "d")):
+        m = np.array([[1.0 if rows[y][x] in chars else 0.0 for x in range(x0, x0 + w)] for y in range(y0, y0 + h)], np.float32)
+        out[name] = cv2.erode(cv2.resize(m, (w * T, h * T), interpolation=cv2.INTER_NEAREST), np.ones((T // 2, T // 2), np.uint8))
+    return out
+
+
+def class_match(key, i, im, wins):
+    """Clover V5 seams: the same material looked different window to window (water cyan / blue / pale, grass yellow / green). Per material class,
+    per channel, the window's mean / std is mapped to the median over all windows; the transforms are blended with soft class masks."""
+    import cv2
+    if key not in CLASS_STATS:
+        st = []
+        for j, (x0, y0, w, h) in enumerate(wins):
+            img = np.asarray(load_aligned(key, j).resize((w * T, h * T), Image.LANCZOS)).astype(np.float32)
+            ms = class_masks(key, x0, y0, w, h)
+            st.append({c: (img[m > 0.5].mean(0), img[m > 0.5].std(0)) if (m > 0.5).sum() > 2000 else None for c, m in ms.items()})
+        tgt = {}
+        for c in ("water", "grass", "stone", "road"):
+            v = [x[c] for x in st if x[c] is not None]
+            if v: tgt[c] = (np.median([a for a, b in v], 0), np.median([b for a, b in v], 0))
+        CLASS_STATS[key] = (st, tgt)
+    st, tgt = CLASS_STATS[key]
+    x0, y0, w, h = wins[i]
+    ms = class_masks(key, x0, y0, w, h)
+    acc = np.zeros_like(im); wsum = np.zeros(im.shape[:2], np.float32)
+    for c, m in ms.items():
+        if st[i][c] is None or c not in tgt: continue
+        (mu, sd), (tm, ts) = st[i][c], tgt[c]
+        k = np.clip(ts / (sd + 1e-3), 0.8, 1.25)
+        mapped = (im - mu) * k + tm
+        sm = cv2.GaussianBlur(m, (0, 0), 0.6 * T)
+        acc += mapped * sm[..., None]; wsum += sm
+    rest = np.clip(1 - wsum, 0, 1)
+    g = st[i].get("grass"); gt = tgt.get("grass")
+    other = im + (gt[0] - g[0]) * 0.7 if g is not None and gt is not None else im   # cliffs / unknown: follow the grass shift
+    return (acc + other * rest[..., None]) / (wsum + rest + 1e-6)[..., None]
+
+
+def smooth_seams(out, wins):
+    """Clover V5: remaining tone steps along window seams. Low-frequency part only: near every seam (centre line of each overlap, +-4 tiles)
+    the 1.5-tile blur of the image is replaced by its 6-tile blur, detail (image - 1.5-tile blur) is kept, so lines and texture stay sharp."""
+    import cv2
+    H, W = out.shape[:2]
+    m = np.zeros((H, W), np.float32)
+    xs = sorted(set(x for x, _, _, _ in wins)); ys = sorted(set(y for _, y, _, _ in wins))
+    for a, b in zip(xs, xs[1:]):
+        c = (b + (xs[0] + wins[0][2]) - xs[0] + a) / 2.0 if False else (b + a + wins[0][2]) / 2.0   # centre of the overlap [b, a + w]
+        m[:, int((c - 0.5) * T):int((c + 0.5) * T)] = 1
+    for a, b in zip(ys, ys[1:]):
+        c = (b + a + wins[0][3]) / 2.0
+        m[int((c - 0.5) * T):int((c + 0.5) * T), :] = 1
+    m = np.clip(cv2.GaussianBlur(m, (0, 0), 3.0 * T) * 2.6, 0, 1)
+    low = cv2.GaussianBlur(out, (0, 0), 2.5 * T)
+    wide = cv2.GaussianBlur(out, (0, 0), 10 * T)
+    return out - low + low * (1 - m[..., None]) + wide * m[..., None]
+
+
 def check(key):
+    CUR_KEY[0] = key
     os.makedirs(REF, exist_ok=True); d = src_dir(key)
     for i in range(len(cfg(key)[5])):
         p = redraw_path(key, i)
@@ -195,7 +291,7 @@ def sheet(key):
 CS = {"willowbrook-meadows": "WillowbrookMeadowsMap.cs", "frost-hollow": "FrostHollowLayout.cs", "sunbreak-foothills": "SunbreakFoothillsMap.cs",
       "scorpion-gorge": "ScorpionGorgeMap.cs", "thatch-village": "ThatchVillageMap.cs", "bramblewood-forest": "BramblewoodForestMap.cs",
       "rootburrow": "RootburrowMap.cs", "sunspire-oasis": "SunspireOasisMap.cs", "amber-dunes": "AmberDunesMap.cs", "emberfen-marsh": "EmberfenMarshMap.cs",
-      "frostfang-den": "FrostfangDenMap.cs", "thornheart-chamber": "ThornheartChamberMap.cs"}
+      "frostfang-den": "FrostfangDenMap.cs", "thornheart-chamber": "ThornheartChamberMap.cs", "clover-meadows": "TauCloverMeadowsMap.cs"}
 
 
 def solids(key):

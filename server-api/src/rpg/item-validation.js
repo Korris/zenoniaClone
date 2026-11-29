@@ -78,6 +78,8 @@ export const stateSchema = z
       hairColorIndex: z.number().int().min(-1).max(APPEARANCE_HAIR_COLORS - 1).default(-1),
       outfitColorIndex: z.number().int().min(-1).max(APPEARANCE_OUTFIT_COLORS - 1).default(-1),
       equippedHeadgearId: z.number().int().min(0).max(HEADGEAR_COUNT).default(0), // HeadgearCatalog id of the worn hat; the C# side rebuilds it from the headgear slot on load
+      faceStyle: z.number().int().min(0).max(255).default(0),       // 29/11: face set of a class with face layers (CharacterAppearanceData.MaxFaceStyle)
+      eyeColorIndex: z.number().int().min(-1).max(254).default(-1), // 29/11: class.json eyeRamps index, -1 = the face's own iris colour
     }).optional(),
     // Monster cards (SaveData.cards ... cardRank, CardCollection). Absent in old saves = nothing owned. Listed so the strip keeps them: without them every relog loses the collection.
     cards: z.array(z.object({ id: cardId, n: z.number().int().min(1).max(CARD_MAX_STACK), locked: z.number().int().min(0).max(1).default(0) })).max(CARD_COUNT).default([]),

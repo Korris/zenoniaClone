@@ -12,6 +12,7 @@ namespace ZenoniaProto
     {
         public const string AmberDunesId = "amberDunes", FrostfangDenId = "frostfangDen", EmberfenMarshId = "emberfenMarsh", SunkenReliquaryId = "sunkenReliquary", WillowbrookMeadowsId = "willowbrookMeadows";
         public const string TauWillowbrookVillageId = "tauWillowbrookVillage", TauCloverMeadowsId = "tauCloverMeadows", TauAncientRootShrineId = "tauAncientRootShrine";
+        public const string AurelithCapitalId = "aurelithCapital"; // the capital: a safe town, no monsters, no boss
         public const string BramblewoodForestId = "bramblewoodForest", RootburrowId = "rootburrow", Rootburrow2Id = "rootburrow2", Rootburrow3Id = "rootburrow3", ThornheartChamberId = "thornheartChamber";
         static readonly Vector2Int BramblewoodForestBossTile = new Vector2Int(24, 18), ThornheartChamberBossTile = new Vector2Int(12, 5), RootburrowBossTile = new Vector2Int(38, 21);
         const float EntranceClearance = 80f; // units; just over the default aggro range, so nothing wakes up as the hero walks in
@@ -224,19 +225,19 @@ namespace ZenoniaProto
         /// </summary>
         public static readonly FrostHollowMap.Zone[] TauCloverMeadows =
         {
-            new FrostHollowMap.Zone("tauCloverSlime", 9, 37, 44, 11, 8, 12000f, true),  // C01
-            new FrostHollowMap.Zone("tauCloverSlime", 7, 59, 40, 12, 8, 12000f),        // C02
-            new FrostHollowMap.Zone("tauHornRabbit", 8, 58, 28, 12, 7, 16000f),         // C03 Rabbit Hills
-            new FrostHollowMap.Zone("tauReedFrog", 4, 29, 28, 12, 5, 18000f),           // C04 Brookside (frogs + slimes share the rect)
-            new FrostHollowMap.Zone("tauCloverSlime", 2, 29, 28, 12, 5, 18000f),
-            new FrostHollowMap.Zone("tauMossMushroom", 8, 55, 19, 12, 5, 20000f),       // C05 Mushroom Grove
-            new FrostHollowMap.Zone("tauBrambleBoar", 8, 14, 18, 12, 6, 24000f),        // C06 Bramble Thicket A
-            new FrostHollowMap.Zone("tauBrambleBoar", 3, 18, 5, 8, 5, 25000f),          // C07 Bramble Thicket B
-            new FrostHollowMap.Zone("tauLeafMantis", 3, 18, 5, 8, 5, 25000f),
-            new FrostHollowMap.Zone("tauLeafMantis", 3, 30, 5, 8, 5, 26000f),           // C08 Elderwood Edge
-            new FrostHollowMap.Zone("tauRootling", 3, 30, 5, 8, 5, 26000f),
-            new FrostHollowMap.Zone("tauThornSprite", 5, 42, 2, 8, 4, 28000f),          // C09 Ancient Roots A
-            new FrostHollowMap.Zone("tauAncientBarkling", 5, 64, 2, 9, 4, 30000f),      // C10 Ancient Roots B
+            new FrostHollowMap.Zone("tauCloverSlime", 9, 52, 49, 7, 5, 12000f, true),  // C01
+            new FrostHollowMap.Zone("tauCloverSlime", 7, 32, 53, 7, 5, 12000f),        // C02
+            new FrostHollowMap.Zone("tauHornRabbit", 8, 13, 43, 8, 6, 16000f),         // C03 Rabbit Hills
+            new FrostHollowMap.Zone("tauReedFrog", 4, 72, 43, 7, 6, 18000f),           // C04 Brookside (frogs + slimes share the rect)
+            new FrostHollowMap.Zone("tauCloverSlime", 2, 72, 43, 7, 6, 18000f),
+            new FrostHollowMap.Zone("tauMossMushroom", 8, 22, 29, 7, 4, 20000f),       // C05 Mushroom Grove
+            new FrostHollowMap.Zone("tauBrambleBoar", 8, 7, 19, 7, 5, 24000f),        // C06 Bramble Thicket A
+            new FrostHollowMap.Zone("tauBrambleBoar", 3, 73, 29, 7, 5, 25000f),          // C07 Bramble Thicket B
+            new FrostHollowMap.Zone("tauLeafMantis", 3, 73, 29, 7, 5, 25000f),
+            new FrostHollowMap.Zone("tauLeafMantis", 3, 34, 10, 6, 5, 26000f),           // C08 Elderwood Edge
+            new FrostHollowMap.Zone("tauRootling", 3, 34, 10, 6, 5, 26000f),
+            new FrostHollowMap.Zone("tauThornSprite", 5, 83, 3, 5, 5, 28000f),          // C09 Ancient Roots A
+            new FrostHollowMap.Zone("tauAncientBarkling", 5, 64, 5, 6, 6, 30000f),      // C10 Ancient Roots B
         };
 
         /// <summary>Brambleback Nest, the Matriarch's home: the middle of the 12 x 10 clearing in the north-west corner (Tools/build-tau-greybox-rows.py NEST).</summary>
@@ -265,6 +266,7 @@ namespace ZenoniaProto
             switch (mapId)
             {
                 case TauWillowbrookVillageId: return NoZones;
+                case AurelithCapitalId: return NoZones;
                 case TauCloverMeadowsId: return TauCloverMeadows;
                 case TauAncientRootShrineId: return TauAncientRootShrine;
                 case AmberDunesId: return AmberDunes;
@@ -291,6 +293,7 @@ namespace ZenoniaProto
             switch (mapId)
             {
                 case AmberDunesId: case EmberfenMarshId: case WillowbrookMeadowsId: case TauWillowbrookVillageId: return null;
+                case AurelithCapitalId: return null; // the capital: a safe town
                 case TauAncientRootShrineId: return MonsterDef.TauElderRootGuardian; // story boss, back after DungeonBossRespawnMs
                 case TauCloverMeadowsId: return MonsterDef.TauBramblebackMatriarch; // TAU-FB01, the field boss (30 min respawn: BossRespawnMs default)
                 case FrostfangDenId: return MonsterDef.GlacierWarden;

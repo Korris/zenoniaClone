@@ -1,0 +1,9 @@
+{
+ "note": "Warrior test skin 'pixel' (Tools/build-warrior-trickster-test-skins.py): idle only, 8 painted rows, sword + shield baked in, no hair layer; anims not listed draw the idle frame with the stand-in motion (HeroRenderer.Layered.cs).",
+ "body": "Data/classes/warrior/test-skins/pixel/body",
+ "fixedOutfit": true,
+ "hair": [],
+ "headgear": [],
+ "weapons": [],
+ "grips": []
+}

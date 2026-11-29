@@ -1,4 +1,5 @@
 using UnityEngine;
+using UnityEngine.Rendering;
 
 namespace ZenoniaProto
 {
@@ -8,7 +9,8 @@ namespace ZenoniaProto
     /// other script; setting it in OnPreCull is too late, Unity has picked the target by then) and put back to the screen right after (the blit
     /// camera's pre-cull, before IMGUI and end-of-frame captures), so every script that turns world points into screen points (click to move, IMGUI names, damage numbers, minimap) keeps
     /// seeing the full-size camera. The camera's image effects (bloom, 2.5D atmosphere) run at the small size too. A second camera, after it and
-    /// drawing nothing, copies the texture to the screen in its image pass (RenderScaleBlit) with Shaders/RenderScaleUpscale (bilinear + a light sharpen that grows as the scale
+    /// drawing nothing, copies the texture to the screen with a command buffer at its end (27/11: was an OnRenderImage pass, which made Unity
+    /// allocate and copy one more native-size frame; on a 3440x1440 iGPU that ate the gain of the smaller render) with Shaders/RenderScaleUpscale (bilinear + a light sharpen that grows as the scale
     /// drops); the overlay canvas and IMGUI come later at the native resolution. Scale 1 = the camera draws straight to the screen as before.
     /// Also runs dynamic resolution (RenderScaleDynamic) from the real frame time.
     /// </summary>
@@ -18,6 +20,7 @@ namespace ZenoniaProto
     {
         Camera cam, blitCam;
         RenderTexture rt;
+        CommandBuffer blitCb;
         Material mat;
         bool swapped;
         readonly RenderScaleDynamic dyn = new RenderScaleDynamic();
@@ -44,7 +47,8 @@ namespace ZenoniaProto
                 blitCam.orthographic = true;
                 blitCam.allowHDR = false; blitCam.allowMSAA = false; blitCam.useOcclusionCulling = false;
                 blitCam.enabled = false;
-                go.AddComponent<RenderScaleBlit>().Owner = this;
+                blitCb = new CommandBuffer { name = "RenderScaleUpscale" };
+                blitCam.AddCommandBuffer(CameraEvent.AfterEverything, blitCb);
             }
             Camera.onPreCull += AnyPreCull;
             dyn.Scale = RenderScale.Ceiling;
@@ -61,6 +65,7 @@ namespace ZenoniaProto
         void OnDestroy()
         {
             if (rt != null) { rt.Release(); Destroy(rt); }
+            if (blitCb != null) blitCb.Release();
             if (mat != null) Destroy(mat);
             if (blitCam != null) Destroy(blitCam.gameObject);
         }
@@ -86,17 +91,12 @@ namespace ZenoniaProto
                 if (rt != null) { rt.Release(); Destroy(rt); }
                 rt = new RenderTexture(w, h, 24, RenderTextureFormat.Default) { name = "RenderScale", antiAliasing = aa, filterMode = FilterMode.Bilinear, wrapMode = TextureWrapMode.Clamp, hideFlags = HideFlags.DontSave };
                 rt.Create();
+                blitCb.Clear();
+                blitCb.Blit(rt, BuiltinRenderTextureType.CameraTarget, mat); // the small frame, stretched and sharpened, onto the screen
             }
             mat.SetFloat("_Sharpen", Mathf.Clamp01((1f - RenderScale.Current) * 1.4f) * 0.45f); // 85 % -> 0.09, 70 % -> 0.19, 60 % -> 0.25
             cam.targetTexture = rt;
             swapped = true;
-        }
-
-        /// <summary>The blit camera's image pass: the small frame, stretched and sharpened, onto the screen.</summary>
-        internal void Upscale(RenderTexture dst)
-        {
-            if (rt == null) { Graphics.Blit(Texture2D.blackTexture, dst); return; }
-            Graphics.Blit(rt, dst, mat);
         }
 
         /// <summary>The blit camera is about to render: the gameplay camera is done (image effects included), so it goes back to the screen.</summary>

@@ -86,7 +86,7 @@ namespace ZenoniaProto
         void Fill(string npcId, string npcName, string line)
         {
             seller = npcId;
-            title.text = npcName + (PetConfig.SoldBy(npcId) ? "'s Shop" : "'s Potions");
+            title.text = GearShopWindow.GivenName(npcName) + (PetConfig.SoldBy(npcId) ? "'s Shop" : "'s Potions");
             greeting.text = line;
             int n = 0;
             for (int hpSide = 0; hpSide < 2; hpSide++)

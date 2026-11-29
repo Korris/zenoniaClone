@@ -8,7 +8,7 @@ beforeAll(async () => { c = await makeCtx(); u = await c.register('looker'); });
 afterAll(() => c.close());
 
 const create = (name, classId, appearance) => c.call('POST', '/characters', { token: u.accessToken, body: { name, classId, ...(appearance !== undefined ? { appearance } : {}) } });
-const stored = (style, hair, outfit) => ({ stored: true, hairStyle: style, hairColorIndex: hair, outfitColorIndex: outfit, equippedHeadgearId: 0 });
+const stored = (style, hair, outfit, face = 0, eye = -1) => ({ stored: true, hairStyle: style, hairColorIndex: hair, outfitColorIndex: outfit, equippedHeadgearId: 0, faceStyle: face, eyeColorIndex: eye });
 
 describe('create with appearance', () => {
   it('stores the picked look (bare head) in the state', async () => {
@@ -22,6 +22,14 @@ describe('create with appearance', () => {
     const r = await create('NoStyle', 'warrior', { hairColorIndex: 0, outfitColorIndex: 0 });
     expect(r.status).toBe(201);
     expect(r.body.character.state.appearance).toEqual(stored(0, 0, 0));
+  });
+
+  it('stores the picked face and eye colour (29/11 Paper Doll V3)', async () => {
+    const r = await create('FaceLook', 'warrior', { hairStyle: 1, hairColorIndex: 3, outfitColorIndex: 0, faceStyle: 4, eyeColorIndex: 6 });
+    expect(r.status).toBe(201);
+    expect(r.body.character.state.appearance).toEqual(stored(1, 3, 0, 4, 6));
+    const own = await create('FaceOwnEye', 'warrior', { hairColorIndex: 3, outfitColorIndex: 0, faceStyle: 2 });
+    expect(own.body.character.state.appearance).toEqual(stored(0, 3, 0, 2, -1));
   });
 
   it('shows the look in the character list and in GET', async () => {
@@ -40,13 +48,17 @@ describe('create with appearance', () => {
   });
 
   it.each([
-    ['hair colour past the palette', { hairColorIndex: 9, outfitColorIndex: 0 }],
+    ['hair colour past the palette', { hairColorIndex: 11, outfitColorIndex: 0 }],
     ['outfit colour past the palette', { hairColorIndex: 0, outfitColorIndex: 6 }],
     ['hair colour not chosen', { hairColorIndex: -1, outfitColorIndex: 0 }],
     ['outfit colour missing', { hairColorIndex: 1 }],
     ['negative style', { hairStyle: -1, hairColorIndex: 0, outfitColorIndex: 0 }],
     ['style above one byte', { hairStyle: 256, hairColorIndex: 0, outfitColorIndex: 0 }],
     ['fractional colour', { hairColorIndex: 1.5, outfitColorIndex: 0 }],
+    ['face above one byte', { hairColorIndex: 0, outfitColorIndex: 0, faceStyle: 256 }],
+    ['negative face', { hairColorIndex: 0, outfitColorIndex: 0, faceStyle: -1 }],
+    ['eye colour below -1', { hairColorIndex: 0, outfitColorIndex: 0, eyeColorIndex: -2 }],
+    ['eye colour 255 (the wire byte for own colour)', { hairColorIndex: 0, outfitColorIndex: 0, eyeColorIndex: 255 }],
     ['a hat at creation', { hairColorIndex: 0, outfitColorIndex: 0, equippedHeadgearId: 3 }],
     ['not an object', 'red'],
   ])('refuses %s (400, nothing created)', async (_n, bad) => {

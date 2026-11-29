@@ -28,7 +28,7 @@ namespace ZenoniaProto
         /// <summary>Client: another hero's replicated look (after its name is known, so the pick is the same everywhere).</summary>
         void ProxyAppearance(NetAppearance look)
         {
-            CharacterAppearanceData a = CharacterAppearanceData.FromWire(rpg != null ? rpg.ClassId : null, look.HairStyle, look.HairColor, look.OutfitColor, look.Headgear);
+            CharacterAppearanceData a = CharacterAppearanceData.FromWire(rpg != null ? rpg.ClassId : null, look.HairStyle, look.HairColor, look.OutfitColor, look.Headgear, look.FaceStyle, look.EyeColor);
             view.SetAppearance(a, LookSeed, false, true);
         }
 

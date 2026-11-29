@@ -25,17 +25,17 @@ namespace ZenoniaProto.Rpg
             ReadyLines = new[]
             {
                 "Well done! You have found your feet in a fight.",
-                "Here are some Upgrade Stones. Take them to Bram the Smith: a good adventurer tends to his gear.",
+                "Here are some Upgrade Stones. Take them to Blacksmith Bram: a good adventurer tends to his gear.",
             },
             DoneLines = new[] { "Bram is on Smithy Lane, west of the square. Show him what you carry." },
         };
 
         public static readonly QuestDef FirstUpgrade = new QuestDef
         {
-            Id = UpgradeId, Title = "First Upgrade", GiverNpcId = "tauBram", GiverName = "Bram the Smith", Requires = TrialId,
+            Id = UpgradeId, Title = "First Upgrade", GiverNpcId = "tauBram", GiverName = "Blacksmith Bram", Requires = TrialId,
             Description = "Bram will show you how to strengthen your gear. Enhance your weapon or off-hand once.",
             Enhance = true, MonsterName = "Enhance a weapon or off-hand once", Count = 1, RewardGold = 100,
-            ReadyNotice = "Upgrade done! Return to Bram the Smith.",
+            ReadyNotice = "Upgrade done! Return to Blacksmith Bram.",
             OfferLines = new[]
             {
                 "Ah, Upgrade Stones! Did Rowan hand those to you?",

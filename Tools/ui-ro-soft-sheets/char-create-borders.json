@@ -1,0 +1,80 @@
+{
+ "char-create/btn-blue": [
+  44,
+  30,
+  44,
+  30
+ ],
+ "char-create/btn-gold": [
+  44,
+  30,
+  44,
+  30
+ ],
+ "char-create/btn-teal": [
+  44,
+  30,
+  44,
+  30
+ ],
+ "char-create/card": [
+  26,
+  26,
+  26,
+  26
+ ],
+ "char-create/card-selected": [
+  30,
+  30,
+  30,
+  30
+ ],
+ "char-create/divider": [
+  40,
+  0,
+  40,
+  0
+ ],
+ "char-create/error-strip": [
+  30,
+  0,
+  30,
+  0
+ ],
+ "char-create/name-field": [
+  40,
+  0,
+  40,
+  0
+ ],
+ "char-create/panel-tall": [
+  64,
+  64,
+  64,
+  64
+ ],
+ "char-create/panel-wide": [
+  90,
+  80,
+  90,
+  80
+ ],
+ "char-create/step": [
+  46,
+  10,
+  46,
+  10
+ ],
+ "char-create/step-active": [
+  46,
+  10,
+  46,
+  10
+ ],
+ "char-create/tray": [
+  30,
+  30,
+  30,
+  30
+ ]
+}

@@ -14,14 +14,14 @@ namespace ZenoniaProto
     public class CameraWheelZoom : MonoBehaviour
     {
         const string PrefKey = "zenonia.zoom.v2"; // v2 with the 1.35x wider default (GameConfig.WorldZoomOut): an old saved zoom-in must not hide the new view
-        const float MinFactor = 0.6f, MaxFactor = 1f, // never wider than the default view (user, 2026-11-05)
+        const float MinFactor = 0.35f, MaxFactor = 2f, // free zoom in / out (user 28/11: "cho phép zoom in thoải mái", "zoom in và zoom out"); was 0.6..1 (05/11). Flat maps still stop at the map edge (MaxFactorForMap)
              NotchStep = 0.08f, EaseSeconds = 0.15f;
         /// <summary>RO3 2.5D maps (camera loop, ChatGPT round 2: 85..55 px narrowed to 80..60): hero 80 px closest .. 60 px widest around the default 69 px,
         /// by camera distance only (pitch / FOV fixed). The only place the view may be wider than the default: the forest border (View25DGroundApron) fills it.</summary>
-        const float Ro3MinFactor = 69f / 80f, Ro3MaxFactor = 1f; // widest = the default view (user 25/11: "lock zoom out, đang cho zoom out nhiều quá"; was 69/60)
+        const float Ro3MinFactor = 0.35f, Ro3MaxFactor = 2f; // 28/11 free zoom (was 69/80 .. 1, zoom-out locked 25/11)
         /// <summary>--map3d (22/11 user: "scroll ko thay zoom"): the 60..80 px band read as no zoom on a real 3D map, so hero 115 px closest there; widest
         /// 1.22x the default (RO3 loop round 1, ChatGPT: "giới hạn để hero còn >= 50-52 px tại 720p": field 65 -> 53 px, village 62 -> 51 px; was 48 px).</summary>
-        const float Map3DMinFactor = 69f / 115f, Map3DMaxFactor = 1f; // widest = the default view (user 25/11, was 1.22)
+        const float Map3DMinFactor = 0.35f, Map3DMaxFactor = 2f; // 28/11 free zoom (was 69/115 .. 1, zoom-out locked 25/11)
         static bool Ro3Map { get { return View25D.Active && View25D.Profile.Ro3Look; } }
         static float RangeMin(float flat) { return Map3D.Active ? Map3DMinFactor : Ro3Map ? Ro3MinFactor : flat; }
         static float RangeMax(float flat) { return Map3D.Active ? Map3DMaxFactor : Ro3Map ? Ro3MaxFactor : flat; }

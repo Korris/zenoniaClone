@@ -1,0 +1,88 @@
+{
+ "note": "Warrior test skin 'trickster-modular' (Tools/build-warrior-trickster-modular-skin.py): idle only, 8 painted rows; bald body + face strips (brows + eyes + mouth; the body's face is blank) and hair strips on the head anchor (skull centre, never scaled: w = refW) + sword on the right fist + shield (view 0 front, 1 back, 2 edge); hairRamp = the skin's own blond (deep, shadow, base, light, line). Other anims draw the idle frame with the stand-in motion.",
+ "cellW": 382,
+ "cellH": 510,
+ "feetY": 498,
+ "bodyPx": 381.22,
+ "sheets": "Sprites/classes/warrior/body/trickster-modular/",
+ "anims": [
+  {
+   "name": "idle",
+   "frames": 1
+  }
+ ],
+ "head": [
+  {
+   "anim": "idle",
+   "dir": 0,
+   "f": 0,
+   "x": 194.0,
+   "y": 160.5,
+   "w": 100.0,
+   "angle": 0
+  },
+  {
+   "anim": "idle",
+   "dir": 1,
+   "f": 0,
+   "x": 201.0,
+   "y": 148.5,
+   "w": 100.0,
+   "angle": 0
+  },
+  {
+   "anim": "idle",
+   "dir": 2,
+   "f": 0,
+   "x": 203.0,
+   "y": 148.5,
+   "w": 100.0,
+   "angle": 0
+  },
+  {
+   "anim": "idle",
+   "dir": 3,
+   "f": 0,
+   "x": 201.5,
+   "y": 148.0,
+   "w": 100.0,
+   "angle": 0
+  },
+  {
+   "anim": "idle",
+   "dir": 4,
+   "f": 0,
+   "x": 193.0,
+   "y": 155.5,
+   "w": 100.0,
+   "angle": 0
+  },
+  {
+   "anim": "idle",
+   "dir": 5,
+   "f": 0,
+   "x": 188.0,
+   "y": 148.5,
+   "w": 100.0,
+   "angle": 0
+  },
+  {
+   "anim": "idle",
+   "dir": 6,
+   "f": 0,
+   "x": 191.0,
+   "y": 150.5,
+   "w": 100.0,
+   "angle": 0
+  },
+  {
+   "anim": "idle",
+   "dir": 7,
+   "f": 0,
+   "x": 193.0,
+   "y": 147.5,
+   "w": 100.0,
+   "angle": 0
+  }
+ ]
+}

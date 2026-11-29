@@ -13,7 +13,7 @@ namespace ZenoniaProto
     public static class MapRegistry
     {
         /// <summary>The Taurus world: Willowbrook Village + Clover Meadows (phase 02, greybox); the Ancient Root Shrine joins in phase 06.</summary>
-        static readonly IGameMap[] LiveMaps = { new TauWillowbrookVillageMap(), new TauCloverMeadowsMap(), new TauAncientRootShrineMap() };
+        static readonly IGameMap[] LiveMaps = { new TauWillowbrookVillageMap(), new TauCloverMeadowsMap(), new TauAncientRootShrineMap(), new AurelithCapitalMap() }; // + Aurelith Capital (28/11/2026, reached by train from Willowbrook)
         static readonly IGameMap[] LegacyMaps = { new FrostHollowLayout(), new OakhavenVillageMap(), new SunspireOasisMap(), new AmberDunesMap(), new FrostfangDenMap(), new EmberfenMarshMap(), new SunkenReliquaryMap(), new ThatchVillageMap(), new WillowbrookMeadowsMap(), new BramblewoodForestMap(), new RootburrowMap(), new RootburrowB2Map(), new RootburrowB3Map(), new ThornheartChamberMap(), new SunbreakFoothillsMap(), new ScorpionGorgeMap() };
         static IGameMap[] allWithLegacy;
 

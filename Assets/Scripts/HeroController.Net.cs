@@ -137,6 +137,8 @@ namespace ZenoniaProto
         {
             if (this == LocalPlayer.Hero && view != null && HeroHeadLayer.CycleKeyPressed()) view.HairStyle = view.HairStyle + 1; // H online too, SyncHairStyleOnline sends it
             if (this == LocalPlayer.Hero && view != null && HeroHeadLayer.DyeKeyPressed()) view.HairDye = view.HairDye + 1; // Shift+H: dye, local only for now
+            if (this == LocalPlayer.Hero && view != null && HeroHeadLayer.FaceKeyPressed()) view.FaceStyle = view.FaceStyle + 1; // Ctrl+H: face style, local only
+            if (this == LocalPlayer.Hero && view != null && HeroHeadLayer.EyeKeyPressed()) view.EyeColor = view.EyeColor + 1; // Ctrl+Shift+H: iris colour, local only
             idleTimer += dtMs;
             if (dashLeft > 0f || moving) animTimer += dtMs; else animTimer = 0f;
             if (dead) deathTimer += dtMs;

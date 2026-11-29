@@ -47,6 +47,7 @@ Shader "Hidden/ZenoniaProto/GroundShadowComposite"
             {
                 float inside = step(0.0, i.uv.x) * step(i.uv.x, 1.0) * step(0.0, i.uv.y) * step(i.uv.y, 1.0);
                 float a = min(tex2D(_GroundShadowMask, i.uv).r, _GroundShadowTint.a) * inside;
+                clip(a - 0.002); // most of the screen has no shadow: skip the blend there (27/11 perf: a full-screen multiply at 3440x1440 on an iGPU)
                 float3 boost = float3(1, 1, 1);
                 if (_Dapple25D.x > 0.0)
                 {

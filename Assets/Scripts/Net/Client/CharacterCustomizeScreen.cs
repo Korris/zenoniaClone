@@ -6,20 +6,21 @@ using ZenoniaProto.Rpg;
 namespace ZenoniaProto
 {
     /// <summary>
-    /// The appearance step of character creation (docs/character-appearance-layered-spec.md, step E), drawn with uGUI in the RO Soft kit.
-    /// After the class is picked the player chooses hair colour (8) and outfit colour (6) from Data/hero-layered/palettes.json (a hairstyle too when
-    /// the class has more than one), watching the live layered hero stand idle facing down (breathing, weapon with it). No turn arrows or motion
-    /// tabs (user 19/11: only the down sprite). No hat: heroes start bare-headed.
-    /// Online (AccountPage.Customize): the look goes with the create request (AccountFlow.PendingLook) and the hero is named here; server refusals
-    /// show in the status line. Offline (OpenOffline + the empty slot): the hero is named here too (online rules, and no other hero on this device may have the
-    /// name, case-insensitive); CREATE spawns it with the look and name in that slot (GameSession.CreateInSlot), which its save keeps from then on.
-    /// A dev host only picks the look (CONFIRM, GameSession.Spawn). Back returns to the class choice on the same class.
+    /// Character creation after the class pick, two steps on one screen (ChatGPT design 29/11, docs/reference/ui/character-creation-appearance/):
+    /// 1. Customize Character: hair style + hair colour on the left, the live hero on its pedestal in the middle (turn arrows), face style + eye colour on
+    ///    the right, Back / Random / Next. Every thumbnail is rendered from the real game layers (CharacterCustomizeScreen.Thumbs.cs), the choices are
+    ///    read from the class's layered set at runtime (hair / face names, eye ramps), so new faces and hairstyles appear by themselves; a class whose set has
+    ///    no face layers shows a note instead of the face and eye sections. Outfit colour is not offered (every layered body keeps its painted outfit).
+    /// 2. Name & Create: the hero again, the name field (dice = random name), the name rule, the error line, Back / Create Character.
+    /// All four picks go into one CharacterAppearanceData (hairStyle, hairColorIndex, faceStyle, eyeColorIndex).
+    /// Online (AccountPage.Customize): the look goes with the create request (AccountFlow.PendingLook), server refusals show on the name step.
+    /// Offline (OpenOffline + the empty slot): CREATE spawns the hero in that slot (GameSession.CreateInSlot), which its save keeps from then on.
+    /// A dev host only picks the look: Next is CONFIRM and spawns it (GameSession.Spawn). Back on step 1 returns to the class choice on the same class.
     /// </summary>
     public sealed partial class CharacterCustomizeScreen : MonoBehaviour
     {
         const int NameMax = 16;
-        const string NameHint = "3-16 letters, digits or _";
-        const string OfflineNote = "Your hero keeps this look on every map, from the village to the boss arena.\nHats come later: monsters drop them and the village sells some.";
+        const string NameHint = "3-16 letters, digits or _ (underscore)";
 
         static CharacterCustomizeScreen instance;
         static HeroClass? offlineClass;          // offline / host new hero: the class picked on the hero select; null = the online flow (or closed)
@@ -31,8 +32,9 @@ namespace ZenoniaProto
 
         HeroPreviewStage preview;
         bool hintDirty = true;
-        int styleCount = 1;
-        bool fixedOutfit;                        // the class body keeps its painted outfit (RO Fantasy): the outfit colours are hidden
+        bool nameStep;                           // step 2 is up
+        int previewDir;                          // Dir8 of the live hero (turn arrows)
+        Choices choices = Choices.None;
         CharacterAppearanceData shown;
 
         public static bool IsShown { get { return instance != null && instance.root != null && instance.root.gameObject.activeSelf; } }
@@ -57,18 +59,21 @@ namespace ZenoniaProto
             offlineOverGame = overGame;
             offlineSlot = slot;
             offlineStatus = "";
-            offlineLook = CharacterAppearanceData.RandomNew(RpgSession.ClassId(id), HeroPreviewStage.HairStyleCount(id), Dice);
+            offlineLook = Choices.Of(id).Random(Dice);
         }
 
         // ---- capture scripts ----
         public static void TestSetName(string name) { if (instance != null && instance.input != null) instance.input.text = name ?? ""; }
-        public static void TestPick(int hair, int outfit) { if (instance != null) { instance.OnHair(hair); instance.OnOutfit(outfit); } }
+        public static void TestPick(int hair, int outfit) { if (instance != null) instance.OnHairColor(hair); }
         public static HeroRenderer TestPreviewHero { get { return instance != null && instance.preview != null ? instance.preview.ViewIn(0) : null; } }
         public static HeroPreviewStage TestPreview { get { return instance != null ? instance.preview : null; } }
         public static void TestConfirm() { if (instance != null) instance.Submit(); }
         public static CharacterAppearanceData TestLook { get { return instance != null ? instance.Look : null; } }
-        public static bool TestOutfitHidden { get { return instance != null && instance.fixedOutfit; } }
-        public static int TestStyleCount { get { return instance != null ? instance.styleCount : 0; } }
+        public static bool TestOutfitHidden { get { return true; } } // no outfit colour on this screen (every layered body keeps its painted outfit)
+        public static int TestStyleCount { get { return instance != null ? instance.choices.HairStyles : 0; } }
+        public static int TestFaceCount { get { return instance != null ? instance.choices.Faces : 0; } }
+        public static int TestEyeCount { get { return instance != null ? instance.choices.EyeColors : 0; } }
+        public static bool TestNameStep { get { return instance != null && instance.nameStep; } }
 
         public static string TestStatus { get { return instance != null && instance.status != null ? instance.status.text : null; } }
         public static string TestHint { get { return instance != null && instance.hint != null ? instance.hint.text : null; } }
@@ -98,12 +103,10 @@ namespace ZenoniaProto
                 else Close();
             }
             if (!want) return;
-            float s = CharacterFlowKit.Fit(root, stage);
-            titleRt.localScale = new Vector3(s, s, 1f);
-            titleRt.anchoredPosition = new Vector2(20f * s, -14f * s);
+            FitStage();
             if (shown == null || Look == null || !shown.SameLook(Look)) Refresh();
             RefreshState();
-            if (Naming && input.isFocused && CharacterFlowKit.EnterPressed()) Submit();
+            if (nameStep && Naming && input.isFocused && CharacterFlowKit.EnterPressed()) Submit();
         }
 
         void Open()
@@ -112,55 +115,39 @@ namespace ZenoniaProto
             root.SetAsLastSibling();
             root.gameObject.SetActive(true);
             HeroClass id = Class;
-            styleCount = HeroPreviewStage.HairStyleCount(id);
-            fixedOutfit = HeroPreviewStage.FixedOutfit(id);
-            if (Look == null) Look = CharacterAppearanceData.RandomNew(RpgSession.ClassId(id), styleCount, Dice);
-            banner.sprite = UiArt.Get("hero-select-ro/banner-" + CharacterFlowKit.ClassArtName(id)) ?? UiArt.Get("hero-select/banner-" + CharacterFlowKit.ClassArtName(id)); // the class picker's RO Adventure banners (all six classes)
-            titleText.text = Naming ? "CUSTOMIZE AND NAME" : "CHOOSE YOUR LOOK";
-            createLabel.text = Naming ? "CREATE" : "CONFIRM";
-            namePlate.SetActive(Naming);
-            notePlate.SetActive(!Naming);
-            note.text = HeroClassDef.Get(id).Name.ToUpperInvariant() + "\n\n" + OfflineNote;
+            choices = Choices.Of(id);
+            if (Look == null || !AccountLookFits(Look)) Look = choices.Default(Dice); // 29/11: start from the class's designed look (Random button rolls)
             input.text = ""; // a fresh hero: the name is typed (or rolled) anew
             hintDirty = true;
+            previewDir = 0;
             preview.SetActive(true);
+            BuildThumbs();
+            ShowStep(false);
             shown = null;
             Refresh();
         }
+
+        /// <summary>A look made by an older path (AccountFlow.Customize's random pick: style 0, no face) is kept, but rolled anew when it has no face for a face class.</summary>
+        bool AccountLookFits(CharacterAppearanceData look) { return look.stored && (choices.Faces == 0 || look.eyeColorIndex >= 0 || look.faceStyle > 0); }
 
         void Close()
         {
             if (root == null) return;
             root.gameObject.SetActive(false);
             preview.SetActive(false);
+            SetThumbsActive(false);
         }
 
-        /// <summary>Shows the current look: swatch frames and names, hairstyle row, and the hero on the pedestal. Keeps the look inside what the class has.</summary>
+        /// <summary>Shows the current look: card highlights, thumbnails, the hero on the pedestal. Keeps the look inside what the class has.</summary>
         void Refresh()
         {
-            CharacterAppearanceData look = Look;
-            int style = Mathf.Clamp(look.hairStyle, 0, styleCount - 1);
-            if (style != look.hairStyle) { look = look.Clone(); look.hairStyle = style; Look = look; }
+            CharacterAppearanceData look = choices.Clamp(Look);
+            if (!look.SameLook(Look)) Look = look;
             shown = look.Clone();
-            for (int i = 0; i < hairSwatches.Length; i++) PaintSwatch(hairSwatches[i], HeroPalettes.Hair(i), i == look.hairColorIndex);
-            for (int i = 0; i < outfitSwatches.Length; i++) PaintSwatch(outfitSwatches[i], HeroPalettes.Outfit(i), i == look.outfitColorIndex);
-            hairName.text = Capitalized(HeroPalettes.HairName(look.hairColorIndex));
-            outfitName.text = Capitalized(HeroPalettes.OutfitName(look.outfitColorIndex));
-            styleRow.SetActive(styleCount > 1);
-            foreach (GameObject g in outfitParts) g.SetActive(!fixedOutfit);
-            PlaceStyleRow(fixedOutfit);
-            styleText.text = "Hairstyle " + (style + 1) + " / " + styleCount;
             preview.Set(0, Class, look, "", 1f);
-            preview.SetPose(0, 0); // idle facing down
+            preview.SetPose(0, previewDir);
+            RefreshThumbs(look);
         }
-
-        static void PaintSwatch(Swatch s, Color32 c, bool picked)
-        {
-            s.Frame.sprite = RoSoftSprites.Get(picked ? RoSoftSprites.Shape.SectionLocked : RoSoftSprites.Shape.Cell); // kit slot / gold-rimmed selected slot
-            s.Disc.color = c;
-        }
-
-        static string Capitalized(string s) { return string.IsNullOrEmpty(s) ? "" : char.ToUpperInvariant(s[0]) + s.Substring(1); }
 
         /// <summary>Every frame: buttons wait for a running call or join; the status line; the hint turns into the rule that is broken.</summary>
         void RefreshState()
@@ -168,27 +155,31 @@ namespace ZenoniaProto
             NetClient client = NetClient.Active;
             bool connecting = !Offline && client != null && client.State == ClientState.Connecting;
             bool busy = !Offline && (AccountFlow.Busy || connecting);
-            createButton.interactable = backButton.interactable = diceButton.interactable = input.interactable = randomButton.interactable = !busy;
-            status.text = Offline ? (offlineStatus == hint.text ? "" : offlineStatus) : connecting ? client.Status : AccountFlow.Status; // offline: the hint under the name already says it
-            status.color = Offline ? CharacterFlowKit.Bad : AccountFlow.StatusBad && !connecting ? CharacterFlowKit.Bad : CharacterFlowKit.Soft;
+            createButton.interactable = nameBackButton.interactable = backButton.interactable = nextButton.interactable = diceButton.interactable = input.interactable = randomButton.interactable = !busy;
+            string s = Offline ? (offlineStatus == hint.text ? "" : offlineStatus) : connecting ? client.Status : AccountFlow.Status; // offline: the hint under the name already says it
+            bool bad = Offline || (AccountFlow.StatusBad && !connecting);
+            ShowStatus(s, bad);
             if (!hintDirty) return;
             hintDirty = false;
             string problem = input.text.Length > 0 ? NameProblem(input.text) : null;
             hint.text = problem ?? NameHint;
-            hint.color = problem != null ? RoSoftTheme.BadText : RoSoftTheme.InkSoft;
+            hint.color = problem != null ? NameBad : NameInk;
+            clearButton.gameObject.SetActive(input.text.Length > 0);
         }
 
         void Change(System.Action<CharacterAppearanceData> edit)
         {
-            CharacterAppearanceData look = (Look ?? CharacterAppearanceData.RandomNew(RpgSession.ClassId(Class), styleCount, Dice)).Clone();
+            CharacterAppearanceData look = (Look ?? choices.Random(Dice)).Clone();
             edit(look);
             Look = look;
         }
 
-        void OnHair(int i) { Change(l => l.hairColorIndex = Mathf.Clamp(i, 0, CharacterAppearanceData.HairColorCount - 1)); }
-        void OnOutfit(int i) { Change(l => l.outfitColorIndex = Mathf.Clamp(i, 0, CharacterAppearanceData.OutfitColorCount - 1)); }
-        void OnStyle(int step) { Change(l => l.hairStyle = ((l.hairStyle + step) % styleCount + styleCount) % styleCount); }
-        void OnRandom() { Look = CharacterAppearanceData.RandomNew(RpgSession.ClassId(Class), styleCount, Dice); }
+        void OnHairStyle(int i) { Change(l => l.hairStyle = Mathf.Clamp(i, 0, choices.HairStyles - 1)); }
+        void OnHairColor(int i) { Change(l => l.hairColorIndex = Mathf.Clamp(i, 0, choices.HairColors - 1)); }
+        void OnFace(int i) { if (i >= 0 && i < choices.Faces) Change(l => l.faceStyle = choices.FaceIds[i]); } // card i -> face id
+        void OnEyeColor(int i) { Change(l => l.eyeColorIndex = Mathf.Clamp(i, 0, Mathf.Max(0, choices.EyeColors - 1))); }
+        void OnRandom() { Look = choices.Random(Dice); }
+        void OnTurn(int step) { previewDir = ((previewDir + step) % 8 + 8) % 8; preview.SetPose(0, previewDir); }
         void OnDice()
         {
             string name = AccountFlow.RandomName();
@@ -196,6 +187,7 @@ namespace ZenoniaProto
             input.text = name;
         }
 
+        /// <summary>Step 1 Back: the class choice again (same class). Step 2 Back: step 1.</summary>
         void OnBack()
         {
             if (Offline)
@@ -208,6 +200,14 @@ namespace ZenoniaProto
             if (AccountFlow.Busy) return;
             ConnectScreenGui.CreateHero(AccountFlow.Characters, AccountFlow.CustomizeClass); // Choose Class again, on the same class
         }
+
+        void OnNext()
+        {
+            if (!Naming) { Submit(); return; } // dev host: CONFIRM spawns with the look
+            ShowStep(true);
+        }
+
+        void OnNameBack() { offlineStatus = ""; ShowStep(false); }
 
         void Submit()
         {
@@ -222,7 +222,7 @@ namespace ZenoniaProto
                 {
                     string problem = NameProblem(name);
                     if (problem == null && SaveStore.Enabled && (slot < 0 || SaveStore.Load(slot) != null)) problem = "No free slot left: delete a hero first";
-                    if (problem != null) { offlineStatus = problem; hintDirty = true; return; }
+                    if (problem != null) { offlineStatus = problem; hintDirty = true; ShowStep(true); return; }
                 }
                 offlineClass = null;
                 if (offlineOverGame) HeroChangeScreen.Close();

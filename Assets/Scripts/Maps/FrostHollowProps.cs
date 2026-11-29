@@ -40,8 +40,7 @@ namespace ZenoniaProto
 
         static MapProp[] all;
         /// <summary>Every prop of the map. Built on first use: static fields of a partial class initialise file by file in no fixed order.
-        /// 2.5D (21/11/2026): + FrostHollowCliffProps, the standing ice-rock cliff line, ice-cave mouth and plateau pines (Tools/place-map-25d-dungeon-props.py frost-hollow),
-        /// all on tiles the rows already block.</summary>
-        public static MapProp[] All { get { return all ?? (all = OldSection.Concat(Frame).Concat(Scatter).Concat(FrostHollowCliffProps.All).ToArray()); } }
+        /// 27/11/2026: back to the 2D Frost Hollow (commit 3400013d, cliffs painted in the ground again), so the 2.5D FrostHollowCliffProps line is no longer added.</summary>
+        public static MapProp[] All { get { return all ?? (all = OldSection.Concat(Frame).Concat(Scatter).ToArray()); } }
     }
 }

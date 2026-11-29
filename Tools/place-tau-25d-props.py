@@ -1,4 +1,4 @@
-"""Taurus V4 phase 04: props of the two 2.5D Taurus maps (Willowbrook Village V2 100x100, Clover Meadows 96x64): size, place, check, preview.
+"""Taurus V4 phase 04: props of the two 2.5D Taurus maps (Willowbrook Village V5 160x80, Clover Meadows 96x64): size, place, check, preview.
 
     python Tools/place-tau-25d-props.py village|meadows [--minimap]
 
@@ -27,18 +27,19 @@ REF = os.path.join(ROOT, "docs", "reference", "taurus-v4-art")
 T = 64
 sys.path.insert(0, os.path.dirname(os.path.abspath(__file__)))
 from tau_25d_props_layout import SIZE, meadows_props, camp_rects   # noqa: E402  (layout data, kept apart so this file stays a tool)
-from tau_village_props_layout import village_props   # noqa: E402  (Willowbrook Village V2 160x160)
+from tau_clover_v3_props_layout import meadows_props   # noqa: E402,F811  (Clover Meadows V3.1 Layered Meadow, 27/11/2026; also extends SIZE)
+from tau_village_props_layout import village_props   # noqa: E402  (Willowbrook Village V5 160x80)
 
 CFG = {
-    "village": dict(cls="TauWillowbrookVillage", rows="TauWillowbrookVillageMap.cs", size=(100, 100), ground="tau-willowbrook-village-ground", chunks=(5, 5),
-                    place=village_props, free_rows=(0, 97), camps=False),
+    "village": dict(cls="TauWillowbrookVillage", rows="TauWillowbrookVillageMap.cs", size=(116, 66), ground="tau-willowbrook-village-ground", chunks=(3, 4),
+                    place=village_props, free_rows=(0, 63), camps=False),
     "meadows": dict(cls="TauCloverMeadows", rows="TauCloverMeadowsMap.cs", size=(96, 64), ground="tau-clover-meadows-ground", chunks=(4, 4),
-                    place=meadows_props, free_rows=(0, 61), camps=True),
+                    place=meadows_props, free_rows=(0, 61), camps=True, painted=True),
 }
 SOLID = "Ttwx"
 
 
-def flat(name, fh, h): return fh == 0 and (h <= 3 or "Bridge" in name)   # MapScenery.LiesFlat
+def flat(name, fh, h): return fh == 0 and (h <= 3 or "Bridge" in name or "Plinth" in name or "Inlay" in name)   # MapScenery.LiesFlat
 
 
 def flat_of(name, defs): return flat(name, defs[name][3], defs[name][1])
@@ -79,6 +80,7 @@ def write_defs(defs):
     if os.path.exists(path):
         for m in re.findall(r'\{ "(\w+)", new PropDef\(([\d.]+)f, ([\d.]+)f, (\d+), (\d+)\) \}', open(path, encoding="utf-8").read()):
             old[m[0]] = (float(m[1]), float(m[2]), int(m[3]), int(m[4]))
+    old = {n: v for n, v in old.items() if n in SIZE}   # a prop dropped from SIZE (V3 lake rim, V4 canal bridges) leaves the table too
     old.update(defs)
     lines = "".join('            { "%s", new PropDef(%gf, %gf, %d, %d) },\n' % (n, w, h, fw, fh) for n, (w, h, fw, fh) in sorted(old.items()))
     open(path, "w", encoding="utf-8", newline="\n").write(
@@ -125,6 +127,7 @@ def check(cfg, rows, npcs, portals, props, defs):
         if fh == 0 and (near(tx, ty, portals, 0) or near(tx, ty, npcs, 0)): print("PROBLEM %s on a portal / NPC tile" % name); ok = False
     a, b = cfg["free_rows"]
     bare = [(x, y) for y in range(a + 1, b) for x in range(1, W - 1) if rows[y][x] in "Tt" and not covered[y, x]]
+    if cfg.get("painted") and __import__("tau_clover_v3_props_layout").TREES_PAINTED: bare = []   # Clover V5: trees painted, not props
     if bare: print("PROBLEM %d solid tiles with no prop over them, e.g. %s" % (len(bare), bare[:12])); ok = False
     print("props %d, problems: %s" % (len(props), "none" if ok else "see above"))
     return ok

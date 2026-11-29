@@ -73,24 +73,30 @@ namespace ZenoniaProto
             switch (log.StateOf(q))
             {
                 case QuestState.Available:
-                    NpcDialogueBox.Open(q.GiverName, Portrait(), q.OfferLines, () => QuestOfferWindow.Open(q, () => QuestTracker.Accept(q)));
+                    NpcDialogueBox.Open(q.GiverName, Portrait(npcId), q.OfferLines, () => QuestOfferWindow.Open(q, () => QuestTracker.Accept(q)));
                     break;
                 case QuestState.Active:
                     var lines = (string[])q.ActiveLines.Clone();
                     lines[lines.Length - 1] += "\n(" + q.MonsterName + "  " + log.ProgressOf(q) + " / " + q.Count + ")";
-                    NpcDialogueBox.Open(q.GiverName, Portrait(), lines, null);
+                    NpcDialogueBox.Open(q.GiverName, Portrait(npcId), lines, null);
                     break;
                 case QuestState.ReadyToTurnIn:
-                    NpcDialogueBox.Open(q.GiverName, Portrait(), q.ReadyLines, () => QuestTracker.TurnIn(q));
+                    NpcDialogueBox.Open(q.GiverName, Portrait(npcId), q.ReadyLines, () => QuestTracker.TurnIn(q));
                     break;
                 default:
-                    NpcDialogueBox.Open(q.GiverName, Portrait(), q.DoneLines, null);
+                    NpcDialogueBox.Open(q.GiverName, Portrait(npcId), q.DoneLines, null);
                     break;
             }
             return true;
         }
 
-        static Sprite Portrait() { return UiArt.Win("portrait-elder"); }
+        /// <summary>The giver's own face (Sprites/village/npcs/<art>_face), or the old elder portrait when he has none.</summary>
+        static Sprite Portrait(string npcId)
+        {
+            NpcDef def = NpcDefs.Get(npcId);
+            Sprite face = def != null ? TownNpc.Portrait(def.Art) : null;
+            return face != null ? face : UiArt.Win("portrait-elder");
+        }
 
         void Update()
         {

@@ -7,7 +7,9 @@ using UnityEngine;
 namespace ZenoniaProto
 {
     /// <summary>
-    /// Names above players (online client and host), IMGUI over the world: your own hero's name in bright green (sprite-rules "Quy tắc nhận diện
+    /// Names UNDER the players' feet (online client and host), IMGUI over the world (user 28/11 "thanh máu và tên sẽ mang xuống dưới chân": over
+    /// the head the name + HP bar sat on the hair; the head is left to damage numbers, chat, emotes and NPC quest marks). Placed from the feet pivot
+    /// (HeroController.Position) and the ring / shadow ellipse on the ground, never from the sprite bounds, so every class and skin lines up. Your own hero's name in bright green (sprite-rules "Quy tắc nhận diện
     /// nhân vật online" 1, user rule 19/11/2026: finds you in a crowd), strangers in white, party members none.
     /// Crowd rule: names are placed nearest-to-your-hero first, a name that would overlap one already placed is skipped, and at most MaxNames show,
     /// so a pack of players never turns into a wall of text. A name never covers the ring under your own hero, and a name shown last frame
@@ -28,9 +30,14 @@ namespace ZenoniaProto
         readonly HashSet<HeroController> shown = new HashSet<HeroController>(), shownNow = new HashSet<HeroController>();
         readonly Dictionary<HeroController, float> sortKey = new Dictionary<HeroController, float>();
 
+        /// <summary>GUI rect (pixels, y down) of your own foot plate drawn last repaint, zero when none: the monster foot labels keep their
+        /// name text off it (MonsterFootLabelCrowd), since both now hang under the feet.</summary>
+        public static Rect OwnPlate { get; private set; }
+
         void OnGUI()
         {
-            if (Event.current.type != EventType.Repaint || UiWindows.ModalOpen || HeroChangeScreen.IsOpen || WantedRewardPanel.AnyOpen || RoWantedBoard.IsOpen) return; // the bounty panel / RO board too // hero select / appearance step over the game: no tags on top. Offline too (user 19/11/2026): your own green name, nobody else's. IMGUI draws over the UGUI canvas: tags would sit on any open window (trade items, shop tabs)
+            if (Event.current.type == EventType.Repaint) OwnPlate = Rect.zero;
+            if (Event.current.type != EventType.Repaint ||UiWindows.ModalOpen || HeroChangeScreen.IsOpen || WantedRewardPanel.AnyOpen || RoWantedBoard.IsOpen) return; // the bounty panel / RO board too // hero select / appearance step over the game: no tags on top. Offline too (user 19/11/2026): your own green name, nobody else's. IMGUI draws over the UGUI canvas: tags would sit on any open window (trade items, shop tabs)
             Camera cam = Camera.main;
             Zone zone = Zone.Main;
             if (cam == null || zone == null) return;
@@ -66,12 +73,12 @@ namespace ZenoniaProto
             for (int i = 0; i < order.Count; i++)
             {
                 HeroController h = order[i];
-                Vector3 sp = cam.WorldToScreenPoint(View25D.Above(h.Position.x, h.Position.y, 30f));
-                if (sp.z < 0f || sp.x < -80f || sp.x > Screen.width + 80f) continue;
+                Vector2 foot;
+                if (!FootAnchor(cam, h.Position, ShadowHalfW, ShadowHalfH, out foot) || foot.x < -80f || foot.x > Screen.width + 80f) continue;
                 var label = new GUIContent(h.PlayerName);
                 Vector2 size = style.CalcSize(label);
-                var rect = new Rect(0f, 0f, size.x + 4f + outlinePx * 2f, size.y);
-                rect.center = new Vector2(sp.x, Screen.height - sp.y);
+                float w = size.x + 4f + outlinePx * 2f;
+                var rect = new Rect(foot.x - w * 0.5f, foot.y + FootGapPt * Screen.height / 640f, w, size.y);
                 if (Occluded(rect)) continue; // under an RO panel / banner
                 if (!all)
                 {
@@ -88,7 +95,6 @@ namespace ZenoniaProto
 
         static readonly Color OwnGreen = new Color(0.42f, 1f, 0.42f, 1f);
 
-        /// <summary>Your own name, bright green, always drawn (the crowd rule never skips it), at the height the other names use.</summary>
         /// <summary>The character name; offline the save's name (the class name for heroes from before names).</summary>
         static string OwnName(HeroController me)
         {
@@ -97,19 +103,54 @@ namespace ZenoniaProto
             return NetMode.IsOffline && me.Class != null ? me.Class.Name : "";
         }
 
+        /// <summary>Your own plate, always drawn (the crowd rule never skips it), just under the ring round your feet: on the RO HUD the small
+        /// HP bar first, then the emblem + bright green name (the order of the monster foot labels, Ragnarok-style); otherwise the name only.</summary>
         void DrawOwnName(Camera cam, HeroController me)
         {
-            Vector3 sp = cam.WorldToScreenPoint(View25D.Above(me.Position.x, me.Position.y, 30f));
-            if (sp.z < 0f) return;
+            Vector2 foot;
+            if (!FootAnchor(cam, me.Position, PlayerIndicatorRing.Width * 0.5f, PlayerIndicatorRing.Width * 0.25f, out foot)) return;
             var name = new GUIContent(OwnName(me));
             Vector2 size = style.CalcSize(name);
-            var rect = new Rect(0f, 0f, size.x + 4f + outlinePx * 2f, size.y);
-            rect.center = new Vector2(sp.x, Screen.height - sp.y);
-            if (Occluded(rect)) return; // under the chat panel / a banner
-            placed.Add(rect);
+            float pt = Screen.height / 640f, top = foot.y + FootGapPt * pt;
+            Rect bar = RoHud.Active ? OwnBarRect(foot.x, top, me, plateScale) : Rect.zero; // NameTags.RoSoft.cs
+            if (bar.height > 0f) top = bar.yMax + BarNameGap * pt * plateScale;
+            float w = size.x + 4f + outlinePx * 2f;
+            var rect = new Rect(foot.x - w * 0.5f, top, w, size.y);
+            Rect emblem = RoHud.Active ? EmblemRect(rect, plateScale) : Rect.zero;
+            Rect all = rect;
+            if (bar.height > 0f) all = Union(all, bar);
+            if (emblem.height > 0f) all = Union(all, emblem);
+            if (Occluded(all)) return; // under the chat panel / a banner
+            placed.Add(all);
+            OwnPlate = all;
+            if (bar.height > 0f) DrawOwnBar(bar, me);
+            if (emblem.height > 0f) GUI.DrawTexture(emblem, Tex("hud-emblem"), ScaleMode.ScaleToFit);
             RoTextOutline.GuiLabel(rect, name, style, OwnGreen, outlinePx);
-            if (RoHud.Active) DrawOwnPlate(rect, me, plateScale); // emblem + small HP bar (NameTags.RoSoft.cs)
         }
+
+        // Ground ellipses (world half sizes) the foot labels hang under: your ring (PlayerIndicatorRing) and everyone's shadow (HeroRenderer, 12 x 6).
+        const float ShadowHalfW = 6f, ShadowHalfH = 3f;
+        const float FootGapPt = 2f, BarNameGap = 3f; // canvas points (640 tall): ellipse bottom -> first line, HP bar -> name line
+
+        /// <summary>GUI point (pixels, y down) under the ground ellipse halfW x halfH round `feet`: x of the feet, y of the ellipse's lowest point
+        /// on screen. From the feet pivot and the ground plane, so a label sits the same way under every class / skin, on the 2D, 2.5D and 3D cameras.</summary>
+        static bool FootAnchor(Camera cam, Vector2 feet, float halfW, float halfH, out Vector2 gui)
+        {
+            gui = Vector2.zero;
+            Vector3 c = cam.WorldToScreenPoint(new Vector3(feet.x, feet.y, 0f));
+            if (c.z < 0f) return false;
+            float low = c.y;
+            for (int i = 0; i < 12; i++) // the ring lies flat on the ground: with the camera yaw its lowest screen point moves round it
+            {
+                float a = i * Mathf.PI / 6f;
+                Vector3 p = cam.WorldToScreenPoint(new Vector3(feet.x + Mathf.Cos(a) * halfW, feet.y + Mathf.Sin(a) * halfH, 0f));
+                if (p.z > 0f && p.y < low) low = p.y;
+            }
+            gui = new Vector2(c.x, Screen.height - low);
+            return true;
+        }
+
+        static Rect Union(Rect a, Rect b) { return Rect.MinMaxRect(Mathf.Min(a.xMin, b.xMin), Mathf.Min(a.yMin, b.yMin), Mathf.Max(a.xMax, b.xMax), Mathf.Max(a.yMax, b.yMax)); }
 
         /// <summary>Screen pixels per world unit at the head height of `feet` (follows the wheel zoom, the screen size and the 2.5D view).</summary>
         static float PixelsPerUnit(Camera cam, Vector2 feet)

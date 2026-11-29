@@ -39,13 +39,20 @@ namespace ZenoniaProto
         {
             get
             {
-                if (!Ro3) return LengthFactor2D;
+                if (!Ro3) return Clover ? CloverLengthFactor : LengthFactor2D;
                 View25DProfile p = View25D.Profile;
                 return p.CastShorten / Mathf.Tan(Mathf.Clamp(p.SunElevationDeg, 15f, 85f) * Mathf.Deg2Rad);
             }
         }
 
         public static float AlphaCap { get { return Ro3 ? 0.36f : AlphaCap2D; } }
+
+        /// <summary>Clover Meadows V3.4 "Layered Meadow" (27/11/2026, ChatGPT review of the in-game shots): the only map with its own 2D shadow
+        /// look so far: olive shade #344B32, tree crowns 0.27 (2D default 0.18), casts 0.42 x the drawn height (2D default 0.3). Every other map
+        /// keeps the shared values.</summary>
+        static bool Clover { get { return !Ro3 && MapRegistry.Current != null && MapRegistry.Current.Id == TauCloverMeadowsMap.MapId; } }
+        public static readonly Color CloverTint = Hex(0x34, 0x4B, 0x32);
+        const float CloverLengthFactor = 0.42f, CloverCrownAlpha = 0.27f;
         /// <summary>Soft rim of every blob as a share of its radius (spec 25-35 %).</summary>
         public static float Feather = 0.32f;
         /// <summary>Ground ellipse depth / width of a unit blob (spec 0.35-0.50).</summary>
@@ -88,6 +95,7 @@ namespace ZenoniaProto
                 if (id == FrostHollowLayout.MapId || id == FrostfangDenMap.MapId) return SnowTint;
                 if (id == AmberDunesMap.MapId || id == SunspireOasisMap.MapId || id == ScorpionGorgeMap.MapId) return DirtTint;
                 if (id == WillowbrookMeadowsMap.MapId) return ForestTint; // 2.5D forest: cool dark olive (ChatGPT forest spec, 21/11/2026)
+                if (id == TauCloverMeadowsMap.MapId) return CloverTint;   // V3.4 Layered Meadow (ChatGPT shadow spec #344B32)
                 return DefaultTint;
             }
         }
@@ -115,7 +123,7 @@ namespace ZenoniaProto
         // Static prop rules (spec 3): alphas; sizes live with the shapes in StaticPropShadows. RO3 map: firmer contact (25-30 %) and the silhouette
         // cast alphas (20-32 %, PropShadowSilhouettes) replace the soft crown / cast ellipses.
         public static float TreeRootAlpha { get { return Ro3 ? 0.30f : 0.34f; } }
-        public static float TreeCrownAlpha { get { return Ro3 ? 0.32f : 0.18f; } }
+        public static float TreeCrownAlpha { get { return Ro3 ? 0.32f : Clover ? CloverCrownAlpha : 0.18f; } }
         public static float HouseFootAlpha { get { return 0.32f; } }
         public static float HouseCastAlpha { get { return Ro3 ? 0.26f : 0.18f; } }
         public static float RockContactAlpha { get { return Ro3 ? 0.28f : 0.26f; } }

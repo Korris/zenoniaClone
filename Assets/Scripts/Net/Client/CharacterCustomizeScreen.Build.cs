@@ -1,142 +1,227 @@
 using UnityEngine;
 using UnityEngine.UI;
-using ZenoniaProto.Rpg;
 
 namespace ZenoniaProto
 {
     /// <summary>
-    /// Layout of the appearance step on the shared 1138 x 640 stage, in the RO Soft kit (Sprites/ui/ro-soft): the colour plate on the left
-    /// (8 hair swatches, 6 outfit swatches with their palettes.json names, Random, a hairstyle row when the class has more than one), the live hero
-    /// idle facing down on its pedestal in the middle, the name plate (online) or a note (offline) on the right,
-    /// Back and Create / Confirm along the bottom. Swatch = kit slot frame + the round kit swatch tinted with the palette colour.
+    /// Layout of both creation steps on a 1280 x 720 stage scaled to fit the screen and centred (like the hero select), numbers from ChatGPT's
+    /// mockups x 0.766 (1672 px wide): docs/reference/ui/character-creation-appearance/mockup-chatgpt-2-appearance.png (step 1) and
+    /// mockup-chatgpt-3-name-create.png (step 2). The live hero (HeroPreviewStage) moves between the two steps; the grids are in .Thumbs.cs.
     /// </summary>
     public sealed partial class CharacterCustomizeScreen
     {
-        const float HeroX = 585f, FeetY = 440f, HeroViewH = 440f, PedestalW = 270f, PedestalAspect = 448f / 208f, FeetOnPedestal = 0.22f, BannerW = 128f, BannerH = 188f, BannerBottom = 300f;
-        const float HeroColumnW = 33f; // world units: the whole 320 px body cell, so the down idle sword tip and shield edge are never cut
-        const float PlateX = 28f, PlateY = 84f, PlateW = 360f, PlateH = 528f;
-        const float SlotSize = 58f, SlotStepX = 68f, SlotStepY = 72f, DiscInset = 12f; // 5 slots (330 px) fit the 360 px plate
-        const float RightX = 790f, RightY = 190f, RightW = 320f, RightH = 176f;
+        const float StageW = 1280f, StageH = 720f;
+        // step 1
+        const float PanelY = 128f, PanelW = 445f, PanelH = 496f, LeftX = 31f, RightX = 804f;
+        const float HeroX = 640f, FeetY = 532f, HeroViewH = 410f, HeroColumnW = 26f, PedestalW = 250f, PedestalAspect = 500f / 197f, PedestalFeet = 0.36f;
+        const float ArrowY = 352f, ArrowSize = 50f, ArrowDx = 128f;
+        const float ButtonY = 641f, ButtonH = 58f, ButtonW = 236f;
+        // step 2
+        const float NamePanelX = 118f, NamePanelY = 120f, NamePanelW = 1044f, NamePanelH = 552f;
+        const float NameHeroX = 338f, NameFeetY = 560f;
+        const float InnerX = 482f, InnerY = 226f, InnerW = 636f, InnerH = 414f;
 
-        sealed class Swatch { public Image Frame, Disc; }
-
-        RectTransform root, stage, titleRt;
-        Swatch[] hairSwatches, outfitSwatches;
-        Image banner;
+        RectTransform root, stage, step1, step2, heroRt, pedestalRt, stepBar;
+        Text titleText, hint, status, nextLabel, createLabel;
         InputField input;
-        Text titleText, hairName, outfitName, styleText, hint, status, createLabel, note;
-        Button createButton, backButton, diceButton, randomButton;
-        GameObject namePlate, notePlate, styleRow, styleHeader;
+        Button createButton, nameBackButton, backButton, nextButton, diceButton, randomButton, clearButton;
+        GameObject errorStrip;
+        readonly Image[] stepPills = new Image[3];
+        readonly Text[] stepLabels = new Text[3];
 
-        /// <summary>Hairstyle row on the right (outfit colours shown) or inside the colour plate under the hair colours (fixed outfit).</summary>
-        void PlaceStyleRow(bool inPlate)
-        {
-            ((RectTransform)styleRow.transform).anchoredPosition = inPlate ? new Vector2(PlateX + (PlateW - RightW) * 0.5f, -(PlateY + 288f)) : new Vector2(RightX, -420f);
-            styleHeader.SetActive(inPlate && styleRow.activeSelf);
-        }
-        readonly System.Collections.Generic.List<GameObject> outfitParts = new System.Collections.Generic.List<GameObject>();
+        static Sprite HeroSelectArt(string name) { return UiArt.Get("hero-select-ro/" + name); }
 
         void Build()
         {
-            root = CharacterFlowKit.Backdrop(transform, "CharacterCustomize");
-            stage = CharacterFlowKit.Stage(root);
-            titleText = CharacterFlowKit.Title(root, "CUSTOMIZE AND NAME", out titleRt);
+            root = UiKit.Fill(UiKit.Canvas(transform).transform, "CharacterCustomize");
+            UiKit.Panel(root, Color.black, true); // also stops every touch reaching the game below
+            RectTransform bg = UiKit.Fill(root, "Background");
+            Image bgImage = bg.gameObject.AddComponent<Image>();
+            bgImage.sprite = HeroSelectArt("bg");
+            bgImage.raycastTarget = false;
+            AspectRatioFitter fit = bg.gameObject.AddComponent<AspectRatioFitter>(); // covers any screen shape
+            fit.aspectMode = AspectRatioFitter.AspectMode.EnvelopeParent;
+            fit.aspectRatio = bgImage.sprite != null ? bgImage.sprite.rect.width / bgImage.sprite.rect.height : StageW / StageH;
 
-            banner = CharacterFlowKit.Pic(stage, "Banner", null, HeroX - BannerW * 0.5f, BannerBottom - BannerH, BannerW, BannerH);
-            banner.preserveAspect = false;
-            float ph = PedestalW / PedestalAspect;
-            CharacterFlowKit.Pic(stage, "Pedestal", CharacterFlowKit.Art("pedestal"), HeroX - PedestalW * 0.5f, FeetY - FeetOnPedestal * ph, PedestalW, ph);
+            stage = new GameObject("Stage", typeof(RectTransform)).GetComponent<RectTransform>();
+            stage.SetParent(root, false);
+            stage.anchorMin = stage.anchorMax = stage.pivot = new Vector2(0.5f, 0.5f);
+            stage.sizeDelta = new Vector2(StageW, StageH);
+
+            Pic(stage, "Logo", HeroSelectArt("logo"), 18f, 6f, 214f, 86f);
+            Image title = Pic(stage, "Title", HeroSelectArt("title-banner"), StageW * 0.5f, 6f, 560f, 104f, new Vector2(0.5f, 1f));
+            titleText = Txt(title.rectTransform, "Text", 0f, 0f, 560f, 88f, "Customize Character", 33, Ink, TextAnchor.MiddleCenter, Serif);
+
+            step1 = UiKit.Rect(stage, "Step1", 0f, 0f, StageW, StageH);
+            step2 = UiKit.Rect(stage, "Step2", 0f, 0f, StageW, StageH);
+            BuildStep2Frame(); // the wide panel sits behind the hero, so it is built before the shared pedestal / hero
+
+            pedestalRt = Pic(stage, "Pedestal", HeroSelectArt("pedestal"), HeroX, FeetY, PedestalW, PedestalW / PedestalAspect, new Vector2(0.5f, 1f - PedestalFeet)).rectTransform;
             float viewW = HeroViewH * HeroColumnW / HeroPreviewStage.ViewH;
-            float feetOffset = HeroViewH * HeroPreviewStage.FeetFromBottom / HeroPreviewStage.ViewH;
-            RectTransform heroRt = UiKit.Rect(stage, "Hero", HeroX - viewW * 0.5f, FeetY + feetOffset - HeroViewH, viewW, HeroViewH);
+            heroRt = UiKit.Rect(stage, "Hero", 0f, 0f, viewW, HeroViewH);
+            heroRt.pivot = new Vector2(0.5f, HeroPreviewStage.FeetFromBottom / HeroPreviewStage.ViewH); // the pivot is the feet
             preview = HeroPreviewStage.Create(transform, heroRt.gameObject.AddComponent<RawImage>(), 1, HeroColumnW);
 
-            BuildColourPlate();
-            BuildRightPlates();
-            heroRt.SetAsLastSibling(); // the down idle sword tip reaches the colour plate's edge: the hero stands in front of it, never cut
+            BuildStep1();
+            BuildStep2Content();
+            stepBar = BuildStepBar(stage);
+        }
+
+        void FitStage()
+        {
+            float s = Mathf.Min(root.rect.width / StageW, root.rect.height / StageH);
+            if (s > 0f) stage.localScale = new Vector3(s, s, 1f);
+        }
+
+        // ---- step 1: Customize Character ----
+
+        void BuildStep1()
+        {
+            RectTransform left = Sliced(step1, "HairPanel", "panel-tall", LeftX, PanelY, PanelW, PanelH, 1.3f).rectTransform;
+            RectTransform right = Sliced(step1, "FacePanel", "panel-tall", RightX, PanelY, PanelW, PanelH, 1.3f).rectTransform;
+            BuildHairPanel(left);
+            BuildFacePanel(right);
+            ArtButton(step1, "TurnLeft", "btn-arrow", HeroX - ArrowDx - ArrowSize * 0.5f, ArrowY - ArrowSize * 0.5f, ArrowSize, ArrowSize, () => OnTurn(-1));
+            ArtButton(step1, "TurnRight", "btn-arrow", HeroX + ArrowDx - ArrowSize * 0.5f, ArrowY - ArrowSize * 0.5f, ArrowSize, ArrowSize, () => OnTurn(1), true);
             Text unused;
-            backButton = CharacterFlowKit.RoButton(stage, "LookBack", RoSoftSprites.Shape.Secondary, HeroX - 182f, 556f, 200f, 64f, "BACK", 26, OnBack, out unused);
-            createButton = CharacterFlowKit.RoButton(stage, "Create", RoSoftSprites.Shape.Primary, HeroX + 32f, 556f, 200f, 64f, "CREATE", 26, Submit, out createLabel);
-            status = UiKit.Label(stage, "Status", RightX, RightY + RightH + 12f, RightW, 70f, "", 16, CharacterFlowKit.Soft, TextAnchor.UpperCenter, true);
+            backButton = KitButton(step1, "LookBack", "btn-blue", "icon-back", 115f, ButtonY, 240f, ButtonH, "BACK", 30, OnBack, out unused);
+            randomButton = KitButton(step1, "Random", "btn-gold", "icon-dice", HeroX - ButtonW * 0.5f, ButtonY, ButtonW, ButtonH, "Random", 30, OnRandom, out unused);
+            nextButton = KitButton(step1, "Next", "btn-teal", "icon-next", 932f, ButtonY, ButtonW, ButtonH, "NEXT", 30, OnNext, out nextLabel);
+            // the label first, the chevron after it (ChatGPT: "NEXT >")
+            nextButton.transform.Find("Row/Icon").SetAsLastSibling();
         }
 
-        void BuildColourPlate()
-        {
-            RectTransform p = CharacterFlowKit.RoPiece(stage, "ColourPlate", RoSoftSprites.Shape.Card, PlateX, PlateY, PlateW, PlateH).rectTransform;
-            CharacterFlowKit.RoText(p, "HairHeader", 0f, 16f, PlateW, 28f, "HAIR COLOR", 21, RoSoftTheme.Ink);
-            hairSwatches = Swatches(p, "Hair", Mathf.Min(HeroPalettes.HairCount, CharacterAppearanceData.HairColorCount), 50f, OnHair);
-            hairName = CharacterFlowKit.RoText(p, "HairName", 0f, 194f, PlateW, 26f, "", 19, RoSoftTheme.MintDark);
-            Image gem = CharacterFlowKit.Pic(p, "Divider", UiArt.Get("ro-soft/divider-gem"), 24f, 226f, PlateW - 48f, 16f);
-            gem.preserveAspect = false;
-            Text outfitHeader = CharacterFlowKit.RoText(p, "OutfitHeader", 0f, 248f, PlateW, 28f, "OUTFIT COLOR", 21, RoSoftTheme.Ink);
-            outfitSwatches = Swatches(p, "Outfit", Mathf.Min(HeroPalettes.OutfitCount, CharacterAppearanceData.OutfitColorCount), 282f, OnOutfit);
-            outfitName = CharacterFlowKit.RoText(p, "OutfitName", 0f, 426f, PlateW, 26f, "", 19, RoSoftTheme.MintDark);
-            // the outfit block hides for a class whose body keeps its painted outfit (RO Fantasy bodies: HeroLayeredSet.FixedOutfit)
-            outfitParts.Clear();
-            outfitParts.Add(gem.gameObject);
-            outfitParts.Add(outfitHeader.gameObject);
-            outfitParts.Add(outfitName.gameObject);
-            foreach (Swatch s in outfitSwatches) outfitParts.Add(s.Frame.gameObject);
-            Text unused;
-            randomButton = CharacterFlowKit.RoButton(p, "Random", RoSoftSprites.Shape.Gold, (PlateW - 190f) * 0.5f, 462f, 190f, 56f, "RANDOM", 22, OnRandom, out unused);
+        // ---- step 2: Name & Create ----
 
-            // Hairstyle row: only when the class has more than one layered hairstyle (every class has one today; the index plumbing stays).
-            // A fixed-outfit class (RO Fantasy) shows the row in the colour plate where the outfit colours were, under its own header.
-            styleHeader = CharacterFlowKit.RoText(p, "StyleHeader", 0f, 248f, PlateW, 28f, "HAIRSTYLE", 21, RoSoftTheme.Ink).gameObject;
-            styleRow = UiKit.Rect(stage, "StyleRow", RightX, 420f, RightW, 60f).gameObject;
-            CharacterFlowKit.RoPiece(styleRow.transform, "Face", RoSoftSprites.Shape.Row, 60f, 4f, RightW - 120f, 52f);
-            styleText = CharacterFlowKit.RoText(styleRow.transform, "Style", 60f, 4f, RightW - 120f, 52f, "", 20, RoSoftTheme.Ink);
-            CharacterFlowKit.RoButton(styleRow.transform, "StylePrev", RoSoftSprites.Shape.Secondary, 0f, 4f, 52f, 52f, "<", 26, () => OnStyle(-1), out unused);
-            CharacterFlowKit.RoButton(styleRow.transform, "StyleNext", RoSoftSprites.Shape.Secondary, RightW - 52f, 4f, 52f, 52f, ">", 26, () => OnStyle(1), out unused);
+        void BuildStep2Frame()
+        {
+            Sliced(step2, "NamePanel", "panel-wide", NamePanelX, NamePanelY, NamePanelW, NamePanelH, 1.35f);
         }
 
-        /// <summary>Rows of four swatches (five when more than 8) from y (a short last row is centred); tap = pick that palette index.</summary>
-        Swatch[] Swatches(RectTransform plate, string name, int count, float y, System.Action<int> pick)
+        void BuildStep2Content()
         {
-            var list = new Swatch[count];
-            int perRow = count > 8 ? 5 : 4; // 9 hair colours (Starlight Blonde, 24/11): 5 + 4 keeps two rows above the colour name
-            float rowW = (perRow - 1) * SlotStepX + SlotSize;
-            for (int i = 0; i < count; i++)
-            {
-                int row = i / perRow, col = i % perRow;
-                int inRow = Mathf.Min(perRow, count - row * perRow);
-                float x0 = (PlateW - rowW) * 0.5f + (perRow - inRow) * SlotStepX * 0.5f;
-                var s = new Swatch();
-                s.Frame = CharacterFlowKit.RoPiece(plate, name + i, RoSoftSprites.Shape.Cell, x0 + col * SlotStepX, y + row * SlotStepY, SlotSize, SlotSize);
-                s.Disc = CharacterFlowKit.Pic(s.Frame.rectTransform, "Disc", CharacterFlowKit.Art("swatch"), DiscInset, DiscInset, SlotSize - 2f * DiscInset, SlotSize - 2f * DiscInset);
-                int index = i;
-                CharacterFlowKit.Clickable(s.Frame.rectTransform, s.Frame, () => pick(index));
-                list[i] = s;
-            }
-            return list;
-        }
+            RectTransform inner = Sliced(step2, "NameInner", "panel-wide", InnerX, InnerY, InnerW, InnerH, 2.1f).rectTransform;
+            float cx = InnerW * 0.5f;
+            Pic(inner, "Emblem", Kit("emblem-quill"), cx - 78f, 12f, 156f, 62f);
+            Txt(inner, "Prompt", 0f, 70f, InnerW, 40f, "Choose a name for your adventure!", 24, InkSoft, TextAnchor.MiddleCenter, Serif);
 
-        void BuildRightPlates()
-        {
-            namePlate = CharacterFlowKit.RoPiece(stage, "NamePlate", RoSoftSprites.Shape.Card, RightX, RightY, RightW, RightH).gameObject;
-            Transform p = namePlate.transform;
-            CharacterFlowKit.RoText(p, "NameHeader", 0f, 16f, RightW, 26f, "CHARACTER NAME", 20, RoSoftTheme.Ink);
-            RectTransform field = UiKit.Rect(p, "Input", 22f, 56f, 220f, 48f);
-            Image fieldBg = UiWinKit.Sliced(field, "chat-input", 48f / 96f, true);
-            Text placeholder = UiKit.Label(UiKit.Fill(field, "Placeholder"), "Enter a name", 20, new Color(0.6f, 0.65f, 0.75f), TextAnchor.MiddleLeft);
-            Text typed = UiKit.Label(UiKit.Fill(field, "Typed"), "", 24, Color.white, TextAnchor.MiddleLeft);
-            placeholder.rectTransform.offsetMin = typed.rectTransform.offsetMin = new Vector2(14f, 2f);
-            placeholder.rectTransform.offsetMax = typed.rectTransform.offsetMax = new Vector2(-10f, -2f);
-            placeholder.horizontalOverflow = typed.horizontalOverflow = HorizontalWrapMode.Overflow;
+            // name field (pill) + clear button inside its right end + the dice square beside it
+            const float FieldX = 46f, FieldY = 118f, FieldW = 476f, FieldH = 58f;
+            Image fieldBg = Sliced(inner, "Input", "name-field", FieldX, FieldY, FieldW, FieldH, 87f / FieldH);
+            fieldBg.raycastTarget = true;
+            RectTransform field = fieldBg.rectTransform;
+            Text placeholder = Txt(field, "Placeholder", 26f, 0f, FieldW - 80f, FieldH, "Enter a name", 24, new Color(0.62f, 0.55f, 0.48f), TextAnchor.MiddleLeft);
+            Text typed = Txt(field, "Typed", 26f, 0f, FieldW - 80f, FieldH, "", 28, Ink, TextAnchor.MiddleLeft, Serif);
             placeholder.fontStyle = FontStyle.Italic;
+            placeholder.horizontalOverflow = typed.horizontalOverflow = HorizontalWrapMode.Overflow;
             input = field.gameObject.AddComponent<InputField>();
             input.targetGraphic = fieldBg; input.textComponent = typed; input.placeholder = placeholder;
             input.lineType = InputField.LineType.SingleLine;
             input.characterLimit = NameMax;
+            input.customCaretColor = true; input.caretColor = Ink;
             input.onValidateInput = (text, pos, c) => IsNameChar(c) ? c : '\0'; // the server only takes letters, digits and _
             input.onValueChanged.AddListener(v => { hintDirty = true; offlineStatus = ""; });
-            Image dice = CharacterFlowKit.Pic(p, "Dice", CharacterFlowKit.Art("dice"), 252f, 56f, 48f, 48f);
-            dice.raycastTarget = true;
-            diceButton = CharacterFlowKit.Clickable(dice.rectTransform, dice, OnDice);
-            hint = CharacterFlowKit.RoText(p, "Hint", 10f, 116f, RightW - 20f, 44f, NameHint, 15, RoSoftTheme.InkSoft, TextAnchor.UpperCenter);
+            clearButton = ArtButton(field, "Clear", "btn-clear", FieldW - 50f, (FieldH - 36f) * 0.5f, 36f, 36f, () => input.text = "");
+            diceButton = ArtButton(inner, "Dice", "btn-dice", FieldX + FieldW + 12f, FieldY - 1f, 66f, 66f, OnDice); // the art's bevel sits low: 3 below geometric centre looks centred
 
-            notePlate = CharacterFlowKit.RoPiece(stage, "NotePlate", RoSoftSprites.Shape.Card, RightX, RightY, RightW, RightH).gameObject;
-            note = CharacterFlowKit.RoText(notePlate.transform, "Note", 22f, 18f, RightW - 44f, RightH - 36f, "", 17, RoSoftTheme.Ink, TextAnchor.MiddleCenter);
+            // the rule line: info icon + text centred as one row
+            RectTransform ruleRow = UiKit.Rect(inner, "Rule", 0f, 190f, InnerW, 30f);
+            var lay = ruleRow.gameObject.AddComponent<HorizontalLayoutGroup>();
+            lay.spacing = 8f; lay.childAlignment = TextAnchor.MiddleCenter;
+            lay.childControlWidth = lay.childControlHeight = true; lay.childForceExpandWidth = lay.childForceExpandHeight = false;
+            Image info = Pic(ruleRow, "Info", Kit("icon-info"), 0f, 0f, 1f, 1f);
+            var ile = info.gameObject.AddComponent<LayoutElement>(); ile.preferredWidth = ile.preferredHeight = 22f;
+            hint = Txt(ruleRow, "Hint", 0f, 0f, 1f, 1f, NameHint, 17, NameInk, TextAnchor.MiddleCenter);
+            hint.horizontalOverflow = HorizontalWrapMode.Overflow;
+
+            Image div = Pic(inner, "Divider", Kit("divider"), cx - 200f, 232f, 400f, 14f);
+            div.preserveAspect = false;
+
+            // error strip: pale red pill, icon + message centred; hidden when there is nothing to say
+            Image strip = Sliced(inner, "Error", "error-strip", 56f, 258f, InnerW - 112f, 38f, 69f / 38f);
+            errorStrip = strip.gameObject;
+            var slay = strip.gameObject.AddComponent<HorizontalLayoutGroup>();
+            slay.padding = new RectOffset(16, 16, 0, 0); slay.spacing = 8f; slay.childAlignment = TextAnchor.MiddleCenter;
+            slay.childControlWidth = slay.childControlHeight = true; slay.childForceExpandWidth = slay.childForceExpandHeight = false;
+            Image err = Pic(strip.rectTransform, "Icon", Kit("icon-error"), 0f, 0f, 1f, 1f);
+            var ele = err.gameObject.AddComponent<LayoutElement>(); ele.preferredWidth = ele.preferredHeight = 24f;
+            status = Txt(strip.rectTransform, "Status", 0f, 0f, 1f, 1f, "", 18, NameBad, TextAnchor.MiddleCenter, null, true);
+            var sle = status.gameObject.AddComponent<LayoutElement>(); sle.flexibleWidth = 0f;
+
+            Text unused;
+            nameBackButton = KitButton(inner, "NameBack", "btn-blue", "icon-back", 46f, 320f, 220f, 62f, "Back", 30, OnNameBack, out unused);
+            createButton = KitButton(inner, "Create", "btn-teal", "icon-check", 306f, 320f, 290f, 62f, "Create Character", 28, Submit, out createLabel);
+        }
+
+        void ShowStatus(string s, bool bad)
+        {
+            bool on = nameStep && !string.IsNullOrEmpty(s);
+            if (errorStrip.activeSelf != on) errorStrip.SetActive(on);
+            status.text = s ?? "";
+            status.color = bad ? NameBad : NameInk;
+        }
+
+        // ---- step bar: Select Class > Customize > Name & Create (the current step teal) ----
+
+        static readonly string[] StepNames = { "Select Class", "Customize", "Name & Create" };
+        static readonly string[] StepIcons = { "icon-step-class", "icon-step-face", "icon-step-name" };
+
+        RectTransform BuildStepBar(Transform parent)
+        {
+            RectTransform bar = UiKit.Rect(parent, "StepBar", 0f, 0f, 10f, 40f);
+            bar.pivot = new Vector2(0.5f, 0.5f);
+            var lay = bar.gameObject.AddComponent<HorizontalLayoutGroup>();
+            lay.spacing = 4f; lay.childAlignment = TextAnchor.MiddleCenter;
+            lay.childControlWidth = lay.childControlHeight = true; lay.childForceExpandWidth = lay.childForceExpandHeight = false;
+            bar.gameObject.AddComponent<ContentSizeFitter>().horizontalFit = ContentSizeFitter.FitMode.PreferredSize;
+            for (int i = 0; i < 3; i++)
+            {
+                if (i > 0)
+                {
+                    Image chev = Pic(bar, "Chevron" + i, Kit("step-chevron"), 0f, 0f, 1f, 1f);
+                    var cle = chev.gameObject.AddComponent<LayoutElement>(); cle.preferredWidth = 14f; cle.preferredHeight = 20f;
+                }
+                Image pill = Sliced(bar, "Step" + i, "step", 0f, 0f, 1f, 1f, 94f / 40f);
+                var ple = pill.gameObject.AddComponent<LayoutElement>(); ple.preferredHeight = 40f;
+                var play = pill.gameObject.AddComponent<HorizontalLayoutGroup>();
+                play.padding = new RectOffset(26, 26, 0, 2); play.spacing = 8f; play.childAlignment = TextAnchor.MiddleCenter;
+                play.childControlWidth = play.childControlHeight = true; play.childForceExpandWidth = play.childForceExpandHeight = false;
+                Image icon = Pic(pill.rectTransform, "Icon", Kit(StepIcons[i]), 0f, 0f, 1f, 1f);
+                var ile = icon.gameObject.AddComponent<LayoutElement>(); ile.preferredWidth = ile.preferredHeight = 24f;
+                Text t = Txt(pill.rectTransform, "Label", 0f, 0f, 1f, 1f, StepNames[i], 18, Ink, TextAnchor.MiddleCenter, Serif);
+                t.horizontalOverflow = HorizontalWrapMode.Overflow;
+                stepPills[i] = pill;
+                stepLabels[i] = t;
+            }
+            return bar;
+        }
+
+        /// <summary>Step 1 or 2: panels, title, the hero's place, the lit step pill.</summary>
+        void ShowStep(bool name)
+        {
+            nameStep = name && Naming;
+            step1.gameObject.SetActive(!nameStep);
+            step2.gameObject.SetActive(nameStep);
+            SetThumbsActive(!nameStep);
+            titleText.text = nameStep ? "Name & Create" : "Customize Character";
+            nextLabel.text = Naming ? "NEXT" : "CONFIRM";
+            float x = nameStep ? NameHeroX : HeroX, feet = nameStep ? NameFeetY : FeetY;
+            heroRt.anchoredPosition = new Vector2(x, -feet);
+            float pw = nameStep ? 290f : PedestalW;
+            pedestalRt.sizeDelta = new Vector2(pw, pw / PedestalAspect);
+            pedestalRt.anchoredPosition = new Vector2(x, -feet);
+            stepBar.anchoredPosition = new Vector2(StageW * 0.5f, nameStep ? -172f : -101f); // ChatGPT review 1: off the ribbon, 8 above the panels
+            for (int i = 0; i < 3; i++)
+            {
+                bool lit = i == (nameStep ? 2 : 1);
+                stepPills[i].sprite = Kit(lit ? "step-active" : "step");
+                stepLabels[i].color = lit ? Cream : Ink;
+                Shadow sh = stepLabels[i].GetComponent<Shadow>();
+                if (lit && sh == null) { sh = stepLabels[i].gameObject.AddComponent<Shadow>(); sh.effectColor = ButtonShadow; sh.effectDistance = new Vector2(1f, -1f); }
+                if (sh != null) sh.enabled = lit;
+            }
+            if (nameStep) { previewDir = 0; preview.SetPose(0, previewDir); input.ActivateInputField(); } // facing the player: a last look at face and hair
+            hintDirty = true;
         }
     }
 }

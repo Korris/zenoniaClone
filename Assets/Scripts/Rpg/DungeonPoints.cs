@@ -66,8 +66,8 @@ namespace ZenoniaProto.Rpg
             new WaypointDef("rootburrow2", "rootburrow2", "Rootburrow 2F", 68, 9, 66, 9),
             new WaypointDef("rootburrow3", "rootburrow3", "Rootburrow 3F", 69, 37, 67, 37),
             // Taurus quest touch points (T-M03 / T-M04): solid greybox tiles of Clover Meadows (Tools/build-tau-greybox-rows.py RUNESTONE / ANCIENT_ROOTS), reached from the free tile beside them.
-            new WaypointDef(TauRunestoneId, "tauCloverMeadows", "Brook Runestone", 38, 23, 38, 22, true),
-            new WaypointDef(TauAncientRootsId, "tauCloverMeadows", "Ancient Roots", 53, 9, 55, 9, true),
+            new WaypointDef(TauRunestoneId, "tauCloverMeadows", "Brook Runestone", 60, 39, 60, 40, true),
+            new WaypointDef(TauAncientRootsId, "tauCloverMeadows", "Ancient Roots", 51, 10, 51, 12, true),
             // Ancient Root Shrine (phase 06): the entrance crystal and the checkpoint crystal in front of the boss hall (a hero who falls wakes at the entrance and warps back in one touch), plus the Memory Amber (quest touch point).
             new WaypointDef(TauShrineGateId, "tauAncientRootShrine", "Ancient Root Shrine (Entrance)", 2, 41, 3, 41),
             new WaypointDef(TauShrineDeepId, "tauAncientRootShrine", "Ancient Root Shrine (Boss Hall)", 62, 45, 62, 46),

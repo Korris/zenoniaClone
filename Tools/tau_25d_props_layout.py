@@ -9,7 +9,7 @@ import math, random
 
 SIZE = {
     # WV-SHEET-01 major buildings
-    "tauGuildHallHouse": (11.5, 10, 2), "tauForgeHouse": (8.0, 7, 2), "tauWindmillTower": (5.5, 4, 2), "tauCardTent": (5.0, 4, 2),
+    "tauGuildHallHouse": (13.0, 12, 2), "tauForgeHouse": (9.5, 8, 2), "tauWindmillTower": (5.5, 4, 2), "tauCardTent": (5.0, 4, 2),
     "tauFruitStall": (2.8, 2, 2), "tauGoodsStall": (2.8, 2, 2),
     # WV-SHEET-02 great oak + plaza
     "tauGreatOakTree": (9.0, 3, 1), "tauOakPlanterRing": (5.4, 3, 0), "tauBenchA": (1.9, 2, 0), "tauBenchB": (1.9, 2, 0),
@@ -50,8 +50,8 @@ SIZE = {
     "tauBrookRunestone": (1.5, 1, 1), "tauAncientRootsStones": (2.4, 2, 2), "tauShrineEntrance": (10.0, 8, 0), "tauAncientSlab": (2.0, 1, 1),
     "tauRootColumn": (2.0, 1, 1), "tauSacredRoots": (3.0, 2, 0), "tauRuneStoneBroken": (2.0, 2, 0), "tauGeminiGateMarker": (4.6, 4, 2),
     # Willowbrook Village V2 (25/11/2026): ChatGPT prop sheets 1-5 cut from Assets/ArtLibrary/maps/taurus/village-v2/wv2-sheet*.png (layout Tools/tau_village_props_layout.py)
-    "tauInnHouse": (10.0, 8, 2), "tauCottageHouseA": (6.0, 5, 2), "tauCottageHouseB": (6.0, 5, 2), "tauCottageHouseC": (5.0, 4, 2), "tauCottageHouseD": (5.0, 4, 2),
-    "tauStoreHouse": (5.0, 4, 2), "tauCardShopHouse": (11.0, 9, 2), "tauPetHouse": (9.5, 8, 2), "tauLakeGazebo": (6.0, 5, 2),
+    "tauInnHouse": (11.0, 9, 2), "tauCottageHouseA": (6.0, 5, 2), "tauCottageHouseB": (6.0, 5, 2), "tauCottageHouseC": (6.0, 5, 2), "tauCottageHouseD": (5.0, 4, 2),
+    "tauStoreHouse": (5.0, 4, 2), "tauCardShopHouse": (12.0, 10, 2), "tauPetHouse": (10.5, 9, 2), "tauLakeGazebo": (6.0, 5, 2),
     "tauMarketStallA": (3.6, 3, 0), "tauMarketStallB": (3.6, 3, 0), "tauMarketTent": (6.0, 5, 0), "tauMarketBanner": (1.5, 1, 0), "tauFlowerPlanterBox": (2.4, 2, 0),
     "tauBuntingPosts": (4.0, 3, 0), "tauCratesSacks": (2.4, 2, 0), "tauOakPlanterBed": (3.9, 3, 0), "tauParkBench": (2.2, 2, 0), "tauBannerLampPost": (1.4, 1, 0),
     "tauLakeDock": (3.7, 3, 0), "tauFlowerArch": (4.5, 4, 0), "tauGatherPergola": (6.0, 5, 0), "tauLilyPads": (3.0, 2, 0), "tauFallsRocks": (5.0, 4, 2),
@@ -61,13 +61,60 @@ SIZE = {
     # round 2 (ChatGPT review "chưa liền mạch"): 3 wall variants with a visible coping top + a 2-tile filler; stairs v2 with a top landing and the wall
     # jambs hugging the opening
     "tauTerraceWall": (4.0, 4, 2), "tauTerraceWallB": (4.0, 4, 2), "tauTerraceWallC": (4.0, 4, 2), "tauTerraceWallShort": (2.0, 2, 2),
+    "tauHousePlinthWide": (10.0, 10, 0), "tauHousePlinthMid": (6.5, 6, 0), "tauHousePlinthSmall": (5.0, 5, 0),   # V3 round 2: under the houses
+    "tauTerraceWallEndL": (3.3, 2, 2), "tauTerraceWallEndR": (3.3, 2, 2),   # V3 round 2: wall ends turning back into depth   # V3 lake rim: one flat painting, 33 tiles wide, stretched 1.15 (lies flat, re-foreshortened by the camera)
     "tauTerraceStairs": (10.0, 6, 0), "tauTerracePillar": (1.3, 1, 2),   # 10 m: its jamb walls meet the runs ending 2 tiles from the opening
     # sheets 6-7: trees / bushes / rocks (magenta) and garden pieces (green); the long bridge lies flat over the lake bridge tiles (squashed to their 3 rows)
     "tauRoundTreeA": (5.5, 1, 1), "tauRoundTreeB": (5.0, 1, 1), "tauPineTree": (3.4, 1, 1), "tauPineTreeSmall": (2.3, 1, 1), "tauRoundBush": (2.4, 2, 0),
     "tauFlowerBushSmall": (2.4, 2, 0), "tauMossRocks": (3.0, 2, 1), "tauCherryTree": (5.5, 1, 1), "tauCherryTreeSmall": (3.4, 1, 1),
     "tauLakeBridgeLong": (12.4, 12, 0, 0.8), "tauGardenMonument": (3.6, 3, 2), "tauParasolTable": (3.6, 3, 0), "tauSheep": (2.2, 2, 0), "tauLamb": (1.5, 1, 0),
     "tauFlowerBasket": (2.2, 2, 0),
+    # Willowbrook V4 (27/11/2026, village-v4 sheets): the Sunwell fountain (stands on its 6x5 basin block), two bridges lying flat over the canal's 4 deck rows
+    "tauSunwellFountain": (8.0, 6, 0),
+    "tauPlazaCompassInlay": (8.0, 8, 0, 1.15),   # flat (name has "Inlay"), re-foreshortened by the camera
+    # Willowbrook V5 "Oakvale Crossing" (27/11/2026, village-v5 sheets): the big houses stand on their solid blocks (Tools/tau_village_greybox_layout.BLOCKS);
+    # their WIDTH comes from the door (HUMAN_SCALE below, map-design-rules 29: a big house is big by storeys and bays, never by scaling a small one up)
+    "tauV5GuildTerraceStairs": (17.0, 9, 0, 1.15),   # sheet 8 v2: the flight + its own jamb walls; V6: 9-tile opening -> 17 wide, stretched 1.15 so its walls match the 2-tile kit
+    "tauV5TaurusStatue": (5.0, 4, 2),
+    # east gatehouse split by Tools/cut-village-v5-east-gate.py (widths printed there, one scale): back = north tower + arch bridge, sorted on row 44 just
+    # south of the passage (a hero in the passage is drawn under the bridge, seen through the arch); front = the south tower on its block
+    "tauV5EastGateBack": (10.2, 9, 0), "tauV5EastGateFront": (7.25, 9, 2),
 }
+
+
+# Human scale (map-design-rules 29, user 27/11/2026): name -> (door height in px measured on the cut PNG, wanted door height in hero heights H, FootW).
+# SIZE width = alpha width of the cut PNG x (door H x 1.8 tiles) / door px, so the door is ~1.3-1.5 H tall in game whatever the sheet's own scale.
+HUMAN_SCALE = {
+    "tauV5GuildHallHouse": (135, 1.45, 26),
+    # V6 turned houses (village-v6/wv6-*): door px measured the same way (arched door incl. its arch)
+    "tauV6CardShopHouseSE": (160, 1.3, 17), "tauV6ForgeHallHouseSW": (190, 1.3, 14), "tauV6InnHouseSE": (170, 1.3, 17), "tauV6TradeGuildHouseSW": (195, 1.3, 14),
+    "tauV6PetKeeperHouseSE": (145, 1.3, 11), "tauV6NorthHouseSW": (145, 1.3, 11),
+    "tauV5CardShopHouse": (115, 1.3, 23),
+    "tauV5ForgeHallHouse": (120, 1.3, 23),
+    "tauV5InnHouse": (150, 1.3, 25),
+    "tauV5TradeGuildHouse": (170, 1.3, 22),
+    "tauV5NorthHouse": (125, 1.3, 13), "tauV5SouthEastHouse": (120, 1.3, 16),
+    "tauV5SouthHouse": (110, 1.3, 15), "tauV5ApothecaryHouse": (105, 1.3, 7), "tauV5OreStoreHouse": (125, 1.3, 7),
+    "tauV5KioskStallWest": (110, 0.6, 7), "tauV5KioskStallEast": (105, 0.6, 7),   # kiosks: the counter (0.6 H), not a door
+    "tauV5PetKeeperHouse": (180, 1.3, 16), "tauV5PetBarnHouse": (180, 1.3, 12),   # barn: no door, same sheet scale as the house
+}
+HERO_TILES = 1.8
+
+
+def _human_scale_sizes():
+    import os
+    from PIL import Image
+    import numpy as np
+    cut = os.path.join(os.path.dirname(os.path.dirname(os.path.abspath(__file__))), "Assets", "ArtLibrary", "maps", "taurus", "props", "cut")
+    for name, (door_px, door_h, fw) in HUMAN_SCALE.items():
+        p = os.path.join(cut, name + ".png")
+        if not os.path.exists(p): continue
+        a = np.asarray(Image.open(p))[..., 3]; cols = np.nonzero(a.max(0) > 40)[0]
+        SIZE[name] = (round(float(cols[-1] - cols[0] + 1) * door_h * HERO_TILES / door_px, 2), fw, 2)
+
+
+_human_scale_sizes()
+
 
 
 def P(name, tx, ty): return (name, tx, ty)

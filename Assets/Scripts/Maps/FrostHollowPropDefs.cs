@@ -11,21 +11,21 @@ namespace ZenoniaProto
     {
         static readonly Dictionary<string, PropDef> Defs = new Dictionary<string, PropDef>
         {
-            { "fhPineBig", new PropDef(3.75f, 5.75f, 1, 1) },
-            { "fhPineMid", new PropDef(2.75f, 4f, 1, 1) },
-            { "fhPineSlim", new PropDef(2f, 2.75f, 1, 1) },
-            { "fhPineSapling", new PropDef(1.5f, 2.5f, 1, 0) },
-            { "fhDeadTree", new PropDef(3.25f, 3.75f, 1, 1) },
-            { "fhDeadTreeWide", new PropDef(3f, 3f, 1, 1) },
+            { "fhPineBig", new PropDef(3.5f, 4.25f, 1, 1) },
+            { "fhPineMid", new PropDef(2.5f, 3.25f, 1, 1) },
+            { "fhPineSlim", new PropDef(1.5f, 3.25f, 1, 1) },
+            { "fhPineSapling", new PropDef(1.5f, 1.75f, 1, 0) },
+            { "fhDeadTree", new PropDef(3.0f, 3.5f, 1, 1) },
+            { "fhDeadTreeWide", new PropDef(3.5f, 3.25f, 1, 1) },
             { "fhCrystalBig", new PropDef(2.0f, 2.0f, 1, 1) },
-            { "fhCrystalMid", new PropDef(1.5f, 1.5f, 1, 0) },
-            { "fhCrystalSmall", new PropDef(1.25f, 1f, 1, 0) },
-            { "fhRuneTall", new PropDef(1.5f, 1.5f, 1, 1) },
-            { "fhRuneShort", new PropDef(1.5f, 1f, 1, 1) },
-            { "fhBoulder", new PropDef(3.25f, 2.25f, 2, 1) },
-            { "fhRock", new PropDef(1.75f, 1.5f, 1, 0) },
-            { "fhRockSmall", new PropDef(1.5f, 1f, 1, 0) },
-            { "fhStump", new PropDef(1.5f, 1f, 1, 0) },
+            { "fhCrystalMid", new PropDef(1.0f, 1.5f, 1, 0) },
+            { "fhCrystalSmall", new PropDef(1.0f, 1.0f, 1, 0) },
+            { "fhRuneTall", new PropDef(1.0f, 2.5f, 1, 1) },
+            { "fhRuneShort", new PropDef(1.0f, 1.75f, 1, 1) },
+            { "fhBoulder", new PropDef(3.0f, 2.25f, 2, 1) },
+            { "fhRock", new PropDef(1.5f, 1.5f, 1, 0) },
+            { "fhRockSmall", new PropDef(1.0f, 1.0f, 1, 0) },
+            { "fhStump", new PropDef(1.0f, 1.0f, 1, 0) },
             { "fhBones", new PropDef(1.5f, 1.25f, 1, 0) },
             { "fhRibcage", new PropDef(2.0f, 1.75f, 2, 0) },
             { "fhFence", new PropDef(2.0f, 1.5f, 2, 1) },
@@ -33,6 +33,7 @@ namespace ZenoniaProto
             { "fhTowerShort", new PropDef(1.5f, 1.75f, 1, 1) },
             { "fhTent", new PropDef(3.5f, 2.25f, 3, 2) },
             { "fhCampfire", new PropDef(2.0f, 1.5f, 1, 1) },
+            // fh* sizes back to the 2D Frost Hollow of 20/11 (commit 3400013d, user 27/11: "frost hollow 2D cũ"); the cliff defs below stay for reference only.
             // 2.5D (21/11/2026): standing ice-rock cliffs on solid tiles north of the snow (FrostHollowCliffProps, Tools/place-map-25d-dungeon-props.py frost-hollow).
             // They stand only on tiles the rows already block, so FootH 1 changes no collision; fhCliffLow lies flat south of the snow (walk-through).
             { "fhCliffA", new PropDef(2.5f, 2.75f, 2, 1) },

@@ -1,80 +1,80 @@
-"""Willowbrook Village V2 (100x100 since 25/11/2026 13:25): the social-hub town of Taurus, rows + named districts traced from ChatGPT's concept.
+"""Willowbrook Village V6 "Compact Town" (27/11/2026, 116x66): the Taurus starting town, spread WEST -> EAST, houses close together, many turned 45 deg.
 
-Design: ChatGPT chat "Ragnarok Và Đạo Chúa" (Tay). The user (25/11): no separate market, players gather and sell round a LAKE in the middle; then
-"map đang bự quá, làm nhỏ lại": the concept-measured layout (160 units) is scaled by K = 0.625 to 100x100. Buildings keep their art size (only their centre moves).
-Concept: Assets/ArtLibrary/maps/taurus/village-v2/willowbrook-v2-concept-lake-chatgpt-2.png (1254 px = 160 concept units): the values inside sc() / srect() /
-sblock() were measured on it.
-Used by Tools/build-tau-greybox-rows.py (rows, checks, labelled layout) and Tools/tau_village_props_layout.py (props on the same coordinates).
-Coordinates are tiles, x right, y down (row 0 = north); every rect is inclusive (x0, y0, x1, y1).
-Row chars: T building / wall / fence   t tree or forest   x open meadow outside the wall (solid)   w water   g grass   p plaza   B bridge deck
+History: V5 "Oakvale Crossing" (160x80, ChatGPT tables) was approved, then the user played it: "cái làng này rộng quá đừng cho user cảm giác đi 1 hồi
+mới tới 1 cái nhà, và nhà cũng đừng lúc nào cũng giống như idle down thẳng mặt xuống mà hãy làm map kiểu khuynh hướng 3d ví dụ những ngôi nhà chéo mặt".
+V6 (ChatGPT chat "Ragnarok Và Đạo Chúa", concept + table docs/reference/world-design/village-v6-compact/): 116x66, a 10-row avenue, houses
+shoulder to shoulder on both sides, 2-4 s (10-20 tiles) door to door; Guild Hall (front-facing, on the one raised court) and the east gate stay as landmarks,
+most other houses face south-east / south-west (art drawn turned, never a rotated sprite). ChatGPT's table had overlapping rects (its boxes are
+sprite boxes, its south-row doors sat north of the houses): this file keeps its districts, orientations and NPC spots and re-fits the grid ("V6 fix").
+Houses are human scale (map-design-rules 29): their width comes from the door (tau_25d_props_layout.HUMAN_SCALE), their solid tiles from the sprite
+(tau_village_house_footprints: a staircase along a turned house's walls).
+Used by Tools/build-tau-greybox-rows.py (rows, checks), Tools/tau_village_props_layout.py (props) and Tools/build-tau-25d-ground.py (ground).
+Coordinates are tiles, x right (0 = west), y down (0 = north); every rect is inclusive (x0, y0, x1, y1).
+Row chars: T building / wall / prop block (solid)  t tree or forest (solid)  w water (solid)  g grass  d dirt path  p paving
 """
 import random
 
-K = 0.625                       # concept units (160) -> tiles (100)
-W = H = 100
+W, H = 116, 66
+
+START = (57, 33)                 # on the avenue in front of the Guild stairs
+# East gate: the avenue runs off the east edge through the gatehouse (same art and geometry as V5: towers 6 rows each side of an 8-row passage)
+GATE_ROWS = (29, 36)
+GATE_X0 = 107                    # gatehouse tiles x107-115
+PORTAL_X = 115
+ARRIVAL = (103, 32)              # where Clover Meadows' gate lands a hero: on the avenue west of the gatehouse
+
+# --- ground --------------------------------------------------------------------------------------------------------------------------------------
+AVENUE = (3, 28, PORTAL_X, 37)          # 10 rows; its middle 6 rows (30-35) stay free of anything blocking
+PLAZA_N = (40, 22, 77, 27)              # foot of the Guild stairs
+PLAZA_S = (39, 38, 78, 44)              # statue + fountain, crowd room south of the avenue
+SOUTH_LANE = (3, 57, 112, 59)           # the street the south houses' doors open on (their fronts face the camera)
+SOUTH_LANES = ((23, 38, 25, 56), (37, 38, 39, 56), (64, 45, 68, 56), (88, 38, 91, 56), (108, 38, 112, 59))   # avenue -> south lane between houses
+
+# --- raised Guild court ---------------------------------------------------------------------------------------------------------------------------
+TERRACES = (
+    dict(name="guild", plateau=(40, 2, 77, 19), wall_rows=(20, 21), x=(38, 79), stairs=((55, 63),), darken=0.92),
+)
+HEDGES = ((38, 2, 39, 21), (78, 2, 79, 21))
+GUILD_FORECOURT = (40, 16, 77, 19)
+
+# --- houses: (prop, tx = left tile, ty = front row, depth share of the sprite height) -----------------------------------------------------------------
+# North row: fronts on row 27, doors open on the avenue (row 28). South row: fronts on row 56, doors on the south lane; their solid depth reaches up to
+# ~85 % of the sprite (no walkable strip hidden behind a roof). SE / SW = front turned to face south-east / south-west.
+HOUSES = (
+    ("tauV6CardShopHouseSE", 3, 27, 0.6),       # B03 Monster Card shop (SE)
+    ("tauV6NorthHouseSW", 24, 27, 0.6),         # B04 home (SW)
+    ("tauV5GuildHallHouse", 44, 15, 0.6),       # B01 Guild Hall (front), on the court
+    ("tauV6ForgeHallHouseSW", 83, 27, 0.6),     # B06 Forge (SW, its hearth faces the plaza)
+    ("tauV5OreStoreHouse", 98, 27, 0.6),        # B07 ore store (front)
+    ("tauV6InnHouseSE", 5, 56, 0.85),           # B08 Oak & Ember inn (SE)
+    ("tauV6PetKeeperHouseSE", 26, 56, 0.85),    # B10 Pet Keeper (SE)
+    ("tauV5ApothecaryHouse", 40, 56, 0.85),     # B05 apothecary (front)
+    ("tauV5SouthHouse", 50, 56, 0.85),          # B09 home (front)
+    ("tauV6TradeGuildHouseSW", 69, 56, 0.85),   # B12 trade guild (SW)
+    ("tauV5SouthEastHouse", 93, 56, 0.85),      # B13 home (front)
+)
+KIOSKS = (("tauV5KioskStallWest", 27, 40), ("tauV5KioskStallEast", 81, 40))   # walk-through-free stalls on the avenue's south kerb (front row)
+FOUNTAIN = (66, 39, 71, 43)                      # the V4 Sunwell fountain (basin solid)
+STATUE = (43, 40, 46, 42)                        # Taurus statue
+GATE_TOWERS = ((GATE_X0, 23, 115, GATE_ROWS[0] - 1), (GATE_X0, GATE_ROWS[1] + 1, 115, 42))
+DISTRICTS = (("Guild court Z1", (40, 2, 77, 19)), ("Avenue", AVENUE), ("Plaza N", PLAZA_N), ("Plaza S", PLAZA_S), ("South lane", SOUTH_LANE))
+
+def house_tiles():
+    """{name: set of solid tiles} for every house that has art (tau_village_house_footprints), and {name: FootW}."""
+    from tau_25d_props_layout import SIZE
+    from tau_village_house_footprints import footprint
+    tiles, fws = {}, {}
+    for name, tx, ty, depth in HOUSES + tuple((n, x, y, 1.0) for n, x, y in KIOSKS):
+        if name not in SIZE: continue
+        w = SIZE[name][0]; fw = max(2, int(round(w)))
+        if name.startswith("tauV5Kiosk"): t = {(x, y) for y in range(ty - 1, ty + 1) for x in range(tx + 1, tx + fw - 1)}   # counter rows only
+        else: t = footprint(name, tx, ty, fw, w, depth)
+        if t: tiles[name] = t; fws[name] = fw
+        SIZE[name] = (w, fw, 0)   # the rows carry the footprint (FootH 0: the map class blocks nothing more)
+    return tiles, fws
 
 
-def sc(v): return int(round(v * K))
-def srect(r): return (sc(r[0]), sc(r[1]), sc(r[2]), sc(r[3]))
-def spt(p): return (sc(p[0]), sc(p[1]))
-def srad(r): return (r[0] * K, r[1] * K)
-
-
-def sblock(r):
-    """A building block measured on the concept: its size is the art's (unchanged), its bottom-centre moves with the scale."""
-    w, h = r[2] - r[0] + 1, r[3] - r[1] + 1
-    cx, by = sc((r[0] + r[2] + 1) / 2.0), sc(r[3])
-    return (cx - w // 2, by - h + 1, cx - w // 2 + w - 1, by)
-
-
-GATE_X = 47                     # gate opening x47-50 on the wall rows; portal row = WALL_ROWS[1]
-WALL_ROWS = (88, 89)            # south of the wall: meadow (outside the town, never walked); rows 97-99 under the HUD
-START = (50, 56)                # player start: the plaza south of the lake
-ARRIVAL = (48, 86)              # where Clover Meadows' village gate lands a hero (three tiles in from the gate row)
-
-RING_C, RING_R = spt((81, 66)), srad((40.0, 29.0))      # the cobbled ring round the lake: where players gather and sell
-LAKE_C, LAKE_R = spt((81, 68)), srad((27.0, 17.0))
-ISLAND_C, ISLAND_R = (49, 41), (5.8, 4.6)                # the old oak's island
-OAK_TRUNK = (48, 40, 50, 42)                             # 3x3, the Great Oak's art
-BRIDGE = (34, 38, 45, 40)                                # wooden bridge from the west shore to the island (3 rows like the art)
-GAZEBO = sblock((91, 80, 95, 81))
-GUILD_HALL = sblock((74, 28, 83, 32))
-GUILD_TERRACE = srect((54, 33, 104, 40))
-# Raised Guild terrace (user 26/11 "chốt 2.5D, làm khu guild hall nâng cao"): Guild Hall + its court on a plateau ~2 m up, reached ONLY by the
-# grand stairs; retaining wall on rows 25-26 facing the lake ring, hedge-tree flanks down to the forest border. Rows stay 2D (the height is drawn).
-PLATEAU = (34, 3, 63, 24)                 # the raised ground
-TERRACE_WALL_ROWS = (25, 26)              # retaining wall (solid), seen from the south
-TERRACE_STAIRS = (46, 51)                 # stair columns through the wall (open), centred on the hall
-PLATEAU_FLANKS = ((32, 33), (64, 65))     # hedge trees closing the plateau's west / east sides
-FORGE = sblock((123, 25, 129, 29))
-FORGE_C, FORGE_R = spt((124, 30)), srad((16.0, 7.0))
-POND_C, POND_R = spt((30, 32)), srad((11.0, 6.0))       # small pond garden (north-west)
-POND_GARDEN_C, POND_GARDEN_R = spt((30, 32)), srad((15.0, 10.0))
-PET_YARD_C, PET_YARD_R = spt((22, 68)), srad((13.0, 10.0))   # fenced grass yard (west): pets, sheep, kennel
-EAST_GARDEN_C, EAST_GARDEN_R = spt((135, 66)), srad((15.0, 14.0))
-HOMES = srect((10, 103, 62, 129))
-CARD_PET = srect((100, 104, 152, 127))
-MAIN_ROAD = (46, sc(94), 51, WALL_ROWS[0] - 1)
-LINKS = [srect(r) for r in (                            # paving that joins every district to the ring
-    (46, 42, 54, 48), (33, 63, 42, 71), (118, 58, 122, 74),   # (the terrace -> forge link went with the raised terrace, 26/11)
-    (52, 94, 62, 104), (98, 94, 106, 105),
-)]
-# buildings (solid blocks; their prop stands on the lowest row, left column): name -> rect (concept-measured, sizes = art footprint)
-BLOCKS = {name: sblock(r) for name, r in {
-    "tauGuildHallHouse": (74, 28, 83, 32), "tauForgeHouse": (123, 25, 129, 29), "tauInnHouse": (24, 110, 31, 113),
-    "tauCottageHouseB": (13, 119, 17, 121), "tauCottageHouseA": (54, 105, 58, 107), "tauCottageHouseD": (53, 119, 56, 121),
-    "tauCottageHouseC": (102, 107, 105, 109), "tauCardShopHouse": (116, 115, 124, 118), "tauPetHouse": (135, 117, 142, 120),
-    "tauLakeGazebo": (91, 80, 95, 81), "tauPondPavilion": (28, 21, 32, 22), "tauGardenMonument": (133, 68, 135, 69),
-}.items()}
-# single trees standing in the cobbled ring (their trunk tile is solid), between the lake shore and the ring's edge
-RING_TREES = [spt(p) for p in ((46, 50), (114, 49), (118, 78), (108, 88), (52, 86), (43, 78), (116, 58), (45, 58))]  # (58, 41) / (102, 41) stood in the terrace wall
-# district name, rect (for the layout labels and to keep the landscape trees out)
-DISTRICTS = tuple((n, srect(r)) for n, r in (
-    ("Central Lake & Plaza", (41, 37, 121, 95)), ("Guild Hall", (54, 18, 104, 40)), ("Forge", (105, 18, 145, 40)),
-    ("Pond Garden", (14, 20, 46, 44)), ("Pet Yard", (7, 56, 40, 80)), ("East Garden", (117, 50, 152, 82)), ("Homes & Inn", (8, 100, 64, 131)),
-    ("Card & Pet Shop", (96, 101, 154, 129)), ("Main Road / Gate", (70, 94, 88, 142)),
-))
-NPCS = tuple((n, sc(x), sc(y)) for n, x, y in (("elderRowan", 72, 35), ("cardMaster", 119, 121), ("tauBram", 120, 34), ("tauLumi", 26, 70), ("tauMira", 147, 122), ("tauFinn", 71, 138)))
+HOUSE_TILES, HOUSE_FW = house_tiles()
 
 
 def rect(g, r, c):
@@ -83,65 +83,50 @@ def rect(g, r, c):
         for x in range(max(0, x0), min(len(g[0]), x1 + 1)): g[y][x] = c
 
 
-def ellipse(g, c, r, ch):
-    for y in range(len(g)):
-        for x in range(len(g[0])):
-            if ((x - c[0]) / r[0]) ** 2 + ((y - c[1]) / r[1]) ** 2 <= 1.0: g[y][x] = ch
+def is_stair(t, x): return any(a <= x <= b for a, b in t["stairs"])
 
 
 def village():
     g = [["g"] * W for _ in range(H)]
-    # forest border (3 tiles), the low south wall with the gate, meadow outside it, HUD rows
-    rect(g, (0, 0, W - 1, 2), "t"); rect(g, (0, 0, 2, H - 1), "t"); rect(g, (W - 3, 0, W - 1, H - 1), "t")
-    rect(g, (3, WALL_ROWS[0], W - 4, WALL_ROWS[1]), "T")
-    rect(g, (3, WALL_ROWS[1] + 1, W - 4, H - 1), "x")
-    rect(g, (0, H - 3, W - 1, H - 1), "T")
-    # the ring plaza, the lake with its island and bridge, the districts and the paving links
-    ellipse(g, RING_C, RING_R, "p")
-    ellipse(g, LAKE_C, LAKE_R, "w"); ellipse(g, ISLAND_C, ISLAND_R, "g"); rect(g, OAK_TRUNK, "t"); rect(g, BRIDGE, "B")
-    rect(g, GUILD_TERRACE, "p"); ellipse(g, FORGE_C, FORGE_R, "p")
-    ellipse(g, POND_GARDEN_C, POND_GARDEN_R, "p"); ellipse(g, POND_C, POND_R, "w")
-    ellipse(g, EAST_GARDEN_C, EAST_GARDEN_R, "p"); rect(g, HOMES, "p"); rect(g, CARD_PET, "p")
-    for r in LINKS: rect(g, r, "p")
-    rect(g, MAIN_ROAD, "p"); rect(g, (GATE_X, WALL_ROWS[0], GATE_X + 3, WALL_ROWS[1]), "p")   # cobbled like the concept
-    ellipse(g, PET_YARD_C, PET_YARD_R, "g")        # grass yard (its fence is props round the rim, open to the ring link)
-    for b in BLOCKS.values(): rect(g, b, "T")
-    for x, y in RING_TREES: g[y][x] = "t"
-    raised_terrace(g)
+    # forest: north rows 0-1, west x0-2, east x114-115 (the gate opens it), south rows 60-65 (63-65 under the HUD)
+    rect(g, (0, 0, W - 1, 1), "t"); rect(g, (0, 0, 2, H - 1), "t"); rect(g, (114, 0, W - 1, H - 1), "t"); rect(g, (0, 60, W - 1, H - 1), "t")
+    # grass behind the north row and round the court is forest too: nothing to walk to up there
+    rect(g, (3, 2, 37, 12), "t"); rect(g, (80, 2, 113, 12), "t")
+    for r in (AVENUE, PLAZA_N, PLAZA_S, SOUTH_LANE, GUILD_FORECOURT) + SOUTH_LANES: rect(g, r, "p")
+    for r in GATE_TOWERS: rect(g, r, "T")
+    rect(g, (GATE_X0, GATE_ROWS[0], W - 1, GATE_ROWS[1]), "p")
+    for r in HEDGES: rect(g, r, "t")
+    for t in TERRACES:
+        for y in t["wall_rows"]:
+            for x in range(t["x"][0], t["x"][1] + 1): g[y][x] = "p" if is_stair(t, x) else "T"
+    for tiles in HOUSE_TILES.values():
+        for x, y in tiles:
+            if 0 <= x < W and 0 <= y < H: g[y][x] = "T"
+    for r in (FOUNTAIN, STATUE): rect(g, r, "T")
     scatter_trees(g)
     seal_pockets(g)
     return g
 
 
-def raised_terrace(g):
-    """Retaining wall across the terrace's south edge (stairs open), hedge trees up both flanks to the border: the plateau is reached by the stairs only."""
-    x0, _, x1, _ = PLATEAU
-    for y in TERRACE_WALL_ROWS:
-        for x in range(x0, x1 + 1):
-            g[y][x] = "p" if TERRACE_STAIRS[0] <= x <= TERRACE_STAIRS[1] else "T"
-    for fx0, fx1 in PLATEAU_FLANKS: rect(g, (fx0, 3, fx1, TERRACE_WALL_ROWS[1]), "t")
-
-
 def seal_pockets(g):
-    """Grass the tree clumps closed off from the start becomes forest (map-design-rules: every walkable tile reaches the spawn)."""
+    """Grass closed off from the start becomes forest (map-design-rules 6: every walkable tile reaches the spawn)."""
     seen, todo = {START}, [START]
     while todo:
         x, y = todo.pop()
         for nx, ny in ((x + 1, y), (x - 1, y), (x, y + 1), (x, y - 1)):
-            if 0 <= nx < W and 0 <= ny < H and (nx, ny) not in seen and g[ny][nx] not in "Ttwx": seen.add((nx, ny)); todo.append((nx, ny))
+            if 0 <= nx < W and 0 <= ny < H and (nx, ny) not in seen and g[ny][nx] not in "Ttw": seen.add((nx, ny)); todo.append((nx, ny))
     for y in range(H):
         for x in range(W):
-            if g[y][x] not in "Ttwx" and (x, y) not in seen: g[y][x] = "t"
+            if g[y][x] not in "Ttw" and (x, y) not in seen: g[y][x] = "t"
 
 
 def scatter_trees(g):
-    """The concept's woods round the town: tree clumps outside every district (+1), >= 2 tiles from anything that is not grass, clear of the gate."""
-    rng = random.Random(25112026)
-    keep = [r for _, r in DISTRICTS] + [(40, 79, 58, WALL_ROWS[1])]
-    busy = [(x, y) for y in range(H) for x in range(W) if g[y][x] not in "gtx"]
-    for _ in range(1300):
-        x, y = rng.randint(3, W - 5), rng.randint(3, WALL_ROWS[0] - 3)
-        w, h = rng.choice(((1, 1), (2, 1), (1, 2), (2, 2)))
-        if any(r[0] - 1 <= x + w and x <= r[2] + 1 and r[1] - 1 <= y + h and y <= r[3] + 1 for r in keep): continue
-        if any(abs(x - bx) <= 2 + w and abs(y - by) <= 2 + h for bx, by in busy if abs(x - bx) <= 5 and abs(y - by) <= 5): continue
-        rect(g, (x, y, x + w - 1, y + h - 1), "t")
+    """A few single trees on leftover grass (>= 2 tiles from anything that is not grass), never in a district."""
+    rng = random.Random(27112026)
+    keep = [r for _, r in DISTRICTS]
+    busy = [(x, y) for y in range(H) for x in range(W) if g[y][x] not in "gt"]
+    for _ in range(500):
+        x, y = rng.randint(3, W - 4), rng.randint(2, H - 7)
+        if any(r[0] - 1 <= x and x <= r[2] + 1 and r[1] - 1 <= y and y <= r[3] + 1 for r in keep): continue
+        if any(abs(x - bx) <= 2 and abs(y - by) <= 2 for bx, by in busy if abs(x - bx) <= 3 and abs(y - by) <= 3): continue
+        g[y][x] = "t"

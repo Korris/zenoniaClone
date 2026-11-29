@@ -23,7 +23,7 @@ namespace ZenoniaProto
 
         /// <summary>Maps drawn in 2.5D for every player (data: one id per converted map).</summary>
         static readonly string[] Maps = { WillowbrookMeadowsMap.MapId, RootburrowMap.MapId, RootburrowB2Map.MapId, RootburrowB3Map.MapId, // Rootburrow 1F-3F: dark dungeon profiles (21/11/2026)
-            FrostHollowLayout.MapId, FrostfangDenMap.MapId,
+            FrostfangDenMap.MapId, // Frost Hollow left the list 27/11/2026: back to its painted 2D ground (commit 3400013d)
             TauWillowbrookVillageMap.MapId, TauCloverMeadowsMap.MapId, TauAncientRootShrineMap.MapId }; // Taurus greybox (24/11/2026) // snow field + ice cave (21/11/2026, plans/261121-1930-frost-hollow-25d)
         /// <summary>Maps 2.5D only with `--view25d` (test builds): the Mire Hydra arena prototype, whose painted walls are not converted yet.</summary>
         static readonly string[] PrototypeMaps = { SunkenReliquaryMap.MapId };
@@ -35,7 +35,8 @@ namespace ZenoniaProto
             parsed = true;
             string[] a = Environment.GetCommandLineArgs();
             int f = Array.IndexOf(a, "--view25d");
-            forcedOff = f >= 0 && f + 1 < a.Length && a[f + 1] == "off";
+            // 27/11 user: "bỏ chế độ 2.5D, 3D luôn, 2D như Trickster Online là đủ": flat 2D for everyone; 2.5D only with `--view25d` (test builds)
+            forcedOff = f < 0 || (f + 1 < a.Length && a[f + 1] == "off") || ReleaseBuild.IsRelease;
             requested = f >= 0 && !forcedOff && !ReleaseBuild.IsRelease;
             float t = ArgFloat(a, "--view25d-tilt", -1f), fv = ArgFloat(a, "--view25d-fov", -1f);
             if (t > 0f) tiltArg = Mathf.Clamp(t, 5f, 70f);

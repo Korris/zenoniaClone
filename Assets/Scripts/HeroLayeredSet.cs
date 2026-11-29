@@ -15,10 +15,11 @@ namespace ZenoniaProto
         [Serializable] public class AnimSpec { public string name; public int frames = 1; }
         [Serializable] public class HeadAnchor { public string anim; public int dir, f; public float x, y, w, angle; }
         [Serializable] class BodyFile { public int cellW = 320, cellH = 256, feetY = 244, bodyPx = 200; public string sheets; public AnimSpec[] anims; public HeadAnchor[] head; }
-        [Serializable] public class LayerEntry { public int style, id; public string sheet, accSheet; public int cellW, cellH; public float ax, ay, refW = 1f, drop; public bool hidesHair; }
-        [Serializable] public class WeaponEntry { public string part, sheet; public float gx, gy; public bool overHand; }
-        [Serializable] public class Grip { public string part, anim; public int dir, f; public float x, y, angle; public bool behind, flip; }
-        [Serializable] class ClassFile { public string body; public bool fixedOutfit; public LayerEntry[] hair, headgear; public WeaponEntry[] weapons; public Grip[] grips; }
+        // gender (face entries, 29/11): "male" / "female" = offered on the creation screen only to classes of that gender (GenderHair.GenderOf), empty = every class
+        [Serializable] public class LayerEntry { public int style, id; public string sheet, accSheet, mask, eyeRamp, mouthSheet, backSheet, name, gender; public int cellW, cellH; public float ax, ay, refW = 1f, drop; public bool hidesHair; }
+        [Serializable] public class WeaponEntry { public string part, sheet; public float gx, gy; public bool overHand; public int view; }
+        [Serializable] public class Grip { public string part, anim; public int dir, f, view; public float x, y, angle; public bool behind, flip; }
+        [Serializable] class ClassFile { public string body, hairRamp, hairGender; public string[] eyeRamps, eyeRampNames; public bool fixedOutfit; public int defaultFace, defaultHair, defaultHairColor = -1; public LayerEntry[] hair, headgear, face; public WeaponEntry[] weapons; public Grip[] grips; }
 
         /// <summary>World height of the body (the paper doll's figure height), as on the RO Soft path.</summary>
         public const float BodyUnits = 20.5f;
@@ -30,11 +31,19 @@ namespace ZenoniaProto
         /// <summary>The body keeps its painted outfit (RO Fantasy class bodies): no outfit colour to pick, the mask has no outfit region.</summary>
         public bool FixedOutfit;
         public float Ppu;
+        /// <summary>The set's own hair colour (class.json hairRamp "deep,shadow,base,light,line", the Warrior Trickster modular test skin's blond), or null:
+        /// the hair is then dyed with the look's palette colour as usual.</summary>
+        public Color32[] OwnHairRamp;
+        /// <summary>Eye colours of a set with face layers (class.json eyeRamps, each "deep,shadow,base,light,line" like hairRamp; Trickster modular
+        /// test skin: ChatGPT Iris Palette V1.0). Only the iris is dyed: face entry `mask` (R = iris), HeroRecolor ramp on the grey iris.</summary>
+        public Color32[][] EyeRamps = new Color32[0][];
+        /// <summary>Display names of EyeRamps (class.json eyeRampNames, same order), for a character-creation UI; may be shorter than EyeRamps.</summary>
+        public string[] EyeRampNames = new string[0];
         string sheets;
         readonly Dictionary<string, int> frames = new Dictionary<string, int>();
         readonly Dictionary<string, HeadAnchor> heads = new Dictionary<string, HeadAnchor>();
         readonly Dictionary<string, Grip> grips = new Dictionary<string, Grip>();
-        readonly Dictionary<int, LayerEntry> hair = new Dictionary<int, LayerEntry>(), headgear = new Dictionary<int, LayerEntry>();
+        readonly Dictionary<int, LayerEntry> hair = new Dictionary<int, LayerEntry>(), headgear = new Dictionary<int, LayerEntry>(), face = new Dictionary<int, LayerEntry>();
         readonly Dictionary<string, Sprite> weapons = new Dictionary<string, Sprite>();
         readonly HashSet<string> overHand = new HashSet<string>();
         readonly List<string> anims = new List<string>();
@@ -62,21 +71,50 @@ namespace ZenoniaProto
                 foreach (AnimSpec a in bf.anims) { s.frames[a.name] = Mathf.Max(1, a.frames); s.anims.Add(a.name); }
                 if (bf.head != null) foreach (HeadAnchor h in bf.head) s.heads[Key(h.anim, h.dir, h.f)] = h;
                 if (cf.grips != null) foreach (Grip g in cf.grips) s.grips[g.part + "|" + Key(g.anim, g.dir, g.f)] = g;
-                if (cf.hair != null) foreach (LayerEntry e in cf.hair) s.hair[e.style] = e;
+                // hairGender (29/11): the hair list belongs to the hero's gender (GenderHair, Data/hair/hair-styles.json), not to this class json
+                // defaultHair (29/11): the class's own default style of the shared gender list comes first (style 0 = defaultHair, the list wraps), so a new
+                // character / old save with hair 0 wears the class look (Wizard long hair, Assassin ponytail) and every style stays reachable
+                if (!string.IsNullOrEmpty(cf.hairGender))
+                {
+                    s.HairGender = cf.hairGender;
+                    var list = new List<LayerEntry>(GenderHair.Styles(cf.hairGender));
+                    int n = list.Count, k = n > 0 ? ((cf.defaultHair % n) + n) % n : 0;
+                    foreach (LayerEntry e in list) s.hair[n > 0 ? ((e.style - k) % n + n) % n : e.style] = e;
+                }
+                else if (cf.hair != null) foreach (LayerEntry e in cf.hair) s.hair[e.style] = e;
                 if (cf.headgear != null) foreach (LayerEntry e in cf.headgear) s.headgear[e.id] = e;
+                if (cf.face != null) foreach (LayerEntry e in cf.face) s.face[e.style] = e;
                 if (cf.weapons != null)
                     foreach (WeaponEntry w in cf.weapons)
                     {
                         Texture2D t = SpriteSheet.TryLoad(w.sheet);
-                        if (t != null) s.weapons[w.part] = SpriteSheet.Whole(w.sheet, s.Ppu, new Vector2(w.gx / t.width, 1f - w.gy / t.height));
+                        if (t != null) s.weapons[WeaponKey(w.part, w.view)] = SpriteSheet.Whole(w.sheet, s.Ppu, new Vector2(w.gx / t.width, 1f - w.gy / t.height));
                         if (w.overHand) s.overHand.Add(w.part);
                     }
+                s.OwnHairRamp = ParseRamp(cf.hairRamp);
+                s.DefaultFace = cf.defaultFace; // 29/11: female classes 7 (Radiant): face 0 is a male face
+                s.DefaultHairColor = cf.defaultHairColor; // 29/11: palettes.json index a new character of this class starts with, -1 = none
+                if (cf.eyeRamps != null) s.EyeRamps = Array.FindAll(Array.ConvertAll(cf.eyeRamps, ParseRamp), r => r != null);
+                if (cf.eyeRampNames != null) s.EyeRampNames = cf.eyeRampNames;
                 return s.BodyGrid(s.anims[0]) != null ? s : null;
             }
             catch (Exception e) { Debug.LogError("[ZenoniaProto] layered set " + classJson + ": " + e.Message); return null; }
         }
 
         static string Key(string anim, int dir, int f) { return anim + "|" + dir + "|" + f; }
+
+        /// <summary>A part's art per view (view 0 = the plain part name): e.g. the Trickster shield seen from the front, the back or edge-on, picked per grip.</summary>
+        static string WeaponKey(string part, int view) { return view == 0 ? part : part + "@" + view; }
+
+        static Color32[] ParseRamp(string csv)
+        {
+            if (string.IsNullOrEmpty(csv)) return null;
+            string[] p = csv.Split(',');
+            if (p.Length != 5) return null;
+            var r = new Color32[5];
+            for (int i = 0; i < 5; i++) { Color c; if (!ColorUtility.TryParseHtmlString(p[i].Trim(), out c)) return null; r[i] = c; }
+            return r;
+        }
 
         public bool HasAnim(string anim) { return frames.ContainsKey(anim); }
         public int Frames(string anim) { int n; return frames.TryGetValue(anim, out n) ? n : 1; }
@@ -114,12 +152,49 @@ namespace ZenoniaProto
 
         public HeadAnchor Head(string anim, int paintedDir, int f) { HeadAnchor h; return heads.TryGetValue(Key(anim, paintedDir, f), out h) ? h : null; }
         public Grip GripOf(string part, string anim, int dir8, int f) { Grip g; return grips.TryGetValue(part + "|" + Key(anim, dir8, f), out g) ? g : null; }
-        public Sprite Weapon(string part) { Sprite s; return weapons.TryGetValue(part, out s) ? s : null; }
+        public Sprite Weapon(string part, int view = 0)
+        {
+            Sprite s;
+            if (weapons.TryGetValue(WeaponKey(part, view), out s)) return s;
+            return weapons.TryGetValue(part, out s) ? s : null; // a view without its own art: the part's view-0 art
+        }
         /// <summary>True when this part is drawn over the hand layer in front of the body (a shield covers the fist that holds it).</summary>
         public bool OverHand(string part) { return overHand.Contains(part); }
 
+        /// <summary>"male" / "female" when the hair list comes from the gender hair set (class.json hairGender, GenderHair), else null.</summary>
+        public string HairGender;
+        /// <summary>Face shown for faceStyle 0 (the "class default" pick: dev-start, old saves), class.json "defaultFace"; 0 = face 0.</summary>
+        public int DefaultFace;
+        /// <summary>class.json "defaultHairColor": palettes.json hair index the creation screen starts a new character with (the class's lineup colour), -1 = none.</summary>
+        public int DefaultHairColor = -1;
+
         /// <summary>Hairstyles this set has art for (the character creation offers a style choice only when there is more than one).</summary>
         public int HairStyleCount { get { return hair.Count; } }
+
+        /// <summary>Face styles (brows + eyes + mouth on the head anchor, over a blank-faced bald body: the Trickster modular test skin); 0 = the face is painted on the body.</summary>
+        public int FaceStyleCount { get { return face.Count; } }
+
+        /// <summary>Face layer of a style (wraps to style 0), or null when the set paints the face on the body.</summary>
+        public LayerEntry Face(int style)
+        {
+            LayerEntry e;
+            if (face.Count == 0) return null;
+            if (face.TryGetValue(style, out e)) return e;
+            return face.TryGetValue(0, out e) ? e : null;
+        }
+
+        /// <summary>Iris mask of a face entry (same layout as its sheet, R = iris weight), or null: that face has no dyeable iris.</summary>
+        public Texture2D LayerMask(LayerEntry e) { return e != null && !string.IsNullOrEmpty(e.mask) ? SpriteSheet.TryLoad(e.mask) : null; }
+
+        readonly Dictionary<string, Color32[]> ownEyes = new Dictionary<string, Color32[]>();
+        /// <summary>The face's own painted iris colour (entry eyeRamp, "deep,shadow,base,light,line"), or null.</summary>
+        public Color32[] OwnEyeRamp(LayerEntry e)
+        {
+            if (e == null || string.IsNullOrEmpty(e.eyeRamp)) return null;
+            Color32[] r;
+            if (!ownEyes.TryGetValue(e.eyeRamp, out r)) ownEyes[e.eyeRamp] = r = ParseRamp(e.eyeRamp);
+            return r;
+        }
 
         public LayerEntry Hair(int style)
         {
@@ -134,8 +209,25 @@ namespace ZenoniaProto
         /// <summary>Cell `dir` (painted dir) of a hair / headgear strip, pivot on the entry's anchor point.</summary>
         public Sprite LayerCell(LayerEntry e, int paintedDir) { return e != null ? Cell(e, e.sheet, paintedDir) : null; }
 
+        /// <summary>True when a hair / headgear strip has a cell for each of the 8 Dir8 dirs (left dirs painted, not mirrored).</summary>
+        public bool LayerAllDirs(LayerEntry e)
+        {
+            if (e == null || e.sheet == null) return false;
+            bool v;
+            if (layerAllDirs.TryGetValue(e.sheet, out v)) return v;
+            Sprite[] row = SpriteSheet.TryLoad(e.sheet) != null ? SpriteSheet.Row(SpriteSheet.Grid(e.sheet, e.cellW, e.cellH, Ppu, new Vector2(e.ax / e.cellW, 1f - e.ay / e.cellH)), 0) : null;
+            return layerAllDirs[e.sheet] = row != null && row.Length >= 8;
+        }
+        readonly Dictionary<string, bool> layerAllDirs = new Dictionary<string, bool>();
+
         /// <summary>Cell of a hair entry's accessory strip (Mechanic goggles: same cells and anchor as the hair), or null.</summary>
         public Sprite AccessoryCell(LayerEntry e, int paintedDir) { return e != null && !string.IsNullOrEmpty(e.accSheet) ? Cell(e, e.accSheet, paintedDir) : null; }
+
+        /// <summary>Cell of a hair entry's HairBack strip (gender hair long styles: drawn behind the body, same cells and anchor as the hair), or null.</summary>
+        public Sprite BackCell(LayerEntry e, int paintedDir) { return e != null && !string.IsNullOrEmpty(e.backSheet) ? Cell(e, e.backSheet, paintedDir) : null; }
+
+        /// <summary>Cell of a face entry's mouth strip (Paper Doll V3 FaceMouth: own asset, same cells and anchor as the eyes strip), or null.</summary>
+        public Sprite MouthCell(LayerEntry e, int paintedDir) { return e != null && !string.IsNullOrEmpty(e.mouthSheet) ? Cell(e, e.mouthSheet, paintedDir) : null; }
 
         Sprite Cell(LayerEntry e, string sheet, int paintedDir)
         {
