@@ -1,0 +1,384 @@
+theo hướng từ trái sang phải thì phải". Nhờ bạn: (A) tự nghiên cứu ảnh làng / thị trấn của Zenonia 5 và Trickster Online, rút ra nguyên tắc: tỉ lệ nhà so với nhân vật, cổng, cách làng trải ngang từ trái sang phải, góc nhìn, màu, độ dày chi tiết (chỉ học nguyên tắc, làng phải là thiết kế mới của bạn, không chép map / nhà / asset của hai game đó); (B) đề xuất lại kích thước map (số ô ngang x dọc) cho hợp kiểu làng trải ngang, nhân vật cao khoảng 1,8 ô; (C) viết bảng toạ độ tất cả khu vực như lần trước (khu, chữ nhật ô, loại đi được / chặn, tầng, prop, cầu thang / cầu, 6 NPC: trưởng làng ở Guild Hall, thợ rèn, Card Master, người giữ thú, thương nhân rong, lính gác cổng; cổng ra Clover Meadows ở cạnh nào bạn chọn); (D) vẽ concept toàn làng đúng góc camera game, khớp bảng.
+ChatGPT said:
+Mình sẽ so lại cách Zenonia 5 và Trickster Online xử lý nhà, cổng, tỷ lệ nhân vật và chiều ngang thị trấn; sau đó chốt bản đồ mới theo trục trái–phải, lập bảng tọa độ đủ để dựng trong Unity, rồi vẽ concept bám đúng sơ đồ đó.
+Designed the town map
+Searched the web
+ChatGPT said:
+Bảng V5 đã chốt theo trục ngang 160×80, với nhà lớn ở hai bên đại lộ và chỉ một sân cao tại Guild. Mình chỉnh một chi tiết trước khi vẽ: Elder Rowan sẽ đứng ở (72,19) trên sân Guild, tránh trùng ô cầu thang chính.
+Edit
+ChatGPT said:
+ASTERIA — Làng mới V5: Oakvale Crossing
+Mình đề xuất đổi hẳn hướng thiết kế: từ thị trấn nhiều tầng, nhiều công trình nhỏ thành một làng trải ngang, nhà lớn, đường rộng, cổng khổng lồ và quảng trường thương mại nằm giữa.
+Tên tạm: Oakvale Crossing — Thị trấn Ngã Tư Sồi, vẫn là làng khởi đầu của Taurus. Tên có thể thay sau mà không ảnh hưởng layout.
+A. Học gì từ Zenonia 5 và Trickster Online?
+Zenonia 5 — Agran Village / Castle Town
+Tham khảo khối nhà, chân móng và đường phố
+Trickster Online — Megalopolis
+Tham khảo mật độ phố thương mại và không gian xã hội
+Mình đã đối chiếu bộ concept và asset Zenonia 5 của họa sĩ Sunmin Kim (gồm Agran Village, Castle Town District, Magic Town Lucas), hình gameplay của Zenonia 5, cùng ảnh Megalopolis Square, Blooming Cora và Paradise từ Trickster Online Maps.
+Sunmin Kim
++2
+Điểm mình đồng ý với người chơi: nhà hiện tại của Asteria quá nhỏ và nằm rời rạc, nên dù có tường kè, ngôi làng vẫn giống một bản đồ trang trí hơn là nơi có người sinh sống.
+Đặc điểm
+Bài học rút ra
+Quy chuẩn V5 đề xuất
+Nhà so với nhân vật
+Nhà là khối lớn chiếm đáng kể màn hình
+Nhà thường rộng 8–12H, Guild Hall rộng 14–18H
+Cổng làng
+Là một landmark kiến trúc, không chỉ một portal
+Cao 4–5H, bề ngang tổng thể 9–12H
+Góc nhìn
+Mái lớn, thấy mặt trước và mặt hông; có bóng dưới mái hiên
+Camera giữ 58°, sprite vẽ 3/4, có bệ móng
+Bố cục
+Dãy nhà tạo thành phố, thay vì mỗi căn nằm trong khoảng sân riêng
+Trục đông–tây dẫn qua thương mại, quảng trường, cổng
+Màu sắc
+Vật liệu có vùng tối rõ, mái màu trầm tương phản nền sáng
+Đá be vừa, mái xanh than/đỏ đất, gỗ nâu mật ong
+Mật độ
+Chi tiết tập trung quanh cửa, mặt tiền và góc phố
+Đường chính để trống; nhà và prop thành cụm dọc hai bên
+Chiều sâu
+Nhà cao và dày, có bậc cửa, vách, chồng lớp
+Một sân Guild nâng cao vừa đủ, không cần nhiều tầng
+H là chiều cao nhân vật từ chân tới đỉnh đầu, hiện khoảng 1,8 ô. Các tỷ lệ trên là quy chuẩn mình đề xuất cho Asteria, không phải số đo chính thức của hai trò chơi.
+Một điểm quan trọng: trải ngang là quyết định bố cục phù hợp mong muốn người chơi, không phải khẳng định Zenonia 5 và Trickster Online luôn bố trí mọi map theo trục trái–phải.
+B. Kích thước map mới
+160 × 80 ô
+Chiều ngang
+160
+ô • Tây → Đông
+Chiều dọc
+80
+ô • Bắc → Nam
+Trục chính
+12
+ô rộng
+Tỷ lệ map 2:1, đủ dài để có hành trình qua phố nhưng không biến việc đến NPC thành chạy xuyên một quảng trường 100 ô.
+Phía TÂY: khu Card, quán nhỏ và phố nhà dân.
+Phía GIỮA: quảng trường thương mại lớn, Guild Hall ở phía bắc, quán trọ phía nam.
+Phía ĐÔNG: lò rèn, khu thương nhân, cổng lớn ra Clover Meadows.
+Phía TÂY NAM: khu Pet, chuồng nuôi thú và vườn.
+Lối ra Clover Meadows đặt ở cạnh ĐÔNG, để khuyến khích người chơi đi dọc con phố chính từ trái sang phải.
+Sơ đồ hướng di chuyển
+Sơ đồ khối định hướng, không phải art concept. Dữ liệu chính xác dùng bảng tọa độ bên dưới.
+C. Bảng tọa độ dành cho Unity
+Quy ước: (x0,y0) → (x1,y1) bao gồm cả hai đầu; x=0..159 từ trái sang phải, y=0..79 từ trên xuống. Z0 là mặt đất, Z1 là sân Guild cao hơn một cấp. Mọi hình chữ nhật không khai báo là cỏ đi được Z0, trừ phần ngoài ranh giới.
+C1. Nền, đường phố và quảng trường
+ID
+Khu vực
+Hình chữ nhật ô
+Loại
+Tầng
+T01
+Rừng phía bắc
+(0,0) → (159,4)
+cây-chặn
+Z0
+T02
+Rừng biên tây
+(0,5) → (4,79)
+cây-chặn
+Z0
+T03
+Viền cây phía nam
+(5,75) → (149,79)
+cây-chặn
+Z0
+T04
+Đồi cây góc đông nam
+(150,58) → (159,79)
+cây-chặn
+Z0
+P01
+Đại lộ Oakvale
+(5,34) → (159,45)
+đường đi được
+Z0
+P02
+Quảng trường thương mại
+(53,24) → (108,56)
+quảng trường đi được
+Z0
+P03
+Dải phố Card phía tây
+(12,29) → (47,33)
+đường đi được
+Z0
+P04
+Dải phố Forge phía đông
+(116,29) → (148,33)
+đường đi được
+Z0
+P05
+Sân Guild nâng cao
+(64,5) → (101,21)
+quảng trường đi được
+Z1
+P06
+Lối trước Guild
+(75,22) → (90,33)
+đường đi được
+Z0/Z1
+P07
+Phố quán trọ phía nam
+(48,51) → (94,62)
+đường đi được
+Z0
+P08
+Phố thương nhân phía nam
+(96,48) → (146,56)
+đường đi được
+Z0
+P09
+Đường đến Pet Garden
+(23,46) → (34,55)
+đường đi được
+Z0
+P10
+Sân Pet Garden
+(10,49) → (44,74)
+cỏ đi được
+Z0
+P11
+Ngõ nhà dân phía tây
+(7,10) → (11,33)
+đường đi được
+Z0
+P12
+Đường sau lò rèn
+(112,7) → (147,12)
+đường đi được
+Z0
+P13
+Khoảng sân trước cổng đông
+(145,31) → (155,48)
+quảng trường đi được
+Z0
+P14
+Đường quán trọ nối trục chính
+(76,46) → (85,63)
+đường đi được
+Z0
+P15
+Sân nhỏ nhà dân tây nam
+(48,63) → (67,73)
+cỏ đi được
+Z0
+P16
+Sân nhỏ nhà dân đông nam
+(123,61) → (146,73)
+cỏ đi được
+Z0
+Các tuyến P01, P02, P03, P04 ưu tiên đi được khi đặt prop. Những khu chồng hình chữ nhật là các lớp chức năng, không được hiểu là vật thể chặn nhau.
+C2. Nhà lớn, công trình và điểm nhấn
+ID
+Công trình
+Hình chữ nhật ô
+Loại
+Tầng
+Prop / cửa chính
+B01
+Guild Hall lớn
+(70,7) → (95,18)
+nhà-chặn
+Z1
+Mái xanh navy, đại sảnh, cửa (82,19)
+B02
+Nhà phụ Guild phía tây
+(65,10) → (69,17)
+nhà-chặn
+Z1
+Tháp chuông nhỏ
+B03
+Shop Monster Card
+(15,13) → (37,27)
+nhà-chặn
+Z0
+Mái tím, cửa (26,28)
+B04
+Nhà dân tây bắc
+(40,12) → (56,27)
+nhà-chặn
+Z0
+Nhà mái nâu, cửa (48,28)
+B05
+Nhà thuốc nhỏ
+(8,18) → (13,28)
+nhà-chặn
+Z0
+Nhà mái xanh lá, cửa bên đông
+B06
+Forge Hall
+(119,13) → (141,28)
+nhà-chặn
+Z0
+Lò rèn lớn, cửa (130,29)
+B07
+Kho quặng cạnh Forge
+(143,15) → (149,25)
+nhà-chặn
+Z0
+Kho gỗ có thùng hàng
+B08
+Quán trọ Oak & Ember
+(52,58) → (76,72)
+nhà-chặn
+Z0
+Nhà hai tầng mái đỏ, cửa (64,57)
+B09
+Nhà dân phía nam
+(78,64) → (92,73)
+nhà-chặn
+Z0
+Mái xám xanh, cửa hướng bắc
+B10
+Nhà Pet Keeper
+(13,55) → (27,67)
+nhà-chặn
+Z0
+Mái xanh lá, cửa (28,62)
+B11
+Chuồng thú có mái
+(31,59) → (42,70)
+nhà-chặn
+Z0
+Chuồng gỗ, bãi rào quanh
+B12
+Thương hội phía đông
+(100,58) → (121,70)
+nhà-chặn
+Z0
+Nhà thương mại hai tầng, cửa (110,57)
+B13
+Nhà dân đông nam
+(130,61) → (145,72)
+nhà-chặn
+Z0
+Nhà gỗ mái đất
+B14
+Kiosk tây bên đường
+(14,48) → (20,53)
+nhà-chặn
+Z0
+Sạp hàng rong nhỏ
+B15
+Kiosk đông bên đường
+(134,49) → (141,54)
+nhà-chặn
+Z0
+Quầy bánh / vật phẩm
+D01
+Đài phun nước quảng trường
+(95,47) → (102,54)
+nước-chặn
+Z0
+Đài tròn đá kem, đường kính 8 ô
+D02
+Tượng Taurus phía tây quảng trường
+(57,50) → (63,55)
+prop-chặn
+Z0
+Tượng nhỏ, không che trục
+D03
+Vườn hoa bắc quảng trường
+(102,24) → (109,31)
+cỏ đi được
+Z0
+Bồn hoa, ghế
+D04
+Cây sồi cổ phía nam Pet
+(7,68) → (12,74)
+cây-chặn
+Z0
+Cây lớn
+D05
+Giếng đá khu thương hội
+(125,50) → (130,55)
+prop-chặn
+Z0
+Giếng nhỏ
+Không gian rất quan trọng: B01, B03, B06, B08, B12 là những nhà lớn, không được scale nhỏ để vừa với bộ nhà Willowbrook cũ. Chúng cần asset mới có mái, cửa và silhouette đúng kích thước footprint.
+C3. Sân cao, vách, cầu thang và cầu
+Map mới chỉ có một sân cao duy nhất để giữ cảm giác có khối, không tái diễn hệ thống 4–5 tầng phức tạp của V4.
+ID
+Hình chữ nhật
+Loại
+Kết nối / xử lý
+V01
+(64,20) → (74,21)
+vách-chặn
+Mép nam sân Guild Z1
+V02
+(91,20) → (101,21)
+vách-chặn
+Mép nam sân Guild Z1
+V03
+(64,5) → (65,19)
+vách-chặn
+Mép tây Guild
+V04
+(100,5) → (101,19)
+vách-chặn
+Mép đông Guild
+V05
+(64,5) → (101,6)
+vách-chặn
+Mép bắc Guild
+S01
+(75,20) → (90,28)
+cầu thang
+Z0 ↔ Z1, rộng 16 ô, cầu thang chính duy nhất
+K01
+Không có
+cầu
+Không cần cầu trong phiên bản V5
+G01
+(151,34) → (159,45)
+cổng / đường
+Lối ra Clover Meadows phía đông
+Tầng Guild cao hơn Z0 về mặt thị giác khoảng 1,2–1,5 ô thế giới. Vách dùng sprite có mặt trên, bóng chân, góc tường, nhưng lối lên duy nhất vẫn là S01.
+Quy tắc collider: cầu thang S01 ghi đè các ô vách tại miệng thang; các ô sàn thực sự bên trên cầu thang được khai báo walkable với floor transition. Mọi cạnh còn lại của sân Guild đều chặn, kể cả các cạnh góc.
+C4. Vị trí NPC và tuyến nhiệm vụ
+NPC
+Ô đứng (x,y)
+Tầng
+Vị trí
+Elder Rowan — Trưởng làng
+(82,20)
+Z1
+Trước Guild Hall, cạnh cửa
+Bram — Thợ rèn
+(130,30)
+Z0
+Trước Forge Hall
+Orin — Card Master
+(26,30)
+Z0
+Trước shop Card
+Lumi — Người giữ thú
+(30,58)
+Z0
+Cạnh Pet Garden
+Mira — Thương nhân rong
+(28,42)
+Z0
+Bên đại lộ, gần khu tây
+Finn — Lính gác cổng
+(149,40)
+Z0
+Cách cổng đông 2 ô
+Khi người chơi mới vào, có thể spawn tại (67,40), tức ngay khu quảng trường, nhìn về dãy nhà lớn phía bắc. Từ đó người chơi có thể tìm NPC hoặc theo đại lộ về cổng đông.
+C5. Yêu cầu bắt buộc khi dựng
+Tỷ lệ: Với hero cao 1,8 ô, một ngôi nhà 22 ô ngang tương đương hơn 12 lần chiều cao nhân vật. Nhà phải tạo cảm giác người chơi đứng trước công trình lớn.
+Đại lộ: Rộng 12 ô, không đặt cột đèn, thùng hàng, ghế hoặc quầy vào lõi 8 ô giữa đường.
+Quảng trường: Giữ khoảng trống lớn phía tây và giữa P02, cho người chơi đứng mở shop cá nhân. Không biến quảng trường thành một vườn hoa tràn kín.
+Camera: Giữ camera 58° hiện tại. Concept toàn cảnh chỉ để định hướng; cần xem từng nhà ở mức camera gameplay, khi chỉ thấy một phần phố.
+Asset mới: Guild, Forge, quán trọ, shop Card, Pet House, thương hội và cổng đông nên vẽ mới. Không tái sử dụng nguyên các căn nhà nhỏ V4 rồi phóng to bằng scale vì tỷ lệ cửa sổ, mái và chi tiết sẽ sai.
+Chốt hướng mỹ thuật: Taurus vẫn tươi sáng và đáng yêu, nhưng kiến trúc phải có sức nặng, mái lớn, mặt tiền dày, nhà xếp thành phố và đại lộ chạy ngang rõ ràng. Đây là điểm V5 khác các concept trước.
+D. Concept Oakvale Crossing V5
+Bản concept trên thể hiện hướng mới: nhà lớn và cao hơn nhân vật, mặt tiền đồ sộ, quảng trường rộng, Guild Hall phía bắc và cổng thành lớn phía đông. Các khu dân cư, Pet, Card và thương mại nằm dọc hai bên đường, thay vì rải đều như những phiên bản trước.
+Đây là concept mỹ thuật, chưa phải bản đồ theo đúng tỷ lệ từng ô. Khi dựng, hãy lấy bảng tọa độ làm chuẩn; đặc biệt phải giữ đại lộ đông–tây rộng 12 ô, khoảng trống bán hàng và vị trí cổng đông. Hiệu chỉnh cuối cho bảng NPC: Elder Rowan ở (72,19), Z1, tránh đứng trên cầu thang.
+Mình khuyên dùng concept này để duyệt phong cách và tỷ lệ kiến trúc trước. Nếu người chơi thích hướng này, mới triển khai asset nhà, cổng và đường phố V5; không nên tiếp tục ghép bộ nhà nhỏ của V4 vào layout mới.

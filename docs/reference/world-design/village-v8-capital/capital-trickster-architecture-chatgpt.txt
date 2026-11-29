@@ -1,0 +1,16 @@
+ChatGPT (chat "Thiet ke lang Willowbrook", 27/11/2026). Nguoi dung: "Cai lang gio sua lai giong nhu gio thanh 1 cai kinh thanh, cung co ban do
+nay no va co quang truong de nguoi choi tu tap." + "cho no to len, hien tai nho qua" + (ve ban kinh thanh dau) "kinh thanh nhin don gian qua,
+co cach nao lam cho no dep theo kieu co kien truc hon khong, giong game Trickster Online vay do."
+
+1. Cam giac kien truc kieu Trickster khong den tu ve nhieu chi tiet hon ma tu to chuc khoi co chieu sau va thu bac:
+   khoi nha nhieu tang / nhieu gian, mai cao thap xen ke, thap phu; cao do: san nang, cau thang, san thuong, tuong chan, lan can;
+   quang truong duoc bao boi mat tien cong trinh; nha dat cheo, khoi che nhau mot phan; cong trinh chinh co diem nhan rieng;
+   nhip dieu cot, cua vom, ban cong, mai lap lai co chu dich. (Nguyen tac tham khao, khong chep thiet ke.)
+2. Da ap dung: cung dien nhieu tang, hai canh; 3 tang khong gian (quang truong, san nang, cung dien); vom trang tri, cot da, hanh lang,
+   lan can; cua hang da tang, sap cho sat quang truong; thap canh, tuong da, cong mo khong vom chan; khoi xen ke chong lop; pastel diu.
+3. Cham ban kien truc (master-chatgpt-2): kien truc 9,3; cam giac kinh thanh 9,2; tinh than Trickster 8,8; tong Thatchwick 9,0;
+   cong nang MMORPG 9,4; trien khai 2D 8,8; tong 9,1.
+4. Sua truoc khi cat 3x3: bot doi xung (doi mot cum phia nam thanh thuong hoi / ngan hang kien truc khac); noi 2-3 cua hang phia tay
+   thanh day pho mat tien lien nhau; giam tuong phan ron da ~15 %, giam mat do hoa ~20 %, giu chi tiet kien truc lon.
+   Khi lam collision kiem chan cau thang, san nang, vom trang tri, loi di bi mai che.
+Triet ly: kien truc phong phu, mau sac tiet che, nen don gian, nhan vat noi bat.

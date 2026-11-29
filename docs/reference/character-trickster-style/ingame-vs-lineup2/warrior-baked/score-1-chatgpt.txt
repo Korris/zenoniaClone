@@ -1,0 +1,142 @@
+
+1. Warrior trong game đã đẹp ngang bản lineup chưa?
+Gần như đã ngang, đạt 9,3/10 so với lineup 9,5/10.
+Sự cải thiện so với bản ghép rời trước đây rất rõ ràng. Nhân vật không còn cảm giác như một hình mẫu mặc trang phục Warrior, mà thực sự có cá tính riêng.
+Tiêu chí
+Lineup
+Bản ghép rời cũ
+Bản nguyên con mới
+Khuôn mặt
+9,5
+7,5
+9,4
+Kiểu tóc
+9,5
+7,5
+9,6
+Trang phục
+9,5
+8,0
+9,5
+Vũ khí
+9,5
+8,0
+9,4
+Tư thế
+9,5
+7,0
+9,0
+Màu sắc, độ tương phản
+9,5
+7,8
+9,6
+Tổng thể
+9,5
+7,8
+9,3
+Bản mới thậm chí có một số điểm tốt hơn lineup:
+Tóc sắc nét, có chiều sâu và nổi bật.
+Ánh mắt có cá tính, không còn cảm giác ngây ngô.
+Kim loại, da thuộc và vải được phân biệt rõ.
+Kiếm và khiên có cảm giác là một phần của nhân vật.
+Màu đỏ, vàng, trắng phối hợp rất tốt trên nền bản đồ tuyết.
+Không còn cảm giác tóc và khuôn mặt được dán lên thân người.
+Điểm lineup vẫn nhỉnh hơn là tư thế tự nhiên và cảm giác nhỏ gọn của nhân vật.
+2. Chấm điểm từng hướng
+Hướng
+Điểm
+Nhận xét
+↓ Xuống
+9,5
+Rất đẹp. Khuôn mặt có cá tính, băng dán đúng má trái, kiếm và khiên đúng tay.
+↘ Chéo xuống-phải
+9,2
+Đúng hướng, đúng tay. Khiên nằm sau thân, không lộ băng dán sai bên. Mặt hơi hiền hơn hướng xuống.
+→ Phải
+9,2
+Đúng tay cầm vũ khí, má phải sạch. Tư thế tự nhiên, tóc đẹp.
+↗ Chéo lên-phải
+8,6
+Chi tiết mũ áo và lưng áo không đồng nhất với các hướng quay trái.
+↑ Lên
+9,1
+Kiếm bên phải, khiên bên trái chính xác. Tóc sau đầu hơi tròn nhưng vẫn đẹp.
+↖ Chéo lên-trái
+8,7
+Lộ băng dán đúng bên nhưng áo và mũ áo không đồng nhất với hướng chéo lên-phải.
+← Trái
+9,3
+Rất đẹp. Khiên nằm trước thân, kiếm nằm sau thân, băng dán đúng má.
+↙ Chéo xuống-trái
+9,4
+Gần với lineup nhất. Khuôn mặt, tóc, trang phục và khiên phối hợp rất tốt.
+Trung bình 8 hướng
+9,13
+ĐẠT về chất lượng mỹ thuật, chưa hoàn toàn đạt về tính đồng nhất.
+3. Những lỗi còn lại
+P1 — Chi tiết trang phục phía sau không đồng nhất
+Đây là lỗi lớn nhất còn lại.
+Quan sát ba hướng nhìn từ phía sau:
+↗ Chéo lên-phải: Có ngôi sao trắng lớn trên mũ áo.
+↑ Quay lưng: Có ngôi sao vàng ở giữa lưng áo, mũ áo có viền trắng.
+↖ Chéo lên-trái: Có ngôi sao vàng ở giữa lưng áo, giống hướng quay lưng.
+Khi nhân vật xoay người trong game, ngôi sao có thể tạo cảm giác di chuyển từ lưng áo lên mũ áo rồi biến mất.
+Nên lấy hướng ↑ làm chuẩn thiết kế mặt sau trang phục.
+P1 — Chi tiết túi quần và thắt lưng thay đổi
+Một số túi hộp, dây đai, khóa vàng và miếng vải đỏ ở hông thay đổi nhẹ giữa các hướng.
+Đặc biệt, vùng thắt lưng hướng ↗ có ít chi tiết hơn hướng ↑ và ↖.
+Lỗi này không quá rõ khi chơi ở kích thước nhỏ, nhưng nên thống nhất trước khi vẽ chuyển động.
+P2 — Kích thước và biểu cảm khuôn mặt
+Đầu và chiều cao tổng thể giữa tám hướng khá đồng đều. Tôi không thấy hướng nào bị lệch kích thước nghiêm trọng.
+Tuy nhiên, hướng xuống có ánh mắt sắc sảo hơn, trong khi hai hướng chéo xuống có biểu cảm dịu hơn một chút. Tóc ở hướng quay lưng cũng hơi tròn hơn các hướng còn lại.
+Không cần vẽ lại chỉ vì những khác biệt này.
+Kiểm tra kỹ thuật
+Hạng mục
+Kết quả
+Kiếm luôn ở tay phải
+Đạt
+Khiên luôn ở tay trái
+Đạt
+Băng dán ở má trái
+Đạt
+Đồng nhất chiều cao
+Đạt qua quan sát
+Đồng nhất kích thước đầu
+Đạt qua quan sát
+Màu tóc và màu trang phục
+Đạt
+Độ sắc nét trong game
+Đạt
+Thứ tự trước sau của vũ khí
+Đạt
+Chi tiết mặt sau trang phục
+Chưa đạt
+Viền màu hồng từ nền gốc
+Không thấy lỗi rõ ràng
+Đánh giá kích thước và độ nét ở đây dựa trên ảnh chụp, chưa phải phép đo từng điểm ảnh trên hình gốc.
+4. Cần vẽ lại những hướng nào?
+Chỉ cần sửa hai hướng dưới 9 điểm.
+↗ Chéo lên-phải — 8,6/10
+Bỏ ngôi sao trắng lớn trên mũ áo.
+Thêm ngôi sao vàng ở giữa lưng áo, đúng vị trí như hướng ↑.
+Thống nhất viền trắng của mũ áo.
+Khôi phục chi tiết thắt lưng và túi hộp.
+Giữ nguyên đầu, tóc, tư thế, kiếm và khiên.
+↖ Chéo lên-trái — 8,7/10
+Đồng nhất hình dáng mũ áo với hướng ↑.
+Thống nhất vị trí ngôi sao vàng, dây đai và túi quần.
+Giữ nguyên băng dán má trái, tóc và tư thế cầm vũ khí.
+Sáu hướng còn lại nên giữ nguyên. Không nên vẽ lại những hình đã đẹp vì có nguy cơ phát sinh lỗi mới.
+5. Kết luận về phương án vẽ nguyên con
+Thử nghiệm vẽ nguyên con cho Warrior đã thành công.
+Phiên bản
+Điểm tổng thể
+Bản thiết kế lineup
+9,5/10
+Warrior ghép rời cũ
+7,8/10
+Warrior vẽ nguyên con mới
+9,3/10
+Điều này chưa chứng minh rằng hệ thống ghép rời không thể đẹp bằng vẽ nguyên con. Nhưng nó chứng minh rằng với cách sản xuất hình ảnh bằng AI hiện tại của zenoniaClone, vẽ nguyên con đang cho kết quả mỹ thuật tốt hơn rõ rệt.
+Tôi đề xuất tiếp tục phương án này cho Warrior. Sửa hai hướng còn lỗi, sau đó thử chuyển động đi bộ 8 khung hình hướng xuống để kiểm tra khả năng giữ đồng nhất nhân vật khi chuyển động.
+Nếu bộ đi bộ cũng đạt từ 9/10 trở lên, khi đó mới nên quyết định áp dụng phương án vẽ nguyên con cho cả sáu class.

@@ -1,0 +1,41 @@
+ChatGPT said:
+Mình chọn (c) hoàn thiện Gemini cho chơi được, nhưng trước đó làm một bản World Map UI tối thiểu. Tuyệt đối chưa vẽ hàng loạt 36 map.
+Lý do: Taurus đã chơi được, nhưng chưa chứng minh được toàn bộ quy trình rời Tinh Vực → khám phá vùng mới → săn quái → dungeon → quay về thủ đô. Gemini sẽ là bài kiểm tra hoàn chỉnh cho pipeline sản xuất các vùng còn lại.
+Lộ trình mình đề xuất
+Thứ tự
+Việc cần làm
+Mục tiêu
+1
+World Map UI V1
+Gắn bản đồ không chữ, nhãn UI, bấm Tinh Vực xem 3 map, Lv và trạng thái khóa. Chỉ mở Taurus/Gemini; Aurelith có tuyến dịch chuyển sớm
+2
+Chốt pipeline Ground Master V2
+Quy chuẩn nền phẳng, vách/bậc khi cần, nhà/cây/đá là prop riêng, collider và điểm chuyển map
+3
+Hoàn thiện Gemini Lv11–18
+Làm Twinleaf Haven → Whispermirror Forest → Hall of Reflections, đầy đủ quái, NPC, nhiệm vụ, boss, phần thưởng
+4
+Playtest Taurus → Gemini
+Kiểm tra tốc độ lên cấp, thời gian đi lại, Auto Battle, camp quái, multiplayer và chuyển map
+5
+Sản xuất các Tinh Vực tiếp theo
+Khi Gemini đạt chất lượng, áp dụng pipeline cho Cancer → Capricorn → Virgo...
+Riêng bước 2 rất quan trọng
+Không dùng ảnh Twinleaf Haven vừa vẽ làm ground master trực tiếp, vì nhà và cây còn dính vào nền.
+Mình khuyên tách thành:
+Ground master: cỏ, đường, nước, vách, cầu, cầu thang, các nền sân trống.
+Prop riêng: nhà, cây lớn, đá lớn, hàng rào, đèn, chợ, trang trí.
+Gameplay data: lưới đi được, collider, camp, NPC, portal và điểm spawn.
+Làm đúng một lần ở Gemini sẽ tiết kiệm rất nhiều công sức khi triển khai hàng chục map sau.
+Điều mình sẽ chưa làm
+Chưa hoàn thiện toàn bộ World Map với đủ hiệu ứng, phương tiện và hệ thống dịch chuyển phức tạp.
+Chưa vẽ tiếp 36 ground master chỉ để có đủ ảnh.
+Chưa xây hết 13 Tinh Vực khi chưa kiểm chứng thời gian chơi và khả năng mở rộng server.
+Chốt
+World Map UI cơ bản → Chuẩn hóa pipeline → Gemini hoàn chỉnh → Playtest → Nhân rộng.
+Mốc quan trọng nhất không phải “đã vẽ được bao nhiêu map”, mà là:
+Một người chơi Lv1 có thể xuất phát từ Willowbrook, hoàn thành Taurus, sang Gemini, trải nghiệm nội dung tới Lv18, đánh boss dungeon và quay về Aurelith thuận tiện.
+Khi vòng chơi này hoạt động tốt, bạn mới thực sự có một quy trình sản xuất Tinh Vực có thể nhân rộng, thay vì một bộ sưu tập concept đẹp.
+ChatGPT can make mistakes. Check important info.
+Latest response
+6 Medium

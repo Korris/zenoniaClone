@@ -1,0 +1,182 @@
+ChatGPT said:
+
+Mình đề xuất thiết kế màn mới với tên Customize Character – RO Soft Adventure, kế thừa nền cảnh, logo, bệ đá, bảng tiêu đề và chất liệu UI của màn Select Class, nhưng bố cục tập trung vào cá tính của nhân vật.
+
+1. Flow tạo nhân vật
+
+Select Class
+
+Chọn nghề nghiệp
+
+Customize
+
+Chọn ngoại hình
+Màn đang thiết kế
+
+Name & Create
+
+Đặt tên và tạo
+
+Mình chọn một màn tùy chỉnh ngoại hình duy nhất, chia thành hai panel trái/phải, nhân vật sống đứng giữa. Không cần chia bốn thuộc tính thành bốn bước hay bốn tab riêng, vì người chơi cần nhìn thấy sự kết hợp giữa tóc, mặt và màu sắc ngay lập tức.
+
+Tên nhân vật đặt ở bước cuối riêng biệt, tránh làm màn ngoại hình quá nhiều thành phần.
+
+2. Bố cục màn hình 1280 × 720
+Sơ đồ bố cục: tóc bên trái, nhân vật sống ở giữa, khuôn mặt và màu mắt bên phải.
+
+Thành phần
+
+	
+
+Kích thước đề xuất
+
+
+
+
+Panel tóc bên trái
+
+	
+
+380 × 500 px
+
+
+
+
+Khu vực nhân vật giữa
+
+	
+
+440 × 500 px
+
+
+
+
+Panel khuôn mặt bên phải
+
+	
+
+380 × 500 px
+
+
+
+
+Padding trong panel
+
+	
+
+16–20 px
+
+
+
+
+Khoảng cách giữa các panel
+
+	
+
+16 px
+
+
+
+
+Thẻ kiểu tóc
+
+	
+
+104 × 120 px
+
+
+
+
+Thẻ khuôn mặt
+
+	
+
+80 × 100 px
+
+
+
+
+Ô chọn màu
+
+	
+
+48 × 48 px
+
+
+
+
+Gap giữa các thẻ
+
+	
+
+8–10 px
+
+
+
+
+Tiêu đề chính
+
+	
+
+32–36 px
+
+
+
+
+Tiêu đề nhóm
+
+	
+
+22–24 px
+
+
+
+
+Tên kiểu tóc / khuôn mặt
+
+	
+
+13–14 px
+
+
+
+
+Nút NEXT
+
+	
+
+200 × 56 px
+
+3. Quy tắc tương tác
+
+Kiểu tóc: thumbnail render từ sprite thật, lưới 3 cột, cuộn khi có thêm nhiều kiểu tóc.
+
+Màu tóc: 10 lựa chọn gồm 9 màu và màu gốc của skin. Hiện tên màu đang chọn dưới bảng màu.
+
+Khuôn mặt: lưới 4 cột, dùng đầu trọc để người chơi nhìn rõ mắt, lông mày và miệng, không bị tóc che.
+
+Màu mắt: 8 ô màu, bố cục 4 × 2. Đổi màu mắt không làm thay đổi kiểu khuôn mặt.
+
+Preview: nhân vật thật chạy idle, cập nhật ngay khi bấm; hai mũi tên để xoay qua 8 hướng.
+
+Random: ngẫu nhiên cả bốn thuộc tính trong tập asset khả dụng của class hiện tại.
+
+Class chưa đủ art: ẩn nhóm không được hỗ trợ, giữ nguyên ngoại hình mặc định và không chặn nút NEXT.
+
+Back / Next: giữ lại lựa chọn khi chuyển màn. Chỉ tạo nhân vật sau khi xác nhận tên ở bước cuối.
+
+Về màu sắc, thẻ đang chọn sử dụng nền vàng kem và viền vàng sáng; nút NEXT dùng teal, BACK dùng xanh dương giống hệ UI hiện tại. Không cần thêm nhiều hiệu ứng phát sáng vì đây là màn tùy chỉnh, không phải màn giới thiệu sức mạnh class.
+
+4. Mockup chính – Customize Character V1
+
+Mình chọn Warrior với trang phục Trickster hiện tại để minh họa, dùng đúng hai kiểu tóc và bảy kiểu khuôn mặt bạn cung cấp. Phần nhân vật và các thumbnail trong mockup là minh họa thiết kế; khi triển khai sẽ thay bằng sprite render trực tiếp từ game.
+
+Lưu ý: ảnh mockup vừa tạo chưa đúng bố cục mình đề xuất: đang dùng bốn tab, đặt nhân vật lệch trái và gộp ô đặt tên vào cùng màn. Mình chưa khuyến nghị lấy bản này làm master production. Nên ưu tiên bố cục hai panel trái/phải, nhân vật ở giữa như sơ đồ mục 2, để tránh khoảng trống lớn khi class chỉ có hai kiểu tóc.
+
+ChatGPT can make mistakes. Check important info.
+Latest response
+
+
+
+
+Medium

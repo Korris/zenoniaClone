@@ -1,0 +1,259 @@
+ChatGPT said:
+1. Có cách nào đổi tóc và mặt mà không cần tool cắt không?
+Có. Bạn nên thay đổi quy trình tạo asset, thay vì tiếp tục cải tiến thuật toán cắt ảnh.
+Vấn đề của Asteria hiện tại là đang làm ngược quy trình sản xuất Paper Doll chuyên nghiệp:
+Quy trình chuyên nghiệp: Vẽ từng thành phần độc lập → xuất asset → ghép thành nhân vật.
+Quy trình hiện tại của bạn: AI vẽ nhân vật hoàn chỉnh → Python cố phân tích và tách từng thành phần → ghép lại thành nhân vật.
+Cách thứ hai có một vấn đề căn bản: ảnh phẳng đã mất thông tin về các lớp gốc. Python không thể luôn phân biệt chính xác đâu là tóc, tai, da, lông mày hay phần cổ áo bị che khuất.
+Ngay cả khi dùng AI segmentation thay cho thuật toán so sánh ảnh, bạn vẫn có nguy cơ gặp những lỗi tương tự.
+Bạn hoàn toàn có thể bỏ bước cắt tóc và mặt từ nhân vật hoàn chỉnh, chỉ giữ bước chuyển nền màu key thành trong suốt và căn chỉnh điểm neo.
+2. Các game chuyên nghiệp thực sự làm thế nào?
+Game
+Cách tổ chức asset
+Đổi tóc và mặt
+Đổi màu tóc
+Ragnarok Online
+Đầu hoàn chỉnh tách khỏi thân, mũ và vũ khí
+Đổi kiểu tóc bằng cách thay sprite đầu chứa cả tóc và mặt
+Palette
+MapleStory
+Đầu trọc, mặt, tóc trước, tóc sau là các thành phần riêng
+Thay từng lớp độc lập
+Các biến thể asset màu
+Trickster Online
+Sprite nhân vật kết hợp hệ thống palette
+Chưa xác minh được cách tách riêng tóc và mặt
+Palette nhiều vùng màu
+Game mobile 2D Spine
+Các bộ phận riêng gắn vào xương và slot
+Thay Skin/Attachment
+Tint, palette hoặc shader
+Game 2D Hàn/Nhật truyền thống
+Tùy game: sprite liền khối, đầu riêng hoặc Paper Doll
+Tùy kiến trúc game
+Palette hoặc texture riêng
+Ragnarok Online — phương pháp đơn giản và hiệu quả
+RO sử dụng file SPR chứa hình ảnh và ACT chứa dữ liệu animation, điểm neo và các thông số hiển thị.
+Các bộ phận gồm đầu, thân, mũ, kiếm, khiên... Đầu thường chứa cả tóc và khuôn mặt. Khi đổi kiểu tóc, game thay asset đầu; khi nhuộm tóc, game thay palette tương ứng. 
+GitHub
++3
+Ưu điểm là không phải xử lý đường tiếp giáp giữa tóc, tai và da đầu. Nhược điểm là tùy biến khuôn mặt độc lập khó hơn.
+MapleStory — phương pháp tùy biến chuyên sâu
+Tài liệu chính thức của Nexon dành cho MapleStory Worlds xác nhận cách tổ chức tóc thành nhiều lớp, chẳng hạn:
+hairOverHead: tóc phía trên đầu.
+hairBelowBody: tóc nằm phía sau cơ thể.
+hair: lớp tóc chính.
+hairShade: lớp bóng tóc.
+Các biến thể tóc khi đội mũ.
+Họ cung cấp template để người sáng tạo vẽ trực tiếp lên các layer tương ứng. 
+maplestoryworlds-creators.nexon.com
++1
+Đây là phương pháp gần nhất với hệ thống tùy biến bạn đang muốn xây dựng.
+Trickster Online
+Tài liệu phân tích định dạng file của cộng đồng cho thấy Trickster sử dụng sprite indexed color và hệ thống palette nhiều vùng, cho phép đổi màu trang phục, tóc và phụ kiện mà không cần nhân bản toàn bộ sprite. 
+GitHub
++1
+Tuy nhiên, mình chưa tìm được tài liệu nội bộ đủ tin cậy để khẳng định họa sĩ Trickster vẽ tóc riêng hay vẽ liền với đầu, cũng như phần mềm mà đội ngũ gốc sử dụng.
+Họa sĩ chuyên nghiệp có dùng tool cắt không?
+Thông thường, với pipeline Paper Doll được thiết kế từ đầu, họa sĩ vẽ từng thành phần trên các layer trong Photoshop, Aseprite hoặc phần mềm tương đương. Sau đó xuất từng layer thành PNG hoặc sprite atlas có alpha.
+Aseprite hỗ trợ xuất riêng layer và frame, kể cả tự động hóa bằng command line. 
+Exporting
++3
+Họ vẫn dùng script, nhưng chủ yếu để xuất, đóng gói, căn tọa độ và kiểm tra asset, không phải để đoán đâu là tóc và đâu là tai từ ảnh đã gộp lớp.
+3. So sánh 6 phương án dành cho Asteria
+Điểm dưới đây là đánh giá theo điều kiện team nhỏ, sử dụng ChatGPT làm nguồn art chính, không phải điểm benchmark.
+Phương án
+Độ ổn định
+Tùy biến
+Công sức
+Điểm
+A. Cắt tóc/mặt từ sprite hoàn chỉnh như hiện tại
+Thấp
+Rất cao
+Rất cao
+4/10
+B. So sánh ảnh trước và sau khi thêm tóc/mặt
+Thấp
+Rất cao
+Cao
+3.5/10
+C. Vẽ tóc riêng trên nền key, không có đầu
+Cao
+Rất cao
+Thấp
+9/10
+D. Vẽ tóc grayscale riêng trên nền key
+Rất cao
+Rất cao
+Thấp
+9.5/10
+E. Vẽ cả đầu gồm tóc và mặt như RO
+Rất cao về đường viền
+Trung bình
+Trung bình
+8/10
+F. Vẽ cả nhân vật cho mỗi tổ hợp
+Cao trên từng ảnh
+Rất thấp
+Cực cao
+2/10
+A, B — Cắt hoặc so sánh ảnh: nên bỏ
+AI chỉnh sửa ảnh không đảm bảo các pixel bên ngoài vùng yêu cầu giữ nguyên tuyệt đối.
+Chỉ cần AI thay đổi nhẹ màu da, nét tai hoặc độ sáng của trán, thuật toán image difference sẽ tưởng những phần đó thuộc về tóc.
+Đây chính là nguyên nhân gây ra những lỗi bạn mô tả. Càng cố tăng hoặc giảm threshold, bạn càng phải đánh đổi giữa mất chi tiết thật và giữ lại pixel thừa.
+C, D — Vẽ tóc độc lập: nên chọn
+AI chỉ vẽ tóc, không vẽ đầu, tai, da, mắt hay cổ.
+Mỗi sprite tóc là một bộ tóc giả được tạo theo đúng góc nhìn của đầu master, trên nền màu key hoặc nền alpha thực.
+Ưu điểm:
+Không thể nhuộm nhầm tai nếu asset không chứa tai.
+Không cần so sánh ảnh trước–sau.
+Không cần phân biệt tóc và da bằng màu.
+Không ảnh hưởng đến thân, cổ áo và khuôn mặt.
+Tái sử dụng được shader ramp hiện tại.
+Dễ sửa riêng từng kiểu tóc.
+Điểm khó duy nhất là AI phải vẽ tóc đúng hình dáng sọ master, và bạn vẫn phải căn chỉnh, kiểm tra asset trước khi đưa vào game.
+E — Vẽ cả đầu như RO: phương án dự phòng tốt
+Đây là cách rất đáng cân nhắc nếu bạn không cần tùy biến mặt và tóc độc lập.
+Tuy nhiên, vì Asteria đã có hệ thống đổi mặt riêng, phương án này sẽ làm tăng số tổ hợp asset. Ngoài ra, nếu muốn nhuộm riêng tóc bằng shader, bạn vẫn phải có palette index hoặc mask tóc chính xác để không đổi màu da.
+F — Vẽ cả nhân vật liền khối: không nên
+Phù hợp cho NPC, quái vật hoặc nhân vật cố định. Không phù hợp cho MMORPG có nhiều kiểu tóc, khuôn mặt, trang bị và animation như Asteria.
+4. Sự khác biệt về khối lượng asset
+Giả sử game có 20 kiểu tóc, 10 khuôn mặt, 8 màu tóc và 5 góc đầu gốc có thể mirror.
+Phương pháp
+Số hình cần sản xuất
+Đầu hoàn chỉnh, vẽ từng màu
+8.000
+Đầu hoàn chỉnh + shader màu tóc
+1.000
+Tóc và mặt riêng + shader
+150
+Tóc trước/sau và mặt riêng + shader
+250
+Đây là phép tính minh họa, chưa tính các biến thể biểu cảm, animation tóc, mũ và thiết kế bất đối xứng.
+Tách lớp vẫn có lợi thế rất lớn đối với game online cần mở rộng nội dung trong nhiều năm.
+5. Quy trình mới đề xuất: Asteria Paper Doll V3
+Mình đề xuất giữ hệ thống ghép lớp hiện tại, nhưng thay đổi hoàn toàn cách sản xuất asset.
+Bước 1. Khóa bộ đầu master
+5 hướng đầu gốc: Down, Front Right, Side Right, Back Right, Up.
+Mirror các hướng còn lại nếu thiết kế đối xứng.
+Đầu trọc, mặt trống, giữ tai và mũi.
+Khóa kích thước, vị trí mắt, đường chân tóc, điểm neo cổ.
+Không yêu cầu AI vẽ lại đầu master khi tạo tóc hoặc mặt mới.
+Bộ đầu Warrior bạn đã chuẩn hóa trước đây có thể dùng làm cơ sở cho bước này.
+Bước 2. Vẽ tóc riêng hoàn toàn
+Khi yêu cầu ChatGPT vẽ, cung cấp ảnh đầu master làm tham chiếu hình học, nhưng yêu cầu ảnh đầu ra chỉ chứa tóc.
+Prompt mẫu:
+Draw ONLY the isolated hairstyle sprites fitted to the exact five reference head angles. Do not draw the head, skull, scalp, ears, skin, eyes, face, neck or body. The hair must look like a hollow wig ready to be placed over an existing bald head sprite. Use neutral grayscale shading, clean silhouettes, and a perfectly flat #FF00FF background. No cast shadows, white halos or colored outlines.
+Thông số đề xuất:
+Thuộc tính
+Quy định
+Màu tóc nguồn
+Grayscale trung tính
+Viền sâu
+#252525
+Bóng
+#555555
+Màu chính
+#999999
+Highlight
+#E5E5E5
+Nền
+#FF00FF
+Da, tai, mặt
+Tuyệt đối không xuất hiện
+Số góc
+5 hoặc 8
+Scale runtime
+1.0
+Các mức xám trên là palette đề xuất ban đầu, cần hiệu chỉnh theo shader ramp đang dùng của bạn.
+Tóc ngắn: Có thể dùng một lớp tóc chính nếu không cần nằm phía sau thân.
+Tóc dài: Vẽ riêng HairFront và HairBack. Không vẽ cả hai rồi nhờ Python tìm cách chia chúng ra.
+Bước 3. Vẽ mặt riêng, không vẽ trên đầu
+Mặt chỉ chứa lông mày, mắt và miệng.
+Asset
+Nội dung
+FaceEyes
+Hai mắt, tròng mắt, lòng trắng, mí mắt
+FaceBrows
+Lông mày
+FaceMouth
+Miệng
+HeadBase
+Da, tai, mũi, cằm
+Bạn có thể gộp FaceEyes và FaceBrows thành một asset để đơn giản hóa pipeline.
+Không cần vẽ mặt ở hướng nhìn sau lưng nếu không thấy mặt.
+Đặc biệt, không dùng nền trắng khi vẽ mặt, vì lòng trắng mắt cũng cần được giữ lại. Nên sử dụng nền hồng key hoặc alpha thực đã kiểm tra.
+Bước 4. Thay nhiệm vụ của Python tool
+Đây là phần mình nghĩ bạn nên sửa ngay.
+Tool hiện tại
+Tool mới
+So sánh ảnh trước–sau
+Bỏ
+Nhận diện tóc bằng màu
+Bỏ
+Tự động xóa màu da
+Bỏ
+Tìm lông mày từ ảnh đầu
+Bỏ
+Xóa pixel trắng quanh mắt
+Bỏ
+Co giãn tóc theo đầu từng frame
+Bỏ
+Chuyển nền key thành alpha
+Giữ và cải tiến
+Khử viền nhiễm màu nền
+Giữ
+Căn asset theo anchor
+Giữ
+Preview ghép lớp
+Bổ sung
+Kiểm tra lỗi alpha
+Bổ sung
+Xuất PNG, atlas, JSON
+Giữ
+Tool Python không còn đóng vai trò là công cụ phân tích hình ảnh nữa. Nó trở thành Asset Importer + Alignment Editor + Validator.
+Bước 5. Sửa thuật toán tách nền
+Không nên sử dụng global color threshold quá rộng.
+Lỗi hiện tại
+Cách xử lý mới
+Lỗ thủng trong suốt trên quần
+Flood-fill vùng màu key nối với mép ảnh; kiểm tra các vùng key kín riêng
+Viền trắng quanh lông mày
+Khử màu nền ở pixel biên, không xóa pixel trắng hàng loạt
+Tai bị nhuộm bạc
+Asset tóc không chứa tai ngay từ đầu
+Cằm/cổ áo bị xóa
+Không dùng thuật toán xóa vùng da
+Vụn đen ở thái dương
+Kiểm tra component thừa, preview ở nhiều màu nền
+Viền hồng quanh tóc
+Alpha matting và despill tại đường biên
+Tóc lệch giữa các frame
+Dùng HeadAnchor chung và kích thước đầu cố định
+Lưu ý: với tóc và mặt có nhiều phần rời nhau, flood-fill từ mép ảnh không phải lúc nào cũng loại bỏ được toàn bộ nền key nằm giữa các chi tiết. Tool cần cho phép duyệt và xử lý riêng các vùng kín, thay vì tăng threshold toàn ảnh.
+Không nên dùng erosion hoặc dilation mạnh để chữa viền vì dễ làm mất lông mày, sợi tóc và các nét nhỏ.
+Bước 6. Ghép lớp trong Unity
+Thứ tự mặc định từ sau ra trước:
+Sorting order
+Layer
+0
+HairBack
+10
+Body
+20
+HeadBase
+30
+FaceEyes
+31
+FaceBrows
+32
+FaceMouth
+40
+HairFront
+50
+Headgear
+Tay và vũ khí có sorting order riêng theo hướng và frame, có thể nằm trước hoặc sau đầu.
+Toàn bộ Head
+ChatGPT can make mistakes. Check important info.
+Latest response
+Medium

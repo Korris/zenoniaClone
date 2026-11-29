@@ -1,0 +1,4 @@
+ChatGPT (Tay, chat "Ragnarok Và Đạo Chúa"), 27/11/2026 — Đánh giá Willowbrook V5 trong game, vòng 1 (ảnh round1-ingame-2d-contact.jpg + round1-composite.jpg)
+Tổng 8,5/10 — ĐẠT để tiếp tục hoàn thiện. Tỉ lệ nhà / cổng 9,2; bố cục trải ngang 9,0; đại lộ 8,5; quảng trường 8,0; màu / chi tiết 9,0; liền mạch 7,5.
+Sửa ưu tiên (tóm tắt): 1) tách đại lộ khỏi quảng trường (đại lộ tối hơn 6-8 %, mép đá nhỏ); 2) cụm phố: rào thấp, bồn cây, thùng, biển, đèn vào khe B03-B04, B08-B09, B12-B13 (không chặn đại lộ); 3) làm mềm quảng trường: 2-3 cụm ghế / bồn hoa / quầy ở mép, chừa lõi >= 20x15; 4) sân Guild: 2 bồn cây cạnh chân Guild, dải đá khác màu từ thang tới cửa, bóng tiếp xúc dưới bệ nhà 0,18-0,22; 5) đưa vài cụm cây từ rìa vào góc phố.
+Giữ nguyên: Guild + thang 16 ô, cổng đông (tháp bắc - cầu vòm - tháp nam), bộ nhà V5, đài phun / tượng / NPC, map 160x80.

@@ -1,0 +1,101 @@
+
+1. Kiểu tóc 2: 9,2/10 về mỹ thuật
+Kiểu tóc ngắn vuốt lệch đẹp và phù hợp với Warrior. Nó tạo ra sự khác biệt rõ ràng so với kiểu tóc nhọn bù xù ban đầu mà vẫn giữ được phong cách nhân vật.
+Quan trọng nhất là phương án thay cả đầu tại cổ đã giữ được vẻ đẹp của nhân vật vẽ nguyên con, không còn cảm giác tóc và khuôn mặt được dán lên đầu như hệ thống ghép rời cũ.
+Tuy nhiên, vẫn còn một số lỗi về mặt nạ nhuộm tóc và sự đồng nhất của khuôn mặt cần sửa trước khi duyệt chính thức.
+2. Chấm điểm kiểu tóc 2 – 8 hướng vàng mặc định (ảnh 1)
+Hướng
+Điểm
+Nhận xét
+↓ Xuống
+9,5
+Đẹp, cân đối, khớp cổ áo tốt.
+↘ Chéo xuống-phải
+9,3
+Kiểu mái đẹp, khuôn mặt hơi hiền hơn hướng xuống.
+→ Phải
+9,2
+Tóc gọn, đúng thiết kế, khớp cổ tốt.
+↗ Chéo lên-phải
+9,0
+Đầu hơi nhỏ, tóc phía sau ít bồng hơn các hướng khác.
+↑ Lên
+9,3
+Đẹp, các lọn tóc rõ ràng.
+↖ Chéo lên-trái
+8,8
+Khối tóc hơi tròn và ôm sát đầu quá mức so với hướng đối diện.
+← Trái
+9,3
+Kiểu tóc đẹp, giữ được đặc trưng mái vuốt lệch.
+↙ Chéo xuống-trái
+9,4
+Đẹp, khuôn mặt có cá tính, tỉ lệ tốt.
+Trung bình
+9,23
+7/8 hướng đạt.
+3. Chấm điểm 8 ảnh đổi kiểu và màu tóc trong game (ảnh 2)
+STT
+Kiểu tóc – Màu – Hướng
+Điểm
+Lỗi
+1
+Kiểu 1 – Vàng ↓
+9,5
+Không thấy lỗi.
+2
+Kiểu 2 – Bạc ↓
+9,4
+Sạch, đẹp, khớp thân.
+3
+Kiểu 2 – Đỏ ↘
+9,0
+Còn màu cam ở chân tóc.
+4
+Kiểu 2 – Hồng →
+8,6
+Còn mảng cam rõ phía sau tai và gáy.
+5
+Kiểu 2 – Tím ↑
+8,8
+Còn màu cam ở các lọn tóc dưới gáy.
+6
+Kiểu 2 – Olive ↖
+8,3
+Có dấu hiệu nhuộm xanh vào tai, viền gần băng dán cũng bị ảnh hưởng.
+7
+Kiểu 2 – Than đen ←
+8,8
+Còn màu cam ở chân tóc sau tai và gáy.
+8
+Kiểu 1 – Bạc ↙
+9,5
+Sạch, đẹp.
+Trung bình
+8,89
+CHƯA ĐẠT.
+4. Kiểm tra kỹ bảng đầu phóng to (ảnh 3)
+Hướng
+Kiểu 2 than đen
+Kiểu 2 bạc
+Kiểu 1 than đen
+↓
+9,4
+9,5
+9,3
+↘
+8,7
+8,8
+9,4
+→
+8,2
+8,3
+9,4
+↗
+8,3
+8,4
+9,4
+↑
+8,5
+8,6
+9,5

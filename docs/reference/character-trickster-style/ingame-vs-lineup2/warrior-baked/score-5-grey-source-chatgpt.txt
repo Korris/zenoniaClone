@@ -1,0 +1,232 @@
+
+1. Kết luận tổng thể: 9,0/10 — CHƯA ĐẠT hoàn toàn
+Quy trình sử dụng tóc xám làm hình nguồn đã cải thiện rõ rệt so với quy trình nhận diện tóc vàng cam trước đây.
+Tuy nhiên, vì mục tiêu lần này là KHÔNG CÒN màu cũ, tôi sẽ chấm nghiêm hơn.
+Vẫn còn hai vấn đề cần xử lý:
+Một số đường viền nhỏ màu cam đỏ tại ranh giới tóc và da.
+Màu vàng mặc định chưa giữ được độ bóng và tương phản đẹp như bản vàng đã duyệt.
+Không cần thay đổi quy trình sản xuất mới. Hai vấn đề này chủ yếu cần xử lý bằng công cụ và bảng màu.
+2. Chấm từng ảnh chụp trong game
+STT
+Màu tóc – Hướng
+Điểm
+Nhận xét
+1
+Bạc – ↓
+8,8
+Còn đường cam mỏng ở mép tóc mái giáp trán.
+2
+Olive – ↘
+9,2
+Màu tự nhiên, còn chút sắc ấm sát tai.
+3
+Than đen – →
+9,3
+Khá sạch, tóc mai và gáy tốt.
+4
+Bạc – ↗
+9,2
+Gáy sạch hơn rất nhiều, cần kiểm tra mép tóc sát tai.
+5
+Tím – ↑
+9,4
+Sạch, đồng đều, giữ được chiều sâu.
+6
+Than đen – ↖
+9,0
+Còn đường màu ấm nhỏ giữa tóc mái và trán.
+7
+Đỏ – ←
+9,1
+Màu đẹp nhưng vùng phản chiếu hơi yếu.
+8
+Đỏ – ↙
+9,1
+Đồng đều, tự nhiên, hơi thiếu bóng.
+9
+Than đen – ↓
+8,8
+Còn sắc cam tại ranh giới tóc mái và trán.
+10
+Bạc – →
+9,2
+Khá sạch, không thấy mảng cam lớn.
+Trung bình
+9,11
+8/10 ảnh đạt từ 9 điểm.
+3. Kiểm tra kỹ bảng đầu phóng to (ảnh 2)
+Đây là ảnh quan trọng nhất để phát hiện lỗi mặt nạ.
+Hướng
+Than đen
+Bạc
+Olive
+↓
+8,8
+8,8
+8,9
+↘
+9,1
+9,1
+9,2
+→
+9,3
+9,2
+9,3
+↗
+9,2
+9,2
+9,2
+↑
+9,5
+9,5
+9,5
+↖
+9,0
+9,0
+9,1
+←
+9,2
+9,2
+9,2
+↙
+8,9
+8,9
+9,0
+Những vị trí còn nghi ngờ sót màu ấm
+Vị trí
+Kết quả
+Chỏm tóc trên đỉnh
+Sạch
+Bên trong các lọn tóc
+Sạch
+Viền ngoài tóc
+Khá sạch
+Tóc gáy
+Sạch hơn rất nhiều
+Lọn tóc dưới tai
+Không thấy mảng vàng cam rõ
+Tóc mai sát tai
+Còn vài vị trí cần kiểm tra
+Mép tóc mái giáp trán
+Cần kiểm tra và sửa nếu thuộc tóc
+Mép tóc mái gần lông mày
+Cần kiểm tra và sửa nếu thuộc tóc
+Cụ thể, ưu tiên kiểm tra những vị trí sau:
+↓: Hai cạnh của vùng trán hình tam giác giữa các lọn tóc mái.
+↙: Mép tóc mái phía trên mắt và sát thái dương.
+↖: Đường tiếp giáp giữa lọn tóc trước và trán.
+↘: Chân tóc nhỏ sát tai.
+Tuy nhiên, cần phân biệt rõ đường viền màu cam thuộc tóc với vùng bóng màu cam thuộc da. Một số đường màu ấm đang nhìn thấy có thể là bóng da được vẽ chủ ý.
+Không được xóa toàn bộ màu cam ở ranh giới tóc và mặt, vì sẽ làm khuôn mặt mất chiều sâu hoặc bị nhuộm nhầm.
+4. Có nhuộm nhầm các bộ phận khác không?
+Bộ phận
+Kết quả
+Da mặt
+Không thấy lỗi rõ
+Tai
+Không thấy lỗi rõ
+Mắt xanh
+Đạt
+Lòng trắng mắt
+Đạt
+Băng dán má
+Đạt
+Cổ
+Đạt
+Áo đỏ
+Đạt
+Viền trắng mũ áo
+Đạt
+Quần và giày
+Đạt
+Kiếm và khiên
+Đạt
+Không thấy hiện tượng nhuộm nhầm nghiêm trọng. Đây là ưu điểm lớn của quy trình tóc xám mới.
+5. Màu vàng mặc định có đẹp như lineup không?
+Chưa. Đây mới là vấn đề mỹ thuật lớn nhất của bản hiện tại.
+Tiêu chí
+Vàng gốc đã duyệt
+Vàng từ shader mới
+Màu vàng tự nhiên
+9,6
+9,2
+Độ bóng tóc
+9,7
+7,8
+Độ tương phản
+9,5
+8,5
+Chiều sâu các lọn tóc
+9,5
+8,8
+Vẻ đẹp tổng thể của tóc
+9,6
+8,7
+So sánh ảnh 3 với lineup, có thể thấy:
+Những vệt phản chiếu trắng đặc trưng của tóc gần như biến mất.
+Màu vàng hơi phẳng và thiên về cam.
+Vùng tối và vùng sáng chưa tách biệt đủ mạnh.
+Các lọn tóc vẫn đẹp nhưng không còn cảm giác óng ánh như bản gốc.
+Đặc biệt dễ thấy ở các hướng ↓, ↘, → và ↑.
+Nguyên nhân có thể nằm ở bảng năm tông
+Tôi nghi ngờ shader đang nén vùng sáng nhất của tóc vào cùng một khoảng màu vàng. Vì vậy, các vệt trắng trong hình nguồn tóc xám bị biến thành màu vàng sáng.
+Nên thử mở rộng bảng năm tông thành bảy mốc:
+Mốc độ sáng
+Mục đích
+0,00
+Giữ viền tối nhất
+0,12
+Viền
+0,28
+Tối
+0,41
+Bóng
+0,65
+Màu chính
+0,86
+Vùng sáng
+1,00
+Phản chiếu gần trắng
+Riêng màu vàng, vùng phản chiếu mạnh nhất có thể thử màu #FFF9E9 hoặc #FFFFFF.
+Không cần làm sáng toàn bộ tóc. Chỉ cần khôi phục đúng các vệt phản chiếu có sẵn trong hình xám.
+Các màu than đen, olive và đỏ cũng sẽ được hưởng lợi từ cải tiến này. Hiện chúng hơi thiếu độ bóng so với chất lượng hình vẽ nguồn.
+Các giá trị trên là đề xuất thử nghiệm. Cần kiểm tra cách shader tính độ sáng trong không gian màu hiện tại trước khi áp dụng.
+6. Những việc cần sửa trước khi duyệt
+Ưu tiên
+Công việc
+P1
+Kiểm tra đường cam ở mép tóc mái hướng ↓ và ↙.
+P1
+Phân biệt chính xác màu tóc còn sót với bóng da tự nhiên.
+P1
+Khôi phục vệt phản chiếu trắng của màu vàng mặc định.
+P2
+Tăng độ tương phản tóc than đen, đỏ và olive.
+P2
+Giữ đồng nhất độ sáng giữa tám hướng.
+Không cần vẽ lại bất kỳ hình nhân vật nào ở vòng này. Chỉ cần chỉnh mặt nạ và bảng màu bằng công cụ.
+7. Kết luận cuối cùng
+Hạng mục
+Điểm
+Kết quả
+Quy trình sử dụng tóc xám
+9,6
+ĐẠT
+Độ sạch vùng tóc
+9,2
+Cần kiểm tra mép
+Bảo vệ da và trang phục
+9,6
+ĐẠT
+Màu tóc nhuộm
+9,1
+Khá tốt
+Màu vàng mặc định
+8,7
+CHƯA ĐẠT
+Tổng thể
+9,0
+CHƯA DUYỆT
+Tôi đã kiểm tra thêm ảnh đầu phóng to, nhưng chưa có ảnh mặt nạ và dữ liệu hình nguồn để xác nhận chính xác từng điểm ảnh màu ấm thuộc tóc hay da. Vì vậy, chưa thể chứng nhận hệ thống sạch tuyệt đối.
+Nên giữ quy trình tóc xám mới. Việc quan trọng nhất bây giờ là sửa bảng màu để lấy lại độ bóng đẹp của bản thiết kế ban đầu.
+Không nên vì muốn nhuộm tóc sạch mà đánh đổi vẻ đẹp của Warrior đã đạt được trước đó.

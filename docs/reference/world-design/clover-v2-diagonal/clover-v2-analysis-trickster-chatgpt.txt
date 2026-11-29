@@ -1,0 +1,1647 @@
+Skip to content
+Home
+Space
+Scheduled
+Plugins
+Explore
+Sites
+ChatGPT
+New chat
+Projects
+No projects
+Recents
+Phân tích thiết kế map 3D
+Thiết kế sáu NPC
+Ragnarok Và Đạo Chúa
+So sánh pipeline tóc RPG
+Thiết kế Ranger Asteria
+Thiết kế màn chọn class
+Phân tích thiết kế Mage
+Thiết kế Ranger
+Thiết kế Mage Engineer
+Thiết kế Priest Asteria
+Thiết kế Rogue Asteria
+Đổi chữ tool cashback
+Improve 2D Rig Animation
+So sánh Sprite Spine
+Vẽ concept Willowbrook Village
+Đánh giá số thế giới
+Đồng bộ ghi chú iCloud
+Vẽ pixel warrior
+Thiết kế asset UI Monster Card
+Giải thích hệ thống card
+Ghi biên bản bàn giao
+Thiết kế prototype 3D
+Thiết kế năm class RPG
+Viết style guide RO3
+Xử lý khóa MacBook
+Phân tích thiết kế map 3D
+You said:
+Mình làm game RPG 2D chibi (kiểu Zenonia 5 + Trickster Online, camera 2D phẳng nhìn chéo từ phía nam, lưới ô vuông). Ảnh 1-9 là ảnh mình chụp từ 2 clip gameplay Trickster Online; ảnh 10 là map săn Clover Meadows hiện tại của game mình. Người dùng nhận xét: 'map của họ hình như luôn thiết kế theo đường chéo nên nhìn 3D, còn map mình nhìn phẳng'. Nhờ bạn xem kỹ 9 ảnh và TỰ PHÂN TÍCH họ thiết kế map thế nào để có cảm giác 3D: bố cục chéo, nhà / công trình, màu sắc và ánh sáng, cầu thang, vách / bờ đất nâng cao, sông và cầu, cây, đường đi, chiều sâu... (chỉ học nguyên tắc, không chép art hay bố cục của họ). Rồi chỉ ra vì sao ảnh 10 nhìn phẳng và liệt kê các nguyên tắc cụ thể, đo được, để mình thiết kế lại Clover Meadows. Lượt này chỉ phân tích, chưa vẽ.
+ChatGPT said:
+Phân tích Art Direction môi trường – Trickster Online và Clover Meadows
+
+Sau khi xem cả 9 ảnh Trickster và đối chiếu với ảnh Clover Meadows, mình đồng ý với nhận xét của người dùng rằng map Trickster có chiều sâu tốt hơn rõ rệt. Tuy nhiên, đường chéo chỉ là một phần của nguyên nhân, không phải toàn bộ bí quyết.
+
+Trickster tạo cảm giác người chơi đang di chuyển trong một thế giới có địa hình, độ cao, thể tích và các vật thể chiếm không gian thực sự. Trong khi đó, Clover Meadows hiện tại tạo cảm giác một tấm thảm cỏ phẳng, bên trên đặt các sprite cây, bụi hoa và nhân vật.
+
+Điểm đáng mừng là bạn hoàn toàn có thể cải thiện điều này bằng hệ thống map 2D hiện tại, không cần quay lại dựng môi trường 3D, không cần đổi camera và cũng không bắt buộc đổi lưới ô vuông sang lưới isometric.
+
+1. Phân tích từng ảnh Trickster Online
+Ảnh 1 – Đền thờ và quảng trường
+Sơ đồ nguyên lý: mặt trên, mặt đứng, nền nâng và cầu thang kết nối.
+
+Công trình trong ảnh 1 không đơn thuần là một sprite nhà đẹp. Nó được xây dựng về mặt thị giác thành nhiều tầng:
+
+Nền quảng trường có các đường gạch chạy chéo.
+
+Công trình có bệ cao với mặt đứng màu xanh ngọc.
+
+Hai cánh công trình mở rộng theo hướng chéo.
+
+Cầu thang nối mặt đất với cửa chính.
+
+Cột, mái, tường và các gờ kiến trúc có độ sáng khác nhau.
+
+Các trụ đá ở tiền cảnh tạo thêm một lớp không gian phía trước nhân vật.
+
+Đáng chú ý, cửa chính vẫn quay thẳng về phía người xem. Điều này chứng minh rằng không phải mọi thứ đều cần xoay chéo để tạo chiều sâu.
+
+Ảnh 2 – Đại lộ, hàng rào và vườn nâng cao
+
+Ảnh này thể hiện bố cục chéo rõ nhất trong nhóm ảnh thành phố.
+
+Đường lát đá, vỉa hè, hàng rào, ghế và bờ vườn cùng tuân theo một hệ trục thị giác. Các vật thể không được đặt rời rạc mà liên kết với cấu trúc đường phố.
+
+Phần bờ vườn phía trên có mặt trên sáng và mặt tường đứng tối hơn. Chỉ riêng chi tiết này đã khiến khu vườn trông cao hơn mặt đường.
+
+Nhân vật cũng có thể bị cột đá che một phần khi đi phía sau. Đây là tín hiệu chiều sâu rất mạnh trong game 2D.
+
+Ảnh 3 – Đài phun nước và sảnh lớn
+
+Ở đây, chiều sâu chủ yếu đến từ kiến trúc phân tầng:
+
+Bậc thang phía sau.
+
+Sàn lát đá có đường chéo nhất quán.
+
+Đài phun nước với nhiều lớp bệ hình tròn.
+
+Mép nước thấp hơn mặt sàn.
+
+Các cột lớn có mặt sáng, mặt tối và chân đế rõ ràng.
+
+Mặc dù phần sàn trung tâm khá rộng và ít vật trang trí, nó không tạo cảm giác trống trải như Clover Meadows. Bởi vì khu vực trống được bao quanh bởi những cấu trúc có thể tích.
+
+Ảnh 4 – Hang pha lê và địa hình băng
+
+Đây là ảnh có cảm giác chiều sâu mạnh nhất trong cả 9 ảnh.
+
+Địa hình được chia thành các cao nguyên lớn nhỏ, các vách đứng và vực sâu. Mặt băng trên cùng sáng, vách đứng tối, phần vực phía dưới tối hơn nữa.
+
+Nguyên lý phân tầng cao nguyên: mặt đi được sáng, mặt đứng tối, vực sâu tối nhất.
+
+Bề mặt băng còn có các cạnh xiên, đường nứt và vệt sáng tiếp nối từ mặt trên xuống vách đứng. Nhờ vậy, các khối địa hình có cảm giác liền mạch thay vì là những sprite đá đặt trên nền.
+
+Đây là nguyên tắc có thể áp dụng rất tốt cho dungeon và các vùng đồi núi của Asteria.
+
+Ảnh 5 – Ốc đảo và khu dân cư
+
+Ảnh này rất đáng học hỏi cho map khởi đầu Taurus.
+
+Nền cát rộng, màu sáng, ít chi tiết. Dòng nước uốn cong tự nhiên, có đảo cỏ nhỏ, cây cọ, nhà hình vỏ sò và cầu gỗ bắc chéo qua sông.
+
+Không phải mọi thứ đều thẳng hàng hoặc chạy chéo. Đường bờ nước mềm mại, cây đặt theo cụm tự nhiên, còn công trình và cầu có hình học rõ ràng.
+
+Sự tương phản giữa hình dạng tự nhiên và hình dạng nhân tạo làm thế giới trông sinh động hơn.
+
+Ảnh 6 – Sa mạc
+
+Ảnh này chứng minh rằng map không cần lúc nào cũng có vách cao hoặc kiến trúc lớn.
+
+Mặt đất khá phẳng nhưng vẫn có chiều sâu nhờ:
+
+Bóng đổ dưới cây và xương rồng có hướng rõ ràng.
+
+Các gợn cát được vẽ bằng vùng sáng tối mềm.
+
+Cụm cây có nhiều kích thước và chiều cao.
+
+Những mảng cỏ và nước có hình dạng lớn, liên kết với nhau.
+
+Đá, vỏ sò và cây có thể tích nhờ cách đánh sáng.
+
+Điểm quan trọng là họ không rải chi tiết nhỏ đồng đều trên toàn bản đồ.
+
+Ảnh 7 – Rừng nhiệt đới và bãi cát
+
+Cây trong ảnh này có cách tổ chức tốt hơn hẳn cây ở Clover Meadows:
+
+Cây lớn tạo thành tầng tán cao.
+
+Cây cọ tạo tầng trung gian.
+
+Bụi hoa và cây thấp tạo tầng dưới.
+
+Các tán cây chồng lên nhau.
+
+Bóng cây nằm trên mặt đất và kéo dài sang một phía.
+
+Rễ cây mở rộng, bám vào đất tự nhiên.
+
+Ranh giới cỏ và cát không phải đường thẳng mà được tạo thành những mảng lồi lõm lớn. Các trụ đá trên cát cũng có mặt trên, mặt đứng và bóng đổ rất rõ.
+
+Ảnh 8 – Sông và cầu gỗ
+
+Cây cầu là ví dụ rất tốt về cách biến một vật thể 2D thành công trình có cảm giác 3D.
+
+Mặt cầu có hình bình hành, các tấm ván tuân theo trục của cầu, dây thừng và cột trụ chạy theo hai cạnh. Phần mép cầu có độ dày nhìn thấy được.
+
+Nước không chỉ là một đường màu xanh trên bản đồ. Nó là một mảng không gian riêng, ngăn cách hai phần đất và được kết nối bởi cây cầu.
+
+Ảnh 9 – Hang rêu
+
+Map này sử dụng một nguyên tắc rất hiệu quả: đường đi có hình dáng, chiều rộng và đường biên rõ ràng.
+
+Các vách đá kéo dài theo đường chéo, chân vách hòa vào mặt đất, cây nấm và bụi thực vật mọc thành cụm dọc vách.
+
+Không gian đen bên ngoài làm nổi bật hình khối địa hình đi được. Với dungeon, đây là một cách tạo chiều sâu rất hiệu quả mà không cần dựng môi trường 3D thực.
+
+2. Tổng kết 9 bí quyết tạo cảm giác 3D của Trickster
+
+Dựa trên những gì quan sát được trong 9 ảnh, mình xếp mức độ quan trọng như sau. Điểm số là đánh giá về đóng góp thị giác, không phải số liệu kỹ thuật từ engine của Trickster.
+
+Địa hình có độ cao và mặt đứng
+
+10/10
+
+Bố cục theo hệ trục chéo
+
+9.5/10
+
+Ánh sáng và bóng đổ nhất quán
+
+9.5/10
+
+Vật thể che khuất nhau
+
+9/10
+
+Công trình có thể tích
+
+9/10
+
+Phân bố cây cối theo cụm
+
+8.5/10
+
+Tổ chức mảng màu lớn
+
+8.5/10
+
+Đường đi, sông và cầu liên kết
+
+8/10
+
+Chi tiết bề mặt vật liệu
+
+7/10
+
+2.1. Bố cục isometric về thị giác, không chỉ là xoay đường đi
+
+Các cạnh gạch, bờ tường và công trình trong những ảnh kiến trúc thường có góc nghiêng khoảng 25–35° so với phương ngang màn hình.
+
+Nhưng với địa hình tự nhiên, họ sử dụng đường cong, đường chéo không đều và những mảng đất bất quy tắc.
+
+Trickster có hai hệ hình học cùng tồn tại:
+
+Thành phần
+
+	
+
+Hình học
+
+
+
+
+Nhà, công trình
+
+	
+
+Trục chéo nhất quán
+
+
+
+
+Đường lát đá
+
+	
+
+Trục chéo nhất quán
+
+
+
+
+Cầu, hàng rào
+
+	
+
+Theo hướng công trình
+
+
+
+
+Sông, hồ
+
+	
+
+Đường cong tự nhiên
+
+
+
+
+Rừng, bãi cỏ
+
+	
+
+Mảng bất quy tắc
+
+
+
+
+Vách đá
+
+	
+
+Đường chéo kết hợp cạnh gãy
+
+
+
+
+Nhân vật
+
+	
+
+Sprite nhiều hướng
+
+Nếu bạn chỉ xoay đường đất của Clover Meadows thành đường chéo nhưng giữ nguyên mọi thứ khác, kết quả sẽ vẫn khá phẳng.
+
+2.2. Mọi bề mặt đều có độ cao tương đối
+
+Trong Trickster, người xem phân biệt được đâu là mặt đường, mặt nước, nền công trình, mặt đồi và mặt vực.
+
+Đặc biệt, họ thường để người chơi nhìn thấy ba mặt của một vật thể:
+
+Mặt trên nhận ánh sáng.
+
+Mặt đứng hướng về nguồn sáng.
+
+Mặt đứng khuất sáng.
+
+Đây là nguyên tắc tạo khối quan trọng nhất đối với art môi trường 2D.
+
+2.3. Ánh sáng được sử dụng để mô tả hình khối
+
+Màu sắc của Trickster khá rực rỡ, đặc biệt ở những map sa mạc và nhiệt đới. Do đó, không thể kết luận rằng phải giảm saturation thì map mới có cảm giác 3D.
+
+Cái họ làm tốt hơn là phân chia giá trị sáng tối:
+
+Bề mặt
+
+	
+
+Đặc điểm
+
+
+
+
+Mặt trên
+
+	
+
+Sáng, màu vật liệu rõ
+
+
+
+
+Mặt đứng
+
+	
+
+Tối hơn, có sắc độ riêng
+
+
+
+
+Chân vách
+
+	
+
+Tối, có bóng tiếp xúc
+
+
+
+
+Dưới tán cây
+
+	
+
+Tối hơn vùng cỏ xung quanh
+
+
+
+
+Khu vực thấp
+
+	
+
+Có thể tối hoặc lạnh hơn
+
+
+
+
+Vùng đi lại
+
+	
+
+Sáng và tương đối sạch
+
+Màu sắc đẹp là một chuyện. Màu sắc mô tả đúng thể tích lại là chuyện khác.
+
+2.4. Map được thiết kế bằng mảng lớn trước, chi tiết nhỏ sau
+
+Đây là một khác biệt rất lớn.
+
+Trickster thường có một khu rừng lớn, một bãi cát lớn, một dòng sông lớn, một công trình lớn. Sau đó mới thêm đá, hoa, cỏ và vật trang trí.
+
+Clover Meadows hiện tại có nhiều chi tiết nhỏ nhưng chưa có đủ hình khối lớn để tổ chức chúng.
+
+3. Vì sao Clover Meadows hiện tại nhìn phẳng?
+
+Dựa riêng trên ảnh 10, mình đánh giá như sau:
+
+Tiêu chí
+
+	
+
+Trickster
+
+	
+
+Clover hiện tại
+
+
+
+
+Bố cục không gian
+
+	
+
+9.0
+
+	
+
+5.0
+
+
+
+
+Địa hình có độ cao
+
+	
+
+9.5
+
+	
+
+2.0
+
+
+
+
+Thể tích vật thể
+
+	
+
+9.0
+
+	
+
+6.5
+
+
+
+
+Ánh sáng, bóng đổ
+
+	
+
+9.0
+
+	
+
+4.0
+
+
+
+
+Phân bố thực vật
+
+	
+
+9.0
+
+	
+
+5.0
+
+
+
+
+Chiều sâu tiền cảnh – hậu cảnh
+
+	
+
+9.0
+
+	
+
+4.0
+
+
+
+
+Màu sắc môi trường
+
+	
+
+8.5
+
+	
+
+7.0
+
+
+
+
+Cảm giác không gian 3D
+
+	
+
+9.0
+
+	
+
+4.5
+
+Đây là điểm chiều sâu môi trường, không phải điểm chất lượng tổng thể của game.
+
+Lỗi 1 – Mặt đất là một tấm thảm đồng nhất
+
+Ảnh 10 gần như toàn bộ là một lớp texture cỏ xanh, bên cạnh một đường đất.
+
+Texture cỏ có chi tiết nhưng không mô tả được địa hình. Không có tín hiệu rõ ràng về đồi cao, thung lũng thấp, bờ đất hay hướng dốc.
+
+Nhìn lâu sẽ có cảm giác đây là background của một game chiến đấu 2D hơn là một vùng đất để khám phá.
+
+Lỗi 2 – Đường đi chưa có cấu trúc
+
+Đường đất hiện tại chạy từ dưới lên trên, hơi nghiêng sang phải. Hai mép đường mềm, màu sắc đồng đều và không có các thành phần môi trường hỗ trợ.
+
+Nó giống một nét vẽ màu nâu trên nền cỏ hơn là một con đường dẫn qua địa hình thực sự.
+
+Trickster thường để đường đi có quan hệ với hàng rào, bờ vườn, vách, cây cầu hoặc công trình.
+
+Lỗi 3 – Cây đẹp khi đứng riêng nhưng chưa hòa vào môi trường
+
+Cây hiện tại có thân, rễ, tán và shading tương đối đẹp. Tuy nhiên:
+
+Viền nâu đậm trên toàn bộ tán cây.
+
+Màu vàng quá nổi bật so với mặt đất.
+
+Bóng đổ trên cỏ chưa đủ rõ.
+
+Các cây có dáng tương đối giống nhau.
+
+Cây đứng riêng lẻ nhiều hơn tạo thành cụm rừng.
+
+Khu vực chân cây không có chuyển tiếp vật liệu đáng kể.
+
+Kết quả là cây trông giống các sticker được đặt lên background.
+
+Lỗi 4 – Hoa và bụi cỏ được rải đều
+
+Các bụi hoa trong ảnh 10 thường có kích thước gần giống nhau, khoảng cách tương đối đều và đứng độc lập.
+
+Trong thiên nhiên, thực vật thường mọc tập trung ở chân cây, bờ sông, chân vách, quanh đá và ven đường.
+
+Rải đều giúp map có chi tiết, nhưng lại làm mất tính tự nhiên.
+
+Lỗi 5 – Thiếu lớp che khuất
+
+Ảnh 10 có cây ở phần dưới màn hình, nhưng chưa tạo được nhiều quan hệ trước – sau giữa các vật thể.
+
+Trickster thường có cây chồng lên cây, cột che nhân vật, vách che một phần địa hình, cầu nằm trên nước, bụi cỏ nằm trước tường đá.
+
+Các quan hệ che khuất này giúp não người tự nhận biết chiều sâu mà không cần phối cảnh 3D thực.
+
+Lỗi 6 – Art nhân vật và môi trường chưa hoàn toàn cùng cách đánh sáng
+
+Warrior có nhiều chi tiết vật liệu, giáp kim loại, các mặt sáng tối khá rõ. Trong khi đó, nền cỏ sử dụng shading mềm và cây lại sử dụng viền hoạt hình đậm.
+
+Nhân vật, cây và mặt đất đều đẹp theo cách riêng, nhưng chưa tạo cảm giác được chiếu sáng trong cùng một thế giới.
+
+4. Clover Meadows Environment Art Direction V3.0
+
+Mình đề xuất giữ nguyên tinh thần RO Soft Adventure của Asteria, nhưng thay đổi cách xây dựng địa hình theo nguyên tắc không gian của Trickster.
+
+Hiện tại
+Flat Meadow
+
+Nền phẳng + đường đất + sprite trang trí
+
+Định hướng V3.0
+Layered Meadow
+
+Đồng cỏ phân tầng + địa hình có khối + hệ sinh thái
+
+Các thông số bên dưới là spec mình đề xuất để triển khai và kiểm thử, không phải thông số đo chính xác từ engine Trickster.
+
+4.1. Hệ trục chéo
+Góc đường chéo trên màn hình
+30°
+15°
+30°
+45°
+Minh họa hệ trục thị giác của công trình và đường đi, không yêu cầu thay đổi lưới logic.
+
+Thông số
+
+	
+
+Đề xuất
+
+
+
+
+Trục chéo chủ đạo trên màn hình
+
+	
+
+±30°
+
+
+
+
+Khoảng góc chấp nhận
+
+	
+
+25–35°
+
+
+
+
+Tỷ lệ đoạn đường chính chạy chéo
+
+	
+
+60–70%
+
+
+
+
+Đường chính
+
+	
+
+Rộng 5–7 ô
+
+
+
+
+Đường phụ
+
+	
+
+Rộng 3–4 ô
+
+
+
+
+Đường mòn
+
+	
+
+Rộng 2–3 ô
+
+
+
+
+Đoạn đường thẳng liên tục
+
+	
+
+Không quá 14–18 ô nếu không có chủ ý
+
+
+
+
+Công trình, cầu, hàng rào
+
+	
+
+Tuân theo hệ trục chung
+
+Vẫn giữ lưới vuông cho pathfinding, collision và spawn quái. Chỉ thay đổi hình dáng hiển thị của địa hình.
+
+Cũng không nên bắt mọi con đường chạy zigzag. Đường tự nhiên vẫn cần những đoạn cong dài và mềm.
+
+4.2. Thiết kế địa hình theo bốn tầng cao
+
+Quy ước H = chiều cao sprite hero. Với chiều cao khoảng 69 px ở độ phân giải 1280×720 của Asteria, có thể dùng các mức sau.
+
+L−1 · Sông, suối	Thấp hơn 10–18 px
+L0 · Đồng cỏ chính	0 px
+L1 · Đồi thấp	18–30 px
+L2 · Đồi cao, phế tích	40–65 px
+Độ cao biểu kiến trên màn hình, không bắt buộc là tọa độ Z vật lý.
+
+Mỗi tầng phải có mặt trên, mặt đứng và đường chuyển tiếp tại chân vách. Không nên dùng một đường viền tối mỏng để giả làm vách đất.
+
+Đề xuất tỷ lệ diện tích toàn map:
+
+Đồng cỏ thấp
+
+60%
+
+Đồi thấp
+
+20%
+
+Đồi cao
+
+8%
+
+Sông, suối và ao
+
+7%
+
+Phế tích và công trình
+
+5%
+
+Không cần biến đồng cỏ khởi đầu thành một map toàn vách đá. Phần lớn vẫn là không gian mở để săn quái.
+
+4.3. Vách đất và bờ đồi
+
+Đây là nhóm asset quan trọng nhất cần bổ sung.
+
+Thành phần
+
+	
+
+Quy chuẩn
+
+
+
+
+Mép cỏ phủ trên vách
+
+	
+
+Dày 4–8 px
+
+
+
+
+Mặt đứng đồi thấp
+
+	
+
+Cao 18–30 px
+
+
+
+
+Mặt đứng đồi cao
+
+	
+
+Cao 40–65 px
+
+
+
+
+Đoạn vách liên tục
+
+	
+
+6–16 ô
+
+
+
+
+Biến thiên đường biên
+
+	
+
+0,5–1,5 ô
+
+
+
+
+Độ sáng mặt đứng
+
+	
+
+70–82% mặt trên
+
+
+
+
+Độ sáng chân vách
+
+	
+
+55–70% mặt trên
+
+
+
+
+Bóng tiếp xúc
+
+	
+
+Rộng 5–12 px
+
+
+
+
+Kết cấu
+
+	
+
+Đất, đá nhỏ, rễ và rêu
+
+Vách đất của Taurus nên tròn mềm, thân thiện, có rễ cây và cỏ phủ. Tránh vách nhọn, đá đen hoặc quá hùng vĩ khiến mất cảm giác vùng khởi đầu.
+
+4.4. Cầu thang và đường dốc
+
+Trickster làm tốt việc cho người chơi nhìn thấy sự kết nối giữa hai tầng cao.
+
+Clover Meadows nên có:
+
+Thành phần
+
+	
+
+Quy chuẩn
+
+
+
+
+Đường dốc tự nhiên
+
+	
+
+Rộng 3–5 ô
+
+
+
+
+Cầu thang đá nhỏ
+
+	
+
+Rộng 3–4 ô
+
+
+
+
+Số bậc lên đồi thấp
+
+	
+
+3–5 bậc
+
+
+
+
+Số bậc lên phế tích
+
+	
+
+5–8 bậc
+
+
+
+
+Mặt bậc
+
+	
+
+Sáng hơn mặt đứng
+
+
+
+
+Chênh sáng mặt bậc và mặt đứng
+
+	
+
+15–25%
+
+
+
+
+Hai mép cầu thang
+
+	
+
+Có đá viền hoặc bờ đất
+
+Ở đồng cỏ nên ưu tiên đường dốc tự nhiên. Cầu thang đá dành cho khu vực có dấu tích văn minh cổ hoặc shrine.
+
+4.5. Ánh sáng và bảng màu mới
+
+Không cần bỏ tông màu vui tươi hiện tại. Cần tăng sự phân biệt giữa mặt trên, mặt đứng và vùng bóng.
+
+Taurus – Layered Landscape Palette
+
+Cỏ ngoài nắng
+
+#A8C878
+#91B665
+#7EA451
+
+Cỏ trong bóng
+
+#759554
+#62864D
+#4C7146
+
+Đất và vách đồi
+
+#C4A477
+#A68B61
+#806C4F
+
+Đường đất
+
+#DFC79B
+#CCAE7E
+#B69B70
+
+Nước và bờ suối
+
+#88D0CB
+#5DB6B6
+#3E929D
+
+Đá phế tích
+
+#CBC6AE
+#ABA58E
+#7E8170
+
+Quy chuẩn ánh sáng:
+
+Thông số
+
+	
+
+Mục tiêu
+
+
+
+
+Nguồn sáng chính
+
+	
+
+Trên trái màn hình
+
+
+
+
+Bóng đổ
+
+	
+
+Hướng xuống phải
+
+
+
+
+Cường độ bóng đổ
+
+	
+
+Alpha 0,18–0,30
+
+
+
+
+Bóng tiếp xúc
+
+	
+
+Alpha 0,30–0,45
+
+
+
+
+Chiều dài bóng cây
+
+	
+
+35–55% chiều cao cây
+
+
+
+
+Độ mềm mép bóng
+
+	
+
+2–5 px tại 720p
+
+
+
+
+Saturation cây vàng
+
+	
+
+Giảm khoảng 15–25%
+
+
+
+
+Độ đậm viền cây
+
+	
+
+Giảm khoảng 25–40%
+
+Bóng không nên là hình ellipse giống nhau dưới mọi vật thể. Cây lớn nên có bóng gần với hình tán cây; đá nhỏ có bóng tiếp xúc ngắn; công trình cao có bóng kéo dài.
+
+Có thể triển khai bằng sprite bóng riêng trên mặt đất, không cần bật hệ thống real-time shadow 3D.
+
+4.6. Thiết kế lại hệ thực vật
+
+Thay vì chỉ có cây và bụi hoa, Clover Meadows cần một hệ thực vật phân tầng.
+
+Nguyên lý một cụm thực vật có nhiều tầng cao, thay vì từng cây đứng độc lập.
+
+Loại thực vật
+
+	
+
+Chiều cao theo H
+
+
+
+
+Cây cổ thụ
+
+	
+
+4–5H
+
+
+
+
+Cây trưởng thành
+
+	
+
+3–4H
+
+
+
+
+Cây trung bình
+
+	
+
+2–3H
+
+
+
+
+Cây non
+
+	
+
+1–1,5H
+
+
+
+
+Bụi cây
+
+	
+
+0,4–0,7H
+
+
+
+
+Bụi hoa
+
+	
+
+0,15–0,3H
+
+
+
+
+Cỏ thấp
+
+	
+
+0,05–0,12H
+
+Quy tắc phân bố:
+
+75% cây nằm trong cụm, 25% đứng riêng.
+
+Mỗi cụm có khoảng 3–7 cây với nhiều kích thước.
+
+Tán cây trong cụm chồng lên nhau khoảng 15–35%.
+
+70% bụi hoa mọc cạnh cây, đá, vách hoặc bờ nước.
+
+Khoảng 65–75% diện tích của từng bãi săn nên thoáng, ít vật thể cản trở chiến đấu.
+
+Cây vàng hiện tại vẫn có thể giữ lại như một loài cây đặc trưng của Taurus. Tuy nhiên, nên bổ sung cây xanh olive, cây xanh non và cây cổ thụ xanh đậm để tránh cả thế giới có một màu vàng đồng nhất.
+
+4.7. Sông, suối và cầu
+
+Dòng suối nên là một cấu trúc địa hình lớn chạy qua map, thay vì một hồ nhỏ dùng để trang trí.
+
+Thành phần
+
+	
+
+Thông số đề xuất
+
+
+
+
+Suối chính
+
+	
+
+Rộng 4–7 ô
+
+
+
+
+Nhánh suối nhỏ
+
+	
+
+Rộng 2–3 ô
+
+
+
+
+Độ thấp mặt nước
+
+	
+
+10–18 px
+
+
+
+
+Mép đất nhìn thấy
+
+	
+
+Cao 8–16 px
+
+
+
+
+Dải nước sát bờ
+
+	
+
+Sáng hơn lòng suối 10–20%
+
+
+
+
+Cầu gỗ
+
+	
+
+Rộng 3–4 ô
+
+
+
+
+Độ dày cạnh cầu
+
+	
+
+5–10 px
+
+
+
+
+Góc cầu
+
+	
+
+±30° ở không gian màn hình
+
+
+
+
+Chiều dài cầu
+
+	
+
+Theo chiều rộng suối + 1–2 ô
+
+Cầu cần tách thành các lớp render: mặt cầu, lan can phía sau, nhân vật, lan can phía trước. Khi hero đi qua, lan can phía trước có thể che nhẹ phần chân.
+
+Đây là một chi tiết nhỏ nhưng có giá trị rất lớn trong việc tạo cảm giác nhân vật đang đứng bên trong không gian.
+
+4.8. Đường biên vật liệu
+
+Không nên chỉ dùng một brush mềm để hòa mọi texture với nhau.
+
+Tiếp giáp
+
+	
+
+Cách xử lý
+
+
+
+
+Cỏ – đường đất
+
+	
+
+Cỏ lấn mép, đất mòn không đều
+
+
+
+
+Cỏ – vách đồi
+
+	
+
+Lớp cỏ phủ trên mép vách
+
+
+
+
+Đất – nước
+
+	
+
+Bờ đất ẩm, đá cuội
+
+
+
+
+Cây – mặt đất
+
+	
+
+Rễ, bóng tiếp xúc, đất tối
+
+
+
+
+Đá – mặt đất
+
+	
+
+Rêu, cỏ thấp và bóng
+
+
+
+
+Phế tích – cỏ
+
+	
+
+Gạch vỡ, cỏ mọc xen kẽ
+
+Mỗi vùng chuyển tiếp phải giúp hai loại vật liệu có cảm giác kết nối vật lý với nhau.
+
+5. Thiết kế lại bố cục Clover Meadows
+
+Với map 96×64 ô và bảy phân khu đã xây dựng cho Taurus, mình không nghĩ cần bỏ toàn bộ ý tưởng gameplay. Nên giữ tiến trình săn quái từ nam lên bắc, nhưng thiết kế lại hình học môi trường.
+
+Phân khu
+
+	
+
+Định hướng môi trường mới
+
+
+
+
+Z1 – Cloverfield
+
+	
+
+Đồng cỏ rộng, đường đất chéo, bờ đồi thấp và cụm cây nhỏ
+
+
+
+
+Z2 – Rabbit Hills
+
+	
+
+Hai hoặc ba đồi cỏ có mặt đứng, đường dốc, hang thỏ ở chân đồi
+
+
+
+
+Z3 – Brookside
+
+	
+
+Suối uốn chéo, bờ đất thấp, cầu gỗ, đá cuội
+
+
+
+
+Z4 – Mushroom Grove
+
+	
+
+Rừng nhiều tầng tán, chân vách rêu và cụm nấm
+
+
+
+
+Z5 – Bramble Thicket
+
+	
+
+Địa hình thấp xen đồi, bụi gai, đấu trường Field Boss rộng
+
+
+
+
+Z6 – Old Road
+
+	
+
+Nền phế tích nâng cao, cầu thang, đường lát đá cổ chạy chéo
+
+
+
+
+Z7 – North Edge
+
+	
+
+Vách đồi cao, lối vào shrine có bệ đá và đường dẫn lên
+
+Cấu trúc hành trình đề xuất
+Sơ đồ quan hệ không gian tham khảo, không phải layout tile chính thức. Các vị trí camp và kích thước cần được kiểm tra khi làm greybox.
+
+Mục tiêu là khi người chơi di chuyển từ Willowbrook Village đến Ancient Root Shrine, họ cảm nhận được mình đang dần đi sâu vào một vùng đất có địa hình thay đổi, chứ không đơn thuần đi từ bãi quái này sang bãi quái khác trên cùng một mặt phẳng.
+
+6. Bộ asset cần sản xuất lại hoặc bổ sung
+
+Không nên vẽ lại tất cả cây và hoa ngay. Thứ tự ưu tiên phải là địa hình trước.
+
+Asset kit
+
+	
+
+Nội dung
+
+	
+
+Ưu tiên
+
+
+
+
+CM-V3-01
+
+	
+
+Vách đất thấp, góc lồi, góc lõm, đầu vách
+
+	
+
+P0
+
+
+
+
+CM-V3-02
+
+	
+
+Vách đồi cao, rễ, đá và mép cỏ
+
+	
+
+P0
+
+
+
+
+CM-V3-03
+
+	
+
+Đường dốc, cầu thang, lối nối hai tầng
+
+	
+
+P0
+
+
+
+
+CM-V3-04
+
+	
+
+Cỏ, đường đất và texture chuyển tiếp
+
+	
+
+P0
+
+
+
+
+CM-V3-05
+
+	
+
+Bờ suối, góc cong, đá cuội, cầu gỗ
+
+	
+
+P0
+
+
+
+
+CM-V3-06
+
+	
+
+Cây cổ thụ, cây trưởng thành, cây non
+
+	
+
+P1
+
+
+
+
+CM-V3-07
+
+	
+
+Bóng cây, bóng đá và bóng tiếp xúc
+
+	
+
+P1
+
+
+
+
+CM-V3-08
+
+	
+
+Tường cổ, nền nâng, trụ đá, cầu thang phế tích
+
+	
+
+P1
+
+
+
+
+CM-V3-09
+
+	
+
+Hoa, bụi thấp, cỏ dại, rêu và chi tiết nhỏ
+
+	
+
+P2
+
+P0 là bắt buộc để giải quyết vấn đề map phẳng. P1 để tăng chất lượng môi trường. P2 là hoàn thiện.
+
+7. Lưu ý kỹ thuật cho Unity 2D
+
+Bạn có thể giữ nguyên gameplay server authoritative và lưới ô vuông. Phần chiều cao thị giác nên được xử lý riêng với logic di chuyển.
+
+Hệ thống
+
+	
+
+Trách nhiệm
+
+
+
+
+Ground Layer
+
+	
+
+Texture mặt đất và các mặt trên
+
+
+
+
+Elevation Layer
+
+	
+
+Vách đất và chênh lệch độ cao hiển thị
+
+
+
+
+Water Layer
+
+	
+
+Nước nằm dưới bờ và cầu
+
+
+
+
+Ground Shadow Layer
+
+	
+
+Bóng đổ trên bề mặt
+
+
+
+
+Object Layer
+
+	
+
+Cây, đá, công trình
+
+
+
+
+Actor Layer
+
+	
+
+Hero, NPC, quái
+
+
+
+
+Occlusion Layer
+
+	
+
+Vách, tán cây, lan can phía trước
+
+
+
+
+Collision Grid
+
+	
+
+Ô đi được và ô bị chặn
+
+
+
+
+Height Grid
+
+	
+
+Tầng cao logic của địa hình
+
+Có ba vấn đề cần đặc biệt chú ý:
+
+Thứ nhất: Nếu hero đứng trên đồi, bóng và hiệu ứng dưới chân phải nằm trên mặt đồi, không phải mặt đất thấp bên dưới.
+
+Thứ hai: Không cho phép hero đi xuyên vách hoặc bước từ tầng cao xuống tầng thấp ở những vị trí không có lối nối. Pathfinding cần kiểm tra cả tầng cao.
+
+Thứ ba: Với MMO, cần xác định skill có được phép đánh xuyên vách hay giữa hai tầng cao không. AOE, quái và điểm spawn phải sử dụng cùng quy tắc.
+
+Không nên chỉ vẽ một vách đồi đẹp rồi để gameplay vẫn hoạt động như trên mặt phẳng hoàn toàn. Người chơi sẽ nhận ra sự giả lập đó rất nhanh.
+
+8. Tiêu chí nghiệm thu Clover Meadows V3
+Checklist nghiệm thu V3
+0/12
+Trong đa số khung hình ngoài trời có ít nhất hai tín hiệu chiều sâu rõ ràng.
+Các công trình và cầu tuân theo hệ trục chéo nhất quán.
+Vách đất có mặt đứng, mặt trên và bóng tiếp xúc.
+Đồi có đường dốc hoặc cầu thang nối đúng tầng.
+Cây lớn có bóng đổ theo cùng một hướng.
+Rừng có ít nhất ba tầng chiều cao thực vật.
+Cây, đá và bụi có quan hệ che khuất trước – sau.
+Sông thấp hơn mặt đất và cầu có độ dày rõ.
+Đường đi có mục đích kết nối các khu vực.
+Các bãi săn vẫn rộng, dễ đọc quái và hiệu ứng skill.
+Môi trường và nhân vật có hướng ánh sáng tương thích.
+Không cần tăng tải render bằng hệ thống môi trường 3D thực.
+Mục tiêu nghiệm thu: ít nhất 11/12 tiêu chí, trong đó địa hình phân tầng, bóng đổ và khả năng chiến đấu là bắt buộc.
+9. Dự kiến hiệu quả sau khi cải tiến
+Hiện tại
+Mục tiêu V3
+
+Bố cục không gian
+
+5.0
+
+9.0
+
+Địa hình có độ cao
+
+2.0
+
+8.5
+
+Thể tích vật thể
+
+6.5
+
+9.0
+
+Ánh sáng và bóng đổ
+
+4.0
+
+8.5
+
+Phân bố thực vật
+
+5.0
+
+9.0
+
+Chiều sâu tổng thể
+
+4.5
+
+9.0
+
+Điểm V3 là mục tiêu art direction, chưa phải kết quả đã kiểm thử trong game.
+10. Kết luận
+
+Mình cho rằng việc chuyển sang nghiên cứu phong cách môi trường Trickster Online là hướng đi rất phù hợp với Asteria. Nhân vật chibi hiện tại có thể kết hợp tốt với kiểu địa hình này mà không cần thay đổi toàn bộ art nhân vật.
+
+Tuy nhiên, mình sẽ không bắt đầu bằng cách vẽ lại cây, đổi màu cỏ hay xoay toàn bộ map 30°.
+
+Mình sẽ bắt đầu bằng năm thay đổi lớn nhất:
+
+Tạo địa hình phân tầng có vách đất nhìn thấy được.
+
+Thiết kế lại đường đi theo bố cục chéo có chủ đích.
+
+Thêm dòng suối thấp hơn mặt đất và cầu có thể tích.
+
+Tổ chức cây thành cụm nhiều tầng, có bóng đổ nhất quán.
+
+Tạo nền nâng, bậc thang và công trình có mặt đứng.
+
+Lưu ý, từ 9 ảnh tĩnh không thể xác định chính xác Trickster sử dụng cấu trúc tile, thuật toán sorting hay hệ thống chiều cao nào trong engine. Các đề xuất trên là cách tái tạo hiệu quả thị giác quan sát được bằng pipeline Unity 2D của bạn, không phải sao chép kỹ thuật nội bộ của Trickster.
+
+Vẫn giữ Taurus ở mức Cute 9/10 và Threat 2/10. Vẫn giữ nhân vật, hệ thống chiến đấu và lưới gameplay hiện tại. Chỉ nâng cấp cách xây dựng thế giới.
+
+Triết lý Art Direction mới của Clover Meadows nên là:
+
+Không vẽ đồ vật lên một mặt đất. Hãy xây dựng một vùng đất có hình khối, rồi đặt đồ vật vào trong vùng đất đó.
+
+Đó mới là sự khác biệt quan trọng nhất giữa ảnh 10 và 9 ảnh Trickster Online.
+
+ChatGPT can make mistakes. Check important info.
+Latest response
+
+
+
+
+Medium
+Response complete

@@ -1,0 +1,71 @@
+ChatGPT said:
+Clover Meadows V3.3 – Final Review
+Layout + địa hình
+9.0/10
+ĐẠT – LOCK
+
+Bố cục và hệ trục chéo
+
+8.5
+
+Thể tích địa hình phân tầng
+
+9.0
+
+Cầu thang và kết nối cao độ
+
+9.0
+
+Sông, bờ đất và cầu
+
+9.0
+
+Nền phế tích và chuyển tiếp vật liệu
+
+8.8
+
+Phân bố thực vật
+
+9.0
+
+Không gian săn quái
+
+9.5
+
+Điểm đánh giá không bao gồm hệ thống FakeSun.
+Nhận xét vòng 3
+
+Bờ nam suối: ĐẠT. Đã có sự phân cách vật liệu rõ hơn, nước không còn cảm giác nằm trực tiếp trên thảm cỏ.
+
+Old Road và Shrine: ĐẠT. Gạch cổ, cột đá và bia rune giúp nền L2 có bản sắc riêng, không còn đơn thuần là vùng đổi màu texture.
+
+Bố cục toàn map: ĐẠT. Địa hình phân tầng, đường đi, sông và rừng phối hợp tốt. Vẫn giữ được không gian săn quái rộng rãi.
+
+Phong cách Trickster: ĐẠT. Chiều sâu hình học đã thuyết phục hơn nhiều dù sử dụng môi trường 2D.
+
+Điểm nhỏ còn thấy là một số đoạn vách bên gần phương dọc vẫn hơi mỏng, nhưng không đáng để mở thêm một vòng chỉnh sửa.
+
+Quyết định nghiệm thu
+
+Clover Meadows V3.3 – ĐẠT FINAL cho Layout & Terrain.
+
+Layout: LOCK
+
+Địa hình: LOCK
+
+Asset môi trường: LOCK
+
+FakeSun: chờ nghiệm thu riêng ở task ánh sáng chung.
+
+Không cần V3.4 cho địa hình nữa. Chất lượng collision và sorting khi di chuyển vẫn cần kiểm thử trong game, nhưng về mỹ thuật tĩnh, mình duyệt bản này.
+
+Nên lấy Clover Meadows V3.3 làm chuẩn thiết kế môi trường cho các map tiếp theo của Asteria.
+
+ChatGPT can make mistakes. Check important info.
+Latest response
+
+
+
+
+Medium
+Response complete

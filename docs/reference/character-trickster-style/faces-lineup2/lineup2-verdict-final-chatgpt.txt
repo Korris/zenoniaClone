@@ -1,0 +1,64 @@
+Art director review — Default Male & Female Faces
+This is a major improvement over the original in-game lineup. The characters now have the cute, approachable anime appearance that the concept art intended. The game is developing a much stronger visual identity.
+I'm scoring the faces independently of the hairstyles, costumes and accessories.
+1. Face scores
+Default Male
+9.0/10
+PASS
+Masculine, youthful, calm
+Default Female
+9.2/10
+PASS
+Feminine, gentle, expressive
+Criterion
+Male
+Female
+Likeness to concept lineup
+8.8
+9.0
+Eye appeal
+9.1
+9.4
+Front view
+9.0
+9.3
+3/4 view
+9.0
+9.1
+Profile view
+9.2
+9.1
+Cuteness
+9.1
+9.4
+Gender differentiation
+9.0
+9.4
+Expression
+8.8
+9.1
+Iris colour rendering
+9.3
+9.4
+Overall
+9.0
+9.2
+2. Male face — remaining improvements
+The male face successfully removes the angry expression without making the boys look feminine.
+The eye shape, pupil proportions and upper eyelids are particularly successful. The profile is also very natural.
+Feature
+Remaining issue
+Recommended adjustment
+Eyebrows
+Slightly too horizontal and passive
+Optional: raise outer ends by 2–3°
+Mouth
+Too saturated and slightly thick compared to the concept
+Reduce saturation 20%, height 25%
+Front eyes
+Slightly innocent-looking for Warrior
+Keep for default; offer confident expression separately
+3/4 eyes
+ChatGPT can make mistakes. Check important info.
+Latest response
+Medium

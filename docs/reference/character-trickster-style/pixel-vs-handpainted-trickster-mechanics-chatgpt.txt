@@ -1,0 +1,108 @@
+ChatGPT said:
+Câu 1 — Pixel art hay hand-painted hợp với map Asteria hơn?
+Nhìn trực tiếp hai ảnh, mình chọn Warrior V3 hiện tại (đứng giữa ảnh 1), sau đó là bản hand-painted mới (trái). Bản pixel art (phải) đẹp theo phong cách riêng, nhưng chưa hòa hợp bằng hai bản còn lại với nền Willowbrook.
+Chấm điểm ba phiên bản
+Điểm theo ảnh tĩnh, chưa tính chất lượng animation thực tế. Riêng tiêu chí sản xuất, điểm cao nghĩa là dễ triển khai hơn.
+Tiêu chí /10
+V3 hiện tại
+Hand-painted mới
+Pixel 72 px
+Hợp nền Asteria
+9,3
+8,7
+7,2
+Đọc rõ ở cỡ gameplay
+9,1
+8,7
+8,1
+Đồng nhất 8 hướng
+8,8
+8,4
+9,0
+Dễ làm Walk/Attack cho 6 class
+6,5
+6,7
+7,5
+Dễ đổi tóc/trang bị
+8,0
+7,3
+7,7
+Tổng đánh giá
+8,3
+7,9
+7,9
+Tổng là đánh giá định tính có ưu tiên hình ảnh trong game, không phải trung bình cộng đơn thuần.
+Nhận xét qua ảnh
+V3 — giữa: Hợp nhất với nền đá vẽ tay. Nhân vật có khối, kim loại vàng rõ, đầu và giáp đủ nét ở cỡ thật. Trong ảnh 2, tám hướng nhìn tương đối đồng nhất về tỷ lệ. Điểm bất lợi là độ phức tạp sản xuất: nhiều chi tiết giáp, áo choàng và vũ khí phải theo đúng từng frame.
+Hand-painted mới — trái: Dễ thương và gần chất Trickster hơn, màu đỏ tạo tương phản tốt trên nền kem. Tuy nhiên, ở cỡ gameplay, một số chi tiết áo và chân hơi mảnh, nhân vật trông ít uy lực hơn V3. Đây là lựa chọn tốt nếu bạn muốn chuyển toàn bộ game sang tỷ lệ chibi giản lược hơn.
+Pixel 72 px — phải: Silhouette và các mảng đỏ dễ nhận ra, nhưng pixel vuông, đường viền răng cưa và màu có độ tương phản mạnh khiến nhân vật có cảm giác được lấy từ một game pixel rồi đặt lên nền tranh mềm. Trong ảnh 2, một số chi tiết tóc, tay và khiên ở hướng chéo cũng trở nên khó phân biệt.
+Một điểm quan trọng: pixel không đương nhiên dễ sản xuất hơn hand-painted. Nếu vẽ pixel thủ công có chuẩn rig, palette và số đo nhất quán thì dễ kiểm soát. Nhưng nếu vẫn dùng AI tạo 8 hướng × 8 frame rồi chỉnh lại từng pixel, chi phí sửa có thể rất lớn.
+Câu 2 — Trickster Online thực sự kết hợp nhân vật pixel với map thế nào?
+1. Map của Trickster không phải một ảnh pixel art khổng lồ
+Theo tài liệu phân tích định dạng game, Trickster có hệ thống map gồm nhiều loại dữ liệu:
+Thành phần
+Cách hoạt động
+Nền địa hình
+Ghép từ các tile/bitmap
+Nhà, cây, vật cản
+Các lớp hình và sprite riêng
+Nước, bóng, ánh sáng
+Có lớp hiệu ứng và xử lý hiển thị riêng
+Nhân vật, quái, NPC
+Sprite 2D được render trên map
+Map data
+Có thông tin kích thước, vùng, layer và tile
+Các file .md3, .lyr, .til, .bac cho thấy Trickster dùng hệ thống map nhiều lớp, chứ không đơn giản là một ảnh nền duy nhất. 
+GitHub
++1
+Về phong cách hình ảnh, nền Trickster có vật liệu, đường đi và kiến trúc tương đối mềm, giàu chi tiết hơn sprite nhân vật. Vì vậy, cảm giác nhân vật pixel đặt trên môi trường vẽ mềm mà bạn đang thử nghiệm là có cơ sở.
+Khác biệt là trong Trickster, cả nền lẫn nhân vật đều được thiết kế cùng một quy chuẩn hiển thị ngay từ đầu. Asteria hiện dùng nền chi tiết và sắc nét hơn đáng kể.
+2. Sprite của Trickster được hiển thị ra sao?
+Câu hỏi
+Mức độ xác minh
+Sprite 2D, hoạt ảnh theo frame
+Đã xác nhận
+Animation có nhiều hướng, gồm hướng chéo
+Có bằng chứng từ dữ liệu animation
+Nhân vật dùng bảng màu indexed
+Đã xác nhận
+Kích thước cố định của sprite trong game
+Chưa xác minh
+Game luôn phóng pixel theo tỷ lệ nguyên 1×, 2×
+Chưa xác minh
+Game dùng Nearest hay Bilinear trong mọi trường hợp
+Chưa xác minh
+Có một mức zoom camera cố định
+Chưa xác minh đầy đủ
+Tài liệu định dạng NRI xác nhận sprite nhân vật có thể dùng màu indexed 8-bit, trong khi các hình map thông thường thường dùng định dạng 16-bit. Điều này giải thích vì sao sprite nhân vật có bảng màu và đường nét khác với môi trường. 
+GitHub
+Điều mình không muốn khẳng định sai: Trickster chắc chắn render pixel ở đúng 2× hoặc luôn dùng Point/Nearest. Chưa có dữ liệu renderer đủ chắc để kết luận như vậy.
+3. Paper doll và đổi màu: Trickster làm khá bài bản
+Đây là phần có tài liệu kỹ thuật rõ nhất.
+Body: NRI chứa hình và animation của nhân vật.
+Trang bị: các sprite vũ khí, khiên, mũ... có tài nguyên riêng.
+Pivot: file .pvt chứa vị trí, góc xoay, tỷ lệ và thứ tự lớp của trang bị theo frame.
+Palette: file .pal thay đổi các nhóm màu trang phục và ngoại hình mà không cần nhân bản toàn bộ hình.
+VFX: có dữ liệu điểm phát hiệu ứng theo frame trang bị.
+Đặc biệt, hệ thống palette có vùng màu dành cho trang phục/nghề nghiệp, cho phép thay đổi một số phần ngoại hình thông qua bảng màu. 
+GitHub
++1
+Điều này xác nhận rằng hướng paper doll + neo từng frame của Asteria đang đi đúng về mặt kiến trúc kỹ thuật.
+Tuy nhiên, không nên suy ra mọi loại tóc hoặc mọi món trang bị trong Trickster đều là một layer độc lập có thể đổi tùy ý. Phạm vi thay thế phụ thuộc từng loại tài nguyên và phiên bản game.
+3. Nếu vẫn muốn thử pixel, cần chú ý gì?
+Bản pixel của bạn có chiều cao nguồn 72 px. Nếu đưa lên game để tương đương Warrior cao khoảng 90 px, tỷ lệ là 1,25×, không phải bội số nguyên.
+Khi đó:
+Point Filter giữ cạnh pixel nhưng các pixel hiển thị không đều nhau.
+Bilinear làm mềm nét nhưng dễ khiến pixel art bị nhòe.
+Dùng pixel art thật sự sẽ đẹp nhất khi kiểm soát kích thước nguồn, camera và tỷ lệ hiển thị đồng bộ.
+Mình sẽ không chuyển toàn bộ Asteria sang pixel khi chưa thử Walk 8 hướng + Attack 8 hướng + tóc/vũ khí thay đổi trong một build thật.
+4. Kết luận — Nên chọn hướng nào?
+Mình chọn giữ Warrior V3 hand-painted hiện tại làm chuẩn cho cả 6 class.
+Lý do chính không phải vì pixel art kém đẹp, mà vì:
+V3 đang hòa hợp nhất với Willowbrook và các map hand-painted.
+Nhân vật có độ sắc nét, độ chi tiết và chất liệu tương đương môi trường.
+Bạn đã có pipeline paper doll, walk, attack và trang bị cho V3.
+Chuyển sang pixel sẽ phải xây lại rất nhiều asset và quy trình mà chưa chứng minh được gameplay đẹp hơn.
+Nếu muốn học thêm từ Trickster, mình sẽ học cách họ giản lược silhouette, tổ chức animation và palette, chứ không nhất thiết đổi sang phong cách pixel.
+Hướng nghệ thuật nên chốt cho Asteria: Hand-painted chibi sắc nét, viền rõ, shading có kiểm soát, 8 hướng frame-by-frame, paper doll theo neo từng frame.
+Nguồn kỹ thuật: Trickster File Format Documentation · Trickster Map Viewer/Editor · Sprite trích xuất từ Trickster Online.

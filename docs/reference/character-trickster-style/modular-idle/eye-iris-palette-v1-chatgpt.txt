@@ -1,0 +1,11 @@
+ChatGPT (chat Tay "Thiết kế nhân vật Trickster", 29/11/2026): Iris Palette V1.0, 8 eye colours for the face layer iris (line, deep, shadow, base, light).
+Brows of every face: near-black #241C26 (not dyed).
+New faces proposed (ChatGPT ids 02-06 = game face styles 4-8): Cheerful, Cool, Fierce, Sleepy, Innocent.
+01 Sapphire Blue   #15213F #20366B #315DA6 #459DE1 #96E3FF
+02 Ruby Red        #401322 #70182F #B32946 #E94E60 #FFAA91
+03 Emerald Green   #12382A #195B3D #268B58 #49C884 #A2F4B3
+04 Amber Gold      #432817 #79471B #BB7825 #EFB341 #FFE6A1
+05 Amethyst Purple #2D1947 #4D286E #8050AD #B17BDE #E7BCFF
+06 Chestnut Brown  #302019 #523321 #805337 #B78051 #E8BA88
+07 Ice Cyan        #15333E #205C73 #358DA8 #65C9DD #C4F7FF
+08 Silver Gray     #252631 #414653 #687380 #A0ADBA #E2ECF4

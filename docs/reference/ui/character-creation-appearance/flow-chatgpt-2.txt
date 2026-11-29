@@ -1,0 +1,23 @@
+Bỏ qua tin nhắn vẽ Archer ở trên: gửi nhầm chat.) Đồng ý với flow của bạn (1 màn ngoại hình, tên ở bước cuối). Bạn vẽ lại mockup ĐÚNG bố cục bạn đề xuất ở mục 2: panel tóc bên trái (kiểu tóc + màu tóc), nhân vật sống ở giữa trên bệ (mũi tên xoay), panel khuôn mặt bên phải (lưới 7 mặt đầu trọc 4 cột + 8 ô màu mắt 4x2), tiêu đề + Back / Random / Next. 1280x720, cùng phong cách màn Select Class (ảnh 1 tin nhắn trước). Sau đó vẽ thêm 1 mockup nhỏ cho bước cuối "Name & Create" theo ý bạn.
+Worked for 1m 6s
+Edit
+You said:
+Mockup này rất đẹp, chốt làm master. Giờ vẽ mockup bước cuối "Name & Create" (1280x720, cùng bộ, thanh bước ở trên đang sáng ô Name & Create): theo ý bạn (xem lại nhân vật đã chọn, ô nhập tên, nút xúc xắc tên ngẫu nhiên, dòng gợi ý luật tên "3-16 letters, digits or _", dòng báo lỗi, Back / Create).
+Worked for 39s
+Edit
+You said:
+Tuyệt, chốt cả 2 mockup. Giờ mình cắt UI ra game: vẽ giúp 1 SHEET KIT (ảnh ngang lớn) gồm các mảnh RỜI của 2 mockup, đúng nét / màu như mockup, nền phẳng 1 màu #FF00FF tuyệt đối, các mảnh cách nhau ≥ 40 px, KHÔNG chữ, KHÔNG nhân vật, không bóng đổ ra nền:
+Hàng 1: (a) khung panel lớn dọc trống (giấy kem, viền vàng nâu, hoa văn góc vàng) như panel Hair Style; (b) khung panel lớn ngang trống như khung Name & Create; (c) khay lõm bên trong panel (kem nhạt bo góc viền mảnh) trống.
+Hàng 2: (d) thẻ chọn thường (vuông bo góc, giấy sáng) trống; (e) thẻ chọn đang chọn (nền vàng kem, viền vàng sáng) trống; (f) huy hiệu tick vàng tròn; (g) đường trang trí tiêu đề nhóm: 1 vạch vàng mảnh có hình thoi ở 2 đầu, để trống khoảng giữa cho chữ.
+Hàng 3: (h) ô bước thường (kem); (i) ô bước đang sáng (teal); (j) mũi tên › vàng giữa các bước; (k) 3 icon bước: kiếm chéo, mặt người, lông vũ.
+Hàng 4: (l) nút vuông kem có mũi tên < (xoay nhân vật); (m) nút xanh dương trống; (n) nút vàng trống; (o) nút teal trống; (p) icon xúc xắc, mũi tên trái trắng, chevron phải trắng, dấu tick trắng.
+Hàng 5: (q) ô nhập tên (viên thuốc kem lõm) trống; (r) nút tròn xám có dấu x; (s) nút vuông vàng có xúc xắc; (t) icon i tròn nâu; (u) dải báo lỗi hồng nhạt trống; (v) icon ! đỏ tròn; (w) huy hiệu nguyệt quế + lông vũ.
+Worked for 49s
+Edit
+ChatGPT can make mistakes. Check important info.
+Latest response
+
+
+
+
+Medium

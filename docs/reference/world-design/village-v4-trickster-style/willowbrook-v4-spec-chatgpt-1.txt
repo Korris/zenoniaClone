@@ -1,0 +1,1798 @@
+Viết bảng xong mới vẽ concept, để concept khớp bảng.
+Worked for 3m 9s
+Edit
+ChatGPT said:
+ASTERIA — Thiết kế làng khởi đầu mới: Sunmeadow Haven
+
+Mình đề xuất bỏ hoàn toàn bố cục Willowbrook cũ, không giữ hồ bầu dục ở trung tâm, đảo cây sồi hay mạng lưới tường kè bao quanh làng. Làng mới sẽ là Sunmeadow Haven — Thị trấn Thảo Dương, vẫn thuộc Tinh Vực Taurus, nhưng mang cảm giác một thị trấn phiêu lưu sống động, có nhiều cao độ và không gian để hàng trăm người chơi gặp gỡ.
+
+A. Nghiên cứu Trickster Online và hướng art mới
+
+Megalopolis Square
+
+Quảng trường thương mại, lát nền, sạp hàng và các cụm công trình
+
+Paradise — Desert Beach
+
+Màu sắc tươi, mặt đất rộng, công trình có hình khối rõ
+
+Azteca — Caballa Relics
+
+Kiến trúc theo chủ đề, vật thể chồng lớp, chiều sâu của công trình
+
+Mình đã tham khảo tư liệu về Megalopolis Square, Paradise, Blooming Cora, Azteca và các ảnh gameplay từ InspireMari — Trickster Maps, Caballa Island Town Guide và 4Gamer — Gameplay Gallery. 
+inspiremari.nl
++2
+
+Những nguyên tắc sẽ áp dụng
+
+Nguyên tắc
+
+	
+
+Cách vận dụng vào Asteria
+
+
+
+
+Góc nhìn chéo 3/4
+
+	
+
+Camera game 58°, nhà thấy rõ mái, mặt trước, một mặt bên
+
+
+
+
+Khối kiến trúc rõ
+
+	
+
+Nhà có mái lớn, chân móng, bậc cửa, phần tường và bóng tiếp xúc
+
+
+
+
+Tầng địa hình
+
+	
+
+Ba cao độ bằng sprite vách đứng, gờ mặt trên, cầu thang rộng
+
+
+
+
+Không gian có nhịp
+
+	
+
+Quảng trường lớn xen ngõ nhỏ, vườn, cụm nhà và sân riêng
+
+
+
+
+Màu tươi nhưng phân cấp
+
+	
+
+Nền sáng vừa, mái đỏ đất/xanh cổ vịt, đá kem ấm, cây xanh đa sắc
+
+
+
+
+Mật độ chi tiết
+
+	
+
+Trang trí dày ở mép đường và chân nhà, thưa ở khu người chơi tụ tập
+
+
+
+
+Che khuất có chủ ý
+
+	
+
+Nhà, cây, cổng vòm tạo chiều sâu nhưng không chặn tuyến đường chính
+
+Đây là các nguyên tắc thị giác tổng hợp từ ảnh tham khảo, không phải sao chép địa hình hay tài sản đồ họa của Trickster.
+
+B. Quy hoạch Sunmeadow Haven — 100×100 ô
+Sơ đồ cấu trúc tổng thể
+
+Bắc ở trên • Nam ở dưới • 1 ô = 1 m quy ước • 100×100 ô
+
+Sơ đồ này thể hiện quan hệ vị trí giữa các khu, không phải ảnh render art. Bảng tọa độ bên dưới là chuẩn để lập trình.
+
+Khác Willowbrook cũ, trung tâm không còn là hồ lớn chắn đường. Làng sử dụng quảng trường Sunwell rộng 50×35 ô, một đài phun nước nhỏ lệch về phía đông và kênh hoa ở rìa phải. Guild Hall nằm trên đồi bậc cao phía bắc; vườn thú và lò rèn nằm trên hai sân cao riêng, tạo đường chân trời nhiều lớp.
+
+Quy ước tọa độ và độ cao
+
+Toàn bản đồ: x=0..99, y=0..99; tất cả hình chữ nhật đều bao gồm hai đầu mút.
+
+Z0 = mặt đất chính; Z1 = sân cao hơn một cấp; Z2 = khu Guild cao nhất.
+
+Về kỹ thuật, độ cao chỉ biểu diễn bằng art 2.5D, không cần mesh địa hình 3D.
+
+Các bảng chia thành lớp nền, công trình chặn, công trình giao thông. Hình chữ nhật cùng vùng có thể chồng nhau vì prop và công trình được đặt trên nền.
+
+Khu vực không ghi riêng mặc định là cỏ đi được Z0; hành lang đi lại được ưu tiên hơn trang trí.
+
+B1. Bảng khu vực và nền — dùng để dựng tile
+
+ID
+
+	
+
+Khu / công năng
+
+	
+
+(x0,y0) → (x1,y1)
+
+	
+
+Loại
+
+	
+
+Tầng
+
+
+
+
+G01
+
+	
+
+Rừng viền bắc
+
+	
+
+(0,0) → (99,5)
+
+	
+
+cây-chặn
+
+	
+
+Z0
+
+
+
+
+G02
+
+	
+
+Rừng biên tây
+
+	
+
+(0,6) → (4,93)
+
+	
+
+cây-chặn
+
+	
+
+Z0
+
+
+
+
+G03
+
+	
+
+Rừng biên đông
+
+	
+
+(95,6) → (99,93)
+
+	
+
+cây-chặn
+
+	
+
+Z0
+
+
+
+
+G04
+
+	
+
+Bãi cỏ cửa nam
+
+	
+
+(0,94) → (99,99)
+
+	
+
+cỏ
+
+	
+
+Z0
+
+
+
+
+N01
+
+	
+
+Đồi Guild
+
+	
+
+(30,6) → (69,28)
+
+	
+
+cỏ
+
+	
+
+Z2
+
+
+
+
+N02
+
+	
+
+Sân đá Guild
+
+	
+
+(34,9) → (65,25)
+
+	
+
+quảng trường
+
+	
+
+Z2
+
+
+
+
+N03
+
+	
+
+Sân trung gian Guild
+
+	
+
+(30,31) → (69,38)
+
+	
+
+quảng trường
+
+	
+
+Z1
+
+
+
+
+N04
+
+	
+
+Sân vườn phía tây
+
+	
+
+(6,12) → (27,32)
+
+	
+
+cỏ
+
+	
+
+Z1
+
+
+
+
+N05
+
+	
+
+Lối lát vườn tây
+
+	
+
+(9,19) → (24,29)
+
+	
+
+quảng trường
+
+	
+
+Z1
+
+
+
+
+N06
+
+	
+
+Sân lò rèn phía đông
+
+	
+
+(73,12) → (94,32)
+
+	
+
+quảng trường
+
+	
+
+Z1
+
+
+
+
+C01
+
+	
+
+Quảng trường Sunwell
+
+	
+
+(25,39) → (74,73)
+
+	
+
+quảng trường
+
+	
+
+Z0
+
+
+
+
+C02
+
+	
+
+Vành tụ tập trung tâm
+
+	
+
+(34,44) → (67,67)
+
+	
+
+quảng trường
+
+	
+
+Z0
+
+
+
+
+W01
+
+	
+
+Đài phun nước Sunwell
+
+	
+
+(58,49) → (65,56)
+
+	
+
+nước
+
+	
+
+Z0
+
+
+
+
+W02
+
+	
+
+Kênh hoa phía đông — bắc
+
+	
+
+(79,39) → (84,48)
+
+	
+
+nước
+
+	
+
+Z0
+
+
+
+
+W03
+
+	
+
+Kênh hoa phía đông — giữa
+
+	
+
+(79,55) → (84,63)
+
+	
+
+nước
+
+	
+
+Z0
+
+
+
+
+W04
+
+	
+
+Kênh hoa phía đông — nam
+
+	
+
+(79,70) → (84,74)
+
+	
+
+nước
+
+	
+
+Z0
+
+
+
+
+W05
+
+	
+
+Kênh hoa tại cầu bắc
+
+	
+
+(79,49) → (84,54)
+
+	
+
+nước
+
+	
+
+Z0
+
+
+
+
+W06
+
+	
+
+Kênh hoa tại cầu nam
+
+	
+
+(79,64) → (84,69)
+
+	
+
+nước
+
+	
+
+Z0
+
+
+
+
+M01
+
+	
+
+Phố bán hàng tự do
+
+	
+
+(7,40) → (24,72)
+
+	
+
+quảng trường
+
+	
+
+Z0
+
+
+
+
+M02
+
+	
+
+Lối giữa phố tây
+
+	
+
+(13,40) → (19,72)
+
+	
+
+đường
+
+	
+
+Z0
+
+
+
+
+E01
+
+	
+
+Bờ đông kênh
+
+	
+
+(85,39) → (94,74)
+
+	
+
+quảng trường
+
+	
+
+Z0
+
+
+
+
+R01
+
+	
+
+Khu nhà ở Tây Nam
+
+	
+
+(7,77) → (36,93)
+
+	
+
+quảng trường
+
+	
+
+Z0
+
+
+
+
+R02
+
+	
+
+Khu Card & dịch vụ Đông Nam
+
+	
+
+(65,77) → (94,93)
+
+	
+
+quảng trường
+
+	
+
+Z0
+
+
+
+
+P01
+
+	
+
+Đường trục nam
+
+	
+
+(46,74) → (53,99)
+
+	
+
+đường
+
+	
+
+Z0
+
+
+
+
+P02
+
+	
+
+Lối vào quảng trường từ nam
+
+	
+
+(42,68) → (57,78)
+
+	
+
+đường
+
+	
+
+Z0
+
+
+
+
+P03
+
+	
+
+Đường tây vào trung tâm
+
+	
+
+(20,54) → (34,61)
+
+	
+
+đường
+
+	
+
+Z0
+
+
+
+
+P04
+
+	
+
+Đường đông tới cầu
+
+	
+
+(67,49) → (78,54)
+
+	
+
+đường
+
+	
+
+Z0
+
+
+
+
+P05
+
+	
+
+Đường từ cầu sang bờ đông
+
+	
+
+(85,49) → (94,54)
+
+	
+
+đường
+
+	
+
+Z0
+
+
+
+
+P06
+
+	
+
+Trục đường xuống Guild
+
+	
+
+(46,34) → (53,46)
+
+	
+
+đường
+
+	
+
+Z0/Z1
+
+
+
+
+P07
+
+	
+
+Đường từ vườn tây
+
+	
+
+(13,33) → (20,42)
+
+	
+
+đường
+
+	
+
+Z0
+
+
+
+
+P08
+
+	
+
+Đường từ lò rèn
+
+	
+
+(80,33) → (87,42)
+
+	
+
+đường
+
+	
+
+Z0
+
+
+
+
+P09
+
+	
+
+Đường nối khu Card
+
+	
+
+(67,68) → (74,83)
+
+	
+
+đường
+
+	
+
+Z0
+
+
+
+
+P10
+
+	
+
+Đường nối khu dân cư
+
+	
+
+(27,68) → (34,83)
+
+	
+
+đường
+
+	
+
+Z0
+
+Các hành lang chính rộng 8 ô, vượt yêu cầu tối thiểu 4 ô. Bản thiết kế dành khoảng trống ở quảng trường để người chơi bán hàng bằng shop cá nhân, không cần 48 sạp cố định.
+
+B2. Công trình, vách và vật thể chặn
+
+ID
+
+	
+
+Công trình / khu chức năng
+
+	
+
+Tọa độ hình chữ nhật
+
+	
+
+Loại
+
+	
+
+Tầng
+
+	
+
+Prop chính / điểm neo
+
+
+
+
+B01
+
+	
+
+Guild Hall
+
+	
+
+(40,10) → (59,22)
+
+	
+
+nhà-chặn
+
+	
+
+Z2
+
+	
+
+Nhà hội mái xanh đậm, cửa giữa (50,23)
+
+
+
+
+B02
+
+	
+
+Nhà lưu trữ Guild
+
+	
+
+(61,12) → (67,21)
+
+	
+
+nhà-chặn
+
+	
+
+Z2
+
+	
+
+Tháp sách nhỏ
+
+
+
+
+B03
+
+	
+
+Vườn đá Guild tây
+
+	
+
+(31,10) → (38,24)
+
+	
+
+cỏ
+
+	
+
+Z2
+
+	
+
+Cột cờ (35,16)
+
+
+
+
+B04
+
+	
+
+Vườn đá Guild đông
+
+	
+
+(68,10) → (69,24)
+
+	
+
+cỏ
+
+	
+
+Z2
+
+	
+
+Bồn hoa, đèn
+
+
+
+
+B05
+
+	
+
+Xưởng rèn
+
+	
+
+(79,15) → (91,26)
+
+	
+
+nhà-chặn
+
+	
+
+Z1
+
+	
+
+Lò khói mái đỏ, cửa (84,27)
+
+
+
+
+B06
+
+	
+
+Kho vật liệu rèn
+
+	
+
+(73,18) → (78,25)
+
+	
+
+nhà-chặn
+
+	
+
+Z1
+
+	
+
+Kho quặng
+
+
+
+
+B07
+
+	
+
+Nhà Pet Keeper
+
+	
+
+(10,15) → (20,23)
+
+	
+
+nhà-chặn
+
+	
+
+Z1
+
+	
+
+Nhà tròn mái xanh
+
+
+
+
+B08
+
+	
+
+Chuồng thú ngoài trời
+
+	
+
+(8,25) → (25,31)
+
+	
+
+cỏ
+
+	
+
+Z1
+
+	
+
+Rào gỗ, ổ pet
+
+
+
+
+B09
+
+	
+
+Ao vườn tây
+
+	
+
+(21,14) → (26,19)
+
+	
+
+nước
+
+	
+
+Z1
+
+	
+
+Ao sen nhỏ
+
+
+
+
+B10
+
+	
+
+Tiệm quán trọ
+
+	
+
+(10,80) → (24,90)
+
+	
+
+nhà-chặn
+
+	
+
+Z0
+
+	
+
+Nhà hai tầng mái đỏ
+
+
+
+
+B11
+
+	
+
+Nhà dân phía tây
+
+	
+
+(27,80) → (34,87)
+
+	
+
+nhà-chặn
+
+	
+
+Z0
+
+	
+
+Nhà mái nâu
+
+
+
+
+B12
+
+	
+
+Nhà dân cạnh cổng
+
+	
+
+(9,88) → (16,92)
+
+	
+
+nhà-chặn
+
+	
+
+Z0
+
+	
+
+Nhà gỗ nhỏ
+
+
+
+
+B13
+
+	
+
+Tiệm Monster Card
+
+	
+
+(68,80) → (81,90)
+
+	
+
+nhà-chặn
+
+	
+
+Z0
+
+	
+
+Tiệm mái tím, cửa (74,91)
+
+
+
+
+B14
+
+	
+
+Cửa hàng dịch vụ
+
+	
+
+(84,80) → (93,88)
+
+	
+
+nhà-chặn
+
+	
+
+Z0
+
+	
+
+Tiệm vật phẩm
+
+
+
+
+B15
+
+	
+
+Quầy trao đổi nhỏ
+
+	
+
+(86,61) → (93,65)
+
+	
+
+nhà-chặn
+
+	
+
+Z0
+
+	
+
+Kiosk mái sọc
+
+
+
+
+B16
+
+	
+
+Dãy quầy thương nhân tây A
+
+	
+
+(8,43) → (12,49)
+
+	
+
+nhà-chặn
+
+	
+
+Z0
+
+	
+
+3 kiosks
+
+
+
+
+B17
+
+	
+
+Dãy quầy thương nhân tây B
+
+	
+
+(8,61) → (12,67)
+
+	
+
+nhà-chặn
+
+	
+
+Z0
+
+	
+
+3 kiosks
+
+
+
+
+B18
+
+	
+
+Vườn treo bên kênh
+
+	
+
+(87,70) → (93,74)
+
+	
+
+cỏ
+
+	
+
+Z0
+
+	
+
+Ghế, bồn hoa
+
+
+
+
+B19
+
+	
+
+Vườn tượng nhỏ
+
+	
+
+(34,60) → (41,67)
+
+	
+
+cỏ
+
+	
+
+Z0
+
+	
+
+Cột đá Taurus
+
+
+
+
+B20
+
+	
+
+Chỗ nghỉ trung tâm
+
+	
+
+(58,60) → (67,67)
+
+	
+
+quảng trường
+
+	
+
+Z0
+
+	
+
+Ghế cong, cây bóng mát
+
+Ở đây nhà-chặn là footprint không đi xuyên; cửa nhà là điểm tương tác ở ô lân cận chứ không biến toàn bộ footprint thành ô đi được.
+
+B3. Tường vách, cầu thang, cầu và kết nối tầng
+
+Những mục này rất quan trọng vì chúng quyết định cảm giác 3D và đường đi có hợp lệ không.
+
+ID
+
+	
+
+Vị trí ô
+
+	
+
+Loại
+
+	
+
+Kết nối / mục đích
+
+
+
+
+V01
+
+	
+
+(30,27) → (45,28)
+
+	
+
+vách-chặn
+
+	
+
+Mép nam Guild Z2
+
+
+
+
+V02
+
+	
+
+(54,27) → (69,28)
+
+	
+
+vách-chặn
+
+	
+
+Mép nam Guild Z2
+
+
+
+
+V03
+
+	
+
+(30,29) → (45,30)
+
+	
+
+vách-chặn
+
+	
+
+Mép bắc sân trung gian Z1
+
+
+
+
+V04
+
+	
+
+(54,29) → (69,30)
+
+	
+
+vách-chặn
+
+	
+
+Mép bắc sân trung gian Z1
+
+
+
+
+V05
+
+	
+
+(30,37) → (45,38)
+
+	
+
+vách-chặn
+
+	
+
+Mép nam sân trung gian Z1
+
+
+
+
+V06
+
+	
+
+(54,37) → (69,38)
+
+	
+
+vách-chặn
+
+	
+
+Mép nam sân trung gian Z1
+
+
+
+
+V07
+
+	
+
+(6,31) → (12,32)
+
+	
+
+vách-chặn
+
+	
+
+Mép vườn tây Z1
+
+
+
+
+V08
+
+	
+
+(21,31) → (27,32)
+
+	
+
+vách-chặn
+
+	
+
+Mép vườn tây Z1
+
+
+
+
+V09
+
+	
+
+(73,31) → (79,32)
+
+	
+
+vách-chặn
+
+	
+
+Mép lò rèn Z1
+
+
+
+
+V10
+
+	
+
+(88,31) → (94,32)
+
+	
+
+vách-chặn
+
+	
+
+Mép lò rèn Z1
+
+
+
+
+S01
+
+	
+
+(46,26) → (53,31)
+
+	
+
+cầu thang
+
+	
+
+Guild Z2 ↔ sân trung gian Z1
+
+
+
+
+S02
+
+	
+
+(46,35) → (53,41)
+
+	
+
+cầu thang
+
+	
+
+Sân trung gian Z1 ↔ quảng trường Z0
+
+
+
+
+S03
+
+	
+
+(13,30) → (20,37)
+
+	
+
+cầu thang
+
+	
+
+Vườn Pet Z1 ↔ Z0
+
+
+
+
+S04
+
+	
+
+(80,30) → (87,37)
+
+	
+
+cầu thang
+
+	
+
+Sân lò rèn Z1 ↔ Z0
+
+
+
+
+K01
+
+	
+
+(75,49) → (88,54)
+
+	
+
+cầu
+
+	
+
+Cầu gỗ bắc vượt kênh hoa, Z0 ↔ Z0
+
+
+
+
+K02
+
+	
+
+(75,64) → (88,69)
+
+	
+
+cầu
+
+	
+
+Cầu đá nam vượt kênh hoa, Z0 ↔ Z0
+
+
+
+
+T01
+
+	
+
+(46,96) → (53,99)
+
+	
+
+đường
+
+	
+
+Cổng chính đi Clover Meadows, Z0
+
+Lưu ý triển khai: V01–V10 là các đoạn vách chính theo trục ngang. Cần tạo thêm vách sườn tương ứng ở mép tây/đông của ba sân nâng, không để người chơi đi vòng cạnh bên mà lên tầng không qua cầu thang. Có thể đặt collider theo đường biên của footprint tầng; cầu thang là cổng chuyển tầng duy nhất. Sàn đi được trong vùng cầu thang ghi đè vùng vách ở các ô giao nhau.
+
+B4. Vị trí chính xác của 6 NPC
+
+NPC
+
+	
+
+Tọa độ (x,y)
+
+	
+
+Tầng
+
+	
+
+Vị trí
+
+
+
+
+Elder Rowan — Trưởng làng
+
+	
+
+(50,24)
+
+	
+
+Z2
+
+	
+
+Trước Guild Hall
+
+
+
+
+Bram — Thợ rèn
+
+	
+
+(84,28)
+
+	
+
+Z1
+
+	
+
+Trước xưởng
+
+
+
+
+Orin — Card Master
+
+	
+
+(74,92)
+
+	
+
+Z0
+
+	
+
+Trước tiệm Card
+
+
+
+
+Lumi — Người giữ thú
+
+	
+
+(16,24)
+
+	
+
+Z1
+
+	
+
+Trước sân chuồng Pet
+
+
+
+
+Mira — Thương nhân rong
+
+	
+
+(17,57)
+
+	
+
+Z0
+
+	
+
+Phố giao thương tây
+
+
+
+
+Finn — Lính gác cổng
+
+	
+
+(55,96)
+
+	
+
+Z0
+
+	
+
+Bên phải lối ra Clover Meadows
+
+Các NPC đều có ô đứng riêng ngoài footprint nhà, tránh chặn đường trục. Điểm (50,24) của Elder Rowan là trên sân Guild Z2, không phải chân cầu thang.
+
+B5. Quy tắc dựng trong Unity
+
+Nên tách dữ liệu GroundTile, ElevationLayer, Walkability, StructureFootprint và PropAnchor thay vì dùng một texture map duy nhất để đại diện tất cả.
+
+Với camera nghiêng 58°, đặt vách ở mép tầng, cho nhân vật đổi logicalFloor khi qua cầu thang và điều chỉnh vị trí hiển thị theo cao độ. Đặc biệt, đừng chỉ vẽ tường trông cao mà không đổi render depth của nhân vật; nếu không, người chơi sẽ có cảm giác xuyên tường hoặc nổi trên nền.
+
+Ưu tiên để quảng trường Sunwell đi được rộng và sạch, tập trung công trình ở rìa. Chỉ dùng cây to hoặc cổng vòm che khuất ở khu phụ; các lối giao thông trung tâm phải có tầm nhìn tốt.
+

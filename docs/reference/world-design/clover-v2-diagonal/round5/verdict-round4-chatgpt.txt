@@ -1,0 +1,67 @@
+ChatGPT said:
+Clover Meadows V3.4 – Final Review (gồm cả bóng đổ)
+
+Tổng điểm chiều sâu kiểu Trickster: 9.1/10
+Kết luận: ĐẠT FINAL (>= 8,5)
+
+Đây là bước hoàn thiện rất rõ. V3.4 đã vượt ngưỡng “địa hình có tầng” và đạt mức “địa hình có khối + có ánh sáng + có không gian”. So với V3.3, phần FakeSun và việc làm dày vách phía nam tạo khác biệt lớn nhất.
+
+1) Chấm lại 12 tiêu chí
+Tiêu chí	Điểm /10	Nhận xét ngắn
+1. Tín hiệu chiều sâu trong khung hình	9.2	Hầu hết góc chụp đều có 2–4 lớp không gian rõ
+2. Hệ trục chéo nhất quán	8.6	R3, B1, các mép rừng và vách xiên đã ăn nhập tốt
+3. Vách có khối (mặt trên / mặt đứng / mặt bên / chân vách)	9.2	Vách nam dày 2 ô hiệu quả hơn hẳn
+4. Dốc / cầu thang nối tầng thuyết phục	9.3	RS5 và khu Rabbit Hills rất ổn
+5. Bóng đổ cây / hero nhất quán	8.9	FakeSun đã kéo map lên rất nhiều
+6. Thực vật có nhiều tầng chiều cao	9.1	Cây vàng + olive + thông phối hợp tốt
+7. Quan hệ che khuất trước–sau	9.0	Rìa rừng, cây trên mép tầng, bridge approach đều tốt
+8. Sông thấp hơn mặt đất, cầu có độ dày	9.0	B1 ổn hơn nhờ lan can song song, bờ nam đã thuyết phục
+9. Đường đi kết nối khu vực, đọc dễ	9.0	Mạng đường rõ, không còn quá bè
+10. Bãi săn thoáng, đọc quái / combat tốt	9.2	Không gian chiến đấu vẫn sạch dù map sâu hơn
+11. Ánh sáng môi trường và nhân vật tương thích	8.8	Bóng đổ gắn nhân vật vào nền tốt hơn
+12. Hiệu quả bằng pipeline 2D	9.1	Đúng mục tiêu: 2D mà vẫn có chiều sâu
+
+Trung bình: 9.1/10
+
+2) Nhận xét ngắn theo các góc nổi bật
+RS7 / Rabbit Hills: rất tốt; vách dày 2 ô + bóng đổ làm khu này có “khối đất” thật.
+Shrine RS5: một trong các góc tốt nhất; cầu thang, nền nâng, cây và bóng đã hòa vào nhau.
+Old Road giữa map: đạt; nền L2 giờ có bản sắc, không còn là “mảng texture xám”.
+B1 và bờ suối: đạt; cầu đọc tốt hơn nhiều sau khi chỉnh lan can song song.
+Gemini terrace: đạt; có cảm giác là một khu vực riêng biệt ở tầng trên.
+Đồng cỏ nam: tốt; mảng sáng tối và vệt đất mòn giúp bớt phẳng.
+3) Kết luận nghiệm thu
+Final verdict: ĐẠT FINAL
+Layout: LOCK
+Terrain / Height pass: LOCK
+Cliff rendering: LOCK
+River / Bridge integration: LOCK
+Lighting / shadow for Clover Meadows: LOCK
+
+Với chất lượng hiện tại, Clover Meadows V3.4 đủ làm map chuẩn mẫu cho pipeline môi trường Asteria.
+
+4) Tối đa 3 việc còn lại (chỉ là polish, không bắt buộc mở vòng lớn)
+1. Giảm nhẹ độ tối bóng dưới một số cụm rừng dày
+Giảm mảng tối nền dưới cụm cây từ 8% xuống 6–7% ở những chỗ rừng dày nhất.
+Mục tiêu: tránh vài góc bị hơi “nặng” so với tone pastoral sáng.
+2. Tăng nhẹ bóng tiếp xúc ở chân vài prop đá / bia / gốc cây lớn
+Thêm bóng tiếp xúc alpha +4 đến +6%, rộng 3–5 px ở các prop đá đứng riêng trên L2.
+Không cần đổi bóng tán, chỉ tăng bóng chạm đất cho vật nặng.
+3. Làm mềm 2–3 đoạn gãy biên cỏ–đường ở đồng cỏ nam
+Một vài mép đường còn hơi “cắt polygon”.
+Chỉ cần làm mép cỏ lấn vào đường thêm 0,15–0,25 ô ở 2–3 đoạn, hoặc thêm 1–2 cụm cỏ / ba lá ở mép.
+5) Chốt cuối
+
+Mình duyệt Clover Meadows V3.4 là FINAL cho phần mỹ thuật map.
+Nếu tiếp tục sửa nữa thì chỉ nên là micro-polish, không nên redesign.
+
+Lưu ý / giới hạn đánh giá: mình chấm dựa trên ảnh tĩnh chụp trong game; sorting khi hero chạy quanh cây/vách, cảm giác khi dùng skill AOE, và hiệu năng khi đông quái/người vẫn cần bạn test trực tiếp trong runtime. Nhưng với những gì đang thấy, bản này đã đạt Final rõ ràng.
+
+ChatGPT can make mistakes. Check important info.
+Latest response
+
+
+
+
+Medium
+Response complete

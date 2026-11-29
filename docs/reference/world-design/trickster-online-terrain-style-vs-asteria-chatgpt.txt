@@ -1,0 +1,337 @@
+ChatGPT said:
+
+Không. Trickster Online không xây tất cả map theo kiểu nhiều tầng vách đá + cầu thang như các ground master Frost Hollow mà chúng ta đang vẽ. Sau khi đối chiếu ảnh bản đồ thật của Desert Beach, Snow Hill, Megalopolis, Mermaid Palace và Pyramid Dungeon, mình thấy một khác biệt rất quan trọng:
+
+Trickster tạo cảm giác 3D chủ yếu bằng góc vẽ 3/4, nhà cửa, vật thể có khối, bóng đổ và lớp che khuất — không phải bằng cách nâng địa hình lên nhiều tầng ở mọi map.
+
+1. Quan sát ảnh map thật của Trickster
+
+Desert Beach — Field 1 và 2
+
+Đất cát gần như phẳng, bãi quái rộng, nước uốn lượn và cầu gỗ bắc ngang. Hầu như không có hệ thống vách cao, cầu thang nối tầng như Frost Hollow. 
+ggFTW Trickster Wiki
++1
+
+Megalopolis — Thành phố
+
+Nền quảng trường lát đá rộng, có chợ, lan can, bậc nhỏ và nhà cửa. Cảm giác chiều sâu đến từ kiến trúc có chiều cao, không cần chia cả thành phố thành nhiều tầng. 
+InspireMari.nl
++1
+
+Mermaid Palace — Coral Square
+
+Đáy biển phẳng, các cụm san hô và tảng đá phân bố không đều, vẫn có nhiều diện tích trống để di chuyển và đánh quái. 
+ggFTW Trickster Wiki
+
+Pyramid Dungeon — Hall of the Queen
+
+Dungeon có nhiều tường ngăn và hành lang uốn, nhưng sàn chủ yếu cùng một cao độ. Tường tạo mê cung, không phải vách núi nhiều tầng. 
+ggFTW Trickster Wiki
++1
+
+Điều đáng chú ý: có map rất trống, có map nhiều vật cản, có dungeon như mê cung, nhưng chúng không dùng cùng một công thức địa hình.
+
+2. Trickster sử dụng những kiểu địa hình nào?
+
+Kiểu thiết kế
+
+	
+
+Quan sát từ map thật
+
+	
+
+Đặc điểm
+
+
+
+
+Field phẳng, rộng
+
+	
+
+Desert Beach, Mermaid Palace
+
+	
+
+Nhiều không gian mở, cây/đá phân tán, nước hoặc vật cản chia khu
+
+
+
+
+Town phẳng, kiến trúc nổi khối
+
+	
+
+Megalopolis, các khu phố
+
+	
+
+Nhà, sạp, đèn, hàng rào và bóng đổ tạo chiều sâu
+
+
+
+
+Field có vật cản tự nhiên
+
+	
+
+Rừng, đầm lầy, sa mạc
+
+	
+
+Tảng đá, cây, hồ và đường mòn định hướng di chuyển
+
+
+
+
+Dungeon hành lang/vách chắn
+
+	
+
+Pyramid Dungeon, Caballa Relics Dungeon
+
+	
+
+Tường đứng và khoảng tối chia phòng, không nhất thiết có tầng cao
+
+
+
+
+Map có địa hình cao thấp
+
+	
+
+Một số vùng núi, di tích
+
+	
+
+Vách đá, bậc lên xuống xuất hiện tùy địa hình, không phải ở mọi map
+
+Ví dụ, Caballa Relics Dungeon 3 có những vách đất cao dựng đứng và hành lang uốn quanh chúng. Nhưng bản đồ vẫn chủ yếu sử dụng các mặt sàn phẳng được chia bằng vách, không phải cứ vài mét lại có cầu thang lên một tầng mới. 
+ggFTW Trickster Wiki
++1
+
+Ở Snow Hill, sơ đồ vùng cho thấy nhiều field, đường nối và dungeon; ảnh gameplay khu tuyết cũng cho thấy kiến trúc có bậc và độ cao. Tuy vậy, các nguồn này không chứng minh toàn bộ Snow Hill là một hệ thống vách cao liên tục. 
+ggFTW Trickster Wiki
++2
+
+3. Tỷ lệ map phẳng và map nhiều tầng là bao nhiêu?
+
+Mình chưa tìm được thống kê chính thức của Trickster về phần trăm map phẳng, nhiều tầng hoặc có cầu thang. Vì thế không thể khẳng định kiểu “80% map Trickster là phẳng” như một dữ kiện đã kiểm chứng.
+
+Tuy nhiên, nếu tự đặt chuẩn sản xuất cho Asteria theo những nguyên tắc quan sát được, mình sẽ chọn:
+
+Loại map Asteria
+
+	
+
+Mặt đất tương đối phẳng, đi được
+
+	
+
+Vách, tầng cao, vật cản lớn
+
+
+
+
+Làng / thị trấn
+
+	
+
+85–95%
+
+	
+
+5–15%
+
+
+
+
+Map săn thường
+
+	
+
+75–85%
+
+	
+
+15–25%
+
+
+
+
+Map săn vùng núi
+
+	
+
+60–75%
+
+	
+
+25–40%
+
+
+
+
+Dungeon dạng mê cung
+
+	
+
+Tùy bố cục phòng
+
+	
+
+Chủ yếu tường ngăn, không cần tầng cao
+
+
+
+
+Dungeon núi/băng đặc biệt
+
+	
+
+55–70%
+
+	
+
+30–45%
+
+Đây là tỷ lệ thiết kế mình đề xuất cho Asteria, không phải thống kê của Trickster. Diện tích phẳng ở đây bao gồm sân, đường và bãi chiến đấu; không đồng nghĩa toàn bộ đều trống vật cản.
+4. So với Frost Hollow và các map mình đã vẽ
+
+Frost Hollow phù hợp để làm một map núi tuyết đặc trưng, nhưng không nên trở thành khuôn bố cục chung.
+
+Tiêu chí
+
+	
+
+Trickster thường thấy
+
+	
+
+Các ground master cũ của Asteria
+
+
+
+
+Mặt đất
+
+	
+
+Nhiều khu rộng, tương đối phẳng
+
+	
+
+Thường bị chia thành nhiều thềm
+
+
+
+
+Vách đá
+
+	
+
+Theo đặc điểm từng vùng
+
+	
+
+Xuất hiện ở gần như mọi vùng
+
+
+
+
+Cầu thang
+
+	
+
+Khi cần chuyển độ cao hoặc ở công trình
+
+	
+
+Xuất hiện rất thường xuyên
+
+
+
+
+Cầu
+
+	
+
+Khi có sông, hào hoặc vật cản cần vượt
+
+	
+
+Nhiều map có hàng loạt cầu
+
+
+
+
+Landmark
+
+	
+
+Cây, nhà, tượng, xác tàu, hồ, di tích
+
+	
+
+Hay là cổng đá, pha lê, thác, vách
+
+
+
+
+Dungeon
+
+	
+
+Phòng, hành lang, tường chắn
+
+	
+
+Thường là sân đá nhiều tầng nối nhau
+
+Điểm khác biệt lớn nhất là Trickster không cần mặt đất thực sự cao thấp liên tục để tạo hình ảnh có chiều sâu.
+
+Với game 2D của bạn, điều này rất quan trọng: một vách đá vẽ đẹp có thể tạo chiều sâu, nhưng nếu có quá nhiều vách, gameplay sẽ bị chia thành những ô nhỏ và bắt người chơi vòng đường liên tục.
+
+5. Mình sẽ sửa hướng thiết kế Asteria thế nào?
+
+Mình đề xuất ba nguyên tắc:
+
+Không mặc định mỗi map phải có vách và cầu thang. Desert Beach, thảo nguyên Sagittarius, đầm lầy Scorpio và sa mạc Leo nên ưu tiên nền phẳng rộng, điểm nhấn là cảnh quan đặc trưng của chúng.
+
+Dùng địa hình nhiều tầng khi có lý do rõ ràng. Capricorn có núi tuyết, Virgo có rễ cổ thụ, Aquarius có đảo bay. Với những vùng này, chuyển tầng là một phần bản sắc, nhưng vẫn phải có bãi chiến đấu rộng.
+
+Để kiến trúc và prop gánh phần lớn cảm giác 3D. Nhà có hai mặt tường, mái dày, chân công trình, bóng tiếp xúc, cây che nhân vật và đường lát biến đổi vật liệu. Đây cũng là hướng đã hiệu quả với Willowbrook V6–V8 của bạn.
+
+Chốt đề xuất cho ba map băng vừa vẽ
+
+07 Snowrest Village: Nên làm phẳng thêm. Giữ khe địa nhiệt và một khu sân nâng, nhưng giảm cầu thang và chia tầng dày đặc.
+
+08 Rimepine Highlands: Bản mới tương đối đúng hướng. Giữ khe băng, hai cầu gỗ và các bãi tuyết rộng; khi dựng, cần tách cây thông và phần lớn vật cản thành prop riêng.
+
+09 Glacial Crown Cavern: Giữ nhiều vách hơn vì là dungeon, nhưng cần bảo đảm phòng boss và các phòng chiến đấu đủ rộng, không bị cầu thang chia nhỏ.
+
+Kết luận: Nếu mục tiêu là học Trickster Online, mình sẽ không tiếp tục vẽ tất cả Tinh Vực kiểu “núi đá xếp tầng + cầu thang + cầu + thác nước”. Mình sẽ làm phần lớn field rộng và thoáng, để địa hình nhiều tầng trở thành đặc điểm nổi bật của một số khu vực, thay vì xuất hiện ở tất cả map.
+
+Đây là thay đổi mình cho là đáng làm nhất trước khi tiếp tục vẽ 36 ground master.
+
+Nguồn tham khảo
+
+ggFTW — Desert Beach Field 1
+
+ggFTW — Pyramid Dungeon 6
+
+ggFTW — Caballa Relics Dungeon 3
+
+InspireMari — Ảnh bản đồ Trickster Online
+
+ggFTW — Snow Hill
+
+ChatGPT can make mistakes. Check important info.
+Latest response
+
+
+
+
+6 Medium

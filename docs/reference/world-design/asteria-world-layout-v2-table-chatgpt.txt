@@ -1,0 +1,582 @@
+ChatGPT said:
+ASTERIA — World Master Plan V3
+
+13 Tinh Vực · Bố cục địa lý mới · Hệ thống giao thông và thủ đô
+
+Mình chốt phương án 12 Tinh Vực xếp thành một vành đai theo thứ tự cấp, Aurelith Capital nằm giữa làm thủ đô chung, Tinh Vực XIII tách biệt.
+
+Có một điều chỉnh nhỏ để hợp lý về địa lý: Libra vẫn là Tinh Vực thứ 6 trên vành đai, nhưng Aurelith Capital là đặc khu trung tâm thuộc Libra, có đường riêng nối ra khu Clockwork Outskirts phía bắc. Như vậy vừa giữ đủ 12 vùng trên vòng ngoài, vừa không làm thủ đô biến thành một Tinh Vực thứ 14.
+
+1. Sơ đồ vị trí thế giới mới
+Sơ đồ logic vùng, không phải tỷ lệ khoảng cách địa lý hoặc bản vẽ world map cuối cùng.
+
+Gợi ý khi vẽ bản đồ thế giới V2: để Aurelith giữa đất liền, Taurus ở tây nam, các vùng tiếp theo vòng lên phía bắc rồi xuống phía đông và nam. XIII là đảo không gian lơ lửng ngoài khơi đông bắc.
+
+2. Bảng chi tiết 13 Tinh Vực
+
+Tên map và dải cấp dưới đây giữ theo World Master Plan đang triển khai; vị trí và hệ thống cổng nối là đề xuất mới V3.
+
+# / Vị trí
+
+	
+
+Tinh Vực / Lv
+
+	
+
+Làng — Map săn — Dungeon
+
+	
+
+Kết nối sang vùng tiếp theo
+
+
+
+
+01 · Tây nam (7 giờ)
+
+	
+
+Taurus Lv1–10
+
+	
+
+Willowbrook Village; Clover Meadows; Ancient Root Shrine
+
+	
+
+Gemini: đường rừng qua phía tây bắc, đi bộ
+
+
+
+
+02 · Tây (8 giờ)
+
+	
+
+Gemini Lv11–18
+
+	
+
+Twinleaf Haven; Whispermirror Forest; Hall of Reflections
+
+	
+
+Cancer: đường sông xuống bến biển, tàu
+
+
+
+
+03 · Cực tây (9 giờ)
+
+	
+
+Cancer Lv19–26
+
+	
+
+Pearlharbor; Silvermoon Shores; Lunar Reef Temple
+
+	
+
+Capricorn: tuyến tàu ven biển đến chân núi, rồi đi bộ
+
+
+
+
+04 · Tây bắc (10 giờ)
+
+	
+
+Capricorn Lv27–34
+
+	
+
+Snowrest Village; Rimepine Highlands; Glacial Crown Cavern
+
+	
+
+Virgo: đường đèo qua thung lũng rừng, đi bộ
+
+
+
+
+05 · Bắc tây (11 giờ)
+
+	
+
+Virgo Lv35–42
+
+	
+
+Sylvan Sanctuary; Everroot Wilds; Sanctuary of Renewal
+
+	
+
+Libra: đại lộ rừng dẫn về vùng trung tâm, đi bộ
+
+
+
+
+06 · Chính bắc (12 giờ)
+
+	
+
+Libra Lv43–50
+
+	
+
+Aurelith Capital; Clockwork Outskirts; Hall of Judgement
+
+	
+
+Sagittarius: đường thương mại lên cao nguyên, đi bộ
+
+
+
+
+07 · Đông bắc (1 giờ)
+
+	
+
+Sagittarius Lv51–57
+
+	
+
+Windrunner Camp; Galecrest Frontier; Celestial Archery Grounds
+
+	
+
+Scorpio: đường đèo xuống thung lũng đầm lầy, đi bộ
+
+
+
+
+08 · Đông bắc (2 giờ)
+
+	
+
+Scorpio Lv58–64
+
+	
+
+Duskmire Refuge; Venomfen Expanse; Drowned Reliquary
+
+	
+
+Aries: cầu đá qua ranh giới đầm độc và đồng tro, đi bộ
+
+
+
+
+09 · Cực đông (3 giờ)
+
+	
+
+Aries Lv65–71
+
+	
+
+Ashenhold Fortress; Cinderfall Highlands; Infernal Forge
+
+	
+
+Leo: đường hẻm núi từ tro lửa sang sa mạc, đi bộ
+
+
+
+
+10 · Đông nam (4 giờ)
+
+	
+
+Leo Lv72–78
+
+	
+
+Solara Oasis; Gilded Dunes; Eclipse Palace
+
+	
+
+Aquarius: bến khí cầu sa mạc lên quần đảo bay
+
+
+
+
+11 · Nam đông (5 giờ)
+
+	
+
+Aquarius Lv79–84
+
+	
+
+Aetherhaven; Skydrift Archipelago; Starfall Observatory
+
+	
+
+Pisces: cổng dòng chảy thiên không xuống biển sao
+
+
+
+
+12 · Nam (6 giờ)
+
+	
+
+Pisces Lv85–90
+
+	
+
+Moontide Haven; Starlit Tides; Abyss of Remembrance
+
+	
+
+XIII: cổng ký ức sau tuyến cốt truyện cuối
+
+
+
+
+13 · Ngoài vành đai
+
+	
+
+XIII Lv90+
+
+	
+
+Nameless Sanctuary; Ruins of the First World; Throne of Oblivion
+
+	
+
+Chỉ qua cổng đặc biệt, không có đường bộ thông thường
+
+Cách nối trong từng Tinh Vực
+
+Mỗi vùng giữ mô hình cơ bản:
+
+Làng → map săn lớn chia camp → dungeon, trong đó dungeon mở từ khu săn cấp cao, thường nằm gần cuối tuyến khám phá. Field boss vẫn ở map săn, không bắt buộc phải vào dungeon.
+
+Ở các Tinh Vực về sau, có thể bổ sung map săn phụ khi cần, nhưng không thay đổi thứ tự địa lý hay hệ thống cổng vùng.
+
+3. Cách mở Aurelith Capital sớm
+
+Mình đề xuất cho người chơi đến thủ đô sau khi hoàn thành tuyến nhiệm vụ chính Taurus, khoảng Lv8–10, không cần đợi đến Libra Lv43.
+
+Lv1–7: Khởi đầu tại Willowbrook Village
+
+Học chiến đấu, kỹ năng, trang bị và làm quen hệ thống Card/Pet. Chưa cần đưa người chơi đến thủ đô.
+
+Lv8–10: Nhiệm vụ “Lời mời từ Aurelith”
+
+Elder Rowan giao thư giới thiệu của Hội Mạo Hiểm, hướng dẫn người chơi đến bến xe ngựa ở Willowbrook để lên đường tới thủ đô.
+
+Lần đầu đến Aurelith
+
+Chuyến xe ngựa dịch chuyển trực tiếp tới trạm giao thông trong Aurelith Capital, bỏ qua vùng quái Lv43–50. Người chơi gặp NPC hướng dẫn các chức năng lớn: Guild, giao dịch, nghề nghiệp và điểm tập kết tổ đội.
+
+Mở tuyến khứ hồi vĩnh viễn
+
+Từ đó người chơi có thể đi miễn phí giữa Willowbrook và Aurelith qua trạm giao thông. Các làng khác được bổ sung vào mạng lưới khi người chơi khám phá lần đầu.
+
+Không yêu cầu thắng Card Duel hoặc bắt Pet để được đến thủ đô; những hệ thống đó có tuyến hướng dẫn riêng.
+
+Phân quyền khu vực Libra
+
+Khu
+
+	
+
+Cấp vào
+
+	
+
+Chức năng
+
+
+
+
+Aurelith Capital
+
+	
+
+Không yêu cầu cấp
+
+	
+
+Thủ đô an toàn, giao thương, Guild, đổi nghề
+
+
+
+
+Clockwork Outskirts
+
+	
+
+Khuyến nghị Lv43–50
+
+	
+
+Săn quái, nhiệm vụ Libra, field boss
+
+
+
+
+Hall of Judgement
+
+	
+
+Lv50 khuyến nghị
+
+	
+
+Dungeon và boss Libra
+
+
+
+
+Trạm dịch chuyển Aurelith
+
+	
+
+Mở sau quest Taurus
+
+	
+
+Đi lại giữa các làng đã khám phá
+
+Cách này tránh được mâu thuẫn giữa thủ đô phục vụ mọi cấp và Tinh Vực Libra là nội dung giữa game.
+
+4. Hệ thống giao thông thế giới
+
+Mình đề xuất chia thành ba loại, để thế giới có cảm giác thực sự liên kết mà không bắt người chơi chạy bộ quá lâu.
+
+Phương tiện
+
+	
+
+Cách hoạt động
+
+	
+
+Ví dụ
+
+
+
+
+ Đi bộ / cổng vùng
+
+	
+
+Đi đến rìa field, tương tác portal, chuyển map. Hai chiều sau khi khám phá
+
+	
+
+Taurus → Gemini, Virgo → Libra, Scorpio → Aries
+
+
+
+
+ Tàu / khí cầu đặc biệt
+
+	
+
+Có bến, NPC và điểm đến cố định; lần đầu mở bằng nhiệm vụ vùng
+
+	
+
+Gemini → Cancer, Leo → Aquarius
+
+
+
+
+ Waystone / cổng dịch chuyển
+
+	
+
+Dịch chuyển tức thời từ thủ đô đến làng đã kích hoạt
+
+	
+
+Aurelith ↔ các làng đã khám phá
+
+Quy tắc quan trọng
+
+Người chơi mới không phải đi bộ xuyên 5 vùng để tới thủ đô.
+
+Không khóa Aurelith theo level, nhưng cảnh báo rõ nếu người chơi muốn vào field quái cao cấp.
+
+Không mở dịch chuyển ngay đến mọi làng khi nhân vật mới Lv10: người chơi phải tự khám phá làng đó trước.
+
+Các chuyến tàu, khí cầu và cổng dịch chuyển phải có điểm đến chính xác, không làm người chơi lạc vào khu quái nguy hiểm.
+
+Các vùng cuối có thể yêu cầu nhiệm vụ cốt truyện để kích hoạt tuyến vận chuyển đặc biệt, nhưng không cần khóa dịch chuyển về thủ đô.
+
+Có thể mở một tuyến thương mại Taurus ↔ Pisces khi hoàn tất hành trình chính, tạo lối đi vòng cuối game mà không phá thứ tự cấp lúc đầu.
+
+5. Đặt các điểm giao thông trên world map
+
+Điểm
+
+	
+
+Vị trí
+
+	
+
+Công dụng
+
+
+
+
+Willowbrook Caravan Station
+
+	
+
+Taurus, gần cổng làng
+
+	
+
+Chuyến đi đầu tiên tới thủ đô
+
+
+
+
+Aurelith Central Station
+
+	
+
+Trung tâm Aurelith
+
+	
+
+Đầu mối giao thông toàn thế giới
+
+
+
+
+Pearlharbor Port
+
+	
+
+Cancer, bờ biển phía tây
+
+	
+
+Tàu liên vùng
+
+
+
+
+Snowrest Mountain Gate
+
+	
+
+Capricorn, chân đèo
+
+	
+
+Đường nối núi tuyết và khu vực lân cận
+
+
+
+
+Windrunner Caravan Post
+
+	
+
+Sagittarius, ven cao nguyên
+
+	
+
+Trạm giao thương phía bắc
+
+
+
+
+Solara Skyport
+
+	
+
+Leo, mép sa mạc
+
+	
+
+Khí cầu tới Aquarius
+
+
+
+
+Aetherhaven Sky Dock
+
+	
+
+Aquarius, đảo trung tâm
+
+	
+
+Khí cầu và cổng thiên không
+
+
+
+
+Moontide Memory Gate
+
+	
+
+Pisces, khu thánh địa
+
+	
+
+Lối vào Tinh Vực XIII
+
+
+
+
+XIII Rift
+
+	
+
+Ngoài khơi đông bắc
+
+	
+
+Cổng endgame
+
+6. Chốt World Master Plan V3
+
+Quy mô
+
+12 Tinh Vực + XIII
+
+Tiến trình
+
+Theo chiều kim đồng hồ
+
+Thủ đô
+
+Aurelith, trung tâm địa lý
+
+Mở thủ đô
+
+Sau Taurus, khoảng Lv8–10
+
+Libra combat
+
+Giữ Lv43–50
+
+Endgame
+
+Tinh Vực XIII, Lv90+
+
+Khuyến nghị cuối: Đây là bố cục mình sẽ dùng để vẽ lại bản đồ thế giới Asteria V2. Người chơi nhìn bản đồ sẽ nhận ra ngay đâu là quê hương khởi đầu, đâu là thủ đô chung, hướng phiêu lưu tăng cấp và vùng bí ẩn cuối cùng.
+
+Quan trọng nhất là Aurelith trở thành một địa điểm người chơi liên tục quay về trong suốt hành trình, thay vì một thủ đô chỉ xuất hiện khi đạt Lv43.
+
+ChatGPT can make mistakes. Check important info.
+Latest response
+
+
+
+
+6 Medium

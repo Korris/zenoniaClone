@@ -1,0 +1,514 @@
+ChatGPT said:
+Việc chuyển thanh máu và tên xuống dưới chân nhân vật là hợp lý với Asteria, đặc biệt khi game có hệ thống thay đổi tóc, mũ và trang bị. Như vậy phần đầu nhân vật sẽ không bị HUD che mất.
+Về hệ thống nhân vật, mình đề xuất Asteria sử dụng Modular Sprite Character – Frame-by-frame + Paper Doll. Tức là vẫn giữ chất lượng animation vẽ tay, nhưng cho phép tùy chỉnh ngoại hình mà không phải vẽ lại toàn bộ animation cho từng kiểu tóc hoặc vũ khí.
+1. Mục đích của 5 concept sheet
+Sheet
+Mục đích
+Người chơi có sử dụng trực tiếp không?
+01 – Character Turnaround
+Khóa thiết kế, hình thể, trang phục, góc nhìn
+Không
+02 – Body & Layer Master
+Tách các thành phần để lắp ghép nhân vật trong Unity
+Có, gián tiếp
+03 – Combat Identity
+Định hình tư thế, phong cách đánh và cá tính chuyển động
+Không
+04 – Face & Hair
+Thiết kế kiểu tóc, khuôn mặt, biểu cảm
+Có
+05 – Equipment Progression
+Định hình ngoại hình trang bị từ T0 đến T9
+Có
+Không phải cả 5 sheet đều là asset đưa trực tiếp vào game. Sheet 01, 03 và 05 chủ yếu phục vụ định hướng sản xuất. Sheet 02 và 04 là nền tảng của hệ thống tùy chỉnh nhân vật.
+Sau khi hoàn thiện, người chơi có thể:
+Đổi kiểu tóc.
+Đổi màu tóc.
+Đổi màu mắt.
+Đội hoặc tháo mũ.
+Thay trang phục.
+Thay vũ khí, khiên.
+Sử dụng biểu cảm khi chat hoặc giao tiếp.
+Tự động thay đổi biểu cảm khi chiến đấu.
+Tất cả vẫn dùng chung bộ animation cơ thể tương ứng.
+2. Cấu trúc layer mình đề xuất cho Asteria
+Không nên tách từng cánh tay, chân, bàn tay thành các bộ phận xoay độc lập như Spine. Cách đó dễ làm mất chất vẽ tay của bộ Warrior hiện tại.
+Thay vào đó, giữ nguyên cơ thể frame-by-frame và chỉ tách những thành phần cần tùy chỉnh.
+Cấu trúc nhân vật Paper Doll
+Thứ tự minh họa từ lớp xa đến lớp gần. Thực tế sẽ thay đổi theo hướng nhìn và từng frame.
+Chi tiết từng layer
+Layer
+Nội dung
+Bắt buộc
+Body
+Thân mặc trang phục, đầu trọc, tai, cổ, tay, chân
+Có
+Face Base
+Da mặt, mũi, đường cằm
+Vẽ liền Body
+Eyes
+Mắt, lông mày
+Tách nếu cần biểu cảm hoặc đổi màu mắt
+Mouth
+Miệng và biểu cảm
+Tùy chọn
+Hair Back
+Phần tóc nằm sau đầu, cổ, vai
+Có khi kiểu tóc cần
+Hair Front
+Mái tóc, tóc phía trước
+Có
+Weapon Main
+Kiếm, trượng, pháo, dao, cung
+Có
+Weapon Offhand
+Khiên hoặc dao thứ hai
+Tùy class
+Back Accessory
+Ống tên, balô, phụ kiện lưng
+Tùy class
+Headgear
+Mũ, kính, vương miện
+Có khi trang bị
+Ground Shadow
+Bóng chân
+Unity xử lý
+Name & HP
+Tên, thanh máu dưới chân
+Unity xử lý
+Lưu ý: Thân trọc ở đây là nhân vật đã mặc đầy đủ trang phục, chỉ không có tóc, mũ và vũ khí. Không phải cơ thể không mặc quần áo.
+3. Mỗi layer cần vẽ bao nhiêu hướng và frame?
+Đây là điểm giúp tiết kiệm rất nhiều công sức.
+Không phải layer nào cũng cần 64 frame cho một animation walk 8 hướng.
+Thành phần
+Idle
+Walk
+Attack
+Thân trọc
+8
+64
+64
+Tóc trước
+5–8
+Dùng lại idle
+Dùng lại idle hoặc biến thể
+Tóc sau
+5–8
+Dùng lại idle
+Dùng lại idle hoặc biến thể
+Mắt
+5–8 hướng/biểu cảm
+Dùng lại
+Dùng lại
+Miệng
+5–8 hướng/biểu cảm
+Dùng lại
+Dùng lại
+Kiếm
+Ảnh vũ khí theo góc
+Gắn neo
+Gắn neo + đổi góc
+Khiên
+5–8 góc
+Gắn neo
+Gắn neo + đổi góc
+Mũ
+5–8
+Dùng lại idle
+Dùng lại idle
+Phụ kiện lưng
+5–8
+Dùng lại hoặc biến thể
+Tùy animation
+Các con số trên là số sprite đề xuất, không phải giới hạn bắt buộc.
+Riêng hệ thống tóc
+Mình đề xuất tóc có 5 góc cơ bản:
+↓
+Trước
+↙
+Chéo trước
+←
+Ngang
+↖
+Chéo sau
+↑
+Sau
+Ba hướng phải có thể tạo bằng cách lật riêng layer tóc nếu kiểu tóc đối xứng hoặc chấp nhận được việc đổi bên mái.
+Điều này không làm đảo tay cầm kiếm, vì tóc và cơ thể là hai layer riêng.
+Với kiểu tóc bất đối xứng rõ rệt, cần vẽ đủ 8 hướng.
+Ví dụ nếu có 20 kiểu tóc đối xứng, mỗi kiểu 5 hướng và tối đa 2 layer trước/sau, cần tối đa 200 sprite tóc. Toàn bộ số đó có thể tái sử dụng cho nhiều animation và class dùng chung hình thể đầu.
+Không cần vẽ lại tóc theo từng frame walk.
+Tóc chuyển động như thế nào?
+Trạng thái
+Xử lý
+Idle
+Đứng yên hoặc chuyển động rất nhẹ
+Walk
+Di chuyển theo neo đầu
+Run
+Thêm dao động nhẹ hoặc biến thể tóc
+Attack
+Xoay nhẹ theo chuyển động đầu
+Heavy Skill
+Dùng biến thể tóc bay nếu cần
+Bị đánh
+Giật theo đầu rồi trở về
+Tóc dài, đuôi ngựa
+Có thể thêm 2–3 trạng thái chuyển động
+Giai đoạn đầu chưa cần mô phỏng vật lý tóc. Chỉ cần tóc bám đúng đầu đã đủ đẹp ở kích thước gameplay hiện tại.
+4. Hệ thống điểm neo (Anchor System)
+Đây là phần quan trọng nhất đối với pipeline hiện tại của bạn.
+Sơ đồ vị trí neo, không phải sprite Warrior thực tế.
+Anchor
+Vị trí
+Công dụng
+Root
+Giữa hai chân ở tư thế chuẩn
+Pivot nhân vật
+HeadAnchor
+Tâm sọ, không tính tóc
+Gắn tóc và mũ
+FaceAnchor
+Trung điểm hai mắt hoặc điểm chuẩn mặt
+Gắn mắt, miệng
+NeckAnchor
+Tâm cổ
+Tham chiếu hướng và chuyển động đầu
+RightGrip
+Tâm nắm tay phải
+Kiếm, trượng, pháo, dao
+LeftGrip
+Tâm nắm tay trái
+Khiên, dao phụ, cung
+BackAnchor
+Tâm vùng lưng trên
+Ống tên, balô
+Không nên chỉ lưu tọa độ X, Y
+Mỗi điểm neo nên có thêm thông tin:
+X, Y.
+Góc xoay.
+Scale nếu thực sự cần.
+Sorting order.
+Trạng thái hiển thị.
+Ví dụ dữ liệu cho một frame walk hướng xuống:
+JSON
+{
+  "direction": "Down",
+  "frame": 0,
+  "head": {
+    "x": 96,
+    "y": 142,
+    "rotation": 0
+  },
+  "rightGrip": {
+    "x": 61,
+    "y": 83,
+    "rotation": -30
+  },
+  "leftGrip": {
+    "x": 128,
+    "y": 91,
+    "rotation": 5
+  }
+}
+Đây là tọa độ minh họa trong ô 192×192, không phải tọa độ đã đo từ sprite Warrior.
+Nguyên tắc quan trọng: không dùng việc co giãn tóc theo từng frame để sửa lỗi đầu to nhỏ. Phải chuẩn hóa hình thể đầu ngay trên body sprite trước. Tóc chỉ nên đi theo vị trí và góc xoay của đầu.
+Nếu không, tóc sẽ liên tục phồng lên, nhỏ lại khi nhân vật đi bộ.
+5. Có nên tách mặt, mắt và miệng không?
+Có thể làm, nhưng mình không đề xuất tách toàn bộ khuôn mặt ngay từ đầu.
+Có ba mức triển khai:
+Phương án
+Chất lượng tùy chỉnh
+Độ khó
+A. Mặt vẽ liền đầu trọc
+Thấp
+2/10
+B. Mắt và miệng tách riêng
+Cao
+5/10
+C. Toàn bộ mặt tách riêng
+Rất cao
+9/10
+Mình chọn phương án B làm mục tiêu dài hạn, nhưng triển khai A trước.
+Giữ đường cằm, mũi, tai và da mặt trong thân trọc. Sau này mới bổ sung overlay mắt và miệng.
+Lý do là Warrior khi chơi ở cỡ nhỏ, phần mắt và miệng chỉ chiếm vài pixel hiển thị. Nếu tách quá nhiều layer ngay sẽ làm pipeline phức tạp mà lợi ích thị giác không lớn.
+Sáu biểu cảm nên có
+Biểu cảm
+Khi sử dụng
+Normal
+Idle, walk, tương tác thường
+Happy
+Hoàn thành nhiệm vụ, nhận thưởng
+Determined
+Attack, sử dụng skill
+Hurt
+Bị đánh
+Surprised
+Sự kiện, hội thoại, emote
+Wink
+Chat emote, chụp ảnh
+Thời lượng biểu cảm đề xuất
+Trạng thái
+Thời lượng
+Chớp mắt tự nhiên
+100–160 ms, ngẫu nhiên mỗi 3–6 giây
+Bị đánh
+150–250 ms
+Thi triển skill
+Theo thời lượng skill
+Vui mừng
+1,5–2 giây
+Chat emote
+2–3 giây
+Hội thoại
+Trong thời gian hội thoại
+Ưu tiên hiển thị khi nhiều biểu cảm xảy ra đồng thời:
+Bị đánh > Skill > Attack > Emote > Idle
+Biểu cảm không nhất thiết phải xuất hiện đầy đủ trong cả 8 hướng. Hướng sau không nhìn thấy mặt nên không cần sprite mắt hoặc miệng.
+Về lâu dài, người chơi có thể chọn kiểu mắt, màu mắt hoặc khuôn mặt mặc định ở màn tạo nhân vật. Còn biểu cảm chiến đấu nên do game tự điều khiển.
+6. Đổi màu tóc: palette hay vẽ nhiều màu?
+Chắc chắn nên dùng một bộ tóc trung tính kết hợp shader đổi màu.
+Không cần yêu cầu ChatGPT vẽ cùng một kiểu tóc thành 20 màu khác nhau. Làm như vậy dễ phát sinh sai khác hình dáng và ánh sáng.
+Mô phỏng bảng màu tóc Asteria
+Vàng
+Nâu
+Đen
+Bạc
+Hồng
+Xanh
+Bấm chọn màu để thử đổi palette mà vẫn giữ nguyên hình dáng và các tầng sáng tối.
+Với tóc vẽ tay hiện tại, mình đề xuất shader Palette Ramp gồm 5 tầng màu:
+Tầng
+Công dụng
+0
+Viền tối
+1
+Bóng sâu
+2
+Màu tóc chính
+3
+Mảng sáng
+4
+Highlight
+Tóc gốc nên được chuẩn hóa thành grayscale, giữ nguyên alpha và các tầng sáng tối. Shader ánh xạ độ sáng sang bảng màu tương ứng, có thể nội suy giữa các tầng để giữ chất vẽ tay.
+Không nên dùng SpriteRenderer.color để nhân một màu trực tiếp lên tóc vàng. Ví dụ tóc vàng nhân xanh có thể thành xanh lá đục, highlight cũng bị sai.
+Đề xuất khi ra mắt:
+6 kiểu tóc nam.
+6 kiểu tóc nữ.
+12 bảng màu tóc.
+8 màu mắt.
+Như vậy đã có rất nhiều lựa chọn ngoại hình mà không cần sản xuất hàng trăm bộ animation.
+7. Thứ tự layer trong Unity
+Kiểm tra layer theo hướng Warrior
+Xuống
+Trái
+Phải
+Lên
+Ví dụ sorting order từ sau ra trước
+0
+Tóc sau
+10
+Thân trọc
+20
+Mặt
+30
+Kiếm tay phải
+40
+Khiên tay trái
+50
+Tóc trước
+60
+Mũ
+Đây là cấu hình idle minh họa. Attack và skill có thể cần thay đổi sorting order theo từng frame.
+Trong Unity có thể tổ chức GameObject như sau:
+Plain text
+Player
+├── Shadow
+├── CharacterVisual (SortingGroup)
+│   ├── HairBack
+│   ├── Body
+│   ├── Eyes
+│   ├── Mouth
+│   ├── HairFront
+│   ├── MainWeapon
+│   ├── Offhand
+│   ├── BackAccessory
+│   └── Headgear
+├── Effects
+└── GroundHUD
+    ├── PlayerName
+    └── HPBar
+Mỗi layer sử dụng SpriteRenderer riêng. Một Animation Controller hoặc Sprite Animation Player chung chịu trách nhiệm cập nhật tất cả layer trong cùng một frame.
+Không cho từng layer chạy animation bằng bộ đếm thời gian độc lập, vì sẽ dễ lệch frame giữa thân, tóc và vũ khí.
+SortingGroup giữ các layer của cùng nhân vật đi chung khi sắp xếp với quái vật, cây cối và các nhân vật khác.
+8. Thứ tự sản xuất với ChatGPT
+Mình muốn điều chỉnh lại thứ tự 5 sheet đã đề xuất trước đó để phù hợp hơn với pipeline thực tế. Vì thiết kế Warrior đã được duyệt và thử trong game rất đẹp, không cần lặp lại toàn bộ bước concept.
+Bước
+Nội dung
+Mức ưu tiên
+1
+Warrior Idle Body Master – đầu trọc, không vũ khí, 8 hướng
+Bắt buộc
+2
+Tóc Warrior mặc định 5–8 hướng
+Bắt buộc
+3
+Kiếm và khiên T0 tách riêng
+Bắt buộc
+4
+Ghép thử idle hoàn chỉnh trong Unity
+Bắt buộc
+5
+Đo và khóa các điểm neo
+Bắt buộc
+6
+Thêm kiểu tóc thứ hai để kiểm tra khả năng thay tóc
+Bắt buộc
+7
+Shader đổi màu tóc
+Cao
+8
+Walk thân trọc 64 frame
+Cao
+9
+Combat Identity và attack
+Cao
+10
+Biểu cảm, mắt, miệng
+Sau
+11
+Trang bị T3, T6, T9
+Sau
+Mình không khuyến nghị làm đủ 64 frame walk đầu trọc ngay. Cần chứng minh rằng hệ thống ghép layer hoạt động hoàn hảo với idle trước, nếu không sẽ phải sửa hàng loạt asset.
+9. Những lỗi thường gặp cần tránh
+Lỗi
+Cách phòng tránh
+Đầu to nhỏ giữa các frame
+Khóa kích thước sọ trọc theo từng hướng
+Tóc trượt khỏi đầu
+Neo theo tâm sọ, không theo đỉnh tóc
+Tóc bị thân che
+Tách HairFront và HairBack đúng cách
+Vũ khí đổi tay
+Phân biệt tay theo giải phẫu nhân vật, không theo màn hình
+Vũ khí xuyên qua bàn tay
+Chốt tâm nắm và góc cầm riêng
+Khiên che sai bên
+Sorting order riêng theo hướng
+Mắt nhảy vị trí
+FaceAnchor cố định tương đối với HeadAnchor
+Tóc phồng lên khi đi
+Không tự động scale tóc theo bounding box từng frame
+Nhân vật rung khi đổi hướng
+Dùng cùng Root Pivot và kích thước cell
+Mũ xuyên tóc
+Có HairMask hoặc biến thể tóc khi đội mũ
+Viền hồng sau khi key nền
+Kiểm tra alpha và xử lý màu lem ở mép sprite
+AI vẽ lại sai trang phục
+Luôn cung cấp sprite master của đúng hướng làm tham chiếu
+Mất phần cơ thể sau vũ khí
+Body trọc phải có đầy đủ hình thể, kể cả vùng trước đây bị khiên che
+10. Bước đầu tiên: Warrior V3 Idle Body Master
+Đây là bước mình đề xuất thực hiện ngay tiếp theo.
+Sheet 02A – Warrior Bald Body Idle
+Yêu cầu ngoại hình
+Hoodie đỏ hiện tại.
+Áo trắng hình sao.
+Quần túi hộp tím than.
+Giày sneaker đỏ trắng.
+Đầu trọc hoàn toàn.
+Giữ nguyên mắt, mũi, miệng và tai.
+Không kiếm, không khiên, không mũ.
+Hai bàn tay vẫn ở tư thế nắm vũ khí.
+Ảnh tham khảo bên cạnh chỉ minh họa loại asset thân trọc, không phải thiết kế Warrior chuẩn.
+Đặc biệt: không để hai tay buông tự nhiên như turnaround thông thường. Phải giữ nguyên tư thế tay của idle đang dùng trong game để sau này gắn kiếm, khiên vào đúng vị trí.
+Bố cục sheet đề xuất
+↓ Down
+↘ Down Right
+→ Right
+↗ Up Right
+↑ Up
+↖ Up Left
+← Left
+↙ Down Left
+Sơ đồ bố cục 2×4. Khi vẽ thật, mỗi ô là một hướng nhìn riêng và không có chữ.
+Thông số
+Tiêu chuẩn
+Kích thước sheet AI
+1536 × 1024 px
+Lưới
+2 hàng × 4 cột
+Kích thước cell sau xử lý
+192 × 192 px hoặc theo pipeline hiện tại
+Tỉ lệ
+Giữ đúng Warrior idle đã duyệt
+Sọ
+Đồng nhất kích thước
+Nền
+#FF00FF
+Tóc
+Không
+Mũ
+Không
+Vũ khí
+Không
+Biểu cảm
+Normal
+Bóng chân
+Không
+Tư thế
+Đúng idle chiến đấu hiện tại
+Tuy nhiên, xét kinh nghiệm vẽ các sprite walk vừa rồi, mình khuyến nghị vẽ và duyệt hướng xuống riêng trước, thay vì yêu cầu AI tạo cả 8 hướng ngay lập tức. Một ảnh lớn sẽ cho phép kiểm soát tốt hơn kích thước sọ, khuôn mặt, phần cơ thể bị khiên che và hai nắm tay.
+Sau khi duyệt thân trọc hướng xuống
+Body trọc
+Tóc riêng
+Kiếm + khiên
+Warrior hoàn chỉnh trong Unity
+Cùng ngoại hình với idle đã duyệt nhưng có thể thay đổi từng thành phần.
+11. Tiêu chuẩn nghiệm thu trước khi làm walk
+Idle Production Checklist
+0/8
+Ghép tóc mặc định khớp hoàn toàn với thân trọc.
+Đổi thử kiểu tóc thứ hai mà không cần sửa Body.
+Đổi màu tóc không ảnh hưởng da mặt hoặc trang phục.
+Kiếm và khiên nằm đúng vị trí nắm tay.
+Đổi 8 hướng không đảo tay vũ khí.
+Tóc không nhảy vị trí khi chuyển hướng.
+Đội mũ không xuyên tóc.
+Ngoại hình ghép layer đẹp tương đương sprite gốc.
+12. Chốt phương án cho Asteria
+Hệ thống
+Quyết định đề xuất
+Art Style
+Trickster Urban Adventure – vẽ tay
+Animation
+Frame-by-frame
+Hướng
+8 hướng
+Cơ thể
+Vẽ nguyên khối
+Đầu
+Liền thân, đầu trọc
+Tóc
+Layer trước/sau
+Màu tóc
+Palette Ramp Shader
+Vũ khí
+Layer độc lập
+Khiên
+Layer độc lập
+Mắt, miệng
+Tách ở giai đoạn sau
+Trang bị
+Thay body sprite tương ứng, dùng chung tóc
+Mũ
+Layer độc lập
+Thanh máu và tên
+Dưới chân
+Nhân vật master
+Warrior hoodie đỏ
+Bước tiếp theo chỉ cần vẽ một ảnh: Warrior V3 – Idle Down Bald Body Master.
+Sử dụng chính idle hướng xuống đã duyệt làm mẫu. Giữ nguyên kích thước đầu bên dưới tóc, khuôn mặt, hình thể, quần áo, giày và tư thế hai nắm tay; bỏ hoàn toàn tóc, kiếm và khiên, đồng thời vẽ đầy đủ những phần cơ thể trước đây bị chúng che khuất.
+Sau khi duyệt ảnh này, chúng ta mới tách tóc mặc định, kiếm và khiên để ghép lại. Nếu ghép thành công và đẹp ngang bản sprite nguyên khối trong game, lúc đó mới triển khai bảy hướng còn lại và animation walk.
+Cách này sẽ giảm đáng kể nguy cơ phải làm lại toàn bộ hệ thống nhân vật sau này.

@@ -1,0 +1,73 @@
+
+1. Điểm tổng thể: 9,3/10 — ĐẠT
+So với Warrior lineup (9,5/10), bản trong game hiện tại đã gần như ngang về vẻ đẹp. Tóc, khuôn mặt, trang phục, vũ khí, màu sắc và độ sắc nét đều được giữ rất tốt.
+Hai hướng chéo sau lưng vừa sửa đã đồng nhất hơn rõ rệt với hướng quay lưng hoàn toàn.
+2. Chấm điểm từng hướng
+Hướng
+Điểm
+Nhận xét
+↓ Xuống
+9,5
+Khuôn mặt đẹp, ánh mắt có cá tính, trang phục sắc nét.
+↘ Chéo xuống-phải
+9,2
+Đúng tay, khiên nằm sau thân, khuôn mặt hơi hiền.
+→ Phải
+9,2
+Tóc đẹp, kiếm đúng tay, không sai vị trí băng dán.
+↗ Chéo lên-phải
+9,2
+Đã sửa đúng ngôi sao vàng, mũ áo và thắt lưng. Hơi lộ mắt nhiều.
+↑ Lên
+9,3
+Thiết kế mặt sau đẹp, cân đối, đúng tay cầm vũ khí.
+↖ Chéo lên-trái
+9,2
+Trang phục đã đồng nhất, băng dán đúng má trái. Hơi lộ mặt nhiều.
+← Trái
+9,3
+Khiên và kiếm đúng vị trí, hình dáng đẹp.
+↙ Chéo xuống-trái
+9,4
+Gần với vẻ đẹp của lineup nhất.
+Trung bình
+9,29
+ĐẠT 8/8 hướng.
+3. Kiểm tra các lỗi còn lại
+Hạng mục
+Kết quả
+Kích thước đầu giữa 8 hướng
+Đạt
+Chiều cao nhân vật
+Đạt
+Kiếm luôn ở tay phải
+Đạt
+Khiên luôn ở tay trái
+Đạt
+Băng dán đúng má trái
+Đạt
+Ngôi sao vàng sau lưng
+Đạt
+Hình dáng và viền trắng mũ áo
+Đạt
+Màu sắc và độ tương phản
+Đạt
+Độ sắc nét
+Đạt
+Đồng nhất phong cách vẽ
+Đạt
+Chỉ còn một số khác biệt nhỏ:
+Hai hướng chéo lên hơi lộ mắt và khuôn mặt nhiều hơn mức lý tưởng của góc nhìn từ sau.
+Một số khóa thắt lưng, túi quần và lọn tóc chưa giống nhau tuyệt đối.
+Biểu cảm hướng xuống sắc sảo hơn hai hướng chéo xuống.
+Các khác biệt này đều ở mức chấp nhận được. Kích thước được đánh giá bằng mắt trên ảnh chụp, chưa đo chính xác từng điểm ảnh.
+Không có lỗi nào nghiêm trọng đến mức phải vẽ lại.
+4. Kết luận
+Warrior lineup: 9,5/10
+Warrior ghép rời cũ: 7,8/10
+Warrior nguyên con V1: 9,1/10 (trung bình 8 hướng)
+Warrior nguyên con V2: 9,3/10
+ĐẠT — DUYỆT CHÍNH THỨC BỘ IDLE 8 HƯỚNG.
+Tôi đề xuất khóa thiết kế Warrior này, không tiếp tục sửa hình đứng yên nữa.
+Bước tiếp theo là thử vẽ bộ đi bộ 8 khung hình hướng xuống. Cần đặc biệt kiểm tra khả năng giữ nguyên khuôn mặt, kiểu tóc, kích thước đầu, chi tiết trang phục và vũ khí giữa các khung hình.
+Nếu bộ đi bộ cũng đạt từ 9/10 trở lên, phương án vẽ nguyên con sẽ có cơ sở vững chắc để áp dụng cho năm class còn lại của zenoniaClone.

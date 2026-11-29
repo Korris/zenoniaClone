@@ -166,3 +166,14 @@ Bản 3D cũ 27,7 -> High 36-44, Medium 67-80, Low 97-111 (tương đối đúng
 - **Giới hạn FPS (FPS cap)** trong Settings (30 / 60 / không giới hạn) để máy yếu / điện thoại đỡ nóng; hiện PC dùng vsync, mobile 60.
 - Impostor: khung lớn hơn / 2 góc ngẩng để nét hơn; nén atlas (DXT) cho mobile.
 - Benchmark 40 người thật trên map 3D (bot `ZenoniaSwarm` cần SDK net10) và đo trên điện thoại.
+
+## 27/11 Máy không card rời (Ryzen 7 7700 iGPU, màn 3440x1440) — người dùng: "game hơi nặng, máy ko có vga mà vẫn chơi được"
+- Đo làng V6 2D (`--fps-log`, High): 1280x720 ~215, 1920x1080 ~210, 2560x1080 ~120, 2560x1440 ~60-78, **3440x1440 ~57** (dưới mốc vsync 60 => giật). CPU ~0,1 nhân: nghẽn thuần ở tô pixel của iGPU. Low ~83, Low + `--shadows off` ~106.
+- Lỗi tìm ra: Resolution 70 % CHẬM hơn 100 % (37 vs 57): camera blit dùng `OnRenderImage` nên Unity cấp thêm 1 frame cỡ màn hình rồi chép => mất hết lợi.
+- Đã sửa (chưa commit, exe `C:/temp/player-fps-v1/Zenonia.exe`, build từ `D:/temp/zu-copy`):
+  1. `GraphicsQuality`: MSAA chỉ bật ở High khi chạy `--map3d`; map 2D không bao giờ trả tiền MSAA.
+  2. `RenderScale`: Dynamic resolution mặc định BẬT cả PC (key `zenonia.gfx.dynamicRes.v3`, reset 1 lần); chỉ hạ khi < 55 FPS nên card rời vẫn 100 %.
+  3. `GroundShadowComposite.shader`: `clip` chỗ không có bóng (quad nhân màu phủ cả map không còn blend ở đó).
+  4. `RenderScaleCamera`: upscale bằng CommandBuffer `AfterEverything` trên camera blit (bỏ `RenderScaleBlit.cs`).
+- Đo A/B 3440x1440 High (cũ v6d / mới): native ~32-71 / ~44-89, render scale 70 % ~37-39 / ~52-58. Số rất nhiễu: lúc đo Chrome (YouTube / ChatGPT của agent) ăn ~44 % iGPU, dwm ~44 %. CẦN đo lại khi máy rảnh.
+- Lưu ý người chơi máy iGPU: tắt tab YouTube / video khi chơi (Chrome dùng chung iGPU).

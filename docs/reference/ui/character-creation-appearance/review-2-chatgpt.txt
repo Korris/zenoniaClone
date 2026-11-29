@@ -1,0 +1,238 @@
+liệt kê lỗi còn lại.
+ChatGPT said:
+
+Bản V2 đã cải thiện đáng kể so với V1, đặc biệt là màn Name & Create và cách hiển thị màu mắt. Tuy nhiên, khi soi kỹ thumbnail của Warrior và Wizard, mình thấy vẫn còn một số lỗi render cần xử lý trước khi chốt.
+
+1. Chấm điểm lại
+
+Customize Character – Warrior
+
+8.6 →
+9.0/10
+
+Name & Create
+
+9.3 →
+9.6/10
+
+Customize Character – Wizard
+
+7.8 →
+8.0/10
+
+Điểm tổng thể V2
+
+8.9/10
+2. Customize Character – Warrior (9.0/10)
+
+Thành phần
+
+	
+
+Điểm V2
+
+
+
+
+Bố cục
+
+	
+
+9.4
+
+
+
+
+Nhân vật preview
+
+	
+
+9.6
+
+
+
+
+Hair Style
+
+	
+
+8.3
+
+
+
+
+Hair Color
+
+	
+
+9.0
+
+
+
+
+Face Style
+
+	
+
+8.7
+
+
+
+
+Eye Color
+
+	
+
+8.8
+
+
+
+
+Tiêu đề và thanh bước
+
+	
+
+9.5
+
+
+
+
+Nút điều hướng
+
+	
+
+9.5
+
+P1 — Thumbnail kiểu tóc vẫn chưa hoàn toàn nằm gọn
+
+Ở thẻ Spiky Tousled, phần tóc bên trái vẫn bị cắt bởi mép thẻ, đỉnh tóc gần sát viền trên. Trong khi Side Swept có khoảng trống rộng hơn.
+
+Thu nhỏ thumbnail Spiky Tousled thêm khoảng 10%.
+
+Dùng cùng tỷ lệ sọ cho cả hai kiểu tóc.
+
+Padding tối thiểu 6 px ở cả bốn cạnh vùng hình.
+
+Tách vùng tên 18–20 px bên dưới.
+
+P2 — Hoàn tất lọc khuôn mặt theo giới tính
+
+Khi gắn xong dữ liệu gender, Warrior chỉ còn 7 khuôn mặt. Mình đề xuất giữ lưới 4 cột, nhưng tận dụng không gian dư để tăng kích thước thumbnail.
+
+Thuộc tính
+
+	
+
+Đề xuất
+
+
+
+
+Thẻ khuôn mặt
+
+	
+
+84 × 92 px
+
+
+
+
+Vùng hình đầu
+
+	
+
+64 × 68 px
+
+
+
+
+Padding
+
+	
+
+6 px
+
+
+
+
+Gap
+
+	
+
+8–10 px
+
+
+
+
+Cỡ chữ
+
+	
+
+13 px
+
+
+
+
+Thẻ màu mắt
+
+	
+
+84 × 58 px
+
+Hiện tại một số đầu trọc vẫn sát mép trên của thẻ. Khi giảm còn 7 mặt, vấn đề này sẽ dễ xử lý hơn.
+
+P3 — Màu mắt tốt hơn nhưng còn viền ảnh cắt
+
+Việc chuyển sang một mắt là đúng. Tuy nhiên, mắt hiện vẫn nằm trên một mảnh da hình chữ nhật nhỏ, có cạnh cắt khá rõ.
+
+Nên loại bỏ phần da thừa, chỉ giữ mắt, tròng mắt và viền mí. Thu nhỏ hình mắt khoảng 5–10% để có khoảng thở.
+
+P4 — Chữ tên màu còn nhỏ
+
+Tên màu như Twilight Lavender, Amethyst Purple và Chestnut Brown hơi khó đọc ở kích thước điện thoại.
+
+Nên thống nhất cỡ chữ tối thiểu 12 px, cho phép xuống hai dòng và giữ chiều cao vùng chữ cố định. Hình tóc không được lấn vào vùng này.
+
+Các phần còn lại như tiêu đề, thanh bước, kích thước nhân vật, bệ đá và ba nút dưới đã đạt, không cần chỉnh thêm.
+
+3. Name & Create (9.6/10)
+ĐẠT – Có thể chốt
+
+Màn này hiện rất sát mockup master. Nhân vật quay chính diện giúp thấy rõ ngoại hình vừa chọn. Ô nhập tên, xúc xắc, luật đặt tên và hai nút dưới đều cân đối.
+
+Khoảng trống dành cho thông báo lỗi hợp lý, không cần lấp thêm chi tiết trang trí.
+
+Chỉ cần kiểm tra chức năng khi chạy thật: tên trùng, tên sai định dạng, kiểm tra tên với server, bàn phím điện thoại và trạng thái vô hiệu hóa nút Create.
+
+Không còn lỗi hình ảnh đáng kể. Không cần chỉnh layout hay vẽ lại asset.
+
+4. Customize Character – Wizard (8.0/10)
+
+Đây là màn còn nhiều vấn đề nhất. Có ba lỗi cụ thể nhìn thấy trong ảnh mới.
+
+P1 — Thumbnail Hair Style bị lệch xuống dưới nghiêm trọng
+
+Ba thẻ có khoảng trống rất lớn phía trên, trong khi nửa dưới khuôn mặt bị cắt. Đây có vẻ là vấn đề offset hoặc pivot của thumbnail, không phải kích thước thẻ.
+
+Cần căn theo HeadAnchor và tâm vùng hình của thẻ, không căn theo pivot chân của sprite nhân vật.
+
+P1 — Thumbnail Hair Color quá nhỏ
+
+Hình tóc Wizard chỉ chiếm khoảng 35–45 px chiều rộng, trong khi Warrior sử dụng gần hết vùng hình. Nên tăng khoảng 25–30%, căn giữa theo cùng quy chuẩn với Warrior và hiển thị đầy đủ silhouette tóc.
+
+P1 — Panel bên phải vẫn giống tính năng chưa hoàn thiện
+
+Hai dòng thông báo nằm sát phía trên, còn phần lớn panel hoàn toàn trống. Đây là lý do chính mình trừ điểm trạng thái Wizard.
+
+Mình muốn panel Wizard trông như thế này
+ChatGPT can make mistakes. Check important info.
+Latest response
+
+
+
+
+Medium
+[phần cuối review 2, chép tóm tắt từ trang vì DOM ảo]
+4. Wizard 8.0: P1 thumbnail Hair Style lệch xuống (căn theo HeadAnchor, không theo chân); P1 thumbnail Hair Color nhỏ (+25-30%); P1 panel phải trống trông như chưa làm xong -> "Classic Appearance": khay 386x274, chân dung 176x164 render từ game, tiêu đề 20-21, mô tả 13-14 "This class uses its original face and eye color.", thẻ màu mắt cố định 158x54 "Fixed for this class", padding 24-26; KHÔNG dùng câu "New faces ... will appear here".
+5. Checklist V3: Wizard pivot hair style; Wizard hair color to hơn; Classic Appearance; gắn gender 12 mặt; clipping Spiky Tousled; padding đầu trọc; bỏ mép da quanh mắt; chữ tên màu >= 12 px.
+6. Không cần vẽ lại asset. Mục tiêu V3: Warrior 9.5, Wizard 9.4; Name & Create 9.6 ĐẠT (chốt).

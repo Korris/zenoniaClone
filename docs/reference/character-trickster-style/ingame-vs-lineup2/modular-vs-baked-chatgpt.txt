@@ -1,0 +1,1986 @@
+Chat ChatGPT (tai khoan Tay): https://chatgpt.com/c/6b0bed15-8188-83ec-90b2-10b03cca773d
+Ngay 29/11/2026. Cau hoi: so sanh concept lineup-2 voi ban trong game; ve nguyen con hay ghep roi toc + mat.
+
+===== TRA LOI TIENG VIET =====
+
+1. Tại sao nhân vật trong game xấu hơn bản thiết kế ban đầu?
+
+Sự chênh lệch khá lớn. Hàng trên nhìn giống một dàn nhân vật RPG được thiết kế chuyên nghiệp, mỗi nhân vật có cá tính riêng. Hàng dưới nhìn giống sáu nhân vật được tạo từ cùng một khuôn mẫu, sau đó mặc trang phục khác nhau.
+
+Tuy nhiên, tôi không cho rằng việc ghép tóc và khuôn mặt rời là nguyên nhân lớn nhất. Nếu gộp các hình ảnh hiện tại thành một hình nguyên con thì nhân vật cũng không tự nhiên đẹp hơn.
+
+Xếp hạng nguyên nhân từ lớn nhất đến nhỏ nhất
+
+Hạng
+
+Nguyên nhân
+
+Mức ảnh hưởng
+
+1
+
+Tư thế, góc nhìn và hình dáng nhân vật
+
+Rất lớn
+
+2
+
+Thiết kế bị đơn giản hóa quá nhiều
+
+Rất lớn
+
+3
+
+Khuôn mặt thiếu cá tính
+
+Rất lớn
+
+4
+
+Kiểu tóc và cách ghép tóc
+
+Lớn
+
+5
+
+Thiết kế và cách cầm vũ khí
+
+Lớn
+
+6
+
+Đánh bóng, màu sắc, độ tương phản
+
+Lớn
+
+7
+
+Tỉ lệ cơ thể
+
+Khá lớn
+
+8
+
+Độ sắc nét và phong cách vẽ
+
+Trung bình
+
+9
+
+Bối cảnh và giao diện trong game
+
+Nhỏ
+
+1.1. Tư thế nhân vật quá cứng
+
+Đây là nguyên nhân lớn nhất.
+
+Bản thiết kế ban đầu:
+
+Đầu và thân hơi xoay.
+
+Hai vai, hai tay không hoàn toàn đối xứng.
+
+Dáng đứng có trọng tâm tự nhiên.
+
+Vũ khí được cầm theo tư thế đẹp.
+
+Tóc và trang phục có cảm giác chuyển động.
+
+Nhìn vào dáng đứng cũng nhận ra nghề nghiệp.
+
+Bản trong game:
+
+Hai chân đứng gần như giống nhau.
+
+Hai tay buông xuống.
+
+Thân người thẳng.
+
+Sáu class có tư thế gần như giống hệt nhau.
+
+Nhân vật thiếu sức sống.
+
+Mechanic là ví dụ rõ nhất. Bản thiết kế nhìn giống một kỹ sư chiến đấu năng động, mang một khẩu pháo mạnh mẽ. Bản trong game nhìn giống một cậu bé đang xách dụng cụ cơ khí.
+
+Tất nhiên, so sánh hình đứng chéo 3/4 với hình đứng chính diện không hoàn toàn công bằng. Nhưng ngay cả khi đứng chính diện, nhân vật vẫn có thể được vẽ đẹp và có cá tính hơn hiện tại.
+
+1.2. Thiết kế bị đơn giản hóa quá nhiều
+
+Trong quá trình đưa nhân vật vào game, rất nhiều chi tiết tạo nên vẻ đẹp ban đầu đã bị loại bỏ.
+
+Class
+
+Những chi tiết bị mất hoặc giảm chất lượng
+
+Warrior
+
+Miếng băng trên má, kiểu áo khoác năng động, kiếm đẹp, khiên có chiều sâu, chi tiết kim loại
+
+Wizard
+
+Nơ tóc, kẹp tóc ngôi sao, trượng cầu kỳ, các lớp trang phục
+
+Assassin
+
+Đuôi ngựa lớn, nơ tóc, vải dài ở hông, trang phục bất đối xứng
+
+Mechanic
+
+Kính cơ khí, khẩu pháo lớn, ba lô máy móc, dụng cụ, quần nhiều chi tiết
+
+Cleric
+
+Hoa cài tóc, túi cứu thương, trượng đẹp, trang phục trắng xanh nhiều lớp
+
+Archer
+
+Khăn choàng dài có họa tiết, cung đẹp, trang phục thợ săn nhiều chi tiết
+
+Đây không chỉ là những món đồ trang trí. Chúng giúp nhân vật thể hiện nghề nghiệp, tính cách và sự khác biệt.
+
+Bản trong game vẫn giữ được màu sắc và trang phục cơ bản của từng class, nhưng đã mất nhiều yếu tố tạo nên sức hấp dẫn.
+
+Việc không cho nhân vật đội mũ mặc định là hợp lý. Tuy nhiên, không đội mũ không có nghĩa là phải bỏ nơ tóc, hoa cài tóc, kẹp tóc hoặc kính cơ khí.
+
+1.3. Khuôn mặt quá giống nhau
+
+Bản thiết kế ban đầu có mắt nhỏ hơn, sắc sảo hơn, lông mày có biểu cảm và khuôn mặt có cá tính rõ hơn.
+
+Bản trong game có mắt to, tròn và biểu cảm khá trung tính.
+
+Ba nhân vật nam nhìn giống anh em sinh ba, chỉ khác màu tóc và trang phục. Ba nhân vật nữ cũng gặp vấn đề tương tự.
+
+Đáng lẽ mỗi class nên có biểu cảm riêng:
+
+Class
+
+Tính cách nên thể hiện qua khuôn mặt
+
+Warrior
+
+Tự tin, thích phiêu lưu
+
+Wizard
+
+Tò mò, thông minh, hoạt bát
+
+Assassin
+
+Tinh nghịch, sắc sảo
+
+Mechanic
+
+Năng động, thông minh
+
+Cleric
+
+Dịu dàng, thân thiện
+
+Archer
+
+Bình tĩnh, quyết đoán
+
+Thay đổi màu mắt không đủ để tạo ra những tính cách khác nhau.
+
+Bản thiết kế giống sáu con người khác nhau. Bản trong game giống sáu biến thể của một khuôn mặt chung.
+
+Đây là vấn đề thiết kế khuôn mặt, không phải giới hạn bắt buộc của hệ thống ghép rời.
+
+1.4. Tóc thiếu vẻ đẹp của bản thiết kế
+
+Tóc trong bản thiết kế có từng lọn rõ ràng, hướng chuyển động đẹp, vùng sáng tối mạnh và hình dáng đặc trưng.
+
+Tóc trong game có những vấn đề sau:
+
+Các mảng tóc lớn và tròn hơn.
+
+Độ đậm nhạt ít hơn.
+
+Các lọn tóc thiếu sắc nét.
+
+Tóc mái chưa kết hợp tốt với mắt và khuôn mặt.
+
+Kiểu tóc chưa thể hiện được tính cách của từng class.
+
+Wizard và Assassin bị ảnh hưởng nhiều nhất.
+
+Hệ thống nhuộm tóc bằng bảng màu 5 cấp độ sáng tối không có gì sai. Vấn đề nằm ở chất lượng hình tóc gốc.
+
+Công nghệ đổi màu không thể tạo thêm những chi tiết đẹp vốn không tồn tại trong hình vẽ.
+
+1.5. Vũ khí nhìn giống đồ gắn thêm
+
+Trong bản thiết kế, vũ khí là một phần quan trọng tạo nên vẻ đẹp của nhân vật.
+
+Trong game, vũ khí có cảm giác được gắn vào bàn tay sau khi nhân vật đã được vẽ xong.
+
+Class
+
+Vấn đề
+
+Warrior
+
+Tương đối tốt, kiếm và khiên vẫn dễ nhận biết
+
+Wizard
+
+Trượng bị tóc và thân người che quá nhiều
+
+Assassin
+
+Hai dao nhỏ, thiếu vẻ nguy hiểm
+
+Mechanic
+
+Pháo nhỏ, chúc xuống đất, mất cảm giác mạnh mẽ
+
+Cleric
+
+Trượng bị tóc che, mất vẻ đẹp của đầu trượng
+
+Archer
+
+Cung chưa đủ nổi bật
+
+Không cần bỏ hệ thống vũ khí rời. Nhưng ngay từ lúc vẽ thân người, tư thế vai, khuỷu tay và bàn tay phải được thiết kế phù hợp với loại vũ khí mà class đó sử dụng.
+
+1.6. Màu sắc, ánh sáng và chất liệu
+
+Bản thiết kế ban đầu có phong cách gần với tranh pixel chi tiết cao:
+
+Viền đậm và sắc nét.
+
+Vùng sáng nổi bật.
+
+Vùng tối sâu hơn.
+
+Kim loại nhìn ra kim loại.
+
+Da thuộc nhìn ra da thuộc.
+
+Trang phục có nhiều lớp và chiều sâu.
+
+Bản trong game có phong cách vẽ mềm hơn:
+
+Màu chuyển nhẹ.
+
+Nhiều mảng màu lớn.
+
+Ít chi tiết sáng tối.
+
+Chất liệu trang phục chưa khác biệt rõ.
+
+Vũ khí thiếu cảm giác bóng và cứng của kim loại.
+
+Tôi không cho rằng toàn bộ vấn đề nằm ở bộ lọc hình ảnh của Unity. Một phần độ mềm đã tồn tại ngay trong hình vẽ.
+
+Bản thiết kế cũng chưa chắc là pixel art thực sự. Nó có phong cách hoàn thiện giống pixel art, với các chi tiết nhỏ và sắc nét.
+
+1.7. Tỉ lệ nhân vật
+
+Bản thiết kế có cảm giác nhỏ gọn, đáng yêu, năng động, giống những mô hình nhân vật chibi sưu tầm.
+
+Bản trong game có cảm giác:
+
+Cơ thể hơi dài và thẳng.
+
+Khuôn mặt lộ ra nhiều hơn.
+
+Mắt trông to hơn.
+
+Tư thế ít biến hóa.
+
+Nhân vật thiếu cảm giác nhỏ gọn, chắc chắn.
+
+Không nhất thiết phải thay đổi toàn bộ tỉ lệ đầu đang sử dụng. Nhưng cần xem lại tỉ lệ tổng thể khi nhân vật đã có tóc, trang phục và vũ khí đầy đủ.
+
+1.8. Độ nét, bối cảnh và giao diện
+
+Bản thiết kế được đặt trên nền trơn, dễ quan sát.
+
+Bản trong game có nền bị làm mờ, vòng tròn dưới chân, chữ tên bản đồ đè lên tóc và các thành phần giao diện khác.
+
+Những yếu tố này khiến nhân vật trông kém đẹp hơn. Tuy nhiên, kể cả khi bỏ toàn bộ giao diện và bối cảnh, sự chênh lệch về chất lượng hình vẽ vẫn còn rất lớn.
+
+2. Giả thuyết «Chỉ vẽ nguyên con mới đẹp» có đúng không?
+
+Đúng một phần với cách sản xuất hình ảnh hiện tại của zenoniaClone. Nhưng xét về mặt kỹ thuật, giả thuyết này không hoàn toàn đúng.
+
+Một nhân vật vẽ nguyên con và một nhân vật được ghép từ nhiều lớp có thể đẹp giống nhau đến từng điểm ảnh.
+
+Unity không tự làm nhân vật xấu đi chỉ vì nhân vật được cấu tạo từ nhiều hình ảnh.
+
+Vấn đề quan trọng là cách tạo ra những hình ảnh đó.
+
+Cách đang làm hiện tại
+
+Vẽ thân người và đầu trọc.
+
+Vẽ khuôn mặt riêng.
+
+Vẽ tóc riêng.
+
+Vẽ vũ khí riêng.
+
+Ghép tất cả lại.
+
+Kiểm tra xem nhân vật có đẹp không.
+
+Liên tục sửa từng bộ phận.
+
+Mỗi bộ phận có thể đẹp khi nhìn riêng. Nhưng khi ghép lại, chúng không chắc sẽ tạo thành một nhân vật đẹp.
+
+Cách tôi đề xuất
+
+Vẽ một nhân vật hoàn chỉnh thật đẹp.
+
+Duyệt hình dáng, khuôn mặt, tóc, trang phục và tư thế.
+
+Tách những bộ phận thực sự cần thay đổi.
+
+Ghép lại trong Unity.
+
+So sánh với hình nguyên con ban đầu.
+
+Cách hiện tại
+
+Cách đề xuất
+
+Vẽ từng phần trước
+
+Vẽ nguyên con trước
+
+Ghép lại rồi mới đánh giá
+
+Đánh giá vẻ đẹp trước khi tách
+
+Các bộ phận phải tự thích nghi với nhau
+
+Các bộ phận đã được thiết kế đồng bộ
+
+Dễ mất cá tính nhân vật
+
+Giữ được cá tính nhân vật
+
+Sửa nhiều lần sau khi ghép
+
+Giảm số lần sửa sau khi ghép
+
+Thứ tự thực hiện là điểm khác biệt quan trọng nhất.
+
+Khi vẽ nguyên con, tôi có thể phối hợp tóc mái với mắt, khuôn mặt với biểu cảm, trang phục với màu tóc, tư thế với vũ khí.
+
+Khi vẽ từng bộ phận trong nhiều lần tạo ảnh AI khác nhau, việc giữ tất cả đồng nhất khó hơn rất nhiều.
+
+Một họa sĩ truyền thống có thể mở cùng một file Photoshop và sửa từng lớp trực tiếp. Còn khi sử dụng AI, mỗi lần tạo ảnh mới đều có nguy cơ thay đổi kích thước, nét vẽ, ánh sáng và chi tiết.
+
+Đây là lý do giả thuyết của bạn có phần đúng đối với quy trình sản xuất hiện tại.
+
+3. Các game 2D online nổi tiếng làm thế nào?
+3.1. Trickster Online
+
+Trickster Online là game gần nhất với hướng thiết kế mà zenoniaClone đang muốn đạt tới.
+
+Đặc điểm:
+
+Mỗi nhân vật có ngoại hình đặc trưng.
+
+Mỗi nhân vật có khuôn mặt và tính cách rõ ràng.
+
+Kiểu tóc gắn liền với thiết kế nhân vật.
+
+Ngoại hình thay đổi theo cấp nghề nghiệp.
+
+Có thể nhuộm màu tóc và sử dụng các lựa chọn ngoại hình khác.
+
+Không tập trung vào việc cho người chơi tự ghép mọi bộ phận khuôn mặt.
+
+Theo tài liệu kỹ thuật từ cộng đồng, Trickster sử dụng hình ảnh nhân vật có sẵn kết hợp với hệ thống thay đổi bảng màu.
+
+Điều này giúp giữ được vẻ đẹp và cá tính ban đầu của nhân vật.
+
+Trickster ưu tiên thiết kế nhân vật hoàn chỉnh hơn là khả năng tùy chỉnh không giới hạn.
+
+3.2. Ragnarok Online
+
+Ragnarok Online sử dụng hệ thống ghép nhiều lớp, nhưng các bộ phận được chia theo nhóm lớn hơn.
+
+Ví dụ:
+
+Thân người và trang phục nghề nghiệp.
+
+Đầu nhân vật.
+
+Mũ.
+
+Vũ khí.
+
+Khiên.
+
+Các trang bị khác.
+
+Phần đầu thường là một bộ hình đã được vẽ đồng bộ, bao gồm tóc và khuôn mặt.
+
+Game không nhất thiết phải vẽ riêng từng con mắt, từng lông mày, từng cái miệng rồi ghép lại như zenoniaClone hiện tại.
+
+Các bộ phận được gắn vào vị trí tương ứng trong từng khung hình chuyển động.
+
+Ưu điểm của Ragnarok là vẫn cho phép tùy chỉnh nhân vật mà không cần chia nhân vật thành quá nhiều phần nhỏ.
+
+3.3. MapleStory
+
+MapleStory là ví dụ chứng minh hệ thống ghép nhiều bộ phận vẫn có thể tạo ra nhân vật đẹp.
+
+Game cho phép thay đổi:
+
+Tóc.
+
+Khuôn mặt.
+
+Trang phục.
+
+Mũ.
+
+Vũ khí.
+
+Phụ kiện.
+
+Nhiều chi tiết ngoại hình khác.
+
+Tuy nhiên, MapleStory có những lợi thế mà zenoniaClone không có:
+
+Nhân vật chủ yếu được nhìn ngang, không phải 8 hướng.
+
+Tỉ lệ nhân vật được chuẩn hóa rất chặt chẽ.
+
+Phong cách hình ảnh được thiết kế ngay từ đầu để phục vụ việc ghép rời.
+
+Có đội ngũ và công cụ sản xuất hình ảnh lớn.
+
+Có quy tắc rất chi tiết về cách vẽ, gắn và che khuất các bộ phận.
+
+MapleStory đẹp không phải vì cứ ghép nhiều lớp là đẹp. Nó đẹp vì toàn bộ phong cách hình ảnh được xây dựng phù hợp với hệ thống đó.
+
+So sánh ba game
+
+Tiêu chí
+
+Trickster
+
+Ragnarok
+
+MapleStory
+
+Cá tính riêng của nhân vật
+
+Rất cao
+
+Cao
+
+Tùy ngoại hình
+
+Tự chọn khuôn mặt
+
+Hạn chế
+
+Hạn chế
+
+Rất nhiều
+
+Tùy chỉnh tóc
+
+Chủ yếu đổi màu trong thiết kế cổ điển
+
+Đổi kiểu và màu
+
+Rất nhiều
+
+Các bộ phận được vẽ liền nhau
+
+Nhiều
+
+Trung bình
+
+Ít hơn
+
+Gần với bản thiết kế zenoniaClone
+
+Rất gần
+
+Khá gần
+
+Ít gần hơn
+
+Lưu ý: thông tin kỹ thuật về Trickster và Ragnarok một phần dựa trên tài liệu phân tích của cộng đồng. Tôi không có quyền truy cập quy trình sản xuất nội bộ của các hãng game này.
+
+zenoniaClone đang muốn có vẻ đẹp của Trickster, nhưng lại sử dụng cách tùy chỉnh nhân vật gần với MapleStory.
+
+Hai mục tiêu này không mâu thuẫn hoàn toàn, nhưng rất khó thực hiện đồng thời với nguồn lực sản xuất hình ảnh hiện tại.
+
+4. So sánh ba phương án cho zenoniaClone
+
+Đây là thời điểm rất phù hợp để thay đổi quy trình. Vì sáu class mới chỉ có hình đứng yên 8 hướng, chưa vẽ chuyển động đi bộ và tấn công.
+
+Nếu đã vẽ xong toàn bộ chuyển động thì chi phí thay đổi sẽ lớn hơn rất nhiều.
+
+Phương án A — Vẽ nguyên con
+
+Vẽ toàn bộ thân, đầu, tóc, mặt, trang phục và phụ kiện trong cùng một hình. Những trang bị cần thay đổi như vũ khí vẫn có thể để rời.
+
+Tiêu chí
+
+Điểm
+
+Khả năng đạt chất lượng hình ảnh cao
+
+9,7/10
+
+Hiệu quả sản xuất hình ảnh
+
+8,5/10
+
+Khả năng tùy chỉnh nhân vật
+
+3,5/10
+
+Ưu điểm:
+
+Dễ đạt vẻ đẹp giống bản thiết kế nhất.
+
+Mỗi class có cá tính riêng.
+
+Dễ vẽ tư thế đẹp.
+
+Tóc và trang phục có thể chuyển động tự nhiên.
+
+Ánh sáng, màu sắc và chi tiết đồng bộ.
+
+AI dễ tạo ra một nhân vật hoàn chỉnh đẹp hơn việc tạo nhiều bộ phận riêng rồi ghép lại.
+
+Nhược điểm:
+
+Muốn thêm kiểu tóc có thể phải vẽ lại toàn bộ chuyển động.
+
+Muốn thêm khuôn mặt có thể phải tạo thêm một bộ nhân vật.
+
+AI vẫn có nguy cơ vẽ sai tóc, mặt hoặc trang phục giữa các khung hình chuyển động.
+
+Người chơi cùng class dễ nhìn giống nhau.
+
+Người chơi mất gì?
+
+Mất phần lớn khả năng tự chọn kiểu tóc và khuôn mặt. Vẫn có thể cho đổi màu tóc, màu mắt, trang phục và vũ khí nếu thiết kế hệ thống phù hợp.
+
+Đánh giá: Rất tốt cho game nhập vai chơi đơn. Cũng phù hợp với game online kiểu Trickster, nhưng hạn chế khả năng tùy chỉnh nhân vật.
+
+Phương án B — Tiếp tục cải thiện hệ thống ghép rời hiện tại
+
+Giữ nguyên cách chia thân người, tóc trước, tóc sau, mắt, lông mày, miệng và vũ khí.
+
+Tiêu chí
+
+Điểm
+
+Khả năng đạt chất lượng hình ảnh cao
+
+8,8/10
+
+Hiệu quả sản xuất hình ảnh
+
+6,5/10
+
+Khả năng tùy chỉnh nhân vật
+
+10/10
+
+Ưu điểm:
+
+Người chơi được tùy chỉnh rất nhiều.
+
+Thêm kiểu tóc không cần vẽ lại thân người.
+
+Thêm khuôn mặt không cần vẽ lại trang phục.
+
+Có thể tái sử dụng hình ảnh giữa các class.
+
+Thuận lợi khi muốn bán các vật phẩm ngoại hình sau này.
+
+Dễ giữ khuôn mặt không thay đổi giữa các khung hình chuyển động.
+
+Nhược điểm:
+
+Tóc phải phù hợp với mọi khuôn mặt.
+
+Tóc phải phù hợp với mọi trang phục.
+
+Phải xử lý việc tóc che mắt, che tai, che vai và che vũ khí.
+
+Phải căn chỉnh từng bộ phận cho 8 hướng.
+
+Khi chuyển động, phải xử lý vị trí và thứ tự trước sau của từng lớp hình.
+
+Mất nhiều thời gian kiểm tra và sửa lỗi sau khi ghép.
+
+Quá trình phát triển vừa qua đã cho thấy vấn đề này. Bạn đã sửa rất nhiều lần về mắt, tóc, kích thước đầu, vị trí khuôn mặt và vũ khí. Nhưng kết quả cuối cùng vẫn không đẹp bằng bản thiết kế ban đầu.
+
+Về lý thuyết, phương án B có thể đẹp ngang phương án A. Điểm 8,8 là mức tôi đánh giá có thể đạt được với quy trình sử dụng AI hiện tại, không phải giới hạn của công nghệ.
+
+Người chơi mất gì?
+
+Gần như không mất gì về khả năng tùy chỉnh. Nhưng có nguy cơ phải chấp nhận nhân vật thiếu cá tính và kém đẹp hơn.
+
+Đánh giá: Công nghệ không sai, nhưng tôi không muốn tiếp tục chia nhân vật thành quá nhiều bộ phận nhỏ như hiện nay.
+
+Phương án C — Phương án lai
+
+Vẽ nguyên con trước để đạt chất lượng đẹp nhất. Sau đó chỉ tách những bộ phận thực sự cần thiết.
+
+Ví dụ: thân người liền trang phục, đầu liền tóc và khuôn mặt, vũ khí rời.
+
+Tiêu chí
+
+Điểm
+
+Khả năng đạt chất lượng hình ảnh cao
+
+9,5/10
+
+Hiệu quả sản xuất hình ảnh
+
+8,5/10
+
+Khả năng tùy chỉnh nhân vật
+
+7,5/10
+
+Ưu điểm:
+
+Giữ được phần lớn vẻ đẹp của hình nguyên con.
+
+Mỗi class vẫn có cá tính riêng.
+
+Người chơi vẫn được chọn ngoại hình.
+
+Không cần vẽ lại toàn bộ nhân vật khi thêm một số kiểu đầu mới.
+
+Ít lỗi ghép hình hơn.
+
+Dễ sản xuất chuyển động hơn hệ thống chia quá nhiều bộ phận.
+
+Nhược điểm:
+
+Không thể tự do kết hợp mọi khuôn mặt với mọi kiểu tóc.
+
+Các ngoại hình mới phải được thiết kế cẩn thận.
+
+Một số kiểu tóc và phụ kiện có thể chỉ phù hợp với một class.
+
+Người chơi mất gì?
+
+Mất khả năng tự do ghép từng kiểu mắt, miệng, khuôn mặt và tóc. Thay vào đó, người chơi được chọn những bộ ngoại hình đã được thiết kế đẹp sẵn, rồi tùy chỉnh màu sắc.
+
+Đánh giá: Đây là phương án cân bằng nhất cho zenoniaClone.
+
+Bảng tổng hợp
+
+Tiêu chí
+
+A. Nguyên con
+
+B. Ghép rời
+
+C. Lai
+
+Độ đẹp
+
+9,7
+
+8,8
+
+9,5
+
+Hiệu quả sản xuất
+
+8,5
+
+6,5
+
+8,5
+
+Tùy chỉnh
+
+3,5
+
+10
+
+7,5
+
+Cá tính riêng
+
+Rất cao
+
+Trung bình
+
+Rất cao
+
+Nguy cơ lỗi ghép hình
+
+Rất thấp
+
+Cao
+
+Thấp
+
+Thêm nhiều ngoại hình
+
+Khó
+
+Dễ
+
+Khá dễ
+
+Phù hợp zenoniaClone
+
+Tốt
+
+Trung bình
+
+Tốt nhất
+
+Các điểm trên là đánh giá chủ quan dựa trên quy trình sản xuất hiện tại, không phải kết quả đã được thử nghiệm thực tế.
+
+5. Chi phí vẽ hình và chuyển động
+
+Giả sử mỗi nhân vật cần có ba loại chuyển động cơ bản.
+
+Chuyển động
+
+Số hướng
+
+Số hình mỗi hướng
+
+Tổng số hình
+
+Đứng yên
+
+8
+
+1
+
+8
+
+Đi bộ
+
+8
+
+8
+
+64
+
+Đánh thường
+
+8
+
+8
+
+64
+
+Một class
+
+136
+
+Sáu class
+
+816
+
+Chưa tính chuyển động thi triển kỹ năng, nhận sát thương, chết, ngồi, sử dụng phép và các chuyển động đặc biệt.
+
+Chi phí phương án A
+
+Nếu vẽ nguyên con cho từng ngoại hình, số hình tăng theo số lượng ngoại hình.
+
+Số ngoại hình mỗi class
+
+Tổng số hình cần vẽ cho 6 class
+
+1 ngoại hình
+
+816
+
+2 ngoại hình
+
+1.632
+
+3 ngoại hình
+
+2.448
+
+5 ngoại hình
+
+4.080
+
+10 ngoại hình
+
+8.160
+
+30 ngoại hình
+
+24.480
+
+Ví dụ, nếu cho mỗi class có 6 kiểu tóc và 5 khuôn mặt, người chơi sẽ có 30 cách kết hợp.
+
+Nếu tất cả được vẽ nguyên con riêng biệt thì cần đến 24.480 hình, chỉ cho ba chuyển động cơ bản.
+
+Đây là một khối lượng hình ảnh rất lớn. Tôi không muốn duy trì cách sản xuất như vậy bằng AI.
+
+Chi phí phương án B
+
+Vẫn cần khoảng 816 hình thân người cơ bản.
+
+Sau đó cần vẽ thêm các bộ phận riêng: khuôn mặt, tóc, phụ kiện và vũ khí.
+
+Số lượng hình không tăng theo tất cả các cách kết hợp. Tuy nhiên, cần rất nhiều công sức để căn chỉnh, xử lý thứ tự các lớp và sửa lỗi.
+
+Phương án này tiết kiệm số hình thân người nhưng chưa chắc tiết kiệm tổng thời gian sản xuất.
+
+Chi phí phương án C
+
+Vẫn cần khoảng 816 hình thân người cơ bản.
+
+Sau đó chỉ cần sản xuất thêm các bộ đầu hoàn chỉnh và những trang bị rời.
+
+Ví dụ, nếu mỗi class có 3 bộ đầu riêng, mỗi bộ đầu có 8 hướng:
+
+Hạng mục
+
+Số hình
+
+Thân người của 6 class
+
+816
+
+3 bộ đầu × 8 hướng × 6 class
+
+144
+
+Tổng cơ bản
+
+960
+
+Đây là phép tính minh họa trong trường hợp có thể tái sử dụng đầu giữa các khung hình chuyển động.
+
+Nếu cần tóc bay, đầu cúi, đầu ngẩng hoặc xoay khi tấn công thì phải vẽ thêm. Chưa tính vũ khí, phụ kiện và các hình đặc biệt.
+
+Điểm quan trọng là không cần vẽ lại toàn bộ cơ thể chỉ vì muốn thêm một ngoại hình mới.
+
+Màu tóc và màu mắt vẫn có thể thay đổi bằng công nghệ đổi màu hiện tại, không cần vẽ thêm từng màu.
+
+6. Tôi sẽ chọn phương án nào cho zenoniaClone?
+
+Tôi chọn phương án C — phương án lai, lấy cảm hứng từ Trickster Online và Ragnarok Online.
+
+Nhưng tôi không đề xuất chỉ ghép khuôn mặt vào thân người hiện tại rồi tiếp tục làm chuyển động. Làm như vậy vẫn giữ lại quá nhiều nhược điểm trong thiết kế hiện tại.
+
+Tôi đề xuất thay đổi quy trình sản xuất nhân vật.
+
+6.1. Quy trình nhân vật V2
+
+Bộ phận
+
+Cách thực hiện đề xuất
+
+Thân người
+
+Vẽ liền
+
+Trang phục mặc định
+
+Vẽ liền với thân
+
+Đầu
+
+Vẽ riêng thành một bộ đầu hoàn chỉnh
+
+Da mặt và tai
+
+Vẽ liền với đầu
+
+Mắt
+
+Vẽ liền với đầu
+
+Lông mày
+
+Vẽ liền với đầu
+
+Miệng
+
+Vẽ liền với đầu
+
+Tóc mặc định
+
+Vẽ liền với đầu
+
+Kẹp tóc, nơ, hoa
+
+Vẽ liền với bộ đầu phù hợp
+
+Màu tóc
+
+Đổi màu bằng công nghệ hiện tại
+
+Màu mắt
+
+Đổi màu bằng công nghệ hiện tại
+
+Vũ khí
+
+Giữ rời
+
+Khiên
+
+Giữ rời
+
+Mũ
+
+Giữ rời
+
+Ba lô, ống tên
+
+Vẽ liền hoặc rời tùy chức năng
+
+Thay đổi quan trọng nhất là bỏ cách ghép đầu trọc + tóc trước + tóc sau + mắt + lông mày + miệng thành một khuôn mặt.
+
+Thay vào đó, sử dụng một bộ đầu hoàn chỉnh, được vẽ đẹp ngay từ đầu.
+
+Bộ đầu này vẫn được gắn vào thân người bằng hệ thống xác định vị trí đầu hiện tại.
+
+Đối với những kiểu tóc dài như Cleric, Wizard hoặc Assassin, vẫn có thể tách phần tóc nằm sau lưng thành một lớp riêng. Nhưng chỉ tách khi thực sự cần thiết.
+
+Không bắt buộc tất cả kiểu tóc phải chia thành tóc trước và tóc sau.
+
+6.2. Khôi phục cá tính của sáu class
+
+Class
+
+Thiết kế nên khôi phục
+
+Warrior
+
+Tóc vàng nhọn, ánh mắt tự tin, băng nhỏ trên má, áo khoác đỏ năng động
+
+Wizard
+
+Tóc tím hai đuôi, nơ lớn, kẹp ngôi sao, khuôn mặt thông minh và đáng yêu
+
+Assassin
+
+Tóc hồng đuôi ngựa lớn, nơ đen, ánh mắt tinh nghịch, trang phục mạnh mẽ
+
+Mechanic
+
+Tóc trắng, kính cơ khí trên đầu, ba lô máy móc, khẩu pháo lớn
+
+Cleric
+
+Tóc vàng dài, hoa cài tóc, khuôn mặt dịu dàng, túi cứu thương
+
+Archer
+
+Tóc xanh, ánh mắt bình tĩnh, khăn choàng dài, cung đẹp
+
+Mỗi class nên có một ngoại hình mặc định thật đẹp trước.
+
+Sau đó có thể thiết kế thêm 2–3 ngoại hình khác cho mỗi class. Mỗi ngoại hình là một bộ đầu hoàn chỉnh, có tóc và khuôn mặt được thiết kế đồng bộ.
+
+Người chơi vẫn được đổi màu tóc và màu mắt theo sở thích.
+
+Như vậy, game vẫn có khả năng tùy chỉnh nhưng không đánh đổi quá nhiều chất lượng hình ảnh.
+
+7. Có cần bỏ toàn bộ hệ thống đã lập trình không?
+
+Không. Phần lớn hệ thống hiện tại vẫn sử dụng được.
+
+Hệ thống hiện tại
+
+Quyết định
+
+Điểm gắn đầu vào thân (HeadAnchor)
+
+Giữ
+
+Công nghệ đổi màu tóc
+
+Giữ
+
+Công nghệ đổi màu mắt
+
+Giữ
+
+Điểm gắn vũ khí vào tay
+
+Giữ, cải thiện
+
+Hệ thống 8 hướng
+
+Giữ
+
+Giao diện tạo nhân vật
+
+Giữ, chỉnh lại
+
+Hệ thống chọn từng khuôn mặt
+
+Đổi thành chọn bộ đầu hoàn chỉnh
+
+Lớp mắt, lông mày, miệng riêng
+
+Không dùng cho quy trình mặc định mới
+
+Đầu trọc chuẩn
+
+Giữ làm mẫu tham khảo tỉ lệ
+
+Các kiểu tóc đã vẽ
+
+Lưu lại, chọn những kiểu phù hợp để tái sử dụng
+
+Sáu thân người hiện tại
+
+Giữ dự phòng cho đến khi phương án mới được chứng minh
+
+Công sức lập trình vừa qua không bị lãng phí hoàn toàn.
+
+Thay đổi chủ yếu nằm ở cách sản xuất và tổ chức hình ảnh, không phải làm lại toàn bộ công nghệ nhân vật.
+
+8. Bước tiếp theo nên thử nghiệm như thế nào?
+
+Tôi không đề xuất lập tức vẽ lại cả sáu class.
+
+Tôi đề xuất thử nghiệm với Mechanic trước, vì đây là nhân vật có sự chênh lệch lớn nhất giữa bản thiết kế và bản trong game.
+
+Bản thử nghiệm A — Mechanic hiện tại
+
+Giữ nguyên nhân vật đang có trong game để làm mẫu so sánh.
+
+Bản thử nghiệm B — Mechanic vẽ nguyên con
+
+Vẽ mới hoàn toàn một Mechanic đứng chính diện, theo đúng góc nhìn trong game.
+
+Yêu cầu khôi phục vẻ đẹp của bản thiết kế ban đầu:
+
+Tóc trắng đẹp và sắc nét.
+
+Kính cơ khí.
+
+Khuôn mặt có cá tính.
+
+Khẩu pháo lớn.
+
+Ba lô và dụng cụ cơ khí.
+
+Trang phục có nhiều chi tiết đẹp.
+
+Tư thế tự nhiên.
+
+Màu sắc và độ tương phản tốt.
+
+Đúng kích thước nhân vật trong game.
+
+Không đặt bất kỳ giới hạn nào về việc phải ghép tóc hay khuôn mặt trong lúc vẽ.
+
+Mục tiêu duy nhất là vẽ nhân vật đẹp nhất có thể nhưng vẫn phù hợp với góc nhìn và kích thước trong game.
+
+Bản thử nghiệm C — Mechanic phương án lai
+
+Sử dụng chính hình hoàn chỉnh của bản B.
+
+Tách thành:
+
+Thân người.
+
+Đầu hoàn chỉnh.
+
+Vũ khí.
+
+Các vùng dùng để đổi màu tóc và mắt.
+
+Phụ kiện rời nếu cần.
+
+Sau đó ghép lại trong Unity.
+
+So sánh ba bản
+
+Đưa cả ba bản vào cùng một vị trí trong game.
+
+Giữ nguyên kích thước nhân vật, góc camera, ánh sáng, độ phân giải, bối cảnh và cách xử lý hình ảnh. Tạm thời ẩn giao diện để dễ đánh giá.
+
+Kết quả
+
+Ý nghĩa
+
+B đẹp hơn A rất nhiều
+
+Quy trình sản xuất hình ảnh hiện tại có vấn đề
+
+C đẹp ngang B
+
+Chứng minh hệ thống ghép rời không phải nguyên nhân làm nhân vật xấu
+
+C xấu hơn B nhiều
+
+Việc tách và ghép các bộ phận chưa đạt yêu cầu
+
+B vẫn không đẹp
+
+Cần xem lại góc nhìn, tỉ lệ và phong cách vẽ
+
+Sau khi bản C đạt yêu cầu, tiếp tục thử một bộ đầu khác, vẽ đủ 8 hướng đứng yên và một bộ chuyển động đi bộ hoàn chỉnh.
+
+Chỉ khi thử nghiệm thành công mới áp dụng cho năm class còn lại.
+
+Việc này giúp tránh phải vẽ lại hàng trăm hình nếu phương án mới không hiệu quả.
+
+9. Chấm điểm sáu nhân vật hiện tại
+
+Đây là điểm về vẻ đẹp và mức độ hấp dẫn của nhân vật, không phải điểm về chất lượng lập trình.
+
+Bản thiết kế
+Bản trong game
+
+Warrior
+
+9.5
+
+7.8
+
+Wizard
+
+9.5
+
+7.1
+
+Assassin
+
+9.6
+
+7.3
+
+Mechanic
+
+9.6
+
+6.8
+
+Cleric
+
+9.5
+
+7.6
+
+Archer
+
+9.4
+
+7.5
+
+Bản thiết kế ban đầu
+9,5/10
+Bản trong game
+7,4/10
+
+Warrior là nhân vật giữ được nhiều vẻ đẹp ban đầu nhất.
+
+Mechanic mất nhiều chất lượng thiết kế nhất.
+
+Tôi sẽ chưa duyệt bộ nhân vật hiện tại để đưa vào sản xuất toàn bộ chuyển động. Về kỹ thuật đã hoạt động được, nhưng về mỹ thuật vẫn còn khoảng cách lớn.
+
+Điểm số này dựa trên hai hàng hình ảnh bạn cung cấp, chưa phải kết quả kiểm tra hình gốc và chuyển động trực tiếp trong Unity.
+
+10. Kết luận cuối cùng
+
+Nếu tôi là người quyết định hướng phát triển của zenoniaClone, tôi sẽ ưu tiên theo thứ tự sau:
+
+Vẻ đẹp của nhân vật.
+
+Cá tính riêng của từng class.
+
+Chất lượng chuyển động.
+
+Hệ thống thay đổi trang bị.
+
+Khả năng tùy chỉnh ngoại hình.
+
+Không làm ngược lại.
+
+Quy trình hiện tại đang ưu tiên khả năng ghép rời và tùy chỉnh quá nhiều, khiến vẻ đẹp của nhân vật bị hy sinh.
+
+Một nhân vật đẹp có 3 lựa chọn ngoại hình đáng giá hơn một nhân vật bình thường có 30 lựa chọn ngoại hình.
+
+Tôi sẽ dừng việc tiếp tục sửa từng khuôn mặt và kiểu tóc hiện tại. Chưa bắt đầu vẽ chuyển động đi bộ và tấn công. Thử nghiệm lại Mechanic theo phương án lai trước.
+
+Nếu thành công, áp dụng cho cả sáu class.
+
+Không cần từ bỏ hệ thống Paper Doll (ghép nhân vật từ nhiều lớp hình). Chỉ cần thay đổi tư duy sử dụng nó.
+
+Tư duy cũ: Vẽ sao cho ghép được, sau đó cố gắng làm cho đẹp.
+
+Tư duy mới: Vẽ thật đẹp trước, sau đó tìm cách tách và ghép mà không làm mất vẻ đẹp.
+
+Đừng để công nghệ ghép nhân vật quyết định vẻ đẹp của nhân vật. Hãy để thiết kế nhân vật quyết định cách sử dụng công nghệ.
+
+===== BAN GOC TIENG ANH (tra loi dau tien) =====
+
+1. Why the in-game characters look worse than the concept
+
+The difference is substantial. The top row looks like a professionally designed cast of RPG characters with individual personalities. The bottom row looks like six customizable avatars wearing different class costumes.
+
+However, I do not think the modular hair and face system is the biggest reason for the quality gap. Baking the current in-game characters into single sprites would not, by itself, solve most of what is wrong.
+
+My ranking of the causes, from biggest to smallest:
+
+Rank
+
+Cause
+
+Impact
+
+1
+
+Pose, perspective and silhouette
+
+Very high
+
+2
+
+Simplification of character design
+
+Very high
+
+3
+
+Facial personality and expression
+
+Very high
+
+4
+
+Hair design and integration
+
+High
+
+5
+
+Weapon design and placement
+
+High
+
+6
+
+Shading, contrast and material definition
+
+High
+
+7
+
+Body proportions
+
+Medium–high
+
+8
+
+Rendering sharpness and art technique
+
+Medium
+
+9
+
+Background and UI presentation
+
+Low–medium
+
+1.1. Pose, perspective and silhouette
+
+This is the biggest difference.
+
+The concept characters have:
+
+Slightly rotated heads and torsos.
+
+Asymmetrical shoulders and arms.
+
+Natural weight distribution.
+
+Weapons held in visually interesting positions.
+
+Clothing and hair that flow with their poses.
+
+The in-game characters have nearly identical, symmetrical standing poses. Their arms hang down, their legs are evenly spaced, and their torsos are straight.
+
+The Mechanic is the most obvious example. In the concept, he looks like an energetic engineer carrying a powerful cannon. In-game, he looks like a boy standing with a mechanical tool hanging beside his leg.
+
+Some of this difference comes from comparing a 3/4 illustration against a front-facing gameplay idle, so it is not an entirely fair comparison. However, even a front-facing idle can have significantly more personality than your current sprites.
+
+1.2. Too much of the original character design was lost
+
+The production process removed many of the features that made each character appealing.
+
+Class
+
+What was lost or weakened
+
+Warrior
+
+More expressive hoodie silhouette, facial bandage, ornate sword, metallic details and dimensional shield
+
+Wizard
+
+Decorative ribbons, star hair clip, elaborate staff, layered costume details
+
+Assassin
+
+Large dramatic ponytail, hair accessories, flowing waist fabric, asymmetrical costume details
+
+Mechanic
+
+Goggles, oversized cannon, mechanical backpack, tools, distinctive cargo pants
+
+Cleric
+
+Flower hair accessory, medical satchel, ornate staff, layered white-and-turquoise costume
+
+Archer
+
+Flowing patterned scarf, ornate bow, layered woodland outfit and richer equipment details
+
+These are not minor decorations. They communicate the character's profession, personality and visual identity.
+
+The bottom row retains the class colours and basic clothing but loses much of the design language.
+
+Your decision to keep default characters hatless is fine. It does not require removing ribbons, hair clips, goggles worn as accessories, or other decorative elements.
+
+1.3. The faces have become too generic
+
+The concept faces have smaller, more expressive eyes, stronger eyebrows, more intentional expressions and better interaction between the hair and face.
+
+The in-game faces have large, round, similarly shaped eyes and relatively neutral expressions.
+
+The three male characters look particularly similar. Changing the iris colour does not create a different personality.
+
+The same problem exists with the female characters. The Assassin should look mischievous or confident, the Wizard curious and energetic, and the Cleric gentle. Currently, their expressions communicate almost the same emotion.
+
+The concept characters look like individual people. The in-game characters look like variations of a shared character template.
+
+This is a limitation of the current face art direction, not an unavoidable limitation of modular faces.
+
+1.4. Hair design and integration
+
+Relative assessment from the supplied comparison, not a pixel-level measurement.
+
+The concept hair has more deliberate silhouettes, directional movement, sharp locks, clustered highlights and integration with the face.
+
+The in-game hair tends to have:
+
+Larger, rounder masses.
+
+More uniform shading.
+
+Less variation in individual locks.
+
+Weaker transitions between the fringe, forehead and eyes.
+
+Less class-specific personality.
+
+The Assassin and Wizard suffer particularly from this. Their concept hairstyles are an important part of their identity, whereas their in-game hairstyles feel more like generic customization options.
+
+Your five-tone recolouring shader is not inherently a problem. The underlying hair artwork needs stronger shapes, better value separation and more intentional highlights. A shader cannot restore information that is missing from the source artwork.
+
+1.5. Weapons are treated as attachments rather than part of the character
+
+In the concept, weapons contribute heavily to each character's pose and silhouette.
+
+In-game, the weapons seem positioned according to where the hand anchor happens to be.
+
+The Wizard and Cleric staffs are largely hidden behind their bodies and hair. The Mechanic's cannon hangs downward. The Archer's bow has much less visual presence. The Assassin's daggers are small and relatively ordinary.
+
+The Warrior translates best because his sword and shield remain prominent even with a simple pose.
+
+Separate weapon sprites are perfectly viable, but the character's hands, elbows, shoulders and stance must be designed around the weapon category.
+
+1.6. Shading, proportions and sharpness
+
+The concept uses a more detailed, high-contrast, pixel-art-like illustration technique. It has dark contour accents, bright clustered highlights, stronger material separation and more defined overlapping surfaces.
+
+The in-game sprites are smoother, with softer shading and larger areas of relatively flat colour.
+
+Metal, leather, fabric and plastic are less visually distinct.
+
+The proportions also feel different. The in-game characters have more exposed facial area, larger-looking eyes and somewhat more elongated, straight bodies. The concept characters feel compact, energetic and closer to collectible chibi figures.
+
+I would not conclude from this screenshot alone that Unity's texture filtering is responsible. Some of the softness is clearly present in the artwork itself. The concept is also not necessarily strict native-resolution pixel art; it has a pixel-art-like finish.
+
+Finally, the concept is presented against a clean background, whereas the game has a blurred environment, selection circles, HUD elements and text overlapping the characters' hair. This exaggerates the difference but does not explain it.
+
+2. Is your hypothesis about baked sprites correct?
+
+Partially correct for your current production workflow, but incorrect as a general technical principle.
+
+A fully baked sprite and a modular sprite can look pixel-for-pixel identical when composed correctly. Unity does not inherently make a character less beautiful because it consists of multiple layers.
+
+The real difference is how the artwork is created.
+
+Your current approach
+
+Assemble independent artwork
+Risk: every part looks individually acceptable, but the complete character lacks cohesion.
+
+Better modular approach
+
+Separate approved complete artwork
+Design the entire character first, then preserve its appearance through coordinated layers.
+
+This distinction is critical.
+
+Your existing workflow is essentially:
+
+Body → face → hair → weapon → evaluate final character.
+
+I would reverse it:
+
+Complete character → approve appearance → separate layers → reconstruct → verify against original.
+
+When I draw a complete character, I can make the fringe complement the eyes, adjust the expression to suit the hairstyle, coordinate clothing colours and place highlights consistently across the entire design.
+
+When I draw those components independently across multiple image generations, that artistic coordination is much harder to maintain. Small inconsistencies accumulate.
+
+This is especially relevant because you are using AI-generated artwork rather than a conventional artist working continuously in one layered Photoshop file.
+
+How established 2D MMOs handle this
+Trickster Online — closer to baked character art
+
+Trickster Online is probably the most relevant reference for your game.
+
+Its characters have strong predetermined identities. Their appearance changes with job advancement, and hair colours can be changed through dyes.
+
+Community reverse-engineering documentation describes base character sprites containing animation artwork alongside palette-based customization. It is not primarily built around unrestricted combinations of independently designed facial features and hairstyles. 
+GitHub
++2
+
+This allows the original character design to retain a strong visual identity while still offering customization.
+
+Ragnarok Online — modular, but with larger integrated components
+
+Ragnarok Online separates character bodies, heads, headgear, weapons, shields and other equipment.
+
+Its SPR and ACT files contain sprite artwork, animation information, layer placement and attachment points. The head is positioned relative to the animated body. 
+Ragnarok Research Lab
++2
+
+The important distinction is that Ragnarok's traditional head sprites contain substantially integrated head artwork. It does not need to treat every eyebrow, mouth, iris and hair lock as an independently designed component.
+
+That reduces the number of visual boundaries where inconsistencies can occur.
+
+MapleStory — highly modular
+
+MapleStory demonstrates that extensive modular customization can work.
+
+It separates bodies, faces, hair, clothing and equipment, using specific attachment points, animation states and drawing orders.
+
+Nexon's official MapleStory Worlds documentation even specifies how hair shadows should be painted to work across different skin colours, and how different equipment layers should overlap. 
+maplestoryworlds-creators.nexon.com
++2
+
+However, MapleStory has advantages that your game does not:
+
+Primarily side-view character artwork rather than eight-direction sprites.
+
+A highly standardized character template.
+
+A visual style deliberately designed around modular customization.
+
+A much larger art production infrastructure.
+
+Comparison of the three approaches
+
+Feature
+
+Trickster
+
+Ragnarok
+
+MapleStory
+
+Strong fixed class identity
+
+Very high
+
+High
+
+Variable
+
+Independent face customization
+
+Limited
+
+Limited
+
+Extensive
+
+Hair customization
+
+Primarily colour-based in classic designs
+
+Hairstyles and colours
+
+Extensive
+
+Integrated character artwork
+
+High
+
+Medium–high
+
+Lower
+
+Closest to your concept
+
+Yes
+
+Partially
+
+Less so
+
+The technical descriptions of classic Trickster and Ragnarok are based partly on community documentation rather than access to their original internal art pipelines.
+
+The lesson is that you do not need MapleStory's customization architecture to achieve Trickster Online's character appeal. In fact, the two pursue somewhat different design priorities.
+
+3. Comparing the three options for Asteria
+
+The most important factor is that you have not yet produced the walk and attack animations for these new characters.
+
+You are at the least expensive point to change the character production pipeline.
+
+A. Fully baked sprites per class
+
+Draw each character as a complete sprite, including body, face, hair, clothing and accessories. Keep interchangeable equipment separate where necessary.
+
+Visual quality
+
+9.7/10
+
+Art efficiency
+
+8.5/10
+
+Customization
+
+3.5/10
+
+Advantages: Strongest artistic cohesion, unique class personalities, freedom to design expressive poses, natural hair movement and consistent shading within each individual frame.
+
+It is also easier for me to generate a beautiful complete character than to generate five independent components that happen to compose into a beautiful character.
+
+Disadvantages: Every new hairstyle or facial design potentially requires another complete animation set. AI-generated full sprites can also introduce face, hair, costume and accessory inconsistencies between frames.
+
+Players using the same class will look very similar unless you provide dyes, costumes and equipment customization.
+
+Verdict: Excellent for a single-player RPG. Viable for a Trickster-style MMO, but restrictive for a game that emphasizes player appearance customization.
+
+B. Continue improving the current modular system
+
+Keep independent bodies, hair fronts, hair backs, eyes, eyebrows, mouths and weapons.
+
+Visual quality
+
+8.8/10
+
+Art efficiency
+
+6.5/10
+
+Customization
+
+10/10
+
+Advantages: Maximum customization, reusable artwork, fewer duplicated assets, flexible character creation and excellent long-term potential for cosmetic content.
+
+Separate heads and faces can also prevent facial inconsistencies across animation frames.
+
+Disadvantages: Every layer must work with every compatible layer. Hair must interact correctly with faces, ears, shoulders, collars, accessories and weapons. Animation requires coordinated anchors, layer ordering, hair movement and occasionally special-case artwork.
+
+Your recent development process demonstrates this hidden cost. You have spent multiple rounds correcting eye positioning, hair coverage, head proportions and weapon placement, yet the complete character still falls short of the original design.
+
+The theoretical quality ceiling is just as high as baked sprites. The 8.8 score represents what I think is realistically achievable with your particular AI-assisted production workflow, not a technical limit.
+
+Verdict: Technically valid, but I would not continue with the current degree of modularity.
+
+C. Hybrid — integrated class design with controlled customization
+
+Draw the entire character first, including the intended hairstyle, face, costume, accessories and weapon pose. Then separate only the components that genuinely benefit from customization.
+
+Visual quality
+
+9.5/10
+
+Art efficiency
+
+8.5/10
+
+Customization
+
+7.5/10
+
+Advantages: Most of the artistic cohesion of baked sprites, with meaningful player customization. Fewer opportunities for mismatched art, less animation duplication and stronger class identity.
+
+Disadvantages: Fewer interchangeable facial expressions and hairstyles. Alternative appearances need more deliberate design. Some hairstyles and accessories may need to be class-specific.
+
+Verdict: Best balance for Asteria.
+
+All scores above are subjective production assessments, not measured results or guarantees.
+
+4. Actual animation production cost
+
+Assume the following minimum animation set:
+
+Animation
+
+Directions
+
+Frames per direction
+
+Total
+
+Idle
+
+8
+
+1
+
+8
+
+Walk
+
+8
+
+8
+
+64
+
+Basic attack
+
+8
+
+8
+
+64
+
+Total per class
+
+136
+
+Total for six classes
+
+816
+
+This excludes skill animations, hit reactions, death, sitting, casting and future equipment poses.
+
+Animation workload comparison
+Adjust the number of complete appearance presets per class.
+
+Presets per class
+
+1
+2
+3
+5
+10
+
+Fully baked
+
+2,448
+
+Modular / hybrid base bodies
+
+816
+Base-body frame count only. Modular and hybrid approaches also require separate head, hair, equipment and animation assets. These are output-frame counts, not estimates of artist hours or image-generation calls.
+
+With fully baked characters, appearance variations multiply your production workload. With modular characters, they primarily add to it.
+
+For example, having six hairstyles and five facial designs gives you 30 possible combinations per class. If every combination were independently baked and redrawn across all animations, that would mean 24,480 complete character frames.
+
+That is not a pipeline I would want to maintain using AI image generation.
+
+Hair and eye colour variations, however, can still be handled through masks or palette replacement on otherwise baked sprites. They do not need to multiply the animation count.
+
+5. What I would choose for Asteria
+
+Option C — a hybrid system inspired more by Trickster Online and Ragnarok than MapleStory.
+
+But I would not simply bake the face into the current body and leave everything else unchanged. That would preserve too many of the existing artistic problems.
+
+I would redesign the character production architecture as follows.
+
+Asteria Character Pipeline V2
+
+Component
+
+Proposed approach
+
+Body and default clothing
+
+Baked together
+
+Head and facial expression
+
+Integrated, class-specific head sprite
+
+Eyes and eyebrows
+
+Baked into head artwork
+
+Mouth
+
+Baked into head artwork
+
+Hair
+
+Integrated with default head; alternative complete heads for new hairstyles
+
+Hair colour
+
+Shader or palette mask
+
+Eye colour
+
+Shader or iris mask
+
+Class accessories
+
+Baked where appropriate
+
+Weapons and shields
+
+Separate animated layers
+
+Headgear
+
+Separate equipment layer
+
+Backpack and quiver
+
+Integrated or separate depending on equipment functionality
+
+The major change is replacing the bald-head + face + hair-front + hair-back assembly with a complete head module wherever possible.
+
+This is closer to the traditional Ragnarok approach while retaining the stronger default character identity of Trickster.
+
+Each head module contains the skin, ears, face, hair and hair accessories as a coordinated piece of artwork. The head still attaches independently to the animated body.
+
+You can retain a separate back-hair layer where long hair needs to pass behind the torso. That should be an exception driven by the artwork, not a mandatory division for every hairstyle.
+
+Give each class its own default personality
+
+Class
+
+Default expression
+
+Signature appearance
+
+Warrior
+
+Confident, adventurous
+
+Spiky blonde hair, small cheek bandage
+
+Wizard
+
+Bright, curious
+
+Purple twin tails, star clip and ribbons
+
+Assassin
+
+Mischievous, bold
+
+Dramatic pink ponytail, dark ribbon
+
+Mechanic
+
+Energetic, clever
+
+White spiky hair, forehead goggles
+
+Cleric
+
+Gentle, warm
+
+Blonde flowing hair, flower accessory
+
+Archer
+
+Calm, determined
+
+Green tousled hair, expressive scarf
+
+These are much closer to the original concept's intentions.
+
+I would initially offer each class one excellent default appearance and eventually two or three carefully designed alternative head presets. Keep hair and eye colours customizable.
+
+Players would lose unrestricted combinations of hairstyles and faces, but they would gain better-looking characters across the entire game.
+
+6. Do not throw away the existing customization code
+
+Keep the systems you have already built.
+
+Existing system
+
+Decision
+
+HeadAnchor
+
+Keep
+
+Hair recolouring shader
+
+Keep
+
+Iris recolouring shader
+
+Keep
+
+Weapon anchors
+
+Keep, improve per-frame placement
+
+Eight-direction system
+
+Keep
+
+Character creation UI
+
+Adapt to appearance presets
+
+Independent eyebrow and mouth layers
+
+Remove from default production pipeline
+
+Universal bald head master
+
+Keep as proportion reference, not as final artwork
+
+Existing modular hairstyles
+
+Archive or adapt selectively
+
+Current class bodies
+
+Keep as backup until replacement is proven
+
+The work you have done is not wasted. Much of the infrastructure remains useful even with a different art pipeline.
+
+7. Test the hypothesis before committing to all six classes
+
+I would test Mechanic first, because he has the largest visible difference between the concept and the game.
+
+Produce three versions of the same front-facing idle pose:
+
+A
+
+Existing modular Mechanic
+
+Current game asset. Establish the baseline.
+
+B
+
+New fully drawn Mechanic
+
+Complete character, original concept detailing, goggles, backpack, expressive face and improved cannon pose. No modular constraints during drawing.
+
+C
+
+Hybrid Mechanic extracted from B
+
+Separate the completed artwork into body, integrated head, weapon and recolour masks. Reconstruct it inside Unity.
+
+Compare them inside the same game scene, at the same character height, camera angle, texture filtering, lighting and resolution, with the HUD hidden.
+
+B and C should initially look nearly identical.
+
+Then test a second head preset, the eight-direction idle and one complete walk cycle before approving the pipeline. This will establish whether the hybrid retains its quality during actual gameplay rather than just in a static screenshot.
+
+If the fully drawn version looks significantly better than A, it proves that your current art production approach needs improvement. If C matches B, it proves that modular rendering itself was not the problem.
+
+8. My assessment of the current six characters
+
+Judging visual appeal against your original concept, rather than technical implementation:
+
+Concept
+In-game
+
+Warrior
+
+9.5
+
+7.8
+
+Wizard
+
+9.5
+
+7.1
+
+Assassin
+
+9.6
+
+7.3
+
+Mechanic
+
+9.6
+
+6.8
+
+Cleric
+
+9.5
+
+7.6
+
+Archer
+
+9.4
+
+7.5
+
+Concept overall
+9.5/10
+In-game overall
+7.4/10
+
+I would not approve the current character art for full animation production. It is technically functional, but the artistic difference is too significant to ignore. The scores are based on the supplied still images, not inspection of the source textures or animated game client.
+
+Final recommendation
+
+For Asteria, I would prioritize these factors in this order:
+
+Character beauty.
+
+Distinctive class identity.
+
+Animation quality.
+
+Equipment progression.
+
+Appearance customization.
+
+Not the reverse.
+
+Your current pipeline prioritizes compatibility and customization at the expense of the original artistic vision.
+
+A beautiful character with three hairstyles is more valuable than an average-looking character with thirty hairstyles.
+
+Stop refining the existing faces and hair in isolation. Do not start the new walk and attack sheets yet. Draw complete, beautiful characters first, then extract the minimum necessary modular components from those approved designs.
+
+You do not need to abandon Paper Doll. You need to stop letting Paper Doll dictate the character design.

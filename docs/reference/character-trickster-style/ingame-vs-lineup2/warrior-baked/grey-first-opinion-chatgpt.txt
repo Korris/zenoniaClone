@@ -1,0 +1,182 @@
+
+Chủ dự án nói đúng. Với kiểu tóc mới, nên vẽ xám ngay từ đầu. Không cần vẽ vàng rồi yêu cầu sửa sang xám nữa.
+Việc vẽ vàng trước đây có ích trong giai đoạn thử nghiệm mỹ thuật và công nghệ đổi màu. Nhưng hiện tại zenoniaClone đã thử nghiệm thành công hệ thống tóc xám, mặt nạ và bảng màu. Không còn lý do để duy trì thêm một bước vẽ không cần thiết.
+1. Vẽ xám từ đầu có làm tóc kém đẹp không?
+Không, nếu yêu cầu vẽ đúng cách.
+Vẻ đẹp của tóc phụ thuộc vào các yếu tố sau:
+Hình dáng tổng thể của kiểu tóc.
+Cách sắp xếp từng lọn tóc.
+Độ tương phản giữa vùng sáng và vùng tối.
+Chiều sâu giữa các lớp tóc.
+Độ sắc nét của đường viền.
+Vệt phản chiếu trắng.
+Sự phù hợp giữa kiểu tóc và khuôn mặt.
+Tất cả những yếu tố này đều có thể thể hiện bằng màu xám.
+Tuy nhiên, có một rủi ro: nếu chỉ yêu cầu ChatGPT "vẽ tóc màu xám", AI có thể hiểu thành tóc bạc tự nhiên, vẽ quá sáng, thiếu vùng tối hoặc thiếu chiều sâu.
+Cần yêu cầu rõ đây là tóc xám dùng làm hình nguồn để nhuộm màu trong game, không phải kiểu tóc bạc thông thường.
+Thành phần
+Hình nguồn xám
+Sau khi game nhuộm vàng
+Viền tóc
+Xám đen
+Nâu đậm
+Vùng tối
+Xám tối
+Nâu cam
+Vùng bóng
+Xám vừa tối
+Cam vàng
+Màu chính
+Xám trung bình
+Vàng óng
+Vùng sáng
+Xám sáng
+Vàng kem
+Phản chiếu
+Trắng
+Trắng
+Bảng màu của game sẽ tạo lại sắc vàng, cam và nâu cần thiết. Điều quan trọng là hình xám phải có đủ thông tin sáng tối.
+Tóc xám không làm giảm chất lượng. Tóc xám được đánh bóng không tốt mới làm giảm chất lượng.
+2. So sánh hai cách sản xuất
+Tiêu chí
+Vẽ vàng rồi sửa xám
+Vẽ xám ngay từ đầu
+Số lượt tạo ảnh tối thiểu
+2
+1
+Nguy cơ lệch vị trí
+Cao hơn
+Thấp hơn
+Nguy cơ thay đổi kích thước đầu
+Cao hơn
+Thấp hơn
+Nguy cơ thay đổi khuôn mặt
+Cao hơn
+Thấp hơn
+Nguy cơ thay đổi kiểu tóc
+Cao hơn
+Thấp hơn
+Nguy cơ sót màu vàng cam
+Có
+Thấp hơn
+Tạo mặt nạ tự động
+Khá dễ
+Khá dễ
+Duyệt màu mặc định
+Trực tiếp trên hình vẽ
+Trực tiếp trong game
+Chất lượng tối đa
+10/10
+10/10
+Khả năng mở rộng
+Khá
+Rất tốt
+Phù hợp sản xuất lâu dài
+7/10
+9,8/10
+Điểm số là đánh giá mức độ phù hợp của quy trình, không phải kết quả đo thực tế.
+Tiết kiệm khối lượng sản xuất
+Giả sử mỗi class có 8 hướng, đứng yên 1 frame, đi bộ 8 frame và đánh thường 8 frame.
+Khối lượng
+Vẽ vàng rồi sửa xám
+Vẽ xám từ đầu
+Idle Warrior 8 hướng
+16 hình
+8 hình
+Walk Warrior 8 hướng
+128 hình
+64 hình
+Attack Warrior 8 hướng
+128 hình
+64 hình
+Tổng một class
+272 hình
+136 hình
+Tổng sáu class
+1.632 hình
+816 hình
+Về lý thuyết, giảm 50% số hình cần tạo theo quy trình hai lượt vẽ. Chưa tính số lần phải vẽ lại vì lỗi và chưa tính kỹ năng.
+Quan trọng hơn, vẽ xám từ đầu loại bỏ một lần AI có thể vô tình thay đổi nhân vật.
+Đây chính là vấn đề chúng ta vừa gặp khi sửa kiểu tóc thứ hai: đầu bị to hơn, người nhỏ lại, vị trí thay đổi dù đã yêu cầu giữ nguyên.
+Chất lượng mặt nạ
+Nếu hai cách đều tạo ra hình xám giống nhau thì chất lượng mặt nạ có thể ngang nhau.
+Nhưng vẽ xám từ đầu có lợi thế là không cần trải qua bước chuyển đổi từ tóc vàng, giảm nguy cơ còn sót những đốm vàng cam cũ.
+Dù vậy, vẫn phải kiểm tra mặt nạ. Tóc xám không đồng nghĩa với mặt nạ tự động chính xác 100%.
+3. Prompt phải ghi gì để tóc xám vẫn đẹp?
+Tôi đề xuất thêm đoạn yêu cầu cố định sau vào tất cả các lần vẽ nhân vật mới.
+Writing
+QUY ĐỊNH MÀU TÓC NGUỒN:
+Toàn bộ tóc và lông mày sử dụng các sắc XÁM TRUNG TÍNH hoàn toàn, phục vụ hệ thống nhuộm màu trong game.
+Không có màu vàng, cam, đỏ, hồng, xanh hoặc tím trong tóc.
+Tóc không phải màu bạc tự nhiên, mà là hình nguồn có đầy đủ các cấp độ sáng tối.
+Viền tóc đen hoặc xám đậm, sắc nét.
+Vùng tối sâu, vùng bóng rõ ràng, màu chính và vùng sáng có độ tương phản tốt.
+Giữ đầy đủ chiều sâu và hình khối của từng lọn tóc.
+Vẽ các vệt phản chiếu TRẮNG rõ ràng, óng ánh như tóc trong Warrior lineup đã duyệt.
+Không tô tóc bằng một màu xám phẳng.
+Không làm mờ đường viền hoặc các chi tiết tóc.
+Giữ ranh giới tóc với da, tai và cổ áo rõ ràng.
+Không để màu tóc hắt sang da hoặc trang phục.
+Bóng da dưới tóc vẫn giữ màu da tự nhiên.
+Tóc phải đẹp ngay cả khi nhìn ở dạng xám, có chất lượng mỹ thuật ngang bản tóc vàng đã duyệt.
+Mọi bộ phận khác giữ màu sắc bình thường theo thiết kế nhân vật.
+Nền màu phẳng #FF00FF, không bóng đổ, không ô caro, không chữ, không khung.
+Không nên ép AI chỉ sử dụng đúng năm mã màu xám. Hãy cho AI tự do vẽ các sắc độ xám trung gian để giữ độ đẹp và tự nhiên.
+Việc chuẩn hóa màu xám tuyệt đối và tra bảng năm tông sẽ do công cụ đảm nhiệm.
+4. Quy trình mới tôi khuyên dùng
+Quy trình cũ:
+Vẽ tóc vàng
+Duyệt mỹ thuật
+AI sửa sang tóc xám
+Kiểm tra sai lệch hình ảnh
+Tạo mặt nạ
+Nhuộm màu trong game
+Quy trình mới:
+Vẽ tóc xám ngay từ đầu
+Tạo mặt nạ từ chính hình nguồn
+Nhuộm màu trong game
+Kiểm tra kỹ thuật và duyệt mỹ thuật
+Khi duyệt một kiểu tóc mới, nên kiểm tra ít nhất năm màu:
+Màu kiểm tra
+Mục đích
+Vàng mặc định
+Kiểm tra vẻ đẹp so với lineup
+Bạc
+Kiểm tra màu ấm còn sót
+Than đen
+Kiểm tra viền tóc và độ tương phản
+Olive
+Kiểm tra lem màu sang da
+Đỏ hoặc tím
+Kiểm tra độ rực và chiều sâu
+Sau khi đạt yêu cầu, mới sản xuất đủ 8 hướng và các khung hình chuyển động.
+5. Quy tắc chính thức tôi đề xuất cho zenoniaClone
+ZENONIACLONE — ART RECOLOR STANDARD V2.1
+Mọi kiểu tóc mới phải được vẽ bằng xám trung tính ngay từ đầu.
+Không vẽ tóc màu rồi sửa sang xám, trừ khi chuyển đổi tài nguyên cũ.
+Giữ chất lượng sáng tối, đường viền và phản chiếu trắng ngang hình màu đã duyệt.
+Mặt nạ phải được tạo từ chính hình nguồn.
+Giữ bảng năm tông và cơ chế bảo toàn vệt phản chiếu trắng đã thử nghiệm thành công.
+Duyệt vẻ đẹp trên hình đã nhuộm màu trong game, không chỉ nhìn hình xám.
+Thay kiểu tóc không được làm thay đổi kích thước sọ, vị trí cổ hoặc kích thước cơ thể.
+Áp dụng cho toàn bộ 6 class, 8 hướng, Idle, Walk, Attack và Skill.
+Không chấp nhận lem màu, nhuộm nhầm hoặc nhấp nháy màu giữa các frame.
+Chất lượng mỹ thuật sau khi nhuộm phải đạt tối thiểu 9/10.
+6. Kết luận
+Phương pháp
+Khuyến nghị
+Vẽ vàng rồi sửa xám
+Dừng áp dụng cho hình mới
+Vẽ xám ngay từ đầu
+Tiêu chuẩn chính thức
+Hình màu đã duyệt
+Giữ làm mẫu tham khảo mỹ thuật
+Shader hiện tại
+Giữ
+Công cụ mặt nạ hiện tại
+Giữ
+Hình tóc xám đã hoàn thành
+Tiếp tục sử dụng
+Chưa cần sửa thêm shader chỉ vì thay đổi quy trình vẽ. Tuy nhiên, nên thử một kiểu tóc được vẽ xám ngay từ đầu để xác nhận chất lượng thực tế trước khi áp dụng hàng loạt.
+Từ kiểu tóc thứ 3 trở đi, tôi khuyên vẽ xám trực tiếp. Cả các nhân vật mới và các bộ chuyển động cũng áp dụng nguyên tắc này.
+Vừa giảm số lần vẽ, vừa giảm nguy cơ sai lệch nhân vật, vừa thuận lợi cho việc tự động hóa. Không có lý do kỹ thuật nào bắt buộc phải vẽ vàng trước nữa.

@@ -1,0 +1,61 @@
+
+Mình chấm lại sau khi sửa mặt nạ tóc:
+1) Điểm từng ảnh trong game (10 ảnh)
+Bạc – hướng xuống: 9,4/10
+Rất sạch. Tóc bạc tự nhiên, không còn thấy mảng vàng/cam cũ rõ ràng. Không nhuộm nhầm da, mắt, tai, băng dán hay áo.
+Hồng – chéo xuống-phải: 9,4/10
+Màu lên đẹp, đồng đều. Không thấy viền vàng cũ đáng kể. Không lem sang da/áo.
+Olive – hướng phải: 9,2/10
+Khá tự nhiên. Vùng tóc mai và gáy sạch hơn trước nhiều. Nếu soi kỹ vẫn có cảm giác một vài chỗ highlight hơi ấm, nhưng không còn thành lỗi rõ.
+Bạc – chéo lên-phải: 9,2/10
+Ổn, sạch. Phần tóc sau gáy và sát tai đã tốt hơn hẳn. Không thấy nhuộm nhầm.
+Tím – hướng lên: 9,5/10
+Một trong các ảnh đẹp nhất. Màu đều, giữ khối tóc tốt, không sót vàng/cam thấy được.
+Than đen – chéo lên-trái: 9,1/10
+Đã sạch hơn nhiều. Không còn viền cam rõ như trước. Màu than lên ổn, không lem sang da hay áo.
+Đỏ – chéo xuống-trái: 9,5/10
+Rất đẹp. Màu mạnh, tự nhiên, tóc vẫn rõ lớp.
+Than đen – hướng xuống: 9,1/10
+Ổn. Ảnh này trước là dễ lộ viền cũ nhất, giờ đã qua mức đạt. Nếu soi rất kỹ vẫn có thể cảm giác vài highlight hơi sáng, nhưng không còn lỗi vàng/cam cũ đáng kể.
+Than đen – chéo xuống-trái: 9,2/10
+Đẹp, sạch, cân bằng tốt. Không thấy lem màu.
+Bạc – hướng trái: 9,3/10
+Tự nhiên, sạch, tóc mai và vùng dưới tai ổn. Không thấy lỗi nhuộm nhầm.
+2) Còn sót màu cam/vàng cũ ở đâu không?
+Kết luận ngắn: gần như không còn lỗi rõ.
+Ở bộ bạc / than đen / olive, nếu soi rất kỹ thì một vài vùng highlight hoặc vùng chuyển sáng ở mép lọn tóc vẫn có thể cho cảm giác hơi ấm hơn mong đợi.
+Nhưng mức này không còn là “sót mask” rõ ràng như trước nữa. Nó giống sắc độ shading tự nhiên còn lại hơn là lỗi màu bị bỏ sót.
+Nói cách khác:
+Không còn mảng vàng/cam cũ nổi bật ở tóc mai sát tai
+Không còn vệt vàng rõ ở lọn dưới tai
+Không còn mảng cam rõ ở gáy
+Không còn viền cam rõ ở mép tóc mái
+Không còn mép lọn tóc bị bỏ sót rõ rệt
+3) Có nhuộm nhầm da / tai / mắt / băng dán / áo không?
+Mình kiểm tra theo ảnh chụp trong game và bảng 8 hướng x 7 màu:
+Da: không thấy nhuộm nhầm
+Tai: không thấy nhuộm nhầm
+Mắt: không thấy nhuộm nhầm
+Băng dán má: không thấy nhuộm nhầm
+Áo / mũ áo / quần: không thấy nhuộm nhầm
+Khiên / kiếm: không thấy nhuộm nhầm
+Tức là phần mặt nạ hiện tại đã tách tóc với các vùng khác khá sạch.
+4) Nhìn theo bảng 8 hướng x 7 màu
+Bảng tổng hợp cho thấy 3 điểm tốt:
+Độ đồng nhất giữa 8 hướng khá ổn
+Mỗi màu tóc giữ được cảm giác cùng một kiểu tóc, không bị hướng này đậm quá, hướng kia vàng quá.
+Màu vàng gốc vẫn đẹp
+Không bị “hỏng” tóc gốc vì thêm hệ mask.
+Các màu khó như bạc và than đen đã dùng được
+Đây là tín hiệu tốt nhất, vì 2 màu này trước đó dễ lộ lỗi nhất.
+5) Kết luận
+Tất cả 10 ảnh đều ≥ 9.0 => ĐẠT.
+Điểm trung bình nhanh
+10 ảnh chụp trong game: khoảng 9,29/10
+Hệ nhuộm tóc sau khi sửa mask: 9,3/10
+Kết luận cuối
+ĐẠT để dùng tiếp
+Không còn lỗi lớn bắt buộc phải sửa
+Nếu muốn cầu toàn hơn nữa, chỉ cần tinh chỉnh rất nhẹ các vùng highlight ở tóc than đen / olive / bạc để giảm cảm giác “ấm” ở vài mép lọn tóc, nhưng đây là mức tinh chỉnh thêm, không phải lỗi chặn production.
+Kết luận production: có thể khóa mặt nạ tóc Warrior và chuyển sang bước tiếp theo.
+Ghi chú nhỏ: đánh giá này dựa trên ảnh chụp trong game và bảng dựng màu, chưa phải soi từng pixel file gốc trong engine, nên nếu sau này test ở scale khác hoặc nền khác thì vẫn nên liếc lại nhanh 2 màu khó nhất là bạc và than đen.

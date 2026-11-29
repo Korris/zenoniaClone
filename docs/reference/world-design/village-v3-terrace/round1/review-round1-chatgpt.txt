@@ -1,0 +1,7 @@
+ChatGPT (Tay "Tân Korris", chat "Ragnarok Và Đạo Chúa" https://chatgpt.com/c/6b03f69b-a4f8-83ec-af99-547d92463f83), 26/11/2026 ~19:05, review of v3-round1-vs-concept1.jpg + v3-round1-topdown-composite.jpg.
+Score "làng nhiều tầng có chiều sâu" vs concept 1 at the real camera: 8.1/10 (V2 flat ~6.5). Keep the V3 layout.
+Flattest: (1) paving round the lake = one continuous sheet; (2) west / NE courts: stairs in front but no height cue on their two sides (read as a court fenced by a wall, not raised ground); (3) homes / Card & Pet: houses sit straight on the paving, no plinth / door steps.
+Top 5: 1 contact shadow under retaining walls (code, brown-grey alpha 0.16-0.22, 0.3-0.45 tile); 2 side edges of raised courts (NEW ART: left / right corner pieces + a wall turning into depth, same cream stone);
+3 upper courts 6-8 % darker + ledge strip at the tier edge (code); 4 house plinths + 1-2 door steps (NEW ART: low stone plinth 0.25-0.4 m, shared by houses); 5 island thickness: contact shadow at the island kerb foot alpha 0.18-0.22 (code), check the bridge's draw order.
+Perspective notes: stairs all face the camera (fine at yaw 0, flat-looking when the camera turns: 2.5D limit); a raised court must be blocked continuously along its edge, open only at the stairs.
+Target after fixes: 8.7-9.0/10 without 3D meshes.

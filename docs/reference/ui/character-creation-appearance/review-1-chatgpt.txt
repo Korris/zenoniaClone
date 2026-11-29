@@ -1,0 +1,251 @@
+ưu tiên lỗi lớn trước.
+ChatGPT said:
+
+Mình đã so sánh cả 3 ảnh trong game với 2 mockup master đã duyệt. Về chất liệu UI, màu sắc và bố cục chung, bạn đã tái hiện khá sát thiết kế. Đặc biệt, việc sử dụng thumbnail render từ sprite thật giúp người chơi biết chính xác ngoại hình mình sẽ nhận được.
+
+Tuy nhiên, màn Customize vẫn còn một số lỗi về cách đặt thumbnail và phân bổ không gian.
+
+1. Chấm điểm tổng thể
+Customize Character – Warrior
+8.6/10
+Name & Create
+9.3/10
+Customize Character – Wizard
+7.8/10
+Độ đồng bộ với Select Class
+9.5/10
+
+Điểm trung bình 3 màn
+
+8.6/10
+2. Customize Character – Warrior (8.6/10)
+
+Đây là màn quan trọng nhất và cũng cần chỉnh nhiều nhất.
+
+Thành phần
+
+	
+
+Điểm
+
+
+
+
+Bố cục tổng thể
+
+	
+
+9.2
+
+
+
+
+Nhân vật preview
+
+	
+
+9.3
+
+
+
+
+Hair Style
+
+	
+
+7.5
+
+
+
+
+Hair Color
+
+	
+
+7.8
+
+
+
+
+Face Style
+
+	
+
+8.4
+
+
+
+
+Eye Color
+
+	
+
+7.5
+
+
+
+
+Tiêu đề và thanh bước
+
+	
+
+8.8
+
+
+
+
+Nút điều hướng
+
+	
+
+9.4
+
+P1. Thumbnail kiểu tóc bị cắt mất phần đỉnh
+
+Đây là lỗi lớn nhất của màn Warrior. Cả Spiky Tousled và Side Swept đều bị cắt phần tóc phía trên. Trong màn chọn kiểu tóc, người chơi lại không nhìn thấy đầy đủ hình dáng tóc.
+
+Cần sửa:
+
+Thu nhỏ thumbnail khoảng 15–20%.
+
+Hiển thị đầy đủ tóc, đầu và tai.
+
+Padding trên 6–8 px, hai bên 6 px.
+
+Dành riêng 20 px phía dưới cho tên kiểu tóc.
+
+Không để hình nhân vật đè lên vùng chữ.
+
+Cả hai thumbnail sử dụng cùng scale và điểm neo đầu.
+
+Không cần render cả vai áo nhiều như hiện tại. Tóc mới là nội dung chính.
+
+P2. Thumbnail màu mắt đang giống ảnh bị cắt lỗi
+
+Hiện tại các ô Eye Color có cả một phần tai, da mặt, lông mày và mắt bị cắt ở mép. Nhìn chưa tinh tế bằng mockup.
+
+Kiểu hiện tại
+Kiểu đề xuất
+Minh họa cách trình bày, không phải asset mới.
+
+Nên lấy riêng một mắt từ layer mặt, hiển thị ở giữa thẻ. Dùng cùng một mẫu mắt cho cả tám màu để người chơi tập trung so sánh màu sắc thay vì hình dáng.
+
+P3. Face Style: không nên gộp mặt nam và mặt nữ mặc định
+
+Mình thấy lưới 12 mặt hiện tại gồm 7 mặt nam và 5 mặt nữ mới.
+
+Theo mình, nên thiết kế dữ liệu lọc như sau:
+
+Nhân vật
+
+	
+
+Danh sách mặc định
+
+
+
+
+Warrior, Mechanic, Archer
+
+	
+
+7 mặt nam
+
+
+
+
+Wizard, Assassin, Cleric
+
+	
+
+5 mặt nữ
+
+Trừ khi bạn chủ đích muốn người chơi sử dụng tự do tất cả khuôn mặt cho mọi giới tính.
+
+Lưới 4×3 hiện tại không sai về bố cục, nhưng làm các thumbnail mặt khá nhỏ và khiến khu vực màu mắt bị đẩy sát đáy panel.
+
+Nếu giữ cả 12 mặt, cần tăng padding bên trong mỗi thẻ, tránh đỉnh sọ và chữ sát viền. Không cần giảm số cột.
+
+P4. Hair Color: hình tóc hơi lớn, chữ hơi nhỏ
+
+Các ô màu tóc đang có nhiều chi tiết thừa ở phần da mặt và cổ áo.
+
+Nên cắt thumbnail chỉ lấy tóc hoặc tóc trên đầu trống, đồng thời chuẩn hóa bố cục:
+
+Thuộc tính
+
+	
+
+Đề xuất
+
+
+
+
+Kích thước thẻ
+
+	
+
+68–70 × 80 px
+
+
+
+
+Kích thước hình tóc
+
+	
+
+48–54 px
+
+
+
+
+Gap ngang
+
+	
+
+6–8 px
+
+
+
+
+Gap dọc
+
+	
+
+8–10 px
+
+
+
+
+Cỡ chữ
+
+	
+
+12–13 px
+
+
+
+
+Huy hiệu tick
+
+	
+
+18–20 px
+
+Bố cục 5 ô hàng trên và 4 ô căn giữa hàng dưới hiện tại rất ổn. Nếu vẫn hỗ trợ màu gốc của skin như thiết kế ban đầu, cần thêm ô Default riêng hoặc xác định rõ màu nào là mặc định.
+
+P5. Tiêu đề chính hơi chật
+
+Chữ Customize Character gần chạm hai đầu phần giấy của tiêu đề. Thanh bước phía dưới cũng hơi sát ruy băng.
+
+Giảm cỡ chữ tiêu đề khoảng 8%.
+
+Dịch thanh bước xuống 5–7
+
+ChatGPT can make mistakes. Check important info.
+Latest response
+
+
+
+
+Medium

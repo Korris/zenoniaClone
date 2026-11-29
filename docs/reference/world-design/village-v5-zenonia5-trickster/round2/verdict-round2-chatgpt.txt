@@ -1,0 +1,4 @@
+ChatGPT (Tay, chat "Ragnarok Và Đạo Chúa"), 27/11/2026 — Willowbrook V5 vòng 2 (2D, nhà vẽ lại theo tỉ lệ người; ảnh round2-ingame-2d-contact.jpg + round2-composite.jpg)
+Tổng 8,9/10 — ĐẠT / APPROVE V5, có thể đưa người chơi thử. Tỉ lệ nhà / cổng 9,0; bố cục trải ngang 9,2; đại lộ 9,0; quảng trường 8,7; màu / chi tiết 9,2; liền mạch 8,5; tỉ lệ người / cửa / cửa sổ / đồ vật 9,2.
+Gợi ý nhỏ: (1) bớt đều hàng đèn đại lộ: dời / bỏ 15-20 % cột, xen ghế / bồn cây thấp [đã làm: bỏ ~20 % đèn, lệch cặp]; (2) bóng mái mềm alpha 0,10-0,15 lệch xuống-phải 0,2-0,4 ô [chưa làm]; (3) che khuất ở ngõ phía nam: fade sprite khi nhân vật bị che [chưa làm, 2D chưa có fade].
+Không cần vẽ lại nhà hay đổi bố cục.

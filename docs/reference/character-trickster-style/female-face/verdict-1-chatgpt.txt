@@ -1,0 +1,361 @@
+I've reviewed all 30 heads, particularly the bald versions to check placement independently of hair. I'm judging these as production-ready modular game assets, rather than concept art.
+
+1. Individual face evaluation
+
+Face
+
+	
+
+Feminine
+
+	
+
+Front
+
+	
+
+3/4
+
+	
+
+Side
+
+	
+
+Overall
+
+
+
+
+F01 Radiant
+
+	
+
+9.5
+
+	
+
+9.4
+
+	
+
+9.2
+
+	
+
+9.0
+
+	
+
+9.2/10
+
+
+
+
+F02 Graceful
+
+	
+
+9.2
+
+	
+
+9.0
+
+	
+
+8.8
+
+	
+
+8.5
+
+	
+
+8.8/10
+
+
+
+
+F03 Bold
+
+	
+
+9.3
+
+	
+
+9.4
+
+	
+
+9.2
+
+	
+
+9.0
+
+	
+
+9.2/10
+
+
+
+
+F04 Dreamy
+
+	
+
+9.5
+
+	
+
+9.4
+
+	
+
+9.2
+
+	
+
+8.8
+
+	
+
+9.2/10
+
+
+
+
+F05 Playful
+
+	
+
+9.5
+
+	
+
+9.5
+
+	
+
+9.0
+
+	
+
+7.0
+
+	
+
+8.5/10
+
+F01 – Radiant
+
+9.2/10 — PASS
+
+Bright, feminine and approachable. Both eyes in 3/4 are positioned correctly. The profile eye sits comfortably behind the nose. The smile is small and natural. No redraw needed.
+
+F02 – Graceful
+
+8.8/10 — REDRAW
+
+Technically competent, but still too similar to Radiant. The profile also loses some of the elegant almond-eye shape.
+
+Required changes:
+
+Reduce iris width by approximately 15%.
+
+Use thinner, longer, more gently curved eyebrows.
+
+Replace the heavy, multiple lashes with two delicate tapered lashes.
+
+Create a fully open almond-shaped eye without making it half-lidded.
+
+Preserve these characteristics across all three angles.
+
+F03 – Bold
+
+9.2/10 — PASS
+
+Strong personality, excellent readability and sufficiently feminine despite the aggressive eyebrows. All three angles communicate confidence. The small smile balances the sharp eyes nicely. No redraw needed.
+
+F04 – Dreamy
+
+9.2/10 — PASS WITH MINOR CORRECTION
+
+One of the strongest designs in the set. The relaxed eyelids communicate a distinct personality. However, the side eye looks slightly sharper and more alert than the front.
+
+Lower the outer corner of the profile upper eyelid slightly and soften its upward lash angle. This can be corrected with your existing image-editing tool without redrawing the entire sheet.
+
+F05 – Playful
+
+8.5/10 — PARTIAL REDRAW
+
+Excellent front and good 3/4 expression. The wink makes this the most immediately recognizable face.
+
+However, the side view shows an open eye. Although anatomically consistent with the visible near eye in the 3/4 view, it fails your explicitly requested profile-wink convention and makes Playful look almost identical to Radiant from the side.
+
+Redraw only the profile eye as a closed, upward-curving eyelid with feminine lashes. Keep the mouth and other angles unchanged.
+
+2. Distinctiveness at game size
+
+Face
+
+	
+
+Distinctiveness
+
+	
+
+Recognition
+
+
+
+
+Radiant
+
+	
+9.0/10
+	
+
+Bright, round eyes
+
+
+
+
+Graceful
+
+	
+6.5/10
+	
+
+Too similar to Radiant
+
+
+
+
+Bold
+
+	
+9.5/10
+	
+
+Sharp, confident expression
+
+
+
+
+Dreamy
+
+	
+9.2/10
+	
+
+Relaxed, drooping eyelids
+
+
+
+
+Playful
+
+	
+8.5/10
+	
+
+Wink, except in profile
+
+The biggest issue is that hair covers parts of the eyebrows. At actual gameplay scale, differences in eyebrows alone will not be enough. Eye silhouettes must carry the personality.
+
+3. Overall production quality
+
+Criterion
+
+	
+
+Score
+
+
+
+
+Feminine appearance
+
+	
+
+9.4/10
+
+
+
+
+Compatibility with master head
+
+	
+
+9.5/10
+
+
+
+
+Feature placement
+
+	
+
+9.3/10
+
+
+
+
+Mouth size and positioning
+
+	
+
+9.5/10
+
+
+
+
+Edge cleanliness
+
+	
+
+9.3/10
+
+
+
+
+Directional consistency
+
+	
+
+8.7/10
+
+
+
+
+Personality differentiation
+
+	
+
+8.5/10
+
+Overall face set
+8.9/10
+Needs revision
+
+Production checklist
+
+F01 Radiant — Lock
+
+F02 Graceful — Redraw all three eye angles
+
+F03 Bold — Lock
+
+F04 Dreamy — Minor profile correction
+
+F05 Playful — Redraw profile eye only
+
+The modular compositing itself looks very successful. I see no obvious green or magenta contamination, floating features or misplaced mouths in this preview. There is no reason to change the master head or alignment pipeline.
+
+The scores are based on visual inspection of the supplied composite, not pixel-level alpha measurements or a native gameplay-size test.
+
+Do not redraw the entire set. Correct F02, F04 and F05 individually. After those corrections, I would expect the set to reach approximately 9.3–9.5/10, suitable for production.
+

@@ -1,0 +1,19 @@
+ChatGPT (chat "Thiet ke lang Willowbrook", 27/11/2026) tra loi cau hoi nguoi dung "lang hien tai mau ruc qua khong... toi van thich tong mau cua lang Thatchwick hon":
+
+Co. Willowbrook dep nhu tranh minh hoa nhung qua ruc va nhieu chi tiet khi lam nen game; background tranh su chu y voi nhan vat.
+Khac Thatchwick: bao hoa qua ruc (vang, xanh la); tuong phan sang / toi qua manh; da lat cam hong, duong ron qua ro; mai vang cam,
+highlight qua sang; cay xanh dam xen vang chanh (Thatchwick: olive diu); hoa qua day, nhieu mau; vien vat the dam, cung; gan nhu
+moi noi deu nhieu chi tiet, khong co khoang nghi; nhan vat de chim.
+
+Sua KHONG can ve lai, giu 100% bo cuc. Color grading V2: saturation -25 %, contrast -18 %, brightness +4 %, highlights -18 %,
+shadows +15 %, am nhe (+200K), texture -15 %, clarity -20 %, rieng xanh la -20 %, cam -10 %, hong / tim -15 %.
+Mau muc tieu: da lat #E8AF8D -> #E5CBA8, mai rom #F7BA49 -> #DFC18A, la sang #CDE94B -> #B5C579, la toi #195D59 -> #537B59,
+vien go #55311C -> #80664D, ngoi Guild #285BC6 -> #6686B2. Giam tuong phan duong ron da lat 30-35 %, lam mem chi tiet nho
+(mai rom, la, hoa) nhung giu net bien cong trinh; khong blur toan anh; chi chinh moi truong, khong cham hero / NPC / UI / VFX.
+Diem lai: de nhin khi choi lau Thatchwick 9,3 / Willowbrook 6,8; tong mau de chiu 9,2 / 6,5. Quyet dinh: giu thiet ke, chuyen
+mau sang "Thatchwick Soft Pastoral"; chi ve lai cuc bo neu grading chua du.
+
+Sau khi ap grade V2 (so do: bao hoa 0,37 / sang 0,64 / lech sang 0,17, Thatchwick 0,38 / 0,65 / 0,17): ChatGPT cham 9,0/10 DUYET
+(de nhin 6,8 -> 9,0; tong Thatchwick 6,5 -> 9,2; nhan vat noi 7,0 -> 9,0). V2.1 de nghi: sang -2 %, contrast +3 %, ron da -10-15 %,
+hong / la vang -5 %, portal opacity -35 % (portal la code FX chung, chua lam). Khong giam bao hoa them, khong lam mo them.
+Nen lay "Thatchwick Soft Pastoral" lam chuan mau moi truong cho cac map sau.

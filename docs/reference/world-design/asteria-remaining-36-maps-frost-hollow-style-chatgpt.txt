@@ -1,0 +1,46 @@
+Asteria: 36 map còn phải thiết kế sau Ancient Root Shrine (ChatGPT Tay, chat "Ragnarok Và Đạo Chúa"
+https://chatgpt.com/c/6b03f69b-a4f8-83ec-af99-547d92463f83, 27/11/2026).
+Hướng art người dùng chốt 27/11: GIỐNG FROST HOLLOW 2D (nền vẽ liền 1 tấm, vách đá nhiều tầng, cầu thang, cầu,
+đường lát uốn, sông/hồ vẽ liền; cây/đá/nhà là prop riêng). Ground master: Assets/ArtLibrary/maps/asteria-ground-masters/.
+Tên + dải cấp theo World Master Plan V2; màu / camp / cổng là định hướng, chưa phải toạ độ gameplay đã khoá.
+
+STT | ID | Tên | Loại | Lv | Chủ đề nền + màu | Khu / camp chính | Cổng nối
+00 | TAU_DUN | Ancient Root Shrine | Dungeon | 10 | đền rễ cổ, đá vàng nâu, rêu, nước ngọc | (đã vẽ) | Clover Meadows
+01 | GEM_TOWN | Twinleaf Haven | Làng | 11-18 | làng song sinh; kem, xanh bạc hà, tím nhạt | quảng trường đôi, nhà gương, chợ | Whispermirror Forest
+02 | GEM_FIELD | Whispermirror Forest | Map săn | 11-18 | rừng phản chiếu; xanh ngọc, lam bạc, tím sương | rừng lá bạc, hồ gương, vách đôi, trại nấm | Twinleaf Haven / Hall of Reflections
+03 | GEM_DUN | Hall of Reflections | Dungeon | 18 | đền gương; bạc, lam tím, cyan | hành lang gương, mê cung, đại sảnh boss | Whispermirror Forest
+04 | CAN_TOWN | Pearlharbor | Làng | 19-26 | cảng biển trăng; cát kem, lam biển, hồng ngọc trai | bến tàu, quảng trường cảng, khu ngư dân | Silvermoon Shores
+05 | CAN_FIELD | Silvermoon Shores | Map săn | 19-26 | bờ biển thuỷ triều; xanh biển, trắng cát, xanh ngọc | bãi vỏ sò, đầm triều, rạn san hô, hang cua | Pearlharbor / Lunar Reef Temple
+06 | CAN_DUN | Lunar Reef Temple | Dungeon | 26 | thánh điện san hô; lam sâu, tím ngọc, vàng cát | rạn cổ, phòng thuỷ triều, điện boss | Silvermoon Shores
+07 | CAP_TOWN | Snowrest Village | Làng | 27-34 | làng núi tuyết; trắng lạnh, xám đá, xanh thông | quảng trường tuyết, trạm nghỉ, lò sưởi | Rimepine Highlands
+08 | CAP_FIELD | Rimepine Highlands | Map săn | 27-34 | cao nguyên băng; trắng, xám đá, cyan, xanh thông | rừng thông, khe băng, cầu gỗ, vách cao, hồ băng | Snowrest Village / Glacial Crown Cavern
+09 | CAP_DUN | Glacial Crown Cavern | Dungeon | 34 | hang băng cổ; xanh đá, cyan sáng, lam tối | hang tinh thể, hành lang băng, đấu trường boss | Rimepine Highlands
+10 | VIR_TOWN | Sylvan Sanctuary | Làng | 35-42 | thánh địa rừng; xanh lá non, kem đá, vàng nhạt | vườn chữa lành, nhà gỗ, suối thiêng | Everroot Wilds
+11 | VIR_FIELD | Everroot Wilds | Map săn | 35-42 | rừng rễ cổ; xanh rêu, nâu gỗ, ngọc lục | thảm rễ, rừng nấm, đầm hoa, bậc đá cổ | Sylvan Sanctuary / Sanctuary of Renewal
+12 | VIR_DUN | Sanctuary of Renewal | Dungeon | 42 | đền tái sinh; kem, xanh ngọc, vàng nhạt | điện rễ sống, hồ chữa lành, phòng boss | Everroot Wilds
+13 | LIB_TOWN | Aurelith Capital | Làng | 43-50 | kinh thành ánh sáng; trắng ngà, vàng đồng, lam tím | quảng trường cân bằng, phố đồng hồ, cung điện | Clockwork Outskirts
+14 | LIB_FIELD | Clockwork Outskirts | Map săn | 43-50 | đồng bằng cơ khí cổ; vàng đá, đồng, xanh thép | di tích bánh răng, đồng hồ đổ, đường đá, trại máy | Aurelith Capital / Hall of Judgement
+15 | LIB_DUN | Hall of Judgement | Dungeon | 50 | điện phán xét; trắng đá, vàng, tím than | phòng cân, hành lang thử thách, điện boss | Clockwork Outskirts
+16 | SAG_TOWN | Windrunner Camp | Làng | 51-57 | trại thảo nguyên gió; vàng cỏ, xanh ngọc, nâu gỗ | lều cung thủ, trạm gió, sân luyện tập | Galecrest Frontier
+17 | SAG_FIELD | Galecrest Frontier | Map săn | 51-57 | cao nguyên lộng gió; xanh xám, vàng cỏ, trắng kem | vách gió, thảo nguyên, hẻm núi, cầu dây | Windrunner Camp / Celestial Archery Grounds
+18 | SAG_DUN | Celestial Archery Grounds | Dungeon | 57 | trường bắn thiên giới; trắng đá, vàng nhạt, xanh trời | hành lang tên, sân thử thách, đấu trường boss | Galecrest Frontier
+19 | SCO_TOWN | Duskmire Refuge | Làng | 58-64 | trại đầm lầy; tím than, xanh rêu, nâu gỗ | nhà sàn, cầu gỗ, trạm thuốc độc | Venomfen Expanse
+20 | SCO_FIELD | Venomfen Expanse | Map săn | 58-64 | đầm độc; xanh olive, tím độc, nâu đen | đầm khí độc, đảo bùn, rừng chết, tổ bọ cạp | Duskmire Refuge / Drowned Reliquary
+21 | SCO_DUN | Drowned Reliquary | Dungeon | 64 | di tích ngập nước; xanh đen, tím, cyan | hành lang chìm, điện cổ, phòng boss | Venomfen Expanse
+22 | ARI_TOWN | Ashenhold Fortress | Làng | 65-71 | pháo đài núi lửa; đỏ đất, than xám, vàng lửa | thành đá, xưởng rèn, doanh trại | Cinderfall Highlands
+23 | ARI_FIELD | Cinderfall Highlands | Map săn | 65-71 | cao nguyên dung nham; đỏ gạch, cam lửa, xám than | vách bazan, sông dung nham, bãi tro, ổ quái lửa | Ashenhold Fortress / Infernal Forge
+24 | ARI_DUN | Infernal Forge | Dungeon | 71 | lò rèn địa ngục; đỏ magma, vàng nóng, đen | hành lang lò nung, hồ dung nham, đại điện boss | Cinderfall Highlands
+25 | LEO_TOWN | Solara Oasis | Làng | 72-78 | ốc đảo mặt trời; vàng cát, xanh ngọc, trắng ngà | quảng trường nắng, hồ ốc đảo, chợ sa mạc | Gilded Dunes
+26 | LEO_FIELD | Gilded Dunes | Map săn | 72-78 | sa mạc hoàng kim; vàng mật, cam cát, nâu đá | đồi cát, hẻm núi, phế tích sư tử, bãi săn cát | Solara Oasis / Eclipse Palace
+27 | LEO_DUN | Eclipse Palace | Dungeon | 78 | cung điện nhật thực; vàng cổ, tím than, đen lam | điện mặt trời, hành lang bóng tối, ngai boss | Gilded Dunes
+28 | AQU_TOWN | Aetherhaven | Làng | 79-84 | thành phố trên mây; trắng ngà, xanh trời, vàng sáng | bến khí cầu, quảng trường nổi, cầu đá | Skydrift Archipelago
+29 | AQU_FIELD | Skydrift Archipelago | Map săn | 79-84 | quần đảo bay; xanh trời, trắng mây, tím lam | đảo đá nổi, cầu gió, thác mây, vách thiên không | Aetherhaven / Starfall Observatory
+30 | AQU_DUN | Starfall Observatory | Dungeon | 84 | đài thiên văn; xanh đêm, bạc, tím sao | điện tinh tú, hành lang thiên thể, phòng boss | Skydrift Archipelago
+31 | PIS_TOWN | Moontide Haven | Làng | 85-90 | bến cảng ký ức; lam ngọc, tím trăng, trắng bạc | bến trăng, hồ phản chiếu, điện ký ức | Starlit Tides
+32 | PIS_FIELD | Starlit Tides | Map săn | 85-90 | biển sao huyền ảo; lam sâu, cyan, tím bạc | bãi sao, rạn phát sáng, đầm ký ức, vực biển | Moontide Haven / Abyss of Remembrance
+33 | PIS_DUN | Abyss of Remembrance | Dungeon | 90 | vực sâu ký ức; xanh đen, tím sương, bạc | hành lang ký ức, hồ gương, vực boss | Starlit Tides
+34 | XIII_TOWN | Nameless Sanctuary | Làng | 90 | thánh địa bị lãng quên; xám bạc, tím tro, vàng nhạt | quảng trường vô danh, đền ký ức, cổng phong ấn | Ruins of the First World
+35 | XIII_FIELD | Ruins of the First World | Map săn | 90 | tàn tích thế giới đầu; xám cổ, tím hư không, cyan | rừng hoá đá, cầu đổ, vực ký ức, tàn tích cổ | Nameless Sanctuary / Throne of Oblivion
+36 | XIII_DUN | Throne of Oblivion | Dungeon | 90 | ngai quên lãng; đen tím, bạc lạnh, vàng tàn | hành lang hư vô, điện phong ấn, đấu trường boss cuối | Ruins of the First World
+
+Tổng: 36 map (12 làng, 12 map săn, 12 dungeon) + Ancient Root Shrine đã vẽ.

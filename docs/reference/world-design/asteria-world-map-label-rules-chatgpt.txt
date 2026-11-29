@@ -1,0 +1,108 @@
+ChatGPT said:
+Mình khuyên Asteria dùng tên Tinh Vực làm nhãn chính, tên thành phố/làng làm nhãn phụ, còn tên map săn và dungeon chỉ xuất hiện khi người chơi chọn vùng. Không nên ghi tất cả tên lên một bản đồ thế giới.
+1. Các game khác làm thế nào?
+Game
+Cách ghi tên trên bản đồ
+Trickster Online
+World map ghi các địa danh lớn như Coral Beach, Snow Hill, Megalopolis, không ghi toàn bộ field và dungeon.
+Ragnarok Online
+Phân biệt tên thành phố, field, dungeon; bản đồ có thể bật/tắt tên field, chọn địa điểm để xem chi tiết. 
+Ragnarök Wiki
++1
+MapleStory
+Phân cấp world → region → town/map. Chọn hoặc rê chuột vào địa điểm để xem tên map, NPC, quái. 
+MapleStory
++1
+Zenonia 5
+Thiên về tên từng khu vực và địa điểm trên màn hình chọn map; ít nhấn mạnh hệ thống phân cấp world map phức tạp như MMORPG.
+Genshin Impact
+Phân cấp quốc gia, khu vực, địa danh và điểm dịch chuyển; nhãn hiển thị theo lớp bản đồ và mức độ chi tiết. 
+HoYoDex
++1
+Điểm chung đáng học: Bản đồ toàn thế giới ưu tiên tên địa danh lớn; khi mở bản đồ chi tiết mới hiện các tên nhỏ.
+2. Quy tắc đặt nhãn cho Asteria
+Mình đề xuất ba cấp:
+Cấp
+Hiển thị
+Ví dụ
+Cấp 1 — World Map
+Tên Tinh Vực lớn
+Taurus, Gemini, Capricorn
+Cấp 2 — Chọn Tinh Vực
+Tên làng, field, dungeon
+Willowbrook Village, Clover Meadows, Ancient Root Shrine
+Cấp 3 — Map chi tiết
+Tên camp, NPC, portal, boss
+Cloverfield, Rabbit Hills, Bramble Thicket
+Nhãn chính trên World Map V3
+Vùng
+Nhãn chính
+Nhãn phụ nếu cần
+Taurus
+Taurus
+Willowbrook Village
+Gemini
+Gemini
+Twinleaf Haven
+Cancer
+Cancer
+Pearlharbor
+Capricorn
+Capricorn
+Snowrest Village
+Virgo
+Virgo
+Sylvan Sanctuary
+Libra
+Libra
+Clockwork Outskirts
+Sagittarius
+Sagittarius
+Windrunner Camp
+Scorpio
+Scorpio
+Duskmire Refuge
+Aries
+Aries
+Ashenhold Fortress
+Leo
+Leo
+Solara Oasis
+Aquarius
+Aquarius
+Aetherhaven
+Pisces
+Pisces
+Moontide Haven
+XIII
+The Nameless Realm
+Nameless Sanctuary
+Riêng Aurelith Capital phải có nhãn riêng thật nổi bật ở trung tâm:
+AURELITH CAPITAL
+Capital of Asteria · Libra Realm
+Không nên để Libra — Clockwork Outskirts thay thế tên thủ đô, vì Aurelith là hub chung quan trọng hơn khu săn Libra.
+3. Có nên vẽ chữ trực tiếp vào ảnh nền?
+Không. Mình khuyên tách toàn bộ chữ thành UI trong Unity.
+Ảnh ground/world map chỉ chứa địa hình, thành phố, đường nối và các hình trang trí. Tên được hiển thị bằng TextMeshPro, đặt tại tọa độ tương ứng.
+Lợi ích:
+Dễ đổi ngôn ngữ Việt/Anh.
+Không phải vẽ lại ảnh khi đổi tên map.
+Phóng to, thu nhỏ mà chữ vẫn rõ.
+Có thể ẩn nhãn phụ khi zoom xa.
+Hiện cấp đề xuất, trạng thái khóa và dịch chuyển khi chọn vùng.
+Vẫn có thể dùng khung bảng tên bằng hình vẽ riêng, như phong cách bản đồ giấy Trickster, rồi đặt chữ UI lên trên.
+4. Quy cách mình chốt cho Asteria
+WORLD MAP — ZOOM XA
+CAPRICORN
+Lv27–34
+KHI CHỌN TINH VỰC
+Capricorn Realm
+Lv27–34 · Snow Mountains
+Snowrest Village
+Rimepine Highlands
+Glacial Crown Cavern
+Quy tắc cuối cùng: Dùng Capricorn thay vì Capricorn Realm ở lớp bản đồ tổng thể để tiết kiệm chỗ; dùng Capricorn Realm trong bảng thông tin chi tiết. Không viết tắt tên làng hoặc dungeon.
+Với bản đồ thế giới Asteria V2 đã vẽ, mình sẽ giữ nguyên tranh địa hình, bỏ toàn bộ nhãn chữ hiện tại và thay bằng UI động. Đây là cách dễ triển khai, nhất quán và phù hợp nhất với game online có khả năng mở rộng về sau.
+ChatGPT can make mistakes. Check important info.
+Latest response
+6 Medium

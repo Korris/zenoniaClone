@@ -1,0 +1,137 @@
+ChatGPT said:
+Cách bạn đang làm không sai, nhưng phù hợp với việc chuyển đổi asset cũ sang hệ thống Modular Sprite hơn là quy trình sản xuất asset mới lâu dài.
+Với game 2D có tùy chỉnh ngoại hình, cách tổ chức asset tốt là thiết kế các lớp độc lập ngay từ đầu, có hệ tọa độ và điểm neo thống nhất. Họa sĩ có thể vẽ nhân vật hoàn chỉnh để duyệt concept, sau đó hoàn thiện từng layer riêng, bao gồm cả những vùng bị che khuất.
+Điều này khác với việc chỉ cắt những pixel đang nhìn thấy trên sprite liền khối.
+1. Các game chuyên nghiệp làm như thế nào?
+Game
+Cách tổ chức asset
+Mức độ xác thực
+MapleStory
+Tách đầu, thân, tay, mặt, tóc và trang bị. Tóc có nhiều lớp trước/sau, thứ tự hiển thị quản lý bằng Z-map. Có biến thể tóc cho một số tư thế đặc biệt.
+Cao – tài liệu chính thức Nexon. 
+maplestoryworlds-creators.nexon.com
++1
+Ragnarok Online
+Tách sprite đầu, thân, mũ, kiếm, khiên. File SPR chứa hình ảnh, ACT chứa thông tin animation và điểm gắn. Sprite đầu thường bao gồm cả tóc và mặt, đổi màu bằng palette.
+Cao – cấu trúc file game đã được phân tích. 
+GitHub
++2
+Trickster Online
+Sử dụng hệ thống sprite và palette để tùy chỉnh màu tóc, trang phục. Chưa xác nhận được tóc và mặt có được họa sĩ vẽ riêng ngay từ đầu hay không.
+Trung bình – tài liệu phân tích file cộng đồng. 
+GitHub
++1
+Tree of Savior
+Kết hợp thành phần 2D và 3D. Nhà phát triển từng giải thích tóc được triển khai bằng 2D và cần nhiều biến thể chuyển động.
+Khá cao. 
+Tree of Savior Forum
+Dragon Nest 2D
+Chưa có đủ tài liệu kỹ thuật đáng tin cậy để xác nhận pipeline tóc và mặt của phiên bản 2D cụ thể.
+Chưa xác nhận.
+Không có đủ bằng chứng để khẳng định họa sĩ của những game trên chưa từng sử dụng công cụ cắt tóc hoặc mặt từ hình hoàn chỉnh. Tuy nhiên, cấu trúc asset của MapleStory là ví dụ rõ nhất về hệ thống layer độc lập mà Asteria đang hướng tới.
+2. Mặt có cần vẽ riêng từng hướng không?
+Với Asteria, mình đề xuất quy chuẩn sau:
+Thành phần
+Số hướng gốc
+Sau khi lật
+Mắt + lông mày
+3
+5
+Miệng
+3
+5
+Tóc trước
+5
+8
+Tóc sau
+Tối đa 5
+8
+Thân trọc, mặt trống
+8
+8
+Mũ
+5–8
+8
+Mặt chỉ cần vẽ xuống, chéo trước và ngang. Hai hướng còn lại tạo bằng cách lật layer mặt nếu thiết kế đối xứng. Với chéo sau, chỉ thêm phần mặt nếu thực sự nhìn thấy.
+Tóc rẽ ngôi bất đối xứng như kiểu tóc nâu vừa làm nên có đủ 8 hướng nếu muốn giữ nguyên bên rẽ ngôi.
+3. Vấn đề của phương pháp cắt hiện tại
+Lỗi
+Hậu quả
+Lông mày bị tóc che trong ảnh gốc
+Đổi sang tóc ngắn sẽ thấy lông mày bị cụt.
+Mắt bị mái tóc che một phần
+Đổi tóc làm lộ phần mắt bị thiếu.
+Tóc được cắt quanh tai
+Khi ghép lệch sẽ xuất hiện lỗ hổng.
+Không có phần tóc nằm sau đầu
+Tóc dài hoặc tóc ôm gáy khó hiển thị đúng.
+Cắt kèm màu da
+Xuất hiện đường ghép khi đổi màu da.
+Viền lẹm hoặc viền hồng
+Tóc bị răng cưa, lem màu nền.
+Bóng tóc còn trên da
+Đổi kiểu tóc nhưng bóng của kiểu cũ vẫn tồn tại.
+Đầu do AI vẽ lại khác kích thước
+Layer không khớp dù đặt đúng điểm neo.
+Lỗi nguy hiểm nhất là thiếu thông tin ở vùng bị che khuất. Tool cắt ảnh không thể tự khôi phục chính xác những pixel vốn chưa được vẽ.
+4. So sánh ba phương pháp sản xuất
+Tiêu chí
+Cắt từ sprite liền
+AI vẽ lên đầu trọc rồi tách
+Vẽ layer độc lập theo master
+Tốc độ thực hiện
+10
+9
+7
+Chất lượng ban đầu
+9
+9
+9
+Đổi kiểu tóc, mặt
+6
+8
+10
+Độ ổn định điểm neo
+7
+7
+10
+Khả năng mở rộng lâu dài
+6
+8
+10
+Tổng thể
+7,6
+8,2
+9,2
+5. Quy trình mình khuyên dùng cho Asteria
+Lấy cấu trúc layer của MapleStory, hệ thống animation và điểm neo của Ragnarok, phong cách mỹ thuật của Trickster.
+Quy trình sản xuất chuẩn:
+Body Master: đầu trọc, mặt trống hoàn chỉnh, giữ mũi và tai.
+Face Master: vẽ đầy đủ mắt, lông mày và miệng, kể cả những phần có thể bị tóc che.
+Hair Master: vẽ tóc trước và tóc sau trên khuôn đầu chuẩn.
+Equipment Master: vẽ riêng vũ khí, khiên, mũ và phụ kiện.
+Python Tool: tách lớp, xử lý alpha, chuẩn hóa tọa độ và xuất sprite.
+Unity: ghép layer bằng anchor và sorting order.
+Kiểm tra chéo: thử mọi kiểu mặt với mọi kiểu tóc ở kích thước gameplay.
+Vì bạn sử dụng ChatGPT để sản xuất art, phương pháp thực tế nhất vẫn là yêu cầu AI vẽ trên đầu trọc chuẩn rồi dùng tool tách, thay vì yêu cầu AI vẽ tóc lơ lửng hoặc mắt riêng biệt mà không có khuôn đầu tham chiếu.
+Điểm khác biệt là đầu trọc chỉ đóng vai trò khuôn vẽ; game luôn sử dụng Body Master gốc, không sử dụng phần đầu mà AI vẽ lại.
+6. Có cần làm lại tóc 0 và mặt 0 không?
+Asset hiện tại
+Quyết định
+Body Master 8 hướng
+Giữ nguyên
+Tóc 0 cắt từ idle
+Giữ, kiểm tra và bổ sung phần bị che nếu thiếu
+Mặt 0 cắt từ idle
+Nên hoàn thiện lại mắt và lông mày đầy đủ
+Tóc 1 vẽ trên đầu trọc
+Giữ nếu ghép tốt
+Mặt 1 vẽ trên đầu trọc
+Giữ nếu ghép tốt
+Kiếm, khiên riêng
+Giữ nguyên
+Không cần bỏ công sức đã làm. Chỉ cần chuyển quy trình sản xuất asset mới sang hướng modular ngay từ đầu.
+Sau này khi Warrior có 20 kiểu tóc, 20 kiểu mặt và 10 bảng màu tóc, bạn sẽ có 4.000 tổ hợp ngoại hình từ các thành phần này mà không cần vẽ lại animation cơ thể. Đó chính là lợi ích lớn nhất của hệ thống Modular Sprite đối với một team nhỏ như Asteria.
+ChatGPT can make mistakes. Check important info.
+Latest response
+Medium

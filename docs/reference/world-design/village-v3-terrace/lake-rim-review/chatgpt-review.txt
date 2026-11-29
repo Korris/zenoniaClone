@@ -1,0 +1,7 @@
+27/11/2026 - nguoi dung: "thanh ho design ki qua, nhin to qua, giong 1 cai tuong bao quanh". Chat Tay "Ragnarok Va Dao Chua".
+Gui: lake-overview.jpg + ingame-2d-east.jpg. ChatGPT ve lai: wv3-lake-rim-v2-chatgpt-1.png (co ca cau/choi/thac/dao, goc nghieng hon ban cu).
+Nhan xet ChatGPT:
+- Vanh cu qua cao (doc nhu tuong ngang hong/nguc), qua day, nap da day, mang gach lon -> "fortress hoa".
+- Tru den qua day nhip, qua noi -> nhu lan can cong trinh. Mau vang-be dam giong tuong ke Guild.
+- Sua: mat dung ke = 0,28-0,35 chieu cao nhan vat (hero ~69 px -> 19-24 px); vanh mong, nap manh; tru thua 3,5-4,5 m hoac chi o goc / bac xuong; mau kem-be nhat, mach da mem; ke dao cung thap.
+- Dua vao game: vanh + mat nuoc 1 tam; dao, cau go, choi, thac la anh rieng.

@@ -1,0 +1,70 @@
+ChatGPT said:
+Nên có. Mình đề xuất mỗi làng có một biểu tượng hộ mệnh của Tinh Vực, nhưng không biến cả làng thành công viên tượng 12 cung hoàng đạo.
+Đây là cách rất hợp với Asteria: tên địa danh để người chơi nhận diện thế giới, linh vật để kể câu chuyện về 12 chòm sao. Ví dụ, người chơi nhớ Willowbrook là ngôi làng đồng cỏ, còn tượng bò là biểu tượng bảo hộ lâu đời của làng.
+Quy chuẩn thiết kế
+Mỗi làng có 1 landmark chính, đặt gần quảng trường, Guild Hall hoặc lối vào trung tâm; không chắn đường chính.
+Kích thước: tượng thường cao 1,5–2,5H (H = chiều cao nhân vật); công trình lớn nhất tối đa khoảng 3H, không tính bệ quá cao. Bệ chỉ cao 0,3–0,5H.
+Biểu tượng phụ: dùng trên cờ, cổng hoặc biển hiệu với kích thước nhỏ, không lặp dày đặc.
+Phong cách: RO Soft Adventure, cùng vật liệu và bảng màu địa phương. Không cần tượng vàng óng ở tất cả các vùng.
+Gameplay: kết hợp landmark với một điểm khám phá hoặc nhiệm vụ cốt truyện. Chỉ khi người chơi khám phá đủ ý nghĩa của vùng mới tiết lộ tên chòm sao tương ứng.
+Gợi ý biểu tượng cho 12 làng + Aurelith + XIII
+Làng / Vùng
+Biểu tượng chính
+Vị trí và kích thước
+Willowbrook — Clover Vale
+Bò Taurus bằng đá kem, sừng mạ vàng nhẹ
+Quảng trường gần Guild, cao 2H. Giữ tượng bò hiện có.
+Twinleaf Haven — Twinleaf Woods
+Hai hình người song sinh tựa lưng, giữa có lá pha lê
+Vườn nhỏ giữa hai khu phố, cao 2H
+Pearlharbor — Pearl Coast
+Cua ngọc trai ôm viên ngọc phát sáng
+Đầu bến cảng, cao 1,8H
+Snowrest — Frostpeak
+Dê núi có đuôi cá Capricorn, đá xám phủ tuyết
+Gần lò sưởi trung tâm, cao 2H
+Sylvan Sanctuary — Everroot Forest
+Thiếu nữ Virgo ôm bó lúa, tượng gỗ và dây leo
+Dưới rễ cổ thụ, cao 2H
+Aurelith — Aurelith Highlands
+Cán cân vàng Libra đặt trên cột đá đôi
+Sân trước Guild/Hội đồng thủ đô, cao 2,5–3H
+Windrunner Camp — Galecrest Plains
+Cung thủ nhân mã giương cung
+Bên sân tập bắn, cao 2,5H
+Duskmire Refuge — Duskmire
+Bọ cạp đá tím đen, đuôi cong che viên ngọc
+Sàn gỗ trung tâm, cao 1,8H
+Ashenhold — Cinderfall
+Đầu cừu đực Aries bằng đá bazan, sừng ánh đồng đỏ
+Cổng pháo đài hoặc cạnh lò rèn, cao 2H
+Solara Oasis — Solara Desert
+Sư tử nằm canh gác, chất liệu sa thạch vàng
+Trước cung điện, cao 2H
+Aetherhaven — Skydrift Isles
+Người mang bình nước Aquarius, nước hóa thành dải pha lê
+Mép quảng trường trên đảo bay, cao 2,5H
+Moontide Haven — Moontide Sea
+Hai cá Pisces bơi ngược chiều quanh vỏ sò
+Bên hồ thủy triều, cao 1,8H
+Nameless Sanctuary — The Nameless Reach
+Tượng hộ mệnh bị vỡ, không thể nhận ra hình dạng
+Trên nền đền đổ, cao 3H
+H là chiều cao nhân vật trong game; các kích thước trên là mục tiêu thiết kế, không phải thông số asset đã có.
+Gameplay nên gắn gì?
+Mình đề xuất gọi hệ thống này là Astral Shrine — Đền Hộ Mệnh Tinh Vực.
+Mỗi vùng chỉ có một landmark tương tác chính, với ba chức năng nhẹ:
+Khám phá lần đầu: kích hoạt điểm ghi nhận vùng trên World Map, mở dịch chuyển về làng đó.
+Nhiệm vụ cốt truyện: sau khi hoàn thành tuyến chính của vùng, linh vật hé lộ một phần lịch sử chòm sao; ghi nhận vào Astral Chronicle.
+Sưu tập đủ 12 dấu ấn: mở tuyến truyện dẫn tới Tinh Vực XIII, không cộng chỉ số chiến đấu quá mạnh để tránh trở thành nhiệm vụ bắt buộc cho mọi người chơi.
+Không cần thêm shop, nâng cấp trang bị hoặc hệ thống tiền tệ mới cho tượng. Một lần kích hoạt, một nhiệm vụ vùng, một dấu ấn là đủ.
+Game khác có làm tương tự không?
+Có các cơ chế gần tương tự, dù không nhất thiết sử dụng linh vật hoàng đạo:
+Genshin Impact dùng Statues of The Seven để gắn thần linh vùng với việc khám phá bản đồ và các phần thưởng cống hiến. 
+Fandom
++1
+Final Fantasy XIV dùng Aetheryte làm landmark dịch chuyển và điểm định hướng trong các thành phố. 
+FINAL FANTASY XIV
++1
+Chốt: Giữ tượng bò Willowbrook làm chuẩn, nhưng 11 vùng còn lại không nhất thiết đều phải là tượng đá. Hãy thay đổi chất liệu và hình thức theo địa hình: tượng san hô ở Cancer, chạm gỗ ở Virgo, phù điêu bazan ở Aries, pha lê nước ở Aquarius.
+Như vậy người chơi nhìn thấy một địa danh có văn hóa riêng, còn 12 cung hoàng đạo trở thành mạch bí ẩn xuyên suốt Asteria thay vì những biểu tượng bị lặp lại khắp bản đồ.

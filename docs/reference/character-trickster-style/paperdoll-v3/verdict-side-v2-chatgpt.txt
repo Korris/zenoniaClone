@@ -1,0 +1,20 @@
+ChatGPT (Tay, chat "So sánh pipeline tóc RPG"), 29/11, chấm mặt 3/4 + nghiêng v2 ghép thật bằng layer game
+Ảnh chấm: side-v2/judge-all-before.png (trước) và side-v2/judge-all-after-2.png (sau). Trích tóm tắt:
+
+Lần chấm 1 (judge-all-after-1, trước khi chỉnh tool + sửa tóc 0 3/4): trung bình 3/4 8,97, nghiêng 9,17.
+  Dưới 9: Mischievous 3/4 8,8, Fierce 3/4 8,7, Sleepy 3/4 8,6 (mắt xa sát viền má, miệng Mischievous 3/4 to).
+  Tóc 0 hướng 3/4 8,5: lọn mái giữa che mắt xa, lọn thái dương che góc ngoài mắt gần -> rút chóp mái 15-20 px, vén lọn thái dương 8-12 px.
+  Tóc 0 nghiêng: gần idle đã duyệt, không cần vẽ lại. Tóc 1: giữ nguyên.
+
+Lần chấm 2 (judge-all-after-2, đã chỉnh): "Bản SAU đã đạt yêu cầu để chốt production Paper Doll V3 ... Không còn khuôn mặt nào dưới 9/10."
+  Mặt        3/4   nghiêng
+  Original   9.3   9.3
+  Mischievous 9.2  9.1
+  Cheerful   9.3   9.4
+  Cool       9.2   9.2
+  Fierce     9.1   9.1
+  Sleepy     9.0   9.1
+  Innocent   9.3   9.4
+  Tóc 0: thẳng 9.4, 3/4 8.5 -> 9.4, nghiêng 9.0. Tóc 1: thẳng 9.5, 3/4 9.3, nghiêng 9.4.
+
+Cheerful riêng (judge-cheerful-before / try3): 3/4 7.5 -> 8.7, nghiêng 7.5 -> 8.8; lỗi còn lại là miệng sát mắt -> ChatGPT bảo sửa bằng tool (miệng nhỏ 10-15 %, hạ ~5 px), không vẽ lại cả sheet.

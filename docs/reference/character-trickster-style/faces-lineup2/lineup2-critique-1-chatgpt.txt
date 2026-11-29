@@ -1,0 +1,120 @@
+Art director verdict
+Your player has a valid point: the current characters have lost much of the charm and personality of the original lineup. However, the underlying body designs and costumes are not the biggest problem.
+The original lineup looks like premium, expressive anime chibi characters, while the current in-game lineup looks more like a generic character creator with different costumes and hair colours.
+The most important difference is that the original characters were designed holistically — face, hair, expression, proportions and colour complement one another. Your paper-doll implementation currently treats them as independent components without sufficiently preserving that visual harmony.
+My visual assessment:
+Category
+Original lineup
+Current in-game
+Facial attractiveness
+9.4/10
+6.0/10
+Female character appeal
+9.5/10
+5.5/10
+Hair design
+9.3/10
+6.5/10
+Character personality
+9.2/10
+5.8/10
+Body proportions
+9.0/10
+8.2/10
+Costume design
+9.3/10
+8.3/10
+Colour harmony
+9.2/10
+7.5/10
+Overall art direction
+9.3/10
+6.8/10
+These are subjective art-direction scores, not technical measurements. I would not rebuild the entire character system.
+1. Problems ranked by visual impact
+P0 — Eyes: wrong shape and rendering
+Impact: 10/10
+The single biggest facial problem in the current lineup.
+Original: Large, vertically elongated irises, thick tapered upper eyelashes, soft colour gradients, rounded lower eyelids and carefully placed highlights.
+Current: More angular eyes, pointed corners, harder outlines and a more aggressive expression. The front-facing Wizard in image 1 is friendlier, but still lacks the original's distinctive eye rendering.
+Change: Redesign the entire eye layer rather than simply enlarging or recolouring the existing eyes. Give female eyes a softer contour, fuller irises and more expressive upper lashes.
+P0 — Eyebrows: too aggressive
+Impact: 9.5/10
+The current eyebrows produce a permanent fighting expression, particularly in image 3.
+The original eyebrows are thinner, softer, less aggressively angled and sometimes partially hidden by the fringe.
+For the girls:
+Reduce eyebrow thickness by approximately 30%.
+Reduce the downward angle toward the nose.
+Use softer dark brown or hair-compatible colours instead of prominent near-black strokes.
+Keep eyebrows visually subordinate to the eyes.
+Even the original Assassin looks confident rather than constantly angry.
+P0 — Hair silhouette and gender identity
+Impact: 9.5/10
+Feminine silhouette
+Long flowing locks, rounded volume, ribbons.
+Masculine silhouette
+Short angular locks, outward spikes.
+Image 3 makes the Wizard, Assassin and Cleric look like boys wearing female costumes because they share the masculine spiky hairstyle and face.
+The bob haircut in image 1 is an improvement, but it still lacks the personality and volume of the original Wizard.
+Class
+Recommended default hairstyle
+Warrior
+Messy golden spiky hair
+Wizard
+Long lavender hair with navy ribbons
+Assassin
+High pink ponytail with black ribbon
+Mechanic
+Tousled silver hair
+Cleric
+Long golden waves with flower accessory
+Archer
+Layered olive-green hair
+Keep hair customization, but every class should have a carefully designed default appearance.
+P0 — Mouth: wrong emotional tone
+Impact: 9/10
+The original mouths are extremely small, usually a short pink or peach line. This creates a gentle, slightly reserved anime expression.
+The current curved smile combined with aggressive eyebrows gives the characters a mischievous or cocky expression.
+Reduce mouth width by approximately 35–45%.
+Remove the prominent upward smile curve from the default face.
+Use muted coral instead of dark outlines.
+Keep the existing smile as an optional personality face.
+P1 — Face placement and facial proportions
+Impact: 8/10
+The original has a softer, more youthful face structure.
+Feature
+Original
+Current
+Cheeks
+Full and rounded
+More angular
+Chin
+Soft and small
+More defined
+Eyes
+Prominent vertical volume
+More horizontal and angular
+Forehead
+Framed by overlapping bangs
+More exposed with some hairstyles
+Expression
+Gentle, composed
+Alert, mischievous
+Skin
+Warm peach with soft blush
+Flatter and cleaner
+I would test slightly larger eyes vertically, slightly lower eye placement and a softer cheek silhouette.
+Do not move the entire face downward indiscriminately. The relationship between the eyes, fringe, mouth and chin is more important than any individual coordinate.
+P1 — Hair colouring and shading
+Impact: 8/10
+The original hair has richer colour variation:
+Warm or cool reflected light.
+Coloured shadows rather than simply darker base colours.
+Bright, irregular, glossy highlights.
+Large, individually defined hair locks.
+Greater contrast between overlapping layers.
+The current hair looks more mechanically recoloured. Its highlights and shadows are orderly but less expressive.
+Your grayscale hair recolouring system is still usable. However, I recommend mapping grayscale values to a four or five-colour palette, instead of relying on a simple RGB
+ChatGPT can make mistakes. Check important info.
+Latest response
+Medium

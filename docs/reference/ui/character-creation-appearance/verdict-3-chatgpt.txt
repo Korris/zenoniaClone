@@ -1,0 +1,117 @@
+liệt kê lỗi còn lại.
+ChatGPT said:
+
+Bản V3 này đã lên mức ĐẠT cho cả hai màn.
+
+Chấm điểm
+Customize Character – Warrior: 9.2/10 → ĐẠT
+Customize Character – Wizard: 9.3/10 → ĐẠT
+1) Warrior — 9.2/10 (ĐẠT)
+Cái đã tốt
+Thumbnail Hair Style đã đúng hơn nhiều: tóc đầy đủ, không còn cảm giác bị cắt đỉnh.
+Eye Color sửa đúng hướng: chỉ còn lớp mắt, sạch và dễ so màu.
+Hair Color đọc tốt hơn rõ rệt: cỡ chữ ổn, 2 dòng hợp lý, không còn quá chật.
+Khoảng thở trong thẻ mặt đã tốt hơn.
+Tổng thể bố cục trái–giữa–phải, thanh bước, 3 nút dưới và scale nhân vật ở giữa đều ổn.
+Còn gì chưa hoàn hảo
+
+Không còn lỗi lớn. Chỉ còn 2 điểm nhỏ:
+
+Panel Face Style vẫn đang hiển thị 12 mặt
+
+Đây không còn là lỗi layout, mà là blocker dữ liệu như bạn nói: chờ file gender.
+Khi gắn gender xong, Warrior chỉ còn mặt nam thì panel này sẽ thoáng và đẹp hơn nữa.
+
+Thumbnail tóc Side Swept vẫn hơi “lọt” hơn Spiky Tousled
+
+Không bị sai, nhưng nếu soi kỹ thì Spiky Tousled đang “đầy khung” hơn và có cảm giác nổi bật hơn Side Swept.
+Nếu muốn polish thêm, có thể tăng Side Swept nhẹ khoảng 5–8% hoặc cân lại head crop cho hai thẻ đồng mức hơn.
+Kết luận Warrior
+Đã đạt để dùng production.
+Nếu gắn xong dữ liệu gender, mình nghĩ màn này tự nhiên lên khoảng 9.4–9.5.
+2) Wizard — 9.3/10 (ĐẠT)
+Cái đã tốt
+
+Đây là màn tiến bộ mạnh nhất.
+
+Thumbnail Hair Style đã đúng quy chuẩn hơn nhiều: căn theo HeadAnchor ổn, không còn tụt xuống dưới.
+
+Thumbnail Hair Color to hơn, dễ đọc hơn, đồng bộ với Warrior.
+
+Panel phải kiểu Classic Appearance là quyết định rất đúng:
+
+nhìn có chủ đích,
+không còn cảm giác “tính năng chưa làm xong”,
+chuyên nghiệp hơn bản cũ rất nhiều.
+
+Cách tách:
+
+Classic Appearance
+Eye Color → Fixed for this class
+
+là đúng UX cho class chưa có lớp mặt.
+
+Còn gì chưa hoàn hảo
+
+Cũng chỉ còn polish nhỏ:
+
+Khối “Classic Appearance” hơi trống ở nửa dưới
+
+Hiện tại vẫn đẹp và hợp lý rồi, nên không bắt buộc sửa.
+Nếu muốn đầy hơn một chút, có thể:
+tăng portrait preview trong khung lên khoảng 8–10%, hoặc
+tăng khoảng cách giữa portrait và dòng “Classic Appearance” một chút rồi đẩy phần mô tả lên gọn hơn.
+
+Chip “Fixed for this class” có thể nhấn nhẹ hơn
+
+Hiện tại ổn, nhưng nếu muốn rõ trạng thái “disabled/static” hơn:
+giảm saturation nhẹ,
+hoặc làm nền xám kem hơn một chút.
+Chỉ là polish, không phải lỗi.
+Kết luận Wizard
+Đã đạt để dùng production.
+Đây là trạng thái mình muốn thấy cho class chưa có lớp mặt.
+3) Trạng thái “Wizard chưa có lớp mặt” — câu trả lời trực tiếp
+
+Bạn hỏi lần trước mình muốn trạng thái này trông thế nào — bản hiện tại chính là rất gần cái mình muốn:
+
+Bên phải vẫn giữ panel để bố cục không nhảy.
+Có portrait thật của class.
+Có tiêu đề Classic Appearance.
+Có giải thích ngắn.
+Có mục Eye Color riêng và trạng thái Fixed for this class.
+
+Tức là người chơi hiểu rằng:
+
+đây là thiết kế có chủ đích,
+không phải UI bị hỏng hay thiếu chỗ.
+
+=> Với trạng thái class chưa hỗ trợ lớp mặt, mình xem bản hiện tại là đúng và đủ tốt.
+
+4) Kết luận cuối
+Verdict
+Warrior: ĐẠT
+Wizard: ĐẠT
+Có cần sửa tiếp mới được chốt không?
+Không bắt buộc.
+Từ góc nhìn UI/visual qua screenshot, cả hai màn đều đã vượt ngưỡng 9.0.
+Việc còn lại đáng làm
+Ưu tiên duy nhất còn lại: gắn gender data cho bộ mặt.
+Sau đó nếu muốn polish thêm:
+cân Side Swept với Spiky Tousled,
+tăng nhẹ khung portrait của Wizard,
+làm chip “Fixed for this class” dịu hơn chút.
+Disclosure / lưu ý
+Mình đang chấm dựa trên screenshot tĩnh 1280×720, chưa phải test trực tiếp trong game trên PC/mobile.
+Mình không trừ nặng lỗi panel mặt của Warrior hiện còn 12 mặt, vì bạn đã nói rõ đây là blocker dữ liệu, không phải lỗi code/layout nữa.
+Các góp ý còn lại phía trên đều là polish nhẹ do mình chủ động đề xuất, không phải lỗi nghiêm trọng.
+
+Nếu bạn muốn, bước tiếp theo mình có thể giúp bạn làm luôn một checklist QA cuối cho flow tạo nhân vật: Select Class → Customize → Name & Create.
+
+ChatGPT can make mistakes. Check important info.
+Latest response
+
+
+
+
+Medium

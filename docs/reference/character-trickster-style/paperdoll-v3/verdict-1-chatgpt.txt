@@ -1,0 +1,8 @@
+ChatGPT verdict 1 (29/11/2026, Tay, chat "So sánh pipeline tóc RPG"), on review-hair0 / review-hair1 / review-dyes (composite-hair0/1.png, hair-dyes.png at 1.5x):
+Tóc 0 8.7/10 (đúng đầu master, không dính da/tai, nhuộm sạch; lỗi: mép gáy cắt ngang ở right / up-right / up / up-left)
+Tóc 1 9.5/10
+Face Original 9.4, Mischievous 9.2, Cheerful 9.3, Cool 9.0 (đã có miệng ở down-right/right), Fierce 9.2, Sleepy 9.0, Innocent 9.1
+Nhuộm tóc bằng shader 9.8/10 (tai và da không bị nhuộm)
+Tổng thể 9.2/10: ĐẠT. Checklist: tóc không có da/tai 10/10, mặt không có da 10/10, viền sạch tóc0 8.8 / tóc1 9.5 / face 9.2, căn đúng 9.2-9.4, cỡ đúng 9.1-9.4, nhuộm không đổi da 10/10, hợp phong cách 9.2-9.4.
+Cần vẽ lại: CHỈ tóc 0 các hướng right, up-right, up (up-left lật từ up-right): "Giữ nguyên silhouette tổng thể và vị trí neo hiện tại; chỉ sửa phần mép dưới gáy tóc 0 ở right / up-right / up để kết thúc thành các chóp tự nhiên, không cắt ngang theo đáy khuôn."
+Không cần vẽ lại: tóc 1, 7 mặt, shader / pipeline.

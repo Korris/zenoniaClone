@@ -1,0 +1,14 @@
+ChatGPT (chat Tay "Thiết kế nhân vật Trickster", 28/11/2026) trả lời về MẶT RỜI cho sprite cỡ gameplay nhỏ (tóm tắt):
+
+- Chuyển sang phương án B ngay từ idle; chấm cách đang làm (tool xoá mắt / mày / miệng, mặt hiện tại thành Kiểu mặt 0): 9/10.
+- Da mặt, tai, cằm: giữ liền thân trọc. MŨI: giữ trên thân trọc.
+- Mắt + lông mày: một layer chung. Miệng: một layer riêng (để phối biểu cảm, chớp mắt, nói chuyện).
+- Màu mắt: mask riêng vùng tròng mắt. Tóc mái hiển thị TRÊN các layer mặt. Neo: dùng chung HeadAnchor.
+- Mỗi kiểu mặt cần 3 hướng gốc (xuống, chéo trước, ngang) nếu đối xứng, hướng đối diện lật riêng layer mặt; chéo sau / sau lưng không cần mặt.
+- Lỗi cần tránh: đổi cỡ mắt giữa các frame; co giãn layer mặt theo bbox đầu; mắt / mày đè lên tóc mái; layer mặt kèm mảng da lớn (lộ đường ghép);
+  còn dấu vết mắt / miệng cũ trên Body (bản mặt trống lần 1 còn vài vết nhỏ, da chưa đều); không kiểm ở cỡ gameplay thật.
+- Kiểu mặt 1: định vẽ "Friendly Adventurer" (mắt xanh lục ngọc tròn, mày cong, cười hé miệng) nhưng ảnh ra mắt đỏ hồng sắc, cười tinh nghịch có răng nanh
+  => đặt tên "Face 01 – Mischievous", vẫn hợp Warrior Trickster, chấm 9/10. AI có đổi nhẹ đầu: chỉ lấy mắt / mày / miệng, không thay Body Master.
+
+Đã làm theo: mũi giữ trên thân (trickster_modular_face: chấm nhỏ dưới mắt không bị xoá), tóc trên mặt (thân +2, mặt +3, tóc +4), không co giãn (w = refW),
+xoá dấu mặt cũ bằng tô da trung bình mờ (sigma 9, viền 3 px). CHƯA làm: tách mắt+mày / miệng thành 2 layer, mask màu mắt (để lúc làm biểu cảm).

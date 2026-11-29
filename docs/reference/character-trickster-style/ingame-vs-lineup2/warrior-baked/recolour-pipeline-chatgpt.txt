@@ -1,0 +1,687 @@
+Chat Tay: https://chatgpt.com/c/6b0bed15-8188-83ec-90b2-10b03cca773d
+29/11/2026 - giai phap doi mau toc toan dien (cau hoi: xem tin nhan truoc trong chat)
+
+
+Giải pháp đổi màu nhân vật lâu dài cho zenoniaClone
+Tôi đề xuất giữ phương án vẽ nguyên con, nhưng thay đổi cách sản xuất hình ảnh ngay từ đầu để phục vụ việc đổi màu.
+Không nên tiếp tục vẽ tóc vàng rồi yêu cầu công cụ phân biệt đâu là tóc vàng cam, đâu là da màu cam. Cách đó có thể sửa được từng hình, nhưng không phù hợp khi game có hàng nghìn khung hình chuyển động.
+Có hai vấn đề cần tách riêng:
+Xác định vùng cần đổi màu: Điểm ảnh nào thuộc tóc, mắt, áo, da hoặc trang bị?
+Thực hiện đổi màu: Điểm ảnh đó phải được tô màu mới như thế nào để giữ nguyên độ đẹp?
+Shader HeroRecolor hiện tại đã giải quyết khá tốt vấn đề thứ hai. Vấn đề lớn nhất nằm ở vấn đề thứ nhất.
+Không có công nghệ nhận diện màu nào có thể đảm bảo tự động chính xác 100% trên mọi hình ảnh do AI vẽ. Muốn không lem màu, phải có mặt nạ chính xác, được kiểm tra trước khi đưa vào game.
+1. So sánh sáu phương án
+Các điểm dưới đây là đánh giá mức độ phù hợp với quy trình sử dụng ChatGPT để vẽ nhân vật của zenoniaClone, không phải giới hạn tuyệt đối của từng công nghệ.
+Phương án
+Độ phù hợp
+Khả năng tự động hóa
+Khuyến nghị
+A. Vẽ tóc xám ngay từ đầu
+9,5/10
+Cao
+Nên dùng
+B. AI vẽ thêm ảnh mặt nạ riêng
+5/10
+Thấp
+Không dùng làm phương pháp chính
+C. Vẽ tóc bằng màu khóa
+9/10
+Cao
+Phương án dự phòng tốt
+D. Xoay sắc màu HSV
+5,5/10
+Cao
+Không nên thay shader hiện tại
+E. Đổi bảng màu chỉ số
+9/10
+Cao sau khi chuẩn hóa
+Tốt về lâu dài
+F. Vẽ tóc cùng nhân vật rồi tách lớp
+9,5/10
+Tùy công cụ
+Tốt nhất nếu có dữ liệu lớp chính xác
+A. Vẽ tóc màu xám trung tính ngay trong bản gốc
+Đây là cách đơn giản và phù hợp nhất với hệ thống hiện tại.
+Thay vì vẽ Warrior tóc vàng, ngay từ đầu yêu cầu ChatGPT vẽ Warrior với tóc xám trung tính. Mọi thứ khác vẫn giữ màu bình thường.
+Tóc sử dụng các mức xám từ tối đến sáng, có đầy đủ lọn tóc, khối tóc, bóng đổ và vùng phản chiếu trắng.
+Sau đó công cụ nhận diện những điểm ảnh gần màu xám trong vùng đầu để tạo mặt nạ tóc.
+Ví dụ bảng màu nguồn:
+Thành phần tóc
+Màu xám tham khảo
+Viền
+#1F1F1F
+Vùng tối
+#474747
+Vùng bóng
+#696969
+Màu chính
+#A6A6A6
+Vùng sáng
+#DBDBDB
+Phản chiếu mạnh nhất
+#FFFFFF
+Các giá trị trên tương ứng gần đúng với năm mốc tông hiện tại của shader nếu tính trực tiếp trên giá trị màu ảnh. Cần xác nhận shader đang dùng cách tính độ sáng nào trước khi khóa bảng màu.
+Ưu điểm:
+Không còn màu vàng cam gốc trong phần tóc đã chuyển xám đúng.
+Tóc và da dễ phân biệt hơn.
+Giữ được phong cách vẽ nguyên con.
+Không cần AI tạo thêm một hình mặt nạ.
+Phù hợp với shader HeroRecolor đang có.
+Dễ tạo thêm nhiều màu tóc.
+Nhược điểm:
+Mắt trắng, viền đen, băng dán trắng và một số phụ kiện cũng có thể là màu xám.
+Điểm ảnh ở ranh giới tóc và da có thể mang màu pha trộn.
+ChatGPT không đảm bảo tóc luôn có ba kênh màu đỏ, xanh lá, xanh dương bằng nhau tuyệt đối.
+Không thể chỉ dựa vào điều kiện “điểm ảnh màu xám” để xác định tóc.
+Kết luận: Nên sử dụng làm tiêu chuẩn hình ảnh nguồn, kết hợp với mặt nạ theo vùng và kiểm tra ranh giới.
+B. Yêu cầu ChatGPT vẽ thêm một ảnh mặt nạ riêng cho từng frame
+Ví dụ, ảnh thứ nhất là nhân vật hoàn chỉnh. Ảnh thứ hai là hình chỉ đánh dấu tóc màu đỏ, áo màu xanh lá, mắt màu xanh dương.
+Về lý thuyết, đây là một phương pháp rất tốt nếu cả hai hình được xuất từ cùng một file vẽ có nhiều lớp.
+Nhưng đối với ChatGPT tạo ảnh, có một vấn đề lớn: ảnh mặt nạ được tạo ở lần thứ hai không đảm bảo trùng khớp từng điểm ảnh với ảnh thứ nhất.
+AI có thể vô tình thay đổi kích thước đầu, vị trí tóc, hình dáng mắt, độ rộng lọn tóc hoặc vị trí của cả nhân vật.
+Chỉ cần lệch 1–2 điểm ảnh ở kích thước sprite trong game là có thể tạo ra viền màu.
+Với hàng nghìn khung hình, việc sửa những sai lệch này rất tốn công.
+Kết luận: Mặt nạ riêng là đúng về mặt kỹ thuật, nhưng không nên giao cho AI vẽ lại thành một ảnh độc lập. Nên để công cụ tạo mặt nạ trực tiếp từ chính hình gốc đã duyệt.
+C. Vẽ tóc bằng một màu khóa riêng
+Ví dụ, toàn bộ tóc sử dụng các sắc độ xanh lá. Công cụ sẽ nhận diện vùng xanh lá, chuyển thành xám rồi tạo mặt nạ.
+Màu khóa không phải màu tóc người chơi nhìn thấy. Nó chỉ là màu kỹ thuật dùng trong quá trình sản xuất.
+Ưu điểm: Dễ phân biệt tóc với da, mắt và nhiều loại trang phục. Có thể tự động nhận diện cả những lọn tóc nhỏ tốt hơn cách tìm vùng xám.
+Nhược điểm: Xanh lá có thể trùng với trang phục Archer, Cleric hoặc các phụ kiện khác. Màu khóa cũng có thể bị pha với da ở ranh giới, tạo viền xanh nếu xử lý không đúng.
+Không được vẽ toàn bộ tóc chỉ bằng một màu xanh phẳng. Vẫn phải có nhiều cấp độ sáng tối, nếu không tóc sẽ mất chiều sâu.
+Ngoài ra, màu khóa của tóc tuyệt đối không được trùng với màu nền dùng để tách nhân vật.
+Kết luận: Đây là phương án rất đáng thử nếu tóc xám vẫn khó nhận diện. Có thể sử dụng màu khóa riêng cho từng vùng, nhưng phải loại bỏ hoàn toàn màu kỹ thuật trước khi đưa hình vào game.
+D. Xoay sắc HSV thay cho bảng năm tông
+HSV là cách biểu diễn màu theo sắc màu, độ rực và độ sáng.
+Ví dụ, chuyển sắc vàng sang tím hoặc xanh lá mà vẫn giữ tương đối độ sáng ban đầu.
+Phương pháp này có một số ưu điểm: tính toán đơn giản, giữ được nhiều chuyển màu của bản gốc và có thể tạo rất nhiều màu tóc.
+Nhưng có những nhược điểm quan trọng:
+Tóc vàng chuyển sang bạc chưa chắc tự nhiên.
+Tóc vàng chuyển sang đen có thể vẫn quá sáng.
+Vùng bóng màu cam có thể biến thành những màu không mong muốn.
+Không giải quyết được vấn đề xác định đâu là tóc, đâu là da.
+Khó kiểm soát chính xác màu sắc theo phong cách mỹ thuật mong muốn.
+Shader hiện tại sử dụng bảng năm tông có lợi thế lớn hơn: có thể chủ động thiết kế màu viền, vùng tối, vùng bóng, màu chính và vùng sáng cho từng màu tóc.
+Kết luận: Không nên thay HeroRecolor bằng HSV. Có thể dùng HSV làm công cụ thử màu trong quá trình thiết kế, nhưng không nên dùng làm phương pháp nhuộm chính.
+E. Đổi bảng màu chỉ số như Trickster và Ragnarok
+Đây là phương pháp rất đáng học hỏi từ các game 2D đời trước.
+Thay vì mỗi điểm ảnh lưu trực tiếp một màu, điểm ảnh lưu một số chỉ đến màu trong bảng màu.
+Ví dụ:
+Chỉ số màu
+Ý nghĩa
+1–31
+Màu da
+32–63
+Màu tóc
+64–79
+Màu mắt
+80–127
+Màu trang phục
+128–191
+Màu trang bị
+192–255
+Các màu khác
+Đây là ví dụ cách phân chia, không phải bảng màu chính thức của Trickster hay Ragnarok.
+Khi người chơi nhuộm tóc, game chỉ thay đổi các màu thuộc nhóm tóc. Những màu thuộc da, mắt và trang phục không bị ảnh hưởng, kể cả khi chúng có màu ban đầu giống nhau.
+Tài liệu phân tích định dạng hình ảnh của Ragnarok xác nhận game sử dụng ảnh màu chỉ số với bảng tối đa 256 màu. Tài liệu phân tích Trickster cũng mô tả việc phân chia các nhóm màu phục vụ hệ thống nhuộm và thay đổi trang phục. 
+Ragnarok Research Lab
++2
+Ưu điểm:
+Không lem màu nếu các chỉ số được phân loại chính xác.
+Không cần vẽ nhiều phiên bản màu.
+Tiết kiệm dữ liệu.
+Rất phù hợp với game nhiều nhân vật.
+Dễ mở rộng hệ thống nhuộm tóc, mắt và áo.
+Nhược điểm:
+ChatGPT không xuất trực tiếp hình ảnh với bảng màu chỉ số được phân loại theo từng bộ phận.
+Vẫn cần công cụ xác định vùng tóc, mắt và áo lúc đầu.
+Giới hạn 256 màu có thể làm mất độ đẹp của tranh vẽ hiện tại.
+Nếu ép ảnh vào quá ít màu, các vùng chuyển sáng tối có thể bị mất chi tiết.
+Kết luận: Nên học nguyên lý của Trickster và Ragnarok, nhưng không cần sao chép giới hạn 256 màu của các game cũ.
+Có thể xây dựng một phiên bản hiện đại bằng cách kết hợp ảnh màu đầy đủ, mặt nạ phân vùng và bảng màu. Hệ thống HeroRecolor hiện tại thực chất đã đi gần đến hướng này.
+F. Vẽ tóc cùng nhân vật rồi tách thành lớp riêng
+Phương án này khác cách ghép rời cũ.
+Cách cũ là vẽ thân trước, sau đó vẽ tóc riêng rồi tìm cách ghép vào.
+Cách mới là vẽ nguyên con thật đẹp, sau đó dùng công cụ tách tóc từ chính hình đã duyệt.
+Nếu chỉ muốn đổi màu tóc, không nhất thiết phải tách tóc thành hình riêng. Chỉ cần mặt nạ là đủ.
+Nếu muốn thay đổi kiểu tóc, có thể tách cả đầu tại vị trí cổ.
+Ưu điểm:
+Giữ được vẻ đẹp của hình nguyên con.
+Đổi màu tóc dễ dàng nếu đã xác định chính xác lớp tóc.
+Có thể thêm nhiều kiểu đầu mà không phải vẽ lại toàn bộ thân người.
+Phù hợp với hệ thống nhiều class và trang bị.
+Nhược điểm:
+Hình nguyên con không chứa những phần bị tóc che khuất.
+Khi tách tóc ra, có thể thiếu một phần trán, tai hoặc sọ.
+Tóc dài có thể nằm cả trước và sau thân người.
+Nếu thay đầu, cần căn chính xác vị trí cổ trong từng khung hình.
+Kết luận: Nên dùng khi mở rộng hệ thống kiểu tóc. Không cần triển khai ngay nếu mục tiêu hiện tại chỉ là đổi màu.
+2. Phương án tôi lựa chọn
+Tôi chọn kết hợp A + E, sau này mở rộng thêm F.
+Cụ thể:
+A: Vẽ tóc bằng màu xám trung tính ngay từ đầu.
+E: Lưu thông tin từng vùng và sử dụng bảng màu để nhuộm, học theo nguyên lý của Trickster và Ragnarok.
+F: Cho phép thay cả đầu hoàn chỉnh khi cần thêm kiểu tóc mới.
+C: Sử dụng màu khóa đặc biệt nếu có vùng quá khó nhận diện bằng màu xám.
+Không sử dụng ảnh mặt nạ do AI vẽ lại độc lập làm dữ liệu chính. Không sử dụng HSV làm phương pháp nhuộm chính.
+3. Thiết kế hệ thống HeroRecolor V2
+Tôi đề xuất mỗi bộ hình nhân vật có ba loại dữ liệu.
+1. Hình nhân vật gốc — Base Texture
+Hình nguyên con đã duyệt. Tóc xám, khuôn mặt, trang phục và vũ khí đầy đủ. Đây là hình ảnh chính của nhân vật.
+2. Mặt nạ phân vùng — Mask Texture
+Xác định chính xác vùng tóc, áo, mắt và các bộ phận được phép đổi màu.
+3. Bảng màu — Palette
+Chứa 11 màu tóc hiện tại, các màu mắt và màu trang phục. Có thể bổ sung mà không cần vẽ lại nhân vật.
+3.1. Chuẩn hóa các kênh mặt nạ RGBA
+Giữ nguyên hai kênh hiện tại và bổ sung các kênh còn lại.
+Kênh
+Vùng đổi màu
+Quy định
+R – Đỏ
+Tóc
+Bao gồm lông mày nếu muốn
+G – Xanh lá
+Áo
+Chỉ phần vải được phép nhuộm
+B – Xanh dương
+Mắt
+Chỉ phần tròng mắt có màu
+A – Kênh thứ tư
+Dự phòng
+Phụ kiện, màu phụ trang phục hoặc vùng khác
+Mỗi kênh chứa giá trị từ 0 đến 1:
+0: Không đổi màu.
+1: Đổi màu hoàn toàn.
+Giá trị ở giữa: Đổi màu một phần tại ranh giới.
+Lưu ý kênh A của mặt nạ không phải độ trong suốt của nhân vật. Độ trong suốt vẫn lấy từ ảnh nhân vật gốc.
+Nếu sau này cần nhiều hơn bốn vùng, có thể bổ sung ảnh mặt nạ thứ hai.
+3.2. Không bắt buộc mọi vùng đều phải vẽ xám
+Bộ phận
+Màu nguồn đề xuất
+Tóc
+Xám trung tính
+Lông mày
+Xám nếu nhuộm cùng tóc
+Tròng mắt
+Xám hoặc màu khóa riêng nếu cần đổi màu
+Lòng trắng mắt
+Trắng bình thường
+Đồng tử
+Đen, không nhuộm
+Da
+Màu da bình thường
+Áo được phép nhuộm
+Xám hoặc màu khóa riêng
+Họa tiết trên áo
+Giữ màu gốc
+Vũ khí
+Giữ màu gốc
+Băng dán
+Giữ màu gốc
+Nếu vẽ cả tóc và áo màu xám, công cụ vẫn phải phân biệt hai vùng bằng vị trí và mặt nạ riêng.
+Không cần biến toàn bộ nhân vật thành ảnh đen trắng.
+4. Bảng năm tông hiện tại có đủ tốt không?
+Có. Nên giữ nguyên nguyên lý hiện tại.
+Năm tông đang sử dụng:
+Tông
+Độ sáng nguồn
+Viền
+0,12
+Tối
+0,28
+Bóng
+0,41
+Chính
+0,65
+Sáng
+0,86
+Ví dụ cùng một vùng tóc xám có thể được chuyển thành nhiều bảng màu khác nhau:
+Viền
+Tối
+Bóng
+Chính
+Sáng
+Xám nguồn
+Vàng
+Bạc
+Hồng
+Olive
+Than đen
+Bảng màu minh họa, không phải bảng màu chính thức đang sử dụng trong game.
+Tôi chỉ đề xuất bổ sung hai điểm:
+Thứ nhất: Nội suy mượt giữa năm tông, không ép mọi điểm ảnh vào đúng năm màu. Điều này giữ được nét vẽ mềm và chi tiết của tóc.
+Thứ hai: Có thêm cách xử lý vùng sáng nhất gần trắng. Không để mọi điểm ảnh sáng hơn 0,86 đều bị ép thành một màu giống nhau. Nếu không, tóc có thể mất những vệt phản chiếu đẹp nhất.
+Có thể bổ sung hai mốc đầu cuối 0 và 1, hoặc xử lý riêng chúng trong shader. Không nhất thiết phải thay toàn bộ bảng màu đang có.
+5. Xử lý mép răng cưa và viền màu
+Đây là phần quan trọng nhất nếu muốn hệ thống thực sự sạch.
+5.1. Tại sao vẫn có thể lem màu khi dùng tóc xám?
+Trong ảnh vẽ, ranh giới giữa tóc và da không phải lúc nào cũng sắc nét tuyệt đối.
+Có những điểm ảnh chứa hỗn hợp của hai màu:
+70% màu tóc.
+30% màu da.
+Kỹ thuật này gọi là anti-alias, tức làm mịn mép hình để không bị răng cưa.
+Nếu công cụ đổi màu toàn bộ điểm ảnh đó, một phần màu da cũng bị nhuộm.
+Nếu công cụ không đổi màu điểm ảnh đó, một phần màu tóc cũ vẫn còn.
+Vì vậy, mặt nạ chỉ chứa 0 và 1 không phải lúc nào cũng đủ.
+5.2. Mặt nạ mềm tại ranh giới
+Ví dụ minh họa mặt nạ có giá trị trung gian ở ranh giới tóc và da.
+Mặt nạ nên thể hiện mức độ một điểm ảnh thuộc về vùng tóc.
+Tuy nhiên, chỉ dùng mặt nạ mềm vẫn chưa đảm bảo sạch tuyệt đối. Những điểm ảnh pha trộn đã chứa cả màu da lẫn màu tóc trong ảnh gốc.
+Muốn xử lý chính xác hơn, công cụ cần tách hoặc ước lượng phần màu tóc và phần màu da tại ranh giới, sau đó chỉ đổi thành phần tóc.
+Nếu có dữ liệu lớp vẽ gốc thì việc này dễ hơn nhiều. Với ảnh nguyên con do AI tạo, một số điểm ảnh phải được ước lượng hoặc sửa thủ công.
+5.3. Không mở rộng mặt nạ toàn bộ
+Không nên dùng cách mở rộng mặt nạ thêm 1–3 pixel ở mọi phía để chữa viền.
+Làm như vậy có thể chữa chỗ sót màu tóc nhưng lại ăn vào da, tai, mắt hoặc áo.
+Thay vào đó:
+Mở rộng có chọn lọc ở những vùng tóc bị bỏ sót.
+Khóa những vùng da và mắt không được nhuộm.
+Chỉ làm mềm tại ranh giới thực sự cần thiết.
+Giữ nguyên viền đen trung tính nếu không muốn nhuộm viền.
+5.4. Viền màu hồng từ nền #FF00FF
+Đây là một lỗi khác với việc nhuộm tóc.
+Khi tách nền hồng, những điểm ảnh ở mép nhân vật có thể chứa một phần màu hồng từ nền gốc.
+Nếu chỉ xóa các điểm ảnh đúng màu #FF00FF, những điểm ảnh pha hồng vẫn tồn tại.
+Công cụ cần thực hiện:
+Tách nền.
+Tạo độ trong suốt ở mép.
+Loại bỏ màu hồng đã pha vào mép nhân vật.
+Điền màu hợp lý vào vùng trong suốt sát mép để tránh lỗi khi Unity lấy mẫu ảnh.
+Nên thực hiện bước này trước khi tạo mặt nạ nhuộm tóc.
+6. Cách giữ hình trùng khớp khi ChatGPT vẽ lại
+Đây là giới hạn cần chấp nhận của công nghệ tạo ảnh AI.
+Không có câu lệnh nào đảm bảo ChatGPT sửa một hình mà mọi điểm ảnh ngoài vùng yêu cầu đều giữ nguyên tuyệt đối.
+Ngay cả bản Warrior tóc xám vừa tạo cũng có những thay đổi nhỏ về kích thước ảnh, lọn tóc, chi tiết khuôn mặt và trang phục so với bản tóc vàng.
+Bản tóc xám có thể rất đẹp, nhưng không nên lấy nó làm mặt nạ để chồng lên bản tóc vàng cũ.
+Quy tắc bắt buộc
+Mỗi phiên bản hình nhân vật phải có mặt nạ được tạo từ chính phiên bản đó.
+Không dùng mặt nạ của bản V1 cho bản V2 chỉ vì hai hình nhìn giống nhau.
+Nếu cần đối chiếu hai hình, công cụ có thể căn theo đỉnh đầu, cằm, cổ, bàn chân và kích thước cơ thể. Nhưng việc căn chỉnh chỉ giúp giảm sai lệch tổng thể, không đảm bảo từng lọn tóc trùng nhau.
+Nếu muốn giữ tuyệt đối từng chi tiết ngoài tóc, phải sử dụng công cụ chỉnh điểm ảnh trên chính hình gốc, không tạo lại hình bằng AI.
+Cách quản lý dữ liệu
+Ví dụ:
+Plain text
+Warrior/
+  HairStyle01/
+    Idle/
+      Down/
+        Base.png
+        Mask.png
+        Metadata.json
+      DownRight/
+        Base.png
+        Mask.png
+        Metadata.json
+    Walk/
+    Attack/
+    Skills/
+Trong file thông tin có thể lưu:
+Tên class.
+Kiểu đầu.
+Loại chuyển động.
+Hướng.
+Số thứ tự khung hình.
+Kích thước hình.
+Điểm gắn đầu.
+Điểm gốc dưới chân.
+Phiên bản hình.
+Mã kiểm tra nội dung của hình gốc.
+Nếu hình gốc thay đổi, công cụ tự động báo mặt nạ cần được kiểm tra hoặc tạo lại.
+7. Quy trình sản xuất từ đầu đến cuối
+Tôi đề xuất quy trình gồm 10 bước.
+Bước 1 — Khóa thiết kế nhân vật
+Mỗi class có một bộ hình chuẩn đã được duyệt.
+Đối với Warrior, phải giữ đúng ngoại hình đã đạt 9,3–9,5 điểm:
+Tỉ lệ đầu và cơ thể.
+Kiểu tóc.
+Khuôn mặt.
+Băng dán má trái.
+Trang phục.
+Kiếm tay phải.
+Khiên tay trái.
+Phong cách vẽ và độ tương phản.
+Hình chuẩn có thể giữ tóc vàng để tham khảo mỹ thuật. Hình dùng sản xuất có thể sử dụng tóc xám.
+Bước 2 — Viết yêu cầu vẽ đúng chuẩn ngay từ đầu
+Đây là nội dung nên bổ sung vào tất cả yêu cầu vẽ nhân vật sau này:
+Mẫu yêu cầu vẽ cho ChatGPT
+Sao chép
+Vẽ nguyên con, giữ chính xác thiết kế nhân vật tham chiếu.
+Toàn bộ tóc, tóc mái, tóc mai, tóc gáy và chỏm tóc phải là các sắc xám trung tính, không có sắc vàng, cam, đỏ, hồng, xanh hoặc tím trong tóc.
+Giữ đầy đủ độ sáng tối, chiều sâu, từng lọn tóc và vệt phản chiếu trắng. Lông mày màu xám trung tính nếu được nhuộm cùng tóc. Viền tóc đen hoặc xám đậm.
+Da, tai, mắt, băng dán, trang phục và trang bị giữ màu thiết kế gốc.
+Ranh giới tóc và da rõ ràng, không có ánh sáng màu tóc hắt sang da. Hình đặc, không bán trong suốt, không vệt mờ chuyển động.
+Nền phẳng #FF00FF, không bóng đổ, không chữ, không khung.
+Giữ đồng nhất kích thước đầu, cơ thể, vị trí chân và thiết kế giữa các khung hình.
+Khi cần đổi màu mắt hoặc áo, bổ sung quy định tương ứng.
+Không cần bắt AI sử dụng chính xác năm mã màu xám. Điều đó có thể làm hình vẽ mất tự nhiên. Việc chuẩn hóa màu nên do công cụ xử lý sau.
+Bước 3 — Kiểm tra mỹ thuật trước khi xử lý kỹ thuật
+Chỉ đưa hình vào công cụ khi hình đã đạt yêu cầu về vẻ đẹp.
+Ví dụ, nếu Warrior tóc xám đẹp nhưng khuôn mặt khác bản chuẩn, phải xử lý vấn đề đó trước.
+Không nên mất thời gian tạo mặt nạ cho một hình chưa được duyệt.
+Bước 4 — Tách nền và căn kích thước
+Công cụ tự động thực hiện:
+Xóa nền hồng.
+Xử lý viền hồng.
+Xác định kích thước nhân vật.
+Đặt nhân vật vào ô hình chuẩn.
+Căn điểm gốc dưới chân.
+Lưu vị trí đầu, cổ và tay nếu cần.
+Mọi mặt nạ sau đó phải sử dụng cùng hệ tọa độ với hình đã căn chỉnh.
+Bước 5 — Tạo mặt nạ tự động
+Tôi đề xuất công cụ nhận diện tóc theo nhiều điều kiện kết hợp, thay vì chỉ kiểm tra màu.
+Điều kiện
+Mục đích
+Nằm trong vùng đầu
+Loại bỏ kiếm, giày, trang phục
+Gần màu xám trung tính
+Phân biệt với da
+Kết nối với khối tóc chính
+Loại bỏ các vùng xám không liên quan
+Không nằm trong vùng bảo vệ
+Bảo vệ mắt, tai, da, băng dán
+Phân tích ranh giới
+Bắt những lọn tóc nhỏ và mép pha màu
+Kiểm tra độ trong suốt
+Loại bỏ nền
+Có thể dùng các phương pháp nhận diện vùng như OpenCV, GrabCut hoặc mô hình phân vùng hình ảnh để hỗ trợ.
+Nhưng kết quả của chúng chỉ nên được xem là mặt nạ đề xuất, chưa phải dữ liệu đã được duyệt.
+Bước 6 — Tạo công cụ sửa mặt nạ
+Đây là công cụ rất nên đầu tư.
+Không cần xây dựng một phần mềm chỉnh ảnh phức tạp như Photoshop.
+Chỉ cần có những chức năng sau:
+Chức năng
+Mục đích
+Hiển thị mặt nạ đè lên nhân vật
+Xem vùng đang được nhuộm
+Bút thêm mặt nạ
+Sửa vùng tóc bị bỏ sót
+Bút xóa mặt nạ
+Sửa vùng da bị nhuộm nhầm
+Tô theo vùng liên thông
+Chọn nhanh lọn tóc
+Khóa vùng bảo vệ
+Tránh ăn nhầm mắt và da
+Phóng to 4–16 lần
+Sửa điểm ảnh nhỏ
+Xem thử màu bạc và đen
+Phát hiện viền màu
+Xem tất cả khung hình liên tục
+Phát hiện lỗi khi chuyển động
+Sao chép mặt nạ sang frame gần giống
+Tăng tốc, sau đó kiểm tra lại
+Tôi ưu tiên đầu tư công cụ này hơn việc liên tục yêu cầu ChatGPT vẽ lại các hình tóc khác màu.
+Bước 7 — Chuẩn hóa màu nguồn
+Sau khi mặt nạ chính xác, công cụ chuyển phần tóc thành xám trung tính thực sự.
+Lúc này có thể kiểm tra bằng số liệu:
+Kênh đỏ bằng kênh xanh lá.
+Kênh xanh lá bằng kênh xanh dương.
+Không còn sắc màu cũ trong vùng tóc thuần.
+Vùng không thuộc tóc không bị thay đổi.
+Với những điểm ảnh pha giữa tóc và da, cần xử lý riêng, không ép toàn bộ thành màu xám.
+Cách này loại bỏ sai lệch nhỏ do AI tạo ra.
+Bước 8 — Xuất hình và mặt nạ
+Mỗi bộ hình phải có ảnh gốc và mặt nạ tương ứng.
+Khi cắt, thu nhỏ, đổi kích thước hoặc ghép nhiều khung hình thành sheet, phải thực hiện chính xác cùng một phép biến đổi cho cả hai.
+Không được cắt ảnh nhân vật bằng một thuật toán và cắt mặt nạ bằng một thuật toán khác có kết quả tọa độ khác nhau.
+Bước 9 — Kiểm tra tất cả bảng màu
+Công cụ dựng tự động các bảng so sánh giống bảng 8 hướng × 7 màu mà bạn đã thực hiện trước đó.
+Mỗi khi có hình mới, tự động kiểm tra với toàn bộ 11 màu tóc.
+Đặc biệt ưu tiên các màu dễ lộ lỗi: bạc, đen, xanh lá, tím và vàng mặc định.
+Bước 10 — Đưa vào Unity và kiểm tra chuyển động
+Chỉ nhập các hình và mặt nạ đã vượt qua bước kiểm tra.
+Sau đó xem trực tiếp trong game, bao gồm đứng yên, đi bộ, đánh thường và thi triển kỹ năng.
+Một bộ hình đứng yên đẹp chưa đảm bảo màu tóc sẽ ổn định khi chuyển động.
+8. Có cần sửa shader HeroRecolor không?
+Có, nhưng chỉ cần nâng cấp, không cần viết lại toàn bộ.
+Thành phần hiện tại
+Quyết định
+_MaskTex
+Giữ
+Kênh R đổi màu tóc
+Giữ
+Kênh G đổi màu áo
+Giữ
+Bảng năm tông
+Giữ
+11 màu tóc
+Giữ
+Nội suy màu
+Kiểm tra và cải thiện nếu cần
+Kênh B đổi màu mắt
+Bổ sung
+Kênh A dự phòng
+Bổ sung
+Mặt nạ mềm
+Hỗ trợ
+Độ sáng nguồn tại ranh giới
+Cải thiện nếu cần
+8.1. Công thức đổi màu cơ bản
+Nguyên lý đơn giản:
+Plain text
+Màu gốc = đọc ảnh nhân vật
+Độ sáng = đọc độ sáng nguồn
+Mặt nạ tóc = đọc kênh R
+Màu tóc mới = tra bảng màu theo độ sáng
+Màu kết quả = pha giữa:
+    màu gốc
+    màu tóc mới
+theo giá trị mặt nạ tóc
+Cách này đủ tốt với vùng tóc thuần và phần lớn ảnh đã được xử lý sạch.
+Đối với điểm ảnh pha giữa tóc và da, cần dữ liệu màu tóc riêng tại ranh giới hoặc xử lý ngoại tuyến chính xác hơn. Không nên kỳ vọng chỉ sửa một phép pha màu trong shader là giải quyết được mọi trường hợp.
+8.2. Nên bổ sung ảnh lưu độ sáng nguồn nếu cần
+Hiện tại shader lấy độ sáng trực tiếp từ ảnh nhân vật.
+Cách đó có thể tiếp tục sử dụng.
+Tuy nhiên, về lâu dài, nếu muốn độ chính xác cao hơn, có thể lưu riêng độ sáng chuẩn của vùng tóc, mắt và áo. Việc này đặc biệt hữu ích khi ảnh màu ở ranh giới bị pha với các bộ phận khác.
+Chưa cần làm ngay nếu HeroRecolor hiện tại đã đáp ứng tốt.
+8.3. Cài đặt hình ảnh trong Unity
+Đây là những thiết lập tôi khuyên sử dụng khi thử nghiệm.
+Thiết lập
+Ảnh nhân vật
+Ảnh mặt nạ
+sRGB
+Bật với ảnh màu thông thường
+Tắt
+Compression
+None khi kiểm tra chất lượng
+None
+Filter Mode
+Bilinear hoặc Point tùy phong cách
+Phối hợp với ảnh nhân vật
+Wrap Mode
+Clamp
+Clamp
+Mip Maps
+Tắt khi thử nghiệm sprite 2D
+Tắt
+Kích thước
+Giữ nguyên
+Giống ảnh nhân vật
+Alpha Is Transparency
+Bật khi phù hợp
+Tắt
+Unity có thiết lập riêng cho việc đọc ảnh màu và ảnh dữ liệu, đồng thời có cơ chế xử lý màu ở vùng trong suốt để giảm lỗi viền khi lọc ảnh. 
+Scripting API: TextureImporterSettings
++2
+Những lưu ý quan trọng:
+Mặt nạ là dữ liệu, không phải ảnh màu. Không bật sRGB cho mặt nạ.
+Kiểm tra shader đang tính độ sáng trong không gian màu Linear hay Gamma. Nếu không thống nhất, năm mốc độ sáng có thể cho kết quả khác dự kiến.
+Nếu dùng bảng màu chỉ số, không nội suy trực tiếp giữa các số chỉ mục.
+Nếu dùng Sprite Atlas (ảnh lớn chứa nhiều sprite), ảnh gốc và mặt nạ phải có cùng tọa độ đóng gói, hoặc shader phải có cách chuyển tọa độ chính xác.
+Không cho Unity tự xoay, cắt hoặc đóng gói hai ảnh theo hai cách không tương ứng.
+Cần đủ khoảng đệm giữa các ô hình để màu không tràn sang ô bên cạnh.
+Với phong cách vẽ hiện tại của zenoniaClone, tôi sẽ không bắt buộc dùng Point Filter (lọc ảnh không làm mịn). Bilinear có thể phù hợp hơn ở một số kích thước hiển thị. Cần so sánh trực tiếp trong game.
+9. Mở rộng cho nhiều kiểu tóc và khuôn mặt
+Sau khi Warrior đã có đủ chuyển động, nếu muốn thêm kiểu tóc mới, tôi đề xuất thay cả đầu ở cổ, thay vì quay lại hệ thống đầu trọc và tóc ghép rời.
+Mỗi kiểu đầu là một thiết kế hoàn chỉnh.
+Ví dụ:
+Bộ đầu
+Nội dung
+Head01
+Tóc nhọn, mặt tự tin
+Head02
+Tóc ngắn, mặt điềm tĩnh
+Head03
+Tóc dài, mặt mạnh mẽ
+Head04
+Tóc buộc, mặt tinh nghịch
+Mỗi bộ đầu có 8 hướng và mặt nạ riêng.
+Công cụ cần lưu vị trí gắn đầu tại cổ cho mỗi khung hình thân người.
+Khi đầu chuyển động mạnh, cúi, ngẩng hoặc tóc bay khi đánh, cần thêm những hình đầu tương ứng. Không nên chỉ lấy một hình đứng yên rồi gắn cứng vào mọi chuyển động.
+Với tóc dài chạm vai hoặc lưng, có thể cần một lớp tóc sau riêng để che khuất đúng vị trí.
+Đây vẫn là phương án lai. Không quay lại việc chia nhỏ từng con mắt, lông mày và miệng như trước.
+10. Khối lượng sản xuất khi mở rộng
+Giả sử giữ cách làm:
+8 hướng.
+Đứng yên: 1 khung hình.
+Đi bộ: 8 khung hình.
+Đánh thường: 8 khung hình.
+Sáu class.
+Hạng mục
+Số khung hình
+Đứng yên
+48
+Đi bộ
+384
+Đánh thường
+384
+Tổng
+816
+Nếu mỗi khung hình có mặt nạ RGBA chứa thông tin tóc, mắt và áo, vẫn chỉ cần 816 mặt nạ tương ứng.
+Không cần tạo riêng 816 mặt nạ tóc, 816 mặt nạ mắt và 816 mặt nạ áo thành ba bộ ảnh độc lập.
+Cũng không cần vẽ lại 11 lần vì có 11 màu tóc.
+Hạng mục
+Số lượng
+Hình nhân vật
+816
+Mặt nạ RGBA
+816
+Màu tóc
+11 bảng màu
+Số biến thể màu tóc có thể hiển thị
+8.976 khung hình biến thể
+Chưa tính kỹ năng, các bộ đầu khác và trang bị.
+Điều quan trọng là hệ thống có thể tạo ra rất nhiều biến thể mà không phải vẽ lại toàn bộ nhân vật.
+11. Quy trình kiểm tra chất lượng (QA)
+Tôi đề xuất chia thành ba cấp kiểm tra.
+Cấp 1 — Kiểm tra tự động bằng công cụ
+Danh sách kiểm tra tự động
+0/8
+Ảnh gốc và mặt nạ cùng kích thước
+Mặt nạ đúng phiên bản ảnh gốc
+Vùng tóc thuần có màu xám trung tính
+Không nhuộm các vùng da đã được bảo vệ
+Không có mặt nạ ngoài vùng nhân vật có hình
+Không có vùng mắt và tóc chồng nhau sai quy định
+Không còn viền màu nền hồng
+Mọi hướng và frame đều có dữ liệu mặt nạ
+Cấp 2 — Kiểm tra mỹ thuật
+Bài kiểm tra
+Yêu cầu
+Tóc bạc
+Không còn cam vàng
+Tóc đen
+Không còn viền cam đỏ
+Tóc xanh
+Không lem sang da
+Tóc tím
+Đồng nhất giữa các hướng
+Tóc vàng
+Đẹp gần bằng bản thiết kế gốc
+Đổi màu mắt
+Chỉ đổi tròng mắt
+Đổi màu áo
+Không đổi da, nút kim loại hoặc họa tiết được bảo vệ
+Nền sáng
+Không có viền tối bất thường
+Nền tối
+Không có viền sáng hoặc hồng
+Phóng to
+Không phát hiện vùng nhuộm sai rõ ràng
+Có thể bổ sung một chế độ kiểm tra bằng màu xanh lơ cực rực. Màu này không cần cho người chơi sử dụng, chỉ dùng để phát hiện những vùng lem màu rất nhỏ.
+Cấp 3 — Kiểm tra chuyển động trong game
+Xem cả tám hướng.
+Xem từng khung hình đi bộ.
+Xem từng khung hình đánh thường.
+Xem chuyển động ở tốc độ bình thường và tốc độ chậm.
+Kiểm tra tóc không nhấp nháy màu khi chuyển khung hình.
+Kiểm tra mặt nạ không bị lệch khi đổi hướng.
+Kiểm tra trên PC và điện thoại.
+Kiểm tra hiệu năng khi nhiều người chơi xuất hiện cùng lúc.
+Phân loại lỗi
+Mức
+Lỗi
+Xử lý
+P0
+Mặt nạ lệch, nhuộm nhầm mắt, da hoặc cả trang phục
+Bắt buộc sửa
+P1
+Sót màu tóc cũ, viền màu, màu nhấp nháy khi chuyển động
+Bắt buộc sửa
+P2
+Màu hơi sáng hoặc tối hơn mong muốn
+Tinh chỉnh
+P3
+Khác biệt rất nhỏ về sắc độ giữa các hướng
+Có thể chấp nhận
+Tôi đề xuất tiêu chuẩn duyệt là không còn lỗi P0 và P1, chất lượng mỹ thuật đạt từ 9/10 trở lên.
+12. Bộ quy tắc chính thức để ghi vào tài liệu dự án
+ZENONIACLONE — RECOLOR STANDARD V2.0
+Tiêu chuẩn sản xuất hình ảnh có khả năng đổi màu
+Sao chép
+A. Quy định vẽ hình
+Vẽ nguyên con, duyệt vẻ đẹp trước.
+Tóc nguồn màu xám trung tính, giữ đầy đủ sáng tối.
+Màu tóc không được trùng màu nền tách hình.
+B. Quy định dữ liệu
+Mặt nạ tạo từ chính hình gốc đã duyệt.
+RGBA: R tóc, G áo, B tròng mắt, A dự phòng.
+Bảo vệ da, tai, mắt và phụ kiện không được nhuộm.
+Xử lý mép hình và mặt nạ mềm khi cần.
+Hình và mặt nạ phải cùng kích thước, tọa độ và phiên bản.
+C. Quy định công nghệ
+Đổi màu bằng bảng màu nội suy theo độ sáng.
+Tắt sRGB cho mặt nạ, tránh nén làm sai dữ liệu.
+Thêm kiểu tóc bằng bộ đầu hoàn chỉnh khi phù hợp.
+Không vẽ lại nhân vật chỉ để thêm màu.
+D. Quy định kiểm tra
+Kiểm tra mọi hướng, mọi frame và bảng màu.
+Không chấp nhận sót màu cũ, nhuộm nhầm hoặc nhấp nháy màu.
+Không còn lỗi P0/P1, mỹ thuật đạt từ 9/10.
+13. Việc nên làm ngay bây giờ
+Tôi chưa đề xuất vẽ lại ngay toàn bộ tám hướng Warrior tóc xám.
+Nên thử hoàn chỉnh quy trình mới trên một hướng trước, để tránh mất công sửa lại toàn bộ sau này.
+Thứ tự thực hiện:
+Lấy Warrior hướng xuống tóc xám vừa vẽ làm mẫu thử.
+Tạo mặt nạ từ chính hình tóc xám đó.
+Chuẩn hóa màu xám tuyệt đối bằng công cụ.
+Kiểm tra cả 11 màu tóc.
+Thử đổi màu mắt.
+Thử đổi màu phần áo đỏ.
+Kiểm tra các vùng tóc giáp da, tai, băng dán.
+Đưa vào Unity và so sánh với bản Warrior vàng đã duyệt.
+Thử tiếp bộ đi bộ 8 khung hình.
+Nếu tất cả đều đạt, khóa quy trình và áp dụng cho các class còn lại.
+Tôi chưa trực tiếp kiểm tra mã nguồn HeroRecolor, công cụ tạo mặt nạ và các thiết lập nhập hình hiện tại. Vì vậy, các thay đổi shader trên là đề xuất kiến trúc, chưa phải bản sửa đã được kiểm chứng trong game.
+Kết luận cuối cùng
+Đối với zenoniaClone, tôi sẽ chọn:
+Hạng mục
+Phương án
+Phong cách nhân vật
+Vẽ nguyên con
+Tóc nguồn
+Xám trung tính
+Đổi màu
+Bảng năm tông có nội suy
+Mặt nạ
+Tạo trực tiếp từ hình gốc
+Xử lý ranh giới
+Mặt nạ mềm và loại bỏ màu pha không mong muốn
+Thêm kiểu tóc
+Bộ đầu hoàn chỉnh
+Đổi màu mắt
+Kênh B
+Đổi màu áo
+Kênh G
+Kiểm tra
+Tự động kết hợp kiểm tra trực quan
+Giải pháp lâu dài không phải là tìm một thuật toán đoán màu tóc ngày càng thông minh. Giải pháp là chuẩn hóa hình vẽ ngay từ đầu, lưu chính xác thông tin từng vùng và không cho hình còn lỗi lọt vào game.
+Tóc xám giúp việc xác định vùng tóc dễ hơn. Mặt nạ chính xác giúp bảo vệ các bộ phận khác. Bảng màu giúp nhân vật có màu sắc đẹp.
+Ba yếu tố này kết hợp mới tạo thành một hệ thống hoàn chỉnh, có thể mở rộng cho hàng nghìn khung hình của cả sáu class mà vẫn giữ được vẻ đẹp của phương án vẽ nguyên con.

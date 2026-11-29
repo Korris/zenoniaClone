@@ -1,0 +1,18 @@
+Chat ChatGPT (Tay "Tân Korris"): "Thiết kế nhân vật Trickster" https://chatgpt.com/c/6b0ac4fb-2af8-83ec-a1bd-e172dec3eb59 (28/11/2026)
+Ref gửi: trickster-player-classes-job-trees-board-x2.png, trickster-ingame-sprites-x3.png (nguồn lifeto.co/characters), character-v3/asteria-character-art-direction-v1-6-classes.png
+
+PHÂN TÍCH TRICKSTER (ChatGPT tóm tắt):
+- Tỉ lệ ~2,5-2,8 đầu, tay chân tròn, giày lớn; mặt ngây thơ / tinh nghịch; trang phục thời trang hiện đại pha fantasy; màu tươi sáng; pixel art viền đậm mảng gọn; mỗi nhân vật một gu riêng ("cư dân thật" hơn là anh hùng mặc giáp).
+HƯỚNG ChatGPT ĐỀ XUẤT: "Asteria Urban Adventure" = Modern Fantasy Chibi, 70 % tinh thần Trickster + 30 % fantasy Asteria. Không tai / đuôi thú. Đầu 36-38 % chiều cao, tay + giày hơi to, không mũ, không giáp nặng, ít viền vàng.
+- Warrior nam: hoodie / áo khoác thể thao đỏ, găng, quần túi hộp, sneaker, kiếm + khiên nhỏ (đỏ cam, kem)
+- Wizard nữ: nữ sinh học viện phép thuật, áo khoác ngắn, váy xếp ly, trượng pha lê (tím lavender, xanh ngọc)
+- Assassin nữ: streetwear, áo khoác lửng, short, tất cao, tai nghe, song đao (hồng đậm, đen tím)
+- Mechanic nam: kỹ sư trẻ, áo khoác vàng, kính kỹ thuật, tai nghe, quần túi hộp, cờ lê, pháo tay (vàng mù tạt, denim)
+- Cleric nữ: cứu trợ / y tế cách điệu, váy ngắn, túi y tế, trượng chữa lành (trắng kem, mint)
+- Archer nam: nhà thám hiểm thành thị, áo khoác nhẹ, short, giày trekking, khăn choàng, cung tay trái (xanh lá, nâu sáng)
+
+ĐIỂM TỰ CHẤM: V1 7,8 (chưa đạt: còn giống Asteria cũ, nhiều viền vàng) -> V2 8,6 -> V3 9,0 "ĐẠT CONCEPT, khoá art direction".
+V3 từng class: Warrior 9,2 / Wizard 9,2 / Assassin 9,3 / Mechanic 9,6 / Cleric 8,9 / Archer 9,2.
+V3 là cartoon cel-shading (nét mịn), KHÔNG còn pixel art thuần (điểm pixel art 7,0); ChatGPT cho là không phải nhược điểm lớn với Asteria.
+Lỗi còn lại V3: tay cầm kiếm/khiên Warrior; tóc nữ cần gom khối; Wizard và Cleric hơi giống; chuẩn hoá nắm pháo Mechanic; 3 nhân vật cùng nháy mắt; T0 bớt phụ kiện 10-15 %; đo tỉ lệ ở tư thế đứng chuẩn.
+ĐỀ XUẤT SẢN XUẤT: mỗi class 5 sheet (01 Turnaround 5 hướng không vũ khí; 02 Body & Layer Master: thân trọc, tóc trước/sau, vũ khí, neo; 03 Combat Identity 4 tư thế; 04 Mặt 6 biểu cảm + tóc 5 hướng; 05 Trang bị 4 mốc). Thứ tự: Warrior, Wizard, Mechanic, Assassin, Cleric, Archer. Warrior turnaround làm chuẩn cỡ.

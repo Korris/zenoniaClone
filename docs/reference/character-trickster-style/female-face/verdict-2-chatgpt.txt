@@ -1,0 +1,195 @@
+Round 2 — Final face quality review
+The revised set is noticeably better. Graceful now has its own identity, Dreamy retains a relaxed expression across all three angles, and Playful's profile has the requested wink.
+I've scored all five faces using both the bald and hair-equipped versions.
+1. Individual scores
+Face
+ | 
+Feminine
+ | 
+Front
+ | 
+3/4
+ | 
+Side
+ | 
+Distinctness
+ | 
+Overall
+F01 Radiant
+ | 
+9.5
+ | 
+9.4
+ | 
+9.2
+ | 
+9.0
+ | 
+9.2
+ | 
+9.3
+F02 Graceful
+ | 
+9.5
+ | 
+9.4
+ | 
+9.2
+ | 
+9.1
+ | 
+9.0
+ | 
+9.2
+F03 Bold
+ | 
+9.3
+ | 
+9.4
+ | 
+9.2
+ | 
+9.0
+ | 
+9.5
+ | 
+9.3
+F04 Dreamy
+ | 
+9.5
+ | 
+9.4
+ | 
+9.3
+ | 
+9.2
+ | 
+9.4
+ | 
+9.4
+F05 Playful
+ | 
+9.5
+ | 
+9.5
+ | 
+9.2
+ | 
+9.1
+ | 
+9.8
+ | 
+9.4
+2. Detailed assessment
+F01 – Radiant
+9.3/10 · PASS
+Large, round, expressive eyes.
+Consistent personality across all three angles.
+Natural smile and correct feature placement.
+Good choice for the default female face.
+No redraw required.
+F02 – Graceful
+9.2/10 · PASS
+Narrower irises successfully distinguish her from Radiant.
+Thinner eyebrows and cleaner lashes communicate elegance.
+Eyes remain fully open, distinguishing her from Dreamy.
+Profile retains the delicate expression.
+Still the closest pair stylistically with Radiant, but now sufficiently different. No redraw required.
+F03 – Bold
+9.3/10 · PASS
+Strong, confident expression without losing femininity.
+Excellent recognition even when hair partially covers the eyebrows.
+Sharp eye shape remains consistent in profile.
+Particularly suitable for Assassin.
+No redraw required.
+F04 – Dreamy
+9.4/10 · PASS
+Profile correction is successful.
+Softer outer lashes and lowered eyelids maintain the relaxed personality.
+Both eyes in 3/4 remain clearly visible.
+Distinct from Graceful without relying on eyebrow shape alone.
+No further correction required.
+F05 – Playful
+9.4/10 · PASS
+Corrected profile wink reads clearly.
+Closed eyelid remains feminine and expressive.
+Strongest personality recognition in the entire set.
+Small smile works well with the wink.
+The profile follows your chosen artistic convention rather than strict anatomical continuity. For your mirrored sprite system, this is an acceptable intentional choice.
+No redraw required.
+3. Distinctness at game size
+F01 Radiant
+9.2/10
+Large, round eyes
+F02 Graceful
+9.0/10
+Elegant almond eyes
+F03 Bold
+9.5/10
+Sharp, angled eyes
+F04 Dreamy
+9.4/10
+Relaxed, half-lidded eyes
+F05 Playful
+9.8/10
+Asymmetric wink
+The important improvement is that all five personalities are now communicated through the eye shape itself, rather than just eyebrows or mouths. This makes the set much more compatible with interchangeable hairstyles.
+Radiant and Graceful will naturally become harder to distinguish at very small gameplay sizes, but this is not a sufficient reason to redraw Graceful again.
+4. Overall production quality
+Criterion
+ | 
+Round 1
+ | 
+Round 2
+Feminine appearance
+ | 
+9.4
+ | 
+9.5
+Master head compatibility
+ | 
+9.5
+ | 
+9.5
+Feature placement
+ | 
+9.3
+ | 
+9.4
+Mouth size and positioning
+ | 
+9.5
+ | 
+9.5
+Edge cleanliness
+ | 
+9.3
+ | 
+9.4
+Directional consistency
+ | 
+8.7
+ | 
+9.2
+Personality differentiation
+ | 
+8.5
+ | 
+9.4
+Final production score
+9.4/10
+PASS — APPROVED
+Previous score: 8.9/10
+F01 Radiant
+LOCK
+F02 Graceful
+LOCK
+F03 Bold
+LOCK
+F04 Dreamy
+LOCK
+F05 Playful
+LOCK
+No face requires another redraw.
+I see no obvious chroma-key contamination, floating features, misplaced mouths or eyes crossing the head silhouette. The scores are based on visual inspection of this composite; exact alpha cleanliness and readability at native gameplay resolution have not been independently measured.
+I recommend locking all five female faces as Asteria Female Face Collection V1.0 and proceeding with the female hairstyles. Further revisions at this stage would risk losing the consistency already achieved.

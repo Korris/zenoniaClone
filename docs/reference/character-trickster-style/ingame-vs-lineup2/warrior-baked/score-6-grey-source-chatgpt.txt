@@ -1,0 +1,223 @@
+
+1. Kết luận tổng thể: 9,4/10 — ĐẠT
+Bản sửa lần này đã giải quyết được hai vấn đề quan trọng của vòng trước:
+Vệt phản chiếu trắng đã trở lại, giúp tóc bóng đẹp và có chiều sâu.
+Đường màu cam ở mép tóc mái được xác định là bóng da. Giữ nguyên là đúng, không nên nhuộm vào vùng này.
+Qua ba ảnh mới, tôi không còn thấy mảng màu vàng cam cũ rõ ràng nằm bên trong khối tóc. Vẻ đẹp của Warrior cũng đã gần trở lại mức của bản thiết kế ban đầu.
+2. Chấm từng ảnh chụp trong game
+STT
+Màu tóc – Hướng
+Điểm
+Nhận xét
+1
+Bạc – ↓
+9,5
+Sạch, tự nhiên, tóc mai và mái đẹp.
+2
+Olive – ↘
+9,4
+Màu đều, có độ bóng, không thấy sót cam.
+3
+Than đen – →
+9,4
+Tóc có chiều sâu, vùng sát tai sạch.
+4
+Bạc – ↗
+9,5
+Gáy sạch, các lọn tóc rõ ràng.
+5
+Tím – ↑
+9,6
+Rất đẹp, vùng sáng tối rõ, màu đồng đều.
+6
+Than đen – ↖
+9,3
+Tóc gáy và tóc mai sạch, phản chiếu hơi mạnh.
+7
+Đỏ – ←
+9,5
+Màu đỏ đẹp, có độ bóng tốt.
+8
+Đỏ – ↙
+9,5
+Tự nhiên, giữ được nét vẽ ban đầu.
+9
+Than đen – ↓
+9,3
+Không thấy sót màu cũ, vệt trắng hơi mạnh.
+10
+Bạc – →
+9,5
+Sạch, đẹp, không thấy nhuộm nhầm.
+Trung bình
+9,45
+ĐẠT 10/10 ảnh.
+3. Kiểm tra bảng đầu phóng to
+Hướng
+Than đen
+Bạc
+Olive
+↓
+9,3
+9,5
+9,4
+↘
+9,4
+9,5
+9,4
+→
+9,4
+9,5
+9,4
+↗
+9,4
+9,5
+9,5
+↑
+9,5
+9,6
+9,5
+↖
+9,3
+9,5
+9,4
+←
+9,4
+9,5
+9,4
+↙
+9,4
+9,5
+9,4
+Cả 24 mẫu đầu phóng to đều đạt từ 9 điểm trở lên.
+Kiểm tra màu tóc cũ còn sót
+Vị trí
+Kết quả
+Chỏm tóc
+Sạch
+Đỉnh đầu
+Sạch
+Bên trong các lọn tóc
+Sạch
+Tóc mai
+Sạch
+Lọn tóc dưới tai
+Sạch
+Tóc gáy
+Sạch
+Viền ngoài các lọn tóc
+Không thấy lem rõ
+Mép tóc mái
+Không thấy màu tóc cũ rõ
+Bóng da dưới tóc
+Giữ nguyên đúng
+Tôi đồng ý với việc giữ lại bóng da màu cam dưới tóc. Nếu nhuộm cả vùng này, khuôn mặt sẽ mất vẻ tự nhiên.
+4. Có nhuộm nhầm bộ phận khác không?
+Bộ phận
+Kết quả
+Da mặt
+Đạt
+Trán
+Đạt
+Tai
+Đạt
+Mắt
+Đạt
+Băng dán
+Đạt
+Cổ
+Đạt
+Áo và mũ áo
+Đạt
+Quần và giày
+Đạt
+Kiếm và khiên
+Đạt
+Không phát hiện lỗi nhuộm nhầm rõ ràng trong các ảnh được cung cấp.
+5. Màu vàng mặc định đã đẹp như bản đã duyệt chưa?
+Đã gần như ngang bản vàng gốc.
+Tiêu chí
+Vàng gốc
+Vòng trước
+Vòng hiện tại
+Màu vàng
+9,6
+9,2
+9,5
+Độ bóng tóc
+9,7
+7,8
+9,6
+Độ tương phản
+9,5
+8,5
+9,4
+Chiều sâu lọn tóc
+9,5
+8,8
+9,4
+Tổng thể
+9,6
+8,7
+9,5
+Vệt phản chiếu trắng là chi tiết rất quan trọng trong phong cách vẽ này. Việc khôi phục chúng đã giúp tóc lấy lại vẻ óng ánh của lineup.
+Điểm màu vàng mặc định theo tám hướng
+Hướng
+Điểm
+↓
+9,5
+↘
+9,4
+→
+9,4
+↗
+9,5
+↑
+9,5
+↖
+9,4
+←
+9,5
+↙
+9,5
+Không còn sự suy giảm chất lượng đáng kể so với bản vàng đã duyệt.
+6. Lỗi nhỏ còn lại
+Chỉ còn một điểm thuộc mức P2 (tinh chỉnh tùy chọn):
+Tóc than đen có vệt phản chiếu trắng hơi mạnh, khiến tóc có cảm giác hơi bóng như nhựa hoặc kim loại ở một số hướng.
+Nếu muốn tự nhiên hơn, có thể giảm độ sáng riêng của vệt phản chiếu đối với màu than đen khoảng 10–15%. Tuy nhiên, tôi không cho rằng bắt buộc phải sửa. Không nên thay đổi các màu khác đang đẹp.
+Không cần vẽ lại hình. Không cần mở rộng mặt nạ thêm.
+7. Kết luận chính thức
+Hạng mục
+Điểm
+Kết quả
+Chất lượng mặt nạ tóc
+9,6
+ĐẠT
+Độ sạch màu nhuộm
+9,5
+ĐẠT
+Bảo vệ da và trang phục
+9,6
+ĐẠT
+Màu vàng mặc định
+9,5
+ĐẠT
+Đồng nhất tám hướng
+9,4
+ĐẠT
+Độ bóng và chiều sâu
+9,4
+ĐẠT
+Tổng thể
+9,5
+ĐẠT
+Không phát hiện lỗi P0 hoặc P1 qua kiểm tra trực quan.
+Lưu ý: chưa thể chứng nhận tuyệt đối không còn một điểm ảnh lem màu nào nếu chưa kiểm tra trực tiếp dữ liệu mặt nạ và hình nguồn. Nhưng xét trên cả ảnh phóng to và ảnh trong game, chất lượng đã đủ tốt để duyệt.
+Tôi đề xuất khóa quy trình đổi màu tóc chính thức cho zenoniaClone:
+Vẽ nguyên con với tóc xám trung tính.
+Tạo mặt nạ từ chính hình nguồn.
+Bảo vệ bóng da dưới tóc.
+Nhuộm bằng bảng năm tông.
+Giữ vệt phản chiếu trắng.
+Kiểm tra bằng các màu bạc, than đen và olive.
+ĐẠT — có thể khóa bộ idle Warrior, chuyển sang thử nghiệm bộ đi bộ 8 frame hướng xuống theo quy trình tóc xám mới.

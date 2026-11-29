@@ -1,0 +1,176 @@
+ChatGPT said:
+Tổng thể: 9,0/10 — ĐẠT
+
+Bộ 6 NPC khi đưa vào game hòa hợp rất tốt với Willowbrook Village. Màu sắc, chất liệu trang phục và đường viền tạo cảm giác cùng một thế giới với hero, không giống asset ghép từ một game khác. Đặc biệt, mỗi NPC có bản sắc nghề nghiệp riêng ngay cả khi thu nhỏ.
+
+1. Bảng chấm điểm chi tiết
+
+NPC | 
+Phong cách | 
+Tỉ lệ hero | 
+Độ nét | 
+Chân dung | 
+Nhận diện nghề | 
+Tổng
+
+
+
+
+Elder Rowan | 
+9,5 | 
+9,0 | 
+8,5 | 
+9,5 | 
+9,5 | 
+9,2
+
+
+
+
+Blacksmith Bram | 
+9,5 | 
+9,0 | 
+8,5 | 
+— | 
+9,5 | 
+9,1
+
+
+
+
+Card Master Orin | 
+9,5 | 
+9,0 | 
+8,5 | 
+9,5 | 
+9,0 | 
+9,1
+
+
+
+
+Pet Keeper Lumi | 
+9,5 | 
+9,0 | 
+8,5 | 
+9,5 | 
+8,5 | 
+9,0
+
+
+
+
+Potion Merchant Mira | 
+9,0 | 
+9,0 | 
+8,5 | 
+— | 
+9,0 | 
+8,9
+
+
+
+
+Gatekeeper Finn | 
+9,0 | 
+9,0 | 
+8,5 | 
+9,0 | 
+9,5 | 
+9,0
+
+Chân dung Bram và Mira chưa xuất hiện trong ảnh giao diện nên mình không chấm tiêu chí đó và không tính vào điểm trung bình của hai NPC này.
+
+2. Nhận xét từng NPC
+
+Rowan — 9,2/10: Thiết kế thành công nhất. Chiều cao thấp hơn hero hợp tuổi tác, râu trắng và lễ phục tím vàng thể hiện rõ địa vị trưởng làng. Chân dung rất có thiện cảm.
+
+Bram — 9,1/10: Búa rèn, tạp dề da và thân hình khỏe khoắn giúp nhận diện nghề ngay lập tức. Tỉ lệ đầu tốt, không cần sửa.
+
+Orin — 9,1/10: Rất có chất Trickster Online. Trang phục sang trọng, tóc vàng nổi bật, chân dung có cá tính. Thẻ bài hơi khó đọc ở kích thước game thật nhưng vẫn nhận diện được.
+
+Lumi — 9,0/10: Dễ thương, hợp khu vườn Pet và không khí Taurus. Bàn chải và họa tiết chân thú hơi nhỏ khi thu hình.
+
+Mira — 8,9/10: Tóc đỏ tạo điểm nhận diện tốt. Các lọ thuốc xanh, tím giúp phân biệt với NPC khác, tuy nhiên trang phục hơi nhiều chi tiết nhỏ.
+
+Finn — 9,0/10: Giáo dài và giáp bạc giúp nhận diện lính gác rất nhanh. Trang phục tím vàng đồng bộ tốt với kiến trúc cổng thành.
+
+3. Đánh giá khi đặt cạnh hero
+
+Tiêu chí | 
+Điểm | 
+Nhận xét
+
+
+
+
+Hợp Willowbrook Village | 
+9,5 | 
+Đồng bộ màu tím, vàng, kem và nâu ấm.
+
+
+
+
+Chất Zenonia 5 + Trickster | 
+9,2 | 
+Chibi fantasy có cá tính, không quá trẻ con.
+
+
+
+
+Chiều cao và tỉ lệ đầu | 
+9,0 | 
+Không thấy NPC nào có đầu lớn hơn hero rõ rệt.
+
+
+
+
+Độ nét sprite | 
+8,5 | 
+Hơi bệt ở chi tiết nhỏ, không thấy viền xanh rõ rệt.
+
+
+
+
+Chân dung hội thoại | 
+9,4 | 
+Biểu cảm tốt, tăng đáng kể cảm giác nhập vai.
+
+
+
+
+Nhận diện nghề nghiệp | 
+9,2 | 
+Đạo cụ và trang phục phân biệt tốt.
+
+4. Ba tinh chỉnh nhỏ nên làm
+
+Không cần vẽ lại bất kỳ NPC nào.
+
+Độ nét: Kiểm tra texture compression và filtering trong Unity. NPC hiện hơi kém sắc nét so với hero, nhất là vùng mặt và trang phục.
+
+UI cửa hàng: Tiêu đề Potion Merchant Mira's Potions bị xuống hai dòng và hơi lặp từ. Đổi thành Mira's Potion Shop; tương tự, Bram có thể dùng Bram's Equipment Shop.
+
+Chân dung: Bổ sung chân dung Bram và Mira vào cửa hàng nếu bố cục còn đủ không gian, giúp giao dịch có cảm giác tương tác với nhân vật hơn.
+
+Lưu ý: tỉ lệ sọ chính xác 34,7% và chuyển động thở idle không thể kiểm chứng hoàn toàn từ ảnh chụp tĩnh; điểm trên dựa vào cảm quan trực tiếp trong game.
+
+VERDICT: ĐẠT — APPROVED FOR PRODUCTION.
+
+Vẽ lại NPC: Không.
+
+Chỉnh tỉ lệ: Không cần.
+
+Đổi bảng màu: Không cần.
+
+Chốt thiết kế: Có.
+
+Nên lấy bộ 6 NPC này làm chuẩn Asteria NPC Art Direction V1.0 cho các làng thuộc những Tinh Vực tiếp theo.
+
+ChatGPT can make mistakes. Check important info.
+Latest response
+
+
+
+
+Medium

@@ -1,0 +1,2605 @@
+ChatGPT said:
+Clover Meadows V3.1 – Layered Meadow
+
+Bảng tọa độ chính thức đề xuất để dựng map trong Unity
+
+Mình giữ định hướng mỹ thuật của concept V3 đã duyệt, nhưng hiệu chỉnh dữ liệu tọa độ thành V3.1 để phù hợp với collision lưới vuông thực tế.
+
+Khi kiểm tra concept cũ, mình phát hiện một số vấn đề:
+
+Đường chính có đoạn cắt qua suối ngoài phạm vi cầu B1.
+
+Một số camp chồng lên đường, mép vách hoặc khu vực chuyển tầng.
+
+Một số cầu thang nằm bên trong vùng cùng độ cao, chưa thực sự nối hai tầng.
+
+Tọa độ Brook Runestone cũ có phần nằm dưới nước.
+
+Một số vùng đồi cao chưa có lối tiếp cận hợp lệ.
+
+Nhãn camp trên ảnh concept có sai lệch so với bảng dữ liệu.
+
+Các lỗi này được hiệu chỉnh trong bảng bên dưới. Mình cũng đã kiểm tra khả năng tiếp cận các camp bằng mô phỏng lưới collision và tìm đường 4 hướng.
+
+Ưu tiên sử dụng tọa độ trong bản TEXT V3.1 này thay vì đọc tọa độ trực tiếp từ ảnh concept. Hình ảnh vẫn là chuẩn mỹ thuật, nhưng không còn là chuẩn collision tuyệt đối.
+
+1. Quy ước chung
+
+Thuộc tính
+
+	
+
+Giá trị
+
+
+
+
+Map ID
+
+	
+
+TAU_FIELD_01
+
+
+
+
+Tên
+
+	
+
+Clover Meadows
+
+
+
+
+Phiên bản
+
+	
+
+V3.1 – Layered Meadow
+
+
+
+
+Kích thước
+
+	
+
+96 × 64 ô
+
+
+
+
+Tổng số ô
+
+	
+
+6.144
+
+
+
+
+Trục X
+
+	
+
+0–95, trái sang phải
+
+
+
+
+Trục Y
+
+	
+
+0–63, trên xuống dưới
+
+
+
+
+Bắc
+
+	
+
+Y giảm
+
+
+
+
+Nam
+
+	
+
+Y tăng
+
+
+
+
+Đông
+
+	
+
+X tăng
+
+
+
+
+Tây
+
+	
+
+X giảm
+
+
+
+
+Kích thước ô
+
+	
+
+Khoảng 55 px tại 720p
+
+
+
+
+Chiều cao hero
+
+	
+
+Khoảng 88 px (1,6 ô)
+
+
+
+
+HUD blocked
+
+	
+
+Toàn bộ y61–63
+
+
+
+
+Tầng mặc định
+
+	
+
+L0
+
+
+
+
+Collision
+
+	
+
+Square grid
+
+
+
+
+Camera
+
+	
+
+Giữ nguyên camera 2D hiện tại
+
+
+
+
+Art style
+
+	
+
+RO Soft Adventure + chiều sâu kiểu Trickster
+
+
+
+
+Cute / Threat
+
+	
+
+9/10 – 2/10
+
+Quy ước đọc tọa độ:
+
+Rect(xMin, yMin, xMax, yMax) bao gồm cả ô đầu và ô cuối.
+
+Polygon là danh sách các đỉnh nối tuần tự và tự đóng kín.
+
+Polyline là đường nối tâm các tọa độ theo thứ tự.
+
+Tọa độ polygon được xét theo tâm ô.
+
+Tọa độ có phần .5 biểu thị điểm giữa hai tâm ô, không phải ô collision mới.
+
+2. Các vị trí bắt buộc giữ nguyên
+
+ID
+
+	
+
+Địa điểm
+
+	
+
+Tọa độ
+
+
+
+
+POI01
+
+	
+
+South Gate – về làng
+
+	
+
+x46–49, y60
+
+
+
+
+POI02
+
+	
+
+Ancient Root Shrine
+
+	
+
+x56–59, y2
+
+
+
+
+POI03
+
+	
+
+Hành lang dungeon
+
+	
+
+x56–59, y3–15
+
+
+
+
+POI04
+
+	
+
+Brambleback Nest
+
+	
+
+x3–14, y1–10
+
+
+
+
+POI05
+
+	
+
+Gemini Gate – CLOSED
+
+	
+
+x88–91, y6–11
+
+
+
+
+POI06
+
+	
+
+HUD blocked
+
+	
+
+x0–95, y61–63
+
+Cổng làng, cửa dungeon, tổ boss và cổng Gemini không thay đổi so với yêu cầu ban đầu.
+
+3. Bảng đa giác phân tầng địa hình
+Sơ đồ phân tầng V3.1 theo dữ liệu tọa độ đã hiệu chỉnh, không phải ảnh render trong game.
+3.1. L0 – Đồng cỏ cơ sở
+
+Toàn bộ map mặc định là L0.
+
+Plain text
+L0_BASE:
+(0,0)
+(95,0)
+(95,60)
+(0,60)
+
+Sau đó ghi đè các đa giác L1, L2 và vùng nước L-1. Không cần tạo nhiều polygon L0 nhỏ.
+
+3.2. L1 – Đồng cỏ nâng cao
+
+L1-A — Rabbit Hills
+
+Plain text
+(8,43)
+(17,40)
+(28,42)
+(30,48)
+(25,51)
+(12,51)
+(8,48)
+
+Camp C03.
+
+Lối lên RS1 từ phía đông.
+
+Vách phía nam và đông phải nhìn thấy rõ.
+
+Hang thỏ bố trí sát chân vách.
+
+L1-B — Mushroom Grove Rise
+
+Plain text
+(18,28)
+(25,25)
+(37,27)
+(40,31)
+(36,33)
+(20,33)
+
+Camp C05.
+
+Lối tiếp cận từ phía đông bằng RS2.
+
+Vách thấp có rêu, nấm và rễ cây.
+
+L1-C — Brookside North Bank
+
+Plain text
+(66,28)
+(78,27)
+(84,30)
+(84,34)
+(72,34)
+(66,32)
+
+Camp C07.
+
+Lối lên RS3 từ phía tây.
+
+Phần vách phía nam nhìn xuống suối.
+
+L1-D — Northern Meadow Shelf
+
+Plain text
+(1,0)
+(95,0)
+(95,24)
+(85,26)
+(70,26)
+(63,27)
+(53,27)
+(43,26)
+(31,26)
+(20,26)
+(8,26)
+(1,26)
+
+Đây là thay đổi cấu trúc lớn nhất so với bảng trong ảnh.
+
+Mình gộp Bramble Thicket, North Edge Shelf và Gemini Approach Shelf thành một nền L1 liên tục để tránh tạo những khu vực bị cô lập do thiếu lối lên xuống.
+
+Các vùng vẫn có tên và phong cách môi trường riêng, nhưng dùng chung tầng cao L1.
+
+3.3. L2 – Cao nguyên và nền phế tích
+
+L2-A — Old Road Terrace
+
+Plain text
+(32,8)
+(43,8)
+(44,12)
+(44,19)
+(42,21)
+(34,21)
+(30,16)
+
+Camp C08.
+
+Lối lên RS4 từ phía nam.
+
+Có nền đá cổ, cột đổ, tường thấp và rêu.
+
+L2-B — Ancient Root Shrine Forecourt
+
+Plain text
+(49,0)
+(72,0)
+(75,7)
+(72,15)
+(49,15)
+(46,8)
+
+Ancient Root Shrine.
+
+Camp C10.
+
+Ancient Roots Stone.
+
+Lối lên RS5 từ phía nam.
+
+Toàn bộ hành lang x56–59, y2–15 thuộc cùng tầng L2.
+
+Điều này bảo đảm hành lang dungeon thẳng và không bị cắt ngang bởi vách.
+
+L2-C — Gemini Gate Terrace
+
+Plain text
+(82,2)
+(95,2)
+(95,13)
+(89,15)
+(82,13)
+(79,8)
+
+Gemini Gate.
+
+Camp C09.
+
+Lối lên RS6 từ phía nam.
+
+Cổng đóng vẫn là khối collision riêng.
+
+3.4. Quy chuẩn chiều cao hiển thị
+
+Tầng
+
+	
+
+Độ cao biểu kiến
+
+	
+
+Đặc điểm
+
+
+
+
+L-1
+
+	
+
+−0,35 ô (~19 px)
+
+	
+
+Mặt nước
+
+
+
+
+L0
+
+	
+
+0
+
+	
+
+Đồng cỏ thấp
+
+
+
+
+L1
+
+	
+
++1 ô (~55 px)
+
+	
+
+Đồi cỏ, rừng nâng cao
+
+
+
+
+L2
+
+	
+
++2 ô (~110 px)
+
+	
+
+Phế tích, nền shrine
+
+Các giá trị trên là chiều cao mỹ thuật. Không thay đổi tọa độ vật lý của nhân vật và không cộng thêm cao độ lần nữa nếu sprite vách đã được vẽ sẵn theo chiều cao này.
+
+Mỗi bước chuyển từ L0 sang L1 hoặc L1 sang L2 dành tối thiểu một ô collision cho vách, trừ vị trí cầu thang hoặc dốc.
+
+4. Hệ thống đường đi – Road Network
+
+Tổng cộng 7 đường, gồm 3 đường chính và 4 nhánh tiếp cận đồi, rừng hoặc phế tích.
+
+R1 – Main Road
+
+Đường chính từ cổng làng đến Ancient Root Shrine.
+
+Plain text
+Width: 4 tiles
+
+(47.5,60)
+→ (43.5,53)
+→ (47.5,42)
+→ (47.5,33)
+→ (57.5,28)
+→ (57.5,15)
+→ (57.5,2)
+
+R1 đi qua cầu B1, dốc RS7 và cầu thang RS5.
+
+Đoạn cuối x56–59, y15–2 giữ thẳng hoàn toàn theo yêu cầu dungeon.
+
+R2 – Gemini Branch
+Plain text
+Width: 3 tiles
+
+(57.5,22)
+→ (65,19)
+→ (77,19)
+→ (89.5,16)
+→ (89.5,12)
+
+Tách từ R1.
+
+Đi qua RS6.
+
+Kết thúc trước cổng Gemini đóng.
+
+Không mở collision tại y6–11.
+
+R3 – Brambleback Nest Road
+Plain text
+Width: 3 tiles
+
+(57.5,24)
+→ (47,24)
+→ (29,24)
+→ (19,15)
+→ (13,12)
+→ (13,11)
+
+Đường dẫn về tổ Field Boss ở góc tây bắc.
+
+R4 – Rabbit Hills Branch
+Plain text
+Width: 3 tiles
+
+(47.5,42)
+→ (35,47)
+→ (28,47)
+
+Nhánh dẫn từ phía nam cầu B1 đến dốc RS1.
+
+R5 – Mushroom Grove Branch
+Plain text
+Width: 3 tiles
+
+(47.5,33)
+→ (41,30)
+→ (37,30)
+
+Nhánh phía tây sau khi qua cầu B1, đi qua RS2.
+
+R6 – Brookside Branch
+Plain text
+Width: 3 tiles
+
+(57.5,31)
+→ (65,31)
+→ (68,31)
+
+Nhánh dẫn sang khu vực Leaf Mantis ở bờ bắc suối, đi qua RS3.
+
+R7 – Old Road Terrace Branch
+Plain text
+Width: 3 tiles
+
+(47,24)
+→ (40,24)
+→ (40,19)
+
+Nhánh tách từ R3, đi qua RS4 để lên phế tích.
+
+Bảng tổng hợp đường
+
+ID
+
+	
+
+Bề rộng
+
+	
+
+Chức năng
+
+
+
+
+R1
+
+	
+
+4 ô
+
+	
+
+Làng → Shrine
+
+
+
+
+R2
+
+	
+
+3 ô
+
+	
+
+Gemini Gate
+
+
+
+
+R3
+
+	
+
+3 ô
+
+	
+
+Brambleback Nest
+
+
+
+
+R4
+
+	
+
+3 ô
+
+	
+
+Rabbit Hills
+
+
+
+
+R5
+
+	
+
+3 ô
+
+	
+
+Mushroom Grove
+
+
+
+
+R6
+
+	
+
+3 ô
+
+	
+
+Brookside
+
+
+
+
+R7
+
+	
+
+3 ô
+
+	
+
+Old Road Terrace
+
+Quy tắc rasterize đường: một ô thuộc đường khi khoảng cách Euclid từ tâm ô tới polyline nhỏ hơn Width / 2. Sau đó cắt theo biên map, HUD và các khối chặn đặc biệt.
+
+Các đoạn kết nối với dốc có thể sử dụng texture mở rộng tới mép dốc, nhưng không được tự động mở thêm collision ngoài footprint của dốc.
+
+5. Suối – Clover Brook
+S1 – Main Brook
+Plain text
+Width: 4 tiles nominal
+
+(0,36)
+→ (12,35)
+→ (24,36)
+→ (35,39)
+→ (43,38)
+→ (52,38)
+→ (60,36)
+→ (74,38)
+→ (86,41)
+→ (95,43)
+
+Thuộc tính
+
+	
+
+Giá trị
+
+
+
+
+Tầng
+
+	
+
+L-1
+
+
+
+
+Chiều rộng danh nghĩa
+
+	
+
+4 ô
+
+
+
+
+Mặt nước
+
+	
+
+Thấp hơn L0 khoảng 19 px
+
+
+
+
+Hướng tổng thể
+
+	
+
+Tây → đông nam
+
+
+
+
+Collision
+
+	
+
+Blocked
+
+
+
+
+Điểm qua suối
+
+	
+
+Chỉ B1
+
+
+
+
+Màu nước cơ sở
+
+	
+
+#5DB6B6
+
+
+
+
+Màu nước sát bờ
+
+	
+
+#88D0CB
+
+
+
+
+Màu nước sâu
+
+	
+
+#3E929D
+
+Xác định đa giác L-1
+
+Không cần vẽ polygon nước thủ công rồi làm lệch với polyline.
+
+Plain text
+L_MINUS_1 = Buffer(S1, radius = 2 tiles)
+
+Tất cả tâm ô có khoảng cách tới S1 nhỏ hơn hoặc bằng 2 ô đều thuộc vùng nước.
+
+Do rasterize trên lưới vuông, số ô nước thực tế theo từng hàng có thể khác nhau. Đây là quy tắc đã dùng khi kiểm tra collision.
+
+Art direction bờ suối
+
+Bờ cỏ có độ dày nhìn thấy khoảng 12–19 px.
+
+Mặt đất ẩm sát mép nước có màu tối hơn cỏ.
+
+Đá cuội, lau sậy, bèo và hoa mọc thành cụm.
+
+Bờ suối uốn tự nhiên, không tạo đường răng cưa 55 px theo từng ô.
+
+Những đoạn vách L1 nằm cạnh suối có thể thêm dòng nước nhỏ chảy xuống để tăng chiều sâu.
+
+Không mở rộng collision nước sau khi đã chốt camp và cầu; phần mở rộng mỹ thuật phải nằm trong giới hạn footprint cho phép.
+
+6. Cầu B1 – Main Brook Bridge
+B1 có trục di chuyển nam – bắc. Lan can, ván gỗ và bờ suối được xử lý mỹ thuật để tạo thể tích.
+Plain text
+B1_MAIN_BRIDGE
+
+Rect(46,35,49,41)
+
+Width: 4 tiles
+Length: 7 tiles
+Direction: North ↔ South
+
+South Landing:
+x46–49, y42
+
+North Landing:
+x46–49, y34
+
+Thành phần
+
+	
+
+Quy chuẩn
+
+
+
+
+Footprint
+
+	
+
+4 × 7 ô
+
+
+
+
+Tổng số ô
+
+	
+
+28
+
+
+
+
+Tầng đi lại
+
+	
+
+L0
+
+
+
+
+Collision
+
+	
+
+Walkable
+
+
+
+
+Mặt cầu
+
+	
+
+Gỗ nâu mật ong
+
+
+
+
+Cạnh cầu
+
+	
+
+Dày khoảng 8–12 px
+
+
+
+
+Lan can
+
+	
+
+Gỗ và dây thừng
+
+
+
+
+Bóng cầu
+
+	
+
+Nằm trên mặt nước
+
+
+
+
+Lan can tiền cảnh
+
+	
+
+Che một phần chân hero
+
+Sửa so với concept: cầu không còn đặt lệch khỏi đường chính. Cả R1 và B1 đều sử dụng trục x47,5 tại vị trí qua suối.
+
+7. Cầu thang và đường dốc
+
+Bản V3.1 sử dụng 7 điểm chuyển tầng thay vì 6 như concept ban đầu. Bổ sung RS7 để nối đường chính lên Northern Meadow Shelf.
+
+ID
+
+	
+
+Tên
+
+	
+
+X
+
+	
+
+Y
+
+	
+
+Hướng đi lên
+
+	
+
+Tầng nối
+
+
+
+
+RS1
+
+	
+
+Rabbit Ramp
+
+	
+
+28–32
+
+	
+
+45–49
+
+	
+
+Tây
+
+	
+
+L0 → L1
+
+
+
+
+RS2
+
+	
+
+Mushroom Ramp
+
+	
+
+37–42
+
+	
+
+28–32
+
+	
+
+Tây
+
+	
+
+L0 → L1
+
+
+
+
+RS3
+
+	
+
+Brookside Ramp
+
+	
+
+65–68
+
+	
+
+29–33
+
+	
+
+Đông
+
+	
+
+L0 → L1
+
+
+
+
+RS4
+
+	
+
+Old Road Stairs
+
+	
+
+39–41
+
+	
+
+20–23
+
+	
+
+Bắc
+
+	
+
+L1 → L2
+
+
+
+
+RS5
+
+	
+
+Shrine Stairs
+
+	
+
+56–59
+
+	
+
+15–17
+
+	
+
+Bắc
+
+	
+
+L1 → L2
+
+
+
+
+RS6
+
+	
+
+Gemini Stairs
+
+	
+
+87–92
+
+	
+
+14–17
+
+	
+
+Bắc
+
+	
+
+L1 → L2
+
+
+
+
+RS7
+
+	
+
+Northern Meadow Ramp
+
+	
+
+53–60
+
+	
+
+26–29
+
+	
+
+Bắc / đông bắc
+
+	
+
+L0 → L1
+
+Dữ liệu copy trực tiếp
+Plain text
+RS1 = Rect(28,45,32,49)
+RS2 = Rect(37,28,42,32)
+RS3 = Rect(65,29,68,33)
+RS4 = Rect(39,20,41,23)
+RS5 = Rect(56,15,59,17)
+RS6 = Rect(87,14,92,17)
+RS7 = Rect(53,26,60,29)
+Quy chuẩn mỹ thuật từng điểm
+
+ID
+
+	
+
+Loại asset
+
+	
+
+Thiết kế
+
+
+
+
+RS1
+
+	
+
+Dốc đất
+
+	
+
+Đất nâu, cỏ hai bên, thoải
+
+
+
+
+RS2
+
+	
+
+Dốc rừng
+
+	
+
+Rễ cây, rêu, đá nhỏ
+
+
+
+
+RS3
+
+	
+
+Dốc đất
+
+	
+
+Bờ đất ẩm, đá cuội
+
+
+
+
+RS4
+
+	
+
+Thang đá cổ
+
+	
+
+5–6 bậc, đá phong hóa
+
+
+
+
+RS5
+
+	
+
+Thang shrine
+
+	
+
+6–8 bậc, hai trụ đá
+
+
+
+
+RS6
+
+	
+
+Thang Gemini
+
+	
+
+5–7 bậc, nền đá cổ
+
+
+
+
+RS7
+
+	
+
+Dốc đồng cỏ rộng
+
+	
+
+Đường đất, hai bên vách thấp
+
+Footprint trong bảng là toàn bộ vùng chuyển tầng, bao gồm mặt dốc, bậc thang và phần tiếp đất; không phải toàn bộ diện tích đều phải vẽ thành bậc thang.
+
+Mình đã kiểm tra các vùng này thực sự chứa điểm tiếp giáp giữa hai tầng cần nối. Khi triển khai, chỉ cho phép chuyển tầng nếu cả hai ô liên tiếp đều nằm trong cùng footprint chuyển tầng hợp lệ.
+
+8. Bảng tọa độ 10 camp
+
+Mỗi camp là hình chữ nhật, nằm trọn trên một tầng và không giao với suối, vách, đường hoặc footprint chuyển tầng.
+
+ID
+
+	
+
+Quái
+
+	
+
+Level
+
+	
+
+X
+
+	
+
+Y
+
+	
+
+Tầng
+
+	
+
+Kích thước
+
+
+
+
+C01
+
+	
+
+Clover Slime
+
+	
+
+1–2
+
+	
+
+32–38
+
+	
+
+53–57
+
+	
+
+L0
+
+	
+
+7×5
+
+
+
+
+C02
+
+	
+
+Clover Slime
+
+	
+
+2–3
+
+	
+
+54–60
+
+	
+
+51–56
+
+	
+
+L0
+
+	
+
+7×6
+
+
+
+
+C03
+
+	
+
+Horn Rabbit
+
+	
+
+3
+
+	
+
+13–20
+
+	
+
+43–48
+
+	
+
+L1
+
+	
+
+8×6
+
+
+
+
+C04
+
+	
+
+Reed Frog
+
+	
+
+3–4
+
+	
+
+61–67
+
+	
+
+40–45
+
+	
+
+L0
+
+	
+
+7×6
+
+
+
+
+C05
+
+	
+
+Moss Mushroom
+
+	
+
+4
+
+	
+
+22–28
+
+	
+
+29–32
+
+	
+
+L1
+
+	
+
+7×4
+
+
+
+
+C06
+
+	
+
+Bramble Boar
+
+	
+
+5
+
+	
+
+7–13
+
+	
+
+19–23
+
+	
+
+L1
+
+	
+
+7×5
+
+
+
+
+C07
+
+	
+
+Leaf Mantis
+
+	
+
+5
+
+	
+
+73–79
+
+	
+
+29–33
+
+	
+
+L1
+
+	
+
+7×5
+
+
+
+
+C08
+
+	
+
+Leaf Mantis / Rootling
+
+	
+
+8–9
+
+	
+
+32–37
+
+	
+
+10–14
+
+	
+
+L2
+
+	
+
+6×5
+
+
+
+
+C09
+
+	
+
+Thorn Sprite
+
+	
+
+9
+
+	
+
+83–87
+
+	
+
+3–7
+
+	
+
+L2
+
+	
+
+5×5
+
+
+
+
+C10
+
+	
+
+Ancient Barkling
+
+	
+
+10
+
+	
+
+64–69
+
+	
+
+5–10
+
+	
+
+L2
+
+	
+
+6×6
+
+Dữ liệu copy trực tiếp
+Plain text
+C01 = Rect(32,53,38,57)
+C02 = Rect(54,51,60,56)
+C03 = Rect(13,43,20,48)
+C04 = Rect(61,40,67,45)
+C05 = Rect(22,29,28,32)
+C06 = Rect(7,19,13,23)
+C07 = Rect(73,29,79,33)
+C08 = Rect(32,10,37,14)
+C09 = Rect(83,3,87,7)
+C10 = Rect(64,5,69,10)
+Kết quả kiểm tra khoảng cách camp – đường
+
+Quy ước: khoảng cách tính từ ô gần nhất của camp đến ô gần nhất của đường theo Chebyshev. Distance ≥ 4 tương ứng có ít nhất 3 ô trống ngăn cách.
+
+C01
+
+4 ô
+
+C02
+
+5 ô
+
+C03
+
+7 ô
+
+C04
+
+8 ô
+
+C05
+
+4 ô
+
+C06
+
+4 ô
+
+C07
+
+4 ô
+
+C08
+
+4 ô
+
+C09
+
+4 ô
+
+C10
+
+5 ô
+
+10/10 camp đạt khoảng cách yêu cầu.
+
+Tổng diện tích spawn của 10 camp là 363 ô, không tính vùng di chuyển và truy đuổi của quái.
+
+Quy chuẩn gameplay camp
+
+Không nhất thiết dựng hàng rào bao quanh hình chữ nhật. Rect chỉ dùng làm vùng spawn logic. Khi nhìn trong game, camp vẫn phải là một bãi săn tự nhiên.
+
+Không đặt thân cây, đá chặn đường hoặc prop lớn trong camp. Có thể dùng cỏ thấp, hoa nhỏ và texture nền để trang trí.
+
+9. Brambleback Nest – Field Boss
+
+Giữ nguyên diện tích đấu trường và vị trí tây bắc.
+
+Plain text
+BOSS_ARENA:
+Rect(3,1,14,10)
+
+BOSS_WALL_OUTER:
+Rect(2,0,15,11)
+
+BOSS_WALL_INNER:
+Rect(3,1,14,10)
+
+BOSS_ENTRANCE:
+Rect(12,11,14,11)
+
+BOSS_SPAWN:
+(8,5)
+
+BOSS_APPROACH:
+(13,12)
+
+Thuộc tính
+
+	
+
+Giá trị
+
+
+
+
+Tầng
+
+	
+
+L1
+
+
+
+
+Diện tích đấu trường
+
+	
+
+120 ô
+
+
+
+
+Miệng tổ
+
+	
+
+3 ô
+
+
+
+
+Số miệng
+
+	
+
+1
+
+
+
+
+Boss
+
+	
+
+Brambleback Matriarch
+
+
+
+
+Tường
+
+	
+
+Gai, rễ cây, bụi lớn
+
+
+
+
+Đường dẫn
+
+	
+
+R3
+
+
+
+
+Vật thể bên trong
+
+	
+
+Không có prop lớn cản đánh boss
+
+Công thức collision tường tổ:
+
+Plain text
+NestWall =
+    BOSS_WALL_OUTER
+    - BOSS_WALL_INNER
+    - BOSS_ENTRANCE
+
+Phần gai phía trước có thể che hero khi đi sát mép. Phần trung tâm phải sạch để người chơi đọc được telegraph của các đòn Thorn Charge, Thorn Stomp và Bramble Burst.
+
+10. Đá quest
+QS1 – Brook Runestone
+Plain text
+Footprint: Rect(60,39,61,39)
+Visual Anchor: (60.5,39)
+Interaction Tile: (60,40)
+Tier: L0
+
+Thuộc tính
+
+	
+
+Giá trị
+
+
+
+
+Vị trí
+
+	
+
+Bờ nam suối
+
+
+
+
+Kích thước collision
+
+	
+
+2×1 ô
+
+
+
+
+Collision
+
+	
+
+Blocked
+
+
+
+
+Hướng mặt rune
+
+	
+
+Nam
+
+
+
+
+Lối tiếp cận
+
+	
+
+R1 / bờ nam suối
+
+Đã sửa: di chuyển khỏi vùng nước của tọa độ cũ. Người chơi có thể tiếp cận trước khi qua cầu.
+
+QS2 – Ancient Roots Stone
+Plain text
+Footprint: Rect(51,10,52,11)
+Visual Anchor: (51.5,11)
+Interaction Tile: (51,12)
+Tier: L2
+
+Thuộc tính
+
+	
+
+Giá trị
+
+
+
+
+Vị trí
+
+	
+
+Phía tây hành lang Shrine
+
+
+
+
+Kích thước collision
+
+	
+
+2×2 ô
+
+
+
+
+Collision
+
+	
+
+Blocked
+
+
+
+
+Hướng mặt rune
+
+	
+
+Nam
+
+
+
+
+Lối tiếp cận
+
+	
+
+Qua RS5
+
+Đá quest này nằm ngoài hành lang dungeon và camp C10.
+
+11. Cụm rừng chính
+
+Các rectangle bên dưới là vùng phân bố thực vật, không phải toàn bộ khối collision. Không được fill kín rectangle bằng cây.
+
+ID
+
+	
+
+Tên
+
+	
+
+X
+
+	
+
+Y
+
+	
+
+Phong cách
+
+
+
+
+F01
+
+	
+
+Southwest Grove
+
+	
+
+3–22
+
+	
+
+53–59
+
+	
+
+Cây vàng xen cây xanh
+
+
+
+
+F02
+
+	
+
+Southeast Grove
+
+	
+
+72–94
+
+	
+
+48–59
+
+	
+
+Rừng đồng cỏ
+
+
+
+
+F03
+
+	
+
+Rabbit Hill Grove
+
+	
+
+7–13
+
+	
+
+42–50
+
+	
+
+Cây thấp, hang thỏ
+
+
+
+
+F04
+
+	
+
+Mushroom Grove
+
+	
+
+18–36
+
+	
+
+27–33
+
+	
+
+Cây rêu, nấm lớn
+
+
+
+
+F05
+
+	
+
+Bramble Thicket
+
+	
+
+3–23
+
+	
+
+12–23
+
+	
+
+Bụi gai, cây già
+
+
+
+
+F06
+
+	
+
+Brookside Grove
+
+	
+
+70–84
+
+	
+
+27–35
+
+	
+
+Cây ven nước
+
+
+
+
+F07
+
+	
+
+North Edge Old Grove
+
+	
+
+75–81
+
+	
+
+15–25
+
+	
+
+Rừng cổ, dây leo
+
+
+
+
+F08
+
+	
+
+Western River Grove
+
+	
+
+1–16
+
+	
+
+27–33
+
+	
+
+Rừng biên, không vào được
+
+
+
+
+F09
+
+	
+
+Eastern River Grove
+
+	
+
+85–95
+
+	
+
+27–39
+
+	
+
+Rừng biên, không vào được
+
+Dữ liệu copy trực tiếp
+Plain text
+F01 = Rect(3,53,22,59)
+F02 = Rect(72,48,94,59)
+F03 = Rect(7,42,13,50)
+F04 = Rect(18,27,36,33)
+F05 = Rect(3,12,23,23)
+F06 = Rect(70,27,84,35)
+F07 = Rect(75,15,81,25)
+F08 = Rect(1,27,16,33)
+F09 = Rect(85,27,95,39)
+
+F08 và F09 là hai cụm rừng bổ sung để xử lý những vùng đất biên bị cô lập bởi vách và suối. Không đặt quái, NPC, quest hoặc vật phẩm tương tác tại đây.
+
+Mật độ thực vật đề xuất
+
+Loại
+
+	
+
+Tỷ lệ trong cụm
+
+
+
+
+Cây cổ thụ
+
+	
+
+10%
+
+
+
+
+Cây trưởng thành
+
+	
+
+35%
+
+
+
+
+Cây trung bình
+
+	
+
+30%
+
+
+
+
+Cây non
+
+	
+
+25%
+
+Bụi cây, hoa và rêu được bổ sung riêng, ưu tiên chân vách và chân cây.
+
+Cây có thể vươn tán qua vùng camp nhưng thân cây không được nằm trong vùng spawn. Không đặt tán lớn che khuất phần trung tâm bãi săn.
+
+Công thức vùng được phép đặt cây
+Plain text
+ForestPlacement =
+    ForestRect
+    - CampRects
+    - RoadBuffer
+    - RampRects
+    - BridgeRect
+    - WaterMask
+    - QuestStoneRects
+    - SpecialPOIRects
+    - CliffMask
+    - RequiredAccessPaths
+
+Giữ khoảng trống ít nhất 2 ô tính từ mép đường đến thân cây. Với camp, nên chừa thêm 1–2 ô quanh mép ngoài để quái truy đuổi tự nhiên.
+
+12. Sơ đồ tổng thể tất cả tọa độ V3.1
+Sơ đồ kỹ thuật theo bảng tọa độ V3.1. Có thể bật/tắt từng lớp để kiểm tra bố cục.
+Địa hình phân tầng
+Đường đi
+Suối và cầu
+Cầu thang / dốc
+Cụm rừng
+Camp quái
+Hiện lưới từng ô 1×1
+
+Sơ đồ này dùng để đối chiếu các vị trí logic. Khi vẽ môi trường thực tế, các vách, đường và cây cần mềm mại, có thể tích như concept đã duyệt; không vẽ theo hình khối cứng của sơ đồ kỹ thuật.
+
+13. Thứ tự dựng map trong Unity
+
+Phần này rất quan trọng để tránh tình trạng map nhìn đẹp nhưng collision bị sai.
+
+Bước
+
+	
+
+Thao tác
+
+
+
+
+1
+
+	
+
+Khởi tạo lưới 96×64
+
+
+
+
+2
+
+	
+
+Fill toàn bộ bằng L0
+
+
+
+
+3
+
+	
+
+Rasterize 4 polygon L1
+
+
+
+
+4
+
+	
+
+Rasterize 3 polygon L2, ưu tiên ghi đè L1
+
+
+
+
+5
+
+	
+
+Sinh cliff collision giữa các tầng
+
+
+
+
+6
+
+	
+
+Rasterize suối S1
+
+
+
+
+7
+
+	
+
+Mở collision cầu B1
+
+
+
+
+8
+
+	
+
+Mở 7 vùng chuyển tầng RS1–RS7
+
+
+
+
+9
+
+	
+
+Rasterize đường R1–R7
+
+
+
+
+10
+
+	
+
+Đặt cổng, tổ boss và hai đá quest
+
+
+
+
+11
+
+	
+
+Block toàn bộ y61–63
+
+
+
+
+12
+
+	
+
+Đặt 10 camp và kiểm tra khoảng cách
+
+
+
+
+13
+
+	
+
+Flood-fill kiểm tra vùng có thể tiếp cận
+
+
+
+
+14
+
+	
+
+Đặt rừng và prop theo mask hợp lệ
+
+
+
+
+15
+
+	
+
+Kiểm tra pathfinding lần cuối
+
+
+
+
+16
+
+	
+
+Hoàn thiện texture, vách, bóng, nước và VFX
+
+Quy tắc sinh vách tự động
+
+Nên đặt ô collision vách về phía tầng thấp hơn, để phần mặt trên của đồi không bị thu hẹp thêm.
+
+Plain text
+For each tile T:
+    For each 4-neighbor N:
+        If Height(N) > Height(T):
+            T = CliffBlocked
+
+Dốc và cầu thang được ghi đè collision sau đó.
+
+Quy tắc chuyển tầng
+Plain text
+CanMove(A, B):
+
+    If A or B is blocked:
+        Return false
+
+    If Height(A) == Height(B):
+        Return true
+
+    If A and B belong to the same ramp:
+        Return true
+
+    Return false
+
+Khi sinh collision cầu, coi mặt cầu là L0 đối với di chuyển, còn lớp nước bên dưới vẫn là L-1 đối với render.
+
+Không được dùng RoadMask để tự động mở tất cả các ô chặn. Đường chỉ là lớp texture và thông tin bố cục.
+
+Nếu game hỗ trợ di chuyển 8 hướng, kiểm tra hai ô cạnh khi đi chéo để tránh hero cắt góc xuyên vách hoặc xuyên bờ suối.
+
+14. Kết quả kiểm tra dữ liệu V3.1
+
+Giữ đúng kích thước 96×64
+
+Giữ nguyên cổng làng
+
+Giữ nguyên cửa và hành lang dungeon
+
+Giữ nguyên diện tích tổ boss 12×10
+
+Tổ boss chỉ có một miệng
+
+Gemini Gate đúng khối chặn
+
+10/10 camp nằm trên nền hợp lệ
+
+10/10 camp không đè đường
+
+10/10 camp cách đường ít nhất 3 ô trống
+
+Đường chính chỉ qua suối ở B1
+
+7 điểm chuyển tầng có kết nối
+
+Có thể đi từ cổng nam đến cả 10 camp
+
+Có thể tiếp cận tổ boss
+
+Có thể tiếp cận hành lang dungeon
+
+Có thể tiếp cận hai đá quest
+
+Kết quả greybox logic
+
+ĐẠT
+
+Kết quả trên dựa trên mô phỏng lưới bằng Python với dữ liệu polygon, polyline, collision và các điểm chuyển tầng, chưa phải kiểm thử trực tiếp trong Unity.
+
+Hai vùng đất nhỏ bị cô lập ở biên tây và đông đã được dành cho rừng trang trí F08/F09. Khi triển khai, cần đánh dấu chúng là vùng không thể tiếp cận. Collision thân cây và prop chi tiết cũng chưa được kiểm tra vì chưa có vị trí đặt từng asset.
+
+15. Chốt những thay đổi so với V3 trong ảnh
+
+Thành phần
+
+	
+
+V3 concept
+
+	
+
+V3.1 triển khai
+
+
+
+
+Vùng L1
+
+	
+
+6 vùng
+
+	
+
+4 vùng
+
+
+
+
+Vùng L2
+
+	
+
+3 vùng
+
+	
+
+3 vùng
+
+
+
+
+Đường
+
+	
+
+3 tuyến
+
+	
+
+7 tuyến
+
+
+
+
+Cầu
+
+	
+
+1
+
+	
+
+1
+
+
+
+
+Dốc / cầu thang
+
+	
+
+6
+
+	
+
+7
+
+
+
+
+Camp
+
+	
+
+10
+
+	
+
+10, đã sửa tọa độ
+
+
+
+
+Đá quest
+
+	
+
+2
+
+	
+
+2, đã sửa tọa độ
+
+
+
+
+Cụm rừng
+
+	
+
+7
+
+	
+
+9
+
+
+
+
+Cổng làng
+
+	
+
+Giữ nguyên
+
+	
+
+Giữ nguyên
+
+
+
+
+Dungeon
+
+	
+
+Giữ nguyên
+
+	
+
+Giữ nguyên
+
+
+
+
+Field Boss
+
+	
+
+Giữ nguyên
+
+	
+
+Giữ nguyên
+
+
+
+
+Gemini Gate
+
+	
+
+Giữ nguyên
+
+	
+
+Giữ nguyên
+
+Mình đề xuất chốt V3.1 làm Layout Master cho Clover Meadows.
+
+Khi dựng lần đầu, bạn nên chỉ dựng nền cỏ, vách đất, đường, suối, cầu và các điểm chuyển tầng. Tạm thời chưa đặt cây, hoa hoặc quái.
+
+Nếu ngay cả bản greybox chưa có cây mà map đã tạo được cảm giác chiều sâu giống Trickster, tức là chúng ta đã giải quyết đúng vấn đề cốt lõi của Clover Meadows: địa hình có hình khối, thay vì một mặt phẳng chứa các sprite trang trí.
+
+ChatGPT can make mistakes. Check important info.
+Latest response
+
+
+
+
+Medium
+Response complete

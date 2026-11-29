@@ -1,0 +1,6 @@
+ChatGPT (Tay, chat "Ragnarok Và Đạo Chúa"), 26/11/2026 ~19:25, review of v3-round1-vs-round2.jpg + v3-round2-topdown-composite.jpg.
+Score 8.8/10 (round 1 8.1) - PASS, ready for the user to play-test. Depth / tiers 8.0 -> 8.8; walls, stairs, contact shadows 8.2 -> 9.0; houses grounded 7.5 -> 8.7; lake, island, bridge 8.5 -> 9.0; consistency 8.3 -> 8.7.
+Best wins: wall corner returns (no more cut-off wall ends), house plinths, tier shading. Lake + island = the village's focal point.
+Before play-test (max 3): 1 soft contact shadow at the foot of house walls on the plinths (alpha 0.15-0.20, 0.15-0.25 tile, code); 2 check heroes climbing all 5 staircases (draw order / walking through steps);
+3 check the lake with a crowd: rim, posts, bridge, water edge collision; keep the walking ring wide enough to stand and sell.
+Verdict: lock V3 round 2 art; no more assets or terrain overhaul now; test in game with 20-40 characters round the lake and on the stairs.

@@ -1,0 +1,205 @@
+Guild Hall, shop Card, lò rèn + kho quặng, quán trọ, thương hội, nhà Pet + chuồng, nhà thuốc, 3-4 nhà dân, 2 kiosk, đài phun, tượng bò.
+…
+Show more
+Edit
+ChatGPT said:
+Willowbrook Village V6 — Compact Town
+Đề xuất chốt: 116 × 66 ô, giảm khoảng 40% diện tích so với V5 (160 × 80). Giữ làng trải ngang từ tây sang đông, nhưng gom các công trình thành hai dãy phố ôm lấy đại lộ và quảng trường.
+Điểm quan trọng nhất: không chỉ xoay sprite nhà cũ 45°. Các nhà chéo phải được vẽ lại đúng phối cảnh 3/4, thấy hai mặt tường, mái có chiều sâu và cửa hướng ra phố. Guild Hall và cổng đông vẫn giữ mặt tiền chính diện để làm landmark.
+A. Bố cục và thời gian di chuyển
+Map V6
+116 × 66
+V5: 160 × 80 ô
+Đại lộ
+10 ô
+Không gian đi lại chính
+Quảng trường
+38 × 20
+Cho đông người tụ tập
+Sơ đồ phân khu V6, minh họa quan hệ không gian, không dùng làm tọa độ pixel. Bảng bên dưới là chuẩn đặt vào lưới.
+Với tốc độ 5 ô/giây, khoảng cách từ cửa nhà này sang cửa nhà kề bên nên khoảng 10–20 ô, tương đương 2–4 giây khi đi thẳng. Guild, tượng và đài phun nằm gần trung tâm để người chơi không phải đi quá xa mới thấy hoạt động.
+B. Nhà nào quay chéo?
+Công trình
+Hướng mặt tiền
+Mục đích
+Guild Hall
+Nam, chính diện
+Landmark lớn
+Monster Card Shop
+Đông Nam, chéo
+Thấy mặt trước và hông phải
+Nhà dân tây bắc
+Tây Nam, chéo
+Tạo góc phố
+Forge Hall
+Tây Nam, chéo
+Miệng lò hướng quảng trường
+Kho quặng
+Nam, chính diện
+Phụ trợ Forge
+Quán trọ Oak & Ember
+Đông Nam, chéo
+Mở về đại lộ
+Nhà thuốc
+Nam, chính diện
+Dễ nhận biết
+Pet Keeper
+Đông Nam, chéo
+Hướng về khu trung tâm
+Chuồng thú
+Nam, chính diện
+Kết nối sân Pet
+Thương hội
+Tây Nam, chéo
+Cân đối với Card Shop
+Ba nhà dân phía đông/nam
+Xen kẽ Đông Nam, Tây Nam và Nam
+Tránh một hàng nhà quay cùng hướng
+Cổng đông
+Giữ kết cấu tháp bắc / tháp nam, vòm bắc ngang lối đi
+Landmark và lối ra Clover Meadows
+Nguyên tắc vẽ: Nhà chéo có mái lệch trục, hai mặt tường nhìn thấy rõ, cửa và bậc thềm cùng hướng về đường. Không quay toàn bộ ảnh của nhà chính diện bằng Transform vì cửa, mái và bóng sẽ sai phối cảnh.
+C. Tọa độ để dựng V6
+Quy ước: hình chữ nhật (x0,y0)–(x1,y1) bao gồm cả hai đầu; x tăng sang phải, y tăng xuống dưới; tất cả là lưới 2D. Tầng 1 của Guild chỉ thể hiện bằng sprite tường kè và thang, hệ di chuyển vẫn theo ô.
+Đường và không gian công cộng
+Khu
+Tọa độ ô
+Loại / tầng
+Đại lộ tây–đông
+(0,29)–(115,38)
+Đường, đi được, tầng 0
+Quảng trường chính
+(39,24)–(77,43)
+Quảng trường, tầng 0
+Đường trước dãy nhà bắc
+(4,26)–(111,28)
+Đường, tầng 0
+Đường trước dãy nhà nam
+(4,39)–(114,46)
+Đường, tầng 0
+Sân Guild nâng
+(40,2)–(77,19)
+Sân tầng 1
+Tường kè Guild, phía nam
+(40,20)–(77,21)
+Vách chặn, trừ miệng thang
+Cầu thang Guild
+(55,19)–(63,24)
+Đi được, nối tầng 0 ↔ 1
+Công viên Pet phía tây nam
+(24,47)–(57,65)
+Cỏ + hàng rào, tầng 0
+Vành rừng
+Dải 0–3 theo mép bắc; các góc bản đồ
+Cây chặn
+Cổng Clover Meadows
+(108,27)–(115,40)
+Cổng, tầng 0, lối đi qua giữa
+Nhà và công trình
+Ô cửa là vị trí tương tác dự kiến, nằm ngoài khối nhà; các hình chữ nhật là khung bao sprite, collider cần cắt nhỏ hơn mái.
+Mã / Công trình
+Khung bao
+Hướng
+Ô cửa
+B01 Guild Hall
+(43,3)–(74,17)
+Nam
+(59,18)
+B03 Card Shop
+(5,9)–(24,25)
+Đông Nam
+(21,26)
+B04 Nhà dân tây bắc
+(26,11)–(38,25)
+Tây Nam
+(29,26)
+B05 Nhà thuốc
+(27,46)–(37,59)
+Nam
+(32,45)
+B06 Forge Hall
+(78,9)–(99,25)
+Tây Nam
+(82,26)
+B07 Kho quặng
+(101,15)–(111,26)
+Nam
+(105,27)
+B08 Quán trọ
+(5,43)–(25,61)
+Đông Nam
+(21,42)
+B09 Nhà dân nam
+(89,45)–(101,60)
+Tây Nam
+(92,44)
+B10 Pet Keeper
+(39,47)–(55,62)
+Đông Nam
+(51,46)
+B11 Chuồng thú
+(25,48)–(37,61)
+Nam
+(30,47)
+B12 Thương hội
+(65,45)–(87,62)
+Tây Nam
+(70,44)
+B13 Nhà dân đông nam
+(103,44)–(114,59)
+Tây Nam
+(105,43)
+B16 Nhà dân phụ
+(56,47)–(64,59)
+Nam
+(60,46)
+K01 Kiosk thuốc / vật phẩm
+(29,25)–(33,28)
+Nam
+(31,29)
+K02 Kiosk bánh
+(79,40)–(83,43)
+Tây Nam
+(78,42)
+D01 Đài phun Sunwell
+(66,39)–(72,43)
+Trang trí / chặn
+—
+D02 Tượng bò Taurus
+(43,39)–(48,43)
+Trang trí / chặn
+—
+Các kiosk ở mép đường, không được lấn vào lõi đại lộ. Đặt đài phun và tượng ở hai bên lõi quảng trường để vẫn còn một vùng đủ rộng cho người bán hàng.
+NPC và điểm xuất hiện
+NPC
+Ô đứng
+Vị trí
+elderRowan
+(53,15)
+Sân Guild, cạnh lối vào
+tauBram
+(85,28)
+Trước lò rèn
+cardMaster
+(19,28)
+Trước shop Card
+tauLumi
+(48,45)
+Trước nhà Pet
+tauMira
+(76,40)
+Mép đông quảng trường
+tauFinn
+(106,34)
+Trước cổng đông
+Player spawn
+(57,35)
+Đại lộ tại quảng trường
+Lưu ý: vì game chỉ có một lớp lưới di chuyển, cần cấu hình collider riêng cho mái và thân nhà; các lối đi phải kiểm tra bằng pathfinding sau khi đặt sprite chéo. Tọa độ trên là bản layout V6 để triển khai và có thể tinh chỉnh 1–2 ô khi kiểm tra va chạm.
+D. Concept Willowbrook V6
+Concept mới thể hiện hướng thiết kế Compact Town: nhà xếp sát nhau, nhiều mái và mặt tiền quay chéo, đường lát đá kết nối trực tiếp các khu, Guild Hall nổi bật trên sân cao và cổng đông là điểm kết thúc đại lộ.
+Lưu ý khi dựng: Concept là bản định hướng mỹ thuật và mật độ công trình; bảng tọa độ phía trên vẫn là chuẩn gameplay. Một số vị trí và góc nhà trong ảnh được cách điệu để nhìn đẹp từ toàn cảnh, nên không dùng ảnh để đo trực tiếp collider.
+Khuyến nghị: Dựng greybox V6 theo bảng trước, dùng lại những nhà R1–R9 còn chính diện ở các vị trí phù hợp; chỉ vẽ mới nhóm nhà chéo để kiểm tra cảm giác phố 3/4 trong camera thật.
+ChatGPT can make mistakes. Check important info.
+Latest response
+6 Medium

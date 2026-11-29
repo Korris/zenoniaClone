@@ -1,0 +1,69 @@
+ChatGPT said:
+Có, cả hai bản đều hơi rực để làm nền gameplay. Chúng đẹp khi xem concept, nhưng trong game 2D có Warrior, NPC, tên nhân vật, thanh HP và VFX, nền cần dịu hơn để nhân vật nổi bật.
+Mình nghiêng về phương án 2 (thành phố anime) vì bố cục đô thị rõ, dễ nhận diện công trình và có bản sắc riêng so với các Tinh Vực khác.
+1. Chấm điểm hai phương án
+Tiêu chí
+PA1 — Magitech 50/50
+PA2 — Anime hiện đại
+Đẹp khi xem concept
+9,0
+9,2
+Bản sắc thành phố
+8,3
+9,3
+Nhân vật nổi trên nền
+6,8
+7,5
+Dễ đọc NPC / tên / HP
+7,0
+7,6
+Đọc rõ VFX kỹ năng
+6,5
+7,2
+Phù hợp MMO đông người
+7,0
+8,0
+Tổng phù hợp gameplay
+7,1/10
+7,8/10
+PA1 — Magitech 50/50
+Vấn đề: Nền quá nhiều chi tiết nhỏ cạnh tranh với nhân vật: hoa, đèn vàng, viền vàng, pha lê cyan, cửa kính sáng, cờ và lan can. Các bậc thang và mặt sàn cũng có tương phản khá mạnh.
+Bố cục còn nhiều tầng, khiến người chơi phải chú ý cả địa hình lẫn nhân vật.
+PA2 — Anime hiện đại
+Tốt hơn: Đường nhựa xám tạo khoảng nghỉ thị giác, vỉa hè rộng, công trình có hình khối rõ. Mỗi khu chức năng (Bank, Guild, Card Hall, Station) dễ nhận biết.
+Vấn đề: Nhiều biển hiệu phát sáng, mặt kính xanh cyan, các đường viền vàng và đèn đường. Khu quảng trường trung tâm vẫn có quá nhiều ánh sáng cạnh tranh với skill.
+2. Những chỉnh sửa mình khuyên áp dụng
+Thành phần
+PA1
+PA2
+Độ bão hòa tổng thể
+Giảm 15–20%
+Giảm 10–15%
+Tương phản nền đường
+Giảm 15%
+Giảm 10%
+Chi tiết trên mặt đất
+Giảm 35–40%
+Giảm 20–25%
+Đèn, pha lê, biển hiệu
+Giảm sáng 25–30%
+Giảm sáng 20–25%
+Hoa, cờ, trang trí
+Giảm mật độ 30%
+Giảm mật độ 15–20%
+Kiến trúc
+Giữ độ sắc nét
+Giữ độ sắc nét
+Các tỷ lệ là mục tiêu chỉnh art đề xuất, không phải số liệu đo bằng công cụ từ ảnh.
+Quan trọng: Không giảm độ nét toàn bộ ảnh, không làm mờ nền bằng Blur. Cần giảm tương phản và chi tiết có chọn lọc, đặc biệt trên mặt đường nơi nhân vật đứng.
+3. Quy tắc mình muốn chốt cho Asteria
+Mặt đường và quảng trường: ít họa tiết, màu trung tính, đủ rộng để 10–30 nhân vật tụ tập mà vẫn đọc được silhouette.
+Nhà cửa: giữ màu sắc đặc trưng, cửa kính, mái và biển hiệu rõ vì chúng nằm phía sau hoặc ở rìa vùng di chuyển.
+VFX: hạn chế pha lê phát sáng và Bloom thường trực quanh bãi tập trung, nhường ánh sáng nổi bật cho kỹ năng.
+Tên nhân vật/NPC: chữ trắng hoặc kem với viền tối 1–2 px; NPC nhiệm vụ có dấu hiệu nhận biết riêng.
+Phân lớp: nhà, đèn, biển hiệu, xe và cây là prop riêng để xử lý che khuất hoặc giảm opacity khi nhân vật đi phía sau.
+4. Chốt phương án
+Mình chọn PA2, sau khi làm một bản Gameplay Color Pass.
+Mục tiêu: giữ khoảng 90% thiết kế kiến trúc hiện đại, nhưng làm dịu mặt đất, giảm lượng trang trí phát sáng và tạo các vùng nghỉ thị giác.
+PA1 đẹp và giàu fantasy hơn, nhưng khá giống kiến trúc các làng trước. PA2 tạo sự tương phản rõ ràng: người chơi rời những vùng fantasy truyền thống để đến một thủ đô hiện đại, sầm uất.
+Nếu chỉnh theo bảng trên, mình kỳ vọng PA2 có thể lên khoảng 8,7–9/10 về khả năng đọc gameplay, nhưng vẫn cần kiểm tra với Warrior, NPC và VFX thật ở camera Unity trước khi duyệt.

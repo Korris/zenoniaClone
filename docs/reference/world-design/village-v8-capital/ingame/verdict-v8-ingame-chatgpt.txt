@@ -1,0 +1,6 @@
+ChatGPT (chat "Thiết kế làng Willowbrook", 27/11/2026) chấm 8 cảnh trong game V8 (ảnh *_1.png cùng thư mục):
+Tổng 9,0/10 ĐẠT (ngưỡng 8,5). Kiến trúc Trickster 9,4 | liền mạch 9 phần 8,8 | tỉ lệ nhân vật / kiến trúc 8,9 | tông Thatchwick 9,1 | vị trí NPC 8,5 | khám phá khu 9,5 | công năng MMO 9,2.
+So V7: cảm giác kinh thành 6,5 -> 9,4; chiều sâu kiến trúc 7,0 -> 9,4; khám phá 6,0 -> 9,5.
+P1: Bram đứng đè lan can khu thợ -> dời vào sân 1-2 ô gần đe. Lumi sát hàng rào / sạp -> dời ra sân trước cửa 1-2 ô. Kiểm collision chân cầu thang, đầu cầu, sân nâng, mép kênh (không đi đè lan can / tường chắn).
+P2: ron đá quảng trường giảm tương phản 15-20 %; portal cổng thành giảm opacity ~30 %; bóng tiếp đất nhân vật tăng 10-15 %.
+Kết luận: DUYỆT V8 LÀM BẢN CHÍNH THỨC. Không vẽ lại, không grade thêm, giữ 96x64. Chỉ sửa NPC, collision, điểm kỹ thuật nhỏ.
