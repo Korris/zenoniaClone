@@ -1,0 +1,53 @@
+V6.4 ATTACK - ARCHER (male, bow in the anatomical LEFT hand), prepared 03/12/2026; BOW SPLIT into its own layer (user 03/12: bow tiers
+must show while shooting): the game body has NO bow, the bow is the weapon layer gripped on the left fist every frame. Recipe: docs/pending-tasks.md "03/12 ATTACK V6.4".
+Account: Tan Pham (Plus) first, out of images -> "pham tan" (Chrome Browser 1). One NEW chat "Archer attack V6.4". One picture per dir,
+ONE row of 8 frames. Order: d2 right (approve the pose first), d0, d1, d6, d7, d4, d3, d5 (left dirs drawn, never mirrored; the back
+diagonals d3 / d5 each alone).
+
+ATTACH (in this order):
+ 1 ref/archer-idle-noweapon-d<d>-<dir>-x2.png   approved idle of THIS dir as the game draws it (character, size, head size)
+ 2 ref/archer-idle-8dir.png                     the same idle WITH the bow (which bow, which hand, how big)
+ 3 ref/guide-1row.png                           V6.2 lines, 8 frame boxes (draw every frame on these lines)
+ 4 ref/v6-direction-guide-template.png          V6.2 direction guide template
+ (ref/bow-v62-game-art.png: only for the DRAWN BOW ART request below)
+ 5 from the 2nd dir on: 1-2 approved dirs of this attack (src/v64atk-arch-whole-d2.png ...)
+
+PROMPT (paste on one line; fill <...>):
+Draw a NEW 8-frame BASIC ATTACK (one horizontal row of exactly 8 evenly spaced frames) of this male Archer facing <DIR>: <FACING>. The user's words (verbatim): "attack của archer cho nó đứng dạng chân ra kéo cung đi đứng thẳng trông chán quá" (= the current attack stands straight and looks boring; make him stand with his legs spread apart while drawing the bow). You decide the poses; constraints only: (a) keep exactly the current character of images 1-2 (design, colours, proportions, head size: hair top -> chin about 43 % of the figure, body height, shoe size, line style), on the guide lines of image 3; (b) the bow stays in his anatomical LEFT hand in every frame and every facing, the RIGHT hand draws the string (<HAND>); same bow, same size as image 2; (c) 8 frames = ONE shot: frames 1-2 the right hand brings an arrow to the string, frames 3-5 the string is pulled back (full draw at frame 5), the string is STRAIGHT (not pulled) on frames 1-2 and 6-8, the arrow is released at the START of frame 6 (frames 6-8 have NO arrow; the game spawns the flying arrow), frame 8 = back to the idle pose of image 1; keep the bow upright-ish and fully visible, the left fist clearly closed around the middle of the bow; (d) feet stay planted on one ground line, no jump, no step toward the target, the head is not tilted or hidden by the bow or arms; (e) no arrow trail, glow, motion blur or effects; (f) flat pure #FF00FF background, no text, no numbers, no grid, no shadow; frames do not touch each other or the edge.
+
+<FACING> / <HAND> per dir (anatomical hands; screen side as seen in the picture):
+ d0 down     facing the viewer; bow hand (LEFT) on the IMAGE RIGHT, string hand on the image left
+ d1 down-r   3/4 front, turned to image right; bow hand LEFT = the FAR hand, string hand near the camera
+ d2 right    profile facing image right; bow hand LEFT = far side (reaching toward image right), string hand near the camera
+ d3 up-r     3/4 back, turned to image right (see the right ear edge, no face); bow hand far, string hand near
+ d4 up       back view; bow hand LEFT on the IMAGE LEFT, string hand on the image right
+ d5 up-l     3/4 back, turned to image left (left ear edge, no face); bow hand LEFT near the camera
+ d6 left     profile facing image left, drawn separately (NOT a flip of d2); bow hand LEFT near the camera, string hand far
+ d7 down-l   3/4 front, turned to image left; bow hand LEFT near the camera, string hand far
+
+HEADLESS (game body; edit of the approved picture, same chat, right after):
+EDIT exactly this last picture (same 8 frames, same poses, positions, scale, canvas): (1) remove the whole HEAD (hair, face, ears); keep the
+scarf / collar exactly and leave only a short bare-skin neck stub (about a quarter of a head high) rising out of the collar, nothing above
+it; (2) remove the BOW and its STRING completely (paint what they covered); the LEFT hand stays a closed fist exactly where it is, as if
+holding an invisible bow handle; KEEP the arrow in the right hand where it is drawn (frames 1-5) and the quiver. Change NOTHING else.
+Flat pure #FF00FF background, no text.
+
+DRAWN BOW ART (once, after the d2 pose is approved; later once per bow tier): attach ref/bow-v62-game-art.png (the game bow, upright,
+grip = middle of the riser) + the approved d2 picture: "Draw exactly this bow alone, same design, size, colours and upright angle, at FULL
+DRAW: limbs slightly more bent, the string pulled back from the middle into a V to the nock point, as in frame 5 of the attack; no arrow,
+no hand. Flat pure #FF00FF background." Install: key + crop like bow-v62 (same pixel scale: measure the riser height), save
+Sprites/classes/archer/weapons/trickster-baked/bow-v62-drawn.png + -flip.png (.meta copied from bow-v62 with a new guid), add 2 entries to
+class.json weapons[] (part offhand, view 2 = drawn, view 3 = drawn flip, gx / gy = the riser middle). build-male-v62-anims.py install then
+gives F3-F5 (DRAWN_FRAMES) view +2; without that art the rest bow (straight string) is drawn there.
+
+SAVE: Assets/ArtLibrary/classes/archer/trickster-v6/attack-v64/src/v64atk-arch-whole-d<d>.png (WITH bow: the bow grips are fitted on
+it) and v64atk-arch-hl-d<d>.png (no head, NO bow)
+(a redraw: -2.png ... + VERSION_ATK_SET in Tools/build-male-v62-anims.py).
+
+CHECK each picture before accepting: 8 figures on one row; legs clearly apart (wider than idle) in the draw frames; bow in the LEFT hand
+on every frame (left dirs too); string straight on F1-F2 / F6-F8, arrow gone on F6-F8; headless has NO bow / string pixels left and the left fist is still there; head size vs image 1 (ChatGPT draws heads 12-24 % big: the game head is a separate
+layer, so only the body matters, but redraw if the body is short / squat); headless = whole below the neck (compare the legs / bow).
+
+REVIEW (send the game proof + ingame capture; quote the user): "Người dùng nói: 'attack của archer cho nó đứng dạng chân ra kéo cung đi
+đứng thẳng trông chán quá'. Đòn mới đã đứng DẠNG CHÂN khi kéo cung chưa, còn đứng thẳng / chán không? Cung (lớp rời) có luôn nằm trong nắm tay TRÁI ở mọi frame, dây
+cung kéo đúng F3-F5, tên rời cung đúng frame 6, đầu / cổ khớp idle không? Chấm từng hướng /10 và chỉ frame cần sửa."
