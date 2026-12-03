@@ -1,0 +1,172 @@
+PASS hair_grey Spiky/face0 dir 0 lightness 0.580 (median 0.574)
+PASS hair_mask Spiky/face0 dir 0 mask on transparent px: 0
+PASS edge_ragged Spiky/face0 dir 0 unlined outline 0.000, islands 1, hole px 0
+PASS blue_left Spiky/face0 dir 0 head blue px: 0
+FAIL neck_gap Spiky/face0 dir 0 background px enclosed at the neck: 91
+PASS hair_grey Spiky/face0 dir 1 lightness 0.572 (median 0.574)
+PASS hair_mask Spiky/face0 dir 1 mask on transparent px: 0
+PASS edge_ragged Spiky/face0 dir 1 unlined outline 0.001, islands 0, hole px 0
+PASS blue_left Spiky/face0 dir 1 head blue px: 0
+PASS neck_gap Spiky/face0 dir 1 background px enclosed at the neck: 0
+PASS hair_grey Spiky/face0 dir 2 lightness 0.572 (median 0.574)
+PASS hair_mask Spiky/face0 dir 2 mask on transparent px: 0
+PASS edge_ragged Spiky/face0 dir 2 unlined outline 0.002, islands 2, hole px 0
+PASS blue_left Spiky/face0 dir 2 head blue px: 0
+PASS neck_gap Spiky/face0 dir 2 background px enclosed at the neck: 2
+PASS hair_grey Spiky/face0 dir 3 lightness 0.578 (median 0.574)
+PASS hair_mask Spiky/face0 dir 3 mask on transparent px: 0
+PASS edge_ragged Spiky/face0 dir 3 unlined outline 0.000, islands 0, hole px 55
+PASS blue_left Spiky/face0 dir 3 head blue px: 0
+PASS neck_gap Spiky/face0 dir 3 background px enclosed at the neck: 0
+PASS hair_grey Spiky/face0 dir 4 lightness 0.573 (median 0.574)
+PASS hair_mask Spiky/face0 dir 4 mask on transparent px: 0
+PASS edge_ragged Spiky/face0 dir 4 unlined outline 0.000, islands 1, hole px 0
+PASS blue_left Spiky/face0 dir 4 head blue px: 0
+PASS neck_gap Spiky/face0 dir 4 background px enclosed at the neck: 0
+PASS hair_grey Spiky/face0 dir 5 lightness 0.578 (median 0.574)
+PASS hair_mask Spiky/face0 dir 5 mask on transparent px: 0
+PASS edge_ragged Spiky/face0 dir 5 unlined outline 0.000, islands 0, hole px 0
+PASS blue_left Spiky/face0 dir 5 head blue px: 0
+PASS neck_gap Spiky/face0 dir 5 background px enclosed at the neck: 0
+PASS hair_grey Spiky/face0 dir 6 lightness 0.573 (median 0.574)
+PASS hair_mask Spiky/face0 dir 6 mask on transparent px: 0
+PASS edge_ragged Spiky/face0 dir 6 unlined outline 0.000, islands 1, hole px 0
+PASS blue_left Spiky/face0 dir 6 head blue px: 1
+FAIL neck_gap Spiky/face0 dir 6 background px enclosed at the neck: 22
+PASS hair_grey Spiky/face0 dir 7 lightness 0.575 (median 0.574)
+PASS hair_mask Spiky/face0 dir 7 mask on transparent px: 0
+PASS edge_ragged Spiky/face0 dir 7 unlined outline 0.000, islands 2, hole px 1
+PASS blue_left Spiky/face0 dir 7 head blue px: 0
+PASS neck_gap Spiky/face0 dir 7 background px enclosed at the neck: 0
+PASS hair_grey Swept/face0 dir 0 lightness 0.580 (median 0.578)
+PASS hair_mask Swept/face0 dir 0 mask on transparent px: 0
+PASS edge_ragged Swept/face0 dir 0 unlined outline 0.000, islands 1, hole px 1
+PASS blue_left Swept/face0 dir 0 head blue px: 3
+FAIL neck_gap Swept/face0 dir 0 background px enclosed at the neck: 91
+PASS hair_grey Swept/face0 dir 1 lightness 0.578 (median 0.578)
+PASS hair_mask Swept/face0 dir 1 mask on transparent px: 0
+PASS edge_ragged Swept/face0 dir 1 unlined outline 0.000, islands 1, hole px 0
+PASS blue_left Swept/face0 dir 1 head blue px: 0
+PASS neck_gap Swept/face0 dir 1 background px enclosed at the neck: 0
+PASS hair_grey Swept/face0 dir 2 lightness 0.579 (median 0.578)
+PASS hair_mask Swept/face0 dir 2 mask on transparent px: 0
+PASS edge_ragged Swept/face0 dir 2 unlined outline 0.000, islands 2, hole px 0
+PASS blue_left Swept/face0 dir 2 head blue px: 0
+FAIL neck_gap Swept/face0 dir 2 background px enclosed at the neck: 7
+PASS hair_grey Swept/face0 dir 3 lightness 0.581 (median 0.578)
+PASS hair_mask Swept/face0 dir 3 mask on transparent px: 0
+PASS edge_ragged Swept/face0 dir 3 unlined outline 0.000, islands 1, hole px 1
+PASS blue_left Swept/face0 dir 3 head blue px: 0
+PASS neck_gap Swept/face0 dir 3 background px enclosed at the neck: 0
+PASS hair_grey Swept/face0 dir 4 lightness 0.576 (median 0.578)
+PASS hair_mask Swept/face0 dir 4 mask on transparent px: 0
+PASS edge_ragged Swept/face0 dir 4 unlined outline 0.036, islands 0, hole px 0
+PASS blue_left Swept/face0 dir 4 head blue px: 0
+PASS neck_gap Swept/face0 dir 4 background px enclosed at the neck: 0
+PASS hair_grey Swept/face0 dir 5 lightness 0.575 (median 0.578)
+PASS hair_mask Swept/face0 dir 5 mask on transparent px: 0
+PASS edge_ragged Swept/face0 dir 5 unlined outline 0.000, islands 0, hole px 4
+PASS blue_left Swept/face0 dir 5 head blue px: 1
+PASS neck_gap Swept/face0 dir 5 background px enclosed at the neck: 3
+PASS hair_grey Swept/face0 dir 6 lightness 0.574 (median 0.578)
+PASS hair_mask Swept/face0 dir 6 mask on transparent px: 0
+PASS edge_ragged Swept/face0 dir 6 unlined outline 0.000, islands 1, hole px 0
+PASS blue_left Swept/face0 dir 6 head blue px: 0
+FAIL neck_gap Swept/face0 dir 6 background px enclosed at the neck: 55
+PASS hair_grey Swept/face0 dir 7 lightness 0.579 (median 0.578)
+PASS hair_mask Swept/face0 dir 7 mask on transparent px: 0
+PASS edge_ragged Swept/face0 dir 7 unlined outline 0.000, islands 1, hole px 0
+PASS blue_left Swept/face0 dir 7 head blue px: 0
+PASS neck_gap Swept/face0 dir 7 background px enclosed at the neck: 2
+PASS eye_box Original/hair0 dir 0 iris width 77 (limit 77)
+PASS iris_mask Original/hair0 dir 0 tinted non-grey px: 0
+PASS blue_left Original/hair0 dir 0 plate blue px: 0
+PASS eye_box Original/hair0 dir 1 iris width 58 (limit 77)
+PASS iris_mask Original/hair0 dir 1 tinted non-grey px: 0
+PASS blue_left Original/hair0 dir 1 plate blue px: 0
+PASS eye_box Original/hair0 dir 2 iris width 13 (limit 58)
+PASS iris_mask Original/hair0 dir 2 tinted non-grey px: 0
+PASS blue_left Original/hair0 dir 2 plate blue px: 0
+PASS eye_box Original/hair0 dir 3 iris width 14 (limit 42)
+PASS iris_mask Original/hair0 dir 3 tinted non-grey px: 0
+PASS blue_left Original/hair0 dir 3 plate blue px: 0
+PASS eye_box Original/hair0 dir 4 iris width 0 (limit 0)
+PASS iris_mask Original/hair0 dir 4 tinted non-grey px: 0
+PASS blue_left Original/hair0 dir 4 plate blue px: 0
+PASS eye_box Original/hair0 dir 5 iris width 10 (limit 42)
+PASS iris_mask Original/hair0 dir 5 tinted non-grey px: 0
+PASS blue_left Original/hair0 dir 5 plate blue px: 0
+PASS eye_box Original/hair0 dir 6 iris width 10 (limit 58)
+PASS iris_mask Original/hair0 dir 6 tinted non-grey px: 0
+PASS blue_left Original/hair0 dir 6 plate blue px: 0
+PASS eye_box Original/hair0 dir 7 iris width 69 (limit 77)
+PASS iris_mask Original/hair0 dir 7 tinted non-grey px: 0
+PASS blue_left Original/hair0 dir 7 plate blue px: 0
+PASS eye_count Original/hair0 dir 7 eyes 2 = dir 1 eyes 2
+PASS eye_spacing Original/hair0 dir 7 46 vs dir 1 42
+PASS eye_count Original/hair0 dir 6 eyes 1 = dir 2 eyes 1
+PASS eye_count Original/hair0 dir 5 eyes 1 = dir 3 eyes 1
+PASS eye_box Original/hair1 dir 0 iris width 77 (limit 77)
+PASS iris_mask Original/hair1 dir 0 tinted non-grey px: 0
+PASS blue_left Original/hair1 dir 0 plate blue px: 0
+PASS eye_box Original/hair1 dir 1 iris width 59 (limit 77)
+PASS iris_mask Original/hair1 dir 1 tinted non-grey px: 0
+PASS blue_left Original/hair1 dir 1 plate blue px: 0
+PASS eye_box Original/hair1 dir 2 iris width 14 (limit 58)
+PASS iris_mask Original/hair1 dir 2 tinted non-grey px: 0
+PASS blue_left Original/hair1 dir 2 plate blue px: 0
+PASS eye_box Original/hair1 dir 3 iris width 16 (limit 42)
+PASS iris_mask Original/hair1 dir 3 tinted non-grey px: 0
+PASS blue_left Original/hair1 dir 3 plate blue px: 0
+PASS eye_box Original/hair1 dir 4 iris width 0 (limit 0)
+PASS iris_mask Original/hair1 dir 4 tinted non-grey px: 0
+PASS blue_left Original/hair1 dir 4 plate blue px: 0
+PASS eye_box Original/hair1 dir 5 iris width 14 (limit 42)
+PASS iris_mask Original/hair1 dir 5 tinted non-grey px: 0
+PASS blue_left Original/hair1 dir 5 plate blue px: 0
+PASS eye_box Original/hair1 dir 6 iris width 10 (limit 58)
+PASS iris_mask Original/hair1 dir 6 tinted non-grey px: 0
+PASS blue_left Original/hair1 dir 6 plate blue px: 0
+PASS eye_box Original/hair1 dir 7 iris width 67 (limit 77)
+PASS iris_mask Original/hair1 dir 7 tinted non-grey px: 0
+PASS blue_left Original/hair1 dir 7 plate blue px: 0
+PASS eye_count Original/hair1 dir 7 eyes 2 = dir 1 eyes 2
+PASS eye_spacing Original/hair1 dir 7 45 vs dir 1 42
+PASS eye_count Original/hair1 dir 6 eyes 1 = dir 2 eyes 1
+PASS eye_count Original/hair1 dir 5 eyes 1 = dir 3 eyes 1
+PASS face_same Swept dir 0 eye at (174.6,167.3) vs (173.6,167.2)
+PASS face_same Swept dir 0 eye at (230.2,166.3) vs (230.7,166.3)
+FAIL face_same Swept dir 0 eye spacing 55.6 vs 57.1
+PASS face_same Swept dir 1 eye at (213.5,166.1) vs (213.8,166.0)
+PASS face_same Swept dir 1 eye at (255.9,166.4) vs (255.9,166.4)
+PASS face_same Swept dir 1 eye spacing 42.4 vs 42.1
+PASS face_same Swept dir 2 eye at (252.6,160.2) vs (252.9,160.2)
+PASS face_same Swept dir 3 eye at (254.2,158.7) vs (255.2,158.3)
+PASS face_same Swept dir 5 eye at (153.6,155.4) vs (151.7,155.7)
+PASS face_same Swept dir 6 eye at (151.3,174.6) vs (151.3,174.9)
+PASS face_same Swept dir 7 eye at (159.3,175.5) vs (159.2,175.7)
+PASS face_same Swept dir 7 eye at (204.6,175.3) vs (204.9,175.4)
+PASS face_same Swept dir 7 eye spacing 45.3 vs 45.7
+PASS mirror_fit dir 7 mirrored template head IoU 0.839 with its own head
+PASS mirror_fit dir 6 mirrored template head IoU 0.852 with its own head
+PASS mirror_fit dir 5 mirrored template head IoU 0.874 with its own head
+PASS sword_scale tier 0 length 242 (median 242)
+PASS sword_scale tier 1 length 242 (median 242)
+PASS sword_scale tier 2 length 242 (median 242)
+PASS sword_scale tier 3 length 242 (median 242)
+PASS sword_scale tier 4 length 242 (median 242)
+PASS sword_scale tier 5 length 242 (median 242)
+PASS sword_scale tier 6 length 242 (median 242)
+PASS sword_scale tier 7 length 242 (median 242)
+PASS sword_scale tier 8 length 242 (median 242)
+PASS sword_scale tier 9 length 242 (median 242)
+PASS grip_on_fist dir 0 at (122,303): opaque 1.00 dark 0.51
+PASS grip_on_fist dir 1 at (135,326): opaque 1.00 dark 0.49
+PASS grip_on_fist dir 2 at (197,337): opaque 1.00 dark 0.13
+PASS grip_on_fist dir 3 at (255,313): opaque 1.00 dark 0.48
+PASS grip_on_fist dir 4 at (285,314): opaque 1.00 dark 0.26
+PASS grip_on_fist dir 5 at (278,304): opaque 1.00 dark 0.41
+PASS grip_on_fist dir 6 at (210,325): opaque 1.00 dark 0.08
+PASS grip_on_fist dir 7 at (132,314): opaque 1.00 dark 0.62
+
+6 FAIL

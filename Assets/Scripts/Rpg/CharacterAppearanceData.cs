@@ -16,7 +16,7 @@ namespace ZenoniaProto.Rpg
     [Serializable]
     public class CharacterAppearanceData
     {
-        public const int HairColorCount = 11, OutfitColorCount = 6; // palettes.json "hair" / "outfit" lengths (a test checks the file)
+        public const int HairColorCount = 12, OutfitColorCount = 6; // palettes.json "hair" / "outfit" lengths (a test checks the file)
         public const int MaxHairStyle = 255, MaxHeadgear = 255;    // one byte each on the wire
         public const int MaxFaceStyle = 255, MaxEyeColor = 254;    // one byte each once they go on the wire (254: 255 = WireNone)
         public const byte WireNone = 255;                          // NetAppearance colour byte: not chosen

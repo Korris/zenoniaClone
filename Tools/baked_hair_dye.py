@@ -293,12 +293,22 @@ def dye_grey_sheet(sheet, cell_h, rows):
     shine = np.clip((SHINE_HI - y) / (SHINE_HI - SHINE_LO), 0.0, 1.0)
     w = np.where(w > 0, np.minimum(w, shine), 0.0)
     full = w >= 0.999
-    src = np.sort(y[full])
-    qs = np.searchsorted(src, y[full], side="left") / max(1, len(src) - 1) * 100.0
     out = sheet.copy()
-    g = (np.interp(qs, np.linspace(0, 100, 101), wig_quantiles()) * 255 + 0.5).astype(np.uint8)
-    for ch in range(3):
-        out[..., ch][full] = g
+    wq = wig_quantiles()
+    # per direction (29/11: ChatGPT drew the spiky up-left lighter; one match over the whole sheet kept it lighter in game)
+    for r in range(rows):
+        sl = slice(r * cell_h, (r + 1) * cell_h)
+        f = full[sl]
+        if f.sum() < 50:
+            continue
+        yy = y[sl][f]
+        src = np.sort(yy)
+        qs = np.searchsorted(src, yy, side="left") / max(1, len(src) - 1) * 100.0
+        g = (np.interp(qs, np.linspace(0, 100, 101), wq) * 255 + 0.5).astype(np.uint8)
+        for ch in range(3):
+            o = out[sl][..., ch]
+            o[f] = g
+            out[sl][..., ch] = o
     m = np.zeros_like(sheet)
     m[..., 0] = (w * 255 + 0.5).astype(np.uint8)
     m[..., 3] = 255

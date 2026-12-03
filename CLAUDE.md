@@ -17,6 +17,15 @@ Trả lời người dùng bằng tiếng Việt.
   - Thời gian trong `*Fx.cs` không khớp `SkillTable`.
   - Sprite ChatGPT vẽ lại bị to đầu so với idle: prompt phải gửi kèm idle cùng hướng và ghi cỡ đầu (điều 8 mục art ChatGPT).
   - Anim nhân vật mới chỉ có `body/bare` nên không đổi được kiểu tóc: phải có thêm `body/headless` và anchor đầu (mục "Hình mẫu nhân vật").
+  - Các nhóm hướng ChatGPT vẽ trong ảnh riêng lệch tỉ lệ nhau (đầu to, cổ dài, vai cao, thân quay ngược, cầm nhầm tay). Phải làm theo điều 11 mục art ChatGPT của `docs/sprite-rules.md` (người dùng chốt 01/12):
+    - Gửi khuôn đường mốc `v6-direction-guide-template.png` cùng prompt `v6-direction-guide-prompt.txt`.
+    - Liệt kê hướng mặt và tay cầm của từng hình.
+    - Đo bằng code sau mỗi ảnh; lệch quá 4 px thì vẽ lại riêng hình đó.
+    - Đầu và thân tách lớp phải canh theo ảnh nguyên con đã duyệt, chân đặt trên đường chân.
+  - Cổ dài, cổ lòi ra ngoài áo, đầu chúi tới khi ghép đầu rời (lỗi lặp lại nhiều nhất 01–02/12, người dùng nhắc nhiều lần). Mọi anim có đầu rời (idle, walk, attack, skill), trước khi báo xong:
+    - Dựng dải ảnh phóng to vùng cằm, gáy, cổ áo: idle đã duyệt cạnh từng frame, đủ 8 hướng. Tự xem từng ô.
+    - Cổ lộ ra và vị trí ngang của đầu phải bằng idle cùng hướng, lệch tối đa 2 px.
+    - Số đo bằng máy (`neck_len`) đã từng báo "lệch 0" trong khi cổ vẫn dài, nên không thay được việc nhìn.
 - Sửa xong phải tự xem ảnh: ghép đúng cách game vẽ (sheet `body/bare/` + overlay), xem từng frame. Báo cáo "xong" của agent hay chỉ số không đủ. Chỉ nói đã sửa khi đã thấy, và nói rõ phần chưa xem trong game.
 
 ## Map
@@ -56,10 +65,13 @@ Assets/ArtLibrary/classes/<class>/       ảnh gốc: anim, frames, overlays, sk
 
 ## Art trên ChatGPT
 
-Dùng tài khoản Tay (Plus), viết tiếp trong các chat skill ở Recents. Không dùng tài khoản "xaochai" hay "Tieu Duy Phuong".
-Khi Tay hết lượt vẽ thì dùng tài khoản Tan Pham (Plus) (người dùng cho phép ngày 2026-11-01), mở chat mới và kiểm tra đúng tên tài khoản trước khi gửi.
+Dùng tài khoản Tan Pham (Plus), kiểm tra đúng tên tài khoản trước khi gửi. Tay đã huỷ gói Plus (người dùng báo 29/11/2026), nhưng khi Tan Pham hết lượt tạo ảnh thì chuyển sang Tay (Plus) (người dùng chốt 30/11/2026). Không dùng tài khoản "xaochai" hay "Tieu Duy Phuong".
 
-Vẽ sprite mới cho class nào cũng gửi kèm bóng xám tỉ lệ của Warrior `docs/reference/character-v3/shared-v3-refs/knight-proportion-silhouette-5dir.png` và số đo (sọ tới cằm 34,7 % chiều cao người, sọ rộng 36,4 %), không gửi sheet nhân vật cũ (người dùng chốt 26/11; ChatGPT hay chép thiết kế cũ).
+Tỉ lệ cơ thể chuẩn của mọi nhân vật là **chuẩn V6.2**, mục "Chuẩn tỉ lệ V6.2" trong `docs/sprite-rules.md` (chốt 01/12/2026 cùng ChatGPT, theo bộ Warrior + 3 nữ v6 đã chỉnh mặt).
+- Đơn vị B = cằm → đế, bằng 240 px ô game. Nam và nữ dùng chung cỡ đầu, mặt và mắt; chỉ vai và eo khác.
+- Dáng là "lùn lùn nhưng không mập": tay chân thon. Thiết kế tham khảo lineup v6 `docs/reference/character-trickster-style/lineup-v6-proportion-chatgpt.png`.
+- Vẽ sprite mới phải gửi kèm khuôn `v6-direction-guide-template.png` và prompt `v6-direction-guide-prompt.txt`, rồi đo bằng `python Tools/measure-sprite-proportions.py`.
+- Số V6 cũ (2,2 đầu, đầu 45,5 % H) tự mâu thuẫn, đã bỏ. Lineup-2 và v3/v4/v5 cũng đã bỏ. Không gửi sheet nhân vật cũ (ChatGPT hay chép thiết kế cũ). Chuẩn cũ (bóng xám Warrior `knight-proportion-silhouette-5dir.png`, sọ tới cằm 34,7 %) đã bỏ.
 
 ## Unity
 

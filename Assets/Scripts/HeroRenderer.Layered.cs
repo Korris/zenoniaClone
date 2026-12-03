@@ -28,6 +28,8 @@ namespace ZenoniaProto
 
         HeroLayeredView layered;
         float crowdScale = 1f, crowdPhase;
+        /// <summary>True on preview stages: no seeded crowd figure scale (0.96-1.04 by name made equal-height heroes differ up to 8 % side by side).</summary>
+        public bool NoCrowdScale;
 
         public const string RoFantasyRoot = "Data/hero-layered/ro-fantasy/";
         static readonly System.Collections.Generic.Dictionary<string, bool> roFantasyHas = new System.Collections.Generic.Dictionary<string, bool>();
@@ -107,6 +109,7 @@ namespace ZenoniaProto
             crowdScale = local ? 1f : CrowdScaleMin + CrowdScaleRange * CharacterAppearanceData.Unit(seed, 1);
             crowdPhase = local ? 0f : CharacterAppearanceData.Unit(seed, 2);
             if (!local) breathPhase = crowdPhase * BreathPeriod;
+            if (NoCrowdScale) crowdScale = 1f; // previews (character list / select / creation): every hero at its true size, 01/12 (user: males looked bigger)
             if (raw.stored) SkinLookFromSaved(raw); // 29/11: a chosen look (creation screen, save, NetAppearance) drives the face-layer skin, not dev-start
             ApplyLookToLayers();
         }
@@ -170,7 +173,7 @@ namespace ZenoniaProto
         }
 
         /// <summary>
-        /// Painted anim of a game anim: idle (idle, hurt, death), walk (walk, dash), combo step N -> attack1/2/3 (step 4 cycles back to attack1),
+        /// Painted anim of a game anim: idle (idle, hurt, death), walk (walk, dash), combo step N -> attackN when painted (else attack1/2/3, step 4 cycles back to attack1),
         /// any other action (skill / cast pose, spin) -> attack2 (the thrust / point), else what the set resolves (test set: attack1 only).
         /// </summary>
         string LayeredAnim(string anim)
@@ -179,7 +182,9 @@ namespace ZenoniaProto
             if (anim == null || anim == "idle" || anim == "hurt" || anim == "death" || anim == "walk" || anim == "dash") return set.Resolve(anim);
             if (set.HasAnim("attack") && !set.HasAnim("attack1")) return "attack"; // RO Fantasy bodies: one lock-target attack for every combo step / skill pose
             int step = cls.ComboAnims != null ? Array.IndexOf(cls.ComboAnims, anim) : -1;
-            string want = step >= 0 ? "attack" + (step % 3 + 1) : set.HasAnim(anim) ? anim : "attack2";
+            // a set painting every combo step (V6.2 Mechanic combo 02/12: attack1-4, the 4th fires the back cannon) plays its own step N;
+            // otherwise step 4 cycles back to attack1
+            string want = step >= 0 ? (set.HasAnim("attack" + (step + 1)) ? "attack" + (step + 1) : "attack" + (step % 3 + 1)) : set.HasAnim(anim) ? anim : "attack2";
             return set.HasAnim(want) ? want : set.Resolve(anim);
         }
 

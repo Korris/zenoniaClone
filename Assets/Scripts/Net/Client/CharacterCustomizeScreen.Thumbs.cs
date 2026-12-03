@@ -37,9 +37,24 @@ namespace ZenoniaProto
             public int Count { get { return Cards.Count; } }
         }
 
-        Grid hairStyles, hairColors, faces, eyes, portrait;
-        Grid[] AllGrids { get { return new[] { hairStyles, hairColors, faces, eyes, portrait }; } }
-        GameObject facePart, noFaceNote;
+        Grid hairStyles, faces, portrait;
+        Grid[] AllGrids { get { return new[] { hairStyles, faces, portrait }; } }
+        GameObject facePart, noFaceNote, eyePart;
+
+        // Colour pickers (30/11, user: "chỉ hiện vòng tròn màu"): ONLY a round swatch filled with the colour, no label / card; the pick = a gold
+        // ring around it. Art: character-flow/swatch (white disc + dark rim, tinted to the ramp base) + character-flow/swatch-ring.
+        // Box: SwatchD disc, SwatchGap between discs, SwatchCols per row, rows centred in the tray, ring SwatchRing around the disc.
+        const float SwatchD = 46f, SwatchGap = 16f, SwatchRing = 64f;
+        const int SwatchCols = 6;
+        sealed class Swatches
+        {
+            public string Name;
+            public RectTransform Tray;
+            public readonly List<Image> Discs = new List<Image>(), Rings = new List<Image>();
+            public System.Action<int> Pick;
+            public int Count { get { return Discs.Count; } }
+        }
+        Swatches hairColors, eyes, eyesOnly;
         Text hairHeader;
 
         void BuildHairPanel(RectTransform p)
@@ -47,7 +62,7 @@ namespace ZenoniaProto
             hairHeader = Header(p, "HairStyleHeader", PanelW, 16f, "Hair Style", 150f);
             hairStyles = NewGrid("CcHairStyle", Sliced(p, "HairStyleTray", "tray", TrayX, 56f, TrayW, 176f, 1.6f).rectTransform, HeroPreviewStage.ThumbMode.Hair, 2.2f, -0.2f, 0, OnHairStyle, 0f, 1.75f, 0.45f);
             Header(p, "HairColorHeader", PanelW, 246f, "Hair Color", 150f);
-            hairColors = NewGrid("CcHairColor", Sliced(p, "HairColorTray", "tray", TrayX, 286f, TrayW, 196f, 1.6f).rectTransform, HeroPreviewStage.ThumbMode.Hair, 2.1f, -0.2f, 0, OnHairColor, 0f, 1.6f, 0.45f);
+            hairColors = new Swatches { Name = "CcHairColor", Tray = Sliced(p, "HairColorTray", "tray", TrayX, 286f, TrayW, 196f, 1.6f).rectTransform, Pick = OnHairColor };
         }
 
         void BuildFacePanel(RectTransform p)
@@ -57,7 +72,11 @@ namespace ZenoniaProto
             Header(f, "FaceHeader", PanelW, 16f, "Face Style", 150f);
             faces = NewGrid("CcFace", Sliced(f, "FaceTray", "tray", TrayX, 56f, TrayW, FaceTrayH, 1.6f).rectTransform, HeroPreviewStage.ThumbMode.Face, 1.3f, -0.03f, 0, OnFace);
             Header(f, "EyeHeader", PanelW, 312f, "Eye Color", 150f);
-            eyes = NewGrid("CcEye", Sliced(f, "EyeTray", "tray", TrayX, 350f, TrayW, 138f, 1.6f).rectTransform, HeroPreviewStage.ThumbMode.Eyes, 0.4f, 0.22f, 0, OnEyeColor, 0.27f); // one eye alone (no skin), centred in its card (ChatGPT reviews 1-2)
+            eyes = new Swatches { Name = "CcEye", Tray = Sliced(f, "EyeTray", "tray", TrayX, 350f, TrayW, 138f, 1.6f).rectTransform, Pick = OnEyeColor };
+            // one face only (Warrior trickster-baked, user 30/11: "bảng bên phải chỉ có eye color"): the right panel holds the eye colours alone
+            eyePart = UiKit.Rect(p, "EyePart", 0f, 0f, PanelW, PanelH).gameObject;
+            Header(eyePart.transform, "EyeOnlyHeader", PanelW, 16f, "Eye Color", 150f);
+            eyesOnly = new Swatches { Name = "CcEye", Tray = Sliced(eyePart.transform, "EyeOnlyTray", "tray", TrayX, 56f, TrayW, 160f, 1.6f).rectTransform, Pick = OnEyeColor };
             // a class whose art paints the face on the body (no face layers): "Classic Appearance" (ChatGPT review 2): the class's own face as a portrait
             // rendered from the game, a neutral line, and the eye colour shown as fixed; presented as the class's look, never as a missing feature
             noFaceNote = UiKit.Rect(p, "NoFaces", 0f, 0f, PanelW, PanelH).gameObject;
@@ -111,20 +130,23 @@ namespace ZenoniaProto
         /// <summary>Cards + thumbnail stages for the class on screen (rebuilt on every open: the counts depend on the class).</summary>
         void BuildThumbs()
         {
-            facePart.SetActive(choices.HasFaces);
+            bool eyeOnly = choices.Faces == 1 && choices.EyeColors > 0;
+            facePart.SetActive(choices.HasFaces && !eyeOnly);
+            eyePart.SetActive(eyeOnly);
             noFaceNote.SetActive(!choices.HasFaces);
             int hs = choices.HairStyles;
             // 1-3 styles: one row of big cards; 4-6 (the shared per-gender list): 3 columns x 2 rows
             if (hs <= 3) Fill(hairStyles, hs, hs, hs == 3 ? 112f : 120f, 156f, hs == 3 ? 12f : 16f, 8f, choices.HairName); // 3 cards keep 16 of tray padding
             else Fill(hairStyles, hs, 3, 116f, 78f, 10f, 6f, choices.HairName);
-            Fill(hairColors, choices.HairColors, 5, 70f, 88f, 7f, 6f, Choices.HairColorName);
+            FillSwatches(hairColors, choices.HairColors, i => HeroPalettes.HairRamp(i) != null ? HeroPalettes.HairRamp(i)[2] : HeroPalettes.Hair(i));
             if (choices.HasFaces)
             {
                 int rows = Mathf.Max(1, (choices.Faces + 3) / 4);
                 Fill(faces, choices.Faces, 4, 88f, Mathf.Min(100f, (FaceTrayH - 12f - 6f * (rows - 1)) / rows), 8f, 6f, choices.FaceName);
-                Fill(eyes, choices.EyeColors, 4, 90f, 64f, 6f, 4f, choices.EyeName);
+                FillSwatches(eyeOnly ? eyesOnly : eyes, choices.EyeColors, choices.EyeColor);
+                FillSwatches(eyeOnly ? eyes : eyesOnly, 0, null);
             }
-            else { Fill(faces, 0, 1, 1f, 1f, 0f, 0f, null); Fill(eyes, 0, 1, 1f, 1f, 0f, 0f, null); }
+            else { Fill(faces, 0, 1, 1f, 1f, 0f, 0f, null); FillSwatches(eyes, 0, null); FillSwatches(eyesOnly, 0, null); }
             Fill(portrait, choices.HasFaces ? 0 : 1, 1, 176f, 164f, 0f, 0f, i => "");
         }
 
@@ -151,12 +173,50 @@ namespace ZenoniaProto
             g.Stage.SetActive(true);
         }
 
+        /// <summary>n round swatches in rows of SwatchCols (a short last row centred), the block centred in the tray; tap = Pick(i).</summary>
+        void FillSwatches(Swatches g, int n, System.Func<int, Color32> colour)
+        {
+            foreach (Image d in g.Discs) Destroy(d.transform.parent.gameObject);
+            g.Discs.Clear();
+            g.Rings.Clear();
+            if (n <= 0) return;
+            int cols = Mathf.Min(SwatchCols, n), rows = (n + cols - 1) / cols;
+            float cell = SwatchRing, step = SwatchD + SwatchGap;
+            float blockH = rows * SwatchD + (rows - 1) * SwatchGap, y0 = g.Tray.sizeDelta.y * 0.5f - blockH * 0.5f;
+            for (int i = 0; i < n; i++)
+            {
+                int row = i / cols, col = i % cols, inRow = Mathf.Min(cols, n - row * cols);
+                float rowW = inRow * SwatchD + (inRow - 1) * SwatchGap;
+                float cx = (g.Tray.sizeDelta.x - rowW) * 0.5f + col * step + SwatchD * 0.5f, cy = y0 + row * step + SwatchD * 0.5f;
+                RectTransform box = UiKit.Rect(g.Tray, g.Name + i, cx - cell * 0.5f, cy - cell * 0.5f, cell, cell); // the tap target: disc + ring area
+                Image hit = box.gameObject.AddComponent<Image>();
+                hit.color = new Color(1f, 1f, 1f, 0f);
+                Image ring = Pic(box, "Ring", UiArt.Get("character-flow/swatch-ring"), 0f, 0f, cell, cell);
+                Image disc = Pic(box, "Disc", UiArt.Get("character-flow/swatch"), (cell - SwatchD) * 0.5f, (cell - SwatchD) * 0.5f, SwatchD, SwatchD);
+                disc.color = colour(i);
+                ring.enabled = false;
+                int k = i;
+                Button b = box.gameObject.AddComponent<Button>();
+                b.targetGraphic = hit;
+                b.navigation = new Navigation { mode = Navigation.Mode.None };
+                b.transition = Selectable.Transition.None;
+                b.onClick.AddListener(() => g.Pick(k));
+                g.Discs.Add(disc);
+                g.Rings.Add(ring);
+            }
+        }
+
+        static void ShowSwatches(Swatches g, int picked)
+        {
+            for (int i = 0; i < g.Count; i++) g.Rings[i].enabled = i == picked;
+        }
+
         Card NewCard(Grid g, int index, float x, float y, float w, float h, string text)
         {
             var c = new Card();
             c.Bg = Sliced(g.Tray, g.Name + index, "card", x, y, w, h, 2.2f);
             c.Bg.raycastTarget = true;
-            bool twoLines = g == hairColors || g == eyes;
+            bool twoLines = false;
             float labelH = string.IsNullOrEmpty(text) ? 0f : twoLines ? 32f : 18f, pad = string.IsNullOrEmpty(text) ? 8f : 5f;
             float picH = h - labelH - pad - (labelH == 0f ? pad : 0f), picW = g.Wide ? w - 2f * pad : Mathf.Min(w - 2f * pad, picH);
             Transform picParent = c.Bg.rectTransform;
@@ -167,7 +227,7 @@ namespace ZenoniaProto
             c.Label.lineSpacing = 0.8f;
             c.Label.resizeTextForBestFit = true; c.Label.resizeTextMinSize = 12; c.Label.resizeTextMaxSize = 14; // min <= max, or best fit grows the window; 12 = ChatGPT's floor
             c.Label.verticalOverflow = VerticalWrapMode.Truncate;
-            float ck = Mathf.Min(g == hairColors ? 20f : 24f, picH * 0.5f);
+            float ck = Mathf.Min(24f, picH * 0.5f);
             c.Check = Pic(c.Bg.rectTransform, "Check", Kit("check"), w - ck - 2f, picH + pad - ck + 4f, ck, ck);
             int i = index;
             Button b = c.Bg.gameObject.AddComponent<Button>();
@@ -183,9 +243,10 @@ namespace ZenoniaProto
         {
             HeroClass id = Class;
             for (int i = 0; i < hairStyles.Count; i++) ShowCard(hairStyles, i, id, With(look, l => l.hairStyle = i), i == look.hairStyle);
-            for (int i = 0; i < hairColors.Count; i++) ShowCard(hairColors, i, id, With(look, l => l.hairColorIndex = i), i == look.hairColorIndex);
+            ShowSwatches(hairColors, look.hairColorIndex);
             for (int i = 0; i < faces.Count; i++) { int f = choices.FaceIds[i]; ShowCard(faces, i, id, With(look, l => l.faceStyle = f), f == look.faceStyle); }
-            for (int i = 0; i < eyes.Count; i++) ShowCard(eyes, i, id, With(look, l => l.eyeColorIndex = i), i == look.eyeColorIndex);
+            ShowSwatches(eyes, look.eyeColorIndex);
+            ShowSwatches(eyesOnly, look.eyeColorIndex);
             if (portrait.Count > 0) ShowCard(portrait, 0, id, look, false);
         }
 

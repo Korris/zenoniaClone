@@ -1,4 +1,4 @@
-using System;
+﻿using System;
 using System.Collections.Generic;
 using UnityEngine;
 
@@ -16,9 +16,12 @@ namespace ZenoniaProto
         [Serializable] public class HeadAnchor { public string anim; public int dir, f; public float x, y, w, angle; }
         [Serializable] class BodyFile { public int cellW = 320, cellH = 256, feetY = 244, bodyPx = 200; public string sheets; public AnimSpec[] anims; public HeadAnchor[] head; }
         // gender (face entries, 29/11): "male" / "female" = offered on the creation screen only to classes of that gender (GenderHair.GenderOf), empty = every class
-        [Serializable] public class LayerEntry { public int style, id; public string sheet, accSheet, mask, eyeRamp, mouthSheet, backSheet, name, gender; public int cellW, cellH; public float ax, ay, refW = 1f, drop; public bool hidesHair; }
-        [Serializable] public class WeaponEntry { public string part, sheet; public float gx, gy; public bool overHand; public int view; }
-        [Serializable] public class Grip { public string part, anim; public int dir, f, view; public float x, y, angle; public bool behind, flip; }
+        [Serializable] public class LayerEntry { public int style, id; public string sheet, accSheet, mask, eyeRamp, mouthSheet, backSheet, name, gender; public int cellW, cellH; public float ax, ay, refW = 1f, drop; public bool hidesHair;
+            /// <summary>Whole-head combos (Warrior trickster-baked 30/11): this hair entry is the head drawn WITH face style forFace / this face entry
+            /// (iris + brows of that same drawing) belongs to hair style forHair; -1 = any.</summary>
+            public int forFace = -1, forHair = -1; }
+        [Serializable] public class WeaponEntry { public string part, sheet; public float gx, gy; public bool overHand; public int view, item; } // item: swappable art (sword tier / shield) of the same grips, 29/11
+        [Serializable] public class Grip { public string part, anim; public int dir, f, view; public float x, y, angle; public bool behind, flip, overHead, overShield; } // overHead: a front weapon drawn above the head (attack frames only, default off); overShield: a front weapon drawn over a front shield (walk down, 02/12)
         [Serializable] class ClassFile { public string body, hairRamp, hairGender; public string[] eyeRamps, eyeRampNames; public bool fixedOutfit; public int defaultFace, defaultHair, defaultHairColor = -1; public LayerEntry[] hair, headgear, face; public WeaponEntry[] weapons; public Grip[] grips; }
 
         /// <summary>World height of the body (the paper doll's figure height), as on the RO Soft path.</summary>
@@ -44,6 +47,7 @@ namespace ZenoniaProto
         readonly Dictionary<string, HeadAnchor> heads = new Dictionary<string, HeadAnchor>();
         readonly Dictionary<string, Grip> grips = new Dictionary<string, Grip>();
         readonly Dictionary<int, LayerEntry> hair = new Dictionary<int, LayerEntry>(), headgear = new Dictionary<int, LayerEntry>(), face = new Dictionary<int, LayerEntry>();
+        readonly Dictionary<long, LayerEntry> comboHair = new Dictionary<long, LayerEntry>(), comboFace = new Dictionary<long, LayerEntry>();
         readonly Dictionary<string, Sprite> weapons = new Dictionary<string, Sprite>();
         readonly HashSet<string> overHand = new HashSet<string>();
         readonly List<string> anims = new List<string>();
@@ -81,14 +85,25 @@ namespace ZenoniaProto
                     int n = list.Count, k = n > 0 ? ((cf.defaultHair % n) + n) % n : 0;
                     foreach (LayerEntry e in list) s.hair[n > 0 ? ((e.style - k) % n + n) % n : e.style] = e;
                 }
-                else if (cf.hair != null) foreach (LayerEntry e in cf.hair) s.hair[e.style] = e;
+                else if (cf.hair != null)
+                    foreach (LayerEntry e in cf.hair)
+                    {
+                        if (e.forFace >= 0) s.comboHair[Combo(e.style, e.forFace)] = e;
+                        if (e.forFace < 0 || !s.hair.ContainsKey(e.style)) s.hair[e.style] = e;
+                    }
                 if (cf.headgear != null) foreach (LayerEntry e in cf.headgear) s.headgear[e.id] = e;
-                if (cf.face != null) foreach (LayerEntry e in cf.face) s.face[e.style] = e;
+                if (cf.face != null)
+                    foreach (LayerEntry e in cf.face)
+                    {
+                        if (e.forHair >= 0) s.comboFace[Combo(e.forHair, e.style)] = e;
+                        if (e.forHair < 0 || !s.face.ContainsKey(e.style)) s.face[e.style] = e;
+                    }
                 if (cf.weapons != null)
                     foreach (WeaponEntry w in cf.weapons)
                     {
                         Texture2D t = SpriteSheet.TryLoad(w.sheet);
-                        if (t != null) s.weapons[WeaponKey(w.part, w.view)] = SpriteSheet.Whole(w.sheet, s.Ppu, new Vector2(w.gx / t.width, 1f - w.gy / t.height));
+                        if (t != null) s.weapons[WeaponKey(w.part, w.view, w.item)] = SpriteSheet.Whole(w.sheet, s.Ppu, new Vector2(w.gx / t.width, 1f - w.gy / t.height));
+                        int n; s.itemCount.TryGetValue(w.part, out n); s.itemCount[w.part] = Mathf.Max(n, w.item + 1);
                         if (w.overHand) s.overHand.Add(w.part);
                     }
                 s.OwnHairRamp = ParseRamp(cf.hairRamp);
@@ -104,7 +119,10 @@ namespace ZenoniaProto
         static string Key(string anim, int dir, int f) { return anim + "|" + dir + "|" + f; }
 
         /// <summary>A part's art per view (view 0 = the plain part name): e.g. the Trickster shield seen from the front, the back or edge-on, picked per grip.</summary>
-        static string WeaponKey(string part, int view) { return view == 0 ? part : part + "@" + view; }
+        static string WeaponKey(string part, int view, int item = 0) { string k = view == 0 ? part : part + "@" + view; return item == 0 ? k : k + "#" + item; }
+        readonly Dictionary<string, int> itemCount = new Dictionary<string, int>();
+        /// <summary>Swappable arts of a part (class.json weapons[].item: sword tiers, shields); 1 when the part has a single art.</summary>
+        public int ItemCount(string part) { int n; return itemCount.TryGetValue(part, out n) ? n : 1; }
 
         static Color32[] ParseRamp(string csv)
         {
@@ -142,6 +160,9 @@ namespace ZenoniaProto
             Sprite[][] g = BodyGrid(anim);
             return allDirs[anim] = g != null && g.Length >= 8;
         }
+        /// <summary>Collar overlay of a body drawn OVER the head (shared head standard 30/11: the head ends in neck skin, the body's collar covers
+        /// the joint), sheets + "collar/" + anim, or null.</summary>
+        public Sprite[][] CollarGrid(string anim) { return SpriteSheet.TryLoad(sheets + "collar/" + anim) != null ? Grid(sheets + "collar/" + anim) : null; }
         public Sprite[][] HandGrid(string anim) { return SpriteSheet.TryLoad(sheets + "hand/" + anim) != null ? Grid(sheets + "hand/" + anim) : null; }
         public Texture2D Mask(string anim) { return SpriteSheet.TryLoad(sheets + anim + "-mask"); }
 
@@ -152,9 +173,16 @@ namespace ZenoniaProto
 
         public HeadAnchor Head(string anim, int paintedDir, int f) { HeadAnchor h; return heads.TryGetValue(Key(anim, paintedDir, f), out h) ? h : null; }
         public Grip GripOf(string part, string anim, int dir8, int f) { Grip g; return grips.TryGetValue(part + "|" + Key(anim, dir8, f), out g) ? g : null; }
-        public Sprite Weapon(string part, int view = 0)
+        public Sprite Weapon(string part, int view = 0, int item = 0)
         {
             Sprite s;
+            if (item > 0)
+            {
+                int n = ItemCount(part);
+                item = ((item % n) + n) % n;
+                if (item > 0 && weapons.TryGetValue(WeaponKey(part, view, item), out s)) return s;
+                if (item > 0 && weapons.TryGetValue(WeaponKey(part, 0, item), out s)) return s;
+            }
             if (weapons.TryGetValue(WeaponKey(part, view), out s)) return s;
             return weapons.TryGetValue(part, out s) ? s : null; // a view without its own art: the part's view-0 art
         }
@@ -196,6 +224,22 @@ namespace ZenoniaProto
             return r;
         }
 
+        static long Combo(int hairStyle, int faceStyle) { return ((long)hairStyle << 32) | (uint)faceStyle; }
+
+        /// <summary>Head of a (hairstyle, face) pair: the whole-head combo drawn for that pair when the set has one, else Hair(style).</summary>
+        public LayerEntry Hair(int style, int faceStyle)
+        {
+            LayerEntry h = Hair(style), f = Face(faceStyle), e;
+            return h != null && f != null && comboHair.TryGetValue(Combo(h.style, f.style), out e) ? e : h;
+        }
+
+        /// <summary>Face layer of a (face, hairstyle) pair: the combo's own iris / brow plate when the set has one, else Face(style).</summary>
+        public LayerEntry Face(int style, int hairStyle)
+        {
+            LayerEntry f = Face(style), h = Hair(hairStyle), e;
+            return h != null && f != null && comboFace.TryGetValue(Combo(h.style, f.style), out e) ? e : f;
+        }
+
         public LayerEntry Hair(int style)
         {
             LayerEntry e;
@@ -219,6 +263,16 @@ namespace ZenoniaProto
             return layerAllDirs[e.sheet] = row != null && row.Length >= 8;
         }
         readonly Dictionary<string, bool> layerAllDirs = new Dictionary<string, bool>();
+
+        /// <summary>True when a hair entry's accessory strip has 8 cells (female baked heads 30/11: a class hair accessory painted for every Dir8 dir).</summary>
+        public bool AccessoryAllDirs(LayerEntry e)
+        {
+            if (e == null || string.IsNullOrEmpty(e.accSheet)) return false;
+            bool v;
+            if (layerAllDirs.TryGetValue(e.accSheet, out v)) return v;
+            Sprite[] row = SpriteSheet.TryLoad(e.accSheet) != null ? SpriteSheet.Row(SpriteSheet.Grid(e.accSheet, e.cellW, e.cellH, Ppu, new Vector2(e.ax / e.cellW, 1f - e.ay / e.cellH)), 0) : null;
+            return layerAllDirs[e.accSheet] = row != null && row.Length >= 8;
+        }
 
         /// <summary>Cell of a hair entry's accessory strip (Mechanic goggles: same cells and anchor as the hair), or null.</summary>
         public Sprite AccessoryCell(LayerEntry e, int paintedDir) { return e != null && !string.IsNullOrEmpty(e.accSheet) ? Cell(e, e.accSheet, paintedDir) : null; }

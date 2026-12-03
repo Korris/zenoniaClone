@@ -81,7 +81,7 @@ namespace ZenoniaProto
                     : finisherStep ? "attack3" : (((comboStep - 1) % 2) + 1 == 1 ? "attack1" : "attack2");
                 int n = Mathf.Max(1, view.FrameCount(anim, facing));
                 ComboHit swing = proxy ? (cls.Hits.Length > 0 ? cls.Hits[0] : null) : combo.CurrentHit;
-                if (cls.LockTargetMelee && swing != null)
+                if (cls.LockTargetMelee && cls.Id == HeroClass.Warrior && swing != null) // Assassin locks too (2026-12-03) but strikes in place: even frames, no lunge
                 {
                     // Warrior heavy slash (WarriorSlashFeel): impact frame on the blow, visual hit-stop, lunge toward the locked monster (else the facing)
                     float total = swing.TotalMs, vis = WarriorSlashFeel.VisualMs(phase * total, total, !proxy && slashConnected);

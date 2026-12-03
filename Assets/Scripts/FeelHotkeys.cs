@@ -1,8 +1,8 @@
-using UnityEngine;
+﻿using UnityEngine;
 
 namespace ZenoniaProto
 {
-    /// <summary>F6 toggles bloom, F toggles all combat effects, for A/B comparison with the web build.</summary>
+    /// <summary>F12 toggles bloom (F6 = Archer switch since 01/12/2026), F toggles all combat effects, for A/B comparison with the web build.</summary>
     public class FeelHotkeys : MonoBehaviour
     {
         BloomEffect bloom;

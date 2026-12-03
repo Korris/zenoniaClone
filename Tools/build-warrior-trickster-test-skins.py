@@ -48,8 +48,30 @@ SKINS = {
                         # hairstyles (H in game): [name, grey source folder]; style 0 = split_src. Each extra style = the same approved
                         # frames with only the hair changed by ChatGPT (coloured version approved first, then its grey edit)
                         "hairstyles": [["Spiky", os.path.join(ROOT, "Assets/ArtLibrary/classes/warrior/trickster-baked/grey")],
-                                       ["Swept", os.path.join(ROOT, "Assets/ArtLibrary/classes/warrior/trickster-baked/hair1/grey")]]},
+                                       ["Swept", os.path.join(ROOT, "Assets/ArtLibrary/classes/warrior/trickster-baked/hair1/grey")]],
+                        # faces (Ctrl+H): [name, folder]; face 0 = the approved face; others = the approved grey frames edited by ChatGPT into a
+                        # BALD head with the new face (blue key irises): down.png / left4.png / right3.png / up-right.png / up-left.png
+                        # TEMPLATE-FIRST (29/11): replaces hairstyles / faces above when present
+                        "template": {"template": os.path.join(ROOT, "Assets/ArtLibrary/classes/warrior/trickster-baked/template"),
+                                     "body": os.path.join(ROOT, "Assets/ArtLibrary/classes/warrior/trickster-baked/template-body"),
+                                     "gear": {"sword_scale": 1.0},
+                                     # WHOLE HEADS (30/11, user: no layer extracted by subtracting the template, the edges tore): one ChatGPT
+                                     # drawing of hair + face together per (face, hairstyle) pair, folder heads/f<face>h<hair>/ (down, right3,
+                                     # left4, up-right, up-left). mirror: left dirs = flipped right dirs (only symmetric hairstyles)
+                                     "hair_names": ["Spiky", "Swept"], "faces_shipped": [["Original", "o"]],  # user 30/11 (final): the ORIGINAL approved face (bandage removed), no face swap; f0 / f1 art kept
+                                     "heads": os.path.join(ROOT, "Assets/ArtLibrary/classes/warrior/trickster-baked/heads"),
+                                     "mirror_hair": {"Spiky": False, "Swept": False}},
+                        "faces": [["Determined", None],
+                                  ["Friendly", os.path.join(ROOT, "Assets/ArtLibrary/classes/warrior/trickster-baked/face1")]]},
 }
+
+
+SHARED_HEADS = "Sprites/heroes/heads/male-v1"  # shared hero heads (30/11), relative to Assets/Resources
+
+
+def bsh_neck_ext():
+    import baked_shared_head
+    return baked_shared_head.NECK_EXT
 
 
 def alpha_of(rgb, key):
@@ -211,6 +233,7 @@ def build(skin):
     m = cfg["margin"]
     # 8 rows must fit the 4096 px texture limit (ResourceTextureImportSettings maxTextureSize): a taller sheet is downscaled on import,
     # its cells no longer match body.json and the hero draws NOTHING (Sổ lỗi 28/11). Shrink every frame alike (bodyPx follows).
+    frame_k = 1.0
     tallest = max([f.shape[0] for f in rows] + ([f.shape[0] for w in walk for f in w] if walk else []))
     if (tallest + 2 * m) * 8 > MAX_TEX:
         k = (MAX_TEX / 8.0 - 2 * m - 2) / tallest
@@ -220,6 +243,7 @@ def build(skin):
         rows = [shrink(f) for f in rows]
         walk = [[shrink(f) for f in w] for w in walk] if walk else walk
         print("%s: frames x%.3f to fit 8 rows in %d px" % (skin, k, MAX_TEX))
+        frame_k = k
     figs = list(rows) + ([f for w in walk for f in w] if walk else [])
     half_w = max(max(anchor(f), f.shape[1] - anchor(f)) for f in figs)
     cell_w = int(np.ceil(half_w + m)) * 2
@@ -240,9 +264,164 @@ def build(skin):
     out_png = os.path.join(ROOT, "Assets/Resources", res_sheet_dir, "idle.png")
     os.makedirs(os.path.dirname(out_png), exist_ok=True)
     hair_ramp = None
-    heads = []  # (style, name, strip path, mask path) of a skin with hairstyles
+    heads = []  # (style, name, strip path, mask path, base strip path) of a skin with hairstyles
+    face_entries = []
+    gear_weapons, gear_grips = [], []  # template-first baked skin: swappable sword / shield (Tools/baked_gear.py)
     head_anchor = None
-    if cfg.get("hair_grey"):
+    necks = None  # per Dir8 neck anchor (x, y) in cell px: where the head attaches (body frame) = the attach point in every head image
+    if cfg.get("template"):
+        # TEMPLATE-FIRST head (29/11, Tools/baked_template_head.py): every layer drawn by ChatGPT on one bald featureless template head
+        import baked_template_head as bth
+        import baked_face_swap
+        tcfg = cfg["template"]
+        sheet0 = np.array(sheet)
+        T, Bd, cuts = bth.template_cells(sheet0, cell_h, split_rows(cfg, tcfg["template"], skin),
+                                         split_rows(cfg, tcfg["body"], skin) if tcfg.get("body") else None)
+        MH = bth.mirrored_heads(T, cuts)
+        body_rgba, tmpl = bth.body_and_template(sheet0, T, cuts, cell_h, Bd, MH)
+        if os.environ.get("BAKED_DEBUG"):
+            np.save(os.path.join(os.environ["BAKED_DEBUG"], "T.npy"), np.concatenate(Bd, 0))
+            np.save(os.path.join(os.environ["BAKED_DEBUG"], "sheet0.npy"), np.concatenate(T, 0))
+            np.save(os.path.join(os.environ["BAKED_DEBUG"], "cuts.npy"), np.array(cuts))
+        sheet = Image.fromarray(body_rgba, "RGBA")
+        hair_ramp = cfg["hair_ramp"]
+        d = os.path.dirname(out_png)
+        for stale in os.listdir(d):  # outputs of the old template-diff layers (head-template, head-N, face-N)
+            if stale.startswith(("head-", "face-", "idle-mask")) and stale.endswith((".png", ".png.meta")):
+                try:
+                    os.remove(os.path.join(d, stale))
+                except OSError:  # Unity holds it open: harmless, nothing references it any more
+                    print("%s: could not remove stale %s" % (skin, stale))
+        head_anchor = (cell_w / 2.0, float(round(np.mean(cuts) / 2.0)))
+        # neck anchor (30/11, coordinator: body anims drawn ONCE headless + one neck anchor per frame; the combo heads are reused): the cut row
+        # under the chin and the middle of the body's opaque run on it. Heads are drawn in body-sized cells, so a head placed with its neck
+        # anchor on a frame's neck anchor sits exactly as in idle.
+        necks = []
+        for i in range(8):
+            row = body_rgba[i * cell_h + cuts[i] + 1, :, 3] > 128
+            xs = np.where(row)[0]
+            necks.append([round(float((xs.min() + xs.max()) / 2.0), 1) if xs.size else cell_w / 2.0, int(cuts[i])])
+        report = {"necks": necks, "mirror_iou": {str(i): round(float(MH[i][3]), 3) for i in MH}, "cuts": cuts, "head_align_err": {}}
+        q = baked_face_swap.modular_iris_quantiles()
+        all_seams = []
+        head_masks = []
+        drawings = []  # per hairstyle: (colour drawing sheet, hair mask sheet) the head was cut from
+        face_ref = None
+        for fi, (fname, fsrc) in enumerate(tcfg["faces_shipped"]):
+            for si, hname in enumerate(tcfg["hair_names"]):
+                folder = os.path.join(tcfg["heads"], "%sh%d" % (fsrc, si))
+                h, hm, plate, pm, framp, errs = bth.whole_heads(sheet0, T, cuts, cell_h, split_rows(cfg, folder, skin), q, MH,
+                                                                tcfg["mirror_hair"].get(hname, False), Bd, face_ref)
+                if face_ref is None:
+                    face_ref = bth.whole_heads.features  # the first head (hairstyle 0) = the face size / place every head is matched to
+                tag = "%sh%d" % (fsrc, si)
+                report.setdefault("face_fit", {})[tag] = bth.whole_heads.fits
+                all_seams.append(bth.whole_heads.seams)
+                report.setdefault("seams", {})[tag] = [[int(v) for v in sm] for sm in bth.whole_heads.seams]
+                hmc = hm.copy()
+                hmc[..., 3] = h[..., 3]
+                head_masks.append(hmc)
+                drawings.append((bth.whole_heads.full, bth.whole_heads.hair))
+                # SHARED head standard (30/11): every class uses these heads, Sprites/heroes/heads/male-v1/ (docs/sprite-rules.md item 10)
+                hd = os.path.join(ROOT, "Assets/Resources", SHARED_HEADS)
+                os.makedirs(hd, exist_ok=True)
+                for nm, arr in (("head-%d" % si, h), ("head-%d-mask" % si, hm), ("iris-%d" % si, plate), ("iris-%d-mask" % si, pm)):
+                    Image.fromarray(bth.hs.to_strip(arr, cell_h), "RGBA").save(os.path.join(hd, nm + ".png"))
+                heads.append({"style": si, "forFace": fi, "name": hname, "sheet": SHARED_HEADS + "/head-%d" % si, "mask": SHARED_HEADS + "/head-%d-mask" % si,
+                              "neck": necks})
+                face_entries.append({"style": fi, "forHair": si, "name": fname, "gender": "male", "sheet": SHARED_HEADS + "/iris-%d" % si,
+                                     "mask": SHARED_HEADS + "/iris-%d-mask" % si, "eyeRamp": framp,
+                                     "cellW": cell_w, "cellH": cell_h, "ax": head_anchor[0], "ay": head_anchor[1], "refW": 1})
+                report["head_align_err"][tag] = [round(float(e), 1) for e in errs]
+        # body = the weaponless body below the cut + its own collar; collar overlay (drawn over the head) = the collar px in front of the neck
+        # except where any head has hair (shared head standard 30/11, Tools/baked_shared_head.py)
+        import baked_shared_head as bsh
+        collar = np.zeros_like(body_rgba)
+        for i in range(8):
+            sl = slice(i * cell_h, (i + 1) * cell_h)
+            hair_any = np.zeros((cell_h, cell_w), bool)
+            for hp in head_masks:
+                hair_any |= (hp[sl][..., 0] >= 128) & (hp[sl][..., 3] > 0)
+            # the approved drawing's own hood above the cut (hairstyle 0), the other hairstyles' hood where their hair is shorter
+            regs = [(fs_[sl], bsh.head_region(fs_[sl], cuts[i], hs_[sl])) for fs_, hs_ in drawings]
+            heads_a = np.zeros((cell_h, cell_w), bool)
+            for hp in head_masks:
+                heads_a |= hp[sl][..., 3] > 128
+            b0, c0 = bsh.body_and_collar(Bd[i], cuts[i], hair_any, regs[0][0], regs[0][1], necks[i][0], regs[1:], heads_a)
+            body_rgba[sl] = b0
+            collar[sl] = c0
+        os.makedirs(os.path.join(d, "collar"), exist_ok=True)
+        Image.fromarray(collar, "RGBA").save(os.path.join(d, "collar", "idle.png"))
+        sheet = Image.fromarray(body_rgba, "RGBA")
+        if tcfg.get("gear") and not os.environ.get("BAKED_NOGEAR"):
+            # swappable sword (10 tiers) + shields (Tools/baked_gear.py): grips measured from the old painted frames vs the weaponless body
+            import baked_gear as bg
+            # per Dir8: right fist of the weaponless body (sword grip), sword angle (clockwise from tip-up, from the old painted sword),
+            # sword in front (near hand, the band under the fist cleared); shield centre / size / front (left hand) measured on the template
+            G = bg.GRIPS
+            an = [{"sword": {"grip": G[i][0], "angle": G[i][1], "front": G[i][2]}, "shield": {"box": G[i][3], "front": G[i][4]}} for i in range(8)]
+            sw = bg.swords()
+            reach = 0.0
+            k = frame_k / 0.404 * tcfg["gear"].get("sword_scale", 1.0)  # tiers.json is at the 0.404 source scale; this sheet's frames use cell_scale_k
+            wdir = os.path.join(ROOT, "Assets/Resources/Sprites/classes/warrior/weapons/trickster-baked")
+            os.makedirs(wdir, exist_ok=True)
+            rel = "Sprites/classes/warrior/weapons/trickster-baked/"
+            for ti, (art, (gx, gy), meta) in enumerate(sw):
+                a = bg.resize(art, k)
+                # the fist is ~2 x GUARD_CLEAR px tall: the grip point sits GUARD_CLEAR below the guard (the wrap top) so big guards (t6-t9)
+                # clear the fist instead of lying on the fingers (coordinator 29/11)
+                gy = min(max(gy, meta["grip_top_y"] + bg.GUARD_CLEAR / k), meta["grip_bottom_y"])
+                g = (gx * a.shape[1] / art.shape[1], gy * a.shape[0] / art.shape[0])
+                Image.fromarray(a, "RGBA").save(os.path.join(wdir, "sword-t%d.png" % ti))
+                fr = a.copy()
+                fr[max(0, int(g[1] - bg.GUARD_CLEAR + 1)):int(g[1] + bg.FIST_BAND)] = 0  # front view: the fist covers grip; the guard starts at its top edge
+                Image.fromarray(fr, "RGBA").save(os.path.join(wdir, "sword-t%d-front.png" % ti))
+                gear_weapons.append({"part": "weapon", "sheet": rel + "sword-t%d" % ti, "gx": round(g[0], 1), "gy": round(g[1], 1), "overHand": False, "view": 0, "item": ti})
+                gear_weapons.append({"part": "weapon", "sheet": rel + "sword-t%d-front" % ti, "gx": round(g[0], 1), "gy": round(g[1], 1), "overHand": False, "view": 1, "item": ti})
+            for i in range(8):
+                swi = an[i].get("sword")
+                if swi:
+                    gear_grips.append({"part": "weapon", "anim": "idle", "dir": i, "f": 0, "x": round(swi["grip"][0], 1), "y": round(swi["grip"][1], 1),
+                                       "angle": round(swi["angle"], 1), "behind": not swi["front"], "flip": False, "view": 1 if swi["front"] else 0})
+            shs = bg.shields()
+            for si, sart in enumerate(shs):
+                for i in range(8):
+                    shi = an[i].get("shield")
+                    if not shi:
+                        continue
+                    x0, y0, x1, y1 = shi["box"]
+                    a = np.array(Image.fromarray(sart, "RGBA").resize((x1 - x0, y1 - y0), Image.LANCZOS))
+                    Image.fromarray(a, "RGBA").save(os.path.join(wdir, "shield-%d-d%d.png" % (si, i)))
+                    gear_weapons.append({"part": "offhand", "sheet": rel + "shield-%d-d%d" % (si, i), "gx": a.shape[1] / 2.0, "gy": a.shape[0] / 2.0,
+                                         "overHand": bool(shi["front"]), "view": i + 1, "item": si})
+            for i in range(8):
+                shi = an[i].get("shield")
+                if shi:
+                    x0, y0, x1, y1 = shi["box"]
+                    gear_grips.append({"part": "offhand", "anim": "idle", "dir": i, "f": 0, "x": (x0 + x1) / 2.0, "y": (y0 + y1) / 2.0,
+                                       "angle": 0, "behind": not shi["front"], "flip": False, "view": i + 1})
+            report["gear"] = [{kk: (vv if not isinstance(vv, dict) else {a2: (round(float(b2), 1) if isinstance(b2, (float, np.floating)) else b2) for a2, b2 in vv.items()})
+                               for kk, vv in an[i].items() if kk in ("sword", "shield")} for i in range(8)]
+            report["sword_scale_k"] = round(k, 3)
+            report["sword_reach_px"] = round(reach, 1)
+        # heads.json of the shared set: what a class body needs to wear these heads
+        with open(os.path.join(ROOT, "Assets/Resources", SHARED_HEADS, "heads.json"), "w", encoding="utf-8") as fh:
+            json.dump({"note": "Shared male hero heads (docs/sprite-rules.md item 10 'Đầu dùng chung'): 8 cells of cellW x cellH (Dir8: down, down-right, "
+                               "right, up-right, up, up-left, left, down-left), head + hair + neck skin only (grey hair: R of head-N-mask = hair + brows; "
+                               "iris-N = the irises of head-N, grey, R of iris-N-mask = iris weight). neck[d] = [x, y] cell px where the head attaches: "
+                               "a body frame puts its neck point there (body.json head[].neckX / neckY). cut[d] = chin row; the neck skin goes "
+                               "neckExt rows below it (the body's collar must cover it). skullPx = skull width in cell px. Built by "
+                               "Tools/build-warrior-trickster-test-skins.py trickster-baked from the approved Warrior frames.",
+                       "cellW": cell_w, "cellH": cell_h, "bodyPx": body_px, "feetY": feet_y, "skullPx": round(0.32 * cell_w),
+                       "neck": necks, "cut": [int(c) for c in cuts], "neckExt": bsh_neck_ext(),
+                       "styles": [{"style": hd_["style"], "name": hd_["name"], "sheet": hd_["sheet"], "mask": hd_["mask"],
+                                   "iris": SHARED_HEADS + "/iris-%d" % hd_["style"], "irisMask": SHARED_HEADS + "/iris-%d-mask" % hd_["style"]}
+                                  for hd_ in heads if isinstance(hd_, dict)],
+                       "eyeRamp": face_entries[0]["eyeRamp"] if face_entries else None, "hairRamp": hair_ramp}, fh, indent=1)
+        with open(os.path.join(ROOT, "Tools", "baked-template-build-report.json"), "w", encoding="utf-8") as fh:
+            json.dump(report, fh, indent=1)
+        print("%s: WHOLE heads: %d faces x %d hairstyles, cuts %s" % (skin, len(tcfg["faces_shipped"]), len(tcfg["hair_names"]), cuts))
+    elif cfg.get("hair_grey"):
         import baked_hair_dye
         sheet0 = np.array(sheet)
         grey, mask = baked_hair_dye.dye_grey_sheet(sheet0, cell_h, 8)
@@ -269,11 +448,62 @@ def build(skin):
                 os.remove(mask_png)  # the body has no hair left: no body mask
             ys = [np.where(region[i * cell_h:(i + 1) * cell_h].any(1))[0] for i in range(8)]
             head_anchor = (cell_w / 2.0, float(round(np.mean([(y.min() + y.max()) / 2.0 for y in ys if y.size]))))
+            face_cfg = cfg.get("faces") or []
+            if face_cfg:
+                # faces (Tools/baked_face_swap.py): head base (hairBack) < face plate (face) < hair overlay (hair); face 0 = the approved face
+                import baked_face_swap
+                faces = []
+                for fname, fsrc in face_cfg[1:]:
+                    rows_f = split_rows(cfg, fsrc, skin)
+                    reg = np.zeros_like(sheet0)
+                    for i in range(8):
+                        sl = slice(i * cell_h, (i + 1) * cell_h)
+                        c = baked_head_swap.register(sheet0[sl], rows_f[i])
+                        reg[sl] = baked_face_swap.fit_face(grey[sl], c, region[sl])
+                    faces.append(reg)
+                    if os.environ.get('BAKED_DEBUG'):
+                        Image.fromarray(reg, 'RGBA').save(os.path.join(os.environ['BAKED_DEBUG'], 'face-reg-%s.png' % fname))
+                        Image.fromarray(grey, 'RGBA').save(os.path.join(os.environ['BAKED_DEBUG'], 'grey0.png'))
+                fitted = baked_head_swap.swap_sheets.fitted
+                hreg = baked_head_swap.swap_sheets.head_region
+                plates, pmasks, framps, hair_only, dbgP = baked_face_swap.build_faces(
+                    grey, [g for g, _ in fitted], [m for _, m in fitted], faces, region, cell_h, 8)
+                if os.environ.get('BAKED_DEBUG'):
+                    dbg = np.zeros(region.shape + (3,), np.uint8); dbg[region] = (80, 80, 80); dbg[hair_only[0]] |= np.array([0, 0, 200], np.uint8); dbg[hair_only[1]] |= np.array([0, 200, 0], np.uint8); dbg[dbgP] = (255, 200, 0)
+                    Image.fromarray(baked_head_swap.to_strip(dbg, cell_h)).save(os.path.join(os.environ['BAKED_DEBUG'], 'P.png'))
+                for fi, (fname, _) in enumerate(face_cfg):
+                    fp = os.path.join(os.path.dirname(out_png), "face-%d.png" % fi)
+                    Image.fromarray(baked_head_swap.to_strip(plates[fi], cell_h), "RGBA").save(fp)
+                    Image.fromarray(baked_head_swap.to_strip(pmasks[fi], cell_h), "RGBA").save(fp[:-4] + "-mask.png")
+                    face_entries.append({"style": fi, "name": fname, "gender": "male", "sheet": res_sheet_dir + "/face-%d" % fi,
+                                         "mask": res_sheet_dir + "/face-%d-mask" % fi, "eyeRamp": framps[fi] or framps[0],
+                                         "cellW": cell_w, "cellH": cell_h, "ax": head_anchor[0], "ay": head_anchor[1], "refW": 1})
+                for si, (g, m) in enumerate(fitted):  # hair overlay = head pixels of hair only (no brows), on the head region
+                    ov = g.copy()
+                    keep = hair_only[si] & hreg & (ov[..., 3] > 0)
+                    from scipy import ndimage as _nd
+                    for i in range(8):  # stray specks of the hair mask far from the hair (dots above the head)
+                        sl = slice(i * cell_h, (i + 1) * cell_h)
+                        lab, n = _nd.label(keep[sl], np.ones((3, 3)))
+                        if n > 1:
+                            sizes = _nd.sum(keep[sl], lab, range(1, n + 1))
+                            keep[sl] &= np.isin(lab, np.where(sizes >= 30)[0] + 1)
+                    ov[..., 3] = np.where(keep, ov[..., 3], 0)
+                    om = m.copy()
+                    om[..., 0] = np.where(hair_only[si] & hreg, om[..., 0], 0)
+                    hp = os.path.join(os.path.dirname(out_png), "head-%d-hair.png" % si)
+                    Image.fromarray(baked_head_swap.to_strip(ov, cell_h), "RGBA").save(hp)
+                    Image.fromarray(baked_head_swap.to_strip(om, cell_h), "RGBA").save(hp[:-4] + "-mask.png")
+                print("%s: %d faces x %d hairstyles (face-N, head-N-hair), eyeRamps %s" % (skin, len(face_cfg), len(styles), framps))
             for si, (name, _) in enumerate(styles):
                 hp = os.path.join(os.path.dirname(out_png), "head-%d.png" % si)
                 Image.fromarray(strips[si], "RGBA").save(hp)
                 Image.fromarray(mstrips[si], "RGBA").save(hp[:-4] + "-mask.png")
-                heads.append((si, name, res_sheet_dir + "/head-%d" % si, res_sheet_dir + "/head-%d-mask" % si))
+                if face_entries:  # base head under the face plate (hairBack), hair overlay on top (hair)
+                    heads.append((si, name, res_sheet_dir + "/head-%d-hair" % si, res_sheet_dir + "/head-%d-hair-mask" % si,
+                                  res_sheet_dir + "/head-%d" % si))
+                else:
+                    heads.append((si, name, res_sheet_dir + "/head-%d" % si, res_sheet_dir + "/head-%d-mask" % si, None))
             print("%s: %d hairstyles -> body idle.png + head-N.png (+ -mask), head anchor %s, hairRamp %s"
                   % (skin, len(styles), head_anchor, hair_ramp))
     sheet.save(out_png)
@@ -294,12 +524,28 @@ def build(skin):
     body = {"note": note, "cellW": cell_w, "cellH": cell_h, "feetY": feet_y, "bodyPx": body_px,
             "sheets": res_sheet_dir + "/", "anims": anims, "head": []}
     if head_anchor:  # the head strips are drawn over the body at the same point in every direction (cells as big as the body cell)
-        body["head"] = [{"anim": "idle", "dir": i, "f": 0, "x": head_anchor[0], "y": head_anchor[1], "w": 1, "angle": 0} for i in range(8)]
+        body["head"] = [dict({"anim": "idle", "dir": i, "f": 0, "x": head_anchor[0], "y": head_anchor[1], "w": 1, "angle": 0},
+                             **({"neckX": necks[i][0], "neckY": necks[i][1]} if necks else {})) for i in range(8)]
     cls = {"note": note, "body": "Data/classes/warrior/test-skins/%s/body" % skin, "fixedOutfit": True,
            "hair": [], "headgear": [], "weapons": [], "grips": []}
     if heads:
-        cls["hair"] = [{"style": si, "name": name, "sheet": sp, "mask": mp, "cellW": cell_w, "cellH": cell_h,
-                        "ax": head_anchor[0], "ay": head_anchor[1], "refW": 1} for si, name, sp, mp in heads]
+        heads = [hd if isinstance(hd, dict) else dict({"style": hd[0], "name": hd[1], "sheet": hd[2], "mask": hd[3]},
+                                                       **({"backSheet": hd[4]} if hd[4] else {})) for hd in heads]
+        cls["hair"] = [dict(hd, cellW=cell_w, cellH=cell_h, ax=head_anchor[0], ay=head_anchor[1], refW=1) for hd in heads]
+    if gear_weapons:
+        cls["weapons"], cls["grips"] = gear_weapons, gear_grips
+        cls["fixedOutfit"] = True
+    if face_entries:
+        cls["face"] = face_entries
+        cls["defaultFace"] = 0
+        with open(os.path.join(ROOT, "Assets/Resources/Data/classes/warrior/test-skins/trickster-modular/class.json"), encoding="utf-8") as fh:
+            mod = json.load(fh)  # the 8 eye colours of the modular faces (Ctrl+Shift+H)
+        cls["eyeRamps"], cls["eyeRampNames"] = mod["eyeRamps"], mod["eyeRampNames"]
+        if cfg.get("template"):  # 30/11 user: the eye palette = the hair palette (same count, colours, order)
+            with open(os.path.join(ROOT, "Assets/Resources/Data/hero-layered/palettes.json"), encoding="utf-8") as fh:
+                pal = json.load(fh)
+            cls["eyeRamps"] = pal["hairRamps"]
+            cls["eyeRampNames"] = [n.title() for n in pal["hairNames"]]
     if hair_ramp:
         cls["hairRamp"] = hair_ramp  # the drawing's own blond (deep, shadow, base, light, line): no dye = the painted look
     with open(os.path.join(data_dir, "body.json"), "w", encoding="utf-8") as fh:

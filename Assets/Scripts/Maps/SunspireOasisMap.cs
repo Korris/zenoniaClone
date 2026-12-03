@@ -74,12 +74,7 @@ namespace ZenoniaProto
 
         public SunspireOasisMap() : base(Rows, "Tw")
         {
-            foreach (MapProp p in PropList)
-            {
-                PropDef d;
-                if (VillagePropDefs.TryGet(p.Type, out d)) BlockTiles(p.Tx, p.Ty - d.FootH + 1, d.FootW, d.FootH);
-                else Debug.LogError("[ZenoniaProto] unknown village prop " + p.Type);
-            }
+            BlockPropFootprints(PropList); // sub-tile prop shapes (TileMapBase)
             foreach (MapNpc n in NpcList) BlockTiles(n.Tx, n.Ty, 1, 1);
         }
 

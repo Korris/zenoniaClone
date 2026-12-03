@@ -46,7 +46,7 @@ namespace ZenoniaProto
             card.Mini.enabled = KnownClass(hero, out id);
             if (!card.Mini.enabled) return;
             preview.Set(r, id, Rpg.CharacterAppearanceData.Sanitize(hero.appearance, hero.classId), Rpg.CharacterAppearanceData.SeedFor(hero.name, 0), 1f);
-            preview.SetPose(r, 1); // the 3/4 front view, like the mockup cards
+            preview.SetPose(r, 0); // idle DOWN, facing the player (user 01/12; was the 3/4 view)
         }
 
         void ShowBig(CharacterSummary hero)

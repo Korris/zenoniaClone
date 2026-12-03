@@ -32,9 +32,10 @@ namespace ZenoniaProto
                     Color32 c = px[(r.y + y) * texW + r.x + x];
                     outPx[y * r.width + x] = c.a == 0 ? new Color32(d.r, d.g, d.b, 0) : Remap(c, d); // clear pixels carry the dye: white ones drew a pale line where bilinear filtering meets a straight hair edge
                 }
-            var tex = new Texture2D(r.width, r.height, TextureFormat.RGBA32, false) { wrapMode = TextureWrapMode.Clamp, filterMode = src.texture.filterMode };
+            var tex = new Texture2D(r.width, r.height, TextureFormat.RGBA32, true) { wrapMode = TextureWrapMode.Clamp, filterMode = src.texture.mipmapCount > 1 ? FilterMode.Trilinear : src.texture.filterMode }; // mips: a dyed hair without them aliased when zoomed out
             tex.SetPixels32(outPx);
-            tex.Apply(false, true);
+            tex.Apply(true, true);
+            if (src.texture.mipmapCount > 1) { tex.mipMapBias = src.texture.mipMapBias; SpriteSharpness.Track(tex); } // same sharpness as the undyed sheets (SpriteSharpness)
             Vector2 pivot = new Vector2(src.pivot.x / r.width, src.pivot.y / r.height);
             done = Sprite.Create(tex, new Rect(0, 0, r.width, r.height), pivot, src.pixelsPerUnit, 0, SpriteMeshType.FullRect);
             Cache[key] = done;

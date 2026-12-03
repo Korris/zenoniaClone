@@ -1,4 +1,4 @@
-using UnityEngine;
+﻿using UnityEngine;
 
 namespace ZenoniaProto
 {
@@ -93,13 +93,13 @@ namespace ZenoniaProto
             GUI.Label(new Rect(x, ly, 600f * s, 18f * s), hero.GearLabel, small);
             GUI.Label(new Rect(x, ly + 18f * s, 600f * s, 18f * s), "Move WASD/Arrows   Attack J/Space (" + hero.Class.ComboLabel + ")   Dash K/Shift", small);
             GUI.Label(new Rect(x, ly + 36f * s, 600f * s, 18f * s), "[B] Inventory / enhance   [1] HP potion   [2] MP potion   Loot: walk over it", small);
-            GUI.Label(new Rect(x, ly + 54f * s, 600f * s, 18f * s), "Switch class F1 Warrior F2 Wizard F3 Mechanic F4 Assassin F5 Cleric F11 Fighter (own save)   [F7] touch buttons   [F9] collision", small);
+            GUI.Label(new Rect(x, ly + 54f * s, 600f * s, 18f * s), "Switch class F1 Warrior F2 Wizard F3 Mechanic F4 Assassin F5 Cleric F11 Fighter F6 Archer (own save)   [F12] bloom   [F7] touch buttons   [F9] collision", small);
             ly += 18f * s;
             int state = (FeelConfig.BloomOn ? 1 : 0) | (FeelConfig.FxOn ? 2 : 0);
             if (state != toggleState)
             {
                 toggleState = state;
-                toggleText = "[F6] Bloom: " + (FeelConfig.BloomOn ? "ON" : "OFF") + "    [F] Effects: " + (FeelConfig.FxOn ? "ON" : "OFF") + "    (toggle to A/B compare)";
+                toggleText = "[F12] Bloom: " + (FeelConfig.BloomOn ? "ON" : "OFF") + "    [F] Effects: " + (FeelConfig.FxOn ? "ON" : "OFF") + "    (toggle to A/B compare)";
             }
             small.normal.textColor = new Color(1f, 0.9f, 0.55f, 0.95f);
             GUI.Label(new Rect(x, ly + 54f * s, 600f * s, 18f * s), toggleText, small);

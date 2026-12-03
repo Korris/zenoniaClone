@@ -63,6 +63,12 @@ namespace ZenoniaProto
                 return set != null && set.EyeRampNames != null && i >= 0 && i < set.EyeRampNames.Length ? set.EyeRampNames[i] : "Eyes " + (i + 1);
             }
 
+            /// <summary>Base tone of eye colour i (class.json eyeRamps[i] base), the swatch colour.</summary>
+            public Color32 EyeColor(int i)
+            {
+                return set != null && set.EyeRamps != null && i >= 0 && i < set.EyeRamps.Length ? set.EyeRamps[i][2] : new Color32(128, 128, 128, 255);
+            }
+
             public static string HairColorName(int i) { return TitleCase(HeroPalettes.HairName(i)); }
 
             /// <summary>"story chestnut" -> "Story Chestnut" (palettes.json names are lower case).</summary>

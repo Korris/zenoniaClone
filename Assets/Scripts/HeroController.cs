@@ -283,8 +283,13 @@ namespace ZenoniaProto
             bool changed = false;
             int tier = view.Tier;
             bool enh = view.Enhanced;
-            if (InputAdapter.Pressed(GameKey.TierUp)) { tier++; changed = true; }
-            if (InputAdapter.Pressed(GameKey.TierDown)) { tier--; changed = true; }
+            int shieldStep = HeroHeadLayer.ShieldKeyStep(); // Shift+X / Shift+Z: shield art of a baked skin (own key; X / Z = sword tier on the desktop web HUD, 30/11)
+            if (shieldStep != 0) view.ShieldArt = view.ShieldArt + shieldStep;
+            else if (!HeroHeadLayer.ShiftHeld())
+            {
+                if (InputAdapter.Pressed(GameKey.TierUp)) { tier++; changed = true; }
+                if (InputAdapter.Pressed(GameKey.TierDown)) { tier--; changed = true; }
+            }
             if (InputAdapter.Pressed(GameKey.Enhance)) { enh = !enh; changed = true; }
             if (HeroHeadLayer.CycleKeyPressed()) view.HairStyle = view.HairStyle + 1; // H: next hairstyle (not saved; online it goes to the server via SyncHairStyleOnline)
             if (HeroHeadLayer.DyeKeyPressed()) view.HairDye = view.HairDye + 1; // Shift+H: next hair dye (layered heads, local only)

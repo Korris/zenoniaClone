@@ -76,7 +76,7 @@ namespace ZenoniaProto
         public static bool Requested(string[] args)
         {
             if (ReleaseBuild.IsRelease) return false; // bots and captures are test tools: a player must not be able to start them from the command line
-            foreach (string flag in new[] { "--class", "--shots", "--record-ultimate", "--record-combo", "--record-walk", "--record-boss", "--record-party", "--record-choreo", "--net-bot", "--record-net", "--hero-select-test", "--record-compare", "--record-rig", "--login-shots", "--appearance-test", "--character-select-test", "--create-face-test" })
+            foreach (string flag in new[] { "--class", "--shots", "--record-ultimate", "--record-combo", "--record-walk", "--record-boss", "--record-party", "--record-choreo", "--net-bot", "--record-net", "--hero-select-test", "--record-compare", "--record-rig", "--login-shots", "--appearance-test", "--character-select-test", "--create-face-test", "--character-list-sizes" })
                 if (Array.IndexOf(args, flag) >= 0) return true;
             return false;
         }
@@ -322,6 +322,7 @@ namespace ZenoniaProto
             if (Array.IndexOf(Environment.GetCommandLineArgs(), "--hero-select-test") >= 0) { yield return RunHeroSelectTest(); yield break; }
             if (Array.IndexOf(Environment.GetCommandLineArgs(), "--appearance-test") >= 0) { yield return RunAppearanceTest(); yield break; } // DebugCapture.Appearance.cs
             if (Array.IndexOf(Environment.GetCommandLineArgs(), "--create-face-test") >= 0) { yield return RunCreateFaceTest(); yield break; } // DebugCapture.CharacterCreateFace.cs
+            if (CharacterListSizesRequested()) { yield return RunCharacterListSizes(); yield break; } // DebugCapture.CharacterListSizes.cs
             if (Array.IndexOf(Environment.GetCommandLineArgs(), "--character-select-test") >= 0) { yield return RunCharacterSelectTest(); yield break; } // DebugCapture.CharacterSelect.cs
             if (compareArg != null) { yield return RecordCompare(compareArg); yield break; }
             if (comboArg != null) { yield return RecordCombo(comboArg); yield break; }
@@ -340,6 +341,8 @@ namespace ZenoniaProto
                 HeroController hero = GameSession.Hero;
                 if (tpTile.x >= 0) hero.Teleport(FrostHollowMap.TileFeet(tpTile.x, tpTile.y, 2f), faceArg == "up" ? 1 : faceArg == "left" ? 2 : faceArg == "right" ? 3 : 0);
                 if (tier >= 0 || enhanced) hero.View.SetGear(Mathf.Max(tier, 0), enhanced);
+                int shieldArg; // --shield N: shield art of a baked skin (like Shift+E)
+                if (int.TryParse(Arg(Environment.GetCommandLineArgs(), "--shield") ?? "", out shieldArg)) hero.View.ShieldArt = shieldArg;
                 if (hero.View.IsLayered && (hairStyle >= 0 || hairDye >= 0)) // layered / RO Fantasy sets read the look, not the head layer: --hair-dye N = palettes.json hair index
                 {
                     CharacterAppearanceData look = hero.View.Appearance != null ? hero.View.Appearance.Clone() : CharacterAppearanceData.Unset(c.ToString().ToLowerInvariant());
@@ -363,6 +366,7 @@ namespace ZenoniaProto
                 else if (botArg == "walk-down") InputAdapter.BotHeld = k => k == GameKey.Down;      // walk toward the camera (walk-down frames)
                 else if (botArg == "walk-left") InputAdapter.BotHeld = k => k == GameKey.Left;      // walk west (Willowbrook's west gate into Oakhaven)
                 ApplyFace8Flags(hero); // --face8 DIR / --bot walk8 DIR: RO Soft 8-direction captures (DebugCapture.Face8.cs)
+                if (Attack8Requested()) { yield return RecordAttack8(); yield break; } // --record-attack8: 8-dir attack frames (DebugCapture.Attack8.cs)
                 if (zoom > 0f) Camera.main.orthographicSize = zoom;
                 hero.God = god;
                 if (Array.IndexOf(Environment.GetCommandLineArgs(), "--nobloom") >= 0) { FeelConfig.BloomOn = false; var b = Camera.main.GetComponent<BloomEffect>(); if (b != null) b.enabled = false; }

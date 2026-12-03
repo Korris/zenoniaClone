@@ -200,6 +200,35 @@ namespace ZenoniaProto
         /// <summary>Ctrl+Shift+H in test builds: next eye (iris) colour of the face layer (Trickster modular test skin; local look only).</summary>
         public static bool EyeKeyPressed() { return HPressed(true, true); }
 
+        /// <summary>Shift+X / Shift+Z in test builds: next / previous shield art of a baked skin (independent of the sword tier); 0 = none.
+        /// X / Z, not E / Q: the desktop web HUD maps Q / E to the HP / MP potions (InputAdapter.UseWebBindings), sword tier = X / Z (30/11).</summary>
+        public static int ShieldKeyStep()
+        {
+            if (ReleaseBuild.IsRelease) return 0;
+#if ENABLE_LEGACY_INPUT_MANAGER
+            if (!(Input.GetKey(KeyCode.LeftShift) || Input.GetKey(KeyCode.RightShift))) return 0;
+            return Input.GetKeyDown(KeyCode.X) ? 1 : Input.GetKeyDown(KeyCode.Z) ? -1 : 0;
+#elif ENABLE_INPUT_SYSTEM
+            Keyboard kb = Keyboard.current;
+            if (kb == null || !kb.shiftKey.isPressed) return 0;
+            return kb[Key.X].wasPressedThisFrame ? 1 : kb[Key.Z].wasPressedThisFrame ? -1 : 0;
+#else
+            return 0;
+#endif
+        }
+
+        /// <summary>True while Shift is held (X / Z then step the shield, not the sword tier).</summary>
+        public static bool ShiftHeld()
+        {
+#if ENABLE_LEGACY_INPUT_MANAGER
+            return Input.GetKey(KeyCode.LeftShift) || Input.GetKey(KeyCode.RightShift);
+#elif ENABLE_INPUT_SYSTEM
+            return Keyboard.current != null && Keyboard.current.shiftKey.isPressed;
+#else
+            return false;
+#endif
+        }
+
         static bool HPressed(bool shift, bool ctrl = false)
         {
             if (ReleaseBuild.IsRelease) return false; // test key like E / Q: on in every test build, off in a release

@@ -37,6 +37,16 @@ namespace ZenoniaProto
         public static void LockSlash(HeroClassDef cls, Vector2 feet, float angle, float dist, float figureScale, HeroController owner = null)
         {
             if (!NetMode.RendersFx) return;
+            if (cls.Id == HeroClass.Assassin && cls.Hits.Length > 0)
+            {
+                // Assassin lock slash (2026-12-03): one dagger slash at the locked monster, the hit box centre of her old swing along the aim
+                ComboHit h = cls.Hits[0];
+                ClassSfx.Swing(cls.Id, 1, false);
+                Vector2 dir = new Vector2(Mathf.Cos(angle * Mathf.Deg2Rad), Mathf.Sin(angle * Mathf.Deg2Rad));
+                float off = (dist > 0f ? Mathf.Min(dist, h.Reach + 4f) : h.Reach) * 0.5f + 4f;
+                DaggerFx.Swing(feet + new Vector2(0f, 6f) + dir * off, feet, angle, h, 1, true, false);
+                return;
+            }
             ClassSfx.Swing(cls.Id, 4, false); // the heavy whoosh of the old finisher, without its shout (it would play every 400 ms)
             if (WarriorLightLook.Ready) { WarriorSlashLightFx.Spawn(owner, feet, angle, dist, figureScale); return; }
             SlashEffect.Spawn(feet.x + Mathf.Cos(angle * Mathf.Deg2Rad) * 20f, feet.y + 6f + Mathf.Sin(angle * Mathf.Deg2Rad) * 20f, angle, 1.5f, false, false, FeelConfig.FxOrder); // art missing: the old slash

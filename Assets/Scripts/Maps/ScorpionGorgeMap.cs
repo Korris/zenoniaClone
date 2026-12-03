@@ -73,12 +73,7 @@ namespace ZenoniaProto
 
         public ScorpionGorgeMap() : base(Rows, "Cw")
         {
-            foreach (MapProp p in ScorpionGorgeProps.All)
-            {
-                PropDef d;
-                if (VillagePropDefs.TryGet(p.Type, out d)) BlockTiles(p.Tx, p.Ty - d.FootH + 1, d.FootW, d.FootH);
-                else Debug.LogError("[ZenoniaProto] unknown village prop " + p.Type);
-            }
+            BlockPropFootprints(ScorpionGorgeProps.All); // sub-tile prop shapes (TileMapBase)
         }
 
         public override string Id { get { return MapId; } }

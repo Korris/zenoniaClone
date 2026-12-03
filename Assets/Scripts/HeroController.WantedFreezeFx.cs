@@ -83,7 +83,7 @@ namespace ZenoniaProto
             else frame = 2 + (Mathf.FloorToInt(freezePhaseMs / FreezeHoldFrameMs) % 2);
             freezeIceSr.enabled = true;
             freezeIceSr.sprite = frames[frame];
-            freezeIceSr.sortingOrder = GameConfig.OrderBase(y) + 7; // over the whole hero (body + 3, hands / weapon glow + 6): the hero is INSIDE the block, seen through its hollow middle
+            freezeIceSr.sortingOrder = GameConfig.OrderBase(y) + 13; // over the whole hero (body + 3, hands / weapon glow + 6): the hero is INSIDE the block, seen through its hollow middle
         }
     }
 }

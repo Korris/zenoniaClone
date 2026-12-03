@@ -33,26 +33,27 @@ namespace ZenoniaProto
             root.localRotation = Quaternion.identity;
             body.sprite = null;
             hand.sprite = null;
+            collar.sprite = null;
             if (colorsDirty) { ApplyBlock(hair, null, 1f); colorsDirty = false; shownMask = null; } // the frame body re-applies its block on return
 
             HeroLayeredSet.LayerEntry hat = set.Headgear(headgearId);
-            HeroLayeredSet.LayerEntry hairEntry = hat != null && hat.hidesHair ? null : set.Hair(hairStyle);
-            RigOnHead(hair, hairEntry, tint, orderBase + 3, 0f, false);
-            RigOnHead(hairAcc, hat == null ? hairEntry : null, tint, orderBase + 3, 0f, true);
-            RigOnHead(headgear, hat, tint, orderBase + 3, 1f, false);
+            HeroLayeredSet.LayerEntry hairEntry = hat != null && hat.hidesHair ? null : set.Hair(hairStyle, faceStyle);
+            RigOnHead(hair, hairEntry, tint, orderBase + Ord.HeadA, 0f, false);
+            RigOnHead(hairAcc, hat == null ? hairEntry : null, tint, orderBase + Ord.HeadTop, 0f, true);
+            RigOnHead(headgear, hat, tint, orderBase + Ord.HeadTop, 1f, false);
 
             // sword: idle grip carried by its bone; angle = grip angle + bone angle + wrist (all screen clockwise)
             bool swordOn = weaponOn && rig.WeaponBone >= 0 && set.Weapon("weapon") != null;
             bool behind = rig.WeaponBehind;
             SpriteRenderer w = behind ? weaponBack : weaponFront, wOther = behind ? weaponFront : weaponBack;
             wOther.sprite = null;
-            Draw(w, swordOn ? set.Weapon("weapon") : null, false, tint, behind ? orderBase + 1 : orderBase + 4);
+            Draw(w, swordOn ? set.Weapon("weapon") : null, false, tint, behind ? orderBase + Ord.Behind : orderBase + Ord.WeaponFront);
             HeroRigSet.Attach wa = rig.Weapon;
             if (swordOn) RigPlace(w, rig.Carry(rig.WeaponBone, wa.x, wa.y), wa.angle + rig.BoneAngle(rig.WeaponBone) + rig.WristAngle);
 
             bool shieldOn = offhandOn && rig.OffhandBone >= 0 && set.Weapon("offhand") != null;
             offBack.sprite = null;
-            Draw(offFront, shieldOn ? set.Weapon("offhand") : null, false, tint, set.OverHand("offhand") ? orderBase + 8 : orderBase + 5);
+            Draw(offFront, shieldOn ? set.Weapon("offhand") : null, false, tint, set.OverHand("offhand") ? orderBase + Ord.OverHand : orderBase + Ord.OffhandFront);
             HeroRigSet.Attach oa = rig.Offhand;
             if (shieldOn) RigPlace(offFront, rig.Carry(rig.OffhandBone, oa.x, oa.y), oa.angle + rig.BoneAngle(rig.OffhandBone));
             return true;

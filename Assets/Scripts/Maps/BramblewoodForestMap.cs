@@ -56,12 +56,7 @@ namespace ZenoniaProto
 
         public BramblewoodForestMap() : base(Rows, "Tw")
         {
-            foreach (MapProp p in BramblewoodForestProps.All)
-            {
-                PropDef d;
-                if (VillagePropDefs.TryGet(p.Type, out d)) BlockTiles(p.Tx, p.Ty - d.FootH + 1, d.FootW, d.FootH);
-                else Debug.LogError("[ZenoniaProto] unknown village prop " + p.Type);
-            }
+            BlockPropFootprints(BramblewoodForestProps.All); // sub-tile prop shapes (TileMapBase)
         }
 
         public override string Id { get { return MapId; } }

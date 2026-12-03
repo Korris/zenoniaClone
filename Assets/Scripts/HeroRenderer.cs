@@ -222,9 +222,24 @@ namespace ZenoniaProto
         /// <summary>True when this anim + facing has a sheet row to draw.</summary>
         public bool HasAnim(string anim, int dir) { return FrameCount(anim, dir) > 0; }
 
+        int weaponArt, shieldArt;
+        /// <summary>Shield art of a baked layered skin (class.json weapons[].item of the offhand), wrapping; local look only.</summary>
+        public int ShieldArt
+        {
+            get { return shieldArt; }
+            set
+            {
+                int n = layered != null ? Mathf.Max(1, layered.Set.ItemCount("offhand")) : 1;
+                shieldArt = ((value % n) + n) % n;
+                if (layered != null) layered.SetItems(weaponArt, shieldArt);
+            }
+        }
+
         public void SetGear(int newTier, bool newEnhanced)
         {
             int max = gear != null ? gear.TierCount : 1;
+            if (layered != null && layered.Set.ItemCount("weapon") > 1) max = layered.Set.ItemCount("weapon"); // baked skin: sword tiers t0-t9 (E / Q)
+            if (layered != null) { weaponArt = ((newTier % max) + max) % max; layered.SetItems(weaponArt, shieldArt); } // the shield keeps its own pick (Shift+E / Q)
             tier = ((newTier % max) + max) % max;
             enhanced = newEnhanced;
             debugLook = true;
@@ -237,6 +252,7 @@ namespace ZenoniaProto
         public void SetEquipmentGear(Item weapon, Item offhand)
         {
             debugLook = false;
+            if (layered != null) { weaponArt = ItemInfo.ArtTier(weapon); shieldArt = ItemInfo.ArtTier(offhand); layered.SetItems(weaponArt, shieldArt); }
             foreach (Part p in parts)
             {
                 Item item = p.Spec.IsOffhand ? offhand : weapon;

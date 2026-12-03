@@ -121,6 +121,7 @@ namespace ZenoniaProto
 
         public TauWillowbrookVillageMap() : base(Rows, "Tw")
         {
+            RoundIsolatedSolids("T", 3, 3); // painted lamp posts / trees standing alone: an ellipse on their base, not whole tiles (30/11/2026)
             foreach (MapNpc n in NpcList) BlockTiles(n.Tx, n.Ty, 1, 1);
         }
 

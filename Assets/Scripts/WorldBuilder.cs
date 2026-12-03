@@ -4,7 +4,7 @@ namespace ZenoniaProto
 {
     /// <summary>
     /// Ground of the current map: the painted backdrop (64 source px per 16-unit tile) as one sprite, or for a big map several chunk sprites (GroundTexture-r{row}c{col}), its scenery (props,
-    /// portals, villagers: MapScenery) and an optional F4 debug overlay that tints the solid tiles so collision can be compared with the painting.
+    /// portals, villagers: MapScenery) and an optional F9 debug overlay that tints the solid tiles so collision can be compared with the painting.
     /// Build() runs once at start-up, Rebuild() after MapRegistry.Current changed (MapTransfer); everything lives under one "Map_&lt;id&gt;" object.
     /// </summary>
     public static class WorldBuilder
@@ -80,26 +80,62 @@ namespace ZenoniaProto
                 }
         }
 
-        /// <summary>F4: show / hide the collision tint (kept across map changes).</summary>
+        /// <summary>F9: show / hide the collision tint (kept across map changes).</summary>
         public static void ToggleSolidOverlay()
         {
             overlayOn = !overlayOn;
             if (solidOverlay != null) solidOverlay.enabled = overlayOn;
         }
 
+        static int OverlayPx = 16; // overlay pixels per tile (16, or 8 on maps over 100 tiles): enough to see the prop ellipses / boxes and the rounded terrain corners
+
+        /// <summary>
+        /// The F9 / `--solids` collision tint: terrain tiles red (rounded convex corners cut), prop collision shapes cyan (outline brighter), and tiles that only the shapes close to
+        /// navigation (TileNav, click-to-move) a faint orange.
+        /// </summary>
         static void BuildSolidOverlay(IGameMap map)
         {
-            int W = map.Width, H = map.Height;
+            OverlayPx = Mathf.Max(map.Width, map.Height) > 100 ? 8 : 16;
+            int W = map.Width * OverlayPx, H = map.Height * OverlayPx;
             var px = new Color32[W * H];
-            for (int ty = 0; ty < H; ty++)
-                for (int tx = 0; tx < W; tx++)
-                    px[(H - 1 - ty) * W + tx] = map.IsSolidTile(tx, ty) ? new Color32(255, 40, 40, 110) : new Color32(0, 0, 0, 0);
+            var tm = map as TileMapBase;
+            for (int ty = 0; ty < map.Height; ty++)
+                for (int tx = 0; tx < map.Width; tx++)
+                {
+                    bool terrain = tm != null ? tm.IsTerrainSolid(tx, ty) : map.IsSolidTile(tx, ty);
+                    Color32 c = terrain ? new Color32(255, 40, 40, 110) : map.IsSolidTile(tx, ty) ? new Color32(255, 150, 40, 45) : new Color32(0, 0, 0, 0);
+                    if (c.a == 0) continue;
+                    int y0 = (map.Height - 1 - ty) * OverlayPx;
+                    bool rounded = terrain && tm != null && tm.CornerCuts(tx, ty) != 0; // convex corners cut to quarter circles (TileMapBase.RoundedCorners)
+                    float upx = GameConfig.TileUnits / (float)OverlayPx;
+                    for (int y = y0; y < y0 + OverlayPx; y++)
+                        for (int x = tx * OverlayPx; x < (tx + 1) * OverlayPx; x++)
+                            if (!rounded || tm.TerrainPointSolid((x + 0.5f) * upx, (y + 0.5f) * upx)) px[y * W + x] = c;
+                }
+            if (tm != null)
+            {
+                float k = OverlayPx / (float)GameConfig.TileUnits; // overlay px per world unit
+                for (int i = 0; i < tm.Shapes.Count; i++)
+                {
+                    MapShape sh = tm.Shapes[i];
+                    int x0 = Mathf.Max(0, Mathf.FloorToInt((sh.Cx - sh.Rx) * k)), x1 = Mathf.Min(W - 1, Mathf.CeilToInt((sh.Cx + sh.Rx) * k));
+                    int y0 = Mathf.Max(0, Mathf.FloorToInt((sh.Cy - sh.Ry) * k)), y1 = Mathf.Min(H - 1, Mathf.CeilToInt((sh.Cy + sh.Ry) * k));
+                    for (int y = y0; y <= y1; y++)
+                        for (int x = x0; x <= x1; x++)
+                        {
+                            float u = ((x + 0.5f) / k - sh.Cx) / sh.Rx, v = ((y + 0.5f) / k - sh.Cy) / sh.Ry;
+                            float d = sh.IsEllipse ? u * u + v * v : Mathf.Max(u * u, v * v);
+                            if (d > 1f) continue;
+                            px[y * W + x] = d > 0.7f ? new Color32(120, 255, 255, 230) : new Color32(40, 220, 255, 130);
+                        }
+                }
+            }
             var tex = new Texture2D(W, H, TextureFormat.RGBA32, false);
             tex.SetPixels32(px);
             tex.filterMode = FilterMode.Point;
             tex.wrapMode = TextureWrapMode.Clamp;
             tex.Apply(false, true);
-            Sprite s = Sprite.Create(tex, new Rect(0, 0, tex.width, tex.height), Vector2.zero, 1f / GameConfig.TileUnits, 0, SpriteMeshType.FullRect);
+            Sprite s = Sprite.Create(tex, new Rect(0, 0, tex.width, tex.height), Vector2.zero, OverlayPx / (float)GameConfig.TileUnits, 0, SpriteMeshType.FullRect);
             solidOverlay = ProceduralSprites.Child(mapRoot, "SolidOverlay", s);
             solidOverlay.sortingOrder = FeelConfig.FxOrder - 100;
             solidOverlay.enabled = overlayOn;

@@ -1,0 +1,2 @@
+- [dotnet SDK mismatch](dotnet-sdk-version-mismatch.md) — Tests/dotnet target net10.0; machine may only have .NET 9; install 10 via dotnet-install.ps1, not .sh (MINGW detection fails)
+- [Vietnamese write-ups](project-uses-vietnamese-review-writeups.md) — zenoniaClone code-reviewer output is in Vietnamese, concise, GO/NO-GO + unresolved questions at end

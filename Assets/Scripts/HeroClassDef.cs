@@ -67,7 +67,7 @@ namespace ZenoniaProto
             BareAnims = AllBare, MirrorLeft = new HashSet<string>(),
             ComboAnims = new[] { "melee1lr", "melee2rl", "melee3up", "melee4" }, RisingStep = 3, // slash left -> right, slash right -> left, rising slash, jump cleave (Tools/build-warrior-combo-directions.py; old melee1-3 kept, Earth Break borrows melee1)
             ExtraAnims = new[] { InfernoCrashUltimate.PoseAnim, BerserkerAwakeningFx.PoseAnim, "melee1", "melee3" }, // melee1: Earth Break swing, melee3: Blade Cyclone spin (no longer combo hits)
-            MaxHp = 100f, Atk = 12f, Def = 4f, Speed = 80f, Hits = ComboConfigs.WarriorHits, ChainMs = 400f, LockTargetMelee = true, WalkCycleMs = 600f, // Starward Knight V3 8-frame walk (24/11): 75 ms per frame = 13.3 fps (design chat: 10-12 fps, check 14-16, match the move speed); was 640 for the 4 pose sheet
+            MaxHp = 100f, Atk = 12f, Def = 4f, Speed = 80f, Hits = ComboConfigs.WarriorHits, ChainMs = 400f, LockTargetMelee = true, WalkCycleMs = 640f, // walk cadence of branch unity (user 03/12: "walk ... giống branch unity"; 4 pose sheet there, 160 ms a pose = 80 ms a frame of the 8-frame V6.2 walk); was 600 for the Starward 8-frame walk
             Parts = new[] { new GearPartSpec("shield", "classes/warrior/weapons/shield", 0.8f), new GearPartSpec("sword", "classes/warrior/weapons/sword", 2f, 0.85f, true) },
             SkillName = "Earth Break", SkillMp = 29f, SkillCooldownMs = 8000f, SkillLockMs = Rpg.LegacySkillNumbers.EarthBreakSlamMs, SkillIcon = 4, DashIcon = 7, // bladeStorm, dashStrike
         };
@@ -95,21 +95,22 @@ namespace ZenoniaProto
             ComboAnims = new[] { "attack1", "attack2", "attack3", "attack4" }, // left pistol, right pistol, both, cannon off the back (two-pistol art: Tools/build-mechanic-dual.py helpers; the single-gun way back was removed 16/11)
             ExtraAnims = new[] { MechanicRocketPose.PoseAnim },
             MirrorLeft = new HashSet<string> { "attack3", "attack4", "rocket", "dash", "hurt", "death" },
-            MaxHp = 90f, Atk = 12f, Def = 4f, Speed = 82f, Hits = ComboConfigs.MechanicHits, ChainMs = 420f,
+            MaxHp = 90f, Atk = 12f, Def = 4f, Speed = 82f, Hits = ComboConfigs.MechanicHits, ChainMs = 420f, WalkCycleMs = 640f,
             Parts = new[] { new GearPartSpec("cannon", "classes/mechanic/weapons/cannon", 1f, 0f, true), new GearPartSpec("gunL", "classes/mechanic/weapons/pistol", 1f, 0f, true), new GearPartSpec("gun", "classes/mechanic/weapons/pistol", 1f, 0f, true) }, // both pistols are the one weapon item; the cannon is the offhand, its art per facing in the anchors
             DashIcon = 12, // jetBoots
         };
 
-        // Assassin: two daggers (offhand part drawn behind, main hand in front), warrior slash FX recoloured purple, double-stab finisher.
+        // Assassin: two daggers (offhand part drawn behind, main hand in front). Basic attack since 2026-12-03: ONE slash in place per press
+        // locked on one monster like the Warrior (ComboConfigs.AssassinHits, HeroController.LockTarget.cs; no step forward, no double stab).
         public static readonly HeroClassDef Assassin = new HeroClassDef
         {
-            Id = HeroClass.Assassin, Name = "Assassin", Tagline = "Dual-dagger striker. Speed, crits and shadow strikes.", ComboLabel = "3 slashes + double stab",
+            Id = HeroClass.Assassin, Name = "Assassin", Tagline = "Dual-dagger striker. Speed, crits and shadow strikes.", ComboLabel = "One swift slash in place",
             SheetFolder = "classes/assassin/body/armed", BareFolder = "classes/assassin/body/bare", HandFolder = "classes/assassin/body/hand", HandAnims = new[] { "idle", "walk", "hurt", "melee1", "melee2", "melee3", "melee4" }, GearFile = "classes/assassin/held-assassin", FxFolder = null, Palette = ClassPalette.Violet,
             BareAnims = new[] { "idle", "walk", "attack1", "attack2", "attack3", "dash", "hurt" }, // death: baked art
             MirrorLeft = new HashSet<string>(),
             ExtraAnims = new[] { NightfallExecutionUltimate.PoseAnim },
             ComboAnims = new[] { "melee1", "melee2", "melee3", "melee4" }, // forehand slash, rising backhand, jumping X chop, dash double stab (Tools/build-assassin-new-style.py)
-            MaxHp = 88f, MaxMp = 50f, Atk = 13f, Def = 3f, Speed = 92f, CritBonus = 0.06f, Hits = ComboConfigs.AssassinHits, ChainMs = 380f,
+            MaxHp = 88f, MaxMp = 50f, Atk = 13f, Def = 3f, Speed = 92f, CritBonus = 0.06f, Hits = ComboConfigs.AssassinHits, ChainMs = 380f, LockTargetMelee = true, // locks one monster like the Warrior (user 03/12), strikes in place
             Parts = new[] { new GearPartSpec("off", "classes/assassin/weapons/dagger", 1.3f, 0f, true), new GearPartSpec("main", "classes/assassin/weapons/dagger", 1.3f, 0f, true) }, // 1.3 = daggers ~40% of body height (keep Tools/build-melee-sheets.py draw_scale in sync)
             SkillName = "Shadow Step", SkillMp = 9f, SkillCooldownMs = 3900f, SkillLockMs = 260f, SkillIcon = 0, DashIcon = 10, // shadowStep, evasion
         };
@@ -154,7 +155,7 @@ namespace ZenoniaProto
             BareAnims = new[] { "idle", "walk", "dash", "hurt" },
             ComboAnims = new[] { "attack1", "attack2", "attack3" },
             MirrorLeft = new HashSet<string>(),
-            MaxHp = 82f, MaxMp = 60f, Atk = 13f, Def = 3f, Speed = 86f, CritBonus = 0.04f, Hits = ComboConfigs.ArcherHits, ChainMs = 420f,
+            MaxHp = 82f, MaxMp = 60f, Atk = 13f, Def = 3f, Speed = 86f, CritBonus = 0.04f, Hits = ComboConfigs.ArcherHits, ChainMs = 420f, WalkCycleMs = 640f,
             Parts = new[] { new GearPartSpec("bow", "classes/archer/weapons/bow", 1f, 0f, true) },
             SkillName = "Piercing Arrow", SkillMp = 8f, SkillCooldownMs = 3000f, SkillLockMs = 320f, SkillIcon = -1, DashIcon = -1,
         };

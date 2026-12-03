@@ -146,8 +146,8 @@ namespace ZenoniaProto
         }
 
         /// <summary>Class select / in-game switch key per HeroClass index (the GameKey enum grew in steps, so no arithmetic on it).</summary>
-        static readonly GameKey[] ClassKeys = { GameKey.Class1, GameKey.Class2, GameKey.Class3, GameKey.Class4, GameKey.Class5, GameKey.Class6 };
-        static readonly GameKey[] SwitchKeys = { GameKey.Switch1, GameKey.Switch2, GameKey.Switch3, GameKey.Switch4, GameKey.Switch5, GameKey.Switch6 };
+        static readonly GameKey[] ClassKeys = { GameKey.Class1, GameKey.Class2, GameKey.Class3, GameKey.Class4, GameKey.Class5, GameKey.Class6, GameKey.Class7 };
+        static readonly GameKey[] SwitchKeys = { GameKey.Switch1, GameKey.Switch2, GameKey.Switch3, GameKey.Switch4, GameKey.Switch5, GameKey.Switch6, GameKey.Switch7 };
 
         void Update()
         {

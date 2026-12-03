@@ -60,15 +60,17 @@ namespace ZenoniaProto
             new ComboHit(140f, 80f, 260f, 1.6f, 0f, 0f, 87f, 0f, 1f, Plasma),
         };
 
-        // Assassin: three quick slashes, then a double-stab finisher (stabs 2, purple FX).
-        // 2026-11-03: each hit 1.3x longer (0.16 s was ~27 ms per frame of the new 6-frame sprites: the poses did not read), still faster than
-        // the Warrior's 0.25 s; multipliers 1.3x too, so the combo's damage per second is unchanged.
+        // Assassin 2026-12-03 (user: "assasin làm attack luôn nhưng chỉ đánh 1 cái và ko cần di chuyển tới như bản cũ"; then "lock target like the
+        // Warrior", bonus "như các nhân vật khác giống warrior"): ONE quick slash per press, chained by holding / pressing again, LOCKED on one
+        // monster like the Warrior (HeroClassDef.LockTargetMelee: AttackChase walks her into reach, the blow hits only that monster), and NO
+        // step forward / lunge (StepPx 0; the old 4-hit chain stepped 5-10 units a hit and dashed into a double-stab finisher).
+        // 320 ms = 8 painted frames x 40 ms; the blow lands at the end of the 80 ms windup = frame index 2 (F3) of the one 8-frame V6.4 "attack"
+        // body. Reach 10 (+ LockTargetRules.ReachSlack 4) from the chest to the monster's body edge, dagger length (Warrior sword 12). No push.
+        // Damage as the Warrior's one-step chain: a flat multiplier every slash (the game calls MultiplierFor with level 1, so there is no
+        // per-level finisher bonus for anyone); 1.66x = the old chain's damage per second (5.40x over 1040 ms). Shared with the server: rebuild it.
         public static readonly ComboHit[] AssassinHits =
         {
-            new ComboHit(45f, 75f, 100f, 0.98f, 22f, 24f, 0f, 5f, 1.1f, null, 1),
-            new ComboHit(45f, 75f, 100f, 1.1f, 24f, 26f, 0f, 6f, 1.2f, null, 1),
-            new ComboHit(50f, 75f, 105f, 1.24f, 26f, 28f, 0f, 6f, 1.25f, null, 1),
-            new ComboHit(80f, 110f, 180f, 2.08f, 30f, 30f, 61f, 10f, 1.0f, null, 2),
+            new ComboHit(80f, 60f, 180f, 1.66f, 10f, 28f, 0f, 0f, 1.2f, null, 1),
         };
 
         // Fighter: jab, cross, hook, then an uppercut finisher. Shorter reach than the daggers (fists), each punch 200-210 ms, the uppercut 2.2x with a

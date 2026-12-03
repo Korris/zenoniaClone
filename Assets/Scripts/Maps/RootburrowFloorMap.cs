@@ -16,12 +16,7 @@ namespace ZenoniaProto
         protected RootburrowFloorMap(string[] rows, MapProp[] props) : base(rows, "Tw")
         {
             this.props = props;
-            foreach (MapProp p in props)
-            {
-                PropDef d;
-                if (VillagePropDefs.TryGet(p.Type, out d)) BlockTiles(p.Tx, p.Ty - d.FootH + 1, d.FootW, d.FootH);
-                else Debug.LogError("[ZenoniaProto] unknown village prop " + p.Type);
-            }
+            BlockPropFootprints(props); // sub-tile prop shapes (TileMapBase)
         }
 
         public override int GroundChunkCols { get { return 2; } } // 4608 x 3072 px: 2 x 2 chunks of 2304 x 1536

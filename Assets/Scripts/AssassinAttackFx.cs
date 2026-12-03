@@ -77,7 +77,8 @@ namespace ZenoniaProto
             if (root == null || !Ready) return;
             bool left = Mathf.Abs(Mathf.DeltaAngle(angle, 180f)) < 45f;
             float lifeMs = h.ActiveMs + 0.5f * h.RecoverMs;
-            if (finisher)
+            // stab streak only for a multi-stab step: the one-step chain (2026-12-03, every swing is the "finisher") is a slash, not a stab
+            if (finisher && h.Stabs > 1)
             {
                 Vector2 fwd = new Vector2(Mathf.Cos(angle * Mathf.Deg2Rad), Mathf.Sin(angle * Mathf.Deg2Rad)), side = new Vector2(-fwd.y, fwd.x);
                 Vector2 tail = center - fwd * (h.Reach * 0.55f) + side * (echo ? -3f : 3f);

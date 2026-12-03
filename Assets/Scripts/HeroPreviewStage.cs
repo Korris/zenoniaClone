@@ -48,7 +48,7 @@ namespace ZenoniaProto
         {
             null,
             new[] { "L_Body", "L_Face", "L_FaceMouth" },
-            new[] { "L_Body", "L_Hair", "L_HairBack", "L_HairAccessory" },
+            new[] { "L_Body", "L_Collar", "L_Hair", "L_HairBack", "L_HairAccessory" },
             new[] { "L_Face" },                                               // Eyes: the eyes + brows layer alone, floating on the card
             new[] { "L_Body", "L_Face", "L_FaceMouth", "L_Hair", "L_HairBack", "L_HairAccessory", "L_Headgear" }, // Head: a portrait without gear
         };
@@ -79,7 +79,8 @@ namespace ZenoniaProto
             HeroLayeredSet.LayerEntry f = useFace ? set.Face(0) : set.Hair(0);
             if (face.sprite == null || f == null) return null;
             // the layer's scale k = anchor width / refW, so refW x k = the anchor's width in body px; every layer sprite is cut at the set's px per unit
-            float skull = f.refW * Mathf.Abs(face.transform.lossyScale.x) / set.Ppu;
+            // whole-cell heads (Warrior trickster-baked: sheets drawn in body-sized cells, refW 1): the skull is ~0.32 of the cell width
+            float skull = (f.refW <= 1f ? 0.32f * set.CellW : f.refW) * Mathf.Abs(face.transform.lossyScale.x) / set.Ppu;
             Vector3 c = face.transform.position + new Vector3(dx * skull, -dy * skull, 0f); // dx: right of the anchor in skull widths (one eye)
             float side = span * skull, wide = side * aspect, texW = slotCount * slotW; // aspect = crop width / height (eye cards are wide)
             return new Rect((c.x - Origin.x - wide * 0.5f) / texW, (c.y - (Origin.y - FeetFromBottom) - side * 0.5f) / ViewH, wide / texW, side / ViewH);
@@ -165,6 +166,7 @@ namespace ZenoniaProto
                 var go = new GameObject("Preview_" + slot + "_" + def.Name);
                 go.transform.SetParent(transform, false);
                 var view = go.AddComponent<HeroRenderer>();
+                view.NoCrowdScale = true; // true size in previews (no seeded crowd scale)
                 view.Init(def, HeldGearData.Load(def));
                 PlayerState starter = PlayerState.NewGame(RpgSession.ClassId(def.Id));
                 view.SetEquipmentGear(starter.GetEquipped(Slots.Weapon), starter.GetEquipped(Slots.Offhand));

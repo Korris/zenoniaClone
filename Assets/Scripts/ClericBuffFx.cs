@@ -210,7 +210,7 @@ namespace ZenoniaProto
             Vector2 at = feet + new Vector2(0f, RingLift);
             back.transform.position = front.transform.position = at;
             back.sortingOrder = order - 2; backGlow.sortingOrder = order - 1;
-            front.sortingOrder = order + 7; frontGlow.sortingOrder = order + 7;
+            front.sortingOrder = order + 13; frontGlow.sortingOrder = order + 13; // over the whole hero incl. the head (HeroLayeredView.Ord, stride 16)
         }
 
         /// <summary>What one hero wears while a buff lasts: a short burst, then a thin loop, fading out as the buff's time ends.</summary>
@@ -284,7 +284,7 @@ namespace ZenoniaProto
                 veil.sprite = art.Back[frame];
                 veil.color = new Color(look.Tint.r, look.Tint.g, look.Tint.b, look.VeilAlpha * k);
                 veil.transform.position = hero.Position + new Vector2(0f, RingLift);
-                veil.sortingOrder = order + 7;
+                veil.sortingOrder = order + 13;
             }
         }
     }

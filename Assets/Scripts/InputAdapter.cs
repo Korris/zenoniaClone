@@ -1,4 +1,4 @@
-#if ENABLE_INPUT_SYSTEM && !ENABLE_LEGACY_INPUT_MANAGER
+﻿#if ENABLE_INPUT_SYSTEM && !ENABLE_LEGACY_INPUT_MANAGER
 using UnityEngine.InputSystem;
 #endif
 using System;
@@ -26,11 +26,12 @@ namespace ZenoniaProto
         SkillTree,                 // T: skill tree window
         Skill1, Skill2, Skill3, Skill4, Skill5, Skill6, Skill7, Skill8, // tree skill 1-8 (touch magazine taps, bots, resolved slot keys); no physical key
         SlotKey1, SlotKey2, SlotKey3, // U / I(L) / O: the three visible magazine slots of the current page (Dash or a skill)
-        Class6, Switch6,           // Fighter: class select screen (6), in-game class switch (F11; F6 is the bloom toggle)
+        Class6, Switch6,           // Fighter: class select screen (6), in-game class switch (F11)
         PetWindow, PetGacha,       // P: Pet Companion window, G: pet gacha window
         Quests,                    // N: quest list (read by the Adventure Paper HUD only, TouchControls.Paper.cs)
         AutoToggle,                // V: Auto-battle on / off (AutoBattle)
-        WorldMap                   // M: the big map window (WorldMapWindow)
+        WorldMap,                  // M: the big map window (WorldMapWindow)
+        Class7, Switch7            // Archer: class select screen (7), in-game class switch (F6; the bloom toggle moved to F12, user 01/12/2026)
     }
 
     /// <summary>
@@ -54,7 +55,7 @@ namespace ZenoniaProto
             new[] { KeyCode.E, KeyCode.X }, // TierUp (debug gear look: weapon + armour outfit)
             new[] { KeyCode.Q, KeyCode.Z }, // TierDown
             new[] { KeyCode.R },
-            new[] { KeyCode.F6 },
+            new[] { KeyCode.F12 }, // Bloom toggle (F6 is the Archer switch since 01/12/2026)
             new[] { KeyCode.F },
             new[] { KeyCode.Alpha1, KeyCode.Keypad1 },
             new[] { KeyCode.Alpha2, KeyCode.Keypad2 },
@@ -89,6 +90,8 @@ namespace ZenoniaProto
             new[] { KeyCode.N },
             new[] { KeyCode.V },
             new[] { KeyCode.M },
+            new[] { KeyCode.Alpha7, KeyCode.Keypad7 },
+            new[] { KeyCode.F6 },
         };
 
         static bool KeyHeld(GameKey k)
@@ -119,7 +122,7 @@ namespace ZenoniaProto
             new[] { Key.E, Key.X }, // TierUp (debug gear look: weapon + armour outfit)
             new[] { Key.Q, Key.Z }, // TierDown
             new[] { Key.R },
-            new[] { Key.F6 },
+            new[] { Key.F12 }, // Bloom toggle (F6 is the Archer switch since 01/12/2026)
             new[] { Key.F },
             new[] { Key.Digit1, Key.Numpad1 },
             new[] { Key.Digit2, Key.Numpad2 },
@@ -155,6 +158,8 @@ namespace ZenoniaProto
             new[] { Key.N },
             new[] { Key.V },
             new[] { Key.M },
+            new[] { Key.Digit7, Key.Numpad7 },
+            new[] { Key.F6 },
         };
 
         static bool KeyHeld(GameKey k)

@@ -21,11 +21,15 @@ namespace ZenoniaProto
             hero.God = true;
             if (hairStyle >= 0) hero.View.HairStyle = hairStyle;
             int face = faceArg == "down" ? 0 : faceArg == "up" ? 1 : faceArg == "right" ? 3 : 2;
+            int d8 = Dir8Util.Parse(faceArg); // 03/12: --face down-right / up-left ... walks a diagonal (two keys held), Dir8 rows
+            if (d8 >= 0 && d8 % 2 == 1) face = d8 == 1 || d8 == 7 ? 0 : 1;
             hero.Teleport(tpTile.x >= 0 ? FrostHollowMap.TileFeet(tpTile.x, tpTile.y, 2f) : FrostHollowMap.TileFeet(40, 30, 2f), face);
             Camera.main.orthographicSize = zoom > 0f ? zoom : 30f;
+            foreach (MapNameBanner b in FindObjectsByType<MapNameBanner>(FindObjectsSortMode.None)) b.gameObject.SetActive(false); // the zone title covered the hero's head in walk strips
             GameKey key = face == 0 ? GameKey.Down : face == 1 ? GameKey.Up : face == 3 ? GameKey.Right : GameKey.Left;
+            bool diag = d8 >= 0 && d8 % 2 == 1, dn = d8 == 1 || d8 == 7, rt = d8 == 1 || d8 == 3;
             int frame = 0, walkFrom = 30, endAt = 30 + 180;
-            InputAdapter.BotHeld = k => k == key && frame >= walkFrom;
+            InputAdapter.BotHeld = k => frame >= walkFrom && (diag ? k == (dn ? GameKey.Down : GameKey.Up) || k == (rt ? GameKey.Right : GameKey.Left) : k == key);
             for (; frame < endAt; frame++)
             {
                 yield return new WaitForEndOfFrame();

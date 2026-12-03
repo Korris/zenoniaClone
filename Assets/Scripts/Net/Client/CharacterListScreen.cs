@@ -22,7 +22,7 @@ namespace ZenoniaProto
         readonly List<CharacterSummary> bySlot = new List<CharacterSummary>(); // row order: slot i = row i (pages of six), null = an empty slot
         Mode mode;
         string selectedId, offlineStatus = "";
-        int page, builtVersion = -1, offlineVersion, dir8 = 1;
+        int page, builtVersion = -1, offlineVersion, dir8 = 0;
         bool dirty;
 
         public static bool IsShown { get { return instance != null && instance.root != null && instance.root.gameObject.activeSelf; } }
@@ -123,7 +123,7 @@ namespace ZenoniaProto
             confirmRoot.gameObject.SetActive(false);
             preview.SetActive(true);
             offlineStatus = "";
-            dir8 = 1; // the 3/4 front view, standing
+            dir8 = 0; // idle DOWN, facing the player (user 01/12; was the 3/4 view 1)
             if (m == Mode.Offline) ReloadOffline();
             if (m == Mode.Offline && GameSession.Hero != null) selectedId = PlayingId; // Change hero: starts on the one being played
             page = -1;

@@ -1,4 +1,4 @@
-using UnityEngine;
+﻿using UnityEngine;
 
 namespace ZenoniaProto
 {
@@ -8,7 +8,7 @@ namespace ZenoniaProto
     /// </summary>
     public static class FeelConfig
     {
-        // ---- runtime toggles (F6 = bloom, F = effects) ----
+        // ---- runtime toggles (F12 = bloom, F = effects) ----
         public static bool BloomOn = true;
         public static bool FxOn = true;
 

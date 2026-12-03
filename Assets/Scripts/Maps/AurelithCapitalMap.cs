@@ -115,7 +115,7 @@ namespace ZenoniaProto
 
         static readonly MapProp[] NoProps = { };
 
-        public AurelithCapitalMap() : base(Rows, "Tw") { }
+        public AurelithCapitalMap() : base(Rows, "Tw") { RoundIsolatedSolids("T", 3, 3); } // painted lamp posts / trees / planters standing alone: base ellipse (30/11/2026)
 
         public override string Id { get { return MapId; } }
         public override string Name { get { return "Aurelith Capital"; } }

@@ -23,7 +23,7 @@ namespace ZenoniaProto
         public static float MapH { get { return TilesH * TileUnits; } }
         public static Vector2 HeroStart { get { return MapRegistry.Current.PlayerStart; } } // start tile of the map the sim runs
 
-        public const int OrderStride = 8;        // sub-orders per entity (shadow, gear behind, body, gear front, bar, fx)
+        public const int OrderStride = 16;       // sub-orders per entity (shadow, gear behind, body, gear front, head, collar...; HeroLayeredView.Ord, 01/12: 8 -> 16 so the head fits above front weapons)
         public const int GroundOrder = -32000;
 
         /// <summary>Y-sort base order: lower on screen (smaller y) draws in front.</summary>

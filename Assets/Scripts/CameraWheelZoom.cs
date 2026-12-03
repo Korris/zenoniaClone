@@ -115,6 +115,8 @@ namespace ZenoniaProto
             Current = Mathf.SmoothDamp(Current, want, ref velocity, EaseSeconds, Mathf.Infinity, Time.unscaledDeltaTime); // unscaled: hit-stop / pause
             if (Mathf.Abs(Current - want) < 0.0005f) { Current = want; velocity = 0f; }
             cam.orthographicSize = defaultHalf * Current;
+            // Zoomed out / low render scale = art drawn smaller: fade the sheets' sharp mip bias to plain trilinear so edges stay smooth (no jaggies / shimmer)
+            SpriteSharpness.Retune(Current / Mathf.Max(0.5f, RenderScale.Current));
         }
 
         /// <summary>Zooming out stops where the view would exceed the map (CameraFollow.FitToMap): on a small map even the default is narrowed.</summary>

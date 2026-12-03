@@ -14,6 +14,7 @@ from PIL import Image
 from scipy import ndimage
 
 HEAD_GROW = 3        # px the swap region extends past the union of the hair masks (soft edges, small registration error)
+CHIN_K = 2.0         # the neck cut is at least this many iris heights below the eyes
 COLLAR_SPAN = 0.25   # red share of the figure width that marks the collar row
 COLLAR_DOWN = 3      # cut this many px below the collar's top edge (the seam sits inside the collar)
 HEAD_OVERLAP = 3     # px a head sprite overlaps the body past the cut (no filtered seam line)
@@ -79,6 +80,24 @@ def register(cell0, fig):
 
 
 def collar_row(cell):
+    """Neck cut row, never above the chin: the skin scan below can stop at an eye white / ear in 3/4 views (the face then stayed in the
+    body sheet and a face plate could not replace it, 29/11), so the cut is at least CHIN_K iris heights below the irises."""
+    y = _collar_row(cell)
+    rgb = cell[..., :3].astype(np.float32) / 255.0
+    mx, mn = rgb.max(-1), rgb.min(-1)
+    sat = np.where(mx > 1e-6, (mx - mn) / np.maximum(mx, 1e-6), 0)
+    hue = np.degrees(np.arctan2(np.sqrt(3) * (rgb[..., 1] - rgb[..., 2]), 2 * rgb[..., 0] - rgb[..., 1] - rgb[..., 2])) % 360
+    iris = (cell[..., 3] > 128) & (hue >= 195) & (hue <= 255) & (sat > 0.35) & (mx > 0.25)
+    a = cell[..., 3] > 128
+    ys = np.where(a.any(1))[0]
+    iris[ys.min() + int((ys.max() - ys.min()) * 0.45):] = False  # the eyes, not the blue sword gem / shield
+    rows = np.where(iris.sum(1) >= 2)[0]
+    if rows.size >= 3:
+        y = max(y, int(rows.max() + CHIN_K * (rows.max() - rows.min() + 1)))
+    return y
+
+
+def _collar_row(cell):
     """First row below the eyes where the red hood / collar spans COLLAR_SPAN of the figure width: the head is cut there (seam on the collar)."""
     a = cell[..., 3] > 128
     rgb = cell[..., :3].astype(np.float32) / 255.0
@@ -171,6 +190,8 @@ def swap_sheets(grey0, mask0, others, cell_h, rows=8):
         mm[..., 0] = np.where(head_region, mm[..., 0], 0)
         heads.append(to_strip(h, cell_h, rows))
         masks.append(to_strip(mm, cell_h, rows))
+    swap_sheets.fitted = [(grey0, mask0)] + fitted  # full seam-fitted sheets per style (faces: Tools/baked_face_swap.py)
+    swap_sheets.head_region = head_region
     return body, heads, masks, region
 
 
