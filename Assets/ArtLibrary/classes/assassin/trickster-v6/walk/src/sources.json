@@ -1,0 +1,13 @@
+{
+ "note": "Assassin V6.2 walk (02/12/2026, Tools/female_v62_motion.py; ChatGPT pham tan chat 'Tạo sheet walk Assassin' https://chatgpt.com/c/6b0fd529-d2b0-83ec-9163-17bcc73a2080): [dir, whole picture, rows, row, headless picture, rows, row]. Whole pictures keep the red (anatomical right) / blue (left) leg markers; the headless edits (of the stack-* pictures = 2 one-row pictures stacked) return the legs to their colours. Rejected: marker-x-1 down row (weak alternation), marker-a-1 down row (f1 = f5), marker-c-1 / -e-1 / -e-2 / -f-1 / -f-2 (marker colour jumping legs, same leg leading).",
+ "sources": [
+  [0, "v62walk-marker-down-1.png", 1, 0, "v62walk-hl-a-1.png", 2, 0],
+  [1, "v62walk-marker-d1-row-1.png", 1, 0, "v62walk-hl-a-1.png", 2, 1],
+  [2, "v62walk-marker-b-row-1.png", 1, 0, "v62walk-hl-bc-1.png", 2, 0],
+  [3, "v62walk-marker-c-2.png", 1, 0, "v62walk-hl-bc-1.png", 2, 1],
+  [6, "v62walk-marker-d-1.png", 2, 0, "v62walk-hl-d-1.png", 2, 0],
+  [7, "v62walk-marker-d-1.png", 2, 1, "v62walk-hl-d-1.png", 2, 1],
+  [4, "v62walk-marker-e-3.png", 1, 0, "v62walk-hl-ef-1.png", 2, 0],
+  [5, "v62walk-marker-f-3.png", 1, 0, "v62walk-hl-ef-1.png", 2, 1]
+ ]
+}
