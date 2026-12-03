@@ -1,0 +1,14 @@
+﻿{
+ "note": "Wizard V6.2 walk (02/12/2026, Tools/female_v62_motion.py): [dir, whole picture, rows, row, headless picture, rows, row]. Whole pictures keep the red (right) / blue (left) leg markers; the headless edits return the legs to their colours. v62walk-whole-a-*.png / -s2 / -d1-s2 = rejected tries (same leg leading in f1 and f5).",
+ "sources": [
+  [0, "v62walk-marker-x-1.png", 2, 0, "v62walk-hl-x-1.png", 2, 0],
+  [2, "v62walk-marker-x-1.png", 2, 1, "v62walk-hl-x-1.png", 2, 1],
+  [1, "v62walk-stack-d1c-1.png", 2, 0, "v62walk-hl-d1c-1.png", 2, 0],
+  [3, "v62walk-stack-d1c-1.png", 2, 1, "v62walk-hl-d1c-1.png", 2, 1],
+  [6, "v62walk-marker-d-1.png", 2, 0, "v62walk-hl-d-1.png", 2, 0],
+  [7, "v62walk-marker-d-1.png", 2, 1, "v62walk-hl-d-1.png", 2, 1],
+  [4, "v62walk-stack-ef-1.png", 2, 0, "v62walk-hl-ef-1.png", 2, 0],
+  [5, "v62walk-stack-ef-1.png", 2, 1, "v62walk-hl-ef-1.png", 2, 1]
+ ]
+}
+

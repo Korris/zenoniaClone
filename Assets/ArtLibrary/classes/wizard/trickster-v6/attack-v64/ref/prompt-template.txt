@@ -1,0 +1,40 @@
+V6.4 ATTACK - WIZARD (female), prepared 03/12/2026. Recipe: docs/pending-tasks.md "03/12 ATTACK V6.4".
+Account: Tan Pham (Plus) first, out of images -> "pham tan" (Chrome Browser 1). One NEW chat "Wizard attack V6.4". One picture per
+dir, ONE row of 8 frames. Order: d2 right (approve the pose first), d0, d1, d6, d7, d4, d3, d5 (left dirs drawn, never mirrored; the back
+diagonals d3 / d5 each alone). Timing (code, do not change): WizardHits: steps 1-3 100 + 80 + 170 = 350 ms, step 4 180 + 110 + 350 = 640 ms; bolt at windup end = 0.29 of the swing = frame index 2 (F3) for all 4 steps (one 8-frame sheet for every combo step and the skill pose).
+
+ATTACH (in this order):
+ 1 ref/wizard-idle-noweapon-d<d>-<dir>-x2.png   approved idle of THIS dir as the game draws it (character, size, head size)
+ 2 ref/wizard-idle-8dir.png                     the same idle WITH the staff (which weapon, which hand, how big)
+ 3 ref/guide-1row.png                           V6.2 lines with this class's costume lines, 8 frame boxes
+ 4 ref/v6-direction-guide-template.png          V6.2 direction guide template
+ 5 (optional, motion idea only) ref/unity-female/unity-attack-d<d>-<dir>.png: branch unity's shared bald body, attack1 / 2 / 3 rows.
+   Unity MIRRORED its left dirs (d5-d7 show the other hand) and its attack2 steps forward: say "motion idea only, do not copy the bald
+   character, the hands of the mirrored dirs or any step forward".
+ 6 from the 2nd dir on: 1-2 approved dirs of this attack (src/v64atk-wizard-d2-<n>.png ...)
+
+PROMPT (paste on one line; fill <...>):
+Draw a NEW 8-frame BASIC ATTACK (one horizontal row of exactly 8 evenly spaced frames) of this female Wizard facing <DIR>: <FACING>. The user's words (verbatim): "attack của archer cho nó đứng dạng chân ra kéo cung đi đứng thẳng trông chán quá , làm attack cho wizard và cleric luôn. assasin làm attack luôn nhưng chỉ đánh 1 cái và ko cần di chuyển tới như bản cũ". You decide the attack pose and motion; constraints only: (a) keep exactly the current character of images 1-2 (design, colours, proportions, head size: hair top -> chin about 43 % of the figure, body height, shoe size, line style), on the guide lines of image 3; (b) the staff stays in her anatomical RIGHT hand in every frame and every facing (left hand empty: there is no book in this design) (<HAND>); same weapon art and size as image 2; (c) 8 frames = ONE cast: the spell leaves the staff at frame 3 (draw NO bolt / glow: the game adds the magic), frames 4-7 follow through and recover, frame 8 = back to the idle pose of image 1; (d) the head and neck are not tilted, not hidden by the weapon or arms, collar and neck as in image 1; (e) no slash trail, magic, glow, motion blur or effects; (f) flat pure #00FF00 background, no text, no numbers, no grid, no shadow; frames do not touch each other or the edge.
+
+<FACING> / <HAND> per dir (anatomical hands; screen side as seen in the picture):
+ d0 down     facing the viewer; RIGHT hand on the IMAGE LEFT
+ d1 down-r   3/4 front, turned to image right; RIGHT hand near the camera
+ d2 right    profile facing image right; RIGHT hand near the camera, left hand far
+ d3 up-r     3/4 back, turned to image right (right ear edge, no face; as idle d3: almost a back view); RIGHT hand near, on the image right
+ d4 up       back view; RIGHT hand on the IMAGE RIGHT
+ d5 up-l     3/4 back, turned to image left (left ear edge, no face); RIGHT hand FAR (behind the body: keep the weapon tip visible)
+ d6 left     profile facing image left, drawn separately (NOT a flip of d2); RIGHT hand FAR, behind the body
+ d7 down-l   3/4 front, turned to image left; RIGHT hand far, on the image left
+
+HEADLESS + WEAPONLESS (game body; edit of the approved picture, same chat, right after):
+EDIT exactly this last picture (same 8 frames, same poses, positions, scale, canvas): remove the head, face, ears and ALL the hair (paint the
+clothes / hood that the hair covered), KEEP the collar exactly with an empty bare neck; remove the staff completely, both hands stay
+closed fists exactly where they are, as if holding an invisible handle. Change NOTHING else (pose, legs, clothes, colours). Flat pure
+#00FF00 background, no text. (If the body moves / rescales, ask again: "keep the SIZE and position of every figure".)
+
+SAVE: Assets/ArtLibrary/classes/wizard/trickster-v6/attack-v64/src/v64atk-wizard-d<d>-<n>.png (whole) and v64atk-wizard-d<d>-hl-<n>.png
+(headless), then `python Tools/attack-v64-write-sources.py wizard` (highest n wins).
+
+CHECK each picture before accepting: 8 figures on one row; weapon in the right hand(s) on every frame (left dirs too); a readable cast pose (not idle with a nod); F8 = idle; head size vs image 1 (ChatGPT draws heads 12-24 % big: the game head is a separate layer, only the body matters); headless = whole below the neck, no weapon pixels left.
+
+REVIEW (send the game proof + ingame capture; quote the user): "Người dùng nói: "attack của archer cho nó đứng dạng chân ra kéo cung đi đứng thẳng trông chán quá , làm attack cho wizard và cleric luôn. assasin làm attack luôn nhưng chỉ đánh 1 cái và ko cần di chuyển tới như bản cũ". Wizard và Cleric đã có đòn đánh riêng (không còn đứng yên nhún người) chưa, nhìn rõ đang vung trượng phóng phép không? Vũ khí có nằm đúng tay, theo nắm tay ở mọi frame, đầu / cổ khớp idle không? Chấm từng hướng /10 và chỉ frame cần sửa."
