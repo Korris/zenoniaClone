@@ -1,0 +1,16 @@
+V6.4 male walk (Mechanic / Archer), ChatGPT Tan Pham chat "Vẽ chu kỳ đi bộ" https://chatgpt.com/c/6b11443d-b9b0-83ec-8da2-c56f6611a36c (03/12/2026).
+One picture per dir, one row of 8 frames. Attach: <cls>-idle-noweapon-d<d>-<dir>-x2.png, unity-body-walk-d<d>-<dir>.png (+ unity-mechanic-walk-d<d>-<dir>.jpg for down/right/up/left),
+docs/reference/character-trickster-style/v6-direction-guide-template.png, 1-2 done dirs (src/v64walk-<tag>-whole-d<d>.png).
+Background: Mechanic #00FF00, Archer #FF00FF (lime scarf). Archer: the bow is on the anatomical LEFT hand.
+
+PROMPT (paste on one line):
+NEXT DIRECTION, same character, same method: draw a NEW 8-frame WALK CYCLE (one horizontal row of exactly 8 evenly spaced frames) of the male <CLASS> facing <DIR>: <FACING>. The user's words (verbatim): "mày lấy cái hình mẫu ở nhánh unity kêu nó vẽ tay chân chuyển động theo nhưng giữ nguyên nhân vật hiện tại dùm tao cái" and "làm lại tất cả nhân vật luôn con nào đi trái phải nhìn cũng sai". IMAGES: <IMAGES> Copy ONLY the motion of the Unity walk (how the legs step, how the arms swing, where the fists hang), never its character design. You decide the exact poses; constraints only: (a) keep exactly the current character of image 1 (design, colours, proportions, head size, body height, shoe size, line style), matching the guide lines; (b) both hands are closed EMPTY fists, draw NO weapon (<HAND: which fist gets the weapon, by image side>); (c) legs ALTERNATE: frames 1-4 one leg leads, frames 5-8 the OTHER leg leads; temporary check marker: <LEGS>; (d) all 8 frames on one ground line, none touching the edge or each other; (e) flat pure <BG> background, no text, no numbers, no grid, no shadow, no motion blur. Loop naturally from frame 8 to frame 1.
+
+<LEGS> (front / back views: name the leg BY IMAGE SIDE):
+paint the leg whose hip is on the IMAGE RIGHT side (shoe, sock, trouser leg) pure BLUE #0040FF in every frame, the other leg keeps normal colours; leg order: F1 normal leg forward, blue leg back heel lifted; F2 weight on the normal leg; F3 blue foot passes under the body; F4 blue foot reaches forward; F5 BLUE leg forward, normal leg back heel lifted; F6 weight on the blue leg; F7 normal foot passes under the body; F8 normal foot reaches forward; arms swing opposite to the legs
+
+HEADLESS (game body), edit of the approved whole picture:
+EDIT exactly this last picture (same 8 frames, same poses, same positions, same scale, same canvas): (1) remove the whole HEAD: hair, goggles, face, ears; keep the jacket collar / hood exactly and leave only a short bare-skin neck stub (about a quarter of a head high) rising out of the collar, nothing above it; (2) repaint the temporary BLUE leg back to the character's normal colours, exactly like the other leg, so no blue #0040FF remains anywhere. Change NOTHING else. Flat pure <BG> background, no text.
+(Front views: if the legs change, do it in 2 steps: remove head keeping the marker, then only recolour.)
+
+Checks: legs per frame (blue sole / big foot), leg IoU whole vs headless (>= 0.85), build-male-v62-anims.py proof (marker px ~0).
