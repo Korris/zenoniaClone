@@ -1,0 +1,88 @@
+Chat Tan Pham: https://chatgpt.com/c/6b0c0bb5-16f0-83ec-8a1b-8dff961f16f4
+29/11 cham mat moi + mau mat trong game
+
+
+1. Đánh giá thẩm mỹ khuôn mặt
+Tổ hợp
+Điểm
+Nhận xét
+Mặt cũ + tóc nhọn vàng, mắt xanh
+9.2/10
+Mạnh mẽ, quyết đoán, có khí chất nhân vật chính.
+Mặt cũ + tóc ngắn bạc, mắt đỏ
+9.0/10
+Lạnh lùng, cá tính, hơi bí ẩn.
+Friendly + tóc nhọn đen, mắt vàng
+9.3/10
+Thân thiện, năng động, vẫn giữ chất Warrior.
+Friendly + tóc ngắn đỏ, mắt xanh lá
+9.5/10
+Rất tự nhiên, hài hòa, có cá tính riêng rõ rệt.
+Mặt Friendly thành công về mặt thiết kế. Không có cảm giác chỉ là mặt cũ được chỉnh miệng thành cười. Hình dáng mắt, lông mày và biểu cảm tạo ra một nhân vật có tính cách khác biệt thực sự.
+Đặc biệt, mặt mới không bị quá nữ tính hay quá ngây thơ. Rất hợp phong cách chibi của game.
+2. Đánh giá kỹ thuật ghép 3 lớp
+Tiêu chí
+Điểm
+Nhận xét
+Đường nối tấm mặt
+9.5/10
+Không thấy đường nối rõ ràng quanh vùng da.
+Tóc mái che mặt
+9.2/10
+Tự nhiên, đúng thứ tự lớp ở phần lớn các hướng.
+Chi tiết mặt cũ còn sót
+9.0/10
+Không thấy hiện tượng hai mắt hoặc hai miệng rõ ràng.
+Nhuộm màu mắt
+9.5/10
+Màu rõ, giữ được chiều sâu và điểm phản chiếu.
+Mask màu mắt
+9.5/10
+Không thấy lem đáng kể ra da hoặc lòng trắng.
+Đồng nhất giữa 8 hướng
+8.7/10
+Còn một số khác biệt nhỏ về hình dáng và độ mở mắt.
+Nhuộm màu lông mày
+9.2/10
+Khá đồng nhất với màu tóc.
+3. Kiểm tra từng hướng của mặt mới
+Hướng
+Điểm
+Nhận xét
+Xuống
+9.5/10
+Rất đẹp, cân đối, biểu cảm rõ.
+Chéo xuống-phải
+9.3/10
+Tự nhiên, tóc mái che đúng.
+Phải
+9.2/10
+Mắt và miệng khớp tốt với góc nghiêng.
+Chéo lên-phải
+8.5/10
+Phần mắt nhìn thấy hơi nhiều so với góc quay lưng.
+Lên
+10/10
+Không thấy lỗi.
+Chéo lên-trái
+8.5/10
+Mắt hơi lớn so với góc nhìn, cần kiểm tra vùng thái dương.
+Trái
+9.2/10
+Khuôn mặt tự nhiên, không thấy đường ghép rõ.
+Chéo xuống-trái
+9.3/10
+Biểu cảm đẹp, tóc và mặt phối hợp tốt.
+4. Những điểm cần kiểm tra hoặc sửa
+Hàng 2, cột 6: Vùng trán và thái dương có một số nét nhỏ màu cam xám bất thường. Nên kiểm tra mask tóc và chi tiết mặt gốc còn sót.
+Hàng 3, cột 2: Vùng chân tóc sát lông mày hơi nhiều chi tiết nhỏ, nên kiểm tra ở độ phân giải gốc xem có chồng lớp không.
+Hai hướng chéo lên của mặt Friendly: Nên cân nhắc thu hẹp chiều rộng phần mắt nhìn thấy khoảng 5–10%, không cần thu nhỏ toàn bộ mắt. Giúp phối cảnh quay lưng tự nhiên hơn.
+Ngoài những điểm trên, tôi không thấy lỗi nghiêm trọng. Tuy nhiên, ảnh chụp tổng hợp chưa đủ để khẳng định mask hoàn toàn sạch ở cấp độ từng pixel hoặc khi nhân vật chuyển động.
+5. Kết luận
+Thẩm mỹ nhân vật: 9.3/10
+Hệ thống ghép mặt và tóc: 9.3/10
+Shader nhuộm màu tóc và mắt: 9.5/10
+Tổng thể: 9.3/10 — ĐẠT
+Tôi đồng ý lấy phương pháp 3 lớp này làm quy chuẩn sản xuất cho các class còn lại, sau khi kiểm tra thêm animation đi bộ và tấn công.
+Không cần vẽ lại toàn bộ mặt Friendly. Những điểm còn lại chỉ cần chỉnh cục bộ nếu kiểm tra ảnh gốc xác nhận có lỗi.
+Điều thành công nhất là khi nhìn hàng 3 và hàng 4, tôi có cảm giác đây là những nhân vật được họa sĩ vẽ nguyên con, chứ không phải khuôn mặt và tóc được ghép bằng phần mềm. Đó chính là chất lượng cần hướng tới của hệ thống tùy chỉnh ngoại hình.

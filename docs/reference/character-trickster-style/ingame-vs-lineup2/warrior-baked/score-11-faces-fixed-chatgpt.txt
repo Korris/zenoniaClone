@@ -1,0 +1,62 @@
+Chat Tan Pham: https://chatgpt.com/c/6b0c0bb5-16f0-83ec-8a1b-8dff961f16f4
+30/11 cham sau sua ghep mat
+
+
+1. Ghép khuôn mặt — 9/10
+Bản này đã cải thiện rõ rệt. Không còn thấy lỗi mặt lòi ra ngoài đầu, đường nối da rõ rệt hay viền đen kép nghiêm trọng.
+Vị trí ảnh 1
+Nhận xét
+Cột 1 – Xuống
+Cả 4 hàng ghép sạch, cân đối.
+Cột 2, 8 – Chéo xuống
+Mắt và khuôn mặt đúng phối cảnh, không thấy lỗi ghép đáng kể.
+Cột 3, 7 – Ngang
+Một mắt, đúng góc nhìn, đường má tự nhiên.
+Cột 4, 6 – Chéo lên
+Mắt vẫn hơi lộ nhiều so với góc gần quay lưng, đặc biệt hàng 3 và 4.
+Cột 5 – Lên
+Đúng, không lộ chi tiết khuôn mặt.
+Không còn thấy băng dán ở bất kỳ hướng nào.
+2. Kiếm và vị trí nắm tay — 9/10
+Quy ước cột 1–10 tương ứng T0–T9 trong ảnh 2.
+T0–T3 (cột 1–4): Nắm chuôi tự nhiên, phần chắn kiếm không che ngón tay đáng kể.
+T4–T5 (cột 5–6): Khá tốt, phân biệt rõ găng tay và chắn kiếm.
+T6–T7 (cột 7–8): Trang trí chắn kiếm khá sát ngón tay nhưng chưa gây lỗi nghiêm trọng.
+T8–T9 (cột 9–10): Các cánh trang trí lớn vẫn hơi lấn vào vùng nắm tay, dễ nhận thấy hơn ở hàng dưới (hướng phải).
+Kiếm và khiên đúng tay, thứ tự lớp trước/sau thân hợp lý ở hai hướng được kiểm tra. Tuy nhiên, ảnh bị cắt mất phần mũi kiếm nên chưa thể đánh giá chính xác toàn bộ chiều dài.
+3. Chất lượng tóc
+Hạng mục
+Điểm
+Nhận xét
+Tóc nhọn vàng
+9.5/10
+Khối tóc đẹp, màu ấm, tự nhiên.
+Tóc ngắn bạc
+9/10
+Viền đã ổn, còn hơi răng cưa nhẹ ở cột 3 và 7.
+Tóc nhọn than đen
+9/10
+Khối tóc rõ, highlight hơi mạnh.
+Tóc ngắn đỏ
+8.8/10
+Vệt sáng đã tốt hơn nhưng vẫn hơi trắng gắt ở cột 2, 3, 7 và 8.
+Tóc đỏ không còn vấn đề lớn về hình khối. Nếu muốn hoàn thiện thêm, chỉ cần giảm cường độ highlight trắng khoảng 10–15%, không cần vẽ lại.
+4. Điểm tổng thể
+Hạng mục
+Điểm
+Ghép mặt và tóc
+9.2/10
+Nhất quán 8 hướng
+9.0/10
+Gắn trang bị rời
+9.0/10
+Màu sắc và phong cách
+9.3/10
+Khả năng tùy biến nhân vật
+9.5/10
+Tổng thể: 9.2/10.
+Ba điểm còn có thể tinh chỉnh:
+Hàng 3–4, cột 4 và 6 ảnh 1: thu hẹp phần mắt nhìn thấy khoảng 10–15%.
+Hàng dưới, cột 9–10 ảnh 2: kiểm tra khoảng cách giữa chắn kiếm và ngón tay.
+Hàng 4 ảnh 1: giảm nhẹ highlight trắng trên tóc đỏ.
+Đủ chất lượng để chốt nền tảng Warrior và chuyển sang sản xuất animation Idle, Walk, Attack. Không cần tiếp tục vẽ lại toàn bộ đầu mẫu, mặt hay tóc nữa. Những lỗi còn lại đều nhỏ và có thể tinh chỉnh sau.

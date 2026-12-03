@@ -1,0 +1,40 @@
+NGHIÊN CỨU CÁCH CẦM KIẾM KHI ĐI – WARRIOR V6.2 (ChatGPT, 02/12/2026)
+Tài khoản Tan Pham (Plus), chat "Sửa sprite nhân vật" https://chatgpt.com/c/6b0f4aa6-28a4-83ec-b4e1-cd9d65997e66
+Bối cảnh: người dùng chê walk "kiếm lê lết dưới đất"; Carry V2 (kiếm dựng chếch lên trước bụng) người dùng xem và bỏ
+(v62-warrior-walk-sword-options-rejected.png). Người dùng yêu cầu ChatGPT tham khảo game khác trước (chỉ lấy ý tưởng tư thế, không chép).
+Tóm tắt trả lời của ChatGPT ("Warrior V6 Carry V3"):
+
+Ràng buộc: kiếm dài 64 % chiều cao người (nắm -> mũi 54 %), không thu nhỏ; đầu chibi to nên ít chỗ cạnh vai / mặt; tay trái giữ khiên
+(không cầm hai tay).
+
+1. Tham khảo (ChatGPT nói chưa đủ tư liệu từng frame để xác nhận chính xác từng game):
+- Zenonia: cầm kiếm một tay cạnh thân, phong cách ARPG phiêu lưu.
+- Trickster Online: dáng đi chibi thư thái, trang bị không lấn hình dáng nhân vật.
+- MapleStory: trang bị tách lớp, tham khảo cách ghép vũ khí vào animation.
+- Ragnarok Online: tách rõ Walk và Standby (thủ thế), 8 hướng.
+- Ragnarok M: hiệp sĩ chibi, trang bị lớn mà hình dáng vẫn rõ.
+- Elsword: kiếm lớn hướng về sau, khoẻ kiểu anime action.
+- Seven Knights: hiệp sĩ fantasy vũ khí quá khổ, dáng anh hùng.
+- Guardian Tales: Knight kiếm + khiên, gần nhất với ARPG nhìn từ trên.
+- Thư viện animation tách đi bộ cầm kiếm / chạy chiến đấu / chạy hạ vũ khí => tách dáng đi khám phá khỏi dáng chiến đấu.
+
+2. Bảy kiểu cầm (điểm cho Warrior của mình):
+- Gác kiếm lên vai phải: tự nhiên, cá tính, có trọng lượng; phải xử lý lớp tóc. 9,5/10
+- Cầm chếch lên về sau vai: khoẻ, không che mặt, không chạm đất; phải xử lý phối cảnh. 9/10
+- Cầm ngang hông, lưỡi về sau: thư thái, không giống tấn công; chiếm chiều ngang. 8,5/10
+- Đeo sau lưng / tra bao: gọn, tự nhiên nhất; cần anim rút kiếm. 8/10
+- Dựng kiếm thẳng cạnh thân: an toàn mặt đất; cứng, giống cầm trượng. 7/10
+- Cầm ngược chuôi: cá tính; hợp Assassin hơn. 6/10
+- Chếch lên phía trước (Carry V2): sẵn sàng chiến đấu; trông như luôn thủ thế. 6/10
+
+3. Ba phương án đáng thử:
+- A Shoulder Carry: khuỷu phải gập, nắm tay ngang vai phải, lưỡi tựa / sát vai chếch lên về sau, lưỡi nằm sau đầu và tóc, khiên như cũ,
+  đung đưa ±3-4°. Chiều dài kiếm thành điểm đẹp.
+- B Rear Carry: nắm tay cạnh eo, khuỷu hơi gập, lưỡi kéo về sau chếch lên 15-25° so với phương ngang; không che mặt, giữ dáng đi thư thái.
+- C Sheathed Carry: đeo chéo sau lưng, rút khi đánh; đẹp trong làng nhưng không thoả "luôn cầm kiếm tay phải", thêm anim / logic.
+
+4. Hình học (người 384 px, nắm -> mũi 208 px): chúc xuống 30° nắm tay 140 px => mũi -40 px (xuyên đất); ngang hông 140 => 140;
+   chếch về sau lên 20°, nắm 160 => 231; gác vai lên 25°, nắm 240 => 328.
+
+5. ChatGPT chọn "Shoulder Carry V3" (gác vai); lý do V2 chưa đẹp: nắm tay và kiếm đều đưa ra trước, giống chuẩn bị đánh. Khuyên thử dáng
+   tĩnh xuống / phải / lên với kiếm thật trước khi làm 64 frame.

@@ -1,0 +1,17 @@
+Warrior V6.2: 10 bo vu khi (kiem + khien), ChatGPT tu thiet ke (02/12/2026)
+Tai khoan Tan Pham (Plus), chat "Thiet ke Concept Sheet" https://chatgpt.com/c/6b0f5fee-2dc4-83ec-822e-d6637b05e3f6
+Yeu cau nguoi dung: "keu no design 10 bo vu khi khac nhau cho warrior, cai bo dau tien se la cho mac dinh warrior, no tu design".
+Gui kem: ref1 = Warrior V6.2 8 huong, ref2 = kiem t0 + khien 0 hien tai phong 3x (vong do = cho nam tay)
+(docs/reference/character-trickster-style/weapon-sets-ref/). Concept: warrior-weapon-sets-concept.png.
+Ghi chu thiet ke (ChatGPT viet trong tam concept):
+
+1  Starward (mac dinh) - Bo hiep si co ban cua Warrior.   Vat lieu: thep, vang, ngoc lam.            Mau: trang, vang, do, xanh lam
+2  Lionheart           - Bieu tuong cua long dung cam.    Vat lieu: thep sang, vang, ngoc.          Mau: bac, xanh duong, vang
+3  Flameguard          - Suc manh cua ngon lua chien binh. Vat lieu: thep toi, hop kim lua.         Mau: do, cam, vang, nau
+4  Frostborne          - Giap bang cua vung cuc gia.       Vat lieu: thep bang, tinh the bang.      Mau: xanh bang, trang, bac
+5  Verdant Guard       - Suc song cua rung thieng.         Vat lieu: thep nhe, go thieng, day leo.  Mau: xanh la, kem, vang, trang
+6  Shadowfang          - Suc manh cua bong toi.            Vat lieu: hop kim tim, tinh thach.       Mau: tim, den, bac
+7  Sunseeker           - Anh sang dan loi chien thang.     Vat lieu: thep thanh, vang, ngoc sang.   Mau: trang, vang, kem
+8  Earthshaker         - Suc manh cua dat va da.           Vat lieu: thep ren, da magma.            Mau: xam da, cam, vang, nau
+9  Tideward            - Suc manh cua bien ca.             Vat lieu: thep xanh, vo so, ngoc bien.   Mau: xanh bien, trang, vang
+10 Astral Aegis        - Suc manh cua bau troi sao.        Vat lieu: hop kim thien gioi, tinh thach sao. Mau: tim, xanh lam, vang, trang

@@ -1,0 +1,21 @@
+V6.4 walk review (ChatGPT "pham tan", text only, 03/12/2026 ~19:30)
+
+MECHANIC (chat "Draw Mechanic Walk Cycle" https://chatgpt.com/c/6b1148d6-351c-83ec-ab16-695b2e98daf7), images mechanic-walk8-unity-vs-v64-{a,b}.jpg:
+Score 7/10, not fully PASS.
+1 arms/legs like Unity: FAIL (arms bent a lot, legs lift instead of stepping forward)
+2 cannon follows the hand: PASS
+3 character unchanged: PASS
+4 smooth: FAIL (some frames too similar, uneven transitions)
+Per dir: down 8 PASS, down-right 8 PASS, right 6 FAIL, up-right 8 PASS, up 8 PASS, up-left 8 PASS, left 6 FAIL, down-left 6 FAIL.
+Main fix: LEFT and RIGHT lack the clear fore-aft stride of Unity, knees bend a lot (running in place); lower the arms so the cannon swings by the thigh like Unity. No need to redraw design / head layer: fix the leg cycle and arm swing amplitude.
+
+ARCHER (chat "Draw Archer Walk Cycle" https://chatgpt.com/c/6b114e73-26d0-83ec-82f2-897787c87387), user "cai chan archer ki vay", images archer-walk-current-v62-{a,b}.jpg = the OLD V6.2 walk still in the exe:
+- down: little leg movement in F1-F3 / F5-F7, uneven rhythm, shuffling
+- down-right: F3/F4/F7/F8 same forward leg, the support leg does not change between halves, marching shoe lift
+- right: clear error, F1/F3/F4/F7 same forward pose, very short stride, legs overlap, no push-back
+- up-right: F3 and F7 almost the same heel lift, other frames too close to idle
+- up: small stride, support vs stepping leg not distinct
+- up-left: F2/F4/F7 heels high, uneven foot spacing
+- left: short stride, little knee motion, looks like standing and swapping shoes
+- down-left: F3/F4/F7 legs lifted too high, too much sole, kick / march
+New V6.4 Archer sheets: right clearly better; down partly (knee a bit high); down-right better (F3/F7 knee bent a bit much); up-right better.

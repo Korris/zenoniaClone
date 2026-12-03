@@ -1,0 +1,22 @@
+Mechanic weapon sets (pháo tay, tay PHẢI; vẽ dựng như art hiện tại: miệng pháo lên, báng cầm dưới, góc nhìn hơi từ trên thấy miệng nòng)
+ChatGPT tự thiết kế, bản chữ "Weapon Concept V1.1 - Silhouette First".
+Tài khoản pham tan (Plus), chat "Thiết kế vũ khí Wizard" https://chatgpt.com/c/6b0f78a7-69b8-83ec-9ba9-529710465b6e (02/12/2026).
+CHƯA CÓ concept sheet: hết lượt tạo ảnh tới 13:21 02/12.
+
+Chủ đề tổng: Arcane Engineering - cơ khí ma thuật (đồng thau, bánh răng, hơi nước, tinh thể năng lượng; không súng quân sự hiện đại).
+Luôn là pháo MỘT tay, không thêm tay cầm phụ bắt dùng hai tay. Nền #FF00FF.
+
+Bộ | Tên - chủ đề                       | Silhouette                                                      | Vật liệu / màu
+01 | Arcane Blaster - pháo ma lực cơ bản | một nòng trụ lớn, hai cụm máy bên hông, báng dưới (= mặc định) | thép xám tím, vàng, lõi lam
+02 | Brass Thunder - pháo đồng          | nòng phễu loe mạnh ở miệng, thân thuôn nhỏ                      | đồng thau, gỗ nâu, sắt
+03 | Twin Barrel - pháo hai nòng        | hai nòng trụ kín song song, đỉnh chia đôi rõ                    | thép xanh xám, đồng đỏ
+04 | Gear Revolver - pháo ổ xoay        | buồng xoay hình trống phình ngang, nòng trên ngắn hẹp           | thép, đồng, bánh răng vàng
+05 | Steam Hammer - pháo hơi nước       | thân hộp vuông lớn, piston + ống dẫn nổi lệch một bên           | sắt, đồng đỏ, ống hơi kem
+06 | Crystal Rail - pháo tinh thể       | hai thanh ray dài hở song song, khe rỗng dọc, lõi tinh thể giữa | bạc, hợp kim tím, pha lê lam
+07 | Cyclone Gatling - pháo lốc xoáy    | cụm nhiều nòng dài xoay quanh trục, đai giữ lớn, thân dưới thuôn | thép đen, vàng cổ, đồng
+08 | Dragon Furnace - lò rồng           | nòng hình đầu rồng há miệng, hàm + sừng bất đối xứng            | đồng đỏ, giáp vàng, lõi cam
+09 | Gravity Reactor - lò phản ứng trọng lực | buồng máy hình cầu lớn, ba chân kẹp, miệng phát nhỏ phía trên | hợp kim bạc, vàng, lõi tím
+10 | Titan Nova - pháo thần công        | thân dạng tháp nhiều tầng, ba cánh tản nhiệt lớn xoè ngang, nòng giữa | hợp kim thần thoại, vàng trắng, đá năng lượng lam
+
+ChatGPT tự soát: 01/04 (cùng trụ) => 04 ổ xoay phình ngang, nòng rất nhỏ; 03/06 => 03 hai nòng kín, 06 hai ray hở khe lớn; 03/07 => 07 cụm nòng dài + đai lớn.
+Cỡ đề xuất 1,00 -> 1,28 L0, trần 1,30 (pháo game hiện co theo bậc, xem sprite-rules điều 3 ngoại lệ Mechanic).

@@ -1,0 +1,22 @@
+Cleric weapon sets (trượng thánh, tay PHẢI) - ChatGPT tự thiết kế, bản chữ "Weapon Concept V1.1 - Silhouette First"
+Tài khoản pham tan (Plus), chat "Thiết kế vũ khí Wizard" https://chatgpt.com/c/6b0f78a7-69b8-83ec-9ba9-529710465b6e (02/12/2026).
+CHƯA CÓ concept sheet: hết lượt tạo ảnh tới 13:21 02/12.
+
+Chủ đề tổng: Divine Sanctuary - thánh vật thiên giới (chữa lành, bảo hộ, thanh tẩy). Ngôn ngữ: kiến trúc thánh điện, thánh giá, chuông, lông vũ,
+vương miện, ngọc trai, ánh sáng ấm; KHÔNG lấy quả cầu ma pháp làm trọng tâm. Nền #00FF00. Cán thẳng vùng nắm giữ nguyên.
+
+Bộ | Tên - chủ đề                          | Silhouette                                                   | Vật liệu / màu
+01 | Sacred Cross - thánh giá nhập môn     | thánh giá pha lê 4 đầu nhọn trong vòng vàng khuyết (= mặc định) | pha lê lam, vàng, cán bạc
+02 | Pilgrim's Crook - trượng hành hương   | đầu móc cong chữ J, một nhánh (giữ mảnh để khác trăng Wizard 04) | gỗ sáng, đồng vàng, dây vải kem
+03 | Sanctuary Bell - chuông chữa lành     | chuông lớn chóp cụt, miệng loe xuống, có quả lắc             | đồng bóng, bạc, dây đỏ nhạt
+04 | Ivory Lily - hoa thanh tẩy            | hoa loa kèn dựng, cánh mở lên                                | sứ trắng ngà, vàng nhạt, ngọc trai
+05 | Cathedral Spire - thánh điện          | tháp nhà thờ thu nhỏ, mái nhọn + hai tháp phụ thấp           | cẩm thạch, bạc, kính màu lam
+06 | Guardian Lantern - đèn bảo hộ         | đèn lồng lục giác thân phình, mái chóp, khung kín            | đồng vàng, kính mật ong, lõi kem
+07 | Seraph Feather - lông vũ thiên sứ     | một lông vũ khổng lồ nghiêng nhẹ, mép lông phân tầng         | lông trắng, vàng trắng, ngọc hồng
+08 | Crown of Mercy - vương miện cứu rỗi   | vương miện thấp rộng, 5 chóp hướng lên, lòng rỗng            | vàng hoàng gia, ngọc trai, đá lam nhạt
+09 | Divine Reliquary - hòm thánh tích     | hộp chữ nhật đứng, hai trụ bên, mái vòm nhỏ, vai vuông       | vàng trắng, đá ngà, hồng ngọc nhạt
+10 | Heaven's Gate - cổng thiên giới       | cổng vòm cao rỗng giữa, hai trụ có bậc, đỉnh thánh ấn nhỏ    | hợp kim thiên giới, vàng champagne, pha lê trắng
+
+ChatGPT tự soát: 05/09 (cùng kiến trúc) => 05 tháp nhọn, 09 hộp vai vuông; 01/10 (cùng rỗng lớn) => 10 cổng vòm chân thẳng, không vòng / thánh giá lớn.
+Wizard - Cleric: 01/01 cùng vòng vàng nhưng khác lõi (chấp nhận, cả hai là mặc định đã duyệt); Wizard 08 cánh phượng đã thay vì đụng Cleric 07.
+Cỡ đề xuất như Wizard: 1,00 -> 1,28 L0, trần 1,30.

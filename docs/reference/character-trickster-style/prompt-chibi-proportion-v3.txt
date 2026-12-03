@@ -1,0 +1,24 @@
+TỈ LỆ CHIBI V3 (người dùng 01/12/2026: "tui muốn làm tỉ lệ cơ thể giống như nhân vật trickster online ấy", rồi "keu nó search game đó và làm
+theo tỉ lệ đó"). Số = nghiên cứu của ChatGPT trên sprite Trickster Online PC: docs/reference/character-trickster-style/trickster-online-
+proportion-research-chatgpt.txt. CHỈ lấy tỉ lệ; KHÔNG chép nhân vật / trang phục / mặt / nét vẽ của game đó, không gửi ảnh game đó.
+Thiết kế vẫn là lineup 2 đã duyệt.
+
+Số (H = đỉnh SỌ, không tính tóc -> đế giày):
+  2,45 đầu; đầu (sọ -> cằm) 41 % H; sọ rộng 46 % H (= 112 % chiều cao đầu: đầu ngang hơn cao); dòng mắt ở 75 % chiều cao đầu từ đỉnh sọ,
+  mắt to, cằm ngắn, má tròn; cổ rất ngắn; vai 30 %; thân (cằm -> đáy quần / váy) 32 %; chân (đáy -> đế) 27 %, trong đó giày chunky to tròn
+  bè ngang cao 13 %, mỗi giày rộng 20 %; tay ngắn dày (21 % ngang đầu), nắm tay tròn 10 % H, thả tới đầu đùi (73 % H); chân dày (26 % ngang
+  đầu); silhouette tròn, mềm, mũm mĩm, gọn.
+Khuôn tỉ lệ: Assets/ArtLibrary/heroes/heads/female-v1/ref/chibi-proportion-guide-trickster-research.png (1024 x 1536, đỉnh sọ y 150, đế
+y 1450, cằm y 683, mắt y 550, đáy quần y 1099, cổ giày y 1281, nắm tay y 1099).
+(Bản đoán trước đó 45 % đầu / 25 % thân / 30 % chân: khuôn chibi-proportion-guide-v3.png, ảnh src/fw-wizard-chibi-down-1.png, BỎ.)
+
+PROMPT (ảnh 1 = khuôn tỉ lệ, ảnh 2 = bản đã duyệt của nhân vật, ảnh 3 = nhân vật trong concept lineup 2):
+"VẼ LẠI nhân vật ở ảnh 2, GIỮ Y NGUYÊN thiết kế của ảnh 2 / ảnh 3 (trang phục, màu, tóc XÁM, tròng mắt XANH DƯƠNG, nơ, kẹp, túi, dáng
+đứng, hai tay nắm khép không cầm gì, hướng nhìn), CHỈ đổi tỉ lệ như khuôn xám ở ảnh 1. Vẽ theo tỉ lệ cơ thể super-deformed chibi đúng công
+thức sau, chỉ tham khảo tỉ lệ giải phẫu, không sao chép thiết kế hay nét vẽ của game nào: chiều cao 2,45 đầu; đầu (đỉnh sọ tới cằm, không
+tính tóc) 41 % chiều cao người (đỉnh sọ -> đế giày); sọ rộng 46 %, ngang sọ bằng 112 % chiều cao đầu (đầu ngang hơn cao); dòng mắt ở 75 %
+chiều cao đầu, mắt to, cằm ngắn, má tròn; cổ rất ngắn; vai rộng 30 %; thân từ cằm tới đáy váy 32 %; chân từ đáy váy tới đế 27 %, trong đó
+giày chunky to tròn bè ngang cao 13 %, mỗi giày rộng 20 %; tay ngắn và dày (dày 21 % bề ngang đầu), nắm tay tròn rộng 10 % chiều cao, thả
+tới đầu đùi (73 % chiều cao); chân ngắn dày (26 % bề ngang đầu); silhouette tròn, mềm, mũm mĩm, nhỏ gọn, dễ thương. Đầu, thân, tay, chân,
+giày nằm đúng các khối / vạch của ảnh 1; tóc và nơ được vượt ra ngoài khối đầu xám. Không vẽ khối xám, không vạch, không chữ. Nền
+#FF00FF phẳng, không bóng đổ. Ảnh dọc 1024x1536."

@@ -1,0 +1,60 @@
+GHI CHÚ THIẾT KẾ WALK 3 CLASS NỮ V6.2 (Wizard / Assassin / Cleric) — ChatGPT tự thiết kế, 02/12/2026
+Tài khoản pham tan (Plus), chat "Ghi chú thiết kế WALK" https://chatgpt.com/c/6b0f87a5-dda8-83ec-abbd-9bdb55cd94e6
+Đầu vào: idle 8 hướng đã duyệt của 3 class đúng như game (Tools/female_v62_idle_ref.py) + ràng buộc: thẳng người, không đổ tới, vũ khí
+không lê đất / không xuyên thân, đầu + tóc sau là lớp riêng (chỉ nhún / dời, không nghiêng, cổ như idle), vũ khí lớp riêng theo nắm tay,
+8 frame / 560 ms. Dưới đây là tóm tắt trả lời (bỏ bảng tương tác / sơ đồ). Số px tính trên nhân vật cao ~400 px trong game.
+
+SỬA 02/12 (người dùng qua coordinator: walk cũ "chỉ một chân bước tới bước lui"): CHÂN PHẢI XEN KẼ, bảng này ghi nguyên văn vào mọi
+prompt walk: f1 contact chân TRÁI trước | f2 down | f3 passing | f4 up | f5 contact chân PHẢI trước | f6 down | f7 passing | f8 up;
+tay vung NGƯỢC chân. Trước khi nhận sheet: f1 và f5 chân trước phải ở hai bên khác nhau, không thì vẽ lại.
+
+CHUNG
+- 8 hướng x 8 frame, 70 ms / frame, chu kỳ 560 ms = 2 bước. Chân phải giải phẫu bước trước ở frame 1 (cả 3 class).
+- Trục thân thẳng đứng, không chúi, không lắc vai quá. Đầu giữ hình idle, chỉ tịnh tiến theo điểm gắn cổ; cổ lộ 2-5 px.
+- Tóc sau đi theo đầu tuyệt đối. Không lật, không đổi tay, không reset frame khi đổi hướng. Giữ độ dài tay / chân / cỡ giày.
+- Chu kỳ chân (P = chân phải, T = chân trái):
+  f1 Contact: P trước gót chạm, T sau mũi chạm | f2 Down: P chịu lực gối gập, T nhấc sau | f3 Passing: P trụ, T co gối đưa qua
+  f4 Up: P nhón đẩy, T đưa trước | f5 Contact: T trước, P sau | f6 Down: T chịu lực | f7 Passing: T trụ, P đưa qua | f8 Up: T nhón, P đưa trước
+- Nhún (y dương = xuống, so idle): f1 0, f2 +a, f3 0, f4 -a, f5 0, f6 +a, f7 0, f8 -a; a = Wizard 4, Assassin 5, Cleric 3.
+
+WIZARD — thanh thoát (pháp sư trẻ đi dạo, quý phái, không chiến đấu)
+- Nghiêng thân 0°, nhún ±4 (tổng 8), sải ngang 44 / chéo 34 / xuống-lên 22 px, nhấc chân vung 9-12 px, lắc ngang ±1.
+- Tay phải gập nhẹ, nắm cán ngang eo gần idle; nắm tay trước-sau ±4, lên-xuống ±2; trượng hơi nghiêng, đầu trượng hướng ra trước theo
+  hướng đi, dao động ±2°; chân trượng cách đất >= 8 px; không chống trượng xuống đất. Tay trái thả, đung đưa ngược chân trái ±8.
+- Góc đầu trượng so phương đứng: 0 xuống 8° ra trái (bên trái ảnh); 1 chéo xuống-phải 8° ra trái, trước thân; 2 phải 8° về phải, tay gần
+  cạnh thân; 3 chéo lên-phải 6° phải, cạnh thân bên phải ảnh; 4 lên 8° ra phải, sau lớp thân; 5 chéo lên-trái 6° trái, tay xa sau thân;
+  6 trái 8° trái, tay xa sau thân; 7 chéo xuống-trái 8° ra trái, trước thân bên trái ảnh. Đầu / tóc luôn trên trượng.
+- Phụ: vạt áo choàng trắng 3-5 px trễ 1 frame; váy 2-3 px; túi sách nhún 2-3 px, ±3°; nơ / búi / tóc giữ hình lớp đầu.
+- Nhịp tay (dương = về trước hướng đi) phải / trái: f1 -4/+8, f2 -3/+6, f3 0/0, f4 +3/-6, f5 +4/-8, f6 +3/-6, f7 0/0, f8 -3/+6.
+
+ASSASSIN — nhanh nhẹn (dứt khoát, không khom, không rón rén, không chạy)
+- Nghiêng 0°, nhún ±5 (10), sải ngang 50 / chéo 39 / xuống-lên 26, nhấc chân 12-16, lắc ngang ±2.
+- Dao cầm XUÔI như idle (lưỡi chĩa xuống), không cầm ngược. Tay phải (dao chính) ±10, tay trái (dao phụ) ±8, ngược pha; khuỷu hơi gập,
+  nắm tay gần hông; dao ±5°; không vung chéo qua bụng, không xuyên đùi / vạt áo; mũi dao cách đất >= 12.
+- Góc lưỡi so phương xuống / lớp: 0 xoè ra ngoài 15°, cả 2 trước thân; 1 10-15°, dao phải gần dao trái xa; 2 12° về sau hướng đi, phải
+  trước thân trái sau thân; 3 10-15°, phải gần; 4 xoè 15°, sau thân; 5 10-15°, trái gần phải xa; 6 12° về sau, trái trước phải sau; 7 10-15°,
+  trái gần; ở hướng 7 dao chính tay phải vẫn bên TRÁI màn hình.
+- Phụ: 2 vạt áo hồng nhọn 5-8 px trễ 1 frame (xoè nhẹ ở Contact / Up, thu ở Passing); thắt lưng / tai nghe theo thân; tất lưới luôn chân
+  phải; đuôi ngựa giữ hình lớp đầu.
+- Nhịp tay phải / trái: f1 -10/+8, f2 -7/+6, f3 0/0, f4 +7/-6, f5 +10/-8, f6 +7/-6, f7 0/0, f8 -7/+6.
+
+CLERIC — dịu dàng, vững (điềm tĩnh, cẩn thận, bước ngắn, ít nhún)
+- Nghiêng 0°, nhún ±3 (6), sải ngang 38 / chéo 30 / xuống-lên 19, nhấc chân 7-10, lắc ngang ±1.
+- Tay phải giữ trượng gần thẳng đứng, nắm ngang eo như idle (khuỷu khép hơn Wizard): ±2 trước-sau, ±1 lên-xuống, trượng ±1,5°; không chống
+  đất, chân trượng >= 8 px trên đất; tay trái hơi gập gần túi cứu thương ±4; không cầm 2 tay.
+- Góc trượng: 0 4° ra trái (trái ảnh, trước thân); 1 4° ra trái trước thân; 2 4° phải, tay gần trước thân; 3 3° phải cạnh thân; 4 4° ra phải,
+  sau thân; 5 3° trái, tay xa sau thân; 6 4° trái, tay xa sau thân; 7 4° ra trái trước thân bên trái ảnh.
+- Phụ: 2 vạt áo choàng trắng viền xanh 3-4 px; mép váy 1-2; túi nhún 2 px ±2°, dây túi nối đúng không co giãn; tóc dài theo điểm gắn đầu.
+- Nhịp tay phải / trái: f1 -2/+4, f2 -1/+3, f3 0/0, f4 +1/-3, f5 +2/-4, f6 +1/-3, f7 0/0, f8 -1/+3.
+
+THEO NHÓM HƯỚNG
+- 0 xuống: thấy rõ 2 chân, chân trước thấp hơn trên ảnh; tay phải bên trái ảnh.
+- 1, 7 chéo xuống: bước theo đường chéo, chân gần che một phần chân xa; không đổi tay.
+- 2, 6 ngang: sải rõ nhất, 2 chân giao nhau ở Passing, tay xa có thể bị thân che.
+- 3, 5 chéo lên: giữ hình lưng idle, chân bước tới dịch lên trên ảnh; tóc sau không che hết chân.
+- 4 lên: lưng hoàn toàn, tay phải bên phải ảnh. Ở xuống / lên chênh đế giày một phần do phối cảnh.
+- Trượng dài: kiểm điểm cuối sau khi xoay quanh nắm tay; quá thấp thì giảm góc / chỉnh nắm tay, không thu nhỏ trượng.
+- Khác biệt: sải Wizard 44 / Assassin 50 / Cleric 38; nhún 8 / 10 / 6. Cùng tốc độ di chuyển thì sải khác nhau có thể trượt chân: cân với tốc
+  độ game khi test.
+- ChatGPT đề xuất 3 ảnh / class (0-1-2, 7-6, 5-4-3); THỰC HIỆN: tối đa 2 hàng / ảnh và hướng lưng ảnh riêng (Sổ lỗi Warrior 01-02/12: hàng
+  chéo lên chung ảnh với hướng có mặt bị vẽ thành hướng khác; 16 frame nhỏ thì ChatGPT phóng đầu).

@@ -1,0 +1,35 @@
+CHUẨN TỈ LỆ CƠ THỂ = trickster-lineup-chatgpt-2.png (người dùng chốt 01/12/2026)
+Đo trên ảnh lineup 2 (2172 x 724, 6 nhân vật đứng cùng đường đáy, hướng xuống). Đo tay trên lưới 10 px (Tools/measure-lineup2-proportions.py
+in số tự động nhưng tóc che sọ nên đỉnh sọ / đáy quần váy đọc bằng mắt). H = đỉnh SỌ (không tính tóc) -> đế giày.
+
+px trên lineup (trung bình 6 nhân vật; nam / nữ nếu khác):
+  đế giày y            583   (577-593)
+  cằm y                306   (nam 300-302, nữ 307-315)
+  dòng mắt (tâm tròng) 278   (nam 272-275, nữ 282-285)
+  đỉnh sọ (ước)        ~165  (tóc che: đỉnh sọ ở ~1,15 lần khoảng mắt -> cằm x 4 trên dòng mắt)
+  H đỉnh sọ -> đế      ~420
+  cằm -> đế            277   (nam 283-289, nữ 263-286)
+  mắt -> cằm           28    (nam 25-28, nữ 25-30)
+  mặt rộng (má-má, không tai)  ~95  (nam ~90, nữ ~100-105: mặt nữ rộng hơn, tròn hơn)
+  vai rộng             ~130
+  đáy quần / đáy váy   ~455  (nữ: đáy váy 432-440, đùi lộ ra dưới váy; nam: quần thụng, đáy ~470-490)
+  giày cao (cả cổ tất) ~45-60
+
+tỉ lệ (% của H = đỉnh sọ -> đế):
+  đầu (sọ -> cằm)      ~33 %   => cằm -> đế ~67 % (thân + chân = 2 lần đầu)
+  dòng mắt             ~27 % từ đỉnh sọ (mắt to, nằm thấp trong mặt, cách cằm ~7 % H)
+  mặt rộng             ~22-25 % (nữ ~24 %)
+  vai rộng             ~31 %  (vai chỉ rộng hơn mặt khoảng 1,3 lần: dáng chibi, vai hẹp)
+  đáy váy / đáy quần   ~69 % từ đỉnh sọ (chân lộ ra ~31 % H)
+  giày                 ~11-13 % (giày to, tròn, chunky)
+
+PROMPT CHUẨN (dán vào ChatGPT; ảnh 1 = nhân vật trong lineup 2 phóng to, ảnh 2 = bản đã duyệt cần sửa tỉ lệ):
+"VẼ LẠI ảnh 2, GIỮ Y NGUYÊN thiết kế đã duyệt (trang phục, màu, tóc xám, tròng xanh dương, phụ kiện, dáng đứng, tay nắm khép, hướng nhìn),
+CHỈ sửa TỈ LỆ CƠ THỂ cho đúng chuẩn của chính nhân vật đó trong ảnh 1 (concept lineup, đây là chuẩn tỉ lệ của game):
+đầu (đỉnh sọ tới cằm, không tính tóc) = 33 % chiều cao người (đỉnh sọ -> đế giày), tức phần cằm -> đế dài gấp đôi đầu;
+dòng mắt ở 27 % chiều cao tính từ đỉnh sọ, mắt to cách cằm 7 %; mặt rộng 24 %; vai rộng 31 % (vai hẹp, chỉ hơn mặt ~1,3 lần);
+đáy váy / quần ở 69 % từ đỉnh sọ, chân lộ ra 31 %; giày to tròn cao 12 %.
+So từng phần với ảnh 1: cỡ đầu so với thân, độ dài chân, bề ngang vai, cỡ giày phải giống ảnh 1; không phóng to / thu nhỏ riêng đầu.
+Nhân vật đứng giữa, chiếm gần hết chiều cao ảnh, nền #FF00FF phẳng, không bóng đổ."
+(+ cho từng hướng / nhóm hướng: "vẽ N hình trên một ảnh, cùng chiều cao, chân cùng đường đáy, trái sang phải: ...; hướng trái vẽ riêng,
+không lật".)

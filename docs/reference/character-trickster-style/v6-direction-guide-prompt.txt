@@ -1,0 +1,32 @@
+PROMPT MẪU: vẽ / sửa một nhóm hướng (down | right3 | left4) đồng nhất với các hướng khác (01/12/2026)
+Cách làm do ChatGPT đề xuất (chat pham tan "Prompt vẽ 8 hướng đồng nhất" https://chatgpt.com/c/6b0eaedc-2ca0-83ec-87e0-968602af0fa0,
+trả lời đầy đủ: v6-direction-method-chatgpt-answer.txt) + thử thật trên lớp thân Cleric left4 (docs/sprite-rules.md, Sổ lỗi 01/12).
+
+ĐÍNH KÈM, ĐÚNG THỨ TỰ (ghi rõ vai trò từng ảnh trong prompt):
+  Ảnh 1 = KHUÔN của nhóm hướng đó: Tools/v6_direction_guide_template.py <class> <group> khuon.png
+          (ô cho từng hình + đường mốc đỉnh đầu, mắt, cằm, vai, thắt lưng, gấu váy, gối, đế giày, cùng khung ảnh với ảnh gốc)
+  Ảnh 2 = ảnh GỐC đã duyệt của nhóm đó có kẻ cùng các đường (… --over)  -> thiết kế + tư thế + hướng mặt + tay cầm
+  Ảnh 3 = hình HƯỚNG XUỐNG đã duyệt (thiết kế, màu)
+  (tuỳ chọn) Ảnh 4 = nhóm hướng ĐỐI DIỆN đã duyệt có kẻ đường (chi tiết trang phục ở góc khác) — KHÔNG lật nguyên nhân vật
+
+PROMPT (thay <...>):
+Ưu tiên: HÌNH HỌC theo ảnh 1, THIẾT KẾ theo ảnh 2 và 3, chi tiết góc nhìn theo ảnh 4. <Việc cần làm, ví dụ: Vẽ lại lớp THÂN của ảnh 2:
+tóc buộc búi nhỏ trên đỉnh đầu (không sợi nào dưới cằm / sau lưng), bỏ vũ khí (nắm tay rỗng), bỏ phụ kiện tóc.> Ảnh ra CÙNG KÍCH THƯỚC
+và CÙNG KHUNG với ảnh 1: mỗi hình nằm trong đúng ô của nó; với TỪNG hình, cằm, vai, thắt lưng, gấu váy, gối và đế giày nằm ĐÚNG trên
+các đường cùng tên của ảnh 1 (không cao hơn, không thấp hơn), đỉnh đầu chạm đường đỉnh đầu; cỡ đầu, độ dài cổ, độ dài thân trên giống
+hệt các hình cùng ảnh. Thứ tự hình, hướng mặt từng hình và tay cầm vũ khí y như ảnh 2: <liệt kê, ví dụ: 1 chéo xuống-trái, 2 quay trái
+(mặt nhìn sang TRÁI ảnh), 3 chéo lên-trái (thấy lưng), 4 quay lưng; trượng tay PHẢI giải phẫu>. Trước khi xuất, tự đối chiếu từng hình
+với các đường của ảnh 1. KHÔNG vẽ các đường kẻ, ô hay chữ vào ảnh ra. Nền <#FF00FF hoặc #00FF00 cho nhân vật tím / hồng> phẳng,
+không bóng.
+Thêm vào prompt SỐ ĐO CHUẨN V6.2 (B = cằm -> đế; docs/sprite-rules.md "Chuẩn tỉ lệ V6.2"): 2,67 đầu; đỉnh khối tóc chính -> cằm 60 % B
+(không tính đuôi ngựa / búi / tóc dựng); mặt rộng ngang mắt 46 % B; khoảng 2 tâm mắt 21 % B; tâm mắt -> cằm 12 % B; tròng mắt cao 10 % B;
+cổ lộ ra 3 % B; cằm -> vai 9 % B; cằm -> eo 30 % B; cằm -> đáy quần 52 % B; cằm -> gối 72 % B; giày tiêu chuẩn cao 25 % B (bốt theo
+class); vai nam 44 % / nữ 40 % B, eo nam 32 % / nữ 29 % B; đầu, mặt, mắt, chân tay nam nữ như nhau. Các mốc DỌC giữ nguyên ở mọi hướng;
+bề ngang co theo phối cảnh. KHÔNG dùng số V6 cũ (2,2 đầu / đầu 45,5 % H).
+
+SAU KHI NHẬN ẢNH (bắt buộc, không tin lời tự kiểm của ChatGPT):
+  python Tools/v6_direction_guide_template.py <class> <group> do.png --over   (với ảnh mới thay vào ảnh gốc) hoặc đo bằng
+  Tools/female_v6_body_landmarks.py; lệch mốc nào > 4 px trong khung game thì cho vẽ lại hình đó hoặc kéo dọc bằng warp
+  (female_baked_write.BODY_WARP_V6). Soi hướng mặt + tay từng hình.
+  Sau khi cài: python Tools/measure-sprite-proportions.py <Resources> <class> 0,1,2 --overlay out.png (máy: đế, cằm, B, khoảng 2 mắt;
+  mắt người đọc các mốc còn lại trên overlay đường V6.2).

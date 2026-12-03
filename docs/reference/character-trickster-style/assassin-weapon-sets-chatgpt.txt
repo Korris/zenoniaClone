@@ -1,0 +1,23 @@
+Assassin weapon sets (dao găm đôi: tay phải dao chính, tay trái dao phụ; một bộ = một cặp cùng thiết kế, hai dao bằng cỡ)
+ChatGPT tự thiết kế, bản chữ "Weapon Concept V1.1 - Silhouette First".
+Tài khoản pham tan (Plus), chat "Thiết kế vũ khí Wizard" https://chatgpt.com/c/6b0f78a7-69b8-83ec-9ba9-529710465b6e (02/12/2026).
+CHƯA CÓ concept sheet: hết lượt tạo ảnh tới 13:21 02/12.
+
+Chủ đề tổng: Silent Hunt - thợ săn bóng đêm. Mỗi bậc một họ lưỡi; sắc, gọn, nguy hiểm nhưng không máu me; bậc cao phức tạp lưỡi, không thành đại kiếm.
+Mũi dao hướng lên. Nền #FF00FF (ChatGPT chọn vì có bộ lục bảo).
+
+Bộ | Tên - chủ đề                       | Silhouette                                                    | Vật liệu / màu
+01 | Silver Fang - dao nhập môn         | lưỡi tam giác rộng, eo lõm hai bên, núm chuôi tròn (= mặc định) | bạc, gân vàng, chuôi đen
+02 | Needle Sting - kim ám sát          | lưỡi cực thon dài, tiết diện thoi, chắn tay nhỏ               | thép xanh xám, da nâu
+03 | Crescent Claw - vuốt thú           | lưỡi móc cong mạnh như móng vuốt, một cạnh lõm sâu            | thép xám, đồng, xương nâu
+04 | Serpent Kris - xà nhận             | lưỡi uốn chữ S nhiều nhịp, thân hẹp                           | thép vân, tím mận, vàng cổ
+05 | Twin Viper - song nha              | hai mũi song song từ một chuôi, khe rỗng dài giữa             | bạc đen, lục bảo
+06 | Raptor Cleaver - đoản đao săn mồi  | lưỡi bản rộng bất đối xứng, sống gãy góc, đầu vát             | thép tôi, đồng đỏ, da đen
+07 | Scorpion Tail - đuôi bọ cạp        | lưỡi chia đốt, đầu nhọn gập góc, gai lớn dọc sống             | giáp sinh vật, tím đậm, hổ phách
+08 | Phantom Katar - quyền nhận         | lưỡi tam giác hẹp trên khung tay cầm chữ H rộng               | hợp kim bạc tím, vàng, ngọc hồng
+09 | Eclipse Ring - nhật thực           | lưỡi vòng khuyên sắc cạnh, rỗng lớn giữa, có đỉnh nhọn        | kim loại đen ánh tím, bạc, vàng cổ
+10 | Void Trident - tam nha hư không    | ba mũi tinh thể toả ra, mũi giữa cao, hai bên xoè chéo        | tinh thể tím hồng, hợp kim thần thoại
+
+ChatGPT tự soát: 03/07 => 07 gãy góc, chia đốt, có gai; 01/08 (cùng tam giác) => 08 khung chữ H Katar; 05/10 => 05 hai mũi song song, 10 ba mũi xoè.
+Rủi ro kỹ thuật (ChatGPT): 08 Katar nắm kiểu khác dao găm (thanh ngang trong khung H) => phải căn lại điểm gắn nắm tay; rủi ro tương thích sprite cao nhất.
+Cỡ đề xuất 1,00 -> 1,28 L0 (dao game hiện là 400 px + 5 px / bậc, xem sprite-rules điều 3 ngoại lệ Assassin), trần 1,30.

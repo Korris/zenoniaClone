@@ -1,0 +1,16 @@
+Warrior WALK V6.4 review (ChatGPT "pham tan", chat "Sửa sprite sheet Warrior" https://chatgpt.com/c/6b1148c1-0c14-83ec-98be-1135fbb24060, 03/12/2026 evening)
+Images: warrior-walk-unity-vs-v64-a.jpg (down, down-right, right, up-right), -b.jpg (up, up-left, left, down-left); top = branch unity in game, bottom = new walk as the game draws it.
+
+Round 1: 6.5/10. down 7.5, down-right 6.5, right 8, up-right 5.5 (old body), up 7, up-left 5.5 (old body), left 7.5, down-left 4.5 (old body).
+ - sword follows the hand: partly; right/left sword angle changes abruptly F2->F3, F7->F8; left F8 sword suddenly appears.
+ - character kept: OK. Smoothness: not yet (transitions F2->F3, F7->F8).
+Fixes after round 1 (code): sword turn with the arm max +-8 deg (was +-15), sword on ONE layer per facing for the whole walk cycle.
+
+Round 2: 7/10. down 8, down-right 7, right 8.5, up-right 6 (old body, redraw), up 7.5, up-left 6 (old body, redraw), left 8.5, down-left 4.5 (old body, redraw).
+ - (1) sword follows the hand: PASS basic ("không cần tăng biên độ xoay"); (2) right arm swings like unity: partly (left/right best, diagonals stiff);
+   (3) legs alternate: partly (missing in-between poses); (4) character kept: PASS; (5) smooth: not fully.
+ - RIGHT 8.5 and LEFT 8.5 = "đạt mức sử dụng". Keep F1 / F5; body redraw of in-betweens only: right F2, F3, F6, F7, F8; left F2, F3, F6, F7, F8.
+ - Body redraw still needed: down F3, F4, F7, F8 (less foot lift, clearer passing pose, more right-arm swing); down-right F3, F4, F6, F7, F8;
+   up F3, F4, F7, F8; up-right, up-left, down-left all 8 frames (still the V6.2 body; down-left new whole picture v64walk-warrior-downleft-2.png
+   is drawn, its headless edit was blocked by the image quota).
+ - Keep: character design / V6.2 proportions, head layer, the +-8 deg sword limit, the per-facing sword / shield layer order.

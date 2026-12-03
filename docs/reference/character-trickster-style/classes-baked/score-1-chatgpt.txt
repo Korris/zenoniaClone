@@ -1,0 +1,8 @@
+ChatGPT (Tan Pham) chấm ảnh chụp trong game, vòng 1 (30/11, trước khi sửa cổ):
+Mechanic 8,9/10: thiết kế 9,2; nối cổ 8,3 (viền đen lởm chởm dưới cằm hướng xuống, nét thừa gáy / cổ áo); đầu 9,3; pháo 8,2 (down-right hơi treo bên hông, up-right sát chân); style 9,4.
+Archer 8,74/10: thiết kế 9,4; nối cổ 8,0 (mép khăn răng cưa dưới cằm, mảng da trong khăn down-right, viền bẩn gáy left); đầu 9,2; cung 7,8 (bị thân che ở right / up-right / down-left: hợp lý theo phối cảnh, ChatGPT nói không cần ép lộ); style 9,3.
+Đã sửa sau vòng 1: lớp collar/ phủ cổ (hướng trước = cằm / cổ của chính hình vẽ; hướng lưng = phủ dải da cổ mảnh của đầu dùng chung), cung hướng trái lật dây về phía thân.
+
+Vòng 2 (sau sửa cổ + dây cung trái):
+Mechanic 9,1/10 (nối cổ 8,3 -> 9,3; còn: viền sẫm hơi lởm chởm dưới cằm hướng xuống, pháo down-right hơi như treo bên hông, up-right sát giày, down-left báng chưa rõ được nắm chặt; mép tóc gáy left hơi thô).
+Archer 9,22/10 (nối cổ 8,0 -> 9,2; cung 7,8 -> 9,0; còn: vài pixel răng cưa dưới cằm, pixel thừa gáy up-right, mép khăn sau tai left).

@@ -1,0 +1,64 @@
+V6.3 UNITY-STYLE WALK (ChatGPT Tan Pham, chat "Review idle walk 2D RPG" https://chatgpt.com/c/6b112469-bf60-83ec-810f-72047c0cc44b, 03/12/2026)
+User: "giu hinh nhan vat hien tai nhung cach walk + cach cam vu khi va idle + cach cam vu khi thi giong branch unity"; user chose to REDRAW the walk body of every class (no book, no shield).
+(Previous file was saved empty; text re-copied from the chat 03/12 evening.)
+
+1. Unity walk vs V6.2 walk
+- stride: unity wide fore/aft | V6.2 short, knee lift
+- feet: unity reach forward, push back | V6.2 tucked under the body
+- knees: unity slight bend | V6.2 high
+- torso: unity leans slightly forward | V6.2 upright
+- arms: unity hang low, swing from the shoulder | V6.2 bent, fists at the chest
+- weapon: unity turns / moves with the hand | V6.2 fixed pose
+Keep the unity feel but BOTH LEGS ALTERNATE (do not copy the unity same-leg error).
+
+2. Standard (all 6 classes)
+- 8 frames / dir, 8 dirs drawn separately, 560 ms cycle (70 ms / frame)
+- max stride 20-25 % of height (hair top -> sole, idle, no weapon); torso lean 3-5 deg; body bob 1-2 %; foot lift 3-5 %
+- arm swing 15-25 deg each way from hanging straight; head = idle size / design; fists closed (imaginary handle); weapon = separate layer on the fist
+Frame | legs | right arm | left arm
+F1 left fwd, right back | fwd max | back max
+F2 weight on left, right heel up (LOWEST) | fwd light | back light
+F3 right foot passes the left | neutral | neutral
+F4 right leg reaches fwd (HIGHEST) | back | fwd
+F5 right fwd, left back | back max | fwd max
+F6 weight on right, left heel up (LOWEST) | back light | fwd light
+F7 left foot passes the right | neutral | neutral
+F8 left leg reaches fwd (HIGHEST) | fwd | back
+Rules: F1 / F5 opposite; F3 / F7 different passing legs; never reuse F1-F4 as F5-F8; no high knee lift.
+
+3. Per class (stride / lean / weapon arm swing / free arm swing)
+- Warrior 23-25 % / 4 deg / sword right +-25 / shield left +-12; sword fist at the hip, shield near the body, sword between near-horizontal and down-out by phase
+- Wizard 21-23 % / 3 deg / staff right +-25 / left free +-20; fist low at hip / upper thigh; never the fist at the chest all cycle
+- Cleric 20-22 % / 3 deg / staff right +-20 / left +-15; fist low by the hip; skirt sways lightly
+- Mechanic 22-24 % / 4 deg / cannon right +-15 / left +-25; cannon hand low, elbow slightly bent
+- Assassin 24-25 % / 5 deg / both daggers +-25, clear opposite phase; fists low, slightly away from the body; not a run / crouch
+- Archer 23-25 % / 4 deg / bow LEFT +-15 / right free +-25; bow hand low by the hip; quiver kept
+Arm swing per frame (deg, + = forward, 0 = hanging): weapon arm F1 +A, F2 +0.6A, F3 0, F4 -0.6A, F5 -A, F6 -0.6A, F7 0, F8 +0.6A
+(A = 25 Warrior / Wizard / Assassin, 20 Cleric, 15 Mechanic; Archer bow arm the opposite sign, A 15). These are ARM angles, weapon angle is set by the grip data per class.
+
+4. PROMPT TEMPLATE (Wizard RIGHT; send with: 1 approved idle same dir (2x), 2 the 1-row V6.2 guide, 3 the unity walk)
+Create a NEW 8-frame WALK CYCLE sprite sheet for the attached V6.2 female Wizard character, for a 2D top-down chibi RPG.
+REFERENCE PRIORITY
+Reference 1: approved V6.2 idle character facing RIGHT. Preserve the exact character design, hairstyle, face, clothing, colours, accessories and proportions.
+Reference 2: V6.2 anatomical proportion guide. Strictly preserve head size, shoulder width, torso length, arm length, leg length and shoe size.
+Reference 3: old Unity branch walk animation. Use ONLY its walking posture, stride length, arm swing and movement style. Do not copy its character design or its repeated-leg animation error.
+OUTPUT
+One horizontal row of exactly 8 evenly spaced frames. All 8 frames face directly RIGHT, side profile. Full character including head and hair. NO staff, NO weapon, NO book. Both hands are closed empty fists. The RIGHT hand must have a natural closed grip suitable for holding an invisible staff handle. Flat pure green background #00FF00. No text, numbers, grid lines, shadows, effects or motion blur. Preserve the approved idle character scale and consistent frame registration.
+WALK STYLE
+Natural adventure RPG walking, matching the old Unity branch movement style. Wide forward-and-back strides, approximately 21-23% of character height between the feet at maximum extension. Torso leaning slightly forward, approximately 3 degrees. Legs extend forward and backward instead of lifting the knees high. Feet stay close to the ground. Subtle body bob, only 1-2% of character height. Arms hang naturally beside the body and swing from the shoulders. RIGHT arm swings approximately 25 degrees forward and backward from its hanging position. LEFT arm swings approximately 20 degrees in the opposite phase. Keep the fists near hip or upper-thigh height. Never hold the fists permanently in front of the chest. Preserve the original character proportions in every frame.
+MANDATORY FRAME SEQUENCE
+F1: LEFT leg forward, RIGHT leg behind. RIGHT arm swings forward, LEFT arm swings backward. Maximum stride.
+F2: Weight transfers onto the LEFT leg. RIGHT heel lifts. Arms move toward neutral. Body at its lowest point.
+F3: RIGHT foot lifts slightly and passes the planted LEFT leg. Both arms near neutral, hanging beside the body.
+F4: RIGHT leg reaches forward, LEFT leg pushes backward. RIGHT arm swings backward, LEFT arm swings forward. Body slightly raised.
+F5: RIGHT leg forward, LEFT leg behind. RIGHT arm swings backward, LEFT arm swings forward. Maximum opposite stride.
+F6: Weight transfers onto the RIGHT leg. LEFT heel lifts. Arms move toward neutral. Body at its lowest point.
+F7: LEFT foot lifts slightly and passes the planted RIGHT leg. Both arms near neutral.
+F8: LEFT leg reaches forward, RIGHT leg pushes backward. RIGHT arm swings forward, LEFT arm swings backward. Body slightly raised.
+TEMPORARY LEG IDENTIFICATION
+Colour the anatomical RIGHT leg's footwear and visible leg covering pure RED #FF0000. Colour the anatomical LEFT leg's footwear and visible leg covering pure BLUE #0040FF. These are temporary animation verification markers, not costume changes. Keep the identity of each leg consistent across all 8 frames.
+STRICT REQUIREMENTS
+F1 and F5 must use opposite leading legs. F3 and F7 must use opposite passing legs. F5-F8 must not repeat F1-F4. Arms swing opposite to the corresponding legs. No marching, no exaggerated knee lifts, no hopping, no running. No permanently bent elbows or raised fists. No enlarged head, shortened torso or changed costume. The animation must loop naturally from F8 back to F1.
+
+5. Production: pilot Wizard RIGHT whole (leg markers) -> approve -> headless edit (remove head + hair, keep collar, return leg colours) -> install + per-frame grips -> review in game -> other 7 dirs -> other classes.
+First pilot try: arms still bent with fists at the chest -> edit "only redraw both arms by the swing table, arms nearly straight, fists at hip / upper thigh" -> v63walk-wizard-right-2.png.

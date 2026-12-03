@@ -1,0 +1,43 @@
+GHI CHÚ THIẾT KẾ WALK MECHANIC + ARCHER V6.2 (ChatGPT tự thiết kế, 02/12/2026)
+Tài khoản Tan Pham (Plus). Đầu vào: idle nguyên con đã duyệt (trickster-v6/down, right3, left4) của từng class.
+Yêu cầu: walk 8 frame / 560 ms (HeroClassDef.WalkCycleMs mặc định, 70 ms / frame), chibi đứng thẳng, không chúi, cổ như idle,
+mang vũ khí tự nhiên, không lê đất, không đổi tay, không lật trái / phải. Dưới đây là tóm tắt trả lời của ChatGPT (bỏ bảng tương tác).
+
+=====================================================================================================================================
+MECHANIC — chat "Ghi chú thiết kế Mechanic" https://chatgpt.com/c/6b0f8741-3208-83ec-9c3a-bdc1acb7dded
+"Upright Weighted Walk": thẳng lưng, có sức nặng trang bị, nảy nhẹ; tay trái đánh nhịp, tay phải giữ pháo ổn định.
+- Nghiêng thân 0-3°; nhún tổng 8 px (người ~400 px); bước ngang tối đa 45-60 px; tay trái vung 15-22°; pháo dao động 5-8°.
+- Cầm pháo khi đi: nâng nhẹ cẳng tay phải (khuỷu gập thêm 15-25° so với idle), cánh tay trên sát thân, pháo cạnh hông phải, miệng pháo
+  hướng trước + chếch xuống, cách đất ~45-50 px (nhún xuống vẫn >= 30 px); không kéo / thu pháo.
+- Chu kỳ (P = chân phải giải phẫu): F1 P trước chạm đất, thân 0, tay trái trước, pháo hơi lùi; F2 dồn lên P, -4 px; F3 chân trái vượt, 0;
+  F4 chân trái tiến, P đẩy mũi, +4; F5 chân trái chạm đất; F6 -4; F7 P vượt, 0; F8 P tiến, +4. F8 nối F1, không chép F1.
+- Đầu + thân nhún cùng nhau (không hở cổ), không squash đầu.
+- Phụ: tóc 2-3 px trễ; kính cố định; ba lô 2-3 px, nghiêng <= 2°; vạt áo 2-4 px; phụ kiện thắt lưng 3-5 px trễ 1 frame; cờ lê rung nhẹ.
+- Theo hướng: xuống pháo bên trái màn hình; chéo xuống-phải / phải / chéo lên-phải pháo phía gần camera; lên pháo bên phải màn hình;
+  chéo lên-trái / trái / chéo xuống-trái tay phải phía xa camera, pháo bị thân che một phần, không đưa sang tay trái. Lên / xuống bước
+  chiếu ngắn hơn ngang.
+- Chia ảnh: ChatGPT khuyên 1 hướng / ảnh (1 x 8). Thực hiện: [xuống + chéo xuống-phải], [phải], [chéo lên-phải], [trái + chéo xuống-trái],
+  [lên], [chéo lên-trái] (hướng lưng ảnh riêng theo Sổ lỗi), trên khuôn Tools/warrior_v62_walk_guide.py.
+
+=====================================================================================================================================
+ARCHER — chat "Thiết kế animation Archer" https://chatgpt.com/c/6b0f87d7-a180-83ec-ab5f-ffd7fbb485f2
+"Agile Adventurer": nhanh nhẹn, bước nhẹ gọn, tự tin; khăn sọc xanh-vàng đung đưa là điểm nhận diện.
+- Thân thẳng như idle, trục đầu-cổ-hông gần đứng; cằm gần chạm khăn, không kéo cổ; vai / hông xoay ngược nhẹ; mắt nhìn hướng đi.
+- Cầm cung "Relaxed Low Carry": tay trái nắm giữa cán, khuỷu gập 20-35°, cung gần dựng đứng nghiêng 5-15°, dao động 3-5°, đầu dưới cung
+  cách đế >= 20 px (mục tiêu 30-40), cỡ cung 100 % idle, dây cung về phía người; tay trái không vung mạnh.
+- Tay phải nắm hờ như idle, vung 15-20° ngược chân phải, khuỷu hơi gập; không xuyên khăn / cung.
+- Chu kỳ: F1 P trước chạm đất, tay phải lùi; F2 -5 px; F3 chân trái vượt; F4 +5 px; F5 chân trái chạm đất, tay phải tiến; F6 -5; F7 P vượt;
+  F8 +5. Nhún tổng 10 px. F8 không chép F1.
+- Phụ: khăn quanh cổ 0-2 px (ôm cổ); hai đuôi khăn 8-14 px trễ 1 frame lệch pha; ống tên 2-3° quanh dây đeo; tên trong ống 1-2 px;
+  chóp tóc 2-4 px; tóc bên 1-2 px.
+- Theo hướng: xuống cung bên phải màn hình; chéo xuống-phải / phải / chéo lên-phải tay cung phía xa camera; lên cung bên trái màn hình;
+  chéo lên-trái / trái / chéo xuống-trái tay cung gần camera. Chéo xuống-trái: idle giữ cung lệch phải màn hình (đúng luật tay: tay trái
+  giải phẫu ở bên phải màn hình khi nhìn xuống-trái), khi đi đưa cung hơi về trước, không đổi tay.
+
+=====================================================================================================================================
+02/12 (2) LỖI CHÂN + CÁCH VẼ LẠI. Người dùng: walk "chỉ chân trái hoặc chỉ chân phải bước tới bước lui". Mọi sheet đầu (2 hướng / ảnh,
+nay ở walk/rejected-same-leg/) có một chân dẫn ở cả 2 bước; ChatGPT không sửa được bằng bảng chân. Cách làm được (chat mới
+"Create 8 Frame Walk Cycle" (Mechanic) / "Create 8 Frame Sprite" (Archer), Tan Pham, tiếng Anh): mỗi hướng một ảnh 1 hàng x 8, gửi kèm
+idle đúng hướng, chân đánh dấu XANH #0040FF: F1 chân xanh trước, F2 dồn lên chân xanh, F3 chân thường nhấc đi ngang, F4 chân thường vung
+trước, F5 chân thường trước, F6 dồn lên chân thường, F7 chân xanh nhấc đi ngang, F8 chân xanh vung trước; rồi xin bản không đầu + tô
+lại chân xanh. Cách mang vũ khí giữ như ghi chú ở trên (Mechanic pháo cạnh hông chếch xuống, Archer cung thấp dựng đứng tay trái).

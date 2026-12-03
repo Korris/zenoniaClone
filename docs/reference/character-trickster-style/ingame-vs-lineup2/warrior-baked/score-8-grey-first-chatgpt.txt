@@ -1,0 +1,66 @@
+Chat Tan Pham: https://chatgpt.com/c/6b0c0bb5-16f0-83ec-8a1b-8dff961f16f4
+29/11 cham kieu toc 2 ban xam that + thu ve xam tu dau
+
+
+1. Đánh giá chất lượng nhuộm tóc bằng shader
+Ảnh 1 – Hiển thị thực tế trong game: 9.4/10 — ĐẠT
+Không thấy lem màu cam/vàng cũ rõ rệt ở gáy, sau tai hay mép mái.
+Da, tai, mắt xanh và băng dán má giữ màu tốt, không thấy bị nhuộm nhầm đáng kể.
+Các màu hồng, tím, olive, đỏ đều lên màu tự nhiên.
+Tóc than đen vẫn giữ được độ bóng và chi tiết từng lọn.
+Tóc bạc hơi sáng nhưng không bị mất khối.
+Ảnh 2 – Kiểm tra đầu phóng to: 9.2/10 — ĐẠT
+Ranh giới giữa tóc và da khá sạch ở cả 8 hướng.
+Một vài mép sát trán và sau tai còn sắc ấm rất mảnh, nhưng khó phân biệt đó là màu tóc cũ hay bóng da chủ ý.
+Lông mày đổi màu đồng bộ với tóc.
+Kiểu tóc ngắn và kiểu tóc nhọn đều giữ được chiều sâu sau khi nhuộm.
+Tóc bạc hơi giảm tương phản so với tóc than đen, nhưng vẫn đẹp.
+Ảnh 3 – So sánh hai phương pháp sản xuất: 9.5/10 — ĐẠT
+Cả ba màu vàng, than đen và tím đều thể hiện tốt.
+Cột 2 (vẽ xám từ đầu) không có dấu hiệu lem màu đáng kể.
+Không thấy nhuộm nhầm mắt, tai, da hoặc băng dán.
+Độ đồng nhất về phong cách giữa hai phương pháp rất tốt.
+Lưu ý: đây là đánh giá bằng mắt trên ảnh kết quả, chưa phải kiểm tra sai lệch RGB từng pixel của mặt nạ.
+2. Vẽ xám từ đầu so với vẽ màu rồi chuyển xám
+Tiêu chí
+Vẽ màu rồi sửa xám
+Vẽ xám từ đầu
+Hình khối tóc
+9.3
+9.5
+Chiều sâu
+9.3
+9.5
+Độ bóng
+9.4
+9.5
+Tương phản sáng tối
+9.3
+9.5
+Chất lượng sau nhuộm
+9.4
+9.5
+Đồng nhất phong cách
+9.5
+9.4
+Tổng thể
+9.4
+9.5
+Bản vẽ xám từ đầu đẹp ngang, thậm chí nhỉnh hơn nhẹ bản chuyển từ màu.
+Không bị phẳng.
+Các lọn tóc có khối, độ cong và độ dày rõ ràng.
+Vùng tối ở chân tóc và gáy đủ sâu.
+Vệt phản chiếu trắng sắc nét.
+Khi nhuộm vàng, nhìn giống tóc vàng được vẽ trực tiếp chứ không có cảm giác tóc bạc phủ màu vàng.
+Điểm cần kiểm soát duy nhất là hình dáng và độ phồng của tóc giữa các hướng khi AI vẽ mới.
+3. Kết luận sản xuất
+Nên chính thức lấy phương pháp VẼ XÁM TỪ ĐẦU làm quy tắc sản xuất tóc cho game Asteria.
+Quy chuẩn cho các kiểu tóc tiếp theo:
+Vẽ trực tiếp bằng xám trung tính, không qua bản màu.
+Không thiết kế theo chất liệu tóc bạc mà thiết kế như tóc bình thường ở chế độ grayscale.
+Viền đen xám đậm, vùng tối sâu, vùng trung gian rõ, phản chiếu trắng.
+Không sử dụng sắc ấm hoặc lạnh trong tóc nguồn.
+Lông mày, tóc mai và tóc gáy cùng quy chuẩn.
+Giữ nhất quán hình khối tóc giữa 8 hướng.
+Các asset đã hoàn thành bằng phương pháp cũ không cần làm lại. Chất lượng hiện tại đã đủ tốt để đưa vào sản xuất chính thức.
+Chấm tổng hệ thống tóc và shader hiện tại: 9.4/10 — ĐẠT PRODUCTION.

@@ -1,0 +1,30 @@
+ChatGPT (Tan Pham, chat "Sửa ảnh nhân vật nữ", 01/12/2026) tìm web sprite người chơi Trickster Online PC và ước lượng TỈ LỆ (chỉ tỉ lệ; không
+chép nhân vật / trang phục / mặt / art). Nguồn ChatGPT nêu: TricksterU "Sprite Preview" trang 2-3 (Rabbit, Buffalo, Sheep, Dragon, Fox, Lion,
+Cat, Raccoon, Bear, cột Original), The Spriters Resource - Trickster Online, tài nguyên màn tạo nhân vật. Số là ước lượng hình học, không
+phải số chính thức.
+
+H = đỉnh sọ -> đế giày, không tính tóc phồng / phụ kiện.
+  chiều cao theo đầu        2,3-2,6 đầu      chuẩn 2,45 đầu
+  chiều cao đầu             38-43 % H        41 % H
+  bề ngang sọ               43-49 % H        46 % H  (ngang sọ / cao đầu 105-120 %, chuẩn 112 %: đầu ngang hơn cao)
+  một mắt rộng              18-23 % ngang đầu, 21 %;  mắt cao 16-22 % cao đầu, 20 %
+  dòng mắt                  70-80 % cao đầu tính từ đỉnh sọ, 75 % (mắt thấp, trán cao, cằm ngắn)
+  khoảng giữa 2 mắt         12-19 % ngang đầu, 16 %
+  thân cằm -> đáy quần      29-34 % H        32 % H
+  chân đáy quần -> đế       25-32 % H        27 % H
+  vai rộng                  28-34 % H        30 % H
+  tay dài                   25-31 % H        29 %
+  nắm tay rộng              9-12 % H         10 %
+  giày cao                  10-15 % H        13 %;  mỗi giày rộng 18-22 % H, 20 %
+  tay dày                   18-24 % ngang đầu, 21 %;  chân dày 23-30 % ngang đầu, 26 %
+  nắm tay khi thả           ngang hông - đầu đùi, ~73 % H
+Silhouette: đầu to tròn, ngang hơn cao; cổ rất ngắn; vai hẹp, thân nhỏ gọn; tay chân ngắn nhưng DÀY, nắm tay tròn rõ; giày rất to, bè
+ngang; mũm mĩm, KHÔNG chân dài kiểu anime chibi.
+
+Công thức ChatGPT đề xuất (dán vào prompt):
+"Vẽ nhân vật theo tỉ lệ cơ thể super-deformed chibi kiểu Trickster Online PC, chỉ tham khảo tỉ lệ giải phẫu, không sao chép thiết kế hay
+phong cách nét vẽ. Chiều cao 2,45 đầu. Đầu chiếm 41% chiều cao người, sọ rộng 46%, ngang sọ bằng 112% chiều cao đầu. Dòng mắt ở 75% chiều
+cao đầu, mắt to, cằm ngắn, má tròn. Vai rộng 30% chiều cao người. Thân từ cằm đến đáy quần 32%, chân từ đáy quần đến đế 27%, trong đó giày
+chunky cao 13%. Tay ngắn, dày, nắm tay rộng 10% chiều cao người, thả tới đầu đùi. Chân ngắn, dày, bàn chân to tròn. Cổ ngắn. Silhouette
+tròn, mềm, nhỏ gọn và dễ thương."
+ChatGPT khuyên khoá 41 % đầu - 32 % thân - 27 % chân cho cả nam và nữ, cả 8 hướng.

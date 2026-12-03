@@ -1,0 +1,45 @@
+GHI CHÚ THIẾT KẾ ĐÒN 1 PHÁT MECHANIC + ARCHER V6.2 (ChatGPT tự thiết kế, 02/12/2026; viết cùng lần với ghi chú walk)
+Tài khoản Tan Pham (Plus), cùng 2 chat với v62-male-walk-design-chatgpt.txt. Tóm tắt (bỏ bảng / sơ đồ tương tác).
+
+Khớp code (không đổi số gameplay):
+- Mechanic: ComboConfigs.MechanicHits đòn thường 50 + 50 + 110 = 210 ms, đạn ở 50 ms; đòn 4 (pháo) 140 + 80 + 260 = 480 ms, đạn ở 140 ms.
+  HeroController chia đều theo tiến độ (ByProgress) => 8 frame, frame bắn = f3 (chỉ số 2: 52,5-78,75 ms ở đòn 210 ms; 120-180 ms ở
+  đòn 480 ms). ChatGPT đề xuất thời lượng frame không đều để f3 bắt đầu đúng 50 ms: KHÔNG làm (code chia đều; lệch 2,5 ms).
+  Skin dùng một anim "attack" cho mọi bước combo (HeroRenderer.LayeredAnim). Đạn ra theo RangedAimRules.MechanicBoltOrigin (không đổi).
+- Archer: ComboConfigs.ArcherHits 225 + 45 + 90 = 360 ms, 45 ms / frame, tên ra ở 225 ms = f6 (chỉ số 5).
+
+=====================================================================================================================================
+MECHANIC "Quick Draw & Mechanical Recoil" — chân giữ tại chỗ (không lao / nhảy, khớp vị trí server)
+F1 Lấy đà: chân phải lùi 5-8 px ngược hướng bắn, gối gập, trọng tâm -3 px; khuỷu phải thu sát hông, pháo bắt đầu nâng; tay trái
+   trước bụng; mắt nhìn mục tiêu.
+F2 Ngắm: pháo đưa ra trước thân, miệng pháo đúng hướng nhìn, trục pháo gần song song mặt đất; tay trái sát ngực / bụng; vai phải
+   nhích trước. Tư thế ngắm hoàn chỉnh.
+F3 BẮN + bắt đầu giật (frame quan trọng nhất): pháo vẫn đúng hướng như F2; tay + pháo giật lùi 4-6 px theo trục nòng; vai phải giật
+   sau; thân lùi 2-3 px; tay trái mở ra cân bằng; chân giữ điểm chạm; KHÔNG hất nòng lên; KHÔNG vẽ lửa / khói / đạn vào sprite.
+F4 Đỉnh giật: lùi tối đa 8-12 px so với F2, nòng hất 8-12°, thân ngả sau <= 5°; tóc / áo / ba lô trễ theo lực; không nhấc chân.
+F5 Ổn định: đẩy pháo về trước, nòng về gần hướng bắn, thân về trục.
+F6 Hạ pháo: pháo chếch xuống 20-30°, tay trái về hông, chân phải thu về.
+F7 Hồi: pháo gần góc idle, thân thẳng, phụ kiện hết dao động.
+F8 = khớp idle đã duyệt (chuyển trạng thái không giật hình).
+Theo hướng (F3): xuống pháo bên trái màn hình chĩa về camera (thấy vòng miệng pháo, thân pháo rút ngắn, không che mặt); chéo
+xuống-phải tay phải gần camera; phải pháo nằm ngang, nòng dưới đường cằm; chéo lên-phải / lên thấy phần sau pháo, không vẽ miệng pháo
+về người xem; chéo lên-trái / trái / chéo xuống-trái tay phải phía xa camera, chấp nhận pháo bị thân che một phần, không đổi tay.
+Chống che mặt: trục pháo ngang ngực hoặc thấp hơn vai; đầu luôn vẽ trên pháo. Đòn cuối dùng cùng hình, mạnh hơn bằng muzzle flash /
+hạt / rung camera trong code.
+
+=====================================================================================================================================
+ARCHER "Swift Draw Shot" — đứng vững tại chỗ, thân xoay nhẹ, không dịch root
+F1 (0-45) Rút tên: tay phải lên sau vai phải nắm đuôi một mũi tên rút khỏi ống; tay trái nâng cung nhẹ; chân mở, hạ trọng tâm 3-4 px.
+F2 (45-90) Lắp tên: tên ra khỏi ống, tay phải đưa tên vòng cạnh vai xuống trước ngực, lắp vào dây; cung lên ngang ngực; tên không
+   quét qua mặt.
+F3 (90-135) Giương + ngắm: tay trái đẩy cung theo hướng nhìn gần duỗi; tay phải bắt đầu kéo; tên đúng trục bắn.
+F4 (135-180) Kéo 85-90 %: khuỷu phải lùi, bàn tay gần dưới cằm; cánh cung cong nhẹ.
+F5 (180-225) Kéo căng tối đa (key pose): tay phải giữ đuôi tên sát dưới cằm / cạnh hàm, khuỷu ra sau rõ; tên còn trên cung.
+F6 (225-270) THẢ DÂY, tên sinh ra ở đầu F6: ngón tay mở, tay phải bật lùi nhẹ, dây về thẳng, tay trái vẫn giữ hướng; KHÔNG còn tên
+   trên sprite (tên do code tạo).
+F7 (270-315) Hồi: hạ cung về hông, tay phải thu, đuôi khăn còn dao động.
+F8 (315-360) = idle cùng hướng.
+Quy tắc cung: dây luôn nối 2 đầu cánh, chỉ điểm giữa dây theo tay phải; cánh cung cong nhẹ F4-F5 nhưng không đổi chiều dài; tay trái
+luôn ở cán; F6-F8 không còn tên lắp; không vẽ vệt sáng / motion blur. Cung dựng gần thẳng đứng, TRỤC MŨI TÊN theo vector bắn; hướng
+lên / xuống vẽ tên thu ngắn phối cảnh. Hướng xuống: tay cung ngang ngực trên (thấp hơn cằm), cung nghiêng nhẹ về phía tay trái để
+không đè mặt, ưu tiên thấy mặt; hướng lên chấp nhận đầu che một phần cung / tay. Không giật lùi toàn thân; lực thả ở tay phải, dây, vai.

@@ -1,0 +1,3031 @@
+ChatGPT said:
+V6.2 FINAL — Compact Slim Chibi Production Standard
+
+Dựa trên hai ảnh mới nhất và các số đo thực tế trong ô game 406 × 510 px, tôi đề xuất chốt V6.2 theo tỷ lệ của bốn nhân vật đã duyệt, không lấy tỷ lệ Dark_Lord làm chuẩn bắt buộc nữa.
+
+Ảnh Dark_Lord chỉ đóng vai trò tham khảo. Bốn nhân vật hiện tại đã có sự đồng nhất khá tốt về khuôn mặt, kích thước đầu, biểu cảm và phong cách khi xuất hiện trong game. Không nên phá vỡ kết quả này để chạy theo tỷ lệ của một game khác.
+
+V6.2 sẽ là chuẩn hình học sản xuất, áp dụng cho Warrior, Wizard, Assassin, Cleric, Archer, Mechanic và các class bổ sung sau này.
+
+1. Chốt các thông số nền tảng
+Chiều dài thân chuẩn B
+240 px
+Cằm → đế giày
+Chiều cao khối đầu chính
+60% B
+144 px
+Tỷ lệ số đầu cao
+2,67 đầu
+Không tính tóc nhô cao
+Chiều cao nhân vật chuẩn H
+384 px
+Đỉnh khối tóc chính → đế
+Bề ngang mặt
+46% B
+110,4 px
+Chiều cao tròng mắt
+10% B
+24 px
+
+Đây là những thông số quan trọng nhất cần khóa cứng. Nam và nữ sử dụng chung kích thước đầu, mặt, mắt, chiều dài thân và chiều dài các chi.
+
+Chỉ phân biệt giới tính bằng bề ngang vai, eo, đường nét khuôn mặt, kiểu tóc và thiết kế trang phục.
+
+Quy ước đo
+
+B: khoảng cách từ cằm đến đế giày.
+
+H: khoảng cách từ đỉnh khối tóc chính đến đế giày.
+
+W: bề ngang sọ, không tính tóc phồng, tai và phụ kiện.
+
+F: bề ngang da mặt tại đường ngang qua tâm mắt.
+
+Mọi dung sai trong bảng dưới đây đều tính theo B, không phải theo kích thước riêng của bộ phận.
+
+Đỉnh khối tóc chính không tính đuôi ngựa, búi tóc, chỏm tóc dựng, nơ, hoa hoặc phụ kiện.
+
+2. Đối chiếu số đo hiện tại trước khi chốt
+
+Thông số (% B)
+
+	
+
+Warrior
+
+	
+
+Wizard
+
+	
+
+Assassin
+
+	
+
+Cleric
+
+	
+
+V6.2 chốt
+
+
+
+
+Chiều dài B (px)
+
+	
+
+236
+
+	
+
+242
+
+	
+
+239
+
+	
+
+244
+
+	
+
+240
+
+
+
+
+Chiều cao đầu
+
+	
+
+59,3%
+
+	
+
+61,2%
+
+	
+
+61,1%
+
+	
+
+59,8%
+
+	
+
+60%
+
+
+
+
+Mặt rộng ngang mắt
+
+	
+
+46,2%
+
+	
+
+45,0%
+
+	
+
+43,5%
+
+	
+
+48,4%
+
+	
+
+46%
+
+
+
+
+Khoảng hai tâm mắt
+
+	
+
+21,6%
+
+	
+
+18,6%
+
+	
+
+22,2%
+
+	
+
+20,5%
+
+	
+
+21%
+
+
+
+
+Mắt → cằm
+
+	
+
+11,9%
+
+	
+
+11,2%
+
+	
+
+13,8%
+
+	
+
+11,5%
+
+	
+
+12%
+
+
+
+
+Cằm → đỉnh vai áo
+
+	
+
+5,9%
+
+	
+
+9,5%
+
+	
+
+14,2%
+
+	
+
+7,8%
+
+	
+
+9%
+
+
+
+
+Cằm → đáy quần/gấu
+
+	
+
+57,2%
+
+	
+
+53,7%
+
+	
+
+44,8%
+
+	
+
+51,6%
+
+	
+
+Tách theo loại mốc
+
+
+
+
+Chiều cao giày/bốt
+
+	
+
+24,2%
+
+	
+
+32,6%
+
+	
+
+29,7%
+
+	
+
+24,2%
+
+	
+
+Tách theo loại giày
+
+Các tỷ lệ này được tính trực tiếp từ số đo bạn cung cấp.
+
+Nhìn vào bảng, chiều cao đầu của cả bốn nhân vật chỉ dao động từ 59,3–61,2% B. Đây là mức đồng nhất rất tốt.
+
+Không cần tiếp tục scale toàn bộ đầu của bất kỳ nhân vật nào.
+
+Có hai điểm cần phân biệt trước khi xây dựng chuẩn sản xuất:
+
+Đỉnh vai áo không nhất thiết là đỉnh vai giải phẫu.
+
+Gấu váy, đáy quần short, đáy quần dài và mép bốt không phải các mốc giải phẫu tương đương.
+
+Nếu dùng chung những mốc trang phục này để ép tỷ lệ, các class sẽ bị sai cơ thể mặc dù nhìn qua lưới có vẻ đồng nhất.
+
+3. Bảng V6.2 — Các mốc chiều dọc
+
+Để thuận tiện cho lập trình và dựng khuôn sprite, tôi lấy cằm làm tọa độ Y = 0, chiều dương hướng xuống dưới.
+
+Với ô game 406 × 510 px, nếu đế giày nằm tại Y = 497 thì cằm chuẩn sẽ nằm tại Y = 257.
+
+3.1. Tọa độ các mốc chính
+
+Mốc
+
+	
+
+Vị trí theo B
+
+	
+
+Dung sai
+
+	
+
+B = 240 px
+
+	
+
+Y trong ô game
+
+
+
+
+Đỉnh sọ giải phẫu*
+
+	
+
+−55%
+
+	
+
+±3%
+
+	
+
+−132
+
+	
+
+125
+
+
+
+
+Đỉnh khối tóc chính
+
+	
+
+−60%
+
+	
+
+±2%
+
+	
+
+−144
+
+	
+
+113
+
+
+
+
+Tâm mắt
+
+	
+
+−12%
+
+	
+
+±1%
+
+	
+
+−28,8
+
+	
+
+228
+
+
+
+
+Cằm
+
+	
+
+0%
+
+	
+
+Cố định
+
+	
+
+0
+
+	
+
+257
+
+
+
+
+Gốc cổ*
+
+	
+
+4%
+
+	
+
+±1,5%
+
+	
+
+9,6
+
+	
+
+267
+
+
+
+
+Đỉnh vai chuẩn
+
+	
+
+9%
+
+	
+
+±2%
+
+	
+
+21,6
+
+	
+
+279
+
+
+
+
+Eo giải phẫu*
+
+	
+
+30%
+
+	
+
+±3%
+
+	
+
+72
+
+	
+
+329
+
+
+
+
+Đáy quần giải phẫu*
+
+	
+
+52%
+
+	
+
+±3%
+
+	
+
+124,8
+
+	
+
+382
+
+
+
+
+Tâm gối*
+
+	
+
+72%
+
+	
+
+±3%
+
+	
+
+172,8
+
+	
+
+430
+
+
+
+
+Mép giày tiêu chuẩn
+
+	
+
+75%
+
+	
+
+±2%
+
+	
+
+180
+
+	
+
+437
+
+
+
+
+Tâm cổ chân*
+
+	
+
+88%
+
+	
+
+±2%
+
+	
+
+211,2
+
+	
+
+468
+
+
+
+
+Đế giày
+
+	
+
+100%
+
+	
+
+Cố định
+
+	
+
+240
+
+	
+
+497
+
+\* Các mốc giải phẫu bị tóc hoặc trang phục che khuất là giá trị quy hoạch sản xuất tôi đề xuất, chưa phải số đo đã được xác minh trên layer cơ thể trần.
+
+3.2. Chiều dài từng vùng
+
+Vùng đo
+
+	
+
+Mục tiêu
+
+	
+
+Dung sai
+
+	
+
+B = 240 px
+
+
+
+
+Đỉnh sọ → cằm
+
+	
+
+55% B
+
+	
+
+±3%
+
+	
+
+132 px
+
+
+
+
+Đỉnh tóc chính → cằm
+
+	
+
+60% B
+
+	
+
+±2%
+
+	
+
+144 px
+
+
+
+
+Tâm mắt → cằm
+
+	
+
+12% B
+
+	
+
+±1%
+
+	
+
+28,8 px
+
+
+
+
+Chiều cao tròng mắt
+
+	
+
+10% B
+
+	
+
+±1%
+
+	
+
+24 px
+
+
+
+
+Cổ lộ ra
+
+	
+
+3% B
+
+	
+
+±2%
+
+	
+
+7,2 px
+
+
+
+
+Cằm → vai
+
+	
+
+9% B
+
+	
+
+±2%
+
+	
+
+21,6 px
+
+
+
+
+Cằm → eo
+
+	
+
+30% B
+
+	
+
+±3%
+
+	
+
+72 px
+
+
+
+
+Cằm → đáy quần giải phẫu
+
+	
+
+52% B
+
+	
+
+±3%
+
+	
+
+124,8 px
+
+
+
+
+Đáy quần → gối
+
+	
+
+20% B
+
+	
+
+±3%
+
+	
+
+48 px
+
+
+
+
+Gối → đế
+
+	
+
+28% B
+
+	
+
+±3%
+
+	
+
+67,2 px
+
+
+
+
+Đáy quần → đế
+
+	
+
+48% B
+
+	
+
+±3%
+
+	
+
+115,2 px
+
+
+
+
+Chiều cao giày tiêu chuẩn
+
+	
+
+25% B
+
+	
+
+±2%
+
+	
+
+60 px
+
+3.3. Mốc trang phục được phép thay đổi theo class
+
+Đây là ngoại lệ về trang phục, không phải ngoại lệ về cơ thể.
+
+Loại trang phục
+
+	
+
+Mục tiêu theo B
+
+	
+
+Dung sai
+
+	
+
+B = 240 px
+
+
+
+
+Đáy quần dài rộng kiểu Warrior
+
+	
+
+57%
+
+	
+
+±3%
+
+	
+
+137 px
+
+
+
+
+Gấu váy kiểu Wizard
+
+	
+
+54%
+
+	
+
+±3%
+
+	
+
+130 px
+
+
+
+
+Gấu quần short kiểu Assassin
+
+	
+
+45%
+
+	
+
+±3%
+
+	
+
+108 px
+
+
+
+
+Gấu váy kiểu Cleric
+
+	
+
+52%
+
+	
+
+±3%
+
+	
+
+125 px
+
+
+
+
+Giày Warrior
+
+	
+
+24%
+
+	
+
+±2%
+
+	
+
+58 px
+
+
+
+
+Bốt lông Wizard
+
+	
+
+33%
+
+	
+
+±2%
+
+	
+
+79 px
+
+
+
+
+Bốt Assassin
+
+	
+
+30%
+
+	
+
+±2%
+
+	
+
+72 px
+
+
+
+
+Giày Cleric
+
+	
+
+25%
+
+	
+
+±2%
+
+	
+
+60 px
+
+Các tỷ lệ trang phục này gần như giữ nguyên những gì đã duyệt.
+
+Đặc biệt, không cần giảm chiều cao bốt Wizard từ 33% xuống 25% B. Bốt cao là thiết kế trang phục, không có nghĩa là chân Wizard dài hoặc ngắn hơn Warrior.
+
+4. Bảng V6.2 — Các mốc chiều ngang
+
+Đây là bảng chuẩn cho hướng chính diện (down/d0), tư thế idle.
+
+4.1. Đầu và khuôn mặt — dùng chung nam nữ
+
+Thông số
+
+	
+
+Mục tiêu
+
+	
+
+Dung sai
+
+	
+
+B = 240 px
+
+
+
+
+Bề ngang sọ giải phẫu*
+
+	
+
+60% B
+
+	
+
+±3%
+
+	
+
+144 px
+
+
+
+
+Bề ngang tóc ôm sọ*
+
+	
+
+68% B
+
+	
+
+±5%
+
+	
+
+163,2 px
+
+
+
+
+Bề ngang mặt tại tâm mắt
+
+	
+
+46% B
+
+	
+
+±3%
+
+	
+
+110,4 px
+
+
+
+
+Khoảng cách hai tâm mắt
+
+	
+
+21% B
+
+	
+
+±2,5%
+
+	
+
+50,4 px
+
+
+
+
+Bề ngang một mắt, gồm mí*
+
+	
+
+15% B
+
+	
+
+±2%
+
+	
+
+36 px
+
+
+
+
+Bề ngang tròng mắt*
+
+	
+
+8% B
+
+	
+
+±1%
+
+	
+
+19,2 px
+
+
+
+
+Chiều cao tròng mắt
+
+	
+
+10% B
+
+	
+
+±1%
+
+	
+
+24 px
+
+
+
+
+Bề ngang cổ*
+
+	
+
+12% B
+
+	
+
+±2%
+
+	
+
+28,8 px
+
+Bề ngang tóc tổng thể không bị giới hạn bởi bảng này. Warrior được phép có tóc xòe rộng, Assassin được phép có đuôi ngựa lớn, Wizard và Cleric được phép có tóc dài rủ hai bên.
+
+Điều cần giữ đồng nhất là khối sọ bên dưới tóc và khuôn mặt.
+
+4.2. Vai và eo — phân biệt nam nữ
+
+Thông số
+
+	
+
+Nam
+
+	
+
+Nữ
+
+	
+
+Dung sai
+
+	
+
+Nam/Nữ (px)
+
+
+
+
+Vai giải phẫu*
+
+	
+
+44% B
+
+	
+
+40% B
+
+	
+
+±3%
+
+	
+
+106 / 96
+
+
+
+
+Vai gồm tay áo cơ bản*
+
+	
+
+58% B
+
+	
+
+54% B
+
+	
+
+±4%
+
+	
+
+139 / 130
+
+
+
+
+Eo cơ bản
+
+	
+
+32% B
+
+	
+
+29% B
+
+	
+
+±2%
+
+	
+
+77 / 70
+
+Như vậy:
+
+Vai nữ hẹp hơn vai nam khoảng 9%.
+
+Eo nữ hẹp hơn eo nam khoảng 9%.
+
+Đầu, mắt, mặt và độ dài các chi không phân biệt giới tính.
+
+Các áo khoác, giáp vai, tay áo phồng được phép vượt quá bề ngang vai cơ bản. Không tính tóc dài vào bề ngang vai.
+
+4.3. Tay, chân, bàn tay và bàn chân
+
+Dùng chung cho cả sáu class.
+
+Thông số
+
+	
+
+Mục tiêu
+
+	
+
+Dung sai
+
+	
+
+B = 240 px
+
+
+
+
+Bề ngang bắp tay*
+
+	
+
+12% B
+
+	
+
+±2%
+
+	
+
+28,8 px
+
+
+
+
+Bề ngang cẳng tay*
+
+	
+
+11% B
+
+	
+
+±2%
+
+	
+
+26,4 px
+
+
+
+
+Bề ngang cổ tay*
+
+	
+
+8% B
+
+	
+
+±1%
+
+	
+
+19,2 px
+
+
+
+
+Bề ngang nắm tay trần*
+
+	
+
+13% B
+
+	
+
+±2%
+
+	
+
+31,2 px
+
+
+
+
+Chiều cao nắm tay trần*
+
+	
+
+14% B
+
+	
+
+±2%
+
+	
+
+33,6 px
+
+
+
+
+Bề ngang một đùi
+
+	
+
+17% B
+
+	
+
+±2%
+
+	
+
+40,8 px
+
+
+
+
+Bề ngang bắp chân*
+
+	
+
+14% B
+
+	
+
+±2%
+
+	
+
+33,6 px
+
+
+
+
+Bề ngang cổ chân*
+
+	
+
+10% B
+
+	
+
+±1,5%
+
+	
+
+24 px
+
+
+
+
+Bề ngang một giày
+
+	
+
+24% B
+
+	
+
+±2%
+
+	
+
+57,6 px
+
+\* Các giá trị chưa có số đo trực tiếp trong dữ liệu bạn cung cấp. Tôi chọn chúng làm thông số khởi tạo cho khuôn cơ thể chung, dựa trên tỷ lệ tổng thể của bốn nhân vật. Cần kiểm tra lại khi có layer cơ thể không bị trang phục che.
+
+Không nên lấy bề ngang găng tay Warrior làm kích thước bàn tay giải phẫu, vì găng tay có lớp giáp dày.
+
+5. Sửa mâu thuẫn của chuẩn V6 cũ: 2,2 đầu hay 2,67 đầu?
+
+Chuẩn V6 cũ quy định:
+
+Đầu chiếm 45,5% H.
+
+Thân cằm → đáy quần chiếm 27,5% H.
+
+Chân chiếm 27% H.
+
+Về mặt toán học, 2,2 đầu và 45,5% H không mâu thuẫn với nhau:
+
+1
+2
+,
+2
+=
+45
+,
+45
+%
+2,2
+1
+	​
+
+=45,45%
+
+Mâu thuẫn thực sự nằm ở việc sprite đã duyệt không còn tuân theo tỷ lệ 2,2 đầu của V6 cũ.
+
+Với V6.2:
+
+𝐻
+=
+𝐵
++
+0
+,
+60
+𝐵
+=
+1
+,
+60
+𝐵
+H=B+0,60B=1,60B
+Chi
+e
+ˆ
+ˋ
+u cao đ
+a
+ˆ
+ˋ
+u
+𝐻
+=
+0
+,
+60
+𝐵
+1
+,
+60
+𝐵
+=
+37
+,
+5
+%
+H
+Chi
+e
+ˆ
+ˋ
+u cao đ
+a
+ˆ
+ˋ
+u
+	​
+
+=
+1,60B
+0,60B
+	​
+
+=37,5%
+S
+o
+ˆ
+ˊ
+ đ
+a
+ˆ
+ˋ
+u cao
+=
+1
+,
+60
+0
+,
+60
+=
+2
+,
+67
+S
+o
+ˆ
+ˊ
+ đ
+a
+ˆ
+ˋ
+u cao=
+0,60
+1,60
+	​
+
+=2,67
+So sánh tỷ lệ đầu và phần cơ thể còn lại
+
+V6 cũ — 2,2 đầu
+
+45.5%
+
+54.5%
+
+Dark_Lord — khoảng 2,5 đầu
+
+39.5%
+
+60.5%
+
+V6.2 FINAL — 2,67 đầu
+
+37.5%
+
+62.5%
+
+Đầu
+Cằm → đế
+
+Thông số
+
+	
+
+V6 cũ
+
+	
+
+V6.2 FINAL
+
+
+
+
+Số đầu cao, gồm tóc chính
+
+	
+
+2,2
+
+	
+
+2,67
+
+
+
+
+Chiều cao đầu / H
+
+	
+
+45,5%
+
+	
+
+37,5%
+
+
+
+
+Cằm → đế / H
+
+	
+
+54,5%
+
+	
+
+62,5%
+
+
+
+
+Cằm → đáy quần giải phẫu / H
+
+	
+
+27,5%
+
+	
+
+32,5%
+
+
+
+
+Đáy quần → đế / H
+
+	
+
+27%
+
+	
+
+30%
+
+
+
+
+Giày tiêu chuẩn / H
+
+	
+
+10%
+
+	
+
+15,6%
+
+
+
+
+Bề ngang sọ / H
+
+	
+
+42%
+
+	
+
+37,5% (ước tính)
+
+Nếu giữ B = 240 px mà quay lại chuẩn 2,2 đầu, chiều cao đầu phải là 200 px thay vì 144 px, tức là phải phóng đầu thêm gần 39%.
+
+Điều đó sẽ phá vỡ tỷ lệ hiện tại của cả bốn nhân vật.
+
+Từ nay cần bỏ thông số 2,2 đầu và 45,5% H khỏi tất cả prompt sản xuất sprite. Thay bằng 2,67 đầu và 37,5% H, ưu tiên sử dụng 60% B để tránh nhầm lẫn.
+
+6. Chuẩn tỷ lệ theo 8 hướng nhìn
+
+Đây là phần rất quan trọng đối với hệ thống sprite nhiều hướng và tách layer đầu, tóc, thân, vũ khí của bạn.
+
+6.1. Các mốc dọc phải giữ nguyên
+
+Với tư thế idle và cùng góc nhìn camera, khi nhân vật xoay hướng trên mặt đất, không được tự ý thay đổi chiều cao cơ thể.
+
+Mốc
+
+	
+
+Chính diện
+
+	
+
+Chéo 45°
+
+	
+
+Nghiêng 90°
+
+	
+
+Quay lưng
+
+
+
+
+Đỉnh khối tóc chính
+
+	
+
+−144 px
+
+	
+
+−144 px
+
+	
+
+−144 px
+
+	
+
+−144 px
+
+
+
+
+Tâm mắt
+
+	
+
+−29 px
+
+	
+
+−29 px
+
+	
+
+−29 px
+
+	
+
+Khuất
+
+
+
+
+Cằm
+
+	
+
+0 px
+
+	
+
+0 px
+
+	
+
+0 px
+
+	
+
+Mốc ảo
+
+
+
+
+Vai
+
+	
+
+22 px
+
+	
+
+22 px
+
+	
+
+22 px
+
+	
+
+22 px
+
+
+
+
+Eo
+
+	
+
+72 px
+
+	
+
+72 px
+
+	
+
+72 px
+
+	
+
+72 px
+
+
+
+
+Đáy quần giải phẫu
+
+	
+
+125 px
+
+	
+
+125 px
+
+	
+
+125 px
+
+	
+
+125 px
+
+
+
+
+Gối
+
+	
+
+173 px
+
+	
+
+173 px
+
+	
+
+173 px
+
+	
+
+173 px
+
+
+
+
+Đế
+
+	
+
+240 px
+
+	
+
+240 px
+
+	
+
+240 px
+
+	
+
+240 px
+
+Đây là tọa độ tương đối so với cằm.
+
+Cho phép sai lệch thị giác khoảng 2–4 px do phối cảnh, đường cong khuôn mặt, độ nghiêng của đường vai hoặc tư thế đặt chân. Tuy nhiên, không được làm cả thân ngắn đi hay dài ra chỉ vì nhân vật quay sang hướng khác.
+
+Mép giày và gấu trang phục phải giữ đúng chiều cao riêng của từng class đã quy định ở bảng 3.3.
+
+6.2. Các mốc ngang thay đổi theo phối cảnh
+
+Thông số
+
+	
+
+Down 0°
+
+	
+
+Down-left/right 45°
+
+	
+
+Left/right 90°
+
+
+
+
+Bề ngang sọ nhìn thấy
+
+	
+
+100%
+
+	
+
+90–100%
+
+	
+
+85–95%
+
+
+
+
+Bề ngang vùng mặt nhìn thấy
+
+	
+
+100%
+
+	
+
+75–85%
+
+	
+
+45–60%
+
+
+
+
+Khoảng hai tâm mắt
+
+	
+
+100%
+
+	
+
+65–80%
+
+	
+
+Chỉ thấy một mắt
+
+
+
+
+Bề ngang vai chiếu lên ảnh
+
+	
+
+100%
+
+	
+
+80–90%
+
+	
+
+55–70%
+
+
+
+
+Bề ngang eo chiếu lên ảnh
+
+	
+
+100%
+
+	
+
+85–95%
+
+	
+
+65–80%
+
+
+
+
+Chiều cao tròng mắt
+
+	
+
+100%
+
+	
+
+95–100%
+
+	
+
+90–100%
+
+
+
+
+Bề ngang mắt gần camera
+
+	
+
+100%
+
+	
+
+90–100%
+
+	
+
+70–90%
+
+
+
+
+Bề ngang mắt xa camera
+
+	
+
+100%
+
+	
+
+65–85%
+
+	
+
+Khuất
+
+
+
+
+Chiều cao cơ thể
+
+	
+
+100%
+
+	
+
+100%
+
+	
+
+100%
+
+Các hệ số phối cảnh trên là mục tiêu dựng hình đề xuất, không phải kết quả đo chính xác từ đủ tám hướng. Chúng không nên được áp dụng bằng cách scale ngang toàn bộ layer.
+
+Quy đổi mục tiêu hướng nghiêng với B = 240
+
+Thông số
+
+	
+
+Chính diện
+
+	
+
+Chéo 45°
+
+	
+
+Nghiêng 90°
+
+
+
+
+Sọ
+
+	
+
+144 px
+
+	
+
+130–144 px
+
+	
+
+122–137 px
+
+
+
+
+Mặt nhìn thấy
+
+	
+
+110 px
+
+	
+
+83–94 px
+
+	
+
+50–66 px
+
+
+
+
+Khoảng hai tâm mắt
+
+	
+
+50 px
+
+	
+
+33–40 px
+
+	
+
+—
+
+
+
+
+Vai nam giải phẫu
+
+	
+
+106 px
+
+	
+
+85–95 px
+
+	
+
+58–74 px
+
+
+
+
+Vai nữ giải phẫu
+
+	
+
+96 px
+
+	
+
+77–86 px
+
+	
+
+53–67 px
+
+
+
+
+Tròng mắt cao
+
+	
+
+24 px
+
+	
+
+23–24 px
+
+	
+
+22–24 px
+
+
+
+
+Tâm mắt → cằm
+
+	
+
+29 px
+
+	
+
+29 px
+
+	
+
+29 px
+
+6.3. Quy tắc cho các hướng phía sau
+
+Hướng
+
+	
+
+Quy tắc
+
+
+
+
+Down
+
+	
+
+Chuẩn chính diện gốc
+
+
+
+
+Down-right
+
+	
+
+Phối cảnh 45°, thấy mặt
+
+
+
+
+Right
+
+	
+
+Nghiêng 90°, thấy một mắt
+
+
+
+
+Up-right
+
+	
+
+Phối cảnh 45° từ sau lưng
+
+
+
+
+Up
+
+	
+
+Chính diện lưng, không thấy mắt
+
+
+
+
+Up-left
+
+	
+
+Phối cảnh 45° từ sau lưng
+
+
+
+
+Left
+
+	
+
+Nghiêng 90°, thấy một mắt
+
+
+
+
+Down-left
+
+	
+
+Phối cảnh 45°, thấy mặt
+
+Các hướng đối diện phải có tỷ lệ hình học tương ứng, nhưng không được lật ảnh một cách máy móc nếu nhân vật có trang phục, vũ khí hoặc phụ kiện bất đối xứng.
+
+7. V6.2 khác Dark_Lord ở những điểm nào?
+
+Thông số
+
+	
+
+Dark_Lord
+
+	
+
+V6.2 FINAL
+
+	
+
+Quyết định
+
+
+
+
+Chiều cao đầu
+
+	
+
+65–67% B
+
+	
+
+60% B
+
+	
+
+Giữ nhân vật đã duyệt
+
+
+
+
+Mặt rộng
+
+	
+
+34–36% B
+
+	
+
+46% B
+
+	
+
+Giữ mặt hiện tại
+
+
+
+
+Mắt → cằm
+
+	
+
+15–17% B
+
+	
+
+12% B
+
+	
+
+Giữ vị trí mắt hiện tại
+
+
+
+
+Tròng mắt cao
+
+	
+
+6,5–8,6% B
+
+	
+
+10% B
+
+	
+
+Giữ mắt hiện tại
+
+
+
+
+Cổ lộ ra
+
+	
+
+0–2% B
+
+	
+
+3% B
+
+	
+
+Giữ cổ ngắn hiện tại
+
+
+
+
+Giày
+
+	
+
+13–15% B nhìn thấy
+
+	
+
+24–33% B
+
+	
+
+Giữ thiết kế từng class
+
+Lần này tôi chủ động thay thế đề xuất V6.2 trước đó là đầu 65% B, mặt 34% B và mắt → cằm 15% B.
+
+Ngoài việc bạn ưu tiên giữ nhân vật đã duyệt, còn có sự khác biệt về cách xác định bề ngang mặt giữa các lần đo. Vì vậy, không nên dùng số đo 34% B trước đó để thu nhỏ mặt hiện tại từ 46% xuống 34%.
+
+Ảnh Dark_Lord cũng mặc áo choàng che phần lớn chân và giày. Chiều cao giày nhìn thấy không thể so sánh trực tiếp với toàn bộ bốt của Wizard hoặc Assassin.
+
+Do bạn chưa chỉ định bộ phận cụ thể nào cần dịch về Dark_Lord, tôi không đưa bất kỳ thay đổi bắt buộc nào theo ảnh tham khảo đó vào V6.2 FINAL.
+
+8. Bốn nhân vật đã duyệt có cần chỉnh lại không?
+
+Thông số
+
+	
+
+Warrior
+
+	
+
+Wizard
+
+	
+
+Assassin
+
+	
+
+Cleric
+
+
+
+
+Cỡ đầu
+
+	
+
+Đạt
+
+	
+
+Đạt
+
+	
+
+Đạt
+
+	
+
+Đạt
+
+
+
+
+Bề ngang mặt
+
+	
+
+Đạt
+
+	
+
+Đạt
+
+	
+
+Đạt
+
+	
+
+Đạt
+
+
+
+
+Cỡ mắt
+
+	
+
+Kiểm tra nhẹ
+
+	
+
+Đạt theo ước lượng
+
+	
+
+Kiểm tra nhẹ
+
+	
+
+Đạt theo ước lượng
+
+
+
+
+Khoảng hai tâm mắt
+
+	
+
+Đạt
+
+	
+
+Đạt
+
+	
+
+Đạt
+
+	
+
+Đạt
+
+
+
+
+Vị trí mắt
+
+	
+
+Đạt
+
+	
+
+Đạt
+
+	
+
+Hơi cao
+
+	
+
+Đạt
+
+
+
+
+Đỉnh vai áo
+
+	
+
+Hơi cao
+
+	
+
+Đạt
+
+	
+
+Hơi thấp
+
+	
+
+Đạt
+
+
+
+
+Giày/bốt
+
+	
+
+Đạt
+
+	
+
+Đạt
+
+	
+
+Đạt
+
+	
+
+Đạt
+
+
+
+
+Tổng thể
+
+	
+
+Giữ nguyên
+
+	
+
+Giữ nguyên
+
+	
+
+Giữ nguyên
+
+	
+
+Giữ nguyên
+
+Assassin có tâm mắt → cằm bằng 13,8% B ở hướng xuống, hơi vượt dung sai mục tiêu. Tuy nhiên, ở hướng nghiêng bạn đo được khoảng 27–28 px, tương đối đồng nhất với các nhân vật còn lại.
+
+Tôi không khuyến nghị sửa lại Assassin chỉ vì sai lệch nhỏ này. Hình ảnh thực tế trong game đã được duyệt và còn có sự khác biệt về hình dáng mắt, biểu cảm.
+
+Có cần chuẩn hóa B bằng code không?
+
+Nếu muốn tất cả chính xác B = 240 px, hệ số scale đồng nhất toàn bộ nhân vật sẽ là:
+
+Nhân vật
+
+	
+
+B hiện tại
+
+	
+
+Scale về B = 240
+
+
+
+
+Warrior
+
+	
+
+236 px
+
+	
+
+×1,017
+
+
+
+
+Wizard
+
+	
+
+242 px
+
+	
+
+×0,992
+
+
+
+
+Assassin
+
+	
+
+239 px
+
+	
+
+×1,004
+
+
+
+
+Cleric
+
+	
+
+244 px
+
+	
+
+×0,984
+
+Các hệ số đều rất nhỏ, dưới 2%. Bạn có thể giữ nguyên asset hiện tại nếu không cần đồng nhất tuyệt đối.
+
+Đối với asset sản xuất mới, nên sử dụng B = 240 px ngay từ đầu. Nếu chuẩn hóa bằng code, phải scale đồng nhất các layer thân, đầu, tóc, phụ kiện và điểm neo liên quan; không scale riêng đầu.
+
+9. Checklist kiểm tra sprite V6.2 trước khi duyệt
+
+Kiểm tra chất lượng sprite
+
+0/12 đạt
+
+Khung và điểm neo
+
+Ô 406 × 510 px, đế Y497, cằm Y257.
+
+Chiều dài thân
+
+B = 240 px, dung sai ±2%.
+
+Chiều cao đầu
+
+144 ± 5 px, không tính tóc nhô.
+
+Bề ngang mặt
+
+110 ± 7 px ở hướng xuống.
+
+Vị trí mắt
+
+Tâm mắt cách cằm 29 ± 2,4 px.
+
+Cỡ mắt
+
+Tròng mắt cao 24 ± 2,4 px.
+
+Khoảng hai mắt
+
+50 ± 6 px ở hướng xuống.
+
+Vai và eo
+
+Đúng chuẩn nam/nữ, phân biệt cơ thể với trang phục.
+
+Tay chân
+
+Độ dày và chiều dài đúng khuôn cơ thể chung.
+
+Giày và trang phục
+
+Đúng mốc riêng của class.
+
+Đồng nhất 8 hướng
+
+Không thay đổi tỷ lệ dọc khi xoay hướng idle.
+
+Layer và phụ kiện
+
+Đầu, tóc, thân, vũ khí cùng tỷ lệ và điểm neo; đúng tay giải phẫu.
+Đặt lại kiểm tra
+10. Bảng thông số rút gọn dùng lâu dài
+
+Đây là bảng quan trọng nhất để sử dụng làm chuẩn khi sản xuất nhân vật, kiểu tóc, khuôn mặt và trang phục mới.
+
+Thông số
+
+	
+
+V6.2 FINAL
+
+	
+
+Pixel chuẩn
+
+
+
+
+Khung sprite
+
+	
+
+406 × 510
+
+	
+
+—
+
+
+
+
+B — Cằm → đế
+
+	
+
+100% B
+
+	
+
+240
+
+
+
+
+H — Chiều cao chuẩn
+
+	
+
+160% B
+
+	
+
+384
+
+
+
+
+Số đầu cao
+
+	
+
+2,67 đầu
+
+	
+
+—
+
+
+
+
+Chiều cao đầu
+
+	
+
+60% B
+
+	
+
+144
+
+
+
+
+Bề ngang sọ
+
+	
+
+60% B
+
+	
+
+144
+
+
+
+
+Bề ngang mặt
+
+	
+
+46% B
+
+	
+
+110
+
+
+
+
+Khoảng hai tâm mắt
+
+	
+
+21% B
+
+	
+
+50
+
+
+
+
+Mắt → cằm
+
+	
+
+12% B
+
+	
+
+29
+
+
+
+
+Tròng mắt cao
+
+	
+
+10% B
+
+	
+
+24
+
+
+
+
+Cổ lộ ra
+
+	
+
+3% B
+
+	
+
+7
+
+
+
+
+Cằm → vai
+
+	
+
+9% B
+
+	
+
+22
+
+
+
+
+Cằm → eo
+
+	
+
+30% B
+
+	
+
+72
+
+
+
+
+Cằm → đáy quần giải phẫu
+
+	
+
+52% B
+
+	
+
+125
+
+
+
+
+Cằm → gối
+
+	
+
+72% B
+
+	
+
+173
+
+
+
+
+Đáy quần → đế
+
+	
+
+48% B
+
+	
+
+115
+
+
+
+
+Vai nam/nữ giải phẫu
+
+	
+
+44% / 40% B
+
+	
+
+106 / 96
+
+
+
+
+Eo nam/nữ
+
+	
+
+32% / 29% B
+
+	
+
+77 / 70
+
+
+
+
+Bắp tay
+
+	
+
+12% B
+
+	
+
+29
+
+
+
+
+Cẳng tay
+
+	
+
+11% B
+
+	
+
+26
+
+
+
+
+Cổ tay
+
+	
+
+8% B
+
+	
+
+19
+
+
+
+
+Nắm tay rộng
+
+	
+
+13% B
+
+	
+
+31
+
+
+
+
+Đùi
+
+	
+
+17% B
+
+	
+
+41
+
+
+
+
+Bắp chân
+
+	
+
+14% B
+
+	
+
+34
+
+
+
+
+Cổ chân
+
+	
+
+10% B
+
+	
+
+24
+
+
+
+
+Giày tiêu chuẩn cao
+
+	
+
+25% B
+
+	
+
+60
+
+
+
+
+Một giày rộng
+
+	
+
+24% B
+
+	
+
+58
+
+Kết luận chốt: V6.2 Compact Slim Chibi là chuẩn 2,67 đầu cao, đầu 60% B, mặt 46% B, mắt cao 10% B, tâm mắt cách cằm 12% B, dùng chung cho nam và nữ.
+
+Bốn nhân vật đã duyệt trở thành mẫu gốc về hình học và phong cách. Những thông số giải phẫu chưa nhìn thấy trực tiếp trong ảnh được quy hoạch để dựng khuôn chung, cần xác minh khi có layer cơ thể cơ bản.
+
+Từ nay, nên dùng một chuẩn V6.2 duy nhất cho cả tám hướng, mọi class, mọi kiểu tóc, trang phục và animation. Không tiếp tục trộn thông số V6 cũ hoặc tỷ lệ Dark_Lord vào prompt sản xuất nữa.
+
+ChatGPT can make mistakes. Check important info.
+Latest response
+
+
+
+
+Instant
+Response complete

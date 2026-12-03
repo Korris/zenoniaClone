@@ -1,0 +1,23 @@
+Archer weapon sets (cung, tay TRÁI; vẽ dựng: thân cung bên trái, dây cung bên PHẢI ảnh, dây luôn nối hai đầu)
+ChatGPT tự thiết kế, bản chữ "Weapon Concept V1.1 - Silhouette First".
+Tài khoản pham tan (Plus), chat "Thiết kế vũ khí Wizard" https://chatgpt.com/c/6b0f78a7-69b8-83ec-9ba9-529710465b6e (02/12/2026).
+CHƯA CÓ concept sheet: hết lượt tạo ảnh tới 13:21 02/12.
+
+Chủ đề tổng: Primal Marksman - cung thủ nguyên tố. Đổi hình học cả cánh cung (độ cong, số nhánh, cơ khí, khoảng rỗng), không chỉ gắn lá / đá / cánh.
+Cung thần thoại vẫn phải trông bắn được tên. Nền #FF00FF (cung có xanh lá).
+
+Bộ | Tên - chủ đề                       | Silhouette                                                    | Vật liệu / màu
+01 | Forest Recurve - cung rừng cơ bản  | cung cong ngược hai đầu, thân phình hai phía tay cầm (= mặc định) | gỗ cam nâu, vàng, xanh lá
+02 | Oak Longbow - trường cung sồi      | thân mảnh cong đều chữ D, không cong ngược                    | gỗ sồi, da nâu, sắt
+03 | Horn Reflex - cung sừng thú        | hai cánh uốn mạnh hình số 3 ngược, eo giữa sâu, hai khối sừng rõ | sừng ngà, gỗ tối, đồng
+04 | Ranger Compound - cung ròng rọc    | khung góc cạnh, hai bánh ròng rọc lớn ở đầu                   | thép xám, gỗ, đồng vàng
+05 | Mantis Blade - cung bọ ngựa        | hai cánh lưỡi liềm bản rộng, mép trong sắc, cạnh liền         | giáp côn trùng, xanh rêu, vàng
+06 | Storm Splitbow - cung phân nhánh   | mỗi cánh tách hai thanh dài, hai khe rỗng lớn, khung thẳng đối xứng | bạc, hợp kim lam, sapphire
+07 | Wyvern Spine - cung xương long thú | thân cong từ các đốt xương, nhiều gai hướng ra ngoài          | xương ngà, vảy đỏ nâu, đồng
+08 | Falcon Wing - cung chim ưng        | hai cánh lông vũ dài xoè chéo, mép phân tầng                  | lông trắng kem, vàng, lam nhạt
+09 | Moon Arc - cung nguyệt thực        | thân là một lưỡi trăng khuyết lớn liền mạch, cực rộng ở giữa  | bạc ánh tím, đá thiên thạch, vàng trắng
+10 | Worldroot - cung rễ thế giới       | khung rễ đan nhiều lớp, cánh trên lớn hơn cánh dưới, nhánh vươn ra, bất đối xứng | gỗ thần thoại, vàng cổ, ngọc xanh lá
+
+ChatGPT tự soát: 01/03 => 03 cong sâu, hai khối sừng; 02/09 => 02 thanh gỗ mảnh, 09 trăng cực rộng; 05/08 => 05 cạnh liền sắc, 08 lông phân tầng;
+06/10 => 06 khung thẳng đối xứng, 10 rễ cong bất đối xứng. Bộ 10 bất đối xứng nhưng điểm nắm giữa phải khớp sprite.
+Cỡ đề xuất 1,00 -> 1,28 L0, trần 1,30.

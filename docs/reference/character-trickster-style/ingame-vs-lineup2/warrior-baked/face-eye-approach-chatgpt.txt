@@ -1,0 +1,179 @@
+Chat Tan Pham: https://chatgpt.com/c/6b0c0bb5-16f0-83ec-8a1b-8dff961f16f4
+29/11 - doi khuon mat + mau mat cho Warrior ve nguyen con (cau hoi: tin nhan truoc trong chat)
+
+
+Tôi đồng ý với cả hai phương án của bạn. Với hệ thống Warrior vẽ nguyên con hiện tại, đây là cách hợp lý để mở rộng tùy chỉnh ngoại hình mà không làm số lượng asset tăng theo cấp số nhân.
+Tuy nhiên, tôi sẽ điều chỉnh một số điểm kỹ thuật trước khi chốt thành quy chuẩn sản xuất cho Asteria.
+1. Hệ thống ghép mặt và tóc: 9/10
+Thứ tự 3 lớp bạn đề xuất là đúng:
+Lớp
+Thành phần
+Chức năng
+Layer 1
+Nhân vật gốc, đầu, da, tai, cổ, mặt, tóc
+Giữ thiết kế và hình khối gốc
+Layer 2
+Tấm mặt mới
+Thay đổi đặc điểm khuôn mặt
+Layer 3
+Tóc riêng có alpha
+Che phần mặt nằm dưới tóc mái
+Ưu điểm lớn nhất là không phải vẽ lại khuôn mặt theo từng kiểu tóc.
+Ví dụ, sau này có 10 kiểu tóc, 8 khuôn mặt, 15 màu tóc và 10 màu mắt, bạn có thể tạo ra 12.000 tổ hợp ngoại hình mà không phải vẽ riêng từng tổ hợp.
+Những rủi ro cần xử lý
+A. Mặt mới lệch vị trí — rủi ro cao nhất
+AI khi sửa mặt thường vô tình thay đổi kích thước đầu, vị trí mắt, đường hàm hoặc tai.
+Cần khóa cố định:
+Hình dáng hộp sọ, cằm và đường viền mặt.
+Vị trí tai, cổ.
+Đường ngang của mắt.
+Tâm khuôn mặt và góc nhìn.
+Kích thước tổng thể của đầu.
+Cho phép thay đổi hình dáng mắt, độ mở mắt, lông mày, mũi, miệng và biểu cảm trong phạm vi đó.
+B. Mặt gốc còn sót bên dưới
+Nếu mắt mới nhỏ hơn mắt cũ hoặc lông mày mới mỏng hơn, chi tiết cũ có thể lộ ra ở vùng chuyển tiếp alpha.
+Tấm mặt phải có alpha 100% ở toàn bộ vùng chứa mắt, mũi, miệng, lông mày cũ. Chỉ làm mờ dần ở vùng da trống bên ngoài.
+Tôi đề xuất feather khoảng 1–3% chiều rộng đầu, sau đó kiểm tra ở độ phân giải thực tế trong game.
+C. Tóc mái che mất một phần khuôn mặt
+Đây là vấn đề quan trọng khi sản xuất mặt mới.
+Không nên lấy một khuôn mặt mới được vẽ trên đầu đang có tóc mái che trán, vì những vùng bị che sẽ thiếu dữ liệu khi chuyển sang kiểu tóc khác.
+Nên tạo một đầu trọc chuẩn để làm mẫu sản xuất tất cả khuôn mặt. Vẽ đầy đủ mắt, lông mày và trán, kể cả những vùng sau này bị tóc che.
+D. Tóc và lông mày phải tách mặt nạ riêng
+Trước đây bạn xử lý lông mày chung với tóc để nhuộm màu. Với hệ thống mới, lông mày thuộc Layer 2 chứ không thuộc Layer 3.
+Nếu không tách, lông mày của mặt gốc có thể đè lên lông mày của mặt mới.
+Lông mày vẫn vẽ xám trung tính và dùng chung bảng màu shader với tóc, nhưng có mặt nạ riêng.
+E. Bóng tóc đổ lên trán
+Hai kiểu tóc hiện tại có hình dáng mái khác nhau. Sau này khi có nhiều kiểu tóc hơn, bóng đổ của mái tóc lên trán cũng sẽ khác nhau.
+Có thể lưu thêm một mặt nạ bóng tóc tùy chọn cho mỗi kiểu tóc. Bóng này vẽ trên mặt mới nhưng dưới lớp tóc, giúp tóc và mặt không có cảm giác bị dán ghép.
+2. Xử lý khuôn mặt theo 8 hướng
+Không nhất thiết phải sản xuất tấm mặt cho cả 8 hướng.
+Hướng
+Cần tấm mặt
+Chi tiết
+Xuống
+Có
+Hai mắt, toàn bộ mặt
+Chéo xuống-phải
+Có
+Hai mắt theo phối cảnh
+Phải
+Có
+Một mắt, mặt nghiêng
+Chéo lên-phải
+Có
+Phần mắt và mặt còn nhìn thấy
+Lên
+Không
+Không thấy mặt
+Chéo lên-trái
+Có
+Phần mắt và mặt còn nhìn thấy
+Trái
+Có
+Một mắt, mặt nghiêng
+Chéo xuống-trái
+Có
+Hai mắt theo phối cảnh
+Như vậy mỗi khuôn mặt mới chỉ cần tối đa 7 hướng.
+Không nên lật ảnh trái/phải tự động vì Warrior hiện tại có băng dán má trái và kiểu tóc bất đối xứng.
+Ngoài ra, nếu các frame đi bộ và đánh có chuyển động đầu, tấm mặt và tóc phải sử dụng cùng transform với đầu. Nếu đầu thay đổi hình dạng hoặc góc nhìn giữa các frame thì chỉ dịch chuyển transform sẽ không đủ.
+3. Màu mắt dùng xanh dương làm màu khóa: 9.5/10
+Tôi đồng ý dùng xanh dương làm màu khóa thay vì vẽ mắt xám từ đầu.
+Đối với tóc, vẽ xám từ đầu là tốt nhất vì tóc là một vùng lớn, có ranh giới tương đối rõ.
+Đối với mắt, tình hình khác hẳn.
+Tiêu chí
+Tròng mắt xám
+Tròng mắt xanh dương
+Phân biệt với lòng trắng
+Khó hơn
+Dễ
+Phân biệt với viền mi
+Khó hơn
+Dễ
+Tạo mask tự động
+Khó hơn
+Dễ
+Kiểm tra lỗi bằng mắt
+Khó hơn
+Dễ
+Nhuộm màu bằng shader sau khi chuẩn hóa
+Tốt
+Tốt
+Mắt xanh dương hiện tại của Warrior cũng rất phù hợp để làm chuẩn sản xuất.
+Quy tắc vẽ mắt nguồn
+Tròng mắt: xanh dương rõ, có đầy đủ các cấp sáng tối.
+Đồng tử: đen hoặc gần đen, không nhuộm.
+Viền ngoài tròng mắt: xanh đậm hoặc đen.
+Điểm phản chiếu ánh sáng: trắng, không nhuộm.
+Lòng trắng: trắng hoặc xám nhạt trung tính, không dùng bóng xanh.
+Viền mi: đen trung tính, không nhuộm.
+Lưu ý khi tạo mask
+Không nên chỉ chọn một mã RGB xanh duy nhất. Tool nên nhận diện một dải Hue và Saturation của màu xanh, giới hạn trong vùng mắt.
+Các pixel bán trong suốt ở mép tròng mắt cũng cần có mask chuyển tiếp mềm để tránh xuất hiện viền xanh cũ khi đổi sang mắt đỏ hoặc vàng.
+Ngoài ra, khi chuyển xanh sang xám, không nên chỉ dùng công thức grayscale mặc định vì màu xanh bão hòa có thể bị chuyển thành xám quá tối. Nên chuẩn hóa độ sáng của tròng mắt theo bảng 5 tông trước khi đưa vào shader.
+4. Cách tôi đề xuất để tối ưu hơn
+Tôi vẫn giữ kiến trúc 3 lớp của bạn, nhưng chuẩn hóa dữ liệu thành các thành phần sau:
+Asset
+Nội dung
+Base Sprite
+Nhân vật nguyên con
+Face Overlay
+Mặt mới, da quanh mặt, lông mày
+Hair Overlay
+Chỉ chứa tóc, không chứa lông mày
+Hair Mask
+Vùng nhuộm tóc
+Eyebrow Mask
+Vùng nhuộm lông mày
+Eye Mask
+Vùng nhuộm tròng mắt
+Hair Shadow Mask
+Bóng tóc trên mặt, tùy chọn
+Trong Unity, có thể đóng gói các mask vào chung một texture RGBA:
+R: Hair Mask.
+G: Eye Mask.
+B: Eyebrow Mask.
+A: Hair Shadow Mask.
+Các mask thuộc những sprite khác nhau cần được căn chỉnh theo UV tương ứng hoặc đóng gói cùng layout trước khi sử dụng.
+Về lâu dài, có thể ghép các lớp thành một texture đã cache khi người chơi thay đổi ngoại hình, sau đó render nhân vật bằng sprite đã ghép. Điều này đáng cân nhắc với game MMORPG có nhiều người cùng xuất hiện trên màn hình, tránh tăng số lượt render không cần thiết.
+5. Đề xuất khuôn mặt nam mới cho Warrior
+Face 02 – Friendly Adventurer (Nhà mạo hiểm thân thiện)
+Mặt hiện tại mang tính cách lạnh lùng, quyết tâm, hơi kiêu ngạo và có tinh thần chiến đấu cao. Tôi đề xuất mặt thứ hai có tính cách đối lập để người chơi cảm nhận rõ sự khác biệt.
+Đặc điểm
+Mặt hiện tại
+Mặt mới
+Tính cách
+Lạnh lùng, quyết đoán
+Thân thiện, tự tin, lạc quan
+Mắt
+Sắc, hơi xếch
+Tròn hơn, mở lớn hơn nhẹ
+Đuôi mắt
+Sắc nhọn
+Mềm, ít xếch
+Lông mày
+Xếch, nghiêm nghị
+Cong nhẹ, thư giãn
+Miệng
+Nghiêm, không cười
+Mỉm cười nhẹ, khép miệng
+Má
+Có băng dán
+Không băng dán
+Hộp sọ, cằm, tai
+Chuẩn gốc
+Giữ nguyên 100%
+Màu mắt nguồn
+Xanh dương
+Xanh dương
+Không nên làm mặt mới quá ngây thơ hoặc trẻ con. Vẫn giữ chất nam tính của Warrior, chỉ thay đổi khí chất từ chiến binh lạnh lùng sang anh hùng trẻ nhiệt huyết.
+6. Chốt quy chuẩn sản xuất
+Tôi đề xuất chính thức áp dụng:
+Tóc: Vẽ xám trung tính từ đầu.
+Lông mày: Vẽ xám trung tính, thuộc tấm mặt.
+Mắt: Vẽ xanh dương từ đầu, tách mask rồi chuẩn hóa sang xám bằng tool.
+Khuôn mặt: Vẽ trên đầu trọc chuẩn, khóa tỷ lệ và vị trí.
+Kiểu tóc: Tách alpha để che mặt theo đúng thứ tự lớp.
+Màu sắc: Shader nhuộm tóc và mắt độc lập theo bảng 5 tông.
+Tôi chấm phương án tổng thể 9.5/10 về thiết kế kiến trúc. Chưa thể xác nhận đạt production cho đến khi thử ghép thực tế.
+Bước tiếp theo nên sản xuất đúng một khuôn mặt mới, thử với cả hai kiểu tóc hiện có, trên cả 8 hướng, với màu tóc than đen và bạc cùng màu mắt đỏ và vàng. Đây là những tổ hợp tương phản cao, dễ phát hiện lỗi mask, đường nối da và tóc mái nhất. Nếu đạt thì mới triển khai hàng loạt khuôn mặt cho các class còn lại.

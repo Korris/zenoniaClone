@@ -1,0 +1,45 @@
+Warrior weapon sets V2: nghien cuu MU Online (ChatGPT, tai khoan Tan Pham, chat "Thiet ke Concept Sheet"
+https://chatgpt.com/c/6b0f5fee-2dc4-83ec-822e-d6637b05e3f6, 02/12/2026). Nguoi dung che concept V1 (warrior-weapon-sets-concept-rejected.png):
+10 bo phai KHAC SILHOUETTE, khong chi doi chu de / huy hieu; "giong MU Online". Tom tat tra loi cua ChatGPT:
+
+A. Van de cua V1: shape language. Kiem gan nhu cung luoi thang mui nhon + chan kiem dinh da; khien gan nhu cung ngu giac nhon day.
+   To den ca 20 mon thi kho phan biet bo nao. Thu tu uu tien moi: silhouette -> hinh khoi -> vat lieu -> mau -> hoa van -> hieu ung nang cap.
+
+Nguyen tac hoc tu MU Online:
+- Kiem nhieu HO hinh dang: Short Sword, Rapier, Gladius, Katana, Falchion, Serpent Sword, Double Blade, Bone Blade, Sword Breaker,
+  Divine Sword of Archangel: da dang chung loai, khong phai nang cap mot mau kiem.
+- Khien doi ca DUONG BAO: Buckler, Kite, Large Round, Spiked, Tower, Dragon, Cross Shield; khong bi gioi han trong mot khuon ngu giac.
+- Bac trang bi doi cam giac TRONG LUONG: kiem thanh manh / ban rong / luoi cong / luoi phan nhanh; khien nho gon / nang / cau truc trang tri phuc tap.
+- Vat lieu ke cau chuyen suc manh: kim loai thuong -> xuong sinh vat -> tinh the -> kim loai ma thuat -> vat lieu than thoai.
+- Hoa van va anh sang la lop hoan thien: do cao cap co cau truc nhieu lop, da quy, duong nang luong, chi tiet dac trung; khong lay do cap thap roi them glow.
+- Cap trang bi va cap cuong hoa la hai thu rieng: mon moi co ban sac hinh dang rieng, cuong hoa lam chinh mon do noi hon.
+- (ChatGPT luu y: cac danh muc thuoc nhieu phien ban MU, khong phai lo trinh 10 bac chinh thuc; phan hinh khoi / vat lieu / anh sang la nguyen tac rut ra.)
+
+B. Warrior Weapon Collection V2 - Silhouette Evolution (giu Starward lam mac dinh, thiet ke lai 9 bo con lai)
+   01-03 Early game: vu khi ren truyen thong, cau truc don gian. 04-06 Mid game: vat lieu dac biet, hinh khoi bien doi ro.
+   07-08 Late game: cau truc da lop, trang bi anh hung. 09-10 Endgame: vu khi than thoai, silhouette doc quyen.
+
+ Bo | Ten - chu de                         | Silhouette kiem                              | Silhouette khien                  | Vat lieu, mau
+ 1  | Starward - Hiep si khoi dau          | luoi thang co dien, chan kiem ngang          | ngu giac truyen thong             | thep, vang, bac, xanh lam
+ 2  | Iron Vanguard - Chien binh tap su    | luoi thanh manh, chan kiem vong              | khien tron                        | go soi, sat, dong, nau
+ 3  | Flameguard - Chien binh hoa nguc     | dao mot luoi cong, chan kiem hinh moc        | khien thap chu nhat               | thep toi, dong vang, do cam
+ 4  | Frostborne - Hiep si bang gia        | luoi tinh the nhieu canh, that eo            | khien hinh thoi keo dai           | tinh the bang, bac, xanh bang
+ 5  | Verdant Guard - Ho ve rung thieng    | luoi hinh la, day leo bao quanh              | khien oval, vien thuc vat         | go thieng, thep, vang, xanh la
+ 6  | Shadowfang - Ky si bong toi          | luoi uon luon, chan kiem hinh nanh           | khien canh doi co sung            | hop kim toi, thach anh tim, bac
+ 7  | Sunseeker - Hiep si thai duong       | luoi che doi o dinh, chan kiem co canh       | khien thien su                    | thep trang, vang, ngoc ho phach
+ 8  | Earthshaker - Chien binh pha thanh   | luoi ban lon dang khoi, chan kiem co khi     | khien phao dai nhieu lop giap     | da, thep nang, dong vang
+ 9  | Tideward - Chua te dai duong         | luoi cong bat doi xung dang song             | khien vo so, vien luon song       | thep bien, ngoc lam, vang
+ 10 | Astral Aegis - Than ve tinh tu       | luoi phan nhanh, vong quy dao vang           | khien thien gioi canh lon         | hop kim thien gioi, tinh thach sao, tim lam, vang
+
+Chuan ky thuat ban san xuat V2 (ChatGPT): kiem dai 100 % kiem mac dinh, pivot nam tay ~1/6 tu day, be ngang luoi tuy bo, chuoi dai
+dong nhat 10 bo; khien cao tuong duong khien mac dinh, chinh dien; vien nau dam, shading mem 2-3 cap; glow / particle tach rieng (Unity);
+nen #00FF00, rieng bo 5 #FF00FF.
+ChatGPT tu cham: V1 5,6/10 -> V2 8,3/10 (silhouette kiem 9, khien 7,5, tien hoa 7,5, dong bo chibi 9, phan biet co nho 8,5).
+ChatGPT tu chi diem con phai sua: bo 2 trong cap thap hon bo 1; kiem 7 va 10 giong nhau o mui che doi; khien 7 va 10 cung canh thien su;
+bo 1 trong concept moi chua giu nguyen Starward da duyet. Quy tac duyet de xuat: to den 20 mon, thu nho 64 px van nhan ra tung mon.
+
+V2 -> V3 (ChatGPT, sau khi duoc nhac 7 / 10 con trung; anh warrior-weapon-sets-concept-3.png). ChatGPT tu cham V2 8,1/10.
+- Kiem 7: luoi thang, mui don, hai canh co gai tia mat troi. Khien 7: tron toa tia mat troi, bo canh thien su.
+- Kiem 10: luoi bat doi xung, mui cong, vong quy dao quanh than kiem. Khien 10: dia thien the, giu hoa tiet tinh tu.
+- Bo 1-6, 8-9 "giu nguyen" (thuc te khien 2 V3 doi tu khien tron go sang khien dieu xanh-vang gan giong bo 1).
+- ChatGPT du kien V3 8,7/10; con han che: kiem 9 va 10 hoi giong nhau o mui cong; chua kiem silhouette den that o 64 px.

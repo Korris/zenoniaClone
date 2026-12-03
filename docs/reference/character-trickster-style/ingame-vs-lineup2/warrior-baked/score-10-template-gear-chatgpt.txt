@@ -1,0 +1,89 @@
+Chat Tan Pham: https://chatgpt.com/c/6b0c0bb5-16f0-83ec-8a1b-8dff961f16f4
+29/11 cham nen tang template-first + trang bi rieng
+
+
+1. Ghép mặt và tóc — 9/10
+Nhìn tổng thể 32 dáng, hệ thống tách lớp đầu mẫu – mặt – tóc đã hoạt động rất tốt. Cảm giác nhìn vào là một nhân vật hoàn chỉnh, không phải nhiều sprite ghép lại.
+Hàng 1: Tóc vàng và mặt Determined rất tự nhiên, không thấy đường nối rõ.
+Hàng 2: Tóc bạc ôm đầu tốt, tuy nhiên nét viền tóc hơi nhạt so với nét viền thân.
+Hàng 3: Tóc đen và mặt Friendly rất hợp nhau, độ tương phản tốt.
+Hàng 4: Tóc đỏ lên màu đẹp, nhưng highlight hơi nhiều, tạo cảm giác tóc bóng như nhựa.
+Không thấy lỗi lem màu nghiêm trọng hoặc đường viền đầu trọc lộ ra bất thường.
+2. Kiếm và khiên — 8.5/10
+Quy ước cột từ trái sang phải:
+Cột
+Hướng
+Đánh giá
+1
+Xuống
+Đúng tay, vị trí nắm tự nhiên.
+2
+Chéo xuống-phải
+Kiếm đúng tay, khiên nằm phía xa thân hợp lý.
+3
+Phải
+Kiếm đúng lớp trước thân, khiên đúng lớp sau.
+4
+Chéo lên-phải
+Thứ tự lớp trang bị hợp lý.
+5
+Lên
+Kiếm phải, khiên trái chính xác.
+6
+Chéo lên-trái
+Khiên phía gần, kiếm phía xa đúng.
+7
+Trái
+Khiên che tay và thân hợp lý.
+8
+Chéo xuống-trái
+Kiếm và khiên đúng vị trí giải phẫu.
+Điểm tốt nhất: Không thấy lỗi đảo tay cầm kiếm và khiên khi đổi hướng. Thứ tự hiển thị trước/sau thân cũng khá nhất quán.
+Về 10 bậc kiếm trong ảnh 2, độ hoành tráng tăng rõ ràng, màu sắc phân biệt tốt. Tuy nhiên, các bậc cao có phần chắn tay khá lớn, khiến vị trí nắm khó đọc hơn kiếm cấp thấp.
+Ảnh chụp bị cắt phần dưới lưỡi kiếm nên chưa thể xác nhận chính xác chiều dài của cả 10 bậc.
+3. Băng dán — 10/10
+Không còn thấy băng dán trên bất kỳ hướng nào của mặt Determined. Da má liền mạch, không thấy dấu vết chỉnh sửa rõ ràng.
+4. Các lỗi cần sửa cụ thể
+Vị trí
+Lỗi
+Ưu tiên
+Hàng 1, cột 4
+Mắt hơi lộ nhiều so với góc gần quay lưng.
+Trung bình
+Hàng 2, cột 4 và 6
+Nét viền tóc bạc hơi nhạt so với thân.
+Thấp
+Hàng 3, cột 4 và 6
+Mắt Friendly hơi lớn đối với góc 3/4 sau lưng.
+Trung bình
+Hàng 3, cột 1–3
+Trang trí kiếm T6 hơi lấn át nắm tay.
+Trung bình
+Hàng 4, cột 1–8
+Highlight tóc đỏ hơi dày và gắt.
+Thấp
+Hàng 4, cột 1–3
+Kiếm T9 có phần cánh trang trí quá lớn, làm giảm độ rõ của điểm nắm.
+Trung bình
+5. Điểm tổng thể
+Hạng mục
+Điểm
+Ghép mặt
+9/10
+Ghép tóc
+9/10
+Đổi màu tóc và mắt
+9/10
+Vị trí cầm trang bị
+8.5/10
+Thứ tự layer 8 hướng
+9.5/10
+Đồng nhất phong cách đồ họa
+9/10
+Khả năng tùy biến nhân vật
+9.5/10
+Tổng thể
+9.1/10
+Đủ tiêu chuẩn chốt làm nền tảng production cho Asteria.
+Không cần vẽ lại thân, đầu mẫu hay thay đổi kiến trúc layer nữa. Hai việc đáng sửa nhất là thu nhỏ phần mắt ở hướng chéo sau lưng và tinh chỉnh điểm nắm của kiếm T6–T9.
+Sau đó nên chuyển sang kiểm thử các lớp trang bị trong animation Idle, Walk và Attack. Ảnh tĩnh hiện tại đã đạt chất lượng tốt, nhưng animation mới là bài kiểm tra cuối cùng về độ ổn định của điểm gắn trang bị và thứ tự layer.

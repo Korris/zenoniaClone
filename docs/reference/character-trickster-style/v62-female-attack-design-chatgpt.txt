@@ -1,0 +1,51 @@
+GHI CHÚ THIẾT KẾ ĐÒN ĐÁNH THƯỜNG 1 NHÁT, 3 CLASS NỮ V6.2 — ChatGPT tự thiết kế, 02/12/2026
+Tài khoản pham tan (Plus), cùng chat "Ghi chú thiết kế WALK" https://chatgpt.com/c/6b0f87a5-dda8-83ec-abbd-9bdb55cd94e6
+Thời gian lấy từ code (KHÔNG đổi): ComboConfigs + HeroController.Animation (frame = ByProgress(8, phase)); một anim "attack" 8 frame
+dùng cho MỌI nhát combo + tư thế skill (HeroRenderer.Layered.LayeredAnim: set có "attack" mà không có "attack1").
+- Wizard: nhát 1-3 = windup 100 + 80 + 170 = 350 ms -> đạn ra ở 100/350 = 0,286 -> frame index 2 (F3); nhát 4 180/640 = 0,28 -> F3.
+- Cleric: 70 + 60 + 130 = 260 ms -> 0,27 -> F3; nhát 4 130/460 -> F3.
+- Assassin: 45 + 75 + 100 = 220 ms -> 0,205 -> frame index 1 (F2); nhát 4 80/370 -> F2.
+Tóm tắt trả lời (bỏ bảng tương tác). Số px trên nhân vật ~400 px; ΔT = dời về phía mục tiêu, ΔY dương = xuống.
+
+CHUNG: thân gần thẳng (nghiêng <= 5°), đầu không nghiêng, không nhảy, 2 chân không cùng rời đất; đầu + tóc sau chỉ tịnh tiến, cổ 2-5 px;
+F8 = đúng idle (nối combo / walk / idle); không vẽ FX / đạn / vệt / vũ khí đôi; nhát 4 dùng cùng 8 frame (chỉ dài hơn). Góc bảng là góc
+nhìn ngang, các hướng khác chiếu theo phối cảnh. Đề xuất cast_origin = tâm viên cầu Wizard / pha lê Cleric, blade_tip = mũi dao chính.
+
+WIZARD — "Arcane Flick" (vung trượng khai phép, điều khiển ma lực, không đánh vật lý)
+F1 chuẩn bị: gối chùng, dồn chân sau; trượng kéo sau 8 px, nghiêng sau 15°; tay trái nâng trước eo.
+F2 lấy đà: thân thẳng, trọng tâm lùi; nắm tay nâng 14 px, trượng nghiêng sau 25°; tay trái mở gần ngực.
+F3 BẮN: trọng tâm tới, nghiêng 3°; nắm tay đẩy tới 16 px, đầu trượng nghiêng TRƯỚC 35°; tay trái mở về mục tiêu.
+F4 theo đà: trượng 40° trước, tay duỗi vừa. F5 hãm: 25° trước. F6 thu: 15° trước, tay trái về hông. F7 gần idle. F8 idle.
+ΔT / ΔY / nghiêng: F1 -1/+1/0, F2 -2/+3/0, F3 +3/-2/3°, F4 +4/-1/3°, F5 +3/0/2°, F6 +2/+1/1°, F7 +1/0/0, F8 0. Chân phải nhích tới 3-4 px F3-F4.
+Góc chiếu F3: 0 xuống 10-15° ra trái ảnh (trước thân, ngoài má); 1 chéo xuống-phải 20-25° phải (tay gần trước thân); 2 phải 35°;
+3 chéo lên-phải 25° phải (ngoài cạnh phải thân); 4 lên 10-15° ra phải (sau thân, đầu trượng lộ bên phải tóc); 5 chéo lên-trái 25° trái
+(tay xa sau thân); 6 trái 35° trái (tay xa sau thân); 7 chéo xuống-trái 20-25° trái (trước thân, tay phải bên trái ảnh). Viên cầu
+ngoài silhouette mặt. Hướng lưng F2-F4: khuỷu phải ra ngoài thêm 8-12 px để đầu trượng không mất sau tóc (không xuyên tóc).
+Phụ: vạt áo choàng văng sau 5-7 px F3-F4; váy 2-3 px; túi sách nghiêng <= 4° trễ 1 frame; F5-F7 trở về.
+
+ASSASSIN — "Swift Slash" (chém chéo xuống một tay bằng dao chính; dao phụ giữ thủ ở hông)
+F1 lấy đà: gối chùng, trọng tâm lùi; nắm tay phải ngang vai, mũi dao chếch lên ngoài (125° so phương xuống); tay trái gần hông dao 15°.
+F2 TRÚNG: dồn tới, nghiêng 5°; chém chéo xuống trước, tay duỗi vừa, dao 35°; dao phụ thủ 20°.
+F3 theo đà: tay hạ ngang hông, dao 15°. F4 hãm 10°. F5 thu dao 20°. F6 nắm tay về hông 18°. F7 góc idle. F8 idle.
+Luôn cầm XUÔI, không lật dao. F1 là lấy đà ngay, không frame chờ.
+ΔT / ΔY / nghiêng: F1 -2/+3/0, F2 +5/+1/5°, F3 +5/+2/4°, F4 +4/+2/3°, F5 +3/+1/2°, F6 +2/0/1°, F7 +1/0/0, F8 0. Chân phải nhích <= 5-6 px F2.
+Góc dao chính F2: 0 xuống 25° xuống-trái ảnh (dao chính trước thân, dao phụ trước hông trái); 1 30° xuống-phải (chính gần, phụ xa);
+2 35° xuống-phải (chính trước thân, phụ sau); 3 30° xuống-phải; 4 lên 25° xuống-phải ảnh (dao chính lộ ngoài cạnh phải lưng);
+5 30° xuống-trái (chính xa, phụ gần); 6 35° xuống-trái (chính sau thân, phụ trước); 7 30° xuống-trái (chính bên trái ảnh, phụ bên phải).
+Hướng lưng: F1 tay phải nâng bên phải lưng (hướng 4), dao lộ cạnh tóc; F2 khuỷu mở, nắm tay vươn khỏi thân 12-16 px; F3 dao về hông phải;
+hướng 5 / 6 tay phải là tay xa, mũi dao chính phải lộ ra ngoài thân. Tay trái không thay tay phải chém.
+Phụ: 2 vạt áo hồng văng 8-10 px F2-F3 (vạt phải mạnh hơn), thu ở F4-F7; tai nghe / thắt lưng cố định; tất lưới chân phải.
+
+CLERIC — "Holy Pulse" (nâng trượng, tay trái ban phước, đẩy đầu trượng phóng tên ánh sáng; gọn, trang nghiêm)
+F1: 2 chân vững; nâng trượng 5 px, 5° trước; tay trái rời túi. F2 tụ phép: gối chùng rất nhẹ; nắm tay nâng 12 px, trượng ~0°;
+bàn tay trái mở gần ngực. F3 BẮN: dồn nhẹ tới, nghiêng 2°; nắm tay đẩy tới 14 px, trượng nghiêng TRƯỚC 18°; lòng bàn tay mở về mục tiêu.
+F4 giữ 20°. F5 12°. F6 6°, tay trái về túi. F7 góc idle. F8 idle.
+ΔT / ΔY / nghiêng: F1 0/0/0, F2 -1/+2/0, F3 +2/-1/2°, F4 +3/-1/2°, F5 +2/0/1°, F6 +1/+1/0, F7 0, F8 0. Chân phải nhích <= 2-3 px F3.
+Góc chiếu F3: 0 6-8° ra trái ảnh (trước thân); 1 12° phải (tay gần trước thân); 2 18° phải; 3 12° phải (ngoài cạnh phải thân);
+4 6-8° ra phải (sau thân, lộ cạnh tóc phải); 5 12° trái (tay xa sau thân); 6 18° trái (tay xa sau thân); 7 12° trái (trước thân, trái ảnh).
+Hướng lưng: nắm tay phải ra ngoài thêm 8-10 px F2-F4, thánh giá đủ lộ để nhận ra; tay trái trước ngực có thể bị che.
+Phụ: vạt áo choàng dịch sau 3-4 px F3-F4; váy 1-2; túi nhún <= 2 px nghiêng <= 3°, dây túi nối đúng.
+
+SO SÁNH: Wizard vung (cung từ sau ra trước, tác động F3, 35°), Assassin chém chéo xuống (F2, 35° xuống), Cleric đẩy trượng (F3, 18°);
+tô đen vẫn phân biệt được. Hướng 7: tay phải bên trái màn hình, không lấy hướng 1 lật.
+ChatGPT đề xuất chia ảnh: (0, 1), (2), (7, 6), (3, 5), (4) — THỰC HIỆN: hướng lưng chéo (3) và (5) ảnh riêng (Sổ lỗi Warrior).

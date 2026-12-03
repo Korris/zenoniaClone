@@ -1,0 +1,27 @@
+Wizard weapon sets (trượng phép, tay PHẢI) - ChatGPT tự thiết kế, bản chữ "Weapon Concept V1.1 - Silhouette First"
+Tài khoản pham tan (Plus), chat "Thiết kế vũ khí Wizard" https://chatgpt.com/c/6b0f78a7-69b8-83ec-9ba9-529710465b6e (02/12/2026).
+Chung chat cho cả 5 class (Wizard, Cleric, Assassin, Mechanic, Archer). CHƯA CÓ concept sheet: tài khoản hết lượt tạo ảnh tới 13:21 02/12.
+Đầu vào gửi ChatGPT: warrior-weapon-sets-concept-3.png, v62-all-classes-idle.png, art mặc định từng class, tóm tắt MU research + nhận xét người dùng.
+
+Chủ đề tổng: Arcane Relic - cổ vật ma pháp. Ngôn ngữ riêng: quả cầu, tinh thể, khoáng thạch, cổ ngữ, cấu trúc thiên văn; KHÔNG thánh giá / chuông / hào quang (để khác Cleric).
+Nền #00FF00. Cán thẳng ở vùng nắm giữ nguyên, chỉ đổi đầu / đuôi trượng.
+
+Bộ | Tên - chủ đề                          | Silhouette                                                   | Vật liệu / màu
+01 | Arcane Orb - ma lực cơ bản            | vòng kín bao quả cầu (= trượng mặc định hiện tại)            | vàng, gỗ nâu, ngọc lam
+02 | Crystal Spire - tinh thể sơ cấp       | một tinh thể dài thon nhọn dựng đứng                         | bạc, thạch anh tím nhạt
+03 | Wildwood Grasp - ma pháp cổ thụ       | ba nhánh rễ cong bất đối xứng ôm hổ phách                    | gỗ cổ thụ, đồng, hổ phách cam
+04 | Lunar Crescent - ma lực mặt trăng     | lưỡi trăng khuyết lớn bản rộng, lệch một bên                 | bạc ánh lam, sapphire
+05 | Runic Codex - cổ thư ma thuật         | quyển sách mở nằm ngang trên đầu trượng, có khoá, cổ ngữ     | da tím, giấy kem, đồng vàng (cấm thánh giá: dễ thành kinh thánh)
+06 | Draconic Fang - ma lực long tộc       | một nanh rồng lớn cong nhọn, không khung ôm ngọc             | xương ngà, vảy đỏ nâu, ruby
+07 | Astral Hourglass - ma pháp thời gian  | đồng hồ cát thắt eo, hai đầu loe rộng                        | vàng cổ, thuỷ tinh, cát tím
+08 | Arcane Resonator - cộng hưởng ma lực  | ba thanh tinh thể ngang xếp tầng, trục đứng giữa             | hợp kim tím, vàng, pha lê lam
+09 | Celestial Orrery - điều khiển thiên thể | hai hệ quỹ đạo chéo chữ X, vệ tinh nhô ra ngoài            | vàng cổ, kim loại lam, ngọc thiên thể
+10 | Worldbreaker - ma lực nguyên sơ       | ba khối tinh thể lớn phân mảnh, xoè rộng bất đối xứng, khe rỗng | khoáng thạch tím đậm, hợp kim thần thoại
+
+ChatGPT tự soát và đã sửa: 08 ban đầu "Phoenix Wing" (2 cánh lông vũ) đụng Cleric 07 Seraph Feather => thay bằng Arcane Resonator;
+02/10 cùng tinh thể nhọn => 10 thành ba khối phân mảnh rộng; 01/09 cùng cầu + vòng => 09 quỹ đạo chéo chữ X; 03/06 => 06 chỉ một nanh.
+Còn lưu ý (ChatGPT): Wizard 04 trăng khuyết vs Cleric 02 móc hành hương: giữ trăng bản rộng, móc mảnh.
+
+Cỡ đề xuất (L0 = trượng mặc định): 1,00 / 1,00 / 1,03 / 1,05 / 1,08 / 1,10 / 1,15 / 1,18 / 1,23 / 1,28; trần cứng 1,30.
+Checklist duyệt sheet: đủ 10, 2 x 5; bộ 1 giữ nguyên; tô đen phân biệt; 64 px nhận ra; Wizard khác Cleric; đúng hướng / tay; vùng nắm khớp;
+<= 1,3 L0; tông RO Soft Adventure; nền phẳng không caro; không neon; không chép game khác.

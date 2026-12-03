@@ -1,0 +1,96 @@
+GHI CHÚ THIẾT KẾ WALK WARRIOR V6.2 (ChatGPT tự thiết kế, 02/12/2026)
+Tài khoản pham tan (Plus), chat "Ghi chú thiết kế đi bộ" https://chatgpt.com/c/6b0f019c-a6c8-83ec-a2c7-beba88ffd3b9
+Đầu vào: idle nguyên con đã duyệt (trickster-v6/down, right3, left4) + khuôn walk 2 hàng x 8 ô (Tools/warrior_v62_walk_guide.py 2).
+Yêu cầu chuyển nguyên văn lời người dùng: "walk của warrior cái cổ vẫn dài và khi đi bị hướng người tới quá mà nhìn động tác cầm vũ
+khí cũng không tự nhiên, bạn kêu chatgpt design theo ý nó đi". Dưới đây là trả lời của ChatGPT (bỏ bảng tương tác / công thức).
+
+GHI CHÚ THIẾT KẾ — WARRIOR WALK V1: Natural Compact Chibi Walk — 8 Directions
+Phong cách: bước đi phiêu lưu thư thái, chắc chân, tự tin, có sức nặng nhưng dễ thương. Không hành quân, không chạy chậm, không thủ thế.
+
+1. Khoá tỉ lệ theo idle
+- Ảnh khuôn = hình học, idle đã duyệt = thiết kế. Khuôn: tóc -> đế 320 px (hàng trên: tóc 160, mắt 256, cằm 280, vai 298, eo 340,
+  đáy quần 394, gối 424, mép giày 432, đế 480; hàng dưới +512). Đây là mốc tư thế trung tính.
+- Không thu nhỏ đầu, không kéo dài cổ / thân / chân, không đổi vai, tay chân, cỡ kiếm / khiên / giày giữa các frame.
+- Cằm -> vai 18 px của khuôn KHÔNG có nghĩa cổ dài 18 px: phần lớn là cổ áo, mũ áo, vai.
+
+2. Tư thế thân và trọng tâm
+- Nghiêng thân về hướng đi 2-3°, tối đa 4°; nghiêng đầu 0-2°; xoay vai ±3°, xoay hông ±3-4°; lắc trọng tâm ngang ±2 px.
+- Thân trên không đổ về trước như chạy; vai hạ tự nhiên; hông gần dưới trọng tâm đầu. Sức mạnh đến từ bước chân chắc, không từ chúi
+  người hay vung kiếm.
+
+3. Đầu và cổ (ưu tiên cao nhất)
+- Cằm gần như chạm cổ áo như idle; da cổ thấy 2-5 px ở người cao 320 px; hướng ngang không có đoạn cổ dài; hướng lưng tóc gáy gần
+  chạm mũ áo đỏ.
+- Đầu và thân trên nhún cùng nhịp; mắt nhìn hướng đi; giữ biểu cảm idle. Ngọn tóc lắc 1-2 px, trễ hơn thân.
+
+4. Nhịp nhún
+- 600 ms / chu kỳ (2 bước), 75 ms / frame. Biên độ nhún tổng 6 px (1,875 % chiều cao; ~7,5 px nếu người cao 400 px). Nhún bằng gập /
+  duỗi chân, không kéo giãn thân.
+
+5. Chu kỳ 8 frame (Contact - Down - Passing - Up), P = chân phải giải phẫu, T = chân trái
+  f1   0 ms Contact: P trước chạm gót, T sau chạm mũi; thân 0
+  f2  75 ms Down: P chịu lực, gối hơi gập, T rời đất; thân -3 px
+  f3 150 ms Passing: P trụ, T nhấc lên đi ngang chân P; thân 0
+  f4 225 ms Up: P đẩy bằng mũi giày, T đưa về trước; thân +3 px
+  f5 300 ms Contact: T trước chạm gót, P sau chạm mũi; 0
+  f6 375 ms Down: T chịu lực, P rời đất; -3 px
+  f7 450 ms Passing: T trụ, P nhấc lên đi ngang; 0
+  f8 525 ms Up: T đẩy mũi giày, P đưa về trước; +3 px
+  Sau f8 về f1, không frame đứng.
+- Ở H = 320: khoảng hai chân lúc Contact (hướng ngang) 38-44 px; nâng chân lúc Passing 8-11 px; gập gối chân vung 15-25°; nhấc gót
+  chân sau 10-18°; mũi giày lúc chạm gót 5-10°. Giày to nên sải ngắn; luôn có ít nhất một chân chạm đất (khác run).
+
+6. Tay phải cầm kiếm
+- Tay buông gần hông, khuỷu gập 10-15°, nắm chắc không gồng. Lưỡi hướng xuống, chếch ra ngoài / về sau theo hướng nhìn, góc trung tính
+  30-35° so với phương đứng (theo phối cảnh idle).
+- Vung tay ±7°, góc kiếm ±9°, bàn tay dịch trước-sau 3-5 px. Mũi kiếm cách đất tối thiểu 8-12 px, không quệt giày.
+- Tay phải ngược nhịp chân phải. Kiếm có quán tính nhẹ, không lắc quá, không xoay trong tay, không chém.
+
+7. Tay trái cầm khiên
+- Khuỷu gập 25-40°, khiên bên hông trái, hơi trước thân; vung ±2-3°, dịch ±2 px, lên xuống riêng 0-1 px, lắc khiên ±2-3°.
+- Mặt khiên đúng thiết kế / phối cảnh idle, có thể che tay / hông / đùi nhưng không che mặt, không đổi cỡ.
+- Tay kiếm linh hoạt, tay khiên ổn định: bất đối xứng tạo cảm giác mang trang bị thật.
+
+8. Theo hướng (không lật ngang sprite)
+- Gần / xa: chéo xuống-phải, phải, chéo lên-phải: kiếm gần, khiên xa; chéo xuống-trái, trái, chéo lên-trái: khiên gần, kiếm xa;
+  xuống: kiếm bên trái màn hình, khiên bên phải; lên: kiếm bên phải màn hình, khiên bên trái.
+- Xuống: bước theo chiều sâu (độ cao giày, góc đế, che khuất), không đá chân sang hai bên.
+- Chéo xuống: đầu tư nhiều nhất; bước vừa ngang vừa sâu, vai gần chuyển động rõ hơn, giữ góc 3/4 như idle.
+- Ngang: đủ pha gót chạm, gối chịu lực, chân vượt, mũi đẩy; đầu thẳng, không đưa mặt ra trước thân.
+- Chéo lên: giữ tóc sau, mũ áo đỏ, sao sau lưng, thắt lưng; hông + gót cho thấy bước; vũ khí không xuyên thân.
+- Lên: nhấn nhấc gót; tóc gáy và mũ áo gần nhau như idle; vai xoay nhẹ.
+- Khoảng hai chân lúc Contact trên ảnh: xuống 18-22 px, chéo xuống 28-34, ngang 38-44, chéo lên 28-34, lên 18-22 (chiếu lên ảnh).
+
+9. Chuyển động phụ: ngọn tóc 1-2 px, mũ áo 1-2 px, vạt áo 1-2 px, túi quần 0-1 px, thắt lưng gần cố định, sao cố định theo áo, băng má
+   cố định theo mặt; trễ nhẹ so với thân.
+
+10. Bố cục: ChatGPT đề xuất 4 ảnh 1536 x 1024, 2 hàng x 8 frame (ô 192 x 512), nền #FF00FF phẳng, cùng điểm neo mặt đất.
+    (Thực hiện: hướng lưng vẽ ảnh RIÊNG theo Sổ lỗi 01/12 – ChatGPT vẽ hàng chéo lên-phải thành hướng phải khi chung ảnh với hướng có mặt.)
+
+Sheet c (không đầu), d, e, f vẽ ở tài khoản Tan Pham (Plus) chat "Sửa sprite nhân vật" https://chatgpt.com/c/6b0f4aa6-28a4-83ec-b4e1-cd9d65997e66
+(pham tan hết lượt ảnh 02/12 ~01:00; gửi lại ghi chú này + khuôn + sheet đã duyệt làm mẫu).
+
+11. Tốc độ: quãng đi mỗi chu kỳ = v x 0,6 s; giữ chỉ số frame khi đổi hướng (không reset về f1).
+
+=====================================================================================================================================
+02/12 (3) THIẾT KẾ LẠI CÁCH CẦM KIẾM KHI ĐI (người dùng: "kiếm lê lết dưới đất, nhìn xấu quá, kêu chatgpt thiết kế lại cách cầm kiếm
+khi đi"). Tan Pham chat "Sửa sprite nhân vật"; gửi kèm ảnh trong game + kiếm game cùng tỉ lệ (246 px / người 384 px, nắm -> mũi 208 px).
+ChatGPT chọn "Warrior V6 – Walk Sword Carry V2" (Relaxed Ready Carry), tóm tắt:
+- Khuỷu tay phải gập ~100-120°, nắm tay nâng ngang bụng trên (giữa eo và ngực), cánh tay trên sát thân, cổ tay tự nhiên; khiên giữ nguyên.
+- Lưỡi kiếm hướng LÊN, nghiêng ra ngoài 20-30° (0° = mũi thẳng lên màn hình):
+  xuống 20° sang trái, trước thân, ngoài mặt; chéo xuống-phải 25° sang phải, trước thân; phải 30° sang phải, trước thân, ngoài đầu;
+  chéo lên-phải 25° sang phải, cạnh thân, ngoài tóc; lên 20° sang phải, cạnh thân bên phải tóc; chéo lên-trái 25° sang phải, sau thân;
+  trái 30° sang trái, sau thân; chéo xuống-trái 25° sang trái, sau một phần thân.
+- Nắm tay cao 175-195 px trên đế (người 384 px); mũi kiếm có thể ngang / nhỉnh hơn đỉnh tóc; KHÔNG thu nhỏ kiếm.
+- Nhịp 8 frame: góc so với góc cơ sở f1 0, f2 +3, f3 +5, f4 +3, f5 0, f6 -3, f7 -5, f8 -3 (±5°); nắm tay dịch 3-5 px.
+- Không che mặt: hướng trước lưỡi ngoài vùng mắt / má / cằm; hướng ngang kiếm nghiêng về trước, không qua mắt; hướng lưng cạnh tóc;
+  tay xa camera thì thân / đầu được che một phần kiếm. Không đổi tay, không đổi cỡ.
+- So sánh: chếch lên 9,5/10 (chọn); vác vai 8,5 (dễ xuyên tóc, khó với đầu đổi kiểu); cầm ngang 7 (chiếm ngang, che người khác).
+- Khuyên thử hướng XUỐNG và PHẢI trước bằng kiếm thật trong game rồi mới làm đủ 64 frame.
+
+=====================================================================================================================================
+02/12 (4) Carry V2 BỊ BỎ (người dùng xem tab ChatGPT: "chưa đẹp"), ảnh -> v62-warrior-walk-sword-options-rejected.png.
+ChatGPT tham khảo game khác (v62-walk-sword-carry-research-chatgpt.txt) rồi vẽ 3 phương án (v62-warrior-walk-sword-options.png):
+1 Gác kiếm lên vai, 2 Cầm kiếm chếch về sau, 3 Cầm kiếm ngang trước hông. NGƯỜI DÙNG CHỌN 3.
+Kiểu 3 (đã vẽ vào walk): nắm tay phải ngang hông phía trước, lưỡi gần nằm ngang chĩa về phía trước theo hướng đi, hơi chếch lên,
+đung đưa ±3-5°; tay xa camera (trái / chéo xuống-trái / lưng) thì kiếm sau thân / khiên, chỉ lộ lưỡi phía trước.
