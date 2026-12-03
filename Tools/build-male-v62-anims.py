@@ -65,7 +65,11 @@ def mirror_legs(frames, leg_row, blend=6):
     for f in range(4, min(8, len(frames))):
         src_, dst = frames[f - 4], frames[f]
         cs, cd = WK2.chest_cx(src_), WK2.chest_cx(dst)
-        m = np.roll(src_[:, ::-1], int(round(cd - (CW - 1 - cs))), 1)
+        # mirror the legs about THEIR OWN centre (04/12, user: "walk top của mechanic đi vài bước cái chân bị lệch hẳn qua bên trái"):
+        # the back-view chest centre sits off the legs (backpack), so flipping about it moved frames 4-7 legs ~20 px left
+        ys, xs = np.nonzero(src_[leg_row:, :, 3] > 0)
+        lx = float(xs.mean()) if len(xs) else cs
+        m = np.roll(src_[:, ::-1], int(round(lx + (cd - cs) - (CW - 1 - lx))), 1)
         new = dst.copy()
         new[leg_row:] = m[leg_row:]
         for i in range(blend):
