@@ -1,0 +1,329 @@
+{
+ "note": "Snapshot 01/12 of the Warrior trickster-baked class.json weapons[] (swords t0-t9 + -front view, shields 0/1 x 8 views): the swappable items reused by the v6 layered test skin (Tools/build-warrior-v6-layered-skin.py)",
+ "weapons": [
+  {
+   "part": "weapon",
+   "sheet": "Sprites/classes/warrior/weapons/trickster-baked/sword-t0",
+   "gx": 37.6,
+   "gy": 207.7,
+   "overHand": false,
+   "view": 0,
+   "item": 0
+  },
+  {
+   "part": "weapon",
+   "sheet": "Sprites/classes/warrior/weapons/trickster-baked/sword-t0-front",
+   "gx": 37.6,
+   "gy": 207.7,
+   "overHand": false,
+   "view": 1,
+   "item": 0
+  },
+  {
+   "part": "weapon",
+   "sheet": "Sprites/classes/warrior/weapons/trickster-baked/sword-t1",
+   "gx": 44.8,
+   "gy": 201.9,
+   "overHand": false,
+   "view": 0,
+   "item": 1
+  },
+  {
+   "part": "weapon",
+   "sheet": "Sprites/classes/warrior/weapons/trickster-baked/sword-t1-front",
+   "gx": 44.8,
+   "gy": 201.9,
+   "overHand": false,
+   "view": 1,
+   "item": 1
+  },
+  {
+   "part": "weapon",
+   "sheet": "Sprites/classes/warrior/weapons/trickster-baked/sword-t2",
+   "gx": 42.0,
+   "gy": 207.7,
+   "overHand": false,
+   "view": 0,
+   "item": 2
+  },
+  {
+   "part": "weapon",
+   "sheet": "Sprites/classes/warrior/weapons/trickster-baked/sword-t2-front",
+   "gx": 42.0,
+   "gy": 207.7,
+   "overHand": false,
+   "view": 1,
+   "item": 2
+  },
+  {
+   "part": "weapon",
+   "sheet": "Sprites/classes/warrior/weapons/trickster-baked/sword-t3",
+   "gx": 47.5,
+   "gy": 208.7,
+   "overHand": false,
+   "view": 0,
+   "item": 3
+  },
+  {
+   "part": "weapon",
+   "sheet": "Sprites/classes/warrior/weapons/trickster-baked/sword-t3-front",
+   "gx": 47.5,
+   "gy": 208.7,
+   "overHand": false,
+   "view": 1,
+   "item": 3
+  },
+  {
+   "part": "weapon",
+   "sheet": "Sprites/classes/warrior/weapons/trickster-baked/sword-t4",
+   "gx": 44.5,
+   "gy": 207.7,
+   "overHand": false,
+   "view": 0,
+   "item": 4
+  },
+  {
+   "part": "weapon",
+   "sheet": "Sprites/classes/warrior/weapons/trickster-baked/sword-t4-front",
+   "gx": 44.5,
+   "gy": 207.7,
+   "overHand": false,
+   "view": 1,
+   "item": 4
+  },
+  {
+   "part": "weapon",
+   "sheet": "Sprites/classes/warrior/weapons/trickster-baked/sword-t5",
+   "gx": 41.9,
+   "gy": 201.9,
+   "overHand": false,
+   "view": 0,
+   "item": 5
+  },
+  {
+   "part": "weapon",
+   "sheet": "Sprites/classes/warrior/weapons/trickster-baked/sword-t5-front",
+   "gx": 41.9,
+   "gy": 201.9,
+   "overHand": false,
+   "view": 1,
+   "item": 5
+  },
+  {
+   "part": "weapon",
+   "sheet": "Sprites/classes/warrior/weapons/trickster-baked/sword-t6",
+   "gx": 52.5,
+   "gy": 201.9,
+   "overHand": false,
+   "view": 0,
+   "item": 6
+  },
+  {
+   "part": "weapon",
+   "sheet": "Sprites/classes/warrior/weapons/trickster-baked/sword-t6-front",
+   "gx": 52.5,
+   "gy": 201.9,
+   "overHand": false,
+   "view": 1,
+   "item": 6
+  },
+  {
+   "part": "weapon",
+   "sheet": "Sprites/classes/warrior/weapons/trickster-baked/sword-t7",
+   "gx": 52.5,
+   "gy": 201.9,
+   "overHand": false,
+   "view": 0,
+   "item": 7
+  },
+  {
+   "part": "weapon",
+   "sheet": "Sprites/classes/warrior/weapons/trickster-baked/sword-t7-front",
+   "gx": 52.5,
+   "gy": 201.9,
+   "overHand": false,
+   "view": 1,
+   "item": 7
+  },
+  {
+   "part": "weapon",
+   "sheet": "Sprites/classes/warrior/weapons/trickster-baked/sword-t8",
+   "gx": 57.4,
+   "gy": 203.8,
+   "overHand": false,
+   "view": 0,
+   "item": 8
+  },
+  {
+   "part": "weapon",
+   "sheet": "Sprites/classes/warrior/weapons/trickster-baked/sword-t8-front",
+   "gx": 57.4,
+   "gy": 203.8,
+   "overHand": false,
+   "view": 1,
+   "item": 8
+  },
+  {
+   "part": "weapon",
+   "sheet": "Sprites/classes/warrior/weapons/trickster-baked/sword-t9",
+   "gx": 50.9,
+   "gy": 204.8,
+   "overHand": false,
+   "view": 0,
+   "item": 9
+  },
+  {
+   "part": "weapon",
+   "sheet": "Sprites/classes/warrior/weapons/trickster-baked/sword-t9-front",
+   "gx": 50.9,
+   "gy": 204.8,
+   "overHand": false,
+   "view": 1,
+   "item": 9
+  },
+  {
+   "part": "offhand",
+   "sheet": "Sprites/classes/warrior/weapons/trickster-baked/shield-0-d0",
+   "gx": 49.0,
+   "gy": 72.5,
+   "overHand": true,
+   "view": 1,
+   "item": 0
+  },
+  {
+   "part": "offhand",
+   "sheet": "Sprites/classes/warrior/weapons/trickster-baked/shield-0-d1",
+   "gx": 22.5,
+   "gy": 70.0,
+   "overHand": false,
+   "view": 2,
+   "item": 0
+  },
+  {
+   "part": "offhand",
+   "sheet": "Sprites/classes/warrior/weapons/trickster-baked/shield-0-d2",
+   "gx": 21.0,
+   "gy": 82.5,
+   "overHand": false,
+   "view": 3,
+   "item": 0
+  },
+  {
+   "part": "offhand",
+   "sheet": "Sprites/classes/warrior/weapons/trickster-baked/shield-0-d3",
+   "gx": 22.5,
+   "gy": 85.0,
+   "overHand": false,
+   "view": 4,
+   "item": 0
+  },
+  {
+   "part": "offhand",
+   "sheet": "Sprites/classes/warrior/weapons/trickster-baked/shield-0-d4",
+   "gx": 30.0,
+   "gy": 77.5,
+   "overHand": false,
+   "view": 5,
+   "item": 0
+  },
+  {
+   "part": "offhand",
+   "sheet": "Sprites/classes/warrior/weapons/trickster-baked/shield-0-d5",
+   "gx": 37.5,
+   "gy": 77.5,
+   "overHand": true,
+   "view": 6,
+   "item": 0
+  },
+  {
+   "part": "offhand",
+   "sheet": "Sprites/classes/warrior/weapons/trickster-baked/shield-0-d6",
+   "gx": 51.5,
+   "gy": 77.5,
+   "overHand": true,
+   "view": 7,
+   "item": 0
+  },
+  {
+   "part": "offhand",
+   "sheet": "Sprites/classes/warrior/weapons/trickster-baked/shield-0-d7",
+   "gx": 52.5,
+   "gy": 85.0,
+   "overHand": true,
+   "view": 8,
+   "item": 0
+  },
+  {
+   "part": "offhand",
+   "sheet": "Sprites/classes/warrior/weapons/trickster-baked/shield-1-d0",
+   "gx": 49.0,
+   "gy": 72.5,
+   "overHand": true,
+   "view": 1,
+   "item": 1
+  },
+  {
+   "part": "offhand",
+   "sheet": "Sprites/classes/warrior/weapons/trickster-baked/shield-1-d1",
+   "gx": 22.5,
+   "gy": 70.0,
+   "overHand": false,
+   "view": 2,
+   "item": 1
+  },
+  {
+   "part": "offhand",
+   "sheet": "Sprites/classes/warrior/weapons/trickster-baked/shield-1-d2",
+   "gx": 21.0,
+   "gy": 82.5,
+   "overHand": false,
+   "view": 3,
+   "item": 1
+  },
+  {
+   "part": "offhand",
+   "sheet": "Sprites/classes/warrior/weapons/trickster-baked/shield-1-d3",
+   "gx": 22.5,
+   "gy": 85.0,
+   "overHand": false,
+   "view": 4,
+   "item": 1
+  },
+  {
+   "part": "offhand",
+   "sheet": "Sprites/classes/warrior/weapons/trickster-baked/shield-1-d4",
+   "gx": 30.0,
+   "gy": 77.5,
+   "overHand": false,
+   "view": 5,
+   "item": 1
+  },
+  {
+   "part": "offhand",
+   "sheet": "Sprites/classes/warrior/weapons/trickster-baked/shield-1-d5",
+   "gx": 37.5,
+   "gy": 77.5,
+   "overHand": true,
+   "view": 6,
+   "item": 1
+  },
+  {
+   "part": "offhand",
+   "sheet": "Sprites/classes/warrior/weapons/trickster-baked/shield-1-d6",
+   "gx": 51.5,
+   "gy": 77.5,
+   "overHand": true,
+   "view": 7,
+   "item": 1
+  },
+  {
+   "part": "offhand",
+   "sheet": "Sprites/classes/warrior/weapons/trickster-baked/shield-1-d7",
+   "gx": 52.5,
+   "gy": 85.0,
+   "overHand": true,
+   "view": 8,
+   "item": 1
+  }
+ ]
+}
