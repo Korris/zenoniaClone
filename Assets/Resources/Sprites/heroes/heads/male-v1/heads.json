@@ -1,0 +1,73 @@
+{
+ "note": "Shared male hero heads (docs/sprite-rules.md item 10 '\u0110\u1ea7u d\u00f9ng chung'): 8 cells of cellW x cellH (Dir8: down, down-right, right, up-right, up, up-left, left, down-left), head + hair + neck skin only (grey hair: R of head-N-mask = hair + brows; iris-N = the irises of head-N, grey, R of iris-N-mask = iris weight). neck[d] = [x, y] cell px where the head attaches: a body frame puts its neck point there (body.json head[].neckX / neckY). cut[d] = chin row; the neck skin goes neckExt rows below it (the body's collar must cover it). skullPx = skull width in cell px. Built by Tools/build-warrior-trickster-test-skins.py trickster-baked from the approved Warrior frames.",
+ "cellW": 406,
+ "cellH": 510,
+ "bodyPx": 396.73,
+ "feetY": 498,
+ "skullPx": 130,
+ "neck": [
+  [
+   204.0,
+   219
+  ],
+  [
+   199.0,
+   221
+  ],
+  [
+   197.0,
+   220
+  ],
+  [
+   190.5,
+   216
+  ],
+  [
+   194.0,
+   234
+  ],
+  [
+   210.5,
+   212
+  ],
+  [
+   219.0,
+   223
+  ],
+  [
+   213.5,
+   225
+  ]
+ ],
+ "cut": [
+  219,
+  221,
+  220,
+  216,
+  234,
+  212,
+  223,
+  225
+ ],
+ "neckExt": 18,
+ "styles": [
+  {
+   "style": 0,
+   "name": "Spiky",
+   "sheet": "Sprites/heroes/heads/male-v1/head-0",
+   "mask": "Sprites/heroes/heads/male-v1/head-0-mask",
+   "iris": "Sprites/heroes/heads/male-v1/iris-0",
+   "irisMask": "Sprites/heroes/heads/male-v1/iris-0-mask"
+  },
+  {
+   "style": 1,
+   "name": "Swept",
+   "sheet": "Sprites/heroes/heads/male-v1/head-1",
+   "mask": "Sprites/heroes/heads/male-v1/head-1-mask",
+   "iris": "Sprites/heroes/heads/male-v1/iris-1",
+   "irisMask": "Sprites/heroes/heads/male-v1/iris-1-mask"
+  }
+ ],
+ "eyeRamp": "#05073E,#091469,#1F3DA4,#6EC4F8,#01010F",
+ "hairRamp": "#CE5143,#E76C48,#FDCB73,#FDDC8B,#7A2322"
+}

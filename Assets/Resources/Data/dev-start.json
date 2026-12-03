@@ -12,5 +12,8 @@
     "allWeapons": true,
     "allPets": true,
     "cameraViewHeight": 0,
-    "heroScale": 1.15
+    "heroScale": 1.15,
+    "startMap": "",
+    "warriorTestSkin": "",
+    "classTestSkin": "trickster-baked"
 }

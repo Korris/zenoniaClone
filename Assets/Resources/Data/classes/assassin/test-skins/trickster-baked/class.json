@@ -1,0 +1,451 @@
+{
+ "note": "Assassin test skin 'trickster-baked' (Tools/build-female-baked-skins.py): idle 8 painted dirs, class body from the whole female drawing + the SHARED FEMALE heads (Sprites/heroes/heads/female-v1, own lineup hairstyle = style 0, HairBack behind the body) + class hair accessory (accSheet) + weapon layer; collar/ = the body's collar over the head's neck.",
+ "body": "Data/classes/assassin/test-skins/trickster-baked/body",
+ "fixedOutfit": true,
+ "headgear": [],
+ "weapons": [
+  {
+   "part": "weapon",
+   "sheet": "Sprites/classes/assassin/weapons/trickster-baked/dagger",
+   "gx": 29.0,
+   "gy": 114.8,
+   "overHand": false,
+   "view": 0
+  },
+  {
+   "part": "weapon",
+   "sheet": "Sprites/classes/assassin/weapons/trickster-baked/dagger-front",
+   "gx": 29.0,
+   "gy": 114.8,
+   "overHand": false,
+   "view": 1
+  },
+  {
+   "part": "offhand",
+   "sheet": "Sprites/classes/assassin/weapons/trickster-baked/dagger-off",
+   "gx": 29.0,
+   "gy": 114.8,
+   "overHand": false,
+   "view": 0
+  },
+  {
+   "part": "offhand",
+   "sheet": "Sprites/classes/assassin/weapons/trickster-baked/dagger-off-front",
+   "gx": 29.0,
+   "gy": 114.8,
+   "overHand": false,
+   "view": 1
+  }
+ ],
+ "grips": [
+  {
+   "part": "weapon",
+   "anim": "idle",
+   "dir": 0,
+   "f": 0,
+   "x": 121.4,
+   "y": 323.0,
+   "angle": -140,
+   "behind": true,
+   "flip": false,
+   "view": 0
+  },
+  {
+   "part": "weapon",
+   "anim": "idle",
+   "dir": 1,
+   "f": 0,
+   "x": 122.9,
+   "y": 324.8,
+   "angle": -150,
+   "behind": true,
+   "flip": false,
+   "view": 0
+  },
+  {
+   "part": "weapon",
+   "anim": "idle",
+   "dir": 2,
+   "f": 0,
+   "x": 157.0,
+   "y": 324.6,
+   "angle": 160,
+   "behind": false,
+   "flip": false,
+   "view": 1
+  },
+  {
+   "part": "weapon",
+   "anim": "idle",
+   "dir": 3,
+   "f": 0,
+   "x": 279,
+   "y": 325,
+   "angle": 150,
+   "behind": true,
+   "flip": false,
+   "view": 0
+  },
+  {
+   "part": "weapon",
+   "anim": "idle",
+   "dir": 4,
+   "f": 0,
+   "x": 280.0,
+   "y": 326.5,
+   "angle": 140,
+   "behind": true,
+   "flip": false,
+   "view": 0
+  },
+  {
+   "part": "weapon",
+   "anim": "idle",
+   "dir": 5,
+   "f": 0,
+   "x": 242,
+   "y": 323,
+   "angle": 150,
+   "behind": true,
+   "flip": false,
+   "view": 0
+  },
+  {
+   "part": "weapon",
+   "anim": "idle",
+   "dir": 6,
+   "f": 0,
+   "x": 205,
+   "y": 325,
+   "angle": -160,
+   "behind": true,
+   "flip": false,
+   "view": 0
+  },
+  {
+   "part": "weapon",
+   "anim": "idle",
+   "dir": 7,
+   "f": 0,
+   "x": 136.6,
+   "y": 325.4,
+   "angle": -150,
+   "behind": true,
+   "flip": false,
+   "view": 0
+  },
+  {
+   "part": "offhand",
+   "anim": "idle",
+   "dir": 0,
+   "f": 0,
+   "x": 291.6,
+   "y": 322.3,
+   "angle": 140,
+   "behind": true,
+   "flip": false,
+   "view": 0
+  },
+  {
+   "part": "offhand",
+   "anim": "idle",
+   "dir": 1,
+   "f": 0,
+   "x": 265.2,
+   "y": 317.2,
+   "angle": 150,
+   "behind": true,
+   "flip": false,
+   "view": 0
+  },
+  {
+   "part": "offhand",
+   "anim": "idle",
+   "dir": 2,
+   "f": 0,
+   "x": 227,
+   "y": 315,
+   "angle": 160,
+   "behind": true,
+   "flip": false,
+   "view": 0
+  },
+  {
+   "part": "offhand",
+   "anim": "idle",
+   "dir": 3,
+   "f": 0,
+   "x": 157,
+   "y": 323,
+   "angle": -150,
+   "behind": true,
+   "flip": false,
+   "view": 0
+  },
+  {
+   "part": "offhand",
+   "anim": "idle",
+   "dir": 4,
+   "f": 0,
+   "x": 117.7,
+   "y": 326.7,
+   "angle": -140,
+   "behind": true,
+   "flip": false,
+   "view": 0
+  },
+  {
+   "part": "offhand",
+   "anim": "idle",
+   "dir": 5,
+   "f": 0,
+   "x": 129.6,
+   "y": 324.8,
+   "angle": -150,
+   "behind": true,
+   "flip": false,
+   "view": 0
+  },
+  {
+   "part": "offhand",
+   "anim": "idle",
+   "dir": 6,
+   "f": 0,
+   "x": 263.7,
+   "y": 323.4,
+   "angle": -160,
+   "behind": false,
+   "flip": false,
+   "view": 1
+  },
+  {
+   "part": "offhand",
+   "anim": "idle",
+   "dir": 7,
+   "f": 0,
+   "x": 300.8,
+   "y": 322.9,
+   "angle": 150,
+   "behind": true,
+   "flip": false,
+   "view": 0
+  }
+ ],
+ "hair": [
+  {
+   "style": 0,
+   "forFace": 0,
+   "name": "High Ponytail",
+   "sheet": "Sprites/heroes/heads/female-v1/head-1",
+   "mask": "Sprites/heroes/heads/female-v1/head-1-mask",
+   "backSheet": "Sprites/heroes/heads/female-v1/back-1",
+   "neck": [
+    [
+     204.0,
+     219
+    ],
+    [
+     199.0,
+     221
+    ],
+    [
+     197.0,
+     220
+    ],
+    [
+     190.5,
+     216
+    ],
+    [
+     194.0,
+     234
+    ],
+    [
+     210.5,
+     212
+    ],
+    [
+     219.0,
+     223
+    ],
+    [
+     213.5,
+     225
+    ]
+   ],
+   "cellW": 406,
+   "cellH": 510,
+   "ax": 203.0,
+   "ay": 111.0,
+   "refW": 1
+  },
+  {
+   "style": 1,
+   "forFace": 0,
+   "name": "Long Hair",
+   "sheet": "Sprites/heroes/heads/female-v1/head-2",
+   "mask": "Sprites/heroes/heads/female-v1/head-2-mask",
+   "backSheet": "Sprites/heroes/heads/female-v1/back-2",
+   "neck": [
+    [
+     204.0,
+     219
+    ],
+    [
+     199.0,
+     221
+    ],
+    [
+     197.0,
+     220
+    ],
+    [
+     190.5,
+     216
+    ],
+    [
+     194.0,
+     234
+    ],
+    [
+     210.5,
+     212
+    ],
+    [
+     219.0,
+     223
+    ],
+    [
+     213.5,
+     225
+    ]
+   ],
+   "cellW": 406,
+   "cellH": 510,
+   "ax": 203.0,
+   "ay": 111.0,
+   "refW": 1
+  },
+  {
+   "style": 2,
+   "forFace": 0,
+   "name": "Twin Tails",
+   "sheet": "Sprites/heroes/heads/female-v1/head-0",
+   "mask": "Sprites/heroes/heads/female-v1/head-0-mask",
+   "backSheet": "Sprites/heroes/heads/female-v1/back-0",
+   "neck": [
+    [
+     204.0,
+     219
+    ],
+    [
+     199.0,
+     221
+    ],
+    [
+     197.0,
+     220
+    ],
+    [
+     190.5,
+     216
+    ],
+    [
+     194.0,
+     234
+    ],
+    [
+     210.5,
+     212
+    ],
+    [
+     219.0,
+     223
+    ],
+    [
+     213.5,
+     225
+    ]
+   ],
+   "cellW": 406,
+   "cellH": 510,
+   "ax": 203.0,
+   "ay": 111.0,
+   "refW": 1
+  }
+ ],
+ "face": [
+  {
+   "style": 0,
+   "forHair": 0,
+   "name": "Sweet",
+   "gender": "female",
+   "sheet": "Sprites/heroes/heads/female-v1/iris-1",
+   "mask": "Sprites/heroes/heads/female-v1/iris-1-mask",
+   "eyeRamp": "#84182A,#B02430,#D8383C,#F06A5E,#3E0A12",
+   "cellW": 406,
+   "cellH": 510,
+   "ax": 203.0,
+   "ay": 111.0,
+   "refW": 1
+  },
+  {
+   "style": 0,
+   "forHair": 1,
+   "name": "Sweet",
+   "gender": "female",
+   "sheet": "Sprites/heroes/heads/female-v1/iris-2",
+   "mask": "Sprites/heroes/heads/female-v1/iris-2-mask",
+   "eyeRamp": "#84182A,#B02430,#D8383C,#F06A5E,#3E0A12",
+   "cellW": 406,
+   "cellH": 510,
+   "ax": 203.0,
+   "ay": 111.0,
+   "refW": 1
+  },
+  {
+   "style": 0,
+   "forHair": 2,
+   "name": "Sweet",
+   "gender": "female",
+   "sheet": "Sprites/heroes/heads/female-v1/iris-0",
+   "mask": "Sprites/heroes/heads/female-v1/iris-0-mask",
+   "eyeRamp": "#84182A,#B02430,#D8383C,#F06A5E,#3E0A12",
+   "cellW": 406,
+   "cellH": 510,
+   "ax": 203.0,
+   "ay": 111.0,
+   "refW": 1
+  }
+ ],
+ "defaultFace": 0,
+ "hairRamp": "#B83A6C,#E05A8C,#F584AC,#FFC6D8,#6A1A3C",
+ "eyeRamps": [
+  "#493026,#704532,#A36B46,#D8A078,#382921",
+  "#282B32,#414249,#66646C,#A29AA0,#27262C",
+  "#D49A52,#EDBE74,#FAD898,#FFF0C8,#7A4E22",
+  "#7E7B93,#B1B0C3,#DCDCE6,#FFFFFF,#33303F",
+  "#703B35,#A55448,#D77E65,#F3AF8A,#51312E",
+  "#35506A,#587C9A,#83B4CF,#CAE1E8,#303D50",
+  "#6A44A8,#8C64CC,#B48CE8,#E8D2FF,#3A2266",
+  "#B83A6C,#E05A8C,#F584AC,#FFC6D8,#6A1A3C",
+  "#B7524F,#DF6B55,#FCCB7D,#FEEABC,#260112",
+  "#506228,#6E8238,#8FA04E,#BCC878,#2A3618",
+  "#84182A,#B02430,#D8383C,#F06A5E,#3E0A12",
+  "#123C78,#1E5CA8,#2F7FD0,#7FC0F2,#0C2348"
+ ],
+ "eyeRampNames": [
+  "Story Chestnut",
+  "Soft Charcoal",
+  "Golden Honey",
+  "Moon Silver",
+  "Autumn Coral",
+  "Misty Azure",
+  "Twilight Lavender",
+  "Sakura Rose",
+  "Starlight Blonde",
+  "Forest Olive",
+  "Crimson Red",
+  "Ocean Blue"
+ ]
+}

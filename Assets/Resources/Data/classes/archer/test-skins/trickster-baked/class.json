@@ -1,0 +1,268 @@
+{
+ "note": "Archer test skin 'trickster-baked' (Tools/build-class-baked-skins.py): idle 8 painted dirs, class body drawn on the Warrior bald template + the SHARED Warrior heads (copied from Data/classes/warrior/test-skins/trickster-baked/class.json) + bow layer; collar/ = the body's collar over the head's neck.",
+ "body": "Data/classes/archer/test-skins/trickster-baked/body",
+ "fixedOutfit": true,
+ "headgear": [],
+ "weapons": [
+  {
+   "part": "offhand",
+   "sheet": "Sprites/classes/archer/weapons/trickster-baked/bow",
+   "gx": 47.0,
+   "gy": 152.5,
+   "overHand": false,
+   "view": 0
+  }
+ ],
+ "grips": [
+  {
+   "part": "offhand",
+   "anim": "idle",
+   "dir": 0,
+   "f": 0,
+   "x": 282.9,
+   "y": 297.4,
+   "angle": 4,
+   "behind": true,
+   "flip": true,
+   "view": 0
+  },
+  {
+   "part": "offhand",
+   "anim": "idle",
+   "dir": 1,
+   "f": 0,
+   "x": 284.0,
+   "y": 301.0,
+   "angle": 4,
+   "behind": true,
+   "flip": true,
+   "view": 0
+  },
+  {
+   "part": "offhand",
+   "anim": "idle",
+   "dir": 2,
+   "f": 0,
+   "x": 205,
+   "y": 320,
+   "angle": 0,
+   "behind": true,
+   "flip": false,
+   "view": 0
+  },
+  {
+   "part": "offhand",
+   "anim": "idle",
+   "dir": 3,
+   "f": 0,
+   "x": 150,
+   "y": 315,
+   "angle": -4,
+   "behind": true,
+   "flip": false,
+   "view": 0
+  },
+  {
+   "part": "offhand",
+   "anim": "idle",
+   "dir": 4,
+   "f": 0,
+   "x": 124.6,
+   "y": 308.0,
+   "angle": -4,
+   "behind": true,
+   "flip": false,
+   "view": 0
+  },
+  {
+   "part": "offhand",
+   "anim": "idle",
+   "dir": 5,
+   "f": 0,
+   "x": 127.9,
+   "y": 309.3,
+   "angle": -4,
+   "behind": true,
+   "flip": false,
+   "view": 0
+  },
+  {
+   "part": "offhand",
+   "anim": "idle",
+   "dir": 6,
+   "f": 0,
+   "x": 168.5,
+   "y": 312.8,
+   "angle": 0,
+   "behind": true,
+   "flip": false,
+   "view": 0
+  },
+  {
+   "part": "offhand",
+   "anim": "idle",
+   "dir": 7,
+   "f": 0,
+   "x": 264.4,
+   "y": 314.4,
+   "angle": 4,
+   "behind": true,
+   "flip": true,
+   "view": 0
+  }
+ ],
+ "hair": [
+  {
+   "style": 0,
+   "forFace": 0,
+   "name": "Spiky",
+   "sheet": "Sprites/heroes/heads/male-v1/head-0",
+   "mask": "Sprites/heroes/heads/male-v1/head-0-mask",
+   "neck": [
+    [
+     204.0,
+     219
+    ],
+    [
+     199.0,
+     221
+    ],
+    [
+     197.0,
+     220
+    ],
+    [
+     190.5,
+     216
+    ],
+    [
+     194.0,
+     234
+    ],
+    [
+     210.5,
+     212
+    ],
+    [
+     219.0,
+     223
+    ],
+    [
+     213.5,
+     225
+    ]
+   ],
+   "cellW": 406,
+   "cellH": 510,
+   "ax": 203.0,
+   "ay": 111.0,
+   "refW": 1
+  },
+  {
+   "style": 1,
+   "forFace": 0,
+   "name": "Swept",
+   "sheet": "Sprites/heroes/heads/male-v1/head-1",
+   "mask": "Sprites/heroes/heads/male-v1/head-1-mask",
+   "neck": [
+    [
+     204.0,
+     219
+    ],
+    [
+     199.0,
+     221
+    ],
+    [
+     197.0,
+     220
+    ],
+    [
+     190.5,
+     216
+    ],
+    [
+     194.0,
+     234
+    ],
+    [
+     210.5,
+     212
+    ],
+    [
+     219.0,
+     223
+    ],
+    [
+     213.5,
+     225
+    ]
+   ],
+   "cellW": 406,
+   "cellH": 510,
+   "ax": 203.0,
+   "ay": 111.0,
+   "refW": 1
+  }
+ ],
+ "face": [
+  {
+   "style": 0,
+   "forHair": 0,
+   "name": "Original",
+   "gender": "male",
+   "sheet": "Sprites/heroes/heads/male-v1/iris-0",
+   "mask": "Sprites/heroes/heads/male-v1/iris-0-mask",
+   "eyeRamp": "#05073E,#091469,#1F3DA4,#6EC4F8,#01010F",
+   "cellW": 406,
+   "cellH": 510,
+   "ax": 203.0,
+   "ay": 111.0,
+   "refW": 1
+  },
+  {
+   "style": 0,
+   "forHair": 1,
+   "name": "Original",
+   "gender": "male",
+   "sheet": "Sprites/heroes/heads/male-v1/iris-1",
+   "mask": "Sprites/heroes/heads/male-v1/iris-1-mask",
+   "eyeRamp": "#040642,#091469,#1F40AA,#70C6F8,#010213",
+   "cellW": 406,
+   "cellH": 510,
+   "ax": 203.0,
+   "ay": 111.0,
+   "refW": 1
+  }
+ ],
+ "defaultFace": 0,
+ "eyeRamps": [
+  "#493026,#704532,#A36B46,#D8A078,#382921",
+  "#282B32,#414249,#66646C,#A29AA0,#27262C",
+  "#D49A52,#EDBE74,#FAD898,#FFF0C8,#7A4E22",
+  "#7E7B93,#B1B0C3,#DCDCE6,#FFFFFF,#33303F",
+  "#703B35,#A55448,#D77E65,#F3AF8A,#51312E",
+  "#35506A,#587C9A,#83B4CF,#CAE1E8,#303D50",
+  "#6A44A8,#8C64CC,#B48CE8,#E8D2FF,#3A2266",
+  "#B83A6C,#E05A8C,#F584AC,#FFC6D8,#6A1A3C",
+  "#B7524F,#DF6B55,#FCCB7D,#FEEABC,#260112",
+  "#506228,#6E8238,#8FA04E,#BCC878,#2A3618",
+  "#84182A,#B02430,#D8383C,#F06A5E,#3E0A12",
+  "#123C78,#1E5CA8,#2F7FD0,#7FC0F2,#0C2348"
+ ],
+ "eyeRampNames": [
+  "Story Chestnut",
+  "Soft Charcoal",
+  "Golden Honey",
+  "Moon Silver",
+  "Autumn Coral",
+  "Misty Azure",
+  "Twilight Lavender",
+  "Sakura Rose",
+  "Starlight Blonde",
+  "Forest Olive",
+  "Crimson Red",
+  "Ocean Blue"
+ ],
+ "hairRamp": "#CE5143,#E76C48,#FDCB73,#FDDC8B,#7A2322"
+}

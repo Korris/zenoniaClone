@@ -1,0 +1,118 @@
+{
+ "note": "Shared FEMALE hero heads (docs/sprite-rules.md item 10 '\u0110\u1ea7u d\u00f9ng chung'), same format as male-v1: 8 cells of cellW x cellH (Dir8), head + hair + neck skin (+ long front locks / the hair over the back in back views); back-<s> = HairBack strip (drawn behind the body), R of back-<s>-mask = hair weight. neck[d] / cut[d] = the Warrior neck point (every female figure is placed with its chin there). Built by Tools/build-female-baked-skins.py heads from the whole female drawings.",
+ "cellW": 406,
+ "cellH": 510,
+ "bodyPx": 396.73,
+ "feetY": 498,
+ "skullPx": 130,
+ "neck": [
+  [
+   204.0,
+   219
+  ],
+  [
+   199.0,
+   221
+  ],
+  [
+   197.0,
+   220
+  ],
+  [
+   190.5,
+   216
+  ],
+  [
+   194.0,
+   234
+  ],
+  [
+   210.5,
+   212
+  ],
+  [
+   219.0,
+   223
+  ],
+  [
+   213.5,
+   225
+  ]
+ ],
+ "cut": [
+  219,
+  221,
+  220,
+  216,
+  234,
+  212,
+  223,
+  225
+ ],
+ "neckExt": 18,
+ "styles": [
+  {
+   "style": 0,
+   "name": "Twin Tails",
+   "source": "wizard",
+   "sheet": "Sprites/heroes/heads/female-v1/head-0",
+   "mask": "Sprites/heroes/heads/female-v1/head-0-mask",
+   "iris": "Sprites/heroes/heads/female-v1/iris-0",
+   "irisMask": "Sprites/heroes/heads/female-v1/iris-0-mask",
+   "back": "Sprites/heroes/heads/female-v1/back-0",
+   "eyeRamp": "#070D6D,#0C1AA2,#2643BA,#6CB6F6,#020324",
+   "frontRegisterErr": [
+    15.1,
+    32.3,
+    44.7,
+    94.0,
+    54.8,
+    49.0,
+    23.0,
+    14.7
+   ]
+  },
+  {
+   "style": 1,
+   "name": "High Ponytail",
+   "source": "assassin",
+   "sheet": "Sprites/heroes/heads/female-v1/head-1",
+   "mask": "Sprites/heroes/heads/female-v1/head-1-mask",
+   "iris": "Sprites/heroes/heads/female-v1/iris-1",
+   "irisMask": "Sprites/heroes/heads/female-v1/iris-1-mask",
+   "back": "Sprites/heroes/heads/female-v1/back-1",
+   "eyeRamp": "#050A74,#0915A5,#2A43B9,#75B5F5,#030425",
+   "frontRegisterErr": [
+    16.1,
+    50.1,
+    54.5,
+    2218.7,
+    121.0,
+    91.8,
+    37.8,
+    39.7
+   ]
+  },
+  {
+   "style": 2,
+   "name": "Long Hair",
+   "source": "cleric",
+   "sheet": "Sprites/heroes/heads/female-v1/head-2",
+   "mask": "Sprites/heroes/heads/female-v1/head-2-mask",
+   "iris": "Sprites/heroes/heads/female-v1/iris-2",
+   "irisMask": "Sprites/heroes/heads/female-v1/iris-2-mask",
+   "back": "Sprites/heroes/heads/female-v1/back-2",
+   "eyeRamp": "#06117A,#0B1F9E,#2B49B6,#6FBDF6,#040526",
+   "frontRegisterErr": [
+    34.7,
+    42.6,
+    79.6,
+    43.4,
+    19.2,
+    70.1,
+    29.4,
+    32.9
+   ]
+  }
+ ]
+}

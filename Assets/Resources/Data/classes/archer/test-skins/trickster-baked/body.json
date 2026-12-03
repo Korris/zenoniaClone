@@ -1,0 +1,104 @@
+{
+ "note": "Archer test skin 'trickster-baked' (Tools/build-class-baked-skins.py): idle 8 painted dirs, class body drawn on the Warrior bald template + the SHARED Warrior heads (copied from Data/classes/warrior/test-skins/trickster-baked/class.json) + bow layer; collar/ = the body's collar over the head's neck.",
+ "cellW": 406,
+ "cellH": 510,
+ "feetY": 498,
+ "bodyPx": 396.73,
+ "sheets": "Sprites/classes/archer/body/trickster-baked/",
+ "anims": [
+  {
+   "name": "idle",
+   "frames": 1
+  }
+ ],
+ "head": [
+  {
+   "anim": "idle",
+   "dir": 0,
+   "f": 0,
+   "x": 197.0,
+   "y": 100.0,
+   "w": 1,
+   "angle": 0,
+   "neckX": 198.0,
+   "neckY": 208
+  },
+  {
+   "anim": "idle",
+   "dir": 1,
+   "f": 0,
+   "x": 207.0,
+   "y": 103.0,
+   "w": 1,
+   "angle": 0,
+   "neckX": 203.0,
+   "neckY": 213
+  },
+  {
+   "anim": "idle",
+   "dir": 2,
+   "f": 0,
+   "x": 203.0,
+   "y": 101.0,
+   "w": 1,
+   "angle": 0,
+   "neckX": 197.0,
+   "neckY": 210
+  },
+  {
+   "anim": "idle",
+   "dir": 3,
+   "f": 0,
+   "x": 209.0,
+   "y": 102.0,
+   "w": 1,
+   "angle": 0,
+   "neckX": 196.5,
+   "neckY": 207
+  },
+  {
+   "anim": "idle",
+   "dir": 4,
+   "f": 0,
+   "x": 204.0,
+   "y": 101.0,
+   "w": 1,
+   "angle": 0,
+   "neckX": 195.0,
+   "neckY": 224
+  },
+  {
+   "anim": "idle",
+   "dir": 5,
+   "f": 0,
+   "x": 203.0,
+   "y": 108.0,
+   "w": 1,
+   "angle": 0,
+   "neckX": 210.5,
+   "neckY": 209
+  },
+  {
+   "anim": "idle",
+   "dir": 6,
+   "f": 0,
+   "x": 203.0,
+   "y": 103.0,
+   "w": 1,
+   "angle": 0,
+   "neckX": 219.0,
+   "neckY": 215
+  },
+  {
+   "anim": "idle",
+   "dir": 7,
+   "f": 0,
+   "x": 202.0,
+   "y": 100.0,
+   "w": 1,
+   "angle": 0,
+   "neckX": 212.5,
+   "neckY": 214
+  }
+ ]
+}

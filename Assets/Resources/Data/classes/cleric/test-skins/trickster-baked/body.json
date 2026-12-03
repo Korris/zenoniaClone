@@ -1,0 +1,104 @@
+{
+ "note": "Cleric test skin 'trickster-baked' (Tools/build-female-baked-skins.py): idle 8 painted dirs, class body from the whole female drawing + the SHARED FEMALE heads (Sprites/heroes/heads/female-v1, own lineup hairstyle = style 0, HairBack behind the body) + class hair accessory (accSheet) + weapon layer; collar/ = the body's collar over the head's neck.",
+ "cellW": 406,
+ "cellH": 510,
+ "feetY": 498,
+ "bodyPx": 396.73,
+ "sheets": "Sprites/classes/cleric/body/trickster-baked/",
+ "anims": [
+  {
+   "name": "idle",
+   "frames": 1
+  }
+ ],
+ "head": [
+  {
+   "anim": "idle",
+   "dir": 0,
+   "f": 0,
+   "x": 203.0,
+   "y": 111.0,
+   "w": 1,
+   "angle": 0,
+   "neckX": 204.0,
+   "neckY": 219
+  },
+  {
+   "anim": "idle",
+   "dir": 1,
+   "f": 0,
+   "x": 203.0,
+   "y": 111.0,
+   "w": 1,
+   "angle": 0,
+   "neckX": 199.0,
+   "neckY": 221
+  },
+  {
+   "anim": "idle",
+   "dir": 2,
+   "f": 0,
+   "x": 203.0,
+   "y": 111.0,
+   "w": 1,
+   "angle": 0,
+   "neckX": 197.0,
+   "neckY": 220
+  },
+  {
+   "anim": "idle",
+   "dir": 3,
+   "f": 0,
+   "x": 203.0,
+   "y": 111.0,
+   "w": 1,
+   "angle": 0,
+   "neckX": 190.5,
+   "neckY": 216
+  },
+  {
+   "anim": "idle",
+   "dir": 4,
+   "f": 0,
+   "x": 203.0,
+   "y": 111.0,
+   "w": 1,
+   "angle": 0,
+   "neckX": 194.0,
+   "neckY": 234
+  },
+  {
+   "anim": "idle",
+   "dir": 5,
+   "f": 0,
+   "x": 203.0,
+   "y": 111.0,
+   "w": 1,
+   "angle": 0,
+   "neckX": 210.5,
+   "neckY": 212
+  },
+  {
+   "anim": "idle",
+   "dir": 6,
+   "f": 0,
+   "x": 203.0,
+   "y": 111.0,
+   "w": 1,
+   "angle": 0,
+   "neckX": 219.0,
+   "neckY": 223
+  },
+  {
+   "anim": "idle",
+   "dir": 7,
+   "f": 0,
+   "x": 203.0,
+   "y": 111.0,
+   "w": 1,
+   "angle": 0,
+   "neckX": 213.5,
+   "neckY": 225
+  }
+ ]
+}

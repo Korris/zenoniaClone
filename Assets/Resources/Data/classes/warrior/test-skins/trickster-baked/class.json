@@ -5,29 +5,676 @@
  "hair": [
   {
    "style": 0,
+   "forFace": 0,
    "name": "Spiky",
-   "sheet": "Sprites/classes/warrior/body/trickster-baked/head-0",
-   "mask": "Sprites/classes/warrior/body/trickster-baked/head-0-mask",
+   "sheet": "Sprites/heroes/heads/male-v1/head-0",
+   "mask": "Sprites/heroes/heads/male-v1/head-0-mask",
+   "neck": [
+    [
+     204.0,
+     219
+    ],
+    [
+     199.0,
+     221
+    ],
+    [
+     197.0,
+     220
+    ],
+    [
+     190.5,
+     216
+    ],
+    [
+     194.0,
+     234
+    ],
+    [
+     210.5,
+     212
+    ],
+    [
+     219.0,
+     223
+    ],
+    [
+     213.5,
+     225
+    ]
+   ],
    "cellW": 406,
    "cellH": 510,
    "ax": 203.0,
-   "ay": 104.0,
+   "ay": 111.0,
    "refW": 1
   },
   {
    "style": 1,
+   "forFace": 0,
    "name": "Swept",
-   "sheet": "Sprites/classes/warrior/body/trickster-baked/head-1",
-   "mask": "Sprites/classes/warrior/body/trickster-baked/head-1-mask",
+   "sheet": "Sprites/heroes/heads/male-v1/head-1",
+   "mask": "Sprites/heroes/heads/male-v1/head-1-mask",
+   "neck": [
+    [
+     204.0,
+     219
+    ],
+    [
+     199.0,
+     221
+    ],
+    [
+     197.0,
+     220
+    ],
+    [
+     190.5,
+     216
+    ],
+    [
+     194.0,
+     234
+    ],
+    [
+     210.5,
+     212
+    ],
+    [
+     219.0,
+     223
+    ],
+    [
+     213.5,
+     225
+    ]
+   ],
    "cellW": 406,
    "cellH": 510,
    "ax": 203.0,
-   "ay": 104.0,
+   "ay": 111.0,
    "refW": 1
   }
  ],
  "headgear": [],
- "weapons": [],
- "grips": [],
+ "weapons": [
+  {
+   "part": "weapon",
+   "sheet": "Sprites/classes/warrior/weapons/trickster-baked/sword-t0",
+   "gx": 37.6,
+   "gy": 207.7,
+   "overHand": false,
+   "view": 0,
+   "item": 0
+  },
+  {
+   "part": "weapon",
+   "sheet": "Sprites/classes/warrior/weapons/trickster-baked/sword-t0-front",
+   "gx": 37.6,
+   "gy": 207.7,
+   "overHand": false,
+   "view": 1,
+   "item": 0
+  },
+  {
+   "part": "weapon",
+   "sheet": "Sprites/classes/warrior/weapons/trickster-baked/sword-t1",
+   "gx": 44.8,
+   "gy": 201.9,
+   "overHand": false,
+   "view": 0,
+   "item": 1
+  },
+  {
+   "part": "weapon",
+   "sheet": "Sprites/classes/warrior/weapons/trickster-baked/sword-t1-front",
+   "gx": 44.8,
+   "gy": 201.9,
+   "overHand": false,
+   "view": 1,
+   "item": 1
+  },
+  {
+   "part": "weapon",
+   "sheet": "Sprites/classes/warrior/weapons/trickster-baked/sword-t2",
+   "gx": 42.0,
+   "gy": 207.7,
+   "overHand": false,
+   "view": 0,
+   "item": 2
+  },
+  {
+   "part": "weapon",
+   "sheet": "Sprites/classes/warrior/weapons/trickster-baked/sword-t2-front",
+   "gx": 42.0,
+   "gy": 207.7,
+   "overHand": false,
+   "view": 1,
+   "item": 2
+  },
+  {
+   "part": "weapon",
+   "sheet": "Sprites/classes/warrior/weapons/trickster-baked/sword-t3",
+   "gx": 47.5,
+   "gy": 208.7,
+   "overHand": false,
+   "view": 0,
+   "item": 3
+  },
+  {
+   "part": "weapon",
+   "sheet": "Sprites/classes/warrior/weapons/trickster-baked/sword-t3-front",
+   "gx": 47.5,
+   "gy": 208.7,
+   "overHand": false,
+   "view": 1,
+   "item": 3
+  },
+  {
+   "part": "weapon",
+   "sheet": "Sprites/classes/warrior/weapons/trickster-baked/sword-t4",
+   "gx": 44.5,
+   "gy": 207.7,
+   "overHand": false,
+   "view": 0,
+   "item": 4
+  },
+  {
+   "part": "weapon",
+   "sheet": "Sprites/classes/warrior/weapons/trickster-baked/sword-t4-front",
+   "gx": 44.5,
+   "gy": 207.7,
+   "overHand": false,
+   "view": 1,
+   "item": 4
+  },
+  {
+   "part": "weapon",
+   "sheet": "Sprites/classes/warrior/weapons/trickster-baked/sword-t5",
+   "gx": 41.9,
+   "gy": 201.9,
+   "overHand": false,
+   "view": 0,
+   "item": 5
+  },
+  {
+   "part": "weapon",
+   "sheet": "Sprites/classes/warrior/weapons/trickster-baked/sword-t5-front",
+   "gx": 41.9,
+   "gy": 201.9,
+   "overHand": false,
+   "view": 1,
+   "item": 5
+  },
+  {
+   "part": "weapon",
+   "sheet": "Sprites/classes/warrior/weapons/trickster-baked/sword-t6",
+   "gx": 52.5,
+   "gy": 201.9,
+   "overHand": false,
+   "view": 0,
+   "item": 6
+  },
+  {
+   "part": "weapon",
+   "sheet": "Sprites/classes/warrior/weapons/trickster-baked/sword-t6-front",
+   "gx": 52.5,
+   "gy": 201.9,
+   "overHand": false,
+   "view": 1,
+   "item": 6
+  },
+  {
+   "part": "weapon",
+   "sheet": "Sprites/classes/warrior/weapons/trickster-baked/sword-t7",
+   "gx": 52.5,
+   "gy": 201.9,
+   "overHand": false,
+   "view": 0,
+   "item": 7
+  },
+  {
+   "part": "weapon",
+   "sheet": "Sprites/classes/warrior/weapons/trickster-baked/sword-t7-front",
+   "gx": 52.5,
+   "gy": 201.9,
+   "overHand": false,
+   "view": 1,
+   "item": 7
+  },
+  {
+   "part": "weapon",
+   "sheet": "Sprites/classes/warrior/weapons/trickster-baked/sword-t8",
+   "gx": 57.4,
+   "gy": 203.8,
+   "overHand": false,
+   "view": 0,
+   "item": 8
+  },
+  {
+   "part": "weapon",
+   "sheet": "Sprites/classes/warrior/weapons/trickster-baked/sword-t8-front",
+   "gx": 57.4,
+   "gy": 203.8,
+   "overHand": false,
+   "view": 1,
+   "item": 8
+  },
+  {
+   "part": "weapon",
+   "sheet": "Sprites/classes/warrior/weapons/trickster-baked/sword-t9",
+   "gx": 50.9,
+   "gy": 204.8,
+   "overHand": false,
+   "view": 0,
+   "item": 9
+  },
+  {
+   "part": "weapon",
+   "sheet": "Sprites/classes/warrior/weapons/trickster-baked/sword-t9-front",
+   "gx": 50.9,
+   "gy": 204.8,
+   "overHand": false,
+   "view": 1,
+   "item": 9
+  },
+  {
+   "part": "offhand",
+   "sheet": "Sprites/classes/warrior/weapons/trickster-baked/shield-0-d0",
+   "gx": 49.0,
+   "gy": 72.5,
+   "overHand": true,
+   "view": 1,
+   "item": 0
+  },
+  {
+   "part": "offhand",
+   "sheet": "Sprites/classes/warrior/weapons/trickster-baked/shield-0-d1",
+   "gx": 22.5,
+   "gy": 70.0,
+   "overHand": false,
+   "view": 2,
+   "item": 0
+  },
+  {
+   "part": "offhand",
+   "sheet": "Sprites/classes/warrior/weapons/trickster-baked/shield-0-d2",
+   "gx": 21.0,
+   "gy": 82.5,
+   "overHand": false,
+   "view": 3,
+   "item": 0
+  },
+  {
+   "part": "offhand",
+   "sheet": "Sprites/classes/warrior/weapons/trickster-baked/shield-0-d3",
+   "gx": 22.5,
+   "gy": 85.0,
+   "overHand": false,
+   "view": 4,
+   "item": 0
+  },
+  {
+   "part": "offhand",
+   "sheet": "Sprites/classes/warrior/weapons/trickster-baked/shield-0-d4",
+   "gx": 30.0,
+   "gy": 77.5,
+   "overHand": false,
+   "view": 5,
+   "item": 0
+  },
+  {
+   "part": "offhand",
+   "sheet": "Sprites/classes/warrior/weapons/trickster-baked/shield-0-d5",
+   "gx": 37.5,
+   "gy": 77.5,
+   "overHand": true,
+   "view": 6,
+   "item": 0
+  },
+  {
+   "part": "offhand",
+   "sheet": "Sprites/classes/warrior/weapons/trickster-baked/shield-0-d6",
+   "gx": 51.5,
+   "gy": 77.5,
+   "overHand": true,
+   "view": 7,
+   "item": 0
+  },
+  {
+   "part": "offhand",
+   "sheet": "Sprites/classes/warrior/weapons/trickster-baked/shield-0-d7",
+   "gx": 52.5,
+   "gy": 85.0,
+   "overHand": true,
+   "view": 8,
+   "item": 0
+  },
+  {
+   "part": "offhand",
+   "sheet": "Sprites/classes/warrior/weapons/trickster-baked/shield-1-d0",
+   "gx": 49.0,
+   "gy": 72.5,
+   "overHand": true,
+   "view": 1,
+   "item": 1
+  },
+  {
+   "part": "offhand",
+   "sheet": "Sprites/classes/warrior/weapons/trickster-baked/shield-1-d1",
+   "gx": 22.5,
+   "gy": 70.0,
+   "overHand": false,
+   "view": 2,
+   "item": 1
+  },
+  {
+   "part": "offhand",
+   "sheet": "Sprites/classes/warrior/weapons/trickster-baked/shield-1-d2",
+   "gx": 21.0,
+   "gy": 82.5,
+   "overHand": false,
+   "view": 3,
+   "item": 1
+  },
+  {
+   "part": "offhand",
+   "sheet": "Sprites/classes/warrior/weapons/trickster-baked/shield-1-d3",
+   "gx": 22.5,
+   "gy": 85.0,
+   "overHand": false,
+   "view": 4,
+   "item": 1
+  },
+  {
+   "part": "offhand",
+   "sheet": "Sprites/classes/warrior/weapons/trickster-baked/shield-1-d4",
+   "gx": 30.0,
+   "gy": 77.5,
+   "overHand": false,
+   "view": 5,
+   "item": 1
+  },
+  {
+   "part": "offhand",
+   "sheet": "Sprites/classes/warrior/weapons/trickster-baked/shield-1-d5",
+   "gx": 37.5,
+   "gy": 77.5,
+   "overHand": true,
+   "view": 6,
+   "item": 1
+  },
+  {
+   "part": "offhand",
+   "sheet": "Sprites/classes/warrior/weapons/trickster-baked/shield-1-d6",
+   "gx": 51.5,
+   "gy": 77.5,
+   "overHand": true,
+   "view": 7,
+   "item": 1
+  },
+  {
+   "part": "offhand",
+   "sheet": "Sprites/classes/warrior/weapons/trickster-baked/shield-1-d7",
+   "gx": 52.5,
+   "gy": 85.0,
+   "overHand": true,
+   "view": 8,
+   "item": 1
+  }
+ ],
+ "grips": [
+  {
+   "part": "weapon",
+   "anim": "idle",
+   "dir": 0,
+   "f": 0,
+   "x": 122,
+   "y": 303,
+   "angle": -151,
+   "behind": true,
+   "flip": false,
+   "view": 0
+  },
+  {
+   "part": "weapon",
+   "anim": "idle",
+   "dir": 1,
+   "f": 0,
+   "x": 135,
+   "y": 326,
+   "angle": -151,
+   "behind": true,
+   "flip": false,
+   "view": 0
+  },
+  {
+   "part": "weapon",
+   "anim": "idle",
+   "dir": 2,
+   "f": 0,
+   "x": 197,
+   "y": 337,
+   "angle": 137,
+   "behind": false,
+   "flip": false,
+   "view": 1
+  },
+  {
+   "part": "weapon",
+   "anim": "idle",
+   "dir": 3,
+   "f": 0,
+   "x": 255,
+   "y": 313,
+   "angle": 140,
+   "behind": true,
+   "flip": false,
+   "view": 0
+  },
+  {
+   "part": "weapon",
+   "anim": "idle",
+   "dir": 4,
+   "f": 0,
+   "x": 285,
+   "y": 314,
+   "angle": 144,
+   "behind": true,
+   "flip": false,
+   "view": 0
+  },
+  {
+   "part": "weapon",
+   "anim": "idle",
+   "dir": 5,
+   "f": 0,
+   "x": 278,
+   "y": 304,
+   "angle": 147,
+   "behind": true,
+   "flip": false,
+   "view": 0
+  },
+  {
+   "part": "weapon",
+   "anim": "idle",
+   "dir": 6,
+   "f": 0,
+   "x": 210,
+   "y": 325,
+   "angle": 129,
+   "behind": true,
+   "flip": false,
+   "view": 0
+  },
+  {
+   "part": "weapon",
+   "anim": "idle",
+   "dir": 7,
+   "f": 0,
+   "x": 132,
+   "y": 314,
+   "angle": -147,
+   "behind": true,
+   "flip": false,
+   "view": 0
+  },
+  {
+   "part": "offhand",
+   "anim": "idle",
+   "dir": 0,
+   "f": 0,
+   "x": 311.0,
+   "y": 312.5,
+   "angle": 0,
+   "behind": false,
+   "flip": false,
+   "view": 1
+  },
+  {
+   "part": "offhand",
+   "anim": "idle",
+   "dir": 1,
+   "f": 0,
+   "x": 276.5,
+   "y": 315.0,
+   "angle": 0,
+   "behind": true,
+   "flip": false,
+   "view": 2
+  },
+  {
+   "part": "offhand",
+   "anim": "idle",
+   "dir": 2,
+   "f": 0,
+   "x": 157.0,
+   "y": 317.5,
+   "angle": 0,
+   "behind": true,
+   "flip": false,
+   "view": 3
+  },
+  {
+   "part": "offhand",
+   "anim": "idle",
+   "dir": 3,
+   "f": 0,
+   "x": 109.5,
+   "y": 330.0,
+   "angle": 0,
+   "behind": true,
+   "flip": false,
+   "view": 4
+  },
+  {
+   "part": "offhand",
+   "anim": "idle",
+   "dir": 4,
+   "f": 0,
+   "x": 100.0,
+   "y": 317.5,
+   "angle": 0,
+   "behind": true,
+   "flip": false,
+   "view": 5
+  },
+  {
+   "part": "offhand",
+   "anim": "idle",
+   "dir": 5,
+   "f": 0,
+   "x": 111.5,
+   "y": 297.5,
+   "angle": 0,
+   "behind": false,
+   "flip": false,
+   "view": 6
+  },
+  {
+   "part": "offhand",
+   "anim": "idle",
+   "dir": 6,
+   "f": 0,
+   "x": 161.5,
+   "y": 322.5,
+   "angle": 0,
+   "behind": false,
+   "flip": false,
+   "view": 7
+  },
+  {
+   "part": "offhand",
+   "anim": "idle",
+   "dir": 7,
+   "f": 0,
+   "x": 284.5,
+   "y": 310.0,
+   "angle": 0,
+   "behind": false,
+   "flip": false,
+   "view": 8
+  }
+ ],
+ "face": [
+  {
+   "style": 0,
+   "forHair": 0,
+   "name": "Original",
+   "gender": "male",
+   "sheet": "Sprites/heroes/heads/male-v1/iris-0",
+   "mask": "Sprites/heroes/heads/male-v1/iris-0-mask",
+   "eyeRamp": "#05073E,#091469,#1F3DA4,#6EC4F8,#01010F",
+   "cellW": 406,
+   "cellH": 510,
+   "ax": 203.0,
+   "ay": 111.0,
+   "refW": 1
+  },
+  {
+   "style": 0,
+   "forHair": 1,
+   "name": "Original",
+   "gender": "male",
+   "sheet": "Sprites/heroes/heads/male-v1/iris-1",
+   "mask": "Sprites/heroes/heads/male-v1/iris-1-mask",
+   "eyeRamp": "#040642,#091469,#1F40AA,#70C6F8,#010213",
+   "cellW": 406,
+   "cellH": 510,
+   "ax": 203.0,
+   "ay": 111.0,
+   "refW": 1
+  }
+ ],
+ "defaultFace": 0,
+ "eyeRamps": [
+  "#493026,#704532,#A36B46,#D8A078,#382921",
+  "#282B32,#414249,#66646C,#A29AA0,#27262C",
+  "#D49A52,#EDBE74,#FAD898,#FFF0C8,#7A4E22",
+  "#7E7B93,#B1B0C3,#DCDCE6,#FFFFFF,#33303F",
+  "#703B35,#A55448,#D77E65,#F3AF8A,#51312E",
+  "#35506A,#587C9A,#83B4CF,#CAE1E8,#303D50",
+  "#6A44A8,#8C64CC,#B48CE8,#E8D2FF,#3A2266",
+  "#B83A6C,#E05A8C,#F584AC,#FFC6D8,#6A1A3C",
+  "#B7524F,#DF6B55,#FCCB7D,#FEEABC,#260112",
+  "#506228,#6E8238,#8FA04E,#BCC878,#2A3618",
+  "#84182A,#B02430,#D8383C,#F06A5E,#3E0A12",
+  "#123C78,#1E5CA8,#2F7FD0,#7FC0F2,#0C2348"
+ ],
+ "eyeRampNames": [
+  "Story Chestnut",
+  "Soft Charcoal",
+  "Golden Honey",
+  "Moon Silver",
+  "Autumn Coral",
+  "Misty Azure",
+  "Twilight Lavender",
+  "Sakura Rose",
+  "Starlight Blonde",
+  "Forest Olive",
+  "Crimson Red",
+  "Ocean Blue"
+ ],
  "hairRamp": "#CE5143,#E76C48,#FDCB73,#FDDC8B,#7A2322"
 }
