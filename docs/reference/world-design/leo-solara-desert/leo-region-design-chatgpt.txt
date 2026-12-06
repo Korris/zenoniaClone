@@ -1,0 +1,90 @@
+Nguồn: ChatGPT (Tan Pham Plus), chat "Thiết kế Tinh Vực Leo" https://chatgpt.com/c/6b158bde-50ec-83ec-89b1-5c33e7100914 (06/12/2026)
+Người dùng: "keu no design cung Leo". Prompt gửi: thông tin world plan (Solara Desert, Lv72-78, Solara Oasis / Gilded Dunes / Eclipse Palace, nối Cinderfall + khí cầu Skydrift Isles) + ảnh tham khảo style (Galecrest master, lineup Galecrest, lineup Celestial); ChatGPT tự quyết mọi thứ.
+
+ASTERIA – LEO: SOLARA DESERT
+The Kingdom of the Dying Sun – Vương quốc của mặt trời tàn lụi.
+
+Đế quốc mặt trời cổ đại từng hùng mạnh, đang bị sa mạc nuốt: công trình khổng lồ, tượng sư tử, sa thạch đỏ, vàng cổ, thủy tinh hóa bởi nhiệt, di tích thờ nhật thực. Lv72-78: quái thường cũng uy nghiêm như miniboss vùng đầu.
+Bốn chủ đề: Đế quốc mặt trời (kiến trúc khổng lồ, vàng cổ, sa thạch) / Ốc đảo hoàng kim (nước xanh ngọc tương phản sa mạc) / Hoang mạc thần tích (cồn cát, hẻm núi, di tích, chiến trường) / Cung điện nhật thực (hắc thạch, vàng kim, mặt trời đen).
+
+1. Tổng thể
+| Map | Vai trò | Bản sắc |
+| Solara Oasis | Làng an toàn | Thành phố thương mại quanh hồ ốc đảo |
+| Gilded Dunes | Săn quái Lv72-78 | Sa mạc, thần tích, nghĩa địa đế quốc |
+| Eclipse Palace | Dungeon Lv76-78 | Cung điện của vị vua mặt trời bị tha hóa |
+Cả ba 72 x 48, nhìn chéo từ nam, nền vẽ liền một bức.
+
+2. Solara Oasis – thành phố sa mạc giàu có, trung tâm giao thương
+- Tây: cổng đá về hẻm núi tro lửa Cinderfall, địa hình chuyển từ đá núi lửa đen sang sa thạch vàng.
+- Trung tâm: hồ nước xanh ngọc tự nhiên, đường vòng quanh và cầu nhỏ.
+- Tây bắc: chợ mái vải, thương nhân, thợ rèn, cửa hàng trang bị.
+- Tây nam: kho đồ, cường hóa, chế tạo.
+- Đông: quảng trường tượng sư tử vàng, bang hội, NPC nhiệm vụ.
+- Đông bắc: bến khí cầu trên nền đá cao nhẹ, dốc rộng đi lên, tới Skydrift Isles.
+- Nam: đại lộ + cổng sư tử vào Gilded Dunes.
+Mọi cửa hàng có sân trước rộng; không đặt trang trí giữa đường chính.
+
+3. Gilded Dunes – chiến trường sa mạc MỞ (không nhiều tầng vách + cầu thang như Galecrest); bãi nối nhau bằng nhiều đường, không tuyến tính.
+| Khu | Cấp | Thiết kế |
+| Sunfang Basin | 72-73 | Lòng chảo cát, xương thú lớn, đá đỏ |
+| Obelisk Fields | 74-75 | Bãi tháp đá cổ, đường lát đá chìm trong cát |
+| Lion King's Necropolis | 76-77 | Tượng sư tử đổ, lăng mộ, sân chiến binh cổ |
+| Royal Hunt | 78 | Chiến trường hoàng gia bất quy tắc, field boss |
+Sân field boss ~20 x 15 ô, đông bắc, nhiều hướng tiếp cận, không tròn, không cột giữa. Cổng dungeon ở cạnh đông: đại môn chạm hai sư tử nuốt mặt trời.
+
+4. Eclipse Palace – từ nắng vàng sang cung điện tối, lạnh, mặt trời đen, ánh đỏ đồng.
+Bố cục tây -> đông: Lion Gate (entrance) -> Central Junction -> hai nhánh chiến đấu (một nhánh Hall of Ashes Lv77) -> hội tụ Eclipse Throne (boss Lv78).
+Kiến trúc lăng mộ hoàng gia + cung điện thờ mặt trời; tường chỉ ở rìa phòng; sảnh nền hắc thạch, viền vàng chìm, hoa văn nhật thực.
+Sân boss: điện ngai vàng CHỮ NHẬT ~22 x 20 ô, ngai sát mép bắc, biểu tượng nhật thực khắc phẳng trên sàn.
+
+5. Quái (giảm tỷ lệ đầu chibi, tăng cơ bắp, giáp nặng, móng vuốt, vũ khí lớn; tông vàng cổ, nâu đỏ, ngà xương, đen obsidian; H = chiều cao hero)
+Gilded Dunes:
+| Sunfang Ravager | 72-73 | 1,8H | vồ, cắn, lao tới | mãnh thú sư tử răng kiếm sáu mắt, bờm đen cháy, giáp đồng vàng trên vai, móng ngà khổng lồ, thân thấp rộng |
+| Dune Reaver | 74-75 | 2,1H | quét song đao diện rộng | chiến binh đầu chó rừng cao lớn, hai đại đao cong, giáp vàng xước, khăn đỏ thẫm rách |
+| Obsidian Praetorian | 76-77 | 2,5H | đập chùy + sóng xung kích | hộ vệ hắc thạch vai cực rộng, giáp vàng nứt, lõi dung nham đỏ trong ngực, chùy đá khổng lồ |
+| Azrakhan, the Gilded Tyrant | 78 | 3,4H (rộng ~4,5H) | field boss | sư tử chiến tranh bốn chân, bờm như vương miện lửa đen, giáp hoàng gia, mặt nạ vàng vỡ nửa, nhật luân lơ lửng sau vai |
+Eclipse Palace:
+| Eclipse Templar | 76 | 2,1H | kỵ sĩ giáp đen vàng, trường kích mặt trời |
+| Solar Revenant | 76-77 | 2,3H | pháp sư xác ướp lơ lửng, nhật luân vỡ |
+| Royal Executioner | 77 | 2,7H | đao phủ đầu sư tử, đại phủ hai tay |
+| Ra'Khalor, the Black Sun King | 78 | 3,8H | vua hình người đầu sư tử đen, vương miện mặt trời gãy, sáu dải giáp vàng dài quanh thân, trường kiếm nhật thực hai lưỡi, nhật luân đen vành vàng đỏ sau lưng. KHÔNG cưỡi thú, không golem, không nhân mã |
+
+6. Skill boss
+Azrakhan (field boss):
+- Royal Rend: quét móng quạt 120°, tầm 5 ô, báo 0,9 s.
+- Tyrant's Charge: lao thẳng 10 ô, rộng 3 ô, báo 1,2 s.
+- Solar Roar: sóng gầm vành khăn bán kính 2-7 ô, báo 1,6 s.
+- Falling Suns: 5 vùng mặt trời rơi bán kính 1,5 ô, báo 1,8 s.
+Ra'Khalor (dungeon boss), 3 giai đoạn: 100-65 % skill 1-2; 65-30 % thêm 3-4; < 30 % mở Total Eclipse. Không chồng hai skill buộc chạy vào vùng an toàn mâu thuẫn.
+1. King's Decree: quét kiếm 160°, tầm 7 ô, báo 1,1 s.
+2. Sunfall Judgment: 3 dải laser nhật thực rộng 2 ô xuyên sân, báo 1,8 s.
+3. Throne of Ashes: thiêu toàn sân, chừa vùng an toàn hình thoi rộng 4 ô, báo 2,3 s.
+4. Four Dead Suns: 4 mặt trời đen phát tia về trung tâm, báo 2 s.
+5. Total Eclipse (ultimate): mặt trời đen giữa sân, cả sân nổ trừ vành an toàn rộng 2,5 ô, báo 2,8 s; lần đầu khi boss còn 30 % HP.
+
+7. Quy chuẩn
+Màu: Cát #DEB775, Sa thạch #A55C3C, Vàng cổ #D4A64D, Ốc đảo #259C98, Hắc thạch #302B38, Nhật thực #B84134.
+- Đường chính 5-7 ô, đường phụ >= 3-4 ô. Bãi săn >= ~14 x 12 ô.
+- Không đảo địa hình / sân trang trí không lối tới.
+- Hạn chế vật cao che hero; tượng, cột, nhà, tường dồn sát biên hoặc cụm nhỏ.
+- 3 hàng ô đáy làm biên chắn.
+- Không vẽ sẵn quái, NPC, hiệu ứng skill, vòng portal, HUD lên tranh nền.
+- Cát bay, mặt trời đen chuyển động, ánh vàng nhấp nháy làm riêng trong engine.
+
+8. Concept V1 (ChatGPT tự chấm chưa đạt, ảnh ở Assets/ArtLibrary/maps/leo/concepts-v1-rejected/):
+- Solara Oasis: giữ bản sắc ốc đảo + bến khí cầu, cần rõ cổng tây.
+- Gilded Dunes: còn giống Galecrest, nhiều tầng cao + sân boss tròn.
+- Eclipse Palace: đúng màu nhưng chưa bố cục tây-đông, điện boss chưa chữ nhật.
+- Lineup: thừa quái, boss dungeon chưa đúng vua sư tử hình người.
+Bản chữ là chuẩn; kiểm flood fill trên lưới 72 x 48 trước khi đưa vào game.
+
+9. Vòng vẽ lại + bộ chốt (06/12 ~23:30-00:10), ảnh ở Assets/ArtLibrary/maps/leo/concepts/
+- V2 (ChatGPT tự chấm): Dunes 8,5 / Eclipse 7,5 / lineup 7,0 / Oasis 8,0.
+- V3 lần đầu lỗi: lặp Gilded Dunes 3 lần, 2 bản có nhãn chữ (rejected/). Sau đó gửi MỖI LƯỢT 1 BỨC + kèm ảnh V2 của chính bức đó thì ra đúng.
+- Lineup V3 hero quá nhỏ (Ra'Khalor ~7H) -> V4.
+Bộ chốt + điểm ChatGPT (tổng 8,95):
+| gilded-dunes-master-chatgpt-3 | 8,5 | vật cản dày ở Obelisk Fields / Necropolis, không spawn sát cột / xương / tượng; đo sân field boss đông bắc; cổng vòm di tích giả phải khác portal thật |
+| eclipse-palace-master-chatgpt-3 | 9,2 | chặn 2 vùng phế tích thấp giữa các nhánh; cầu thang nam sân boss phải nối đường chính; leash quái không kéo vào điện boss |
+| leo-monsters-lineup-chatgpt-4 | 8,8 | tỉ lệ H chưa chuẩn (Sunfang thấp, Ra'Khalor < 3,8H không tính nhật luân): chuẩn hoá khi dựng sprite; hitbox Azrakhan không tính bờm / đuôi / nhật luân |
+| solara-oasis-master-chatgpt-3 | 9,3 | collision cầu cong, cầu thang, đường sau cổng Cinderfall; NPC sát mép quảng trường; lối lên cụm nhà bắc / đông bắc |
+Đủ để chuyển sang dựng map; kiểm bãi quái, sân boss, vùng an toàn skill ở zoom thật 18 x 10 ô.
