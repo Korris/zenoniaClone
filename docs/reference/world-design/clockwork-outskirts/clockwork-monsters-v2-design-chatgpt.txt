@@ -1,0 +1,116 @@
+ChatGPT (Tan Pham) https://chatgpt.com/c/6b12f415-5908-83ec-82a3-474e41b0c791
+
+Chỉnh sửa
+ChatGPT đã nói:
+
+Mình đề xuất bỏ hẳn thiết kế chuột máy và robot càng cua, thay bằng hai sinh vật cơ khí có silhouette mạnh, mang cảm giác quái mid-game thực sự. Giữ nguyên Clockwork Soldier và Juggernaut.
+
+1. Ironfang Hound — Lv.44
+
+Thay thế Gear Rat · Cận chiến
+
+Tính cách: Hung dữ, săn mồi, bảo vệ lãnh địa.
+
+Silhouette: Sói máy bốn chân, vai lớn, thân chắc khỏe, móng vuốt kim loại, bánh răng chìm trong khớp vai, đuôi thép phân đốt.
+
+Khuôn mặt: Mõm giáp nhọn, nanh thép, mắt xanh lam sắc lạnh.
+
+Màu sắc: Đồng cổ, thép xám đen, lõi năng lượng xanh ngọc.
+
+Di chuyển: Bước thấp người, mạnh mẽ như thú săn mồi.
+
+Tấn công: Vồ tới, cắn và quét móng vuốt.
+
+Kích thước: Cao 1,1 lần hero, thân dài khoảng 1,6 lần chiều cao hero.
+
+2. Chrono Sentinel — Lv.46
+
+Thay thế Rogue Automaton · Tầm xa
+
+Tính cách: Lạnh lùng, bí ẩn, chuyên canh giữ công trình cổ.
+
+Silhouette: Pháp sư cơ khí với giáp vai lớn, thân thuôn dài, vòng bánh răng sau lưng, một cánh tay tích hợp pháo năng lượng. Thân dưới gồm các mảnh giáp phân tầng, lơ lửng nhẹ.
+
+Khuôn mặt: Mặt nạ kim loại góc cạnh, khe mắt xanh phát sáng, không có miệng.
+
+Màu sắc: Đồng xỉn, xanh navy, thép đen, năng lượng cyan.
+
+Di chuyển: Lướt chậm, thân nhấp nhô, vòng bánh răng xoay.
+
+Tấn công: Nạp năng lượng vào tay pháo rồi bắn cầu năng lượng.
+
+Kích thước: Cao 1,25 lần hero.
+
+3. Concept lineup
+
+Nhân vật
+
+	
+
+Tỷ lệ chiều cao
+
+	
+
+Chiều cao theo ô
+
+
+
+
+Hero
+
+	
+
+100%
+
+	
+
+1,60
+
+
+
+
+Ironfang Hound
+
+	
+
+110%
+
+	
+
+1,76
+
+
+
+
+Chrono Sentinel
+
+	
+
+125%
+
+	
+
+2,00
+
+
+
+
+Clockwork Soldier
+
+	
+
+105% (theo ảnh tham chiếu)
+
+	
+
+1,68
+
+Hai quái mới sẽ có diện tích hiển thị lớn hơn đáng kể so với quái cũ. Mình chủ động chọn ba silhouette khác biệt: mãnh thú cơ khí – pháp sư cơ khí – lính giáp nặng, tránh cảm giác cả map chỉ toàn robot tròn gắn bánh răng.
+
+ChatGPT có thể mắc lỗi. Hãy kiểm tra thông tin quan trọng.
+Phản hồi mới nhất
+
+
+
+
+Tức thì

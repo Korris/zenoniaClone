@@ -1,0 +1,90 @@
+ChatGPT (pham tan Plus) 05/12/2026, chat https://chatgpt.com/c/6b13cdfa-f1f8-83ec-8139-7a33347f62d9 : review TRONG GAME bản v1 (ảnh docs/reference/world-design/nacreveil-palace/ingame-v1-*.jpg).
+
+Review Nacreveil Palace trong game
+Tổng thể: 8.7/10 — ĐẠT. Không cần vẽ lại map, chủ yếu sửa collision, phân lớp hiển thị và hiệu ứng.
+Hạng mục
+Điểm
+Cảm giác dưới đáy biển
+9.5/10
+Kiến trúc cung điện người cá
+9.5/10
+Vật liệu nền
+8/10
+Bố cục và đường đi
+8.5/10
+Vị trí NPC
+8.5/10
+Độ nổi bật của hero
+8/10
+1. Cảm giác dưới nước — 9.5/10
+Đọc rất rõ là dưới đáy biển, kể cả khi tắt cá và bọt khí. Vực sâu, rong biển, kiến trúc vỏ trai và ánh sáng xanh làm rất tốt.
+Sàn vẫn hơi giống đá lát nhân tạo, nhưng khi nhìn ở camera gameplay thì không còn khó chịu như V1. Không đáng để vẽ lại.
+2. Đường đi và collision — 8.5/10
+Các lỗi và vị trí cần kiểm tra:
+Waystone: ảnh 1 góc trên-phải, hero trông như đang đứng trên mái vỏ trai. Cần kiểm tra collision chân đế và sorting layer.
+Cổng nam: đang chặn đúng theo tình trạng phát triển, nhưng nên có thông báo chưa mở khóa khi người chơi tới gần.
+Đường lên sân hoàng gia đông: kiểm tra collision tại các đoạn cong, tránh hero giẫm lên gờ san hô hoặc bước ra vực.
+Sân hoàng gia tây: đường nối đã rõ, không còn cảm giác khu vực bị cô lập.
+Cửa hàng, kho đồ, lò rèn: kiểm tra collision sát quầy hàng, thùng gỗ, đe và cửa công trình.
+Rong biển lơ lửng: đồng ý bỏ. Đây là lỗi môi trường dễ nhận thấy.
+Qua sơ đồ không thấy lỗi chia cắt đường đi nghiêm trọng. Tuy nhiên, ảnh tĩnh chưa đủ để xác nhận toàn bộ collision và pathfinding.
+3. Vị trí NPC — 8.5/10
+NPC
+Đề xuất
+Shop
+Giữ nguyên
+Smith
+Dịch lên 1 ô, tránh sát mép vực
+Storage
+Giữ nguyên
+Tidekeeper
+Dịch ra khỏi mép san hô khoảng 1 ô
+Royal Guard
+Dịch về phía quảng trường 1 ô
+Envoy
+Giữ nguyên
+Waystone
+Giữ nguyên
+Bounty board
+Giữ nguyên
+Gatekeeper
+Giữ nguyên
+Hai vị trí spare trên sân hoàng gia nên có NPC đặc trưng hoặc nhiệm vụ phụ để người chơi có lý do đi lên.
+4. Hero có chìm vào nền không? — 8/10
+Warrior tóc vàng, áo đỏ vẫn nổi khá tốt. Tuy nhiên, các class màu xanh, trắng và tím có nguy cơ hòa vào nền hơn.
+Nên chỉnh bằng engine:
+Thêm bóng tiếp đất mềm dưới chân, opacity 25–35%.
+Giảm cường độ caustics trên mặt đường khoảng 20–30%.
+Không phủ lớp ám xanh môi trường quá mạnh lên sprite nhân vật.
+Giữ nguyên kích thước hero, không cần phóng to.
+5. Lỗi bổ sung: hiệu năng
+Ảnh chụp có đoạn tụt xuống 28 FPS (35.8 ms) và một số đoạn 48 FPS. Cần kiểm tra particle, overdraw và hiệu ứng ánh sáng động trước khi đưa nhiều người chơi vào làng.
+Kết luận: PASS mỹ thuật. Ưu tiên sửa sorting Waystone, collision mép vực, rong lơ lửng, độ nổi của nhân vật và tối ưu FPS. Sau khi xử lý các điểm này, map có thể đạt 9–9.3/10.
+
+=== Chấm lại sau khi sửa (v2: chặn đỉnh waystone, bỏ rong dán, dời 3 chỗ NPC; ảnh ingame-v2-waystone-solids-checks.jpg) ===
+Chấm lại: 9.2/10 — PASS. Bản này đủ tốt để chốt map.
+Hạng mục
+Điểm
+Đánh giá
+Cảm giác dưới nước
+9.5/10
+Đạt
+Collision Waystone
+9/10
+Đã hết lỗi đứng đè mái
+Collision đường đi
+9/10
+Khá chính xác
+Vị trí NPC
+9.5/10
+Hợp lý hơn trước
+Mỹ thuật tổng thể
+9.3/10
+Không cần vẽ lại
+Collision còn 3 điểm cần kiểm tra:
+Lò rèn (ảnh dưới-trái): hero vẫn trông như đứng chồng lên mép đe. Kiểm tra footprint của đe và sorting layer.
+Cổng đông (ảnh giữa-trái): vùng chặn cạnh san hô hơi vuông, có thể gây vướng khi đi chéo sát mép đường.
+Sân hoàng gia tây (ảnh dưới-phải): collision dạng bậc thang ở đoạn đường cong có thể khiến hero bị khựng khi chạy chéo. Kiểm tra thực tế bằng cả 8 hướng.
+Các vị trí NPC sau khi dời đều hợp lý. Waystone đã cải thiện rõ rệt. Không thấy lỗi collision nghiêm trọng khác qua ảnh tĩnh.
+Chốt Nacreveil Palace, không cần V3. Chỉ kiểm thử ba điểm collision trên và chỉnh hệ thống bóng chân, caustics chung sau.
+Ghi chú agent: 'hero chồng lên đe' là do --tp 8,33 đặt hero vào ô chặn (lò rèn) khi chụp, không phải lỗi rows; góc vuông / bậc thang: engine bo góc lồi (TileMapBase.RoundedCorners), chưa thử đi chéo 8 hướng.

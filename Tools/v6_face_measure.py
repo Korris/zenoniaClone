@@ -30,7 +30,7 @@ def _cell(a, d, cw=406, ch=510):
 
 def compose(res, cls, d, style=0):
     """(full cell, head-only cell) of class cls, dir d, idle, as HeroLayeredView places them (no weapons, no recolour)."""
-    root = os.path.join(res, "Data/classes/%s/test-skins/trickster-baked" % cls)
+    root = os.path.join(res, "Data/classes/%s/test-skins/%s" % (cls, os.environ.get("MEASURE_SKIN", "trickster-baked")))  # MEASURE_SKIN=greatsword (08/12)
     b = json.load(open(os.path.join(root, "body.json"), encoding="utf-8"))
     c = json.load(open(os.path.join(root, "class.json"), encoding="utf-8"))
     hd = next(h for h in c["hair"] if h["style"] == style)

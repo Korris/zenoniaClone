@@ -396,7 +396,7 @@ HEAD_SCALE = {0: 0.94}
 HEAD_GLOBAL = 0.93  # 01/12 face normalisation (v6_face_measure.py): Warrior face 36 % of chin->sole -> 34 % like the reference / females
 NECK_DROP = 2
 WALK_DY = {0: 18, 1: 16, 2: 14, 3: 10, 4: 0, 5: 2, 6: 11, 7: 8}  # V6.2 walk: extra head dy per dir, set by eye on the neck strips (02/12)
-V64_DY = {}  # V6.4 walk (03/12): extra head dy per dir, by eye on Tools/warrior-v64-walk-proof.py neck strips
+V64_DY = {4: -30}  # 04-12 evening, 3D-template walk: up view head sat low (hair hid the hood; user: "walk up sao cổ ngắn vậy"). V6.4 walk (03/12): extra head dy per dir, by eye on Tools/warrior-v64-walk-proof.py neck strips
 V64_DX = {}
 # V6.4 walk: {(dir, frame): ((right fist = sword), (left fist = shield))} in GAME px (installed walk.png cell), read on 20 px grid strips
 # of the installed sheet (03/12): the patch tracker jumps between the two gloves when the arms swing past each other. Right view: the
@@ -413,6 +413,29 @@ V64_FIST_FIX = {
     (1, 0): ((165, 357), (270, 345)), (1, 1): ((145, 362), (275, 350)), (1, 2): ((142, 377), (272, 362)), (1, 3): ((132, 365), (265, 342)),
     (1, 4): ((120, 347), (272, 345)), (1, 5): ((142, 367), (275, 345)), (1, 6): ((145, 357), (280, 350)), (1, 7): ((145, 367), (267, 340)),
 }
+# 04/12 evening: all 8 walk dirs redrawn over the 3D pose template (walk-v64/src/*-3d.png): the by-eye fists above belong
+# to the old pictures, so they are dropped for every redrawn dir (the tracker reads the new fists).
+V64_3DPOSE_DIRS = {0, 1, 2, 3, 4, 5, 6, 7}
+V64_FIST_FIX = {k: v for k, v in V64_FIST_FIX.items() if k[0] not in V64_3DPOSE_DIRS}
+# d1 (down-right) 3D-template walk: the tracker put the shield fist on a star of the shorts; fists read on the 2x grid
+# (warrior-v64-walk-proof.py grid 1), ((right fist = sword), (left fist = shield)) in game px, 04-12 evening
+V64_FIST_FIX.update({
+    (1, 0): ((165, 330), (255, 360)), (1, 1): ((175, 365), (258, 355)), (1, 2): ((158, 372), (258, 342)),
+    (1, 3): ((112, 355), (275, 315)), (1, 4): ((110, 345), (268, 312)), (1, 5): ((115, 345), (268, 318)),
+    (1, 6): ((155, 358), (268, 335)), (1, 7): ((225, 338), (258, 355)),
+})
+# d5 / d6 / d7 (left views) read the same way (04-12 evening): the tracker jumped to the hips / shorts for the shield fist
+V64_FIST_FIX.update({
+    (5, 0): ((240, 330), (122, 337)), (5, 1): ((245, 337), (120, 340)), (5, 2): ((252, 342), (117, 342)),
+    (5, 3): ((280, 337), (120, 292)), (5, 4): ((280, 337), (122, 290)), (5, 5): ((280, 337), (125, 292)),
+    (5, 6): ((255, 340), (117, 340)), (5, 7): ((240, 330), (125, 337)),
+    (6, 0): ((157, 312), (250, 370)), (6, 1): ((147, 327), (247, 370)), (6, 2): ((205, 330), (207, 372)),
+    (6, 3): ((235, 350), (145, 335)), (6, 4): ((235, 350), (155, 330)), (6, 5): ((225, 350), (167, 355)),
+    (6, 6): ((210, 345), (207, 372)), (6, 7): ((155, 325), (240, 365)),
+    (7, 0): ((150, 307), (305, 352)), (7, 1): ((147, 317), (287, 362)), (7, 2): ((150, 355), (245, 370)),
+    (7, 3): ((165, 350), (235, 337)), (7, 4): ((160, 350), (215, 335)), (7, 5): ((160, 350), (227, 360)),
+    (7, 6): ((147, 347), (245, 372)), (7, 7): ((142, 320), (302, 352)),
+})
 WALK_DX = {2: -6}  # V6.2 walk: extra head dx per dir (d2 / d6: head over the torso, not pushed forward), by eye (02/12)
 SHOE_KY, SHOE_KX = 0.82, 0.92
 EYE_K = 1.0

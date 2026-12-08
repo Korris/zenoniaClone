@@ -1,0 +1,126 @@
+ASTERIA — MAP CONNECTION LIST (source of truth: code, 05/12/2026, branch ro-soft-adventure)
+Read from Assets/Scripts/Maps/MapRegistry.cs, each map class's PortalList (Assets/Scripts/Maps/*Map.cs), MapSpawnTable.cs (camps, BossFor, BossTileFor), MonsterDef.cs (levels).
+Coordinates are tiles, x from the left, y from the TOP (row 0 = top). "pos" = rough place on the map as % of width / height.
+Level band = what the in-game World Map window shows (WorldMapData.LevelText: min-max of the camp monsters; towns show "Safe Zone").
+
+======================================================================
+LIVE MAPS (MapRegistry.LiveMaps)
+======================================================================
+
+REGION TAURUS (Lv1-10, design: south-west of the world)
+----------------------------------------------------------------------
+1. Willowbrook Village   id tauWillowbrookVillage   VILLAGE (start town)   96x64   Safe Zone
+   - South city gate (x46-52, y48; pos 51% / 75%, bottom-centre, foot of the arch)  -> Clover Meadows (arrives at its village gate)
+   - Caravan stop on the west market street (x9, y38-39; pos 9% / 60%, west edge)   -> Aurelith Capital (arrives at Central Station). Travel link (caravan / train), not a walking road.
+   - No other exits. (Design: Taurus -> Gemini by a forest road to the north-west, on foot: NOT built, no gate in code.)
+
+2. Clover Meadows        id tauCloverMeadows        FIELD (hunting)        96x64   Lv. 1-10 (camps climb from south to north)
+   - Village gate (x46-49, y60; pos 49% / 94%, bottom-centre)                        -> Willowbrook Village (south city gate road)
+   - Dungeon door / stone arch (x56-59, y2; pos 60% / 3%, top edge right of centre)  -> Ancient Root Shrine
+   - Field boss: Brambleback Matriarch Lv9 at (8,5) = Brambleback Nest, north-west corner.
+   - Camps: Cloverfield A/B Lv1 (south), Rabbit Hills Lv3 (west), Brookside Lv4 (east), Mushroom Grove Lv5, Bramble Thicket A/B Lv6-7,
+     Elderwood Edge Lv7-8, Ancient Roots A/B Lv9-10 (north).
+
+3. Ancient Root Shrine   id tauAncientRootShrine    DUNGEON                96x64   Lv. 8-10, boss Lv10
+   - Exit (x5-8, y33; pos 7% / 52%, west side)                                         -> Clover Meadows (dungeon door)
+   - Areas: 01 Tangled Root Passage (SW, Lv8) -> 02 Amber Memory Hall (middle, Lv9) -> antechamber (Rune Bark Guardians Lv10) -> 03 Heartroot Sanctuary (NE).
+   - Boss: Elder Root Guardian Lv10 at (75,10), north-east.
+
+REGION LIBRA (Lv43-50, design: due north, the capital in the centre of the continent)
+----------------------------------------------------------------------
+4. Aurelith Capital      id aurelithCapital         VILLAGE (capital)      96x64   Safe Zone
+   - Central Station platform (x83-84, y38; pos 87% / 59%, east side)                 -> Willowbrook Village (caravan stop). Train link.
+   - North gate (x49-53, y10; pos 53% / 16%, top-centre, end of the avenue)           -> Clockwork Outskirts (its south gate)
+   - West gate beside the Card Hall (x7-9, y35; pos 8% / 55%, west edge)              -> Willowbrook Village (caravan stop). Code comment: TEMPORARY.
+
+5. Clockwork Outskirts   id clockworkOutskirts      FIELD                  72x48   Lv. 44-48, field boss Lv49
+   - South gate (x33-36, y44; pos 48% / 92%, bottom-centre)                           -> Aurelith Capital (north gate)
+   - North-west stone arch (x9-11, y4; pos 14% / 8%, top-left)                        -> Hall of Judgement
+   - East road (x70, y13-15; pos 97% / 29%, east edge, upper part)                     -> Galecrest Frontier (its west gate)  [crosses into Sagittarius]
+   - Field boss: Clockwork Juggernaut Lv49 at (59,8), Grand Clock Basin, north-east.
+   - Areas: Copperfield Yard (SW, Lv44), Broken Aqueduct (centre / SE, Lv46), Gearworks Passage (NW plateau, Lv48), Grand Clock Basin (NE).
+
+6. Hall of Judgement     id hallOfJudgement         DUNGEON                72x48   Lv. 47-49, boss Lv50
+   - Arch gate in the south wall (x10-12, y36; pos 15% / 75%, south-west)            -> Clockwork Outskirts (NW stone arch)
+   - Areas: Fallen Vestibule (SW, Lv47) -> Chamber of Balance (NW, Lv48) -> Shattered Passage (centre) -> Tribunal Court (E, Lv49) -> Hall of Final Verdict (NE).
+   - Boss: Aegis Arbiter Lv50 at (55,11), north-east.
+
+REGION SAGITTARIUS (Lv51-57, design: north-east)
+----------------------------------------------------------------------
+7. Galecrest Frontier    id galecrestFrontier       FIELD                  72x48   Lv. 51-55, field boss Lv56
+   - West gate / trade road (x1, y32-34; pos 1% / 69%, west edge, lower part)          -> Clockwork Outskirts (east road)  [back to Libra]
+   - East nomad gate (x69-70, y10-11; pos 97% / 22%, east edge, upper part)            -> Celestial Archery Grounds
+   - North gate (top edge, about x32; pos ~45% / 0%): PAINTED CLOSED, solid, no portal -> future Windrunner Camp (Sagittarius village, not built)
+   - Field boss: Tempest Chieftain Lv56 at (59,7), Crown of the Gale plaza, north-east.
+   - Areas: Windward Meadow (SW, Lv51), Broken Spear Canyon (NW + centre, Lv53), Stormwatch Ridge (E / SE, Lv55), Crown of the Gale (NE).
+
+8. Celestial Archery Grounds id celestialArcheryGrounds DUNGEON           72x48   Lv. 54-56, boss Lv57
+   - West gate / armillary pillars (x1, y22-24; pos 1% / 48%, west edge, middle)      -> Galecrest Frontier (east nomad gate)
+   - Layout: reception court (W, Lv54) -> arrow corridor east -> north + south shooting ranges (Lv55) -> wind trial court (Lv56) -> boss court (E middle).
+   - Boss: Asterion Lv57 at (62,23), east middle.
+
+REGION CANCER (Lv19-26, design: far west, by the sea)
+----------------------------------------------------------------------
+9. Nacreveil Palace      id nacreveilPalace         VILLAGE (sea-floor mermaid palace)  72x48   Safe Zone
+   - East royal shell gate (x66-68, y29; pos 93% / 60%, east side)                    -> Lunar Reef Temple (its SW shell gate)
+   - South tidal gate (about x36, y43; pos 50% / 90%, bottom-centre): PAINTED, BLOCKED, no portal -> future Pearlharbor (surface port town, not built)
+   - Pearl waystone in the middle of the plaza (design only, no teleport code).
+   - In MapRegistry.UnlinkedTestMaps: no portal leads in from the rest of the world (reach with `--map nacreveilPalace`).
+
+10. Lunar Reef Temple    id lunarReefTemple         DUNGEON (sea floor)    72x48   Lv. 24-26, boss Lv27
+   - South-west shell gate (x8-12, y33; pos 14% / 69%, south-west)                    -> Nacreveil Palace (east royal shell gate)
+   - Areas: reception hall (SW) -> A Pearl Reef (Lv24) -> B Tidal Chamber ruins (NW, Lv25) -> C Moonlit Trench (south-middle, Lv26) -> D Lunar Sanctum (E).
+   - Boss: Mooncarapace Lv27 at (59,22), east.
+   - In MapRegistry.UnlinkedTestMaps (`--map lunarReefTemple`).
+
+======================================================================
+TRAVEL GRAPH (live, every link is two-way unless noted)
+======================================================================
+Willowbrook Village --(south gate, walk)--> Clover Meadows --(north door)--> Ancient Root Shrine
+Willowbrook Village <==(caravan stop <-> Central Station, train/caravan)==> Aurelith Capital
+Aurelith Capital (west gate, TEMP) ---> Willowbrook Village   (one-way extra entrance; Willowbrook's return is its caravan stop)
+Aurelith Capital --(north gate)--> Clockwork Outskirts --(NW arch)--> Hall of Judgement
+Clockwork Outskirts --(east road)--> Galecrest Frontier --(east gate)--> Celestial Archery Grounds
+Galecrest Frontier --(north gate, CLOSED)--> [Windrunner Camp, coming]
+[Pearlharbor, coming] --(tidal barrier, CLOSED)--> Nacreveil Palace --(east shell gate)--> Lunar Reef Temple
+Cancer pair is an island in the graph: unreachable from Willowbrook / Aurelith in the current game.
+
+Village-to-village routes today:
+- Willowbrook -> Aurelith: caravan/train (1 hop) [or Aurelith -> Willowbrook also by the west gate].
+- Aurelith -> Galecrest (no village yet): Aurelith -> Clockwork Outskirts -> Galecrest Frontier.
+- Nacreveil Palace: no route from any other village.
+
+======================================================================
+PLANNED BUT NOT BUILT (world design docs)
+======================================================================
+Sources: docs/reference/world-design/asteria-world-layout-v2-table-chatgpt.txt (World Master Plan V3), asteria-remaining-36-maps-frost-hollow-style-chatgpt.txt,
+cancer-mermaid-palace-placement-decision.txt, galecrest-frontier/galecrest-frontier-design-chatgpt.txt.
+- Windrunner Camp (Sagittarius village, Lv51-57): north branch of Galecrest Frontier, rest + trade stop, not on the main road. Gate painted closed.
+  Windrunner Caravan Post planned (travel network).
+- Pearlharbor (Cancer surface port town, Lv19-26): tidal barrier at the end of its harbour -> Nacreveil Palace south tidal gate. Pearlharbor Port = ship/travel station.
+- Silvermoon Shores (Cancer hunting map, Lv19-26): shore field of Pearlharbor. Original 36-map table linked it to Lunar Reef Temple too.
+- Region links in the design (ring by level): Taurus -> Gemini (forest road NW, walk); Gemini -> Cancer (river to the harbour, ship); Cancer -> Capricorn (coastal ship, then walk);
+  Virgo -> Libra (forest avenue, walk); Libra -> Sagittarius (trade road to the highlands, walk) [BUILT: Clockwork east road]; Sagittarius -> Scorpio (pass down to the swamp, walk).
+- Travel network: Willowbrook Caravan Station <-> Aurelith Central Station free after the Taurus quest (~Lv8-10); other villages join when first discovered.
+
+======================================================================
+MISMATCHES CODE vs DESIGN
+======================================================================
+1. Cancer (Nacreveil Palace + Lunar Reef Temple) has no way in: Pearlharbor is not built, both are UnlinkedTestMaps.
+2. Original design linked Silvermoon Shores -> Lunar Reef Temple; the 05/12 decision moved the dungeon entrance to Nacreveil Palace's east gate (Lunar Reef's only gate).
+   Silvermoon Shores, when built, connects only to Pearlharbor unless decided otherwise.
+3. Aurelith west gate -> Willowbrook is marked TEMP: a city gate that lands you in another region's village (no field between). Design has Libra reached
+   from Virgo through a forest avenue; this gate is where that road would go.
+4. Willowbrook <-> Aurelith: design says horse caravan ("xe ngựa") from Willowbrook's caravan station; code says "train" at Aurelith's station and "caravan stop" in Willowbrook.
+   Design also says it opens after the Taurus quest (~Lv8-10); code has no gate on it (always open).
+5. Lunar Reef Temple boss Mooncarapace Lv27 is above the Cancer band Lv19-26 (27 is Capricorn's first level). Design table lists the dungeon as Lv26.
+6. Clover Meadows field boss (Lv9) and Ancient Root Shrine (Lv8-10) overlap; fine for Taurus but the shrine's band starts below the field's top camps.
+7a. Willowbrook's gate to Clover Meadows is on its SOUTH side, and you arrive on Clover's SOUTH edge too (Clover's camps then climb north to the shrine).
+   Geographically odd (walking south out of town, arriving at the south of the field); ChatGPT's Taurus sheet draws a looping road to keep both gates true.
+7. No exits toward Gemini (from Taurus), Virgo (into Libra) or Scorpio (from Sagittarius) exist yet, not even painted closed (only Galecrest's north gate and Nacreveil's south gate are painted-closed gates).
+
+======================================================================
+LEGACY MAPS (MapRegistry.LegacyMaps — compiled, OFF the live game, only with --legacy-maps)
+======================================================================
+Frost Hollow, Oakhaven Village, Sunspire Oasis, Amber Dunes, Frostfang Den, Emberfen Marsh, Sunken Reliquary, Thatch Village, Willowbrook Meadows,
+Bramblewood Forest, Rootburrow 1F/2F/3F, Thornheart Chamber, Sunbreak Foothills, Scorpion Gorge. Not part of the Asteria route maps.

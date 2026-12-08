@@ -1,0 +1,907 @@
+Review Embermaw Caldera — Collision & Occlusion
+
+Điểm tổng thể: 8,5/10. Bản ghép bốn cửa sổ khá liền mạch, đường đi rõ ràng, ba cổng có sân tiếp cận hợp lý. Địa hình đã thể hiện được cảm giác di chuyển giữa những đảo đá trên hồ dung nham.
+
+Chất lượng tranh nền sau khi ghép
+
+9.3/10
+
+Va chạm địa hình
+
+8.5/10
+
+Cầu và cầu thang
+
+9.0/10
+
+Footprint và mảnh che
+
+8.2/10
+
+Vị trí bãi quái
+
+7.8/10
+
+Sân field boss
+
+7.5/10
+
+Mình đánh giá theo tọa độ trên lớp collision và hình dạng thực tế của tranh đã ghép, không ép theo tọa độ của bản thiết kế ban đầu nữa. Các tọa độ dưới đây là vùng cần kiểm tra, có thể lệch một ô ở mép vật do phối cảnh.
+
+1. P0 — Những lỗi phải sửa trước khi đặt quái
+
+Tọa độ (x,y)
+
+	
+
+Lỗi
+
+	
+
+Cách sửa
+
+
+
+
+(20–23,39)
+
+	
+
+Một số ô đi được lấn lên chân mỏm bazan ở phía nam hồ magma bên trái
+
+	
+
+Chặn theo chân đá thực tế, không chặn toàn bộ phần cao
+
+
+
+
+(14–16,43–44)
+
+	
+
+Đường đi sát cụm cột đổ và mép vách nam
+
+	
+
+Kiểm lại footprint, tránh hero đứng trên chân cột hoặc mép vực
+
+
+
+
+(60–63,33–36)
+
+	
+
+Một số ô đi được lấn vào đá sa thạch và chân vách chuyển vùng
+
+	
+
+Chặn các chân đá nhô ra, giữ đường cát liên tục
+
+
+
+
+(53–55,17–21)
+
+	
+
+Cầu dọc dẫn lên boss có chiều rộng hữu dụng khá hẹp
+
+	
+
+Bảo đảm tối thiểu 2 ô liên tục, tốt nhất 3 ô
+
+
+
+
+(25–30,8–9)
+
+	
+
+Bãi Brute nằm ngay sân trước Infernal Forge
+
+	
+
+Dời spawn khỏi trục tiếp cận cổng dungeon
+
+
+
+
+(54,10)
+
+	
+
+Sân boss không đủ rộng để triển khai hai skill theo thông số ban đầu
+
+	
+
+Điều chỉnh kích thước boss và phạm vi kỹ năng
+
+P0 quan trọng nhất: Sân boss
+
+Quan sát lớp collision, sân Magmaheart thực tế chỉ khoảng 12 × 8 ô đi được, nhỏ hơn đáng kể so với 22 × 18 ô trong thiết kế chữ.
+
+Nếu giữ boss cao 3,1H, chiều dài thân 4,8H thì không gian né đòn sẽ rất hạn chế, nhất là khi nhiều người cùng đánh boss.
+
+Mình đề xuất giữ tranh nền, sửa gameplay:
+
+Thông số
+
+	
+
+Cũ
+
+	
+
+Đề xuất mới
+
+
+
+
+Chiều cao boss
+
+	
+
+3,1H
+
+	
+
+2,7H
+
+
+
+
+Chiều dài boss
+
+	
+
+4,8H
+
+	
+
+3,8H
+
+
+
+
+Caldera Stampede — chiều dài
+
+	
+
+11 ô
+
+	
+
+6 ô
+
+
+
+
+Caldera Stampede — chiều rộng
+
+	
+
+4 ô
+
+	
+
+3 ô
+
+
+
+
+Heart of the Volcano — bán kính ngoài
+
+	
+
+7,5 ô
+
+	
+
+4 ô
+
+
+
+
+Heart of the Volcano — bán kính an toàn
+
+	
+
+3 ô
+
+	
+
+2 ô
+
+
+
+
+Thời gian niệm skill 1
+
+	
+
+1,8s
+
+	
+
+1,8s
+
+
+
+
+Thời gian niệm skill 2
+
+	
+
+2,6s
+
+	
+
+2,6s
+
+Boss khi lao tới mép sân phải dừng trước vùng chặn, không lao xuống cầu thang. Cũng cần kiểm tra vùng an toàn của skill 2 có đủ chỗ đứng ngoài hitbox boss.
+
+2. P1 — Các ô collision cần tinh chỉnh
+Ô đi được nhưng có nguy cơ đè lên vật
+
+Tọa độ gần đúng
+
+	
+
+Vật thể cần kiểm tra
+
+
+
+
+(13–14,17–19)
+
+	
+
+Chân banner và đá cạnh Cinderfall
+
+
+
+
+(18–20,12–13)
+
+	
+
+Chân các cung đá đổ
+
+
+
+
+(32–33,16–17)
+
+	
+
+Chân pha lê gần đường Forge
+
+
+
+
+(29–30,20)
+
+	
+
+Chân pha lê cạnh hồ magma
+
+
+
+
+(41–42,27–28)
+
+	
+
+Mép chân cụm pha lê lớn
+
+
+
+
+(9–10,36–37)
+
+	
+
+Chân cụm cột đổ phía tây nam
+
+
+
+
+(63–65,36–37)
+
+	
+
+Chân cọ và đá sa thạch
+
+Nhìn chung không thấy lỗi nghiêm trọng kiểu cả một hồ magma lớn được đánh dấu đi được. Phần lớn sai lệch tiềm ẩn tập trung tại mép footprint của vật.
+
+Ô có nguy cơ bị chặn thừa
+
+Tọa độ gần đúng
+
+	
+
+Nhận xét
+
+
+
+
+(17–18,9–10)
+
+	
+
+Mép đường vòng lên Forge
+
+
+
+
+(30–31,12–14)
+
+	
+
+Mép phải đường xuống cầu thang Forge
+
+
+
+
+(10–11,26–27)
+
+	
+
+Đường vòng phía tây bị bó hẹp bởi ô chặn
+
+
+
+
+(13–14,29–30)
+
+	
+
+Đầu cầu dưới bên trái
+
+
+
+
+(38–40,35–37)
+
+	
+
+Đường giữa hai cụm vách đá
+
+
+
+
+(58–60,37–38)
+
+	
+
+Đường chuyển tiếp từ bazan sang cát
+
+Chỉ mở thêm ô nếu toàn bộ footprint di chuyển của hero nằm trên mặt đất hợp lệ.
+
+Kiểm tra lối hẹp
+
+Ba cầu ngang: nhìn chung đạt, mặt cầu liên tục.
+
+Cầu thang Infernal Forge: nối đúng sân trên và đường dưới.
+
+Cầu dọc boss: cần kiểm độ rộng hữu dụng.
+
+Những điểm dễ xảy ra nút thắt khi nhiều người đi cùng:
+
+(11–13,26–29).
+
+(30–32,13–16).
+
+(38–40,34–38).
+
+(53–55,17–21).
+
+Chưa thấy đường nào chắc chắn bị đứt hoàn toàn qua ảnh. Tuy nhiên, nên chạy flood fill với footprint hero thực tế, không chỉ kiểm từng ô đơn lẻ.
+
+3. Review mảnh che — Occlusion
+
+Các mảnh hiện tại làm khá đúng nguyên tắc vật lý. Đặc biệt là cột cầu phía trước, cụm pha lê giữa đường, hai banner cạnh cầu thang boss và cây cọ phía đông nam.
+
+Những vị trí có khả năng cần bổ sung mảnh che:
+
+Tọa độ chân vật gần đúng
+
+	
+
+Vật
+
+	
+
+Ưu tiên
+
+
+
+
+(17,8)
+
+	
+
+Cụm cột bên trái Forge
+
+	
+
+P1
+
+
+
+
+(20–23,13)
+
+	
+
+Hai cung đá đổ
+
+	
+
+P1
+
+
+
+
+(15,21)
+
+	
+
+Trụ đuốc cạnh đầu cầu tây
+
+	
+
+P1
+
+
+
+
+(39–41,19–20)
+
+	
+
+Cụm cột đổ cạnh đường giữa
+
+	
+
+P1
+
+
+
+
+(30–32,28–29)
+
+	
+
+Cụm cột cạnh hồ magma trái
+
+	
+
+P1
+
+
+
+
+(45–47,28–29)
+
+	
+
+Cụm cột cạnh pha lê phía đông
+
+	
+
+P1
+
+
+
+
+(29–33,36–37)
+
+	
+
+Cụm cột và đá ở đảo phía nam
+
+	
+
+P1
+
+
+
+
+(50–53,36–37)
+
+	
+
+Cụm ba cột đổ đông nam
+
+	
+
+P1
+
+
+
+
+(59–61,27–28)
+
+	
+
+Cụm cột cạnh đường về Solara
+
+	
+
+P1
+
+
+
+
+(7,19) và (11,18)
+
+	
+
+Trụ đuốc hai bên cổng Cinderfall
+
+	
+
+P2
+
+Chỉ bổ sung mảnh che ở những vật có đất đi được phía sau chân. Nếu phía sau là magma hoặc toàn bộ vách đã chặn thì không cần tách.
+
+Riêng ba cầu ngang, các mảnh cột phía trước hiện tại là hợp lý. Nếu có phần gờ lan can chạy ngang nhô cao hơn mặt cầu, nên tách cả gờ đó để che bàn chân hero khi đi sát mép trước.
+
+4. Review vị trí bãi quái
+
+Quái
+
+	
+
+Vùng spawn bạn chọn
+
+	
+
+Điểm
+
+	
+
+Đánh giá
+
+
+
+
+Pangolin
+
+	
+
+(50–56,38–40)
+
+	
+
+8,5
+
+	
+
+Tốt, có khoảng chạy
+
+
+
+
+Pangolin
+
+	
+
+(59–63,35–36)
+
+	
+
+7
+
+	
+
+Gần chân vách, cần lọc ô
+
+
+
+
+Salamander
+
+	
+
+(34–39,25–28)
+
+	
+
+8
+
+	
+
+Vị trí tốt nhưng cạnh đường chính
+
+
+
+
+Salamander
+
+	
+
+(31–40,41–42)
+
+	
+
+9
+
+	
+
+Khá rộng, phù hợp quái cận chiến
+
+
+
+
+Moth
+
+	
+
+(32–36,17–19)
+
+	
+
+7,5
+
+	
+
+Hơi gần đường hẹp và pha lê
+
+
+
+
+Moth
+
+	
+
+(9–14,22–23)
+
+	
+
+7
+
+	
+
+Gần đầu cầu, dễ bắn người đang di chuyển
+
+
+
+
+Brute
+
+	
+
+(23–32,8–9)
+
+	
+
+6
+
+	
+
+Chiếm sân trước dungeon
+
+
+
+
+Brute
+
+	
+
+(15–17,13–15)
+
+	
+
+7
+
+	
+
+Hơi chật với quái cao 2,05H
+
+
+
+
+Boss
+
+	
+
+(54,10)
+
+	
+
+8
+
+	
+
+Đúng tâm sân, cần giảm phạm vi skill
+
+Đề xuất chỉnh lại spawn
+
+Quái
+
+	
+
+Vùng đề xuất
+
+
+
+
+Pangolin 1
+
+	
+
+Giữ (50–56,38–40)
+
+
+
+
+Pangolin 2
+
+	
+
+(59–62,34–36), lọc chân đá
+
+
+
+
+Salamander 1
+
+	
+
+(35–39,26–29)
+
+
+
+
+Salamander 2
+
+	
+
+Giữ (31–40,41–42)
+
+
+
+
+Moth 1
+
+	
+
+(33–36,17–19)
+
+
+
+
+Moth 2
+
+	
+
+(10–13,21–23), hạn chế truy đuổi lên cầu
+
+
+
+
+Brute 1
+
+	
+
+(15–19,9–11), tránh trục trước cổng
+
+
+
+
+Brute 2
+
+	
+
+(12–15,14–16)
+
+
+
+
+Boss
+
+	
+
+Giữ (54,10)
+
+Các vùng đề xuất vẫn cần lọc theo collision thực tế. Không spawn ngay trên cầu, cầu thang hoặc footprint vật trang trí.
+
+Về khoảng cách cấp độ, cách phân bố hiện tại khá hợp lý: người chơi từ Solara gặp Pangolin trước, tiếp đến Salamander, Moth và cuối cùng là Brute ở phía tây bắc.
+
+5. Portal và vùng HUD
+
+Hạng mục
+
+	
+
+Đánh giá
+
+
+
+
+Portal Solara
+
+	
+
+Đạt, nằm đúng lòng vòm
+
+
+
+
+Điểm đến (61,30)
+
+	
+
+Đạt, trên đường rộng
+
+
+
+
+Cinderfall Highlands
+
+	
+
+Đạt, niêm phong rõ
+
+
+
+
+Infernal Forge
+
+	
+
+Đạt, đã có sân tiếp cận
+
+
+
+
+Ba hàng y45–47
+
+	
+
+Đạt về cơ bản, nên xác nhận chặn tuyệt đối
+
+Nên đặt vùng không spawn quái bán kính 4–5 ô quanh điểm đến (61,30), tránh người chơi vừa chuyển map đã bị đánh.
+
+6. Tổng kết mức độ ưu tiên
+P0
+
+Bắt buộc trước khi hoàn thiện
+
+Điều chỉnh kích thước boss và phạm vi hai skill.
+Kiểm tra các ô đi được lấn chân vách, đá.
+Kiểm tra cầu dọc lên boss đủ chiều rộng.
+Dời Brute khỏi sân trước Infernal Forge.
+Chạy flood fill toàn map từ (61,30).
+
+P1
+
+Nên sửa
+
+Bổ sung các mảnh che còn thiếu.
+Tinh chỉnh collision tại sáu vùng đường hẹp.
+Lọc spawn theo footprint và giới hạn leash quái.
+
+P2
+
+Hoàn thiện thêm
+
+Kiểm tra occlusion trụ đuốc cạnh cổng.
+Kiểm tra gờ lan can cầu che chân hero.
+Kiểm tra chiều sâu khi nhiều hero đứng cạnh nhau.
+
+Không cần vẽ lại tranh nền. Chất lượng art đã đạt. Những vấn đề còn lại chủ yếu xử lý bằng collision, occlusion và thông số gameplay. Sau khi sửa các mục P0 và P1, mình kỳ vọng map đạt khoảng 9,3/10.
+
+Lưu ý: đây là review trực quan từ hai ảnh, chưa phải kết quả chạy thử collision trong engine. Các tọa độ nghi ngờ cần được xác nhận bằng debug hitbox trước khi sửa hàng loạt.
+
+ChatGPT có thể mắc lỗi. Hãy kiểm tra thông tin quan trọng.
+Phản hồi mới nhất
+
+
+
+
+Vừa

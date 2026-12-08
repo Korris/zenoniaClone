@@ -1,0 +1,75 @@
+ChatGPT (pham tan Plus) 05/12/2026, chat https://chatgpt.com/c/6b13cdfa-f1f8-83ec-8139-7a33347f62d9 : tự review ảnh mood test + thông số bản tổng thể V1.
+
+1. Tự review mood test Nacreveil Palace
+Điểm cảm giác dưới đáy biển: 9/10. ĐẠT để triển khai bản tổng thể, nhưng cần chỉnh vật liệu.
+Ngay cả khi bỏ toàn bộ cá và bọt khí, ảnh vẫn đọc được là cung điện dưới nước nhờ tia sáng xuyên nước, vực xanh sâu, rong biển, san hô, kiến trúc vỏ trai và sắc xanh bao phủ toàn cảnh.
+Đặc biệt, đã giải quyết được lỗi sàn cát vàng mà chủ game từng phàn nàn. Tuy nhiên, lỗi nền giống đường lát trên đất liền vẫn còn một phần.
+Hạng mục
+Điểm
+Nhận xét
+Không khí dưới nước
+9.5/10
+Ánh sáng và chiều sâu rất tốt.
+Kiến trúc người cá
+9.5/10
+Có bản sắc riêng, mái vỏ trai rất hợp chủ đề.
+Nền đá rạn
+7.5/10
+Quảng trường còn quá giống sàn đá trang trí nhân tạo.
+Màu sắc, ánh sáng
+8.5/10
+Cửa sổ vàng hơi nhiều, viền vàng quá sáng.
+Thảm thực vật biển
+9.5/10
+Rong và san hô tạo môi trường rất thuyết phục.
+Vực biển và chiều sâu
+9.5/10
+Tạo cảm giác thực sự nằm dưới đáy đại dương.
+Bản sắc cung điện
+9/10
+Sang trọng, khác biệt rõ với Lunar Reef Temple.
+Những điểm bắt buộc sửa khi vẽ tổng thể
+Chi tiết
+Mood test hiện tại
+Bản tổng thể
+Sàn quảng trường
+Hoa văn tròn, viền vàng
+Bỏ hoa văn lớn, dùng đá rạn tự nhiên xen xà cừ
+Lan can
+Giống lan can cung điện trên cạn
+Thay bằng san hô hóa đá, vỏ sò thấp
+Cửa sổ
+Vàng cam ấm
+Giảm khoảng 70% ánh vàng, chuyển sang ánh ngọc trai xanh
+Cầu thang
+Cao và nhiều bậc
+Chỉ 2–4 bậc thấp hoặc đường dốc
+Thợ rèn
+Lò lửa cam
+Lõi nhiệt ma thuật lam ngọc
+Tượng người cá
+Chưa thể hiện trang phục đủ rõ
+Áo vỏ sò hoặc trang phục ngọc trai kín đáo
+Đường đi
+Nhiều chi tiết phát sáng
+Giảm độ tương phản và mật độ trang trí
+Tỷ lệ
+Hero lớn do ảnh cận cảnh
+Hero 35 px, cửa khoảng 45 px
+2. Bản tổng thể — Nacreveil Palace V1
+Thông số chốt để vẽ:
+Kích thước ảnh
+1536 × 1024 px
+Lưới gameplay
+72 × 48 ô
+Chiều cao hero
+~35 px
+Chiều cao cửa
+~45 px
+Đường vòng 6 ô
+~128 px
+Dải HUD phía nam
+64 px
+Giữ bố cục vòng khép kín đã chốt, cung điện phía bắc, quảng trường rộng ở giữa, dịch vụ hai bên, cổng Pearlharbor phía nam và cổng Lunar Reef Temple phía đông. Không biến quảng trường thành một sân trang trí chật chội.
+Lưu ý: ảnh tạo sinh có thể bám theo sơ đồ tọa độ nhưng không bảo đảm chính xác từng pixel và từng ô collision. Cần đối chiếu lưới Unity trước khi duyệt làm asset chính thức.
+Mục tiêu mỹ thuật: 70% cảm giác đại dương, 30% cảm giác cung điện hoàng gia — không phải cung điện trên cạn được đặt xuống nước.

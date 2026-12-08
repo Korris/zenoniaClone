@@ -30,7 +30,7 @@ NAME = "tau-willowbrook-village-ground"
 ROWS_MODULE = "willowbrook_village_v8_rows"
 # Second painted map on the same pipeline (28/11/2026): Aurelith Capital (96 x 64, approved master aurelith-capital-v6-city-gates, user: "ok duyệt
 # aurelith bản có cổng, dựng vào game đi"). Pick it with a trailing "aurelith" argument: python Tools/build-willowbrook-village-painted.py <cmd> aurelith
-MAP_KEY = "aurelith" if len(sys.argv) > 2 and sys.argv[2] == "aurelith" else "willowbrook"
+MAP_KEY = sys.argv[2] if len(sys.argv) > 2 and sys.argv[2] in ("aurelith", "clockwork", "judgement", "galecrest", "archery", "reef", "nacreveil", "nameless", "ruins", "nullstar", "solara", "dunes") else "willowbrook"
 if MAP_KEY == "aurelith":
     V = "aurelith-capital"
     SRC = os.path.join(ROOT, "Assets", "ArtLibrary", "maps", "aurelith", "capital")
@@ -41,13 +41,151 @@ if MAP_KEY == "aurelith":
     ROWS_MODULE = "aurelith_capital_rows"
 W, H, T = 96, 64, 64                      # tiles, px per tile in the game texture (user: "cho nó to lên, hiện tại nhỏ quá")
 CHUNKS = (4, 4)                           # (rows, cols) of ground chunks: 1536 x 1024 each
-GW, GH = W * T, H * T
 # windows as (x0, y0, w, h) in px of the 3072 x 2048 ground (27 x 18 tiles = 56.25 % of the picture each, the crops sent to ChatGPT)
 # 3 x 3 windows of 36 x 24 tiles (6 / 4-tile overlaps, ChatGPT redraws each at 1536 x 1024 = 42.7 px / tile; districts V8.2, 96 x 64)
 WINDOWS = [(x * 64, y * 64, 36 * 64, 24 * 64) for y in (0, 20, 40) for x in (0, 30, 60)]
+# Third painted map (05/12/2026): Clockwork Outskirts, the Libra hunting map north of Aurelith (72 x 48, Lv 43-50; ChatGPT design
+# docs/reference/world-design/clockwork-outskirts/). 2 x 2 windows of 39 x 26 tiles (6 / 4-tile overlaps, ~39 px / tile in the redraws).
+if MAP_KEY == "clockwork":
+    V = "clockwork-outskirts"
+    SRC = os.path.join(ROOT, "Assets", "ArtLibrary", "maps", "libra", "clockwork-outskirts")
+    FULL = os.path.join(SRC, "ground", "clockwork-outskirts-ground-full.jpg")
+    REF = os.path.join(ROOT, "docs", "reference", "world-design", "clockwork-outskirts")
+    CS = os.path.join(ROOT, "Assets", "Scripts", "Maps", "ClockworkOutskirtsMap.cs")
+    NAME = "clockwork-outskirts-ground"
+    ROWS_MODULE = "clockwork_outskirts_rows"
+    W, H = 72, 48
+    CHUNKS = (2, 3)
+    WINDOWS = [(x * 64, y * 64, 39 * 64, 26 * 64) for y in (0, 22) for x in (0, 33)]
+# Fourth painted map (05/12/2026): Hall of Judgement, the Libra dungeon (Lv 50) behind Clockwork Outskirts' NW stone arch; same pipeline / windows
+# as Clockwork (ChatGPT design docs/reference/world-design/hall-of-judgement/).
+if MAP_KEY == "judgement":
+    V = "hall-of-judgement"
+    SRC = os.path.join(ROOT, "Assets", "ArtLibrary", "maps", "libra", "hall-of-judgement")
+    FULL = os.path.join(SRC, "ground", "hall-of-judgement-ground-full.jpg")
+    REF = os.path.join(ROOT, "docs", "reference", "world-design", "hall-of-judgement")
+    CS = os.path.join(ROOT, "Assets", "Scripts", "Maps", "HallOfJudgementMap.cs")
+    NAME = "hall-of-judgement-ground"
+    ROWS_MODULE = "hall_of_judgement_rows"
+    W, H = 72, 48
+    CHUNKS = (2, 3)
+    WINDOWS = [(x * 64, y * 64, 39 * 64, 26 * 64) for y in (0, 22) for x in (0, 33)]
+# Fifth painted map (05/12/2026): Galecrest Frontier, the first Sagittarius hunting map (Lv 51-56) east of Clockwork Outskirts; same pipeline / windows
+# as Clockwork (ChatGPT design docs/reference/world-design/galecrest-frontier/).
+if MAP_KEY == "galecrest":
+    V = "galecrest-frontier"
+    SRC = os.path.join(ROOT, "Assets", "ArtLibrary", "maps", "sagittarius", "galecrest-frontier")
+    FULL = os.path.join(SRC, "ground", "galecrest-frontier-ground-full.jpg")
+    REF = os.path.join(ROOT, "docs", "reference", "world-design", "galecrest-frontier")
+    CS = os.path.join(ROOT, "Assets", "Scripts", "Maps", "GalecrestFrontierMap.cs")
+    NAME = "galecrest-frontier-ground"
+    ROWS_MODULE = "galecrest_frontier_rows"
+    W, H = 72, 48
+    CHUNKS = (2, 3)
+    WINDOWS = [(x * 64, y * 64, 39 * 64, 26 * 64) for y in (0, 22) for x in (0, 33)]
+# Sixth painted map (05/12/2026): Celestial Archery Grounds, the Sagittarius dungeon (Lv 54-57) behind Galecrest Frontier's east gate: a FLAT horizontal
+# circuit (west gate -> arrow corridor with north / south range loops -> rectangular boss court, no stairs; ChatGPT design docs/reference/world-design/celestial-archery-grounds/).
+if MAP_KEY == "archery":
+    V = "celestial-archery-grounds"
+    SRC = os.path.join(ROOT, "Assets", "ArtLibrary", "maps", "sagittarius", "celestial-archery-grounds")
+    FULL = os.path.join(SRC, "ground", "celestial-archery-grounds-ground-full.jpg")
+    REF = os.path.join(ROOT, "docs", "reference", "world-design", "celestial-archery-grounds")
+    CS = os.path.join(ROOT, "Assets", "Scripts", "Maps", "CelestialArcheryGroundsMap.cs")
+    NAME = "celestial-archery-grounds-ground"
+    ROWS_MODULE = "celestial_archery_grounds_rows"
+    W, H = 72, 48
+    CHUNKS = (2, 3)
+    WINDOWS = [(x * 64, y * 64, 39 * 64, 26 * 64) for y in (0, 22) for x in (0, 33)]
+# Seventh painted map (05/12/2026): Lunar Reef Temple, the Cancer dungeon (Lv 24-27), a sunken coral sanctuary on the sea floor: "zones linked by narrow ways"
+# (Pearl Reef -> Tidal Chamber -> Moonlit Trench -> Lunar Sanctum boss court on a ledge over the abyss; ChatGPT design docs/reference/world-design/lunar-reef-temple/).
+if MAP_KEY == "reef":
+    V = "lunar-reef-temple"
+    SRC = os.path.join(ROOT, "Assets", "ArtLibrary", "maps", "cancer", "lunar-reef-temple")
+    FULL = os.path.join(SRC, "ground", "lunar-reef-temple-ground-full.jpg")
+    REF = os.path.join(ROOT, "docs", "reference", "world-design", "lunar-reef-temple")
+    CS = os.path.join(ROOT, "Assets", "Scripts", "Maps", "LunarReefTempleMap.cs")
+    NAME = "lunar-reef-temple-ground"
+    ROWS_MODULE = "lunar_reef_temple_rows"
+    W, H = 72, 48
+    CHUNKS = (2, 3)
+    WINDOWS = [(x * 64, y * 64, 39 * 64, 26 * 64) for y in (0, 22) for x in (0, 33)]
+# Eighth painted map (05/12/2026): Nacreveil Palace, the Cancer mermaid palace village on the sea floor (no monsters), user: "design nó thành 1 mermaid palace";
+# ChatGPT placed it below Pearlharbor's harbour (tidal barrier gate, south) with a royal shell gate east toward Lunar Reef Temple, layout "closed loop"
+# (docs/reference/world-design/nacreveil-palace/).
+if MAP_KEY == "nacreveil":
+    V = "nacreveil-palace"
+    SRC = os.path.join(ROOT, "Assets", "ArtLibrary", "maps", "cancer", "nacreveil-palace")
+    FULL = os.path.join(SRC, "ground", "nacreveil-palace-ground-full.jpg")
+    REF = os.path.join(ROOT, "docs", "reference", "world-design", "nacreveil-palace")
+    CS = os.path.join(ROOT, "Assets", "Scripts", "Maps", "NacreveilPalaceMap.cs")
+    NAME = "nacreveil-palace-ground"
+    ROWS_MODULE = "nacreveil_palace_rows"
+    W, H = 72, 48
+    CHUNKS = (2, 3)
+    WINDOWS = [(x * 64, y * 64, 39 * 64, 26 * 64) for y in (0, 22) for x in (0, 33)]
+# XIII Ophiuchus "The Forgotten Realm" (06/12/2026, endgame Lv90; user: "thêm 1 agent làm các map cuối tinh vệ 13 và cả quái", town + 2 hunting maps only; ChatGPT design
+# docs/reference/world-design/xiii-forgotten-realm/xiii-region-design-chatgpt.txt): Nameless Sanctuary (town), Ruins of the First World (field A), Nullstar Wastes (field B + Worldbreaker).
+XIII = {"nameless": ("nameless-sanctuary", "NamelessSanctuaryMap", "nameless_sanctuary_rows"),
+        "ruins": ("ruins-of-the-first-world", "RuinsOfTheFirstWorldMap", "ruins_of_the_first_world_rows"),
+        "nullstar": ("nullstar-wastes", "NullstarWastesMap", "nullstar_wastes_rows")}
+if MAP_KEY in XIII:
+    V, _cls, ROWS_MODULE = XIII[MAP_KEY]
+    SRC = os.path.join(ROOT, "Assets", "ArtLibrary", "maps", "ophiuchus", V)
+    FULL = os.path.join(SRC, "ground", V + "-ground-full.jpg")
+    REF = os.path.join(ROOT, "docs", "reference", "world-design", "xiii-forgotten-realm", V)
+    CS = os.path.join(ROOT, "Assets", "Scripts", "Maps", _cls + ".cs")
+    NAME = V + "-ground"
+    W, H = 72, 48
+    CHUNKS = (2, 3)
+    WINDOWS = [(x * 64, y * 64, 39 * 64, 26 * 64) for y in (0, 22) for x in (0, 33)]
+# Leo "Solara Desert" (07/12/2026, Lv72-78; ChatGPT design docs/reference/world-design/leo-solara-desert/leo-region-design-chatgpt.txt, user approved the
+# concepts and asked for them to be built): Solara Oasis, the safe oasis trade city (approved master solara-oasis-master-chatgpt-3, 72 x 48).
+if MAP_KEY == "solara":
+    V = "solara-oasis"
+    SRC = os.path.join(ROOT, "Assets", "ArtLibrary", "maps", "leo", V)
+    FULL = os.path.join(SRC, "ground", V + "-ground-full.jpg")
+    REF = os.path.join(ROOT, "docs", "reference", "world-design", "leo-solara-desert", V)
+    CS = os.path.join(ROOT, "Assets", "Scripts", "Maps", "SolaraOasisMap.cs")
+    NAME = V + "-ground"
+    ROWS_MODULE = "solara_oasis_rows"
+    W, H = 72, 48
+    CHUNKS = (2, 3)
+    WINDOWS = [(x * 64, y * 64, 39 * 64, 26 * 64) for y in (0, 22) for x in (0, 33)]
+# Leo hunting map (07/12/2026, Lv72-78): Gilded Dunes, the open desert battlefield south of Solara Oasis (approved master gilded-dunes-master-chatgpt-3, 72 x 48).
+if MAP_KEY == "dunes":
+    V = "gilded-dunes"
+    SRC = os.path.join(ROOT, "Assets", "ArtLibrary", "maps", "leo", V)
+    FULL = os.path.join(SRC, "ground", V + "-ground-full.jpg")
+    REF = os.path.join(ROOT, "docs", "reference", "world-design", "leo-solara-desert", V)
+    CS = os.path.join(ROOT, "Assets", "Scripts", "Maps", "GildedDunesMap.cs")
+    NAME = V + "-ground"
+    ROWS_MODULE = "gilded_dunes_rows"
+    W, H = 72, 48
+    CHUNKS = (2, 3)
+    WINDOWS = [(x * 64, y * 64, 39 * 64, 26 * 64) for y in (0, 22) for x in (0, 33)]
+# Aries hunting map (07/12/2026, Lv68-71): Embermaw Caldera, basalt islands in a magma lake west of Solara Oasis (ChatGPT design
+# docs/reference/world-design/aries-embermaw-caldera/). Picked with a trailing "embermaw" argument (own check, so the shared tuple above stays untouched).
+if len(sys.argv) > 2 and sys.argv[2] == "embermaw":
+    MAP_KEY = "embermaw"
+    V = "embermaw-caldera"
+    SRC = os.path.join(ROOT, "Assets", "ArtLibrary", "maps", "aries", V)
+    FULL = os.path.join(SRC, "ground", V + "-ground-full.jpg")
+    REF = os.path.join(ROOT, "docs", "reference", "world-design", "aries-embermaw-caldera")
+    CS = os.path.join(ROOT, "Assets", "Scripts", "Maps", "EmbermawCalderaMap.cs")
+    NAME = V + "-ground"
+    ROWS_MODULE = "embermaw_caldera_rows"
+    W, H = 72, 48
+    CHUNKS = (2, 3)
+    WINDOWS = [(x * 64, y * 64, 39 * 64, 26 * 64) for y in (0, 22) for x in (0, 33)]
+GW, GH = W * T, H * T
 LAYOUT = (1536, 1024)
 SEAM_BAND = 0.2                          # share of each overlap the cross-fade uses (houses ghost on a wide fade)
 MAX_FLOW = 24.0
+# Aurelith (04/12/2026, user: "có 1 số chỗ trên map bị biến dạng méo mó"): the DIS flow bent lamp posts / curbs and made the flat paving grid wavy
+# (it reads false motion on uniform paving and drags objects ChatGPT moved, up to the 24 px cap). Aurelith = affine ECC only (rigid, ~identity);
+# where a redraw moved things the rows follow the redraw instead (Tools/aurelith_capital_rows.py), never a non-rigid warp.
+NO_FLOW = MAP_KEY in ("aurelith", "clockwork", "judgement", "galecrest", "archery", "reef", "nacreveil", "nameless", "ruins", "nullstar", "solara", "dunes")   # Clockwork: rigid too (same lesson)
+NO_FLOW = NO_FLOW or MAP_KEY == "embermaw"
 MINIMAP_PX = 12
 
 
@@ -87,6 +225,8 @@ def align(red, lay):
         print("  affine rejected:", np.round(M, 3).tolist()); M = np.eye(2, 3, dtype=np.float32)
     h, w = A.shape
     red1 = cv2.warpAffine(red, M, (w, h), flags=cv2.INTER_LINEAR | cv2.WARP_INVERSE_MAP, borderMode=cv2.BORDER_REFLECT)
+    if NO_FLOW:
+        return red1, 0.0, M, np.zeros((h, w, 2), np.float32)
     f = cv2.DISOpticalFlow_create(cv2.DISOPTICAL_FLOW_PRESET_MEDIUM).calc(A, g(red1), None)
     for k in range(2): f[..., k] = gaussian_filter(f[..., k], 28)
     mag = np.sqrt((f ** 2).sum(-1)); f *= np.minimum(1, MAX_FLOW / np.maximum(mag, 1e-3))[..., None]
@@ -154,20 +294,67 @@ def overlap(i, side):
     return best
 
 
+# Aurelith (04/12/2026): where one redraw moved / invented things (w5 top-left: ChatGPT drew its own plaza curb, lamps, a tree + bench group and
+# dropped the Guild front stairs; neighbours w1 / w2 / w4 follow the master), the plain seam blend half-showed both versions (ghost tree, lamps cut
+# in half). OWN = (source, x0, y0, x1, y1) in tiles, applied in order over the blend with a FEATHER-tile soft edge: source = a window index (that
+# window's aligned redraw, must cover the rect) or "m<k>" (master layout crop: right shapes, so the rows stay valid, but 16 px / tile upscaled 4x;
+# on plain paving it borrows the crisp grout / texture of window k's redraw at the same spot, elsewhere a light unsharp mask).
+OWN = []
+FEATHER = 0.5
+if MAP_KEY == "aurelith":
+    OWN = [
+        (4, 60, 22, 66, 37.2),        # w4 (= master) keeps the plaza edge west of the station instead of w5's moved curb / tree + bench group
+        (2, 60, 20, 79, 23.8),        # w2 (= master) keeps the Guild front sidewalk + front stairs down to the street
+        ("m5", 64.5, 23.8, 78, 27.6),  # street in front of the Guild + plaza corner: only w5 covers it and w5 diverges there
+        ("m5", 64.5, 27.6, 71.1, 28.6),  # plaza curb corner (hides w5's own curb stub) ...
+        ("m5", 64.5, 28.6, 70.4, 37.2),  # ... the curb + lamp down to the canopy (w5 has no curb there; the master lamp at x 70.9 is left out)
+    ]
+
+
+def own_mask(x0, y0, x1, y1):
+    """Feathered 0..1 mask of a tile rect at ground px."""
+    f = FEATHER * T
+    xs = np.arange(GW, dtype=np.float32) + 0.5; ys = np.arange(GH, dtype=np.float32) + 0.5
+    mx = np.clip(np.minimum(xs - (x0 * T - f / 2), (x1 * T + f / 2) - xs) / f, 0, 1)
+    my = np.clip(np.minimum(ys - (y0 * T - f / 2), (y1 * T + f / 2) - ys) / f, 0, 1)
+    m = my[:, None] * mx[None, :]
+    return m * m * (3 - 2 * m)
+
+
 def cmd_install():
+    import cv2
     acc = np.zeros((GH, GW, 3), np.float32); wsum = np.zeros((GH, GW), np.float32)
     ref = np.asarray(Image.open(layout_ground_path()).convert("RGB")).astype(np.float32)
+    toned = {}
     for i, (x0, y0, w, h) in enumerate(WINDOWS):
         im = window_image_sharp(i, (w, h)).astype(np.float32)
         sl = (slice(y0, y0 + h), slice(x0, x0 + w))
         # tone: match each window's mean / std per channel to the master crop (all windows share the master's light and palette)
         lay = ref[sl]
         im = (im - im.mean((0, 1))) / (im.std((0, 1)) + 1e-3) * lay.std((0, 1)) + lay.mean((0, 1))
+        if any(o[0] in (i, "m%d" % i) for o in OWN): toned[i] = im
         wx = ramp(w, overlap(i, "l"), overlap(i, "r")); wy = ramp(h, overlap(i, "t"), overlap(i, "b"))
         wx = np.clip((wx - 0.5) / SEAM_BAND + 0.5, 0, 1); wy = np.clip((wy - 0.5) / SEAM_BAND + 0.5, 0, 1)
         wgt = wy[:, None] * wx[None, :]; wgt = wgt * wgt * (3 - 2 * wgt)
         acc[sl] += im * wgt[..., None]; wsum[sl] += wgt
-    out = np.clip(acc / np.maximum(wsum, 1e-4)[..., None], 0, 255).astype(np.uint8)
+    out = acc / np.maximum(wsum, 1e-4)[..., None]
+    for src, x0, y0, x1, y1 in OWN:
+        m = own_mask(x0, y0, x1, y1)[..., None]
+        if isinstance(src, str):
+            k = int(src[1:]); wx0, wy0, w, h = WINDOWS[k]
+            full = ref + 0.6 * (ref - cv2.GaussianBlur(ref, (0, 0), 2.0))   # light unsharp mask
+            red = out.copy(); red[wy0:wy0 + h, wx0:wx0 + w] = toned[k]
+            hf = red - cv2.GaussianBlur(red, (0, 0), 4.0)                     # crisp paving grout of the redraw
+            lum = lambda a: cv2.GaussianBlur(a.mean(-1), (0, 0), 1.5)
+            sd = lambda a: np.sqrt(np.maximum(cv2.GaussianBlur(lum(a) ** 2, (0, 0), 10) - cv2.GaussianBlur(lum(a), (0, 0), 10) ** 2, 0))
+            flat = np.clip((14 - sd(ref)) / 6, 0, 1) * np.clip((22 - sd(red)) / 8, 0, 1)   # plain paving in BOTH (no curb / lamp / planter)
+            flat = cv2.GaussianBlur(flat.astype(np.float32), (0, 0), 6)[..., None]
+            full = full * (1 - flat) + (cv2.GaussianBlur(ref, (0, 0), 4.0) + hf) * flat
+        else:
+            wx0, wy0, w, h = WINDOWS[src]; full = out.copy(); full[wy0:wy0 + h, wx0:wx0 + w] = toned[src]
+            assert wx0 <= x0 * T and x1 * T <= wx0 + w and wy0 <= y0 * T and y1 * T <= wy0 + h, "OWN rect outside window %d" % src   # feather past the edge blends the blend with itself
+        out = out * (1 - m) + full * m
+    out = np.clip(out, 0, 255).astype(np.uint8)
     Image.fromarray(out).save(UNGRADED)
     write_ground(Image.fromarray(grade(out)))
 

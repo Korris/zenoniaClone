@@ -1,0 +1,25 @@
+STAR GEM / MOUNT SHOP - BẢN BACKUP RO SOFT ADVENTURE (KHÔNG DÙNG, chỉ lưu), ChatGPT 06/12/2026
+Người dùng 06/12 16:50: "thôi làm ro fantasy hết đi nhưng vẫn lưu cái thiết kế của shop ở dạng ro adventure về để backup".
+UI chính thức = RO Soft Fantasy (../fantasy/). Không lai hai bộ.
+Tài khoản pham tan (Plus), chat "Star Gem UI Design": https://chatgpt.com/c/6b15242c-7d7c-83ec-a78b-eaf69c667c0e
+Gửi kèm: ui-style-ro-soft-adventure/03-shop.png, 05-style-board.png. Nội dung y bản Fantasy. Không có màn History (người dùng bỏ).
+Chỉ vẽ 2 màn (HUD + xác nhận không vẽ bản Adventure để tiết kiệm lượt ảnh).
+
+== ẢNH ==
+star-gem-adventure-backup-2-mount-shop-gold-vs-gem.png   Mount Shop: giấy kem, viền nâu mảnh, góc đồng, huy hiệu lục giác, tiêu đề serif,
+  Legendary tím dịu khung vàng cổ, Purchase teal, Try Mount xanh thép. Còn lỗi: badge "Free" vẫn xanh dương Fantasy.
+star-gem-adventure-backup-3-star-gem-center-top-up-packs.png   Star Gem Center (không History): ribbon x2 đỏ trầm viền vàng cổ, nút giá teal, cùng art gói + icon.
+
+== ĐIỂM CHATGPT (style Adventure / dữ liệu / UX) ==
+Mount Shop 9 / (chưa kiểm được) / 9 ; Star Gem Center 9.5 / 10 / 9.
+Lỗi (sửa trong Unity nếu dùng): badge Free -> vàng cổ hoặc teal dịu; chữ phụ (hạn chế, mô tả, ghi chú bonus) dùng sans-serif;
+ẩn plate bonus thường khi ưu đãi x2 còn hiệu lực; góc đồng nhỏ hơn chút.
+
+== KHÁC FANTASY ==
+Màu (Adventure | Fantasy): nền #F5EDDF | #F7F8F5 ; nền phụ #E7DCC9 | #E4EDF7 ; viền #927454 | #B8D1E8 ; nhấn #C6A064 | #F4C66A ;
+nút chính #438E85 | #48B6A5 ; nút phụ #587D9D | #78B7F0 ; nguy hiểm #B9675C | #E46C77 ; chữ #34434A | #32566B.
+Chất liệu giấy kem mờ | kính trắng xanh ; góc vát + đồng | bo 16-20 ; huy hiệu lục giác | tròn xanh ; tiêu đề serif 28-32 | sans tròn ;
+thân sans 14-18 | sans tròn ; Legendary tím dịu + vàng cổ | tím rực + vàng sáng.
+(Bảng màu Adventure trong docs/ui-layout-rules.md hơi khác: giấy #F4EBDD, viền #75523C, đồng #B88A4B, teal #328C81, chữ #342F2B.)
+Dùng chung 2 bản: icon Star Gem, art mount, art gói, logic mua.
+Nguyên văn: chatgpt-review-raw.txt.

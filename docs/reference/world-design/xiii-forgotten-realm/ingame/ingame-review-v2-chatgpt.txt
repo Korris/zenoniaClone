@@ -1,0 +1,91 @@
+ChatGPT đã nói:
+Chấm lại skill boss + đạn — V2
+
+Hạng mục
+
+	
+
+Trước
+
+	
+
+Sau
+
+	
+
+Nhận xét
+
+
+
+
+Worldfracture
+
+	
+
+8,3
+
+	
+
+9,0
+
+	
+
+Lõi tối và đá vụn tạo cảm giác đất bị xé rách tốt hơn. Tuy nhiên, các vệt vẫn hơi thẳng như tia laser.
+
+
+
+
+Death of a Star
+
+	
+
+8,0
+
+	
+
+8,8
+
+	
+
+Hiệu ứng hướng tâm đúng cơ chế sao chết. Vùng an toàn vẫn hơi khó quan sát do thân boss che.
+
+
+
+
+Erased Scripture
+
+	
+
+—
+
+	
+
+8,5
+
+	
+
+Đạn đỏ tím đã nổi trên nền đá, nhưng ký tự trên dải đạn còn khó đọc ở zoom thực tế.
+
+Tổng điểm: 8,8/10.
+
+P0 còn cần xác nhận
+
+Không thấy lỗi P0 mới về mặt hình ảnh. Tuy nhiên, cần kiểm thử ba điều kiện gameplay trước khi nghiệm thu:
+
+Death of a Star: vùng an toàn bên trong đủ chỗ đứng ngoài collision của boss, kể cả khi đánh party.
+
+Worldfracture: hitbox khớp vùng cảnh báo, mỗi người chỉ nhận sát thương một lần mỗi cast.
+
+Erased Scripture: điểm va chạm khớp đầu đạn đang bay, không gây sát thương trước khi đạn tới.
+
+Hit-stop 70 ms, chuyển động hạt hướng tâm và leash mới chưa thể xác nhận đầy đủ qua ảnh tĩnh.
+
+Chốt V2 về mặt VFX, không cần vẽ thêm asset. Các lỗi còn lại chủ yếu thuộc hệ thống chung mà bạn đã ghi nhận làm sau.
+
+ChatGPT có thể mắc lỗi. Hãy kiểm tra thông tin quan trọng.
+Phản hồi mới nhất
+
+
+
+
+Vừa

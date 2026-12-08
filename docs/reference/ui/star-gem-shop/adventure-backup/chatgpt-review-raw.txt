@@ -1,0 +1,97 @@
+for the backup notes).
+ChatGPT said:
+1. Adventure backup — Art review
+Screen
+ | 
+Adventure purity
+ | 
+Data correctness
+ | 
+UX
+Mount Shop*
+ | 
+9/10
+ | 
+Not verified
+ | 
+9/10
+Star Gem Center
+ | 
+9.5/10
+ | 
+10/10
+ | 
+9/10
+*Mount Shop scores are provisional: the final backup image is not visible to me here, so I cannot independently verify all its details.
+Remaining flaws:
+Mount Shop: Change the blue Free badge to antique gold or muted teal.
+Star Gem Center: Too much serif text in secondary information. Use sans-serif for restrictions, descriptions and bonus notes.
+Star Gem Center: Regular bonus plates could be mistaken for additional first-purchase rewards. Hide them when the first-purchase offer is active.
+Bronze corner decorations could be slightly smaller.
+All these changes can be handled in Unity without a full redraw.
+2. Backup style specification
+Window background
+#F5EDDF
+#F7F8F5
+Secondary surface
+#E7DCC9
+#E4EDF7
+Border
+#927454
+#B8D1E8
+Decorative accent
+#C6A064
+#F4C66A
+Primary button
+#438E85
+#48B6A5
+Secondary button
+#587D9D
+#78B7F0
+Danger
+#B9675C
+#E46C77
+Text
+#34434A
+#32566B
+Adventure
+Fantasy
+Component
+ | 
+Adventure
+ | 
+Fantasy
+Material
+ | 
+Matte cream paper
+ | 
+White-blue glass
+Corners
+ | 
+Chamfered, bronze accents
+ | 
+Rounded 16–20 px
+Header badge
+ | 
+Heraldic hexagon
+ | 
+Blue circle
+Titles
+ | 
+Serif, 28–32 px
+ | 
+Rounded sans-serif
+Body text
+ | 
+Sans-serif, 14–18 px
+ | 
+Rounded sans-serif
+Legendary cards
+ | 
+Muted purple, antique gold
+ | 
+Vibrant purple, bright gold
+Final decision: Adventure is suitable as an archived backup. Keep the Star Gem icon, mount artwork, pack artwork and purchase logic shared between both styles. RO Soft Fantasy remains the official production UI; do not mix the two themes.
+ChatGPT can make mistakes. Check important info.
+Latest response
+6.2 Instant

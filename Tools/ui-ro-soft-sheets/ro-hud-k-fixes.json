@@ -1,0 +1,127 @@
+{
+ "source": "Assets/ArtLibrary/ui/ro-soft-hud/src/ro-hud-k-fixes-chatgpt-1.png",
+ "key": "#FF00FF",
+ "out": "Assets/Resources/Sprites/ui/ro-soft/",
+ "borders_file": "Tools/ui-ro-soft-sheets/ro-soft-borders.json",
+ "contact_dir": "docs/reference/ro-soft-hud/art-contact",
+ "ui_meta": true,
+ "rim_from_body": 2,
+ "flatten_edges": 6,
+ "rows": [
+  [
+   {
+    "name": "hud-minimap-ring-k",
+    "skip": true
+   },
+   {
+    "name": "hud-status-ring-k",
+    "skip": true
+   }
+  ],
+  [
+   {
+    "name": "hud-status-panel",
+    "height": 150,
+    "border": [
+     36,
+     36,
+     36,
+     36
+    ]
+   },
+   {
+    "name": "hud-minimap-name-pill",
+    "height": 48,
+    "border": [
+     24,
+     0,
+     24,
+     0
+    ]
+   },
+   {
+    "name": "hud-minimap-ch-pill",
+    "height": 48,
+    "border": [
+     24,
+     0,
+     24,
+     0
+    ]
+   }
+  ],
+  [
+   {
+    "name": "hud-status-track",
+    "height": 32,
+    "border": [
+     16,
+     0,
+     16,
+     0
+    ]
+   }
+  ],
+  [
+   {
+    "name": "hud-status-hp",
+    "height": 32,
+    "border": [
+     16,
+     0,
+     16,
+     0
+    ]
+   }
+  ],
+  [
+   {
+    "name": "hud-status-mp",
+    "height": 32,
+    "border": [
+     16,
+     0,
+     16,
+     0
+    ]
+   }
+  ],
+  [
+   {
+    "name": "hud-status-exp",
+    "height": 32,
+    "border": [
+     16,
+     0,
+     16,
+     0
+    ]
+   }
+  ],
+  [
+   {
+    "name": "hud-minimap-icon-shop",
+    "height": 64
+   },
+   {
+    "name": "hud-minimap-icon-house",
+    "height": 64
+   },
+   {
+    "name": "hud-minimap-icon-warp",
+    "height": 64
+   },
+   {
+    "name": "hud-chat-bar-grey",
+    "height": 56,
+    "border": [
+     28,
+     0,
+     28,
+     0
+    ]
+   }
+  ]
+ ],
+ "close": 2
+}

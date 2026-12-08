@@ -1,0 +1,10 @@
+Solara Oasis in-game review, ChatGPT (Tan Pham Plus, chat "Thiết kế Tinh Vực Leo" https://chatgpt.com/c/6b158bde-50ec-83ec-89b1-5c33e7100914), 07/12/2026.
+
+V1 (solara-ingame-v1-contact.jpg + solara-ingame-v1-f9-collision.jpg): 8,6/10 (art 9,5, scale vs hero 9,3, layout 9,0, collision 7,5, NPC 9,0, window seams 8,8, colour / sharpness 9,4).
+- P0 (conditional, when portals are wired): hero must reach the trigger at the south sun gate and the west lion gate foot.
+- P1: SE house cluster (53-70, 33-41) forecourts + painted stairs all blocked (biggest); west pond arch bridge (23-31, 25-29) blocked; palace west walk to the west houses (29-34, 8-11) narrow; check the palace -> dock side stair (53-57, 13-17) and the 3 ways onto the gazebo island.
+- P2: Smith Karim 1-2 tiles closer to the domed shop door; tile size differs a little at the y 22-25 seam, not visible at play zoom. No window needs redrawing.
+
+V2 after fixes (solara-ingame-v2-fixes.jpg + solara-ingame-v2-f9-collision.jpg): 9,5/10 "Duyệt", P0 none, P1 none confirmed.
+- Collision 9,5, layout 9,6, NPC 9,5. Blocking the tiles under the south gate arch (portal spots at the arch foot) is right for a flat painted map.
+- To test by walking: west pond bridge (25-29, 26-27) edges vs water; SE lower stair (~61, 38) reachable and back (flood fill test covers it).

@@ -1,0 +1,69 @@
+1. In-game review
+The Unity implementation is very close to the approved RO Soft Fantasy direction. The four screens feel like parts of the same UI system, rather than separate interfaces. Keeping the existing HUD and actual mount portraits was the right decision.
+Screen
+	
+Score
+	
+Assessment
+HUD – Online
+	
+8.8/10
+	
+Good placement, currency pills slightly flat.
+HUD – Offline
+	
+9.0/10
+	
+Clear disabled state and helpful hint.
+Mount Shop
+	
+8.7/10
+	
+Strong layout, minor typography and spacing issues.
+Star Gem Center
+	
+9.2/10
+	
+Closest to the approved mockup. All pack data correct.
+Confirm – Enough
+	
+9.1/10
+	
+Clean hierarchy, correct calculation.
+Confirm – Not enough
+	
+8.8/10
+	
+Clear warning and recovery action, needs minor polish.
+2. Concrete fixes
+All measurements below are recommended at 1280×720.
+P1 — Fix before release
+1. Top-Up bonus presentation: The regular bonus and first-purchase bonus are displayed simultaneously, which could imply they stack despite the explanatory note. When x2 is available, visually mute the regular bonus plate. After the first purchase, hide the red ribbon and first-purchase plate. Display the actual amount received before payment.
+2. Mount Shop speed information: Add +40% to each Legendary card and +30% to each Standard card, preferably in a small 12–13 px label. Players should be able to compare speeds without selecting every mount.
+3. Restriction scope: The four restrictions in Mount Shop should have a small heading such as Star Gem Rules. Otherwise, players may interpret them as restrictions on all mounts, including Gold mounts.
+4. Not-enough dialog: Increase the warning box height from approximately 66 to 76 px. Use darker coral text (#B94350) for Missing Star Gems and the warning title to improve contrast. Keep the warning background pale pink.
+P2 — Visual polish
+5. HUD currency pills: Currently slightly rectangular compared with the existing rounded HUD. Use a 15–16 px corner radius, a thin white inner highlight and a soft blue outer rim. Reduce the Star Gem icon from approximately 34 to 28 px so it sits comfortably inside the pill. Replace the flat-looking Gold icon with the polished Gold coin used in the reference.
+6. Currency consistency: The HUD, Mount Shop and Star Gem Center should reuse the exact same currency pill prefab, changing only its dimensions. The Star Gem design is already consistent — keep it.
+7. Window headers: The blue title bars have noticeably squared right ends. Increase the right corner radius to 18–22 px to better match the approved Fantasy capsules.
+8. Mount Shop cards: Reduce the selected Legendary card's orange glow by approximately 25%. Increase mount-name readability with a subtle dark backing or outline. Keep the existing portraits.
+9. Star Gem Center: Increase the bonus plate height from approximately 24 to 28 px and its text to 14 px. The pack artwork, ribbon placement and price-button alignment are already excellent.
+10. Confirmation dialogs: Change Purchase Confirm to the more natural English Confirm Purchase. Use the same cost notation in both states (Cost: 990), with coral reserved for deductions or insufficient balance. Increase the mount thumbnail to approximately 104×104 px if space permits.
+3. Final assessment
+8.9/10
+Overall implementation
+Approved with minor fixes
+Fantasy style consistency
+9.2
+Visible data accuracy
+9.5
+UX and readability
+8.7
+Visual polish
+8.4
+Style: Pure RO Soft Fantasy. No noticeable Adventure contamination.
+Data: All seven mount prices, five pack prices and bonus amounts are correct. Both confirmation calculations are correct.
+Assets: No additional drawing or sprite sheets required.
+Implementation: All remaining fixes can be handled directly in Unity.
+I excluded the debug overlay, forced online test state and the restriction spacing issues you are already fixing. Actual server-side purchasing, bonus eligibility and offline interaction behavior cannot be verified from static screenshots.
+After these fixes, I would expect approximately 9.4/10. No redesign needed.

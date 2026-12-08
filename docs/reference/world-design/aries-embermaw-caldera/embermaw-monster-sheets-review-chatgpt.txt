@@ -1,0 +1,210 @@
+Tổng điểm: 8,6/10
+
+Cả 5 quái đã có phong cách đồng nhất, hình khối đủ khác biệt và phù hợp với Embermaw Caldera. Thiết kế giữa sheet ĐI và ĐÁNH khá nhất quán. Điểm yếu lớn nhất còn lại là chu kỳ luân phiên chân và tay, không phải chất lượng hình vẽ.
+
+Quy ước:
+
+P0 Lỗi nghiêm trọng, phải sửa trước khi sử dụng.
+
+P1 Lỗi animation đáng sửa.
+
+P2 Tinh chỉnh, không bắt buộc.
+
+1. Chấm điểm từng quái
+
+Quái
+
+	
+
+ĐI
+
+	
+
+ĐÁNH
+
+	
+
+Tổng
+
+
+
+
+Cindercoil Pangolin
+
+	
+
+8,0
+
+	
+
+9,2
+
+	
+
+8,6
+
+
+
+
+Scorchmaw Salamander
+
+	
+
+7,5
+
+	
+
+8,0
+
+	
+
+7,8
+
+
+
+
+Pyrewing Moth
+
+	
+
+9,5
+
+	
+
+9,0
+
+	
+
+9,3
+
+
+
+
+Crucible Brute
+
+	
+
+7,8
+
+	
+
+9,3
+
+	
+
+8,6
+
+
+
+
+Magmahide Ravager
+
+	
+
+8,0
+
+	
+
+9,3
+
+	
+
+8,7
+
+2. Review chi tiết
+
+01 — Cindercoil Pangolin
+
+8,6/10
+
+P1 ĐI hướng LÊN: F2 và F4 cùng nhấc chân bên trái ảnh. Chưa luân phiên đúng.
+
+P1 ĐÁNH F3 hướng XUỐNG và LÊN: bụi và chiều xoay quả cầu vẫn hơi thiên sang ngang.
+
+P2 Đuôi cuộn gần như hòa vào mai, không thấy chuyển động đuôi rõ.
+
+Thiết kế ĐI/ĐÁNH đồng nhất. F2 cuộn tròn và F4 bung ra rất thuyết phục.
+
+02 — Scorchmaw Salamander · 7,8/10
+
+P1 ĐI hướng LÊN: F2/F4 nhấc cùng một chân.
+
+P1 ĐI hướng TRÁI/PHẢI: F2/F4 có tư thế bước gần như lặp lại, chưa đổi chân rõ.
+
+P1 ĐÁNH F2/F3 cả bốn hướng: nhìn giống dùng cùng một tay chém hai lần hơn là hai tay chém liên tiếp.
+
+P2 F4 dáng đứng hơi thấp hơn sheet ĐI.
+
+Màu sắc, mang, móng, đuôi và tỷ lệ thân đều nhất quán. Không thấy mất bộ phận rõ ràng. Đây là con cần chỉnh animation nhiều nhất.
+
+03 — Pyrewing Moth · 9,3/10
+
+P2 ĐI F2/F4 gần giống hệt nhau, nhưng chấp nhận được với chu kỳ vỗ cánh 4 frame.
+
+P2 ĐÁNH hướng LÊN F2: tư thế khép cánh chưa thể hiện rõ việc tụ năng lượng phía trước ngực.
+
+P2 Nên khóa pivot ở thân, không lấy tâm bounding box của cánh, tránh giật vị trí khi vỗ.
+
+Việc tách đạn thành hiệu ứng riêng là đúng. Không thấy lỗi mất cánh, râu hay sai hướng rõ ràng. Đây là con hoàn thiện nhất.
+
+04 — Crucible Brute · 8,6/10
+
+P1 ĐI hướng XUỐNG: F2/F4 cùng nhấc chân bên trái ảnh.
+
+P1 ĐI hướng LÊN F4: tư thế chân thiếu tự nhiên, hai bàn chân đều có cảm giác đang nhấc.
+
+P2 Hai tay nhỏ phía xa bị che trong góc ngang. Có thể chấp nhận do phối cảnh.
+
+P2 ĐÁNH F1/F2 thân hơi thấp và nhỏ hơn sheet ĐI để chứa tay giơ cao. Cần chú ý khi normalize kích thước.
+
+Đòn đập đất F3 rất tốt, có trọng lượng. Thiết kế bốn tay được giữ nhất quán.
+
+05 — Magmahide Ravager · 8,7/10
+
+P1 ĐI hướng XUỐNG/LÊN: F2/F4 lặp lại chân nhấc bên trái ảnh.
+
+P1 ĐI hướng ngang: chuyển động chân trước rõ hơn chân sau, chưa đọc rõ chu kỳ bước chéo.
+
+P2 ĐÁNH hướng LÊN F3: do sừng bị thân che nên dễ đọc thành bước lao tới hơn là cú húc quét.
+
+P2 ĐÁNH hướng XUỐNG F4 vẫn nhấc một chân, chưa hoàn toàn về thế nghỉ.
+
+Boss giữ đúng thiết kế tê giác, không bị biến thành golem. Giảm từ 3,1H xuống 2,7H là hợp lý nếu sân boss nhỏ; vẫn đủ tạo chênh lệch kích thước với hero.
+
+3. Tổng kết mức độ hoàn thiện
+
+Phong cách đồ họa
+
+95%
+
+Đồng nhất ĐI / ĐÁNH
+
+94%
+
+Đọc hình khối và hướng
+
+92%
+
+Animation đánh
+
+89%
+
+Animation đi bộ
+
+77%
+
+Điểm đánh giá trực quan từ ảnh tổng hợp, chưa phải kết quả kiểm tra animation chạy thực tế.
+
+Không phát hiện P0 rõ ràng. Không có frame sai hướng hoàn toàn, mất đầu, mất sừng hay thay đổi thiết kế nghiêm trọng.
+
+Nếu chỉ dành thêm một lượt sửa, mình ưu tiên sửa chân luân phiên của Salamander, Brute, Ravager và Pangolin, sau đó sửa hai nhát vuốt của Salamander.
+
+Không cần vẽ lại toàn bộ 10 sheet. Chất lượng art đã đủ tốt để đưa vào game; phần còn lại chủ yếu là hoàn thiện chuyển động.
+
+ChatGPT có thể mắc lỗi. Hãy kiểm tra thông tin quan trọng.
+Phản hồi mới nhất
+
+
+
+
+Vừa

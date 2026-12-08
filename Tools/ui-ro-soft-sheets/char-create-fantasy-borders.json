@@ -1,0 +1,68 @@
+{
+ "char-create-fantasy/btn-gold": [
+  61,
+  0,
+  61,
+  0
+ ],
+ "char-create-fantasy/btn-teal": [
+  68,
+  0,
+  68,
+  0
+ ],
+ "char-create-fantasy/btn-white": [
+  68,
+  0,
+  68,
+  0
+ ],
+ "char-create-fantasy/card": [
+  36,
+  36,
+  36,
+  36
+ ],
+ "char-create-fantasy/card-selected": [
+  36,
+  36,
+  36,
+  36
+ ],
+ "char-create-fantasy/error-strip": [
+  38,
+  0,
+  38,
+  0
+ ],
+ "char-create-fantasy/name-field": [
+  52,
+  0,
+  52,
+  0
+ ],
+ "char-create-fantasy/panel-tall": [
+  60,
+  60,
+  60,
+  60
+ ],
+ "char-create-fantasy/step": [
+  51,
+  0,
+  51,
+  0
+ ],
+ "char-create-fantasy/step-active": [
+  52,
+  0,
+  52,
+  0
+ ],
+ "char-create-fantasy/tray": [
+  36,
+  36,
+  36,
+  36
+ ]
+}

@@ -1,0 +1,59 @@
+ChatGPT ("Tan Pham" Plus) 06/12/2026, chat "Thiết kế vùng Ophiuchus" https://chatgpt.com/c/6b14c7e8-fe70-83ec-a9f5-f6fa8bdec0d8
+Người dùng: "thêm 1 agent làm các map cuối tinh vệ 13 và cả quái"; phạm vi chốt sau: chỉ làng + 2 map săn (KHÔNG làm 2 dungeon Echoes of Genesis / Throne of Oblivion).
+Gửi kèm: recent-maps-overview.jpg (4 map gần nhất), recent-monster-lineups.jpg (4 lineup gần nhất). Bản chữ ChatGPT (tóm sát, giữ mọi số):
+
+QUY CHUẨN CHUNG: 72 x 48 ô, hero 1,8 ô; toạ độ X 0-71, Y 0-47 gốc trên-trái; Y45-47 bị HUD che (không NPC / portal / bãi quái).
+Đường chính 6-8 ô, phụ 4-5 ô, cầu >= 5 ô. Hạn chế phát quang trên nền; cyan / đỏ hư không / vàng sáng chỉ điểm nhấn.
+Mọi mặt sàn trông đứng được phải nối mạng đường; vực / đỉnh đá / vật lơ lửng không đi được phải phân biệt rõ.
+
+1) NAMELESS SANCTUARY (Town Lv90) "The last place that remembers the world" - thánh địa ký ức còn nguyên giữa thế giới tan biến; sáng dịu như chiều nhiều mây.
+ Bảng màu: #A5A3B0 đá bạc cổ, #C1BACB tím tro, #D5CFBD sàn thánh địa, #C6B68C vàng cổ nhạt, #858B9D vách đá, #A5C8C8 ánh sáng ký ức. 55 % xám bạc, 25 % tím tro, 15 % vàng kem, 5 % cyan nhạt.
+ Bố cục: thánh địa mở bao quanh quảng trường trên một khối đá bạc lớn; không chia đảo, không đài phun nước giữa quảng trường.
+  Memory Plaza X20-51 Y16-35 (32x20, hoàn toàn trống); Temple of Remembrance X24-47 Y3-11 (đền chính bắc); Merchant Quarter X5-16 Y10-16 (shop);
+  Archive Vault X5-14 Y19-25 (kho); Echo Forge X56-66 Y10-16 (thợ rèn); Chronicle Board X56-65 Y30-36 (bảng nhiệm vụ); Waystone Terrace X11-18 Y33-39;
+  Memory Gate X32-39 Y40-44 (cổng nam bị khoá -> Reverie Shoals); East Passage X68-71 Y20-26 (cổng sang Field A).
+ NPC: Echo Merchant (12,17) shop; Keeper of Relics (12,26) kho; Last Artificer (60,17) thợ rèn; Chronicle Scribe (58,37) nhiệm vụ; Memory Keeper (36,13) cốt truyện; Waystone (15,36). Mỗi NPC trống >= 5x4 ô, không sát cửa / trên cầu thang.
+ Kiến trúc: đền đá trắng bạc, mái cong nhiều lớp đá tím tro, giữa có vòng hào quang vàng cổ bị khuyết một đoạn, hai bên tượng người không mặt. Nhà dịch vụ thấp, cột đá thanh mảnh, mái tím xám, cửa sổ vàng ấm, mỗi nhà có biểu tượng nghề.
+ Sàn quảng trường: đá vôi kem pha xám, phiến lớn, mạch mờ, khắc biểu tượng Ophiuchus (rắn uốn) chìm, không phát sáng. Cảnh quan: cây lá bạc, hoa tím bụi, rễ trắng, bia đá không chữ, sát tường / ven vách.
+ Điểm nhấn: sau đền một dải vòng thiên thể đá cổ vỡ nhưng lơ lửng (chi tiết trên cao, không phải đảo đi được). Memory Gate: màn đá mờ đục + ấn phong kín, không hiệu ứng portal.
+
+2) RUINS OF THE FIRST WORLD (Field A Lv90) - rừng hóa đá, đường cổ bị thiên nhiên nuốt, ký ức trong vết nứt.
+ Bảng màu: #8F939D đá hóa thạch, #B4B2AB đường cổ, #747382 vách xám tím, #91839F thực vật hóa đá, #53616C vực sâu, #88BEC3 năng lượng cổ. Xám bạc ưu thế, cyan trong thân cây / vài khe đá.
+ Bố cục: KHÔNG nhiều tầng cầu thang; mạng đường VÒNG quanh vết nứt trung tâm, chọn đường bắc hoặc nam, cầu cắt ngang rút ngắn.
+  Tây Sanctuary Entrance X0-12 Y20-27 (lối vào an toàn); TB Petrified Grove X10-30 Y4-15 (bãi A1); ĐB Shattered Archive X47-66 Y5-20 (bãi A2);
+  First Scar X25-42 Y15-32 (vực, không đi được); Memory Bridge X24-44 Y22-26 (cầu cổ ngang vực); TN Silent Path X7-24 Y33-41 (đường vòng);
+  ĐN Eternal Observatory X43-65 Y29-40 (bãi A3); South Descent X33-39 Y41-44 (lối sang Field B).
+ Bãi: A1 Forgotten Soldier x8 (cận chiến); A2 Memory Devourer x6 (đánh xa); A3 Eternal Watcher x4 (trâu). Không quái trên cầu; luôn có đường tránh bãi.
+ Vật liệu: cây cổ thụ hóa đá thân xám trắng, cành không lá, vết nứt ánh cyan mờ (tránh tán lớn che hero); cầu đổ còn 1 nhịp nguyên rộng 5 ô, nhịp gãy sụp xuống vực (không đường cụt giả);
+  kho ký ức: phiến đá khắc chữ, bia vỡ, thư viện ngoài trời xếp sát rìa; đài quan sát: 3 khối thiên thạch cổ dựng vòng cung sau bãi (không làm sân tròn);
+  sàn: phiến đá cổ không đều + đất xám mịn + rêu tím bạc. Điểm nhấn First Scar: vết nứt xuyên nền thế giới, dưới sâu vài dải cyan (không chiếu sáng toàn map).
+
+3) NULLSTAR WASTES (Field B Lv90) "Where the last star died" - mặt đất bị kéo vỡ bởi ngôi sao chết.
+ Bảng màu: #575363 đá đen tím, #898491 đất bạc tro, #3D394B vách hư không, #A4A7B2 đá bạc lạnh, #94606F đỏ hư không, #262432 lõi sao chết. Đất đi được sáng hơn vực rõ; không nền đen toàn bộ, không magma, không sương tím dày.
+ Bố cục: boss ở trung tâm lệch nam, trước hố sao chết; 2 đường vòng nối mọi khu; không bắt buộc đánh boss để qua khu khác.
+  Northern Threshold X32-39 Y0-10 (cổng từ Field A); Shattered Plains X5-22 Y8-20 (bãi B1); Broken Chronicle X49-66 Y7-19 (bãi B2);
+  Dead Star Crater X27-45 Y12-21 (hố, chặn); Worldbreaker's Rest X23-49 Y22-35 (sân boss 27x14, phiến đất bất quy tắc, không vòng nghi lễ, không cột vàng);
+  Last Fragments X27-45 Y36-43 (bãi B3); Western Gate X0-4 Y19-25 (Echoes of Genesis, khoá); Eastern Gate X67-71 Y19-25 (Throne of Oblivion, khoá).
+ Bãi: B1 Nameless Beast x7; B2 Chronicle Guardian x6 (đánh xa); B3 Null Colossus x3 (trâu); boss Worldbreaker Abomination. Bãi cách sân boss >= 5 ô, leash không giao sân boss.
+ Vật liệu: đá xám bạc nứt mảng lớn, mép có trầm tích tím đen, khe nứt qua đường chỉ là hoạ tiết nông; hố: lòng gần đen, viền đỏ rượu mờ, đá vụn xoay quanh mép (không núi lửa);
+  đảo phi trọng lực chỉ là mảnh đá nhỏ / khối nhọn lơ lửng ngoài mép (không đảo có đường / sân).
+  Cổng dungeon vẽ ngay nhưng khoá: Echoes of Genesis = cổng đá bạc vỡ nhiều mảnh, giữa là phong ấn hình cuộn ký ức; Throne of Oblivion = cổng đá đen cao bất đối xứng, khe đỏ tối khoá bằng thanh ấn bạc.
+
+4) QUÁI (H = chiều cao hero; tất cả Lv90; ngôn ngữ thiết kế: cấu trúc cơ thể phi tự nhiên)
+ Forgotten Soldier (A, cận chiến) 1,55H cao / 0,9H rộng; xám bạc #A3A6B3, tím xám #686477, năng lượng cyan trắng #B5DDE5. Chiến binh cổ như tượng sứ vỡ: mất một vai, cẳng tay và bàn tay lơ lửng cách nhau, mũ trụ trơn vỡ nửa mặt thấy khoảng không ánh sao; tay phải kiếm đá bản rộng gãy đầu; không khiên / áo choàng vàng. Lạnh lùng, bước đều. Đòn: chém ngang lấy đà 0,45 s, cổ tay + lưỡi tách khỏi thân rồi trở lại; vệt trắng bạc viền cyan nhạt. Đi: chân luân phiên rõ, thân trên hơi giật.
+ Memory Devourer (A, đánh xa) 1,85H / 1,45H; tím tro #A89AB7, bạc ngà #D6CFD4, năng lượng tím lạnh #8674B1. Không chân, thân con thoi rỗng, mặt nạ sứ dài không miệng 2 mắt đen, SÁU tay mảnh cong bằng gương vỡ (3 cặp), dưới thân là mảnh thuỷ tinh lơ lửng; không cánh / váy / trượng. Tò mò, rình rập. Đòn "Memory Shard": 6 tay khép trước mặt tạo mảnh gương hình thoi méo dài ~0,65H, bay xoay, vật thể rắn có phản chiếu (không cầu / tia / mũi tên), vỡ 5-7 mảnh gương khi trúng. Tầm 7 ô, đạn 9 ô/s.
+ Eternal Watcher (A, trâu) 2,4H / 1,4H; đá ngà xám #B1B0AA, đá tối #777987, năng lượng cyan bạc #9AC4CD. Tượng đài đá thiên giới thân cột, hai tay đá lớn chữ U, không đầu người: 1 con mắt hạnh nhân lơ lửng giữa 2 mảnh vòm đá trên vai; chân = 3 khối đá trụ thấp. Bất động tới khi bị kích động, quay mắt theo người chơi. Đòn "Ancient Pressure": giơ 2 tay ép xuống trước, vùng chấn chữ nhật rộng 2 dài 3 ô, nứt cyan ngắn; lấy đà ~0,9 s; không bắn tia mắt.
+ Nameless Beast (B, cận chiến cơ động) 1,6H cao / 2,1H dài; đen tím #555065, bạc lạnh #A1A2B2, năng lượng đỏ tro #AE7185. Thú 4 chân dài, chân trước to hơn chân sau, đầu không mắt / miệng: mặt là phiến xương trắng cong có khe đen giữa; lưng + đuôi tách thành nhiều dải vật chất tan rã; không giống sói tím / sư tử hư không. Hung hăng, cúi thân trước khi lao. Đòn "Unform Lunge": co thân 0,4 s, lao ~2,5 ô cào chéo, thân giữa kéo dài thành dải bóng; sau đòn vài mảnh vật chất đen tím.
+ Chronicle Guardian (B, đánh xa) 1,9H / 1,35H; bạc lạnh #ADB2BD, tím đen #656073, năng lượng đỏ bạc #C28592. Thân lơ lửng hình vòng cung, không chân / đầu người, nhiều phiến bia đá mỏng như trang sách; giữa là lõi vuông đứng nghiêng, 2 cánh tay đá ngắn không ngón; không robot cung / pháp sư / thiên thần. Điềm tĩnh, như cỗ máy ghi chép. Đòn "Erased Scripture": rút phiến văn tự, bung thành dải ký tự chữ nhật phóng tới; đạn = dải chữ phát sáng dài 1,1H rộng 0,35H, ký tự phía sau biến mất tuần tự; trúng: 3 ký tự vỡ rời rồi bị xoá từ giữa ra; không đuôi xoắn / cầu / mũi tên / laser. Tầm 8 ô, đạn 7 ô/s.
+ Null Colossus (B, trâu; loài thêm ngoài bible) 2,7H / 1,9H; đá đen tím #514C60, bạc đá #9693A3, năng lượng đỏ hư không #9F5368. Khối đá tam giác ngược từ 5 mảng đá không chạm nhau, 2 tay là phiến đá nhọn bất đối xứng, nửa dưới 2 khối trụ làm chân; không đầu / mắt / giáp / vũ khí; lõi giữa thân là hố đen nhỏ hút đá vụn. Cực chậm, nặng. Đòn "Gravity Collapse": 2 tay giơ lên rồi đập xuống, vùng tròn bán kính 2,5 ô quanh thân, lấy đà 1,1 s, đá vụn hút vào tâm rồi bắn nhẹ ra; không kéo người chơi.
+ Cân bằng (mốc Soldier 100 %): HP / ATK / tốc chạy: Soldier 100/100/100; Devourer 80/110/80; Watcher 210/135/55; Beast 110/115/135; Guardian 90/125/85; Colossus 260/150/45. Field A 18 quái thường, Field B 16 + boss.
+
+5) FIELD BOSS WORLDBREAKER ABOMINATION Lv90: cao 3,5H (~6,3 ô), rộng tối đa 4,8H (~8,6 ô). Cự thú hư không SÁU chi (không rồng / nhện / golem giáp): thân nằm ngang trọng tâm thấp,
+ 2 chi trước = móng vuốt đá khổng lồ như phiến lục địa gãy (tấn công), 2 chân giữa bè ngang khớp tách rời, 2 chân sau ngắn chéo ra sau; đầu thấp mặt nạ xương nứt, không sừng lớn / miệng rồng;
+ giữa ngực lõi sao chết đen tuyệt đối viền vòng vật chất đỏ tím; sau lưng 3-5 mảnh đá lơ lửng (không thành vòng hào quang). Màu #494354 thân đá, #A7A2B2 xương bạc, #9F5368 năng lượng, #191820 lõi sao.
+ Tính cách: chậm rãi, tự tin. Idle nâng hạ nhẹ, đá sau lưng chuyển động, lõi co giãn. Walk: 6 chi chia 2 nhóm 3 chân luân phiên. Đúng 2 skill, không skill thứ 3 / triệu hồi / phase.
+ Skill 1 "Worldfracture" (AOE buộc né): nâng 2 chi trước đập xuống, 3 đường nứt hư không toả quạt về phía người chơi; cảnh báo 1,8 s; 3 đường dài 8 ô rộng 2 ô cách nhau 40°; impact 0,45 s; hồi 8 s; 220 % ATK; khoá hướng khi cảnh báo hiện; mỗi người trúng tối đa 1 lần / lượt. Cảm giác mặt đất bị xé, vật chất bung từ trong.
+ Skill 2 "Death of a Star" (đặc trưng): lõi sao nở, hút đá vụn, vùng hấp dẫn VÀNH KHUYÊN quanh boss rồi sụp vào tâm; né: vào vùng an toàn sát boss hoặc chạy ra ngoài; cảnh báo 2,5 s; bán kính ngoài 6,5, vùng an toàn trong 3 ô; hút nhẹ 0,8 ô/s trong 1 s cuối; impact 0,65 s; hồi 16 s; 320 % ATK. Trình tự: 0-0,7 s lõi tối dần, đá xoay quanh; 0,7-1,5 s vành cảnh báo + vùng an toàn; 1,5-2,5 s hạt đá hướng tâm; impact: vành co sụp, mảng không gian nứt đỏ trắng; recovery boss đứng 1 s. Vùng an toàn không bị nổ che, boss đứng im khi cast.
+
+6) Sản xuất: 3 overview 1536x1024 + 4 góc / map; lineup A + B kèm hero; walk 4x3 x7; attack 4x3 x6 quái thường; boss 2 anim skill; đạn riêng x2; VFX boss x2. Quái đánh xa: sprite attack KHÔNG chứa đạn.
+ Checklist: map 72x48, cổng đúng; flood fill; không gì dưới HUD; quảng trường đủ rộng; 2 field không lặp khuôn cầu thang -> sân boss góc trên; 6 quái nhận ra khi bỏ màu; 2 đạn khác hẳn; Worldbreaker đủ 6 chi; quái thường không bị kéo vào sân boss; 2 skill boss vùng né rõ, 1 lần sát thương / cast; 3 cổng chưa mở có phong ấn, không chuyển map.

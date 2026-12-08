@@ -1,0 +1,600 @@
+ChatGPT đã nói:
+Review IN-GAME — Ophiuchus XIII (Lv90)
+
+Điểm tổng thể: 8,6/10. Cả ba map đã thể hiện được bản sắc riêng của tinh vực cuối. So với các vùng trước, quái có hình thái đa dạng hơn, kích thước lớn hơn và Worldbreaker thực sự có cảm giác field boss endgame.
+
+Tôi không thấy lỗi mỹ thuật nào nghiêm trọng đến mức phải vẽ lại map. Phần cần tập trung sửa bây giờ là collision, y-sort, khoảng cách giữa quái, VFX và hiệu năng.
+
+1. Chấm điểm tổng hợp
+
+Nameless Sanctuary
+
+9.3/10
+
+Ruins of the First World
+
+9.1/10
+
+Nullstar Wastes
+
+9.0/10
+
+Va chạm và khả năng đọc đường đi
+
+8.0/10
+
+Kích thước và độ rõ của quái
+
+8.5/10
+
+Worldbreaker Abomination
+
+9.0/10
+
+Worldfracture
+
+8.3/10
+
+Death of a Star
+
+8.0/10
+
+Hiệu năng trong ảnh
+
+7.5/10
+
+Điểm collision hiện là đánh giá trực quan từ ảnh chụp, chưa phải kết quả kiểm thử di chuyển hoặc flood fill. Tương tự, các thay đổi VFX sau khi chụp ảnh chưa được tính vào điểm.
+
+2. Review từng map
+Nameless Sanctuary — 9,3/10
+
+Quảng trường rộng, sạch, hero nổi bật trên nền. Đủ không gian để nhiều người chơi tụ tập và bày bán.
+
+Đền chính có tỷ lệ hoành tráng, bậc thang đủ rộng.
+
+Cổng đông rất dễ nhận biết, hiệu ứng portal cyan phù hợp.
+
+Waystone đã bỏ cầu thang thừa đúng yêu cầu.
+
+Tông màu dịu, không lấn át màu sắc nhân vật.
+
+Lỗi: ảnh Waystone cho thấy thanh HP và tên hero đè lên lan can phía trước. Cần kiểm tra lại lớp hiển thị lan can, y-sort và vùng đứng sát mép terrace.
+
+Ruins of the First World — 9,1/10
+
+Cây hóa đá và vực cyan tạo bản sắc riêng.
+
+Đường cong, ngã ba và lối vào dễ nhận biết.
+
+Ba bãi săn đủ không gian cho nhiều người chơi.
+
+Các chi tiết ghép từ bốn cửa sổ nhìn khá liền mạch tại những vị trí được chụp.
+
+Lỗi: Forgotten Soldier và Eternal Watcher có màu đá khá giống nền. Ngoài ra, ảnh bãi Eternal Watcher cho thấy hero bị quái che gần hết thân.
+
+Nullstar Wastes — 9,0/10
+
+Cảm giác tận thế đạt yêu cầu, khác biệt rõ với Ruins.
+
+Hố sao chết đủ ấn tượng để làm điểm nhấn cuối thế giới.
+
+Sân boss rộng và bằng phẳng.
+
+Mặt đất đi được phân biệt tốt với vực sâu.
+
+Điểm trừ là một số khu vực sát vách có quái đứng quá gần mép vực. Các vết nứt trên mặt sàn cũng cần được xác định nhất quán là đi được, tránh collision không cần thiết.
+
+Không cần sửa tranh nền của cả ba map.
+
+3. Review kích thước và độ rõ của quái
+
+Quái
+
+	
+
+Điểm
+
+	
+
+Nhận xét và đề xuất
+
+
+
+
+Forgotten Soldier
+
+	
+
+8,5
+
+	
+
+Cỡ tốt, nhưng màu hơi chìm vào nền. Tăng viền tối nhẹ.
+
+
+
+
+Memory Devourer
+
+	
+
+9,2
+
+	
+
+Silhouette đẹp, bóng dưới thân tạo cảm giác lơ lửng tốt. Giữ nguyên.
+
+
+
+
+Eternal Watcher
+
+	
+
+8,7
+
+	
+
+To, nhận diện tốt, nhưng dễ che hero. Sửa khoảng cách áp sát.
+
+
+
+
+Nameless Beast
+
+	
+
+8,5
+
+	
+
+Dải tím nổi bật, chân trước lớn. Các con đứng chồng nhau quá nhiều.
+
+
+
+
+Chronicle Guardian
+
+	
+
+7,8
+
+	
+
+Nhìn từ sau giống khối đá tròn, khi tụ lại khó phân biệt từng con.
+
+
+
+
+Null Colossus
+
+	
+
+9,2
+
+	
+
+Tỷ lệ rất tốt, có cảm giác quái tank endgame.
+
+
+
+
+Worldbreaker
+
+	
+
+9,0
+
+	
+
+Đủ lớn, thân hình bề thế, khác biệt rõ với quái thường.
+
+Kích thước tổng thể đã đạt. Tôi không đề xuất tăng scale đồng loạt nữa. Vấn đề hiện tại là khoảng cách giữa các quái, không phải quái quá nhỏ.
+
+Riêng Chronicle Guardian, cần tăng độ tương phản giữa các phiến bia và khoảng trống trong thân, có thể thực hiện bằng shader hoặc chỉnh texture nhẹ.
+
+4. Worldbreaker Abomination — 9,0/10
+
+Boss xuất hiện trước hố sao chết rất hợp lý. Tạo hình và môi trường bổ trợ nhau, tạo cảm giác đây là sinh vật thuộc về chính vùng đất này.
+
+Điểm cần lưu ý:
+
+Boss thường xuyên bị cắt mất phần thân dưới bởi thanh skill khi đứng ở nửa dưới màn hình.
+
+Chưa thấy đủ sáu chi trong ảnh chiến đấu do hướng nhìn và HUD che khuất.
+
+Khi boss quay lưng, lõi sao chết không còn nổi bật, làm giảm cảm giác đặc trưng khi cast skill.
+
+Đề xuất khi vào combat boss, camera zoom out khoảng 10–15%, thử nghiệm với cả PC và mobile. Không giảm kích thước boss để giải quyết vấn đề camera.
+
+5. Review hai skill boss
+Worldfracture — 8,3/10
+
+Thành phần
+
+	
+
+Điểm
+
+
+
+
+Vùng cảnh báo
+
+	
+
+9,2
+
+
+
+
+Khả năng nhận biết hướng né
+
+	
+
+9,3
+
+
+
+
+Hiệu ứng lúc trúng
+
+	
+
+7,0
+
+
+
+
+Cảm giác sức mạnh
+
+	
+
+7,8
+
+Ba dải hình quạt rất dễ hiểu. Khoảng trống giữa các dải đủ rõ để người chơi biết phải né về đâu.
+
+Điểm yếu trong ảnh là lúc impact vẫn giống ba tia năng lượng đỏ hơn là mặt đất bị xé rách. Bạn đã sửa lõi vết nứt tối hơn và tăng đá vụn, đúng hướng cần thiết.
+
+Thông số mục tiêu nên giữ:
+
+Cảnh báo 1,8 giây, khóa hướng ngay khi bắt đầu.
+
+Vết nứt chính tối, viền đỏ trắng sáng.
+
+Impact kéo dài khoảng 450 ms, hit-stop 60–80 ms trên animation boss.
+
+Camera shake nhẹ 100–150 ms, không làm ảnh hưởng điều khiển.
+
+Death of a Star — 8,0/10
+
+Thành phần
+
+	
+
+Điểm
+
+
+
+
+Hình dạng AOE
+
+	
+
+9,0
+
+
+
+
+Nhận diện vùng an toàn
+
+	
+
+7,5
+
+
+
+
+Hiệu ứng sụp đổ
+
+	
+
+7,5
+
+
+
+
+Bản sắc skill
+
+	
+
+8,5
+
+Vành đỏ và viền ngọc của vùng an toàn đã đúng thiết kế. Tuy nhiên, phần tâm an toàn bị thân boss và HUD che khá nhiều.
+
+Ngoài ra, các dải màu vàng xuất hiện trong vùng đỏ khiến cảnh báo hơi rối. Impact trong ảnh vẫn thiên về lóe sáng, chưa thể hiện rõ lực hấp dẫn kéo vật chất vào tâm.
+
+Nên cho các hạt đá và dải năng lượng chạy từ mép ngoài vào trong, biến mất tại ranh giới vùng an toàn. Giữ vùng an toàn hoàn toàn không có hiệu ứng sát thương.
+
+6. Bảng lỗi P0/P1 — sửa bằng code
+
+P0 là các mục cần xử lý hoặc kiểm thử trước khi nghiệm thu gameplay; không đồng nghĩa tất cả đều đã được xác nhận là lỗi từ ảnh tĩnh.
+
+Mức
+
+	
+
+Vấn đề
+
+	
+
+Cách sửa đề xuất
+
+
+
+
+P0
+
+	
+
+Quái đứng chồng lên nhau và che hero
+
+	
+
+Soft separation giữa quái. Phân bổ vị trí áp sát quanh hero, không cho tất cả cùng chạy tới một điểm.
+
+
+
+
+P0
+
+	
+
+Quái đứng gần mép vực
+
+	
+
+Giới hạn spawn, knockback, dash và chase trong vùng nav hợp lệ.
+
+
+
+
+P0
+
+	
+
+Vùng an toàn Death of a Star bị boss chiếm chỗ
+
+	
+
+Kiểm tra bán kính collision boss so với bán kính an toàn 3 tile. Phải đủ chỗ đứng thực tế cho hero và party.
+
+
+
+
+P0
+
+	
+
+Sát thương boss tại vùng giao nhau
+
+	
+
+Kiểm tra mỗi người chỉ trúng một lần mỗi cast. Hitbox phải khớp chính xác vùng cảnh báo.
+
+
+
+
+P0
+
+	
+
+Quái thường có thể đuổi vào sân boss
+
+	
+
+Tách combat zone và leash của ba bãi quái khỏi sân Worldbreaker.
+
+
+
+
+P0
+
+	
+
+FPS giảm xuống 42–50 tại Nullstar
+
+	
+
+Profile CPU/GPU, AI, draw call, transparent overdraw và particle trước khi tối ưu.
+
+
+
+
+P1
+
+	
+
+Boss bị HUD che phần dưới
+
+	
+
+Camera zoom out 10–15% khi combat boss.
+
+
+
+
+P1
+
+	
+
+Tiêu đề Nullstar Wastes đè thanh HP và cast bar boss
+
+	
+
+Ẩn hoặc kết thúc animation tên map khi boss combat UI xuất hiện.
+
+
+
+
+P1
+
+	
+
+Hero bị Eternal Watcher che
+
+	
+
+Y-sort theo điểm tiếp đất, không theo tâm sprite. Thêm hiển thị outline hero khi bị che nếu cần.
+
+
+
+
+P1
+
+	
+
+Thanh HP và tên hero đè lan can Waystone
+
+	
+
+Kiểm tra sorting layer của vật thể tiền cảnh và vị trí anchor UI.
+
+
+
+
+P1
+
+	
+
+Soldier, Guardian hơi chìm vào nền
+
+	
+
+Tăng viền tối khoảng 10–15%, tương phản sprite nhẹ, không tăng glow toàn thân.
+
+
+
+
+P1
+
+	
+
+Worldfracture chưa đủ cảm giác đất vỡ
+
+	
+
+Vết nứt tối, mảnh đá bật lên, hit-stop và bụi sát đất.
+
+
+
+
+P1
+
+	
+
+Death of a Star chưa rõ lực hút
+
+	
+
+Particle hướng tâm, giảm màu vàng, giữ vùng an toàn sạch.
+
+7. Hiệu năng — cần chú ý nhất
+Nameless Sanctuary
+60 FPS
+16,7 ms
+Ruins
+58–60 FPS
+16,7–17,3 ms
+Nullstar
+42–56 FPS
+17,9–23,5 ms
+
+Đây là số liệu hiển thị ngay trên ảnh chụp, không phải benchmark trung bình.
+
+Nullstar có thời gian xử lý frame lên đến 23,5 ms, cao hơn khoảng 41% so với ngân sách 16,7 ms của 60 FPS. Đáng chú ý là game đang ở chế độ Offline và chỉ có một hero.
+
+Vì game hướng tới online shared world, nên kiểm tra sprite atlas, object pooling, AI update theo khoảng cách, culling ngoài camera và VFX overdraw trước khi tăng số lượng người chơi hoặc quái.
+
+Kết luận
+
+Hạng mục
+
+	
+
+Quyết định
+
+
+
+
+Ba tranh nền map
+
+	
+
+Chốt
+
+
+
+
+Bảy thiết kế quái
+
+	
+
+Chốt
+
+
+
+
+Kích thước quái và boss
+
+	
+
+Chốt
+
+
+
+
+Sprite sheet
+
+	
+
+Chưa thấy lý do phải vẽ lại từ ảnh tĩnh
+
+
+
+
+Collision và y-sort
+
+	
+
+Cần kiểm thử, tinh chỉnh
+
+
+
+
+Hai skill boss
+
+	
+
+Giữ cơ chế, cải thiện VFX
+
+
+
+
+Hiệu năng
+
+	
+
+Cần tối ưu
+
+Tổng thể: 8,6/10. Mục tiêu sau khi sửa P0/P1: 9,3–9,5/10.
+
+Không cần quay lại giai đoạn vẽ art. Ba vấn đề đáng ưu tiên nhất hiện
+
+ChatGPT có thể mắc lỗi. Hãy kiểm tra thông tin quan trọng.
+Phản hồi mới nhất
+
+
+
+
+Vừa

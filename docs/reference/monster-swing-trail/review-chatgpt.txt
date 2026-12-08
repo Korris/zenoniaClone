@@ -1,0 +1,14 @@
+ChatGPT (Tan Pham) chat "Review cảm giác đòn đánh" https://chatgpt.com/c/6b139831-fac4-83ec-8089-f1d977908d75 (05/12/2026)
+
+Monster swing (Knight / Executioner), based on in-game 30 fps frame strips:
+- R1 8.3/10: Knight sword path 2 -> 9, speed 4 -> 8.5, weight 3 -> 7.5; Executioner path 8.5, weight 7; Knight facing camera 7.5.
+  Fixes asked: trail +30 % (Knight) / +60 % (axe), fade 60-90 ms after impact, impact flash +40 %, 6-10 stone chips, shock ring alpha 0.25-0.35 / 150-200 ms,
+  front-facing arc bowed 25-35 %, hit-stop Knight 25-35 ms / Executioner 50-65 ms. All applied.
+- R2 9/10: path 9.5, speed 9, weight 8.8, axe path 9.3, axe weight 9, front 8.5. Remaining: trail ran ahead of the raised weapon (sweep 75-85 -> 55-60 ms, applied),
+  axe trail too bright (alpha 0.78, applied), front arc off the blade (lean 1/4 + bow 0.18 r, applied), hero hurt flash / recoil (hero side, NOT done).
+
+Veilbound Justicar ranged attack:
+- Design (ChatGPT, after the list of every existing ranged attack): "Seal of Condemnation" - hollow gold-rimmed diamond seal, violet rune, rolls 540 deg/s,
+  twin twisting violet + gold ribbons, rune motes; shatters into gold shards + white-violet flash on hit; dissolves out of range; 550 ms charge at the hand.
+- R1 8.5/10 (beauty 8.3, distinct 9.5, shape 8, impact 8): min roll width 40 %, dark violet outline, rune +30 %, ribbons +25 % / alpha 0.85, bigger shards. Applied.
+- R2 9/10 (beauty 9, distinct 9.5, shape 9, impact 8.5): charge in front of the palm 0.15-0.2 H, bronze rim under the gold ribbon, shorter / softer hit flash. Applied (not re-reviewed).

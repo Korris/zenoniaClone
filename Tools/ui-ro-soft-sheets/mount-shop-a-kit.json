@@ -1,0 +1,98 @@
+{
+ "source": "Assets/ArtLibrary/ui/mount-shop/src/mount-shop-ui-pieces-chatgpt-1.png",
+ "key": "#00FF00",
+ "key_mode": "edge",
+ "out": "Assets/Resources/Sprites/ui/ro-soft/",
+ "borders_file": "Tools/ui-ro-soft-sheets/ro-soft-borders.json",
+ "contact_dir": "docs/reference/mounts/shop-ui",
+ "ui_meta": true,
+ "box_hides_blobs": true,
+ "rim_from_body": 2,
+ "flatten_edges": 6,
+ "rows": [
+  [
+   {
+    "name": "mount-title-badge",
+    "height": 160
+   },
+   {
+    "name": "mount-nav-saddle",
+    "height": 112
+   },
+   {
+    "name": "mount-nav-horse",
+    "height": 112
+   },
+   {
+    "name": "mount-el-fire",
+    "height": 112
+   },
+   {
+    "name": "mount-el-ice",
+    "height": 112
+   },
+   {
+    "name": "mount-el-storm",
+    "height": 112
+   },
+   {
+    "name": "mount-el-void",
+    "height": 112
+   }
+  ],
+  [
+   {
+    "name": "mount-title-banner",
+    "height": 96,
+    "border": [
+     64,
+     0,
+     64,
+     0
+    ]
+   },
+   {
+    "name": "mount-laurel-left",
+    "height": 112,
+    "box": [
+     1270,
+     255,
+     1388,
+     405
+    ]
+   },
+   {
+    "name": "mount-laurel-right",
+    "height": 112,
+    "box": [
+     1388,
+     255,
+     1505,
+     405
+    ]
+   }
+  ],
+  [
+   {
+    "name": "mount-card-legendary",
+    "height": 400
+   },
+   {
+    "name": "hud-icon-mounts",
+    "height": 112
+   },
+   {
+    "name": "mount-owned-tick",
+    "height": 64
+   },
+   {
+    "name": "mount-card-free",
+    "height": 360
+   },
+   {
+    "name": "mount-preview-stage",
+    "height": 560
+   }
+  ]
+ ]
+}

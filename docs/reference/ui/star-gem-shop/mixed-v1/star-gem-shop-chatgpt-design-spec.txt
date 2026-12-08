@@ -1,0 +1,76 @@
+STAR GEM SHOP UI - MOCKUP CHATGPT (concept, cho nguoi dung duyet; CHUA dua vao game)
+Ngay: 06/12/2026. Tai khoan ChatGPT: pham tan (Plus). Model ChatGPT tu chon (Instant + tao anh).
+Chat: https://chatgpt.com/c/6b15242c-7d7c-83ec-a78b-eaf69c667c0e
+Nguyen van ca chat: star-gem-shop-chatgpt-full-chat.txt (cung thu muc).
+
+Ref gui kem: HUD in-game (current-1206, 1280x720, Frost Hollow), Mount Shop in-game (current-1206, gia cu 150,000 G),
+docs/reference/mounts/shop-ui/mount-shop-mockup-chatgpt-2.png, docs/reference/ui-style-ro-soft-adventure/03-shop.png.
+Prompt: chi chuyen yeu cau + du lieu (gia mount, goi nap, x2 lan dau, account-bound / khong trade / khong doi vang / online only,
+3 nen tang); KHONG ep bo cuc. ChatGPT tu quyet so man, bo cuc, icon.
+
+== BAN CHOT (5 anh) ==
+1. star-gem-shop-mockup-chatgpt-1-hud-balance.png
+   Giu HUD hien tai, them 2 pill tren giua: vang (800,000 G) + Star Gem (1,350) co nut "+" xanh la.
+   Bam "+" -> Star Gem Center; bam so du -> lich su. Offline: tat nut nap.
+2. star-gem-shop-mockup-chatgpt-2-mount-shop-gold-vs-gem.png
+   Giu cua so Mount Shop da duyet; thanh tieu de co 2 pill (vang, Star Gem +). Loc All / Standard / Legendary.
+   4 the Legendary tim + plate gia sao 990; Boar "Free/Owned", Galebeak + Moonblossom plate 50,000 G.
+   Nut chinh vang "990 Purchase" + nut "Try Mount".
+3. star-gem-shop-mockup-chatgpt-3-star-gem-center-packs.png  (ve lai lan 2)
+   Cua so "Star Gem Center", tab trai Top-Up / History. Banner ruong + o 4 dong: Account Bound, Cannot be Traded,
+   Cannot be Converted to Gold, Online Only. 5 the goi: ribbon do "First Purchase x2", hinh tang dan
+   (1 sao -> dong sao -> tui -> ruong -> ruong hoang gia), so gem, plate bonus, plate "First Purchase Reward", nut teal gia VND.
+   Chu thich: lan dau moi goi NHAN DOI SO GEM GOC (200->400, 500->1,000...), bonus thuong khong cong don.
+4. star-gem-shop-mockup-chatgpt-4-confirm-dialog-and-asset-strip.png  (ve lai lan 2)
+   2 trang thai hop xac nhan: du gem (so du / -990 / con lai xanh la, nut teal Purchase + Cancel)
+   va thieu gem (Missing Star Gems do, bang canh bao hong, nut teal "Top Up" + Cancel). Ca 2 co 4 dong han che.
+   Duoi anh: dai "PNG Asset Checklist" (icon, khung 9-slice, nut cac trang thai, tag, badge, 5 hinh goi) - de cat.
+5. star-gem-shop-mockup-chatgpt-5-transaction-history.png
+   Tab History cua Star Gem Center: bang Date & Time / Transaction / Change / Balance / Details (kinh lup),
+   nhan IAP, phan trang. So cong tru khop nhau (so du dau 920).
+
+Ban nhap (khong dung): drafts/ (vong 1: 5 anh khong dong bo icon, sai gia, chu tieng Viet; vong 2: ban dau cua anh 3 va 4).
+
+== ICON STAR GEM (ChatGPT khoa) ==
+Sao 5 canh pha le, mat tren cyan #53CDEB, mat duoi lavender #9061DF, vien vang co mong. Dung 1 thiet ke duy nhat moi noi.
+Khac tinh the xanh cua icon Skills va dong vang tron.
+
+== SPEC CHATGPT (1280x720) ==
+Cua so shop 1200x650, header 56, cot nav 160, pill tien te 156x34, icon tien 26-28, nut "+" 30x30, nut chinh cao 48,
+hop xac nhan 560x380, vien cua so 4-6, khoang trong 8-12.
+Mau: giay #F5EDDF, panel phu #E7DCC9, vien nau #927454, dong co #C6A064, teal #288F83, chu #34434A,
+gem cyan #53CDEB, gem lavender #9061DF, thieu tien #B94B45.
+(Luu y Claude: mau ChatGPT de nghi hoi lech bang mau Adventure trong docs/ui-layout-rules.md: giay #F4EBDD, vien #75523C,
+dong #B88A4B, teal #328C81, chu #342F2B. Khi lam that nen theo ui-layout-rules.md.)
+Trang thai: Available (nut teal), Selected (vien vang mong), Insufficient gems (so thieu do + nut Top Up),
+Insufficient gold (nut xam), Owned (check xanh), Equipped, First top-up used (bo ribbon x2), Payment pending (spinner,
+chan bam 2 lan), Payment success (cap nhat so du SAU khi server xac minh), Payment failed (loi + thu lai), Offline (tat giao dich gem).
+So du + quyen x2 lan dau do server quyet; khong cong gem theo callback client.
+
+== DIEM CHATGPT ==
+Vong 1 (tu cham, style / du lieu / UX): HUD+shop 6/3/6; Mount Shop 8/8/7; Goi 8/9/7; Xac nhan 7/4/5; Lich su 7/1/5 -> ve lai.
+Vong 2: HUD 9/9/8.5; Mount Shop 9/8.5/9; Top-Up 9/8/9 (ve lai); Xac nhan 9/10/8.5 (ve lai); Lich su 9/10/9.
+Sau khi ve lai: Xac nhan 9.5/10. Tong the 9.2/10, "Approved for implementation".
+Loi con lai, ChatGPT de sua bang text / trang thai trong Unity (khong ve lai):
+- HUD: nut "+" cua Star Gem phai tat khi Offline; pill vang khong can nut "+".
+- Mount Shop: My Mounts phai la 1/7 trong vi du; nut Try Mount dang trong nhu bi tat; chua co nhan "Account-bound" tren the.
+- History: them "Cannot be Converted to Gold", doi cot "Balance" -> "Balance After", bo dong "chi hien 100 giao dich"
+  (dung phan trang), chi tiet giao dich co ma GD, nen tang, trang thai, so tien that.
+
+== PNG CAN CAT (ChatGPT de xuat, 73 manh, khong nuong chu / gia vao hinh, khung + nut 9-slice) ==
+01 Tien te & HUD: icon_star_gem (128x128, ban goc duy nhat), icon_gold (dung lai cai co), hud_currency_frame,
+   btn_topup_plus, btn_topup_plus_disabled, icon_star_gem_header.
+02 Khung chung: frame_window, frame_dialog (9-slice), panel_parchment, panel_inset, ornament_corner, ornament_header,
+   frame_currency_balance, frame_price, btn_close, btn_help, divider_horizontal.
+03 Nut & tab: btn_teal normal/hover/pressed, btn_disabled, btn_neutral, btn_gold, tab_selected, tab_normal,
+   icon_cart, icon_history, icon_arrow_left/right.
+04 Mount Shop: frame_mount_standard/legendary/selected, banner_mount_name, badge_legendary/free/owned/equipped,
+   icon_mount_shop, icon_my_mounts, icon_move_speed, icon_element fire/ice/lightning/void, bg_mount_preview
+   (nhieu manh da co trong kit mount-shop-a).
+05 Top-Up: pack_200 (1 gem), pack_500 (dong gem), pack_1000 (tui), pack_2000 (ruong), pack_5000 (ruong hoang gia),
+   frame_gem_pack, ribbon_first_purchase, plate_regular_bonus, plate_first_purchase_reward, bg_topup_banner, art_topup_chest.
+06 Xac nhan: panel_balance_summary, panel_account_restrictions, panel_warning, icon_info/warning/check/lock/loading.
+07 Lich su: art_history_scroll, bg_history_banner, frame_table_header, frame_table_row, btn_transaction_details,
+   icon_sort, icon_page_first/last, plate_transaction_status.
+ChatGPT luu y: mockup la anh tham khao, khong phai atlas; khung sach chu, trang thai nut, hinh rieng le can xin ve lai
+tren nen trong suot (hoac nen key) thay vi cat hinh chu nhat tu mockup. Dung lai 7 sprite mount hien co.

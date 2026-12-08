@@ -1,0 +1,633 @@
+### USER
+You are the UI designer for my 2D chibi online RPG (Unity, "RO Soft Adventure" UI style, like Ragnarok 3: cream paper panels, soft brown wood borders, small antique-brass corners, teal primary buttons). Attached: (1) the current in-game HUD at 1280x720, (2) the current in-game Mount Shop window (prices shown are old), (3) the approved ChatGPT mockup of the Mount Shop, (4) a style reference shop screen. NEW FEATURE: a premium currency called "Star Gem", bought only with real money (in-app purchase on Google Play / App Store, and on PC). It is account-bound, cannot be traded, never converts to gold, and works online only. Mount shop prices now: Brambleback Boar is free (+30% move speed); Galebeak Runner and Moonblossom Stag cost 50,000 gold each (+30%); the 4 premium mounts Imperius Leon, Frostfang Sovereign, Stormwing Drake, Voidfang Kirin cost 990 Star Gem each (+40%). Planned gem packs: 20,000 VND = 200 Star Gem; 50,000 VND = 500 + 25 bonus; 100,000 VND = 1,000 + 100 bonus; 200,000 VND = 2,000 + 300 bonus; 500,000 VND = 5,000 + 1,000 bonus; the first purchase of each pack gives double. I need UI for: the Star Gem balance on the HUD, the shop showing gold prices vs Star Gem prices (mount tab), the gem pack purchase screen, the purchase confirmation dialog, and the top-up / transaction history. Please design this yourself: decide the layout, what goes on each screen, and whether to merge or split screens, keeping it consistent with my current HUD and shop style. Also design the Star Gem icon itself. Then draw the mockups at 1280x720 game-screen size (one image per screen or a sheet, your choice). Everything (icons, frames, buttons, gem art) will later be cut from your images as PNG, so paint them cleanly. After drawing, write a short design spec (layout, colors, sizes, states such as not-enough-gems) and list which pieces should be cut as PNG assets.
+
+### ASSISTANT
+## 1. Final UI design direction — Star Gem
+
+I recommend **RO Soft Adventure** as the unified style: cream parchment, antique-brass ornaments, soft brown borders and teal interaction buttons. Premium currency should feel valuable without making the game look like a cash-shop-heavy mobile RPG.
+
+<row align=start>
+  <box width="104px">
+    <svg viewBox="0 0 100 100" width="104px">
+      <defs>
+        <linearGradient id="gem" x1="0" y1="0" x2="1" y2="1">
+          <stop offset="0%" stopColor="#D9FFFF"/>
+          <stop offset="50%" stopColor="#53CDEB"/>
+          <stop offset="100%" stopColor="#9061DF"/>
+        </linearGradient>
+      </defs>
+      <path d="M50 5 L66 32 L96 39 L76 64 L79 95 L50 82 L21 95 L24 64 L4 39 L34 32 Z" fill="#845B35" stroke="#64472E" strokeWidth="2"/>
+      <path d="M50 11 L63 37 L89 42 L70 62 L73 86 L50 75 L27 86 L30 62 L11 42 L37 37 Z" fill="url(#gem)" stroke="#FFE6A1" strokeWidth="4"/>
+      <path d="M50 11 L50 53 L37 37 Z" fill="#B8FFFF"/>
+      <path d="M50 53 L89 42 L63 37 Z" fill="#E5FFFF"/>
+      <path d="M50 53 L70 62 L73 86 Z" fill="#8B64D9"/>
+      <path d="M50 53 L27 86 L30 62 Z" fill="#4288CB"/>
+      <path d="M11 42 L50 53 L37 37 Z" fill="#52D9EE"/>
+      <path d="M50 53 L50 75 L27 86 Z" fill="#75B9F2"/>
+      <path d="M50 11 L50 53 L89 42 M50 53 L73 86 M50 53 L27 86 M11 42 L50 53" fill="none" stroke="#E1FFFF" strokeWidth="1.3"/>
+      <path d="M37 24 L39 33 L48 35 L39 37 L37 46 L35 37 L26 35 L35 33 Z" fill="#FFFFFF"/>
+    </svg>
+  </box>
+  <box gap=1>
+    **Star Gem — final icon concept**
+
+    Five-point faceted crystal, cyan upper facets, lavender lower facets and a thin antique-gold rim. Distinct from the existing blue crystal skill icon and circular gold coin.
+  </box>
+</row>
+
+Use this same icon everywhere, rather than the different crystal variants appearing in the mockups.
+
+## 2. UI layout specification
+
+All measurements below are target Unity UI dimensions at **1280 × 720**.
+
+| Component | Size / specification |
+|---|---|
+| Main shop window | 1200 × 650 px |
+| Window header | 56 px high |
+| Navigation sidebar | 160 px wide |
+| Currency balance | 156 × 34 px |
+| Currency icon | 26–28 px |
+| Top-up `+` button | 30 × 30 px |
+| Primary action button | 48 px high |
+| Confirmation dialog | 560 × 380 px |
+| Window border | 4–6 px |
+| Internal spacing | 8–12 px |
+
+### Color palette
+
+<card gap=2>
+  {#each [{n:"Parchment background",c:"#F5EDDF"},{n:"Secondary panel",c:"#E7DCC9"},{n:"Soft brown border",c:"#927454"},{n:"Antique brass",c:"#C6A064"},{n:"Primary teal",c:"#288F83"},{n:"Main text",c:"#34434A"},{n:"Star Gem cyan",c:"#53CDEB"},{n:"Star Gem lavender",c:"#9061DF"},{n:"Insufficient balance",c:"#B94B45"}] as item}
+    <row align=center>
+      <box background={item.c} size="30px" radius="sm" border={{size:1,color:"#00000018"}}/>
+      <text>{item.n}</text>
+      <spacer/>
+      <caption>{item.c}</caption>
+    </row>
+  {/each}
+</card>
+
+## 3. Screen organization
+
+I would use two main shop windows and two modal types, rather than creating a separate window for every feature.
+
+<box border radius="lg" padding=3>
+  <svg viewBox="0 0 340 234" width="100%">
+    <rect x="100" y="4" width="140" height="34" rx="6" fill="#E7DCC9" stroke="#927454"/>
+    <text x="170" y="25" fontSize="12" fill="#34434A" textAnchor="middle" fontWeight="bold">HUD · Star Gem +</text>
+    <path d="M170 38 V52 H80 V67 M170 52 H260 V67" fill="none" stroke="currentColor" strokeOpacity=".5"/>
+    <rect x="5" y="67" width="150" height="40" rx="6" fill="#F5EDDF" stroke="#927454"/>
+    <text x="80" y="91" fontSize="12" textAnchor="middle" fill="#34434A">Mount Shop</text>
+    <rect x="185" y="67" width="150" height="40" rx="6" fill="#F5EDDF" stroke="#927454"/>
+    <text x="260" y="91" fontSize="12" textAnchor="middle" fill="#34434A">Star Gem Center</text>
+    <path d="M80 107 V133 M260 107 V133" stroke="currentColor" strokeOpacity=".5"/>
+    <rect x="5" y="133" width="150" height="36" rx="6" fill="#288F83"/>
+    <text x="80" y="155" fontSize="11" fill="white" textAnchor="middle">Confirm mount purchase</text>
+    <rect x="185" y="133" width="150" height="36" rx="6" fill="#288F83"/>
+    <text x="260" y="155" fontSize="11" fill="white" textAnchor="middle">Gem packs / History</text>
+    <path d="M155 151 H185" stroke="currentColor" strokeOpacity=".6" strokeDasharray="3 3"/>
+    <path d="M179 147 L185 151 L179 155" fill="none" stroke="currentColor"/>
+    <path d="M260 169 V193" stroke="currentColor" strokeOpacity=".5"/>
+    <rect x="185" y="193" width="150" height="36" rx="6" fill="#F5EDDF" stroke="#927454"/>
+    <text x="260" y="215" fontSize="11" textAnchor="middle" fill="#34434A">Payment confirmation</text>
+  </svg>
+</box>
+
+### Screen 1 — HUD
+
+Keep the existing gameplay HUD layout and artwork. Only add the compact Star Gem balance in the available upper-center space.
+
+- Clicking the `+` opens the Star Gem Center.
+- Clicking the balance opens transaction history.
+- Offline: disable purchasing and show a small offline indicator.
+- Do not introduce a large permanent cash-shop banner.
+
+### Screen 2 — Mount Shop
+
+Retain the approved mount artwork and the large character-mounted preview.
+
+| Mount | Price | Move SPD |
+|---|---:|---:|
+| Brambleback Boar | Free | +30% |
+| Galebeak Runner | 50,000 G | +30% |
+| Moonblossom Stag | 50,000 G | +30% |
+| Imperius Leon | 990 SG | +40% |
+| Frostfang Sovereign | 990 SG | +40% |
+| Stormwing Drake | 990 SG | +40% |
+| Voidfang Kirin | 990 SG | +40% |
+
+Use three filters: **All / Standard / Legendary**.
+
+Standard mounts use cream cards. Legendary mounts retain their purple backgrounds, gold frames and elemental emblems.
+
+### Screen 3 — Star Gem Center
+
+Use two tabs: **Top Up** and **Transaction History**. No separate first-purchase promotion tab is necessary.
+
+Display five equally sized pack cards, progressing visually from a single crystal to a royal treasure chest.
+
+<grid columns={3} gap={2}>
+  {#each [{n:"200",b:"",p:"20,000 ₫",f:"400"},{n:"500",b:"+25 bonus",p:"50,000 ₫",f:"1,000"},{n:"1,000",b:"+100 bonus",p:"100,000 ₫",f:"2,000"},{n:"2,000",b:"+300 bonus",p:"200,000 ₫",f:"4,000"},{n:"5,000",b:"+1,000 bonus",p:"500,000 ₫",f:"10,000"}] as pack,i}
+    <grid-item>
+      <box border={{size:1,color:"#C6A064"}} radius="lg" padding=2 background="#F5EDDF" theme="light" align=center gap=1>
+        <box background="#9B4940" radius="sm" padding={1} width="100%">
+          <text color="#FFFFFF" size="xs" weight="bold" textAlign="center">FIRST TOP-UP ×2</text>
+        </box>
+        <svg viewBox="0 0 100 70" width="100%" height="70px">
+          {#if i>=3}
+            <rect x="12" y="31" width="76" height="33" rx="5" fill="#99603C" stroke="#68452C" strokeWidth="2"/>
+            <path d="M12 31 L22 12 H78 L88 31" fill="#BC854D" stroke="#68452C" strokeWidth="2"/>
+            <path d="M25 14 V64 M75 14 V64" stroke="#E9BE62" strokeWidth="7"/>
+            <rect x="44" y="38" width="12" height="14" rx="2" fill="#F3D283" stroke="#82592E"/>
+          {:else if i===2}
+            <path d="M34 20 Q8 43 24 60 Q50 73 76 60 Q92 43 66 20 Z" fill="#BD956C" stroke="#795C42" strokeWidth="2"/>
+            <path d="M33 23 Q50 29 67 23" fill="none" stroke="#E5C37B" strokeWidth="5"/>
+          {/if}
+          {#each (i===0?[[50,35,1.3]]:i===1?[[27,43,.8],[72,43,.8],[50,25,1]]:[[32,27,.75],[65,26,.8],[50,12,.8]]) as g}
+            <g transform={`translate(${g[0]},${g[1]}) scale(${g[2]})`}>
+              <path d="M0 -20 L7 -7 L22 -5 L11 6 L14 21 L0 14 L-14 21 L-11 6 L-22 -5 L-7 -7 Z" fill="#65D6EE" stroke="#B88B42" strokeWidth="2.5"/>
+              <path d="M0 -20 V2 L22 -5 L7 -7 Z" fill="#D3FFFF"/>
+              <path d="M0 2 L14 21 L0 14 L-14 21 Z" fill="#9476DC"/>
+              <path d="M0 -20 V2 L14 21 M-22 -5 L0 2 L22 -5" fill="none" stroke="#D6FFFF"/>
+            </g>
+          {/each}
+        </svg>
+        <title size="lg" color="#34434A">{pack.n}</title>
+        <text size="xs" color="#34434A">Star Gem</text>
+        <text size="xs" color="#927454">{pack.b||"Base pack"}</text>
+        <text color="#288F83" weight="bold" size="sm">First: {pack.f}</text>
+        <box background="#288F83" radius="md" padding=2 width="100%">
+          <text color="#FFFFFF" weight="bold" textAlign="center">{pack.p}</text>
+        </box>
+      </box>
+    </grid-item>
+  {/each}
+</grid>
+
+**First-purchase rule:** I recommend doubling the base amount instead of stacking the regular bonus with the first-purchase bonus. This is an assumption that needs your approval before implementation.
+
+Once a pack's first purchase is consumed, remove its ×2 ribbon and show its normal bonus.
+
+### Screen 4 — Purchase confirmation
+
+{@body const [balance,setBalance]=DIL.useState("1350")}
+<card gap=3>
+  <segmented-control size="md" options={[{"label":"Enough gems","value":"1350"},{"label":"Not enough","value":"350"}]} value={balance} onChange={setBalance}/>
+  <box background="#F5EDDF" theme="light" radius="lg" border={{size:1,color:"#C6A064"}} padding=3 gap=3>
+    <title size="xl" textAlign="center" color="#624A33">Confirm Purchase</title>
+    <divider color="#C6A064"/>
+    <row align=start>
+      <AsyncImage query="purple white gold armored chibi fantasy kirin mount game illustration" aspectRatio="1:1" maxWidth="100px"/>
+      <box flex=1 gap=1>
+        <title color="#68427D">Voidfang Kirin</title>
+        <text color="#927454" size="sm">Legendary Premium</text>
+        <text color="#288F83" weight="bold">Move SPD +40%</text>
+        **990 Star Gem**
+      </box>
+    </row>
+    <row>
+      <text color="#624A33">Current balance</text>
+      <spacer/>
+      **{Number(balance).toLocaleString("en-US")} SG**
+    </row>
+    <row>
+      <text color="#624A33">{Number(balance)>=990?"Balance after purchase":"Missing Star Gem"}</text>
+      <spacer/>
+      <text weight="bold" color={Number(balance)>=990?"#288F83":"#B94B45"}>{Math.abs(Number(balance)-990).toLocaleString("en-US")} SG</text>
+    </row>
+    <divider color="#C6A064"/>
+    {#if Number(balance)<990}
+      <text color="#B94B45" size="sm">Insufficient Star Gem. Top up to purchase this mount.</text>
+    {:else}
+      <caption>Purchase this mount permanently for your account.</caption>
+    {/if}
+    <grid columns={2}>
+      <grid-item>
+        <box background="#288F83" radius="md" padding=3 align=center>
+          <text color="#FFFFFF" weight="bold">{Number(balance)>=990?"Confirm Purchase":"Top Up"}</text>
+        </box>
+      </grid-item>
+      <grid-item>
+        <box background="#E7DCC9" radius="md" padding=3 align=center>
+          <text color="#624A33" weight="bold">Cancel</text>
+        </box>
+      </grid-item>
+    </grid>
+  </box>
+  <caption>Interactive state demonstration. Switch between the two balance states above.</caption>
+</card>
+
+For real-money top-ups, use a separate confirmation showing the pack, total gems received, localized price and payment platform. Then launch the platform's official payment flow.
+
+### Screen 5 — Transaction history
+
+Use the entire content area for transaction records when the History tab is selected. Do not squeeze gem packs and history into the same area.
+
+Example:
+
+| Transaction | Change | Balance |
+|---|---:|---:|
+| First top-up · 100,000 ₫ | +2,000 | 2,000 |
+| Imperius Leon | −990 | 1,010 |
+| Voidfang Kirin | −990 | 20 |
+| Top-up · 50,000 ₫ | +525 | 545 |
+
+Include date/time, transaction ID, payment platform, real-money amount where applicable, and status in the expandable transaction details.
+
+## 4. Required UI states
+
+| State | UI behavior |
+|---|---|
+| Available | Teal purchase button |
+| Selected | Thin gold highlighted border |
+| Insufficient gems | Red missing amount, Top Up button |
+| Insufficient gold | Disabled purchase button |
+| Owned | Green checkmark |
+| Equipped | Equipped label |
+| First top-up used | Remove ×2 ribbon |
+| Payment pending | Spinner, prevent duplicate purchases |
+| Payment successful | Update balance after server verification |
+| Payment failed | Error message and retry |
+| Offline | Disable premium transactions |
+
+Star Gem balances and first-purchase eligibility must be server-authoritative. Never credit gems based solely on a client-side payment success callback.
+
+## 5. PNG assets to extract
+
+{@body const groups=[["Currency",["Star Gem icon — 128 × 128","Gold coin icon","Currency balance frame","Teal plus button"]],["Gem pack artwork",["Single Star Gem","Small crystal pile","Gem pouch","Small treasure chest","Royal treasure chest","First top-up ×2 ribbon","Bonus ribbon"]],["Reusable UI",["Main window frame — 9-slice","Parchment background texture","Antique-brass corner ornaments","Header ornament","Teal button — normal / pressed / disabled","Neutral button","Red cancel button","Close and help buttons","Standard mount card frame","Legendary mount card frame","Selected card border","Price plate","Confirmation dialog frame"]],["Functional icons",["Top-up icon","Transaction history icon","Account-bound lock","Online / offline icon","Success checkmark","Warning icon","Payment pending icon"]]]}
+{@body const [checked,setChecked]=DIL.useState({})}
+<card gap=3>
+  <row align=center>
+    **Asset production checklist**
+    <spacer/>
+    <caption>{Object.values(checked).filter(Boolean).length}/{groups.reduce((s,g)=>s+g[1].length,0)}</caption>
+  </row>
+  <box height="5px" background="#88888820" radius="full" clip>
+    <box height="5px" background="#288F83" width={`${Object.values(checked).filter(Boolean).length/groups.reduce((s,g)=>s+g[1].length,0)*100}%`}/>
+  </box>
+  {#each groups as group,i}
+    <text weight="bold">{group[0]}</text>
+    {#each group[1] as asset,j}
+      <checkbox key={`${i}-${j}`} checked={!!checked[`${i}-${j}`]} onChange={v=>setChecked(old=>({...old,[`${i}-${j}`]:v}))}>{asset}</checkbox>
+    {/each}
+    {#if i<groups.length-1}<divider/>{/if}
+  {/each}
+</card>
+
+Do not bake prices, labels, balances, descriptions or transaction records into PNG assets. Render those dynamically using Unity TextMeshPro. Use 9-sliced sprites for frames and buttons.
+
+## 6. Corrections before production
+
+The generated images are visual mockups, not pixel-perfect production assets. Some contain inconsistent gem colors, outdated prices, incorrect speed bonuses, contradictory purchase states and incorrect example history values. They also use a larger 16:9 canvas rather than native 1280 × 720.
+
+The specifications above override those discrepancies. I would also retain your original mount sprites instead of replacing them with the mockup illustrations.
+
+**Final recommendation:** keep the existing gameplay HUD, adopt the cream-and-teal shop styling, standardize the cyan-lavender Star Gem icon, and use one shared Star Gem Center for all future premium purchases—not just mounts.
+
+### USER
+Thanks. Please now review your 5 images yourself against my current in-game HUD (image 1) and the approved shop mockup, as a strict art director, and score each image /10 for (a) style consistency with the current HUD/shop, (b) correctness of the data, (c) clarity/UX. Facts to check: the in-game UI text is English; the Star Gem icon must be the SAME single design in every image (right now it is a blue star in some, a purple pentagon or purple 8-point crystal in others); mount prices/speeds are Boar free +30%, Galebeak and Moonblossom 50,000 G +30%, the 4 legendary 990 Star Gem +40%; the 5 packs are exactly 200 / 500+25 / 1,000+100 / 2,000+300 / 5,000+1,000 for 20k / 50k / 100k / 200k / 500k VND with first purchase x2; history values must add up. Then redraw the final set as separate 16:9 images, one per screen you decided on (HUD with Star Gem balance, mount shop with gold vs Star Gem, Star Gem pack screen, purchase confirm incl. the not-enough state, history), all sharing one consistent Star Gem icon and one consistent window style, fixing every flaw you found. Keep your own layout decisions; you are the designer. Draw them one by one.
+
+### ASSISTANT
+## 1. Strict art director review
+
+The previous set is **not production-ready**. The individual illustrations are attractive, but they do not form a consistent UI system. Currency identity, typography, language and transaction accuracy should have been controlled much more carefully.
+
+### Scores for the five previous images
+
+| Image | Style | Data accuracy | Clarity / UX |
+|---|---:|---:|---:|
+| HUD + Mount Shop | 6/10 | 3/10 | 6/10 |
+| Mount Shop | 8/10 | 8/10 | 7/10 |
+| Star Gem packs | 8/10 | 9/10 | 7/10 |
+| Purchase confirmation | 7/10 | 4/10 | 5/10 |
+| Transaction history | 7/10 | 1/10 | 5/10 |
+
+### Specific problems
+
+**01 — HUD + Mount Shop**
+- Unnecessarily redesigned the existing HUD, including the portrait frame, shortcuts and hotbar.
+- Old mount prices of 150,000 G and incorrect +50% movement speed.
+- All three standard mounts incorrectly shown as free.
+- The HUD should receive a small currency component, not a complete redesign.
+
+**02 — Mount Shop**
+- Visually the strongest of the five screens.
+- Correct mount prices and movement speeds.
+- Vietnamese labels instead of English.
+- Purple pentagonal gem inconsistent with the HUD icon.
+- Balance is 350 SG, but the selected 990 SG mount still has an active purchase button.
+- The Free filter should be Standard.
+
+**03 — Star Gem packs**
+- All five base amounts, regular bonuses and prices are correct.
+- English localization is missing.
+- First-purchase ×2 rewards should show the actual amount received.
+- Too much decorative gold and unnecessary promotional navigation.
+- Cyan gem design differs from the other screens.
+
+**04 — Purchase confirmation**
+- Incorrect eight-point purple currency icon.
+- The calculation 1,350 − 990 = 360 is correct, but the insufficient-balance warning contradicts it.
+- The background still displays outdated +50% movement speed.
+- Sufficient and insufficient balance must be mutually exclusive states.
+
+**05 — Transaction history**
+- Worst screen for data accuracy.
+- Incorrect pack amounts, prices and number of packs.
+- Mount purchases incorrectly cost 1,500 gems.
+- Transaction balances do not reconcile.
+- Combining the pack catalogue and history makes both unnecessarily cramped.
+
+## 2. Final art direction
+
+<row align=center>
+  <svg viewBox="0 0 100 100" width="90px">
+    <path d="M50 5 L66 32 L96 39 L76 64 L79 95 L50 82 L21 95 L24 64 L4 39 L34 32 Z" fill="#805C36" stroke="#63472E" strokeWidth="2"/>
+    <path d="M50 11 L63 37 L89 42 L70 62 L73 86 L50 75 L27 86 L30 62 L11 42 L37 37 Z" fill="#53CDEB" stroke="#FFE2A1" strokeWidth="4"/>
+    <path d="M50 11 L50 53 L37 37 Z" fill="#B8FFFF"/>
+    <path d="M50 53 L89 42 L63 37 Z" fill="#E5FFFF"/>
+    <path d="M50 53 L70 62 L73 86 Z" fill="#9061DF"/>
+    <path d="M50 53 L27 86 L30 62 Z" fill="#4288CB"/>
+    <path d="M11 42 L50 53 L37 37 Z" fill="#52D9EE"/>
+    <path d="M50 53 L50 75 L27 86 Z" fill="#A99BEF"/>
+    <path d="M50 11 L50 53 L89 42 M50 53 L73 86 M50 53 L27 86 M11 42 L50 53" fill="none" stroke="#E1FFFF" strokeWidth="1.3"/>
+  </svg>
+  <box flex=1 gap=1>
+    **Locked Star Gem design**
+
+    Five-point crystal star, cyan upper facets, lavender lower facets, thin antique-gold rim. No alternative silhouettes or elemental variations.
+  </box>
+</row>
+
+<row justify="between">
+  {#each ["#F5EDDF","#E7DCC9","#927454","#C6A064","#288F83","#34434A"] as c}
+    <box align=center gap=1>
+      <box background={c} height="38px" width="42px" radius="md"/>
+      <caption>{c}</caption>
+    </box>
+  {/each}
+</row>
+
+The gameplay HUD retains its existing blue-and-white identity. All new shop windows share the cream parchment, brown borders, restrained brass ornaments and teal buttons from the blacksmith reference.
+
+All text will be English. I will retain the previously proposed first-purchase rule: double the base gems instead of stacking the normal bonus.
+
+| Price | Regular reward | First purchase |
+|---|---:|---:|
+| 20,000 VND | 200 | 400 |
+| 50,000 VND | 525 | 1,000 |
+| 100,000 VND | 1,100 | 2,000 |
+| 200,000 VND | 2,300 | 4,000 |
+| 500,000 VND | 6,000 | 10,000 |
+
+This bonus interpretation remains a design assumption.
+
+## 3. Final redraws
+
+
+
+### USER
+Great review. Please generate the final redraw images now, starting with image 1 of the final set: the HUD with the new Star Gem balance (keep my existing HUD as is, only add what you decided), using the locked Star Gem icon. After it, continue with the next screens one image per reply.
+
+### ASSISTANT
+**Image 1/5 — HUD.** For implementation, retain your original HUD assets and add only the currency balance components; disable the Star Gem top-up button when offline.
+
+Next: **Image 2/5 — Mount Shop.**
+
+### USER
+Thanks, please continue with Image 2/5.
+
+### ASSISTANT
+**Image 2/5 — Mount Shop.**
+
+Two details to correct during Unity implementation: My Mounts should show **1/7** for this example, and all three standard mounts must display **Move SPD +30%** when selected.
+
+Next: **Image 3/5 — Star Gem Top-Up.**
+
+### USER
+Thanks, please continue with Image 3/5.
+
+### ASSISTANT
+**Image 3/5 — Star Gem Top-Up.**
+
+All five pack prices, bonuses and first-purchase rewards are correct. Two text corrections for Unity implementation: the footer should say **“Double the base amount”**, not “base + bonus,” and the account restrictions should include **“Online Only.”**
+
+Next: **Image 4/5 — Purchase Confirmation and Insufficient Balance states.**
+
+### USER
+Thanks, please continue with Image 4/5.
+
+### ASSISTANT
+**Image 4/5 — Purchase Confirmation**
+
+Two alternative dialog states: sufficient balance (1,350 − 990 = 360 Star Gems) and insufficient balance (350 available, 640 missing). Both use the locked cyan-lavender star icon and the same cream-and-teal window style.
+
+Both calculations are correct. In Unity, display only one centered dialog at a time, over the dimmed Mount Shop.
+
+Next: **Image 5/5 — Transaction History.**
+
+### USER
+Thanks, please continue with Image 5/5.
+
+### ASSISTANT
+**Image 5/5 — Transaction History.** All six transaction amounts and running balances reconcile correctly, and the Star Gem icon, English labels and window styling match the previous screens.
+
+For Unity implementation, use **Star Gem Center** as the shared title for both tabs, and retain the complete transaction history server-side rather than limiting storage to 100 records.
+
+### USER
+Thanks, all 5 are in. Final check as strict art director: compare the 5 final images with my current in-game HUD (first attachment) and the approved shop mockup. Score each final image /10 for style consistency, data accuracy and UX, list any remaining fixable flaws (e.g. title consistency between screens, wording that contradicts your first-purchase rule, anything required that is missing such as the confirm dialog telling the player Star Gem cannot be traded or turned into gold), then redraw ONLY the images that still have fixable flaws, one image per reply. Finally give the final list of PNG pieces to cut from these images.
+
+### ASSISTANT
+## 1. Final art director review
+
+The second set is significantly better than the first. The Star Gem identity is now recognizable across all five screens, the English localization is consistent, and the shop windows feel much more appropriate for your chibi RPG.
+
+However, I would not approve every screen for production yet.
+
+| Final image | Style | Data accuracy | UX | Verdict |
+|---|---:|---:|---:|---|
+| 1. HUD | 9/10 | 9/10 | 8.5/10 | Minor fix |
+| 2. Mount Shop | 9/10 | 8.5/10 | 9/10 | Minor fix |
+| 3. Star Gem Top-Up | 9/10 | 8/10 | 9/10 | Needs correction |
+| 4. Purchase Confirmation | 9/10 | 10/10 | 8.5/10 | Needs correction |
+| 5. Transaction History | 9/10 | 10/10 | 9/10 | Minor fix |
+
+## 2. Remaining flaws
+
+### Image 1 — HUD
+
+**P1 — Minor**
+- The green top-up button appears enabled while the game displays Offline.
+- Gold does not need a `+` button because it is not a purchasable currency in the specified system.
+- The generated background and some original HUD details have shifted slightly.
+
+**Decision:** Keep the actual in-game HUD unchanged. Fix these issues directly in Unity; no new artwork is necessary.
+
+### Image 2 — Mount Shop
+
+**P1 — Minor**
+- My Mounts displays 3/7, although only Brambleback Boar is marked Owned. For this example, it should be 1/7.
+- Standard mounts should show +30% movement speed when selected.
+- The gray Try Mount button looks disabled even though previewing should be available.
+
+All seven mount prices are correct. The legendary mount artwork and price hierarchy are good.
+
+**Decision:** Fix through dynamic text and button states in Unity. No redraw necessary.
+
+### Image 3 — Star Gem Top-Up
+
+**P0 — Must fix**
+- The footer says “double the total amount (base + bonus).” This contradicts the displayed first-purchase rewards and our proposed rule of doubling only the base amount.
+
+**P1 — Minor**
+- Change the main window title from Star Gem Top-Up to Star Gem Center, matching Image 5.
+- Add Online Only to the account restrictions.
+- Make it explicit that the regular bonus is replaced by the first-purchase bonus.
+
+**Decision: Redraw.**
+
+### Image 4 — Purchase Confirmation
+
+**P0 — Must fix**
+- Add the Star Gem restrictions: account-bound, cannot be traded, cannot be converted to gold, online only.
+- The insufficient-balance dialog should retain these restrictions too.
+
+The price, movement speed and both balance calculations are correct.
+
+**Decision: Redraw both states on one reference sheet.** In-game, only one modal is displayed at a time.
+
+### Image 5 — Transaction History
+
+**P1 — Minor**
+- Missing Cannot Be Converted to Gold in the restrictions panel.
+- Rename Balance to Balance After for clarity.
+- The 100-record display limit was not requested. Use pagination without imposing an arbitrary history limit.
+- Transaction details should include transaction ID, payment platform, payment status and actual amount paid where applicable.
+
+The arithmetic is correct throughout, assuming an opening balance of 920 Star Gems before the earliest displayed transaction.
+
+**Decision:** Fix these through Unity text and the transaction details component. No new artwork necessary.
+
+## 3. Redraw plan
+
+Only two images need substantial visual revisions. The remaining issues are dynamic UI changes and do not justify regenerating otherwise usable artwork.
+
+| Image | Action |
+|---|---|
+| 1. HUD | Keep artwork |
+| 2. Mount Shop | Keep artwork |
+| 3. Top-Up | Redraw |
+| 4. Confirmation | Redraw |
+| 5. History | Keep artwork |
+
+### Corrected Image 3 — Star Gem Center
+
+**Corrected Image 3 — Approved visually.** The title, currency icon, pack values and four account restrictions are now consistent.
+
+One final wording improvement for Unity: add “The regular bonus does not stack with the first-purchase reward.”
+
+Next reply: **Corrected Image 4 — Purchase Confirmation**, followed by the consolidated PNG extraction checklist.
+
+### USER
+Thanks, please continue with the corrected Image 4 and then the PNG checklist.
+
+### ASSISTANT
+## Corrected Image 4 — Final approval
+
+**Approved: 9.5/10.** All four Star Gem restrictions are included, both balance calculations are correct, and the two purchase states are clearly differentiated.
+
+The bottom asset strip is a production reference, not part of the in-game dialog.
+
+## Final PNG extraction checklist
+
+Use this consolidated checklist for the entire Star Gem UI system. Extract shared assets once and reuse them across all five screens.
+
+{@body const groups=[{name:"01 — Currency & HUD",source:"Images 1 and 3",items:["icon_star_gem.png — master currency icon","icon_gold.png — reuse existing if available","hud_currency_frame.png","btn_topup_plus.png","btn_topup_plus_disabled.png","icon_star_gem_header.png"]},{name:"02 — Shared window components",source:"Corrected Image 3",items:["frame_window.png — 9-slice","frame_dialog.png — 9-slice","panel_parchment.png","panel_inset.png","ornament_corner.png","ornament_header.png","frame_currency_balance.png","frame_price.png","btn_close.png","btn_help.png","divider_horizontal.png"]},{name:"03 — Buttons & navigation",source:"Images 2, 3 and corrected 4",items:["btn_teal_normal.png","btn_teal_hover.png","btn_teal_pressed.png","btn_disabled.png","btn_neutral.png","btn_gold.png","tab_selected.png","tab_normal.png","icon_cart.png","icon_history.png","icon_arrow_left.png","icon_arrow_right.png"]},{name:"04 — Mount Shop",source:"Image 2",items:["frame_mount_standard.png","frame_mount_legendary.png","frame_mount_selected.png","banner_mount_name.png","badge_legendary.png","badge_free.png","badge_owned.png","badge_equipped.png","icon_mount_shop.png","icon_my_mounts.png","icon_move_speed.png","icon_element_fire.png","icon_element_ice.png","icon_element_lightning.png","icon_element_void.png","bg_mount_preview.png"]},{name:"05 — Star Gem Top-Up",source:"Corrected Image 3",items:["pack_200.png — single gem","pack_500.png — gem pile","pack_1000.png — gem pouch","pack_2000.png — treasure chest","pack_5000.png — royal treasure chest","frame_gem_pack.png","ribbon_first_purchase.png","plate_regular_bonus.png","plate_first_purchase_reward.png","bg_topup_banner.png","art_topup_chest.png"]},{name:"06 — Confirmation & status",source:"Corrected Image 4",items:["panel_balance_summary.png","panel_account_restrictions.png","panel_warning.png","icon_info.png","icon_warning.png","icon_check.png","icon_lock.png","icon_loading.png"]},{name:"07 — Transaction History",source:"Image 5",items:["art_history_scroll.png","bg_history_banner.png","frame_table_header.png","frame_table_row.png","btn_transaction_details.png","icon_sort.png","icon_page_first.png","icon_page_last.png","plate_transaction_status.png"]}]}
+{@body const [done,setDone]=DIL.useState({})}
+{@body const total=groups.reduce((n,g)=>n+g.items.length,0)}
+{@body const count=Object.values(done).filter(Boolean).length}
+<card gap=3>
+  <row align=center>
+    **PNG production tracker**
+    <spacer/>
+    <text color="secondary" tabularNums={true}>{count}/{total}</text>
+  </row>
+  <box height="6px" radius="full" background="#88888820" clip>
+    <box height="6px" background="#288F83" width={`${count/total*100}%`} radius="full"/>
+  </box>
+  {#each groups as group,i}
+    <box gap=2>
+      <row align=center>
+        **{group.name}**
+        <spacer/>
+        <caption>{group.items.filter((_,j)=>done[`${i}-${j}`]).length}/{group.items.length}</caption>
+      </row>
+      <caption>Source: {group.source}</caption>
+      {#each group.items as item,j}
+        <checkbox key={`${i}-${j}`} checked={!!done[`${i}-${j}`]} onChange={v=>setDone(old=>({...old,[`${i}-${j}`]:v}))}>{item}</checkbox>
+      {/each}
+    </box>
+    {#if i<groups.length-1}<divider/>{/if}
+  {/each}
+  <button variant="outline" block onClick={()=>GenUI.copy(groups.map(g=>g.name+"\n"+g.items.join("\n")).join("\n\n"))}><icon name="copy" size="sm"/> Copy asset checklist</button>
+</card>
+
+## Unity import specifications
+
+| Asset type | Recommended master size |
+|---|---|
+| Star Gem icon | 128 × 128 px |
+| Functional icons | 64 × 64 px |
+| Buttons | 256 × 96 px |
+| Corner ornaments | 128 × 128 px |
+| Window frames | 512 × 512 px, 9-sliced |
+| Gem pack illustrations | 256 × 256 px |
+| Mount thumbnails | 256 × 256 px |
+| Preview background | 1024 × 768 px |
+
+| Unity setting | Value |
+|---|---|
+| File format | PNG RGBA |
+| Background | Transparent |
+| Texture Type | Sprite (2D and UI) |
+| Filter Mode | Bilinear |
+| Compression | None |
+| Generate Mip Maps | Off |
+| Canvas reference resolution | 1280 × 720 |
+| Canvas scaling | Scale With Screen Size |
+| Text rendering | TextMeshPro |
+
+## Important production rules
+
+- **Use one master Star Gem PNG everywhere.** Never cut different versions from individual screenshots.
+- Reuse your existing seven mount sprites rather than extracting redesigned mounts from the mockups.
+- Remove all baked text, prices, balances and transaction records from reusable assets.
+- Use 9-slice frames instead of stretching complete window screenshots.
+- Generate hover, pressed and disabled states from the same master button design.
+- Preserve the original gameplay HUD.
+
+Some assets in the checklist, particularly clean text-free frames, button states and isolated illustrations, require cleanup or reconstruction rather than direct rectangular cropping. The mockups are design references, not finished transparent sprite atlases.
+
+## Final approval status
+
+<card gap=2>
+  {#each [["HUD","Approved with Unity fixes"],["Mount Shop","Approved with Unity fixes"],["Star Gem Center — Top-Up","Corrected artwork approved"],["Purchase Confirmation","Corrected artwork approved"],["Transaction History","Approved with Unity fixes"]] as item}
+    <row align=center>
+      <icon name="check-circle-filled" color="success" size="lg"/>
+      <box flex=1 gap=0>
+        **{item[0]}**
+        <caption>{item[1]}</caption>
+      </box>
+    </row>
+  {/each}
+  <divider/>
+  <row align=center>
+    <box flex=1>
+      <caption>Overall UI design score</caption>
+      <title size="2xl" color="success" tabularNums={true}>9.2/10</title>
+    </box>
+    <text color="success" weight="medium">Approved for implementation</text>
+  </row>
+</card>
+
+I would lock this visual direction now. No further full-screen redesign is necessary; the remaining work is clean PNG asset preparation, dynamic text corrections and Unity implementation.

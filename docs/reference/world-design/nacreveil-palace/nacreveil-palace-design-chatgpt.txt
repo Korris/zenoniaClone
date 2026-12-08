@@ -1,0 +1,542 @@
+ChatGPT (pham tan Plus) 05/12/2026, chat "Thiết kế làng người cá" https://chatgpt.com/c/6b13cdfa-f1f8-83ec-8139-7a33347f62d9 . Người dùng: "hình như có 1 cái làng ở đáy biển phải không, design nó thành 1 mermaid palace luôn đi". Gửi kèm mood Lunar Reef đã duyệt + tranh Aurelith; dặn thiết kế RIÊNG, không chép Mermaid Palace của Trickster Online. Nguyên văn trả lời:
+
+MERMAID PALACE — Cung điện người cá vùng Cancer
+1. Vị trí trong thế giới Asteria
+
+Chọn phương án B: giữ nguyên Pearlharbor và bổ sung một làng dưới đáy biển riêng biệt.
+
+Tên chính thức mình đề xuất là Nacreveil Palace – Cung điện Xà Cừ. Trong lore, đây là nơi sinh sống của tộc người cá và là cung điện hoàng gia dưới đáy biển của vùng Cancer.
+
+Không nên biến Pearlharbor thành thành phố dưới nước vì sẽ mất đi bản sắc thành phố cảng, đồng thời làm vùng Cancer kém đa dạng về môi trường.
+
+Cách di chuyển giữa các map
+
+Pearlharbor → Nacreveil Palace: tại cuối bến cảng có một vòm kết giới thủy triều. Người chơi bước vào, chuyển cảnh xuống cung điện. Kết giới cho phép nhân vật thở và di chuyển bình thường dưới nước.
+
+Nacreveil Palace → Lunar Reef Temple: cổng vỏ sò hoàng gia phía đông làng, nối thẳng tới cổng cổ tây nam của dungeon. Cổng dungeon đang đóng có thể tận dụng làm cơ chế mở khóa bằng nhiệm vụ.
+
+Waystone: sau khi khám phá cung điện lần đầu, người chơi có thể dịch chuyển trực tiếp tới đây.
+
+Như vậy không cần phá bỏ bất kỳ map nào đang sản xuất, cũng không cần làm hệ thống bơi hay thanh oxy riêng.
+
+2. Concept thiết kế làng
+Nacreveil Palace
+
+The Kingdom Beneath the Moonlit Tide
+
+Kích thước
+72 × 48 ô
+Loại bố cục
+Vòng khép kín
+Quái vật
+0
+NPC đề xuất
+9
+Ý tưởng chủ đạo: Vương miện của biển sâu
+
+Toàn bộ làng được xây dựng trên một khối rạn san hô khổng lồ, hình dáng như một chiếc vương miện tự nhiên nằm giữa vực biển sâu.
+
+Cung điện chính ở phía bắc, hai cánh kiến trúc ôm lấy quảng trường trung tâm như hai nửa vỏ trai. Các khu dịch vụ nằm dọc một tuyến đường vòng khép kín, có thể đi theo cả hai chiều.
+
+Không phải một thành phố trên cạn được đem nhấn chìm xuống biển, mà là một nền văn minh được xây dựng ngay dưới đáy biển.
+
+Khu vực
+
+	
+
+Thiết kế hình ảnh
+
+Cung điện hoàng gia
+
+	
+
+Mái vỏ trai nhiều lớp, cột san hô trắng xanh, ngọc trai lớn, họa tiết trăng khuyết
+
+Quảng trường
+
+	
+
+Đá rạn phẳng xen mảng xà cừ tự nhiên, hình dáng hữu cơ
+
+Cửa hàng
+
+	
+
+Công trình hình vỏ ốc xoắn, mái vỏ sò mở
+
+Thợ rèn
+
+	
+
+Xưởng chế tác san hô và kim loại biển, lõi nhiệt lam ngọc thay cho lò lửa thông thường
+
+Kho đồ
+
+	
+
+Vỏ trai khổng lồ có cửa và các ngăn chứa ngọc
+
+Waystone
+
+	
+
+Viên ngọc trai lơ lửng giữa ba nhánh san hô
+
+Khu hoàng gia
+
+	
+
+Sân ngắm vực biển, lan can san hô thấp, có đường dốc đi lên
+
+Cổng dungeon
+
+	
+
+Vòm vỏ sò cổ, màu xanh tím trầm, khác biệt với kiến trúc làng
+
+3. Bố cục gameplay 72 × 48
+Sơ đồ mặt bằng — Bắc ở trên, Nam ở dưới
+Đường đi
+Quảng trường
+Kiến trúc
+NPC
+
+Điểm khác biệt với các làng trước là cung điện không nằm ở cuối một chuỗi cầu thang. Người chơi vừa vào làng đã nhìn thấy trung tâm, có thể rẽ trái hoặc phải để sử dụng dịch vụ, sau đó đi vòng về điểm ban đầu.
+
+4. Bảng tọa độ cho Unity
+
+Quy ước: x tăng về đông, y tăng về nam. Rect tính cả hai đầu. Đây là tọa độ thiết kế đề xuất, chưa phải collision map đã kiểm thử trong Unity.
+
+Phân khu
+
+Khu
+
+	
+
+Rect (x1,y1) → (x2,y2)
+
+Cung điện chính
+
+	
+
+(24,4) → (47,12)
+
+Sân trước cung điện
+
+	
+
+(28,13) → (43,20)
+
+Sân hoàng gia tây
+
+	
+
+(8,6) → (20,14)
+
+Sân hoàng gia đông
+
+	
+
+(51,6) → (63,13)
+
+Quảng trường chính
+
+	
+
+(22,21) → (49,32)
+
+Cửa hàng
+
+	
+
+(8,22) → (15,28)
+
+Thợ rèn
+
+	
+
+(8,35) → (16,40)
+
+Kho đồ
+
+	
+
+(56,19) → (63,23)
+
+Khu nhiệm vụ
+
+	
+
+(55,33) → (63,39)
+
+Sảnh cổng nam
+
+	
+
+(30,39) → (41,44)
+
+Sảnh cổng đông
+
+	
+
+(56,24) → (67,29)
+
+Dải HUD (chặn)
+
+	
+
+(0,45) → (71,47)
+
+Hệ thống đường
+
+Đường
+
+	
+
+Phạm vi
+
+	
+
+Rộng
+
+Vòng phía bắc
+
+	
+
+x20–51, y15–20
+
+	
+
+6 ô
+
+Vòng phía tây
+
+	
+
+x16–21, y18–35
+
+	
+
+6 ô
+
+Vòng phía đông
+
+	
+
+x50–55, y18–35
+
+	
+
+6 ô
+
+Vòng phía nam
+
+	
+
+x19–52, y33–38
+
+	
+
+6 ô
+
+Trục vào làng
+
+	
+
+x33–38, y29–43
+
+	
+
+6 ô
+
+Nhánh cổng dungeon
+
+	
+
+x52–67, y24–29
+
+	
+
+6 ô
+
+Lối sân hoàng gia tây
+
+	
+
+x10–20, y15–18
+
+	
+
+4 ô
+
+Lối sân hoàng gia đông
+
+	
+
+x52–61, y14–17
+
+	
+
+4 ô
+
+Lối vào cung điện
+
+	
+
+x32–39, y13–17
+
+	
+
+8 ô
+
+Tất cả cửa công trình phải mở ra vùng đi được. Hai sân hoàng gia sử dụng đường dốc đá rạn thoải, không có ban công hoặc sân cao bị cô lập. Các công trình dịch vụ dùng NPC đứng trước cửa, không bắt buộc tải thêm map nội thất.
+
+Cổng và điểm xuất hiện
+
+Thành phần
+
+	
+
+Tọa độ
+
+	
+
+Kết nối
+
+Cổng thủy triều nam
+
+	
+
+(36,43)
+
+	
+
+Pearlharbor
+
+Spawn từ Pearlharbor
+
+	
+
+(36,40)
+
+	
+
+Nhìn lên
+
+Cổng vỏ sò đông
+
+	
+
+(67,27)
+
+	
+
+Lunar Reef Temple
+
+Spawn từ dungeon
+
+	
+
+(63,27)
+
+	
+
+Nhìn trái
+
+Waystone
+
+	
+
+(36,26)
+
+	
+
+Mạng dịch chuyển
+
+Spawn Waystone
+
+	
+
+(36,29)
+
+	
+
+Quảng trường
+
+Vị trí NPC
+
+NPC
+
+	
+
+Tọa độ
+
+	
+
+Dịch vụ
+
+Pearl Merchant
+
+	
+
+(18,25)
+
+	
+
+Cửa hàng
+
+Reef Artisan
+
+	
+
+(18,35)
+
+	
+
+Thợ rèn, nâng cấp
+
+Tidekeeper
+
+	
+
+(18,18)
+
+	
+
+Nhiệm vụ phụ
+
+Shell Keeper
+
+	
+
+(53,21)
+
+	
+
+Kho đồ
+
+Royal Guard
+
+	
+
+(53,16)
+
+	
+
+Hướng dẫn dungeon
+
+Royal Envoy
+
+	
+
+(35,17)
+
+	
+
+Nhiệm vụ chính
+
+Bounty Clerk
+
+	
+
+(53,35)
+
+	
+
+Bảng nhiệm vụ
+
+Waystone Keeper
+
+	
+
+(36,31)
+
+	
+
+Dịch chuyển
+
+Tide Gatekeeper
+
+	
+
+(35,39)
+
+	
+
+Hướng dẫn vào làng
+
+Với tốc độ 5 ô/giây, khoảng cách mục tiêu giữa các NPC liên tiếp trên tuyến vòng là 10–20 ô, tương đương 2–4 giây. Một vài NPC cùng cụm có thể gần hơn. Không cần mở rộng lên 96 × 64 vì sẽ làm làng loãng và tăng thời gian chạy.
+
+5. Mood và bảng màu
+
+Mình sẽ giữ ngôn ngữ vật liệu của ảnh 1, nhưng phân biệt rõ giữa thánh điện hoang phế và cung điện đang có người sinh sống.
+
+Vực biển sâu
+
+#082640
+
+Sương nước tầng xa
+
+#185675
+
+Đá rạn tối
+
+#28566B
+
+Đá rạn sáng
+
+#568F9D
+
+Thảm tảo
+
+#356F65
+
+Xà cừ cung điện
+
+#A6C9D3
+
+Vỏ trai ánh tím
+
+#858DB9
+
+Viền kim loại cổ
+
+#A49A73
+
+San hô trang trí
+
+#BC83BA
+
+Phát quang lam ngọc
+
+#53DBE5
+
+Ánh ngọc trai
+
+#D3F1EF
+Quy tắc mỹ thuật bắt buộc
+
+60% nền đá rạn tự nhiên, 25% thảm tảo thấp, 15% mảng xà cừ ở những khu vực trang trọng.
+
+Không có cát vàng, đường gạch vuông lặp đều, cây trên cạn hoặc mái nhà kiểu thành phố đất liền.
+
+Cung điện sáng hơn dungeon một chút, nhưng toàn bộ vật liệu vẫn chịu ám màu xanh của nước.
+
+Tia sáng xuyên nước từ phía trên, đàn cá nhỏ ở tầng xa, bọt khí, sứa phát sáng ngoài mép vực.
+
+Rong biển mọc dựng đứng, san hô tập trung ven đường và chân công trình.
+
+Giữ nền đường đi ít chi tiết, ít phát quang để nhân vật, NPC và vật phẩm dễ đọc.
+
+Kiến trúc lành lặn, có đèn ngọc trai và đồ trang trí hoàng gia, tạo cảm giác đây là một nơi đang sinh sống chứ không phải dungeon thứ hai.
+
+6. Mood test — Quảng trường trước cung điện
+
+Ảnh thử sẽ tập trung vào cung điện hình vỏ trai nhiều lớp, quảng trường đá rạn xen xà cừ, hai cánh kiến trúc san hô ôm lấy sân, các lối đi liên thông và một hero chibi nhỏ để kiểm tra tỷ lệ.
+
+Góc nhìn chéo từ phía nam, khổ 1536 × 1024, phong cách vẽ tay 2.5D. Đây là thiết kế mới riêng cho Asteria, không sử dụng bố cục Mermaid Palace của Trickster Online.
+
+Mục tiêu quan trọng nhất: nhìn vào ảnh phải nhận ra ngay đây là cung điện người cá dưới đáy biển, kể cả khi bỏ hết nhân vật và hiệu ứng bọt khí.
+
+Mood test đã thể hiện rõ chất cung điện dưới biển. Tuy nhiên, bản tổng thể cần giảm hoa văn lát sàn, ánh vàng và độ cao cầu thang để sát thiết kế gameplay đã đề xuất hơn.
+

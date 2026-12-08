@@ -1,0 +1,6 @@
+ChatGPT (Tan Pham, chat "Thiết kế lại Solara Oasis") review ảnh trong game V2, 07/12/2026, sheet solara-v2-ingame-sheet.jpg (tóm tắt):
+Tổng 9,1/10, không P0. Ảnh: trụ sảnh 8,5; mái nhà vòm 8,5; cổng Nam 9,0; tán cọ 9,5; cầu thang bến 9,0; sàn bến 9,5; Karim 8,5; collision cầu 8,5; điểm đến 9,5.
+Tiêu chí: y-sort 9,2; độ trong suốt khi che 8,5; collision so với tranh 8,5; chiều sâu kiến trúc 9,3; vị trí NPC 9,2; tỷ lệ hero 9,5; tiếp cận công trình 9,4.
+P1: (a) không nên cho đi xuyên hàng hoa trước lò rèn (dùng collision nhỏ hơn ô); (b) giảm alpha mảnh che khi che hero mình 0,5 -> 0,30-0,35 (mái nhà vòm trông như hero đứng trên mái); (c) cầu lệch 0,3 ô: chấp nhận vì giới hạn lưới.
+P2: alpha cột 0,35-0,4; giảm sáng hiệu ứng portal xanh 20-25 %; giữ cơ chế che lan can.
+Chưa sửa: (a) là quyết định của coordinator (sân trước lò); (b) là runtime dùng chung mọi map (PaintedOccluderFade) -> hỏi người dùng.

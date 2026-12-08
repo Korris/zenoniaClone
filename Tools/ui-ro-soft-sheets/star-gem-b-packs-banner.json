@@ -1,0 +1,24 @@
+{
+ "source": "Assets/ArtLibrary/ui/star-gem/src/star-gem-ui-sheet2-chatgpt-1.png",
+ "key": "#00FF00",
+ "key_mode": "edge",
+ "out": "Assets/Resources/Sprites/ui/ro-soft/",
+ "borders_file": "Tools/ui-ro-soft-sheets/ro-soft-borders.json",
+ "contact_dir": "docs/reference/ui/star-gem-shop/fantasy/kit",
+ "ui_meta": true,
+ "box_hides_blobs": true,
+ "rim_from_body": 2,
+ "hard_glow_yellow": true,
+ "rows": [
+  [
+   {"name": "star-gem-pack-1", "height": 256},
+   {"name": "star-gem-pack-2", "height": 256},
+   {"name": "star-gem-pack-3", "height": 256},
+   {"name": "star-gem-pack-4", "height": 256},
+   {"name": "star-gem-pack-5", "height": 256}
+  ],
+  [
+   {"name": "star-gem-banner-art", "height": 300, "box": [220, 540, 1300, 900]}
+  ]
+ ]
+}

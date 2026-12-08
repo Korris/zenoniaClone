@@ -1,0 +1,691 @@
+EMBERMAW CALDERA — Aries, Field B
+Cấp độ
+Lv68–71
+Kích thước
+72 × 48 ô
+Kích thước nền trong engine
+
+4608 × 3072 px
+
+Field boss
+
+Magmahide Ravager — Lv70
+
+1. Định hướng mỹ thuật
+
+Mình chọn chủ đề miệng núi lửa cổ từng được một nền văn minh xây dựng thành khu khai thác và luyện kim, sau đó bị dung nham nhấn chìm. Những phần còn lại là các đảo bazan lớn, cầu đá, tàn tích lò luyện và những trụ đá núi lửa tự nhiên.
+
+Khác với Gilded Dunes có địa hình mở và Solara Oasis có kiến trúc hoàng gia, Embermaw Caldera sẽ tạo cảm giác nguy hiểm bằng chính cấu trúc địa hình: người chơi di chuyển giữa những khối đất lớn được bao quanh bởi magma.
+
+55%: địa hình bazan, tro núi lửa, đá nâu đen.
+
+30%: hồ magma, dòng dung nham, khe vực.
+
+10%: tàn tích kiến trúc, cầu đá, cổng cổ.
+
+5%: vùng chuyển tiếp sa thạch vàng ở phía đông.
+
+Màu sắc chủ đạo:
+
+Bazan
+#30282B
+Đường tro
+#66504A
+Đá nóng
+#A34827
+Magma
+#F46B19
+Lõi magma
+#FFCB50
+Sa thạch
+#D9AF6C
+
+Giữ nét vẽ fantasy 2D chi tiết, viền hình khối rõ, phối cảnh nhìn chéo từ phía nam như hai map tham chiếu. Không làm kiểu pixel art, không biến thành bản đồ isometric dạng khối vuông 3D.
+
+Đặc biệt, sàn đi được sử dụng màu xám nâu ấm, sáng vừa phải để hero, quái và cảnh báo kỹ năng không bị chìm vào nền.
+
+2. Bố cục tổng thể
+
+Quy ước tọa độ: (0,0) ở góc tây bắc, x tăng sang đông, y tăng xuống nam. H là chiều cao hero, tương đương 1,8 ô.
+
+Sơ đồ concept bố cục, không phải lớp collision chính thức.
+Phân chia khu vực
+
+Khu vực
+
+	
+
+Phạm vi ô gần đúng
+
+	
+
+Chức năng
+
+
+
+
+Golden Threshold
+
+	
+
+x58–71, y28–44
+
+	
+
+Lối vào từ Solara Oasis
+
+
+
+
+Ashen Shelf
+
+	
+
+x43–57, y30–43
+
+	
+
+Bãi quái Lv68–69
+
+
+
+
+Furnace Crossing
+
+	
+
+x21–39, y19–34
+
+	
+
+Bãi quái Lv69–70
+
+
+
+
+Cinderfall Junction
+
+	
+
+x0–19, y13–27
+
+	
+
+Bãi phụ và cổng phía tây
+
+
+
+
+Caldera Crown
+
+	
+
+x22–38, y3–16
+
+	
+
+Bãi quái Lv70–71, cổng dungeon
+
+
+
+
+Magmaheart Arena
+
+	
+
+x44–67, y4–21
+
+	
+
+Sân field boss
+
+
+
+
+Southern Rim
+
+	
+
+y45–47
+
+	
+
+Vách đá, magma, không có nội dung quan trọng
+
+Ba cổng kết nối
+
+Cổng
+
+	
+
+Tọa độ tâm
+
+	
+
+Trạng thái
+
+
+
+
+Solara Oasis
+
+	
+
+(71,37)
+
+	
+
+Mở
+
+
+
+
+Cinderfall Highlands
+
+	
+
+(1,23)
+
+	
+
+Niêm phong
+
+
+
+
+Infernal Forge
+
+	
+
+(30,3)
+
+	
+
+Niêm phong
+
+Cổng Solara không cần xây thêm một cổng sư tử. Thay vào đó, đường bazan chuyển dần thành đường sa thạch vàng trong 10–12 ô cuối phía đông, chạy thẳng ra ngoài mép tranh. Điều này tạo cảm giác hai tinh vực thực sự tiếp giáp nhau.
+
+Infernal Forge là một cổng lò rèn khổng lồ nằm trong vách núi phía bắc, bằng thép đen, viền đồng đỏ, có khóa tròn hình mặt trời đang nguội. Sân trước cổng vẫn đi được.
+
+Đường và cầu
+
+Đoạn
+
+	
+
+Từ → Đến
+
+	
+
+Rộng
+
+
+
+
+Đường vào phía đông
+
+	
+
+(71,37) → (54,37)
+
+	
+
+5 ô
+
+
+
+
+Cầu Ashbridge
+
+	
+
+(43,37) → (31,37)
+
+	
+
+4 ô
+
+
+
+
+Đường lên Furnace
+
+	
+
+(31,37) → (31,28)
+
+	
+
+5 ô
+
+
+
+
+Cầu Cinderfall
+
+	
+
+(22,23) → (18,23)
+
+	
+
+3 ô
+
+
+
+
+Cầu Blackspan
+
+	
+
+(30,19) → (30,16)
+
+	
+
+4 ô
+
+
+
+
+Cầu vào sân boss
+
+	
+
+(38,10) → (44,10)
+
+	
+
+4 ô
+
+Tất cả cầu đều thẳng theo trục X hoặc Y, không có cầu cong, không có bước nhảy giữa các đảo. Hai đầu cầu phải khớp trực tiếp với mặt đất đi được.
+
+Các trụ đứng, cổng vòm phụ và lan can trước nếu có sẽ áp dụng collision theo chân vật và occlusion theo chiều sâu như các map Leo.
+
+3. Thiết kế 4 quái thường
+
+Mình chọn bốn loài có silhouette hoàn toàn khác nhau: thú mai tròn, kỳ nhông đứng hai chân, sinh vật bay và khổng lồ nhiều tay. Không sử dụng tê giác, sư tử, lính hắc thạch hay golem để tránh trùng boss và quái các vùng trước.
+
+01. Cindercoil Pangolin — Lv68
+
+1,25H · Cận chiến · Ashen Shelf
+
+Tê tê núi lửa bốn chân thấp, mai gồm các vảy bazan xếp chồng, đuôi lớn cuộn vào trong. Khe vảy màu cam nóng, móng màu đồng sẫm.
+
+Đòn đánh: cuộn thân thành quả cầu gai rồi lăn tới mục tiêu khoảng 2,5 ô. Dừng lại và mở thân sau khi đánh.
+
+02. Scorchmaw Salamander — Lv69
+
+1,65H · Cận chiến nhanh · Ashen Shelf / Furnace Crossing
+
+Kỳ nhông dung nham đứng hai chân, lưng cong, tay dài, đuôi dày kéo sát đất, mang ngoài màu đỏ rực hai bên đầu. Da đỏ sẫm, bụng vàng đồng, móng đen. Không mặc giáp, không có hàng gai kiểu basilisk.
+
+Đòn đánh: vung hai móng vuốt liên tiếp, bước tới 0,5 ô trong nhát thứ hai.
+
+03. Pyrewing Moth — Lv70
+
+1,5H · Đánh xa · Furnace Crossing
+
+Bướm đêm núi lửa khổng lồ, bốn cánh rộng như tro cháy, thân mập, hai râu cong phát sáng. Cánh đen tím với hoa văn vàng cam đối xứng, viền cánh nham nhở.
+
+Đòn đánh: khép cánh, phóng một khối than hồng hình cầu bất đối xứng, có đuôi khói đen ngắn. Khi trúng, khối than vỡ thành tàn lửa.
+
+04. Crucible Brute — Lv71
+
+2,05H · Cận chiến hạng nặng · Caldera Crown
+
+Sinh vật da than cháy bốn tay, hai tay trên khổng lồ, hai tay dưới nhỏ hơn, thân bè, đầu chìm giữa hai vai. Có sừng ngắn cong xuống và các khe nóng ở cẳng tay. Không mặc giáp, không cầm vũ khí.
+
+Đòn đánh: giơ hai tay lớn rồi đập mạnh xuống đất trước mặt, tạo bụi tro và mảnh đá văng thấp.
+
+Ảnh chỉ minh họa hướng hình khối sinh vật, không phải concept art chính thức của game.
+Tỉ lệ lineup
+Vị trí spawn
+
+Quái
+
+	
+
+Tọa độ tâm các cụm spawn
+
+
+
+
+Cindercoil Pangolin
+
+	
+
+(52,34), (49,40), (58,39)
+
+
+
+
+Scorchmaw Salamander
+
+	
+
+(47,33), (34,30), (25,29)
+
+
+
+
+Pyrewing Moth
+
+	
+
+(25,22), (35,25), (12,19)
+
+
+
+
+Crucible Brute
+
+	
+
+(26,7), (27,13), (34,13)
+
+Mỗi cụm có thể chứa 2–3 quái tùy diện tích. Không spawn trên cầu, trước portal hoặc giữa cầu thang.
+
+Đạn của Pyrewing Moth là than hồng đặc, thiên về vật chất nóng thay vì năng lượng phép thuật. Kích thước khoảng 0,42H, tốc độ 6 ô/s, đuôi khói dài 0,6 ô. Nhờ vậy đạn có đặc điểm riêng so với sáu loại đạn đã có.
+
+4. Field boss — Magmahide Ravager
+Magmahide Ravager
+
+Lv70 · Cự thú tê giác dung nham
+
+Chiều cao: 3,1H
+
+Chiều dài thân: khoảng 4,8H.
+
+Tâm spawn: (56,12).
+
+Giữ ý tưởng tê giác dung nham ban đầu vì đây là loài có hình dáng mạnh và khác biệt rõ với Azrakhan.
+
+Thiết kế có bốn chân cực lớn, đầu thấp, cổ ngắn, vai cao như khối núi. Một sừng chính khổng lồ bằng đá núi lửa với lõi dung nham lộ ra trong các vết nứt; sừng phụ nhỏ hơn. Lưng có những mảng bazan lớn chồng lên nhau như giáp tự nhiên.
+
+Không có bờm, không có hào quang sau đầu, không có giáp vàng hoàng gia, không đứng hai chân. Boss phải trông như một phần của núi lửa sống dậy.
+
+Đòn đánh thường: cú húc ngang bằng sừng, lấy đà 0,45 giây, bước tới 0,7 ô. Vùng đánh hình quạt 90°, tầm 2,5 ô.
+
+Skill 1 — Caldera Stampede
+Boss khóa hướng lao khi bắt đầu cảnh báo. Người chơi né sang hai bên.
+
+Thông số
+
+	
+
+Giá trị
+
+
+
+
+Hình cảnh báo
+
+	
+
+Hành lang chữ nhật
+
+
+
+
+Chiều dài
+
+	
+
+11 ô
+
+
+
+
+Chiều rộng
+
+	
+
+4 ô
+
+
+
+
+Thời gian niệm
+
+	
+
+1,8 giây
+
+
+
+
+Thời gian lao
+
+	
+
+0,55 giây
+
+
+
+
+Hồi chiêu
+
+	
+
+12 giây
+
+
+
+
+Hiệu ứng trúng
+
+	
+
+Sát thương + hất lùi 1,5 ô
+
+Boss cào chân sau, cúi đầu, sau đó lao cực mạnh theo đường thẳng. Để lại bụi tro, mảnh bazan và tia lửa sát đất trong 0,4 giây. Không để lại vùng sát thương kéo dài.
+
+Nếu đích lao vượt biên sân boss, engine rút ngắn hành lang ngay từ lúc cảnh báo để boss không lao xuống magma.
+
+Skill 2 — Heart of the Volcano
+Người chơi chạy vào vòng an toàn sát boss hoặc ra ngoài bán kính kỹ năng.
+
+Thông số
+
+	
+
+Giá trị
+
+
+
+
+Hình cảnh báo
+
+	
+
+Vành khăn
+
+
+
+
+Bán kính trong an toàn
+
+	
+
+3 ô
+
+
+
+
+Bán kính ngoài
+
+	
+
+7,5 ô
+
+
+
+
+Thời gian niệm
+
+	
+
+2,6 giây
+
+
+
+
+Thời gian bùng nổ
+
+	
+
+0,45 giây
+
+
+
+
+Hồi chiêu
+
+	
+
+19 giây
+
+
+
+
+Hiệu ứng trúng
+
+	
+
+Sát thương lớn, một lần mỗi lượt cast
+
+Boss nhấc hai chân trước, các khe dung nham trên thân sáng dần. Khi đập xuống, toàn bộ vành nguy hiểm phun magma thành nhiều cột lửa ngắn và mảnh đá nóng. Tâm an toàn tuyệt đối không có VFX gây nhầm lẫn.
+
+Hai skill bổ trợ nhau: skill 1 buộc người chơi né ngang, skill 2 buộc người chơi thay đổi khoảng cách với boss. Không cần bổ sung skill thứ ba.
+
+Màu cảnh báo skill
+
+Viền nguy hiểm
+
+#FF447C
+
+Nền nguy hiểm
+
+#C82E69
+
+Viền an toàn
+
+#16C9AE
+
+Không dùng màu cam vàng cho telegraph vì dễ hòa lẫn với magma. Sân boss phải là một mặt đá tương đối phẳng, không có dòng dung nham phát sáng chạy xuyên qua.
+
+5. Yêu cầu khi triển khai vào engine
+
+Hạng mục
+
+	
+
+Thiết lập đề xuất
+
+
+
+
+Sân boss hữu dụng
+
+	
+
+Khoảng 22 × 18 ô
+
+
+
+
+Khoảng cách cụm quái gần nhất tới tâm boss
+
+	
+
+22 ô
+
+
+
+
+Vùng cấm spawn quái
+
+	
+
+Bán kính ít nhất 8 ô quanh boss
+
+
+
+
+Boss leash
+
+	
+
+8 ô, đồng thời giới hạn trong sân
+
+
+
+
+Cầu
+
+	
+
+3–4 ô đi được
+
+
+
+
+Sàn bãi quái
+
+	
+
+Trống ít nhất 75% diện tích
+
+
+
+
+Portal chính
+
+	
+
+Tâm ô (71,37)
+
+
+
+
+3 hàng dưới cùng
+
+	
+
+Chặn toàn bộ
+
+
+
+
+Độ sáng khe nứt trên sàn
+
+	
+
+Thấp, không bloom
+
+
+
+
+Collision magma
+
+	
+
+Chặn toàn bộ
+
+Magma nằm dưới mặt các đảo khoảng 1–1,5H về mặt thị giác, có vách đá bazan phân tầng để người chơi nhận ra vùng không thể bước xuống.
+
+Tọa độ trên là thiết kế mục tiêu. Sau khi đưa tranh vào game cần đối chiếu lại lưới và chạy flood fill để xác nhận tất cả đảo, cầu, cầu thang và sân trước các cổng đều liên thông, đồng thời kiểm tra độ rộng thực tế của từng lối đi.
+
+6. Tranh nền tổng thể Embermaw Caldera
+
+Bản vẽ 1536 × 1024 sẽ giữ tỷ lệ 3:2, tương ứng chính xác tỷ lệ map 72 × 48 ô. Trọng tâm thị giác là sân Magmaheart ở đông bắc, hồ magma ở giữa, cổng Infernal Forge phía bắc và đường chuyển tiếp sa thạch về Solara Oasis ở đông nam.
+
+Không vẽ hero, quái, boss, NPC, chữ, lưới ô hay giao diện lên tranh nền.
+
+ChatGPT có thể mắc lỗi. Hãy kiểm tra thông tin quan trọng.
+Phản hồi mới nhất
+
+
+
+
+Medium

@@ -1,0 +1,311 @@
+ChatGPT review V2 (Tan Pham) https://chatgpt.com/c/6b12f415-5908-83ec-82a3-474e41b0c791
+
+ChatGPT đã nói:
+1. Đánh giá tổng thể: 8.8/10
+
+Hai quái mới đẹp và ngầu hơn rõ rệt so với Gear Rat và Rogue Automaton. Đúng chất quái mid-game Lv44–46, không còn cảm giác quái tân thủ.
+
+Tiêu chí
+
+	
+
+Ironfang Hound
+
+	
+
+Chrono Sentinel
+
+
+
+
+Thiết kế ngoại hình
+
+	
+
+9.5/10
+
+	
+
+9.5/10
+
+
+
+
+Độ ngầu
+
+	
+
+9.5/10
+
+	
+
+9/10
+
+
+
+
+Kích thước trong game
+
+	
+
+9/10
+
+	
+
+9/10
+
+
+
+
+Animation đi
+
+	
+
+7.5/10
+
+	
+
+8.5/10
+
+
+
+
+Animation đánh
+
+	
+
+8.5/10
+
+	
+
+8/10
+
+
+
+
+Đồng nhất thiết kế
+
+	
+
+9/10
+
+	
+
+9/10
+
+Với tỷ lệ game đã thiết lập:
+
+Ironfang Hound (1,1H): Đủ lớn, thân dài và vai rộng tạo cảm giác mãnh thú nguy hiểm.
+
+Chrono Sentinel (1,25H): Đủ uy, silhouette dễ nhận diện, phân biệt tốt với Clockwork Soldier.
+
+Không cần tăng kích thước thêm.
+
+2. Review Ironfang Hound
+
+Animation
+
+	
+
+Nhận xét
+
+
+
+
+Walk DOWN
+
+	
+
+F1–F2 và F3–F4 đã đổi chân dẫn, đạt.
+
+
+
+
+Walk UP
+
+	
+
+Có luân phiên chân, đúng hướng lưng.
+
+
+
+
+Walk LEFT/RIGHT
+
+	
+
+F1–F2 khá giống F3–F4, chuyển động chân chéo chưa đủ rõ.
+
+
+
+
+Attack DOWN
+
+	
+
+F3 há miệng và vươn vuốt tốt.
+
+
+
+
+Attack UP
+
+	
+
+F3 giơ vuốt rõ, đúng hướng.
+
+
+
+
+Attack LEFT/RIGHT
+
+	
+
+Động tác vồ và cắn tốt, có lực.
+
+Lỗi cần sửa:
+
+Walk LEFT/RIGHT: nên làm rõ hơn sự luân phiên của hai cặp chân chéo.
+
+Attack DOWN F2: vẫn còn sót một mảng xanh dương trên chân trước. Cần đổi về màu giáp gốc.
+
+Cỡ thân giữa đi và đánh tương đối đồng nhất. Không thấy lỗi thu nhỏ nghiêm trọng.
+
+3. Review Chrono Sentinel
+
+Animation
+
+	
+
+Nhận xét
+
+
+
+
+Walk DOWN
+
+	
+
+Tốt, vạt áo chuyển động nhẹ.
+
+
+
+
+Walk UP
+
+	
+
+Đúng hướng lưng, không lộ mặt.
+
+
+
+
+Walk LEFT/RIGHT
+
+	
+
+Tốt, tạo cảm giác lướt trong không khí.
+
+
+
+
+Attack DOWN
+
+	
+
+Đúng hướng bắn.
+
+
+
+
+Attack UP
+
+	
+
+Nòng pháo vẫn hơi chếch lên cao và sang bên.
+
+
+
+
+Attack LEFT/RIGHT
+
+	
+
+Đúng hướng, chớp sáng F3 rõ ràng.
+
+Lỗi cần sửa:
+
+Attack UP F1–F4: chỉnh nòng pháo hướng thẳng ra xa người xem, đặc biệt F2–F3.
+
+Attack cả ba hướng: tư thế nạp, ngắm và bắn còn khá giống nhau, chủ yếu thay đổi độ sáng nòng pháo. Nên thêm chuyển động tay pháo giật nhẹ khi bắn.
+
+Lật LEFT/RIGHT làm đảo tay pháo. Có thể chấp nhận nếu game sử dụng mirror sprite.
+
+Cỡ thân đi và đánh tương đối đồng nhất.
+
+Vòng bánh răng chưa thể hiện rõ chuyển động xoay, nhưng không ảnh hưởng lớn.
+
+4. Thứ tự ưu tiên sửa
+
+Công việc
+
+	
+
+Ưu tiên
+
+
+
+
+Hound — bỏ màu xanh sót ở Attack DOWN F2
+
+	
+
+Cao
+
+
+
+
+Hound — cải thiện Walk LEFT/RIGHT
+
+	
+
+Cao
+
+
+
+
+Sentinel — chỉnh hướng nòng pháo Attack UP
+
+	
+
+Cao
+
+
+
+
+Sentinel — thêm độ giật khi bắn
+
+	
+
+Trung bình
+
+
+
+
+Sentinel — cải thiện chuyển động vòng bánh răng
+
+	
+
+Thấp
+
+Kết luận: Duyệt ngoại hình và kích thước cả hai quái. Không cần redesign nữa. Bộ quái Clockwork Outskirts hiện có sự đa dạng rất tốt: mãnh thú cơ khí, pháp sư cơ khí, lính giáp nặng và golem khổng lồ.
+
+Chỉ cần sửa cục bộ các animation trên. Đánh giá hiện dựa trên sheet tĩnh, chưa kiểm chứng chuyển động thực tế trong Unity.
+
+ChatGPT có thể mắc lỗi. Hãy kiểm tra thông tin quan trọng.
+Phản hồi mới nhất
+
+
+
+
+Tức thì

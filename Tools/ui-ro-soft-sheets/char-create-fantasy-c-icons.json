@@ -1,0 +1,16 @@
+{
+ "source": "Assets/ArtLibrary/ui/hero-select-fantasy/src/hero-select-fantasy-sheet-c-icons-chatgpt-1.png",
+ "key": "#FF00FF",
+ "key_mode": "edge",
+ "close": 8,
+ "out": "Assets/Resources/Sprites/ui/char-create-fantasy/",
+ "borders_file": "Tools/ui-ro-soft-sheets/char-create-fantasy-borders.json",
+ "contact_dir": "docs/reference/ui/character-create-fantasy/art-contact",
+ "ui_meta": true,
+ "rim_from_body": 2,
+ "rows": [
+  [{"name": "btn-arrow", "height": 112}, {"name": "on-skip", "skip": true}, {"name": "off-skip", "skip": true}, {"name": "play-skip", "skip": true}, {"name": "btn-clear", "height": 96}, {"name": "btn-dice", "height": 120}, {"name": "header-star", "height": 64}],
+  [{"name": "icon-back", "height": 72}, {"name": "icon-next", "height": 72}, {"name": "icon-check", "height": 72}, {"name": "icon-dice", "height": 96}, {"name": "icon-info", "height": 80}, {"name": "icon-error", "height": 80}],
+  [{"name": "icon-step-class", "height": 96}, {"name": "icon-step-face", "height": 96}, {"name": "icon-step-name", "height": 96}, {"name": "emblem-quill", "height": 120}]
+ ]
+}

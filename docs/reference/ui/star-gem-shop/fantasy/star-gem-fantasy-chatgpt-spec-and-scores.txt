@@ -1,0 +1,69 @@
+STAR GEM / MOUNT SHOP - MOCKUP RO SOFT FANTASY (BẢN CHÍNH), ChatGPT 06/12/2026
+Tài khoản: pham tan (Plus). Chat "Star Gem UI Design": https://chatgpt.com/c/6b15242c-7d7c-83ec-a78b-eaf69c667c0e
+Người dùng 06/12 16:50: "thôi làm ro fantasy hết đi nhưng vẫn lưu cái thiết kế của shop ở dạng ro adventure về để backup".
+Người dùng 06/12 (sau đó): BỎ màn lịch sử thanh toán ("chắc ko cần lịch sử thanh toán đâu tui thấy mấy game khác cũng ko làm").
+  -> Star Gem Center không có tab History; bấm số dư Star Gem trên HUD mở Star Gem Center. Ledger server (gem_ledger) vẫn giữ, chỉ không hiện cho người chơi.
+Gửi kèm: ui-style-ro-soft-fantasy/08-shop.png, 02-hud.png, 01-style-board.png, HUD trong game ui-hud-fix-261205/after-720-full.jpg,
+mockup Mount Shop cũ (mixed-v1/...-2-mount-shop-gold-vs-gem.png) để giữ art 7 mount.
+
+== 4 ẢNH CHỐT ==
+1. star-gem-fantasy-1-hud-currency-pills-online-offline.png
+   HUD Fantasy + nhóm tiền giữa trên: pill vàng (không "+") + pill Star Gem có "+" mint. 2 trạng thái: Online / Offline ("+" xám, nhãn "Online only").
+   Lưu ý: ảnh vẽ lại cả HUD (thêm party, vòng skill mobile) -> trong Unity GIỮ HUD hiện tại, chỉ thêm nhóm tiền.
+   Callout Offline còn ghi "Tap + ... to open" -> sai, offline phải tắt cả 2 lối vào.
+2. star-gem-fantasy-2-mount-shop-gold-vs-gem.png
+   Lọc All / Standard / Legendary; 4 thẻ Legendary tím 990 Star Gem (Imperius Leon, Frostfang Sovereign, Stormwing Drake, Voidfang Kirin);
+   Brambleback Boar Free / Owned, Galebeak Runner + Moonblossom Stag 50,000 G; My Mounts (1/7); chọn Leon: Move SPD +40 %,
+   4 dòng hạn chế, nút mint "Purchase 990" + nút xanh trời "Try Mount" (đang bật). Art Leon ChatGPT vẽ lệch (bờm trắng tím): dùng portrait thật trong game.
+3. star-gem-fantasy-3-star-gem-center-top-up-packs.png
+   Không cột nav, không History. Banner rương; 5 thẻ: 20k/50k/100k/200k/500k VND = 200 / 500+25 / 1,000+100 / 2,000+300 / 5,000+1,000;
+   ribbon "First Purchase x2", plate "First purchase: +200 ... +5,000" (nhân đôi gem GỐC); hộp 4 hạn chế; ghi chú x2 một lần mỗi gói
+   + "Regular bonuses do not stack with the first-purchase bonus".
+4. star-gem-fantasy-4-confirm-dialog-enough-vs-not-enough.png
+   Trái: đủ gem (1,350 / -990 / còn 360 xanh, Purchase + Cancel). Phải: thiếu (500 / 990 / Missing 490 coral, hộp cảnh báo, Top Up + Cancel). Cả 2 có 4 dòng hạn chế.
+
+Nháp: drafts/star-gem-fantasy-mount-shop-r1-wrong-legendary-list.png (vòng 1: Worldbreaker thay Frostfang, chọn heo -> không thấy nút Purchase).
+Ảnh History (đã bỏ) + Center bản có tab History: ../mixed-v1/drafts/star-gem-fantasy-*-dropped*.png
+
+== ĐIỂM CHATGPT TỰ CHẤM (style Fantasy thuần / dữ liệu / UX) ==
+HUD 9.5 / 8.5 / 8.5 ; Mount Shop 9.5 / 10 / 9.0 ; Star Gem Center 9.5 / 9.5 / 9.5 ; Xác nhận 9.5 / 10 / 9.0
+Trung bình 9.5 / 9.5 / 9.0 -> tổng 9.3/10, "Approved for implementation", không cần vẽ lại toàn màn.
+Lỗi còn lại (sửa trong Unity, không vẽ lại):
+- HUD: giữ HUD thật, chỉ nhập nhóm tiền; offline tắt cả "+" và bấm số dư, hiện "Online only"; offline số dư là số đồng bộ gần nhất.
+- Mount Shop: dùng portrait thật của 7 mount; My Mounts tính động; nút Purchase / Equip / Equipped theo sở hữu; Try Mount khác hẳn mua.
+- Star Gem Center: x2 theo từng gói do server giữ; bonus thường không cộng dồn với x2; chỉ cộng gem sau khi server xác minh thanh toán;
+  bỏ ribbon + plate sau lần mua đầu của gói đó; giá hiển thị theo store địa phương (không cứng VND); thêm 1 lối "hỗ trợ mua" nhỏ.
+- Xác nhận: server kiểm lại số dư + sở hữu; chặn bấm 2 lần; nạp xong quay lại dialog của mount đang chọn, KHÔNG tự mua; mỗi lúc 1 dialog.
+Bảng gói (ChatGPT): 20k 200 (lần đầu 400) ; 50k 500+25=525 (lần đầu 1,000) ; 100k 1,000+100=1,100 (2,000) ; 200k 2,000+300=2,300 (4,000) ; 500k 5,000+1,000=6,000 (10,000).
+
+== SPEC (1280x720) ==
+Màu (01-style-board): Cloud White #F7F8F5 nền cửa sổ, Soft Mint #EAF4F2, Sky Mist #E4EDF7, Ink Blue #32566B chữ, Mint #48B6A5 nút chính,
+Sky Blue #78B7F0 nút phụ, Coral #E46C77 cảnh báo, Reward Gold #F4C66A; phụ: Success Green #24945A, Disabled #B8C1CC.
+Cấm: giấy kem, khung gỗ nâu, góc đồng, chữ serif, nút vát kiểu trung cổ. Ngoại lệ: viền vàng mảnh của icon Star Gem.
+Icon Star Gem: sao 5 cánh pha lê, trên cyan dưới lavender, viền vàng mảnh; master 128x128, HUD 24-26 px; cắt 1 bản duy nhất.
+Cửa sổ 1224x664, bo 16-20, header 52-56, badge tròn 56, close 36, nút chính cao 44-48, tab 32-36, padding 12-16, gap 8-12;
+chữ tiêu đề 26-28, nhóm 18-20, thân 14-16, phụ 12-13; Nunito (TMP).
+HUD: pill vàng 148x34, pill Star Gem 168x34, cách 10, "+" 28x28, số 16-18; gợi ý X 348 Y 14 (neo, không cứng).
+Mount Shop: nav 160, danh sách 580-600, chi tiết 400-420, thẻ Legendary 132x172, thẻ thường 132x152, khung xem 400x250, Purchase / Try 190x46.
+Star Gem Center: banner 1192x116, thẻ gói 224x328 cách 12, art gói 180x132, ribbon cao 26, nút giá 200x44, hộp hạn chế 80-96.
+Dialog: 460x440, bo 16, thumbnail 80, dòng số 32, chữ hạn chế 13-14, nút 196x44, nền tối đen 45 %.
+Trạng thái: pill Star Gem online mở Center / offline tắt + "Online only"; mount Not owned -> Purchase, Owned -> Equip, Equipped (tắt);
+Legendary thiếu gem -> dialog thiếu; gói còn x2 / đã dùng x2; thanh toán Processing (chặn bấm), Pending (không cộng), Success (làm mới số dư + quyền x2), Failed / Cancelled.
+
+== PNG CẦN CẮT (63 mảnh, xin ChatGPT vẽ lại trên nền key, không cắt chữ nhật từ mockup, không nướng chữ / số) ==
+A HUD (6): icon_star_gem, icon_gold (dùng lại), hud_currency_pill (9-slice), btn_topup_plus (+ bản disabled), icon online / offline (dùng lại).
+B Chung (20): frame_window_fantasy, frame_modal_fantasy, panel_inset_fantasy, header_strip_blue (9-slice), header_badge_round, btn_close, btn_help,
+  btn_primary_mint, btn_secondary_sky, btn_neutral, btn_danger_coral, tab_pill, frame_price_pill (9-slice), divider_horizontal,
+  icon_check, icon_lock, icon_info, icon_warning, icon_arrow_left / right.
+C Mount Shop (15): icon_mount_shop, icon_my_mounts, frame_mount_standard / legendary / selected, ribbon_legendary, badge_free, banner_mount_name (không chữ),
+  bg_mount_preview, icon_move_speed, icon_try_mount, icon_element radiance / ice / lightning / void.
+D Star Gem Center (17): icon_star_gem_center, bg_topup_banner, art_topup_banner, art_pack_200 / 500 / 1000 / 2000 / 5000, frame_gem_pack (9-slice),
+  ribbon_first_purchase, plate_regular_bonus, plate_first_purchase_reward (không chữ), panel_account_restrictions (9-slice),
+  icon_account_bound, icon_no_trade, icon_no_gold_conversion, icon_online_only.
+E Xác nhận (5): panel_balance_summary, panel_insufficient_warning (9-slice), frame_mount_thumbnail, icon_purchase_cart, icon_loading.
+KHÔNG cắt: portrait nhân vật, icon skill, hotbar, minimap, chat; 7 portrait mount (dùng art game); chữ / giá / số; cả cửa sổ thành 1 ảnh;
+nhiều biến thể icon Star Gem; mọi thứ của History; mảnh Adventure.
+Import: PNG RGBA nền trong, Sprite (2D and UI), Full Rect, Bilinear, không nén, không mipmap; CanvasScaler 1280x720 match 0.5; icon chính 128, icon nhỏ 64, art gói >= 256.
+Nhiều mảnh khung / nút có sẵn trong kit ro-soft (Sprites/ui/ro-soft): đối chiếu trước khi xin vẽ mới.
+
+Nguyên văn trả lời ChatGPT: chatgpt-review-raw.txt (cùng thư mục).

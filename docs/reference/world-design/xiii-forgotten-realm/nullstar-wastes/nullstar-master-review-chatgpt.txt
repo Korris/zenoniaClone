@@ -1,0 +1,308 @@
+ChatGPT đã nói:
+Nullstar Wastes — Overview V1
+
+Map săn cuối cùng của Ophiuchus, Lv90. Tôi chọn bố cục lục địa rạn vỡ bao quanh hố sao chết, với sân Worldbreaker nằm ở trung tâm lệch nam.
+
+Khác với Ruins, map này sẽ giảm mạnh cây cối, hoa, kiến trúc vàng và năng lượng cyan; thay bằng đá bạc tro, vách tím đen và những vết nứt đỏ rượu vang dịu. Hai đường vòng phải cho phép người chơi di chuyển giữa ba bãi săn mà không bắt buộc đi qua sân boss.
+
+Tự chấm Nullstar Wastes V1 — 8,4/10
+
+Bố cục tổng thể đúng tinh thần endgame, nhưng còn một số vấn đề về mặt sàn chiến đấu và bản sắc địa hình. Chưa nên chốt master layout.
+
+Tiêu chí
+
+	
+
+Điểm
+
+	
+
+Nhận xét
+
+
+
+
+Phong cách art
+
+	
+
+9,5
+
+	
+
+Đồng nhất với làng và Ruins
+
+
+
+
+Bảng màu
+
+	
+
+8,5
+
+	
+
+Đá bạc tro đúng, đỏ hư không dịu
+
+
+
+
+Northern Threshold
+
+	
+
+9,5
+
+	
+
+Đúng giữa mép bắc
+
+
+
+
+Dead Star Crater
+
+	
+
+9,2
+
+	
+
+Có chiều sâu, không giống núi lửa
+
+
+
+
+Worldbreaker's Rest
+
+	
+
+7,5
+
+	
+
+Sân rộng nhưng nhiều khe nứt sâu và chênh cao
+
+
+
+
+Hai đường vòng
+
+	
+
+9,5
+
+	
+
+Liền mạch, kết nối tốt
+
+
+
+
+Shattered Plains — B1
+
+	
+
+7,5
+
+	
+
+Mặt đất bị chia thành nhiều khối đá
+
+
+
+
+Broken Chronicle — B2
+
+	
+
+9,0
+
+	
+
+Bia đá đúng chủ đề
+
+
+
+
+Last Fragments — B3
+
+	
+
+8,8
+
+	
+
+Vị trí đúng, tương đối thoáng
+
+
+
+
+Hai cổng dungeon
+
+	
+
+8,0
+
+	
+
+Đúng vị trí nhưng phong ấn chưa đủ rõ
+
+
+
+
+Đá phi trọng lực
+
+	
+
+9,5
+
+	
+
+Phân biệt rõ với mặt sàn
+
+
+
+
+Ba hàng đáy
+
+	
+
+10
+
+	
+
+Hoàn toàn là vách đá
+
+
+
+
+Bản sắc endgame
+
+	
+
+8,0
+
+	
+
+Còn quá nhiều hoa và kiến trúc giống Ruins
+
+Bảng bắt buộc sửa cho V2
+
+Mức độ
+
+	
+
+Vấn đề
+
+	
+
+Cách sửa
+
+
+
+
+P0
+
+	
+
+Sân boss có nhiều khe sâu, mặt đá chênh cao.
+
+	
+
+Làm thành một mặt phẳng liền mạch. Vết nứt chỉ là họa tiết nông để không gây hiểu nhầm collision.
+
+
+
+
+P0
+
+	
+
+Bãi B1 có nhiều phiến đá tách rời và nhô cao.
+
+	
+
+San phẳng toàn bộ vùng săn, giữ đá lớn ở rìa.
+
+
+
+
+P0
+
+	
+
+Nhánh đường ngay dưới Northern Threshold hướng thẳng xuống vực.
+
+	
+
+Bịt bằng dải đá chắn tự nhiên, chỉ giữ hai hướng rẽ tây và đông.
+
+
+
+
+P1
+
+	
+
+Hai cổng dungeon trông như đang hoạt động.
+
+	
+
+Làm màn phong ấn đục, giảm phát sáng. Cổng đông thêm thanh ấn bạc khóa ngang.
+
+
+
+
+P1
+
+	
+
+Quá nhiều hoa trắng, hoa tím, cột đá viền vàng giống Ruins.
+
+	
+
+Giảm khoảng 70% hoa và 50% kiến trúc trang trí. Thay bằng đá vụn, rêu tro và tinh thể bạc xỉn.
+
+
+
+
+P1
+
+	
+
+Hố sao chết lớn hơn vùng tọa độ thiết kế.
+
+	
+
+Thu nhỏ khoảng 15–20%, dành thêm diện tích cho các bãi săn.
+
+
+
+
+P2
+
+	
+
+Đường lát đá kem quá sạch và sáng.
+
+	
+
+Chuyển sang xám bạc trung tính, vẫn giữ đường dễ nhận biết.
+
+Điểm nên giữ nguyên: bố cục hai đường vòng, vị trí ba cổng, hình dáng hố sao chết, sân boss ở trung tâm, các mảnh đá lơ lửng và dải vách đá phía nam.
+
+Điều quan trọng nhất là khi người chơi chiến đấu với Worldbreaker cao 3,5H, toàn bộ sân boss phải thực sự phẳng và đủ chỗ né AOE. Không nên để người chơi phải đoán khe đá nào đi qua được.
+
+Các tọa độ và khả năng kết nối hiện mới được đánh giá bằng mắt, chưa xác nhận bằng collision grid.
+
+Kết luận: cần V2 trước khi triển khai bốn cửa sổ chi tiết.
+
+ChatGPT có thể mắc lỗi. Hãy kiểm tra thông tin quan trọng.
+Phản hồi mới nhất
+
+
+
+
+Vừa

@@ -1,0 +1,38 @@
+Nullstar Wastes — làm lại cảnh vật cho rùng rợn (06/12/2026)
+Người dùng: "cái map cuối cùng sao tui thấy nó ko có vẻ gì gọi là nguy hiểm vậy, phải làm cảnh vật cho nó rùng rợn lên chứ"
+ChatGPT "Tan Pham" Plus, chat "Thiết kế vùng Ophiuchus" https://chatgpt.com/c/6b14c7e8-fe70-83ec-a9f5-f6fa8bdec0d8
+(tóm tắt câu trả lời của ChatGPT; ảnh nguồn Assets/ArtLibrary/maps/ophiuchus/nullstar-wastes/nullstar-wastes-master-chatgpt-3/4/5.png)
+
+HƯỚNG: "Dead Star Corruption" — thế giới đang bị hư không ăn mòn (không nghĩa địa kinh dị, không địa ngục dung nham); chibi fantasy, không máu me,
+nhưng người chơi phải thấy đây là vùng đất không nên có sinh vật sống.
+Nguyên tắc quan trọng nhất (ChatGPT): sự rùng rợn đến từ HÌNH KHỐI bị biến dạng và cảnh vật bị huỷ hoại, KHÔNG từ màu neon.
+
+Bảng màu V3:
+- sàn đi được xám tro lạnh #625A65; đường lát đá xám cũ #706873, nứt vỡ không đều nhưng phẳng
+- kiến trúc đá xám đen, vòm gãy, cột sứt mẻ, BỎ toàn bộ viền vàng
+- vết nứt trên sàn đi được TỐI #302831, tuyệt đối không phát sáng (phát sáng lẫn với cảnh báo skill boss)
+- vực gần đen #141019; năng lượng hư không đỏ rượu tối #78223C, chỉ dưới vực
+- trang trí: gai đá đen, rễ khô xoắn dị dạng ở các vị trí ven bãi có sẵn
+- sân boss: vết rạn đồng tâm không hoàn chỉnh, dấu cày xước, đá bị ăn mòn, không vật cản
+- bỏ: hoa, màu kem ấm, viền vàng sang trọng, đèn cyan thân thiện, cảm giác công viên được chăm sóc
+
+Các bản:
+- V1 (master-3): tối + lạnh, giữ bố cục. Tự chấm 8,4 (rùng rợn 8,2; nguy hiểm ở zoom trong game 7,5): nhìn cả map thì nguy hiểm, nhưng
+  1 màn hình 18 x 10 ô vẫn chủ yếu là sàn đá sạch + cột cổ; vòm nguyên vẹn, bia sạch, đường lát đều như đường dạo, cổng bắc chỉnh tề.
+- V2 (master-4): BƯỚC LÙI (7,5): sáng + hồng tím rực, viền vàng quay lại, hoa đỏ, vết nứt phát sáng hồng trên sân boss (lẫn cảnh báo skill: 6,5).
+  "Dùng quá nhiều ánh sáng và màu để biểu đạt nguy hiểm thay vì sự tàn phá môi trường."
+- V3 (master-5): lấy V1 làm gốc + kiến trúc gãy, rễ đen, gai hư không, sàn ăn mòn, vòng rạn sân boss. Tự chấm 9,0 (rùng rợn 9,2). CHỐT.
+  Lưu ý khi vẽ cửa sổ: bỏ nốt viền vàng, làm mờ dấu vòng tròn sân boss, không thêm vết nứt phát sáng; mảng đá ăn mòn không được nhìn như hố nông.
+
+HIỆU ỨNG MÔI TRƯỜNG (ChatGPT, theo thứ tự ưu tiên; màn hình 18 x 10 ô, ô = 64 px; tất cả DƯỚI nhân vật):
+1. Void Ash (tro hư không): khắp map kể cả đường / bãi; #928899, #62596D; 0,035-0,075 ô; 25-35 hạt / màn hình; 0,15-0,35 ô/s bay chéo
+   dưới-trái -> trên-phải, dao động ngang nhẹ; sống 6-10 s; alpha 0,18-0,35; fade in/out; sân boss -50 %. Không rơi thẳng như tuyết, không lấp lánh.
+2. Abyssal Breath (hơi thở vực): chân vách / dưới mép vực; #38273F, #514052; 0,7-1,5 ô; 6-10 / màn hình; 0,08-0,18 ô/s; sống 5-8 s; alpha 0,08-0,18;
+   thở 6-9 s lệch pha; sân boss alpha -60 %. Khí tối trườn lên vách rồi tan TRƯỚC khi chạm mặt đường, không thành sương phủ khu chiến đấu.
+3. Dead Star Pulse (nhịp sao chết): 1 quad shader trong lòng hố; #78223C, #48162F, #151019; dòng năng lượng 0,15-0,30 ô/s, xoay 2-4°/s; alpha 0,12-0,28;
+   thở 7-10 s; lõi co giãn 3-5 %; sân boss -50 %, -80 % khi boss cast. Không vòng xung kích lan ra sân boss, không screen distortion.
+4. Corrupted Veins (mạch hư không): khe nứt trên vách vực, chân gai hư không; #70213E, #893353; rộng 0,1-0,2 ô, dài 0,5-1,2 ô; 3-6 cụm / màn hình,
+   cố định; alpha 0,08-0,25; thở 4-7 s lệch pha; sân boss -80 %, tắt khi boss cast. Vết nứt trên sàn đi được KHÔNG phát sáng.
+Quy tắc: thứ tự vẽ nền < VFX môi trường < bóng < cảnh báo AOE < unit < projectile / combat FX < HP / HUD; tối đa 48 hạt môi trường trong camera,
+6 quad sáng mềm + 1 shader hố; không dynamic light / bloom / distortion toàn màn hình; chạy local, không đồng bộ server; khi boss bắt đầu cast:
+giảm hiệu ứng trong 200 ms, hồi trong 600 ms sau impact. Ưu tiên làm 1 + 2 trước.

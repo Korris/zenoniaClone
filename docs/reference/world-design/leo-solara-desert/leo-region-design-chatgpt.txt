@@ -39,7 +39,7 @@ Sân boss: điện ngai vàng CHỮ NHẬT ~22 x 20 ô, ngai sát mép bắc, bi
 
 5. Quái (giảm tỷ lệ đầu chibi, tăng cơ bắp, giáp nặng, móng vuốt, vũ khí lớn; tông vàng cổ, nâu đỏ, ngà xương, đen obsidian; H = chiều cao hero)
 Gilded Dunes:
-| Sunfang Ravager | 72-73 | 1,8H | vồ, cắn, lao tới | mãnh thú sư tử răng kiếm sáu mắt, bờm đen cháy, giáp đồng vàng trên vai, móng ngà khổng lồ, thân thấp rộng |
+| Sunspine Ravager (id leoSunfangRavager; đổi 07/12, thay Sunfang Ravager sư tử) | 72-73 | 1,8H (tính gai lưng; dài 2,3H, 3,2H cả đuôi) | vồ, cắn, lao tới | basilisk sa mạc bốn chân: thân thấp dài, mõm nhọn, gai hắc thạch dọc sống lưng, giáp vàng cổ có đĩa mặt trời ở vai, đuôi dài cong mũi vàng, móng + răng ngà, mắt đỏ cam; KHÔNG bờm, không họ mèo |
 | Dune Reaver | 74-75 | 2,1H | quét song đao diện rộng | chiến binh đầu chó rừng cao lớn, hai đại đao cong, giáp vàng xước, khăn đỏ thẫm rách |
 | Obsidian Praetorian | 76-77 | 2,5H | đập chùy + sóng xung kích | hộ vệ hắc thạch vai cực rộng, giáp vàng nứt, lõi dung nham đỏ trong ngực, chùy đá khổng lồ |
 | Azrakhan, the Gilded Tyrant | 78 | 3,4H (rộng ~4,5H) | field boss | sư tử chiến tranh bốn chân, bờm như vương miện lửa đen, giáp hoàng gia, mặt nạ vàng vỡ nửa, nhật luân lơ lửng sau vai |
@@ -88,3 +88,11 @@ Bộ chốt + điểm ChatGPT (tổng 8,95):
 | leo-monsters-lineup-chatgpt-4 | 8,8 | tỉ lệ H chưa chuẩn (Sunfang thấp, Ra'Khalor < 3,8H không tính nhật luân): chuẩn hoá khi dựng sprite; hitbox Azrakhan không tính bờm / đuôi / nhật luân |
 | solara-oasis-master-chatgpt-3 | 9,3 | collision cầu cong, cầu thang, đường sau cổng Cinderfall; NPC sát mép quảng trường; lối lên cụm nhà bắc / đông bắc |
 Đủ để chuyển sang dựng map; kiểm bãi quái, sân boss, vùng an toàn skill ở zoom thật 18 x 10 ô.
+
+10. Đổi quái Lv72 (07/12/2026, người dùng: Sunfang Ravager là sư tử, Azrakhan cũng sư tử, nhìn như cùng một con; giữ Azrakhan)
+ChatGPT Tan Pham, chat "Vẽ sprite đi Sunfang" https://chatgpt.com/c/6b1611c3-7398-83ec-8f7e-64ce828f0e31: tự chọn sinh vật mới + đổi tên.
+- Tên: Sunspine Ravager (id game giữ leoSunfangRavager). Basilisk sa mạc bốn chân, gai hắc thạch, đuôi cong mũi vàng, không bờm.
+- Màu: vảy đỏ sa thạch #A55C3C, bụng vàng cát #DEB775, gai hắc thạch #302B38, giáp vàng cổ #D4A64D, móng / răng ngà #F1DEC0, mắt đỏ cam #E85B32, viền #493027.
+- Đòn (4 frame): F1 lấy đà (hạ đầu, co chân, đuôi cong, há miệng), F2 bật lao (chân sau đạp, chân trước giương móng), F3 trúng đích (cổ vươn, cắn, thân sát đất), F4 hồi phục. Lao 2,5 ô bằng code (SunfangPounce), sprite không vẽ hiệu ứng.
+- ChatGPT tự chấm concept 9,4 (khác Azrakhan 10, hợp Leo 9,5, đọc cỡ nhỏ 9, animation 9, đồng bộ 9,5); lưu ý: giữ tương phản vảy đỏ với nền sa thạch, đuôi không tính hitbox.
+- Ảnh: Assets/ArtLibrary/monsters/leo/concepts/leo-sunfang-redo-lineup-chatgpt-1.png (lineup mới), sheet nguồn Assets/ArtLibrary/monsters/leo/leoSunfangRavager/*-chatgpt-2.png, sư tử cũ ở old-lion/.

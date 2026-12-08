@@ -1,0 +1,11 @@
+Infernal Dynasty Refined — quái Nullstar Wastes (06/12/2026 chiều), ĐÃ thay vào game (exe D:/temp/builds/xiii-v3/Zenonia.exe)
+Người dùng: "kêu nó vẽ lại quái cho nullstar wastes theo hướng nó vừa phân tích" (sau khi chê RO V2 dễ thương quá)
+ChatGPT "pham tan" Plus, chat "Thiết kế quái XIII" https://chatgpt.com/c/6b14ea36-73a8-83ec-ac21-a4a15becab52
+Hướng: 80 % Infernal + 20 % kỹ thuật vẽ RO (vẽ mềm ≠ dễ thương); bớt gai / giáp xương / xích / nứt dung nham; phân cấp hung:
+Beast cute 3 / threat 8 (khuyển 3 đầu đỏ đồng), Guardian 2 / 8,5 (nữ hoàng rắn lạnh), Colossus 1 / 9 (mảng giáp lớn), Worldbreaker 0 / 10 (Hydra, 4 chân + sao chết đọc rõ).
+Lineup: lượt 1 (xiii-field-b-lineup-refined-chatgpt-1.png) 9,0: Guardian mặt còn dễ thương, boss 4 chân chưa rõ, sao chết tâm sáng
+-> lượt 2 (…-2.png) 9,4 "ĐẠT, chốt" (Beast / Colossus giữ, Guardian lạnh hơn, boss 4 chân rõ, sao chết tâm đen).
+Sheet: 8 sheet ĐI + ĐÁNH (Colossus lượt đầu trôi về bộ Infernal cũ -> vẽ lại; bản mới giáp quá vàng).
+Review trong game (refined-ingame-v1.jpg): Beast 8,9, Guardian 8,9, Colossus 8,8 ("giáp quá vàng, giống vệ thần thiên giới"), Worldbreaker 9,1; Refined 8,9 vs Infernal cũ 8,5
+("ngầu" 9,5 -> 8,9 nhưng đồng bộ RO 7,5 -> 9, đọc rõ 8 -> 9): "nên giữ bộ mới". P1: Colossus vàng -15-20 % bão hoà / -10 % sáng (ĐÃ làm bằng script,
+sheet -7, ảnh refined-ingame-colossus-bronze.png, chưa gửi ChatGPT chấm lại); Beast tụ đàn rối (separation chung); vành sao chết hơi hồng tím -> đỏ than (chưa làm).

@@ -1,0 +1,16 @@
+ChatGPT (pham tan Plus) 05/12/2026, chat "Thiết kế boss và map" https://chatgpt.com/c/6b13b7c9-3894-83ec-96a1-c2276691f592
+(Tin nhắn bị dính kèm câu hỏi boss cũ nên ChatGPT trả lời cả hai.)
+
+BOSS: lần này ChatGPT chốt "Boss map mặc định 2 skill, boss map đặc biệt 3, boss Wanted 4-6" (không tính đánh thường); boss map tối đa 2 phase đơn giản (vd tăng tốc / cường hoá dưới 30%, không cần animation mới). Khớp quyết định người dùng 05/12 "tạm thời boss map 2 skill".
+
+MAP: đồng ý hoàn toàn với người dùng: địa hình và chủ đề quyết định bố cục, không ép mọi map vào một khuôn.
+Kiểu bố cục mẫu:
+01 Đồng bằng mở: nhiều bãi săn, tự do, ít vật cản (đồng cỏ, thảo nguyên, du mục).
+02 Vòng khép kín: đường săn quanh hồ / phế tích / công trình giữa (rừng, đầm lầy, ốc đảo).
+03 Phân nhánh: đường chính chia nhiều khu (rừng rậm, hang, hầm mỏ).
+04 Cụm đảo / khu vực: bãi săn nối bằng cầu, lối hẹp (biển, đầm lầy, nhà máy cơ khí).
+05 Tầng cao thấp: dốc, cầu thang, thềm đá (núi, đền, cung điện, pháo đài).
+06 Trung tâm toả nhánh: quảng trường giữa nối nhiều khu (thành phố, doanh trại, điện thờ).
+Giữ chung: khung 72x48, góc nhìn 2.5D; quái mạnh dần theo độ sâu tuyến khám phá (không nhất thiết theo độ cao); đường thông thoáng, đủ chỗ né skill; mọi khu tới được; khu boss đủ rộng cho solo + party, không bắt buộc tròn; không cố định vị trí cổng, boss, số cầu thang, hướng đi; không quá 2 map liên tiếp cùng kiểu.
+Gợi ý cho 3 map hiện có: Clockwork = cụm khu cơ khí, đường ray, cầu nối; Hall of Judgement = đối xứng, điện trung tâm, có thể giữ cầu thang; Galecrest = đồng bằng mở, đường đất uốn cong, trại du mục, đồi thấp.
+Câu đề xuất ghi GDD: "Mỗi map phải được thiết kế bố cục dựa trên địa hình, chủ đề, kiến trúc và đặc trưng riêng của vùng đất. Không sử dụng một bố cục cố định cho tất cả map. Không quá 2 map liên tiếp cùng kiểu bố cục. Ưu tiên sự đa dạng về đường đi, vị trí cổng, bãi săn, địa hình và khu boss, đồng thời đảm bảo khả năng di chuyển, chiến đấu và tiến trình độ khó."

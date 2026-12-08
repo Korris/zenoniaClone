@@ -1,0 +1,57 @@
+XIII — quái thiết kế lại "Dead Star Horror" (06/12/2026)
+Người dùng: "vẽ lại quái cho tinh hệ 13 luôn" (sau khi map Nullstar Wastes được làm lại cho rùng rợn).
+ChatGPT "pham tan" Plus, chat "Thiết kế quái XIII" https://chatgpt.com/c/6b14ea36-73a8-83ec-ac21-a4a15becab52 (tóm tắt; ChatGPT tự quyết thiết kế)
+Lineup: Assets/ArtLibrary/monsters/ophiuchus/concepts/v2-dead-star/
+
+Hướng: sinh vật sống sót sau khi thế giới bị hư không nuốt; cơ thể biến dạng, giải phẫu bất thường, mặt mất nhân tính nhưng mỗi con có cá tính.
+Giữ chibi vẽ tay, giảm tỉ lệ đầu, tăng độ sắc hình khối + trọng lượng. Cute 2 / Threat 10. Vật liệu chính xương ngà, đồng cháy, da hoá thạch
+(không đá xám tím) để nổi trên nền Nullstar mà không cần viền neon. Cơ chế / cỡ giữ như cũ (MonsterDef, SIZE_H).
+
+MAP A — Ruins of the First World (nền văn minh đầu tiên đã chết, ký ức còn sống):
+- Forgotten Soldier 1,55 H: tử binh giáp ngà cổ biến dạng, một vai sụp, đại kiếm gãy, áo choàng rách lệch; mũ giáp nứt, một mắt vàng đục sâu trong hốc;
+  kéo lê kiếm, bước khập khiễng, bất ngờ vung rất mạnh. #C4B69C #78634F #49363D #D9BC70
+- Memory Devourer 1,85 H (lơ lửng): giọt nước ngược bọc màng xác ướp, 4 tay dài ôm mảnh ký ức kết tinh; mặt nạ sứ vỡ, miệng khe đen, không mắt;
+  trôi nhẹ, tay co duỗi, thân giật về sau khi bắn. #B9C5B7 #6B8B87 #353F4C #9ADBD2
+- Eternal Watcher 2,4 H: thân chuông khổng lồ bằng xương hoá thạch, 2 tay dài chống đất; 1 mắt dọc nhỏ giữa các lớp giáp xương khép;
+  bước cực nặng, khom rồi ép 2 tay xuống. #D1C5A8 #9B8C72 #53473C #E2AE69
+
+MAP B — Nullstar Wastes (biến đổi bởi cái chết của ngôi sao; nguy hiểm hơn rõ):
+- Nameless Beast 1,6 x 2,1 H: thú săn 4 chân da trắng xương, chân trước dài khoẻ, lưng cong cao, sườn lộ như giáp; không mắt, đầu thuôn, hàm tách 2 mảng;
+  bò thấp, vai nhấp nhô, dồn về sau rồi vồ. #D8CBB5 #9D8C83 #38262E #8C3043
+- Chronicle Guardian 1,9 H (lơ lửng): pháp quan bị xoá khỏi lịch sử, áo choàng ngà cũ, 2 cuộn văn tự rách quấn tay; mặt nạ trắng bị xoá nửa mặt, 1 khe mắt đỏ;
+  trôi thẳng đứng gần bất động, bung dải văn tự khi đánh. #DDD0B4 #A28B70 #463044 #B84A5B
+- Null Colossus 2,7 H: 2 nắm đấm quá khổ, giáp đồng cháy, thân chia khối lơ lửng quanh khoang bụng rỗng; đầu nhỏ chìm giữa vai, 3 khe mắt đỏ rượu;
+  bước chậm, khối giáp dao động, co toàn thân trước đòn sụp trọng lực. #B58A61 #79503D #3C282C #A93C4D
+- Worldbreaker Abomination 3,5 x 4,8 H (field boss): thân bè cực rộng, 2 tay cào khổng lồ, 4 chân chống, lồng ngực mở quanh NGÔI SAO CHẾT (cầu đen vành đỏ rượu mỏng);
+  đầu nhỏ dữ tợn trên lồng ngực, hàm xương, mắt trắng đục; bò nặng, lồng ngực co bóp, ngôi sao đập như tim. Death of a Star: ngực mở, sao phình rồi sụp;
+  Worldfracture: 2 tay cào móng lớn xé đất. #C8AD91 #8B6258 #432631 #190F20 #BC455B
+
+=== THAY HƯỚNG 06/12 ~12:10 (người dùng: "cho quái giống kiểu địa ngục đi hoặc giống style hyra queen") => bộ "Dead Star Horror" ở trên BỎ (lineup giữ ở concepts/v2-dead-star làm lịch sử) ===
+ChatGPT chọn "INFERNAL DYNASTY — Vương triều địa ngục": Địa ngục 70 % + Hydra Queen 30 % (da thịt ác quỷ, sừng lớn, xích nguyền, vảy rắn, giáp địa ngục, lửa âm phủ;
+uy nghi + nhiều đầu của Hydra Queen cho quái cấp cao). Cute 2 / Threat 10 / Epic 10. Không 7 con quỷ đỏ có sừng giống nhau. Chỉ lấy tinh thần, không chép IP nào.
+MAP A (sinh vật cổ đại bị đày xuống địa ngục):
+- Forgotten Soldier 1,55 H: đao phủ địa ngục cơ bắp da đỏ sẫm, sừng cừu cong, giáp sắt cháy bất đối xứng, kiếm gãy bản rộng quấn xích; hàm quỷ nhô, nanh, mắt vàng hẹp;
+  bước nặng kéo kiếm, xích đung đưa. #A84232 #DB7951 #383039 #BBA17A #FFC16A
+- Memory Devourer 1,85 H: yêu linh 3 đầu (đầu quỷ chính bịt mắt đai đồng + 2 đầu rắn mắt xanh độc từ vai), thân dưới đuôi rắn lơ lửng; trôi uốn lượn, đầu rắn co rồi phóng mảnh ký ức.
+  #548C73 #A4B994 #D4C7A6 #43324B #B7E580
+- Eternal Watcher 2,4 H: cai ngục quỷ bò khổng lồ lưng gù, cặp sừng ngang lớn, cùm sắt + xích đứt ở cổ tay; mặt bò quỷ già, 1 mắt vàng ở trán; dậm nặng, ép 2 tay xuống.
+  #92533D #D49B69 #47312C #B7A58C #FFB348
+MAP B (ác quỷ thống trị tầng sâu nhất, nơi ngôi sao chết):
+- Nameless Beast 1,6 x 2,1 H: địa ngục khuyển 3 đầu, da đỏ đồng, bờm đen cháy, vòng cổ xích, đuôi bọ cạp; đầu giữa lớn, mắt vàng cam; rình thấp, 3 đầu phối hợp khi vồ.
+  #A63B2C #D86D3D #39272A #D8B68A #FFB84D
+- Chronicle Guardian 1,9 H: nữ tư tế rắn địa ngục, tóc là 3 con rắn sống, thân dưới đuôi rắn cuộn lơ lửng, 2 tay mang dải văn tự nguyền; mặt nữ quỷ lạnh, mắt vàng, vương miện sừng đồng.
+  #6C8C60 #B3BC79 #692C42 #C5A05D #EBD5A6
+- Null Colossus 2,7 H: quỷ titan dung nham, thân tam giác ngược, 2 cánh tay cực lớn, bụng là lò nung song sắt, xích quấn vai; mặt quỷ góc cạnh, sừng ngang, mắt cam sâu.
+  #854235 #BE7950 #30262B #E66B28 #FFC46B
+- Worldbreaker Abomination 3,5 x 4,8 H: CHÚA TỂ HYDRA ĐỊA NGỤC: 1 đầu quỷ chính (vương miện sừng) + 4 đầu rắn lớn từ lưng, 4 chân, 2 tay cào khổng lồ, NGỰC CHỨA NGÔI SAO CHẾT;
+  cổ rắn uốn độc lập, tay cào xé đất, lồng ngực co bóp. Giữ Death of a Star + Worldfracture. #7B2938 #C45D46 #D9BA83 #38202B #170D1B #EAA04B
+MAP (ChatGPT): Nullstar V3 hợp 7/10 -> chỉnh chất liệu, GIỮ bố cục: giữ vực đen, sàn tro lạnh, xoáy sao chết (tâm đen tuyệt đối, một phần vành tím đỏ -> đỏ than hồng);
+thêm dòng dung nham nhỏ ở đáy vực + khe vách đỏ cam (phần lớn vực vẫn gần đen); 4-6 cụm xích lớn neo vào vách vực (vài cái đứt, không chắn đường); thay vài vòm đá cổ
+bằng cổng sừng quỷ, đầu lâu hoá thạch, lò lửa âm phủ. Không nhuộm đỏ sàn (quái đã đỏ cam; nền tro lạnh giữ quái + cảnh báo skill nổi). Bảng: sàn tro #625A65, vực #1B131C,
+đá cháy #702B26, dung nham #C34C24, than hồng #F6A14B. Kỳ vọng 9,5.
+
+REVIEW TRONG GAME (ChatGPT, 06/12 chiều, ảnh docs/reference/world-design/xiii-forgotten-realm/nullstar-wastes/creepy-v2/after-*.jpg):
+Nullstar trước 5,5 -> sau 9,2 "ĐẠT đúng yêu cầu người dùng", không cần vẽ lại (rùng rợn 5->9, nguy hiểm 5->9,5, chất địa ngục 3->9,5, đồng bộ quái-cảnh 6->9).
+Quái: Beast 8,7, Guardian 8,8, Colossus 9,3, Worldbreaker 9,0, Soldier 8,8, Devourer 9,0, Watcher 9,3. Không cần vẽ lại sheet nào.
+P0: quái tụ che hero (separation chung); MAP A Ruins lệch tông endgame -> đề xuất làm lại cảnh vật "Fallen Paradise" (đá ngà cháy xém, hoa héo / cây hoá thạch, vực cyan tối hơn + tà khí + xích, cột / tượng / cổng đổ nát).
+P1: boss +10-15 % (ĐÃ làm: RenderScale 3,27 -> 3,66); Beast tụ đàn khó tách; ngôi sao chết trên ngực boss chưa nổi (lõi đen + vành than hồng, nhất là lúc cast); 2 nữ yêu rắn (Guardian / Devourer) hơi giống nhau ở zoom game.

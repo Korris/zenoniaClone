@@ -1,0 +1,77 @@
+ChatGPT (pham tan Plus) 05/12/2026, chat https://chatgpt.com/c/6b13cdfa-f1f8-83ec-8139-7a33347f62d9 : tự review bản tổng thể V1 (sàn lát lưới, lan can kiểu đất liền, phế tích cô lập, cầu thang ra mép) rồi vẽ V2 (master-chatgpt-2 = bản dùng làm bố cục).
+
+1. Review Nacreveil Palace V1
+Mình đồng ý cả 4 nhận xét của bạn. V1 có bố cục đẹp, nhận diện cung điện người cá tốt, nhưng chưa đạt tiêu chuẩn vật liệu đáy biển đã thống nhất.
+Điểm tổng thể: 7.8/10 — bố cục đạt, mỹ thuật môi trường cần sửa trước khi đưa vào sản xuất.
+Hạng mục
+Điểm
+Đánh giá
+Bố cục tổng thể
+9/10
+Giữ nguyên.
+Thiết kế cung điện
+9/10
+Có bản sắc riêng, mái vỏ trai đẹp.
+Cảm giác dưới nước
+8/10
+Tốt về ánh sáng, chưa tốt về vật liệu nền.
+Sàn đá rạn tự nhiên
+5/10
+Chưa đạt, vẫn giống đường lát trên cạn.
+Lan can
+5/10
+Chưa đạt, quá nhiều lan can xây kiểu đất liền.
+Cầu thang và độ cao
+6/10
+Nhiều bậc, chia cắt mặt bằng không cần thiết.
+Ánh sáng công trình
+7.5/10
+Cửa sổ và lò rèn vẫn quá vàng.
+Quảng trường tập trung
+9/10
+Rộng rãi, giữ nguyên.
+Khả năng kết nối các khu
+7/10
+Còn khu vực cô lập hoặc chưa rõ đường tiếp cận.
+Cổng nam và dải HUD
+5/10
+Cầu thang chạy xuống mép ảnh, sai yêu cầu.
+Tỷ lệ hero và công trình
+6.5/10
+Hero vẫn lớn hơn mức 35 px yêu cầu.
+Lỗi nghiêm trọng nhất: nền đá
+Nếu bỏ cá, bọt khí, rong biển và tia sáng xuyên nước, phần nền V1 vẫn rất giống quảng trường của một thành phố trên cạn.
+Mood test xử lý đá rạn tự nhiên tốt hơn V1. Đây là một bước lùi về vật liệu, mặc dù bố cục tổng thể đã tiến bộ.
+V2 phải thay đổi cấu trúc bề mặt đá, chứ không chỉ đổi màu gạch sang xanh hoặc thêm rong biển lên gạch.
+2. Quy định sửa V2
+Thành phần
+Thay đổi bắt buộc
+Nền đá
+Các mảng đá rạn lớn, bất quy tắc, kích thước không đồng đều, liền khối tự nhiên.
+Thảm tảo
+Mọc thành từng mảng thấp xen giữa đá, không cản đường.
+Xà cừ
+Mảng khoáng tự nhiên chìm trong đá, không tạo hoa văn lát sàn.
+Lan can
+Bỏ phần lớn lan can trắng; thay bằng gờ đá rạn, san hô hóa đá và vỏ sò thấp.
+Cầu thang
+Hạ độ cao, ưu tiên dốc thoải hoặc tối đa 2–4 bậc.
+Góc trên phải
+Bỏ phế tích cô lập, thay bằng vực sâu và rong biển.
+Góc trên trái
+Giữ điện nhỏ nếu có lối nối rõ ràng tới sân hoàng gia.
+Cổng nam
+Cổng dịch chuyển kết thúc trên nền đá; phía dưới là vực, tuyệt đối không có cầu thang ra mép ảnh.
+Dải HUD
+64 px dưới cùng chỉ có vực biển và vách đá tối.
+Ánh sáng
+Giảm vàng cam, ưu tiên ánh ngọc trai và lam ngọc.
+Hero
+Thu nhỏ về khoảng 35 px.
+Tượng người cá
+Trang phục vỏ sò kín đáo, phù hợp mọi lứa tuổi.
+Giữ nguyên: vị trí cung điện, cửa hàng, thợ rèn, kho đồ, bảng nhiệm vụ, hai sân hoàng gia, hai cổng, waystone và bố cục đường vòng 6 ô.
+3. Bản tổng thể V2 — Nacreveil Palace
+Vẽ lại dựa trực tiếp trên V1, không thiết kế lại bố cục. Ưu tiên sửa triệt để nền đá và các mép vực.
+Khổ ảnh 1536 × 1024, góc nhìn game từ phía nam, không chữ, không quái, chỉ một hero nhỏ. Tọa độ và kích thước chính xác từng ô vẫn cần kiểm tra khi đưa vào Unity.
+V2 đã cải thiện lan can, độ cao cầu thang, kết nối các khu và cổng nam. Tuy nhiên, nền đá vẫn còn dấu hiệu lát gạch ở một số vùng, hero vẫn quá lớn so với chuẩn 35 px; hai điểm này chưa đạt để chốt asset production.

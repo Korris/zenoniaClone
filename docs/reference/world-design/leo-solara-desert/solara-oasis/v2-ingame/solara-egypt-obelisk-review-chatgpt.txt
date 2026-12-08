@@ -1,0 +1,19 @@
+Solara Oasis: điểm nhấn Ai Cập (07/12/2026). ChatGPT Tan Pham, chat "Thiết kế lại Solara Oasis" https://chatgpt.com/c/6b165e8e-476c-83ec-ad25-f224ee8095ce
+Người dùng duyệt hướng: "thành phố đang sống kiểu Ả Rập, tàn tích cổ ngoài sa mạc kiểu Ai Cập" (RO Morroc + Pyramids/Sphinx; Cairo + Giza).
+
+Prompt: thay la bàn mặt trời giữa quảng trường bằng MỘT điểm nhấn Ai Cập (ChatGPT tự chọn), bệ gọn, quảng trường vẫn rộng; có thể thêm bóng kim tự tháp xa ở hậu cảnh bắc; sửa trực tiếp cửa sổ w1.
+ChatGPT chọn: obelisk vàng (phù điêu mặt trời có cánh, viền ngọc lam, bệ 2 bậc) + 1 kim tự tháp mờ giữa 2 cụm núi phía đông bắc trên nền trời. Ảnh sửa giữ nguyên từng pixel ngoài 2 chỗ đó.
+Ảnh: Assets/ArtLibrary/maps/leo/solara-oasis/v2-open-royal/solara-oasis-v2-w1-egypt-chatgpt-1.png (PATCHES trong Tools/build-solara-oasis-v2-painted.py)
+Trước / sau: solara-egypt-before-after.jpg; chiều sâu offline: solara-egypt-obelisk-depth-offline.jpg (cùng thư mục).
+
+Review (art director) 9,5/10, CHỐT, không vẽ lại:
+- Hài hoà Ả Rập 9,5; bản sắc Ai Cập 9,3; tỉ lệ so với hero 9,5 (cao ~10 ô = 5,6-6,3 hero, hoành tráng không quá khổ); không gian quảng trường 9,5; chiều sâu / y-sort 9,8; collision chân đế 9,0 (hàng 4 ô trước hơi dư trái ~0,3 ô, chấp nhận do lưới); kim tự tháp hậu cảnh 9,0 (không thêm nữa: Solara giữ 85-90 % Ả Rập, 10-15 % dấu ấn Ai Cập, công trình Ai Cập lớn để dành Gilded Dunes); ghép tranh 9,7.
+- P0: không. P1: alpha mảnh che khi chính hero mình đứng sau nên 0,30-0,35 (runtime chung PaintedMapOccluders, đã là P1 cũ của Solara V2); kiểm trong engine khi đi liên tục qua 2 góc bệ (nhảy lớp).
+
+ĐỔI SANG TƯỢNG SƯ TỬ (07/12/2026, cùng chat; người dùng: "sao Aetherhaven để hình Bảo Bình ở giữa còn bên Leo không để hình sư tử"; quy chuẩn linh vật
+docs/reference/world-design/asteria-village-zodiac-mascot-chatgpt.txt: Solara = sư tử nằm canh gác sa thạch vàng, tượng 1,5-2,5H, bệ 0,3-0,5H).
+- Bản 1 (solara-oasis-v2-w1-lion-chatgpt-1.png): sư tử nằm vàng, vòng cổ ngọc lam, bệ phù điêu mặt trời có cánh; ChatGPT chấm 8,5: quá lớn (thân ~3-3,5H, bệ ~1H, 9 x 3 ô).
+- Bản 2 (solara-oasis-v2-w1-lion-chatgpt-2.png, ĐANG DÙNG): thu nhỏ; bệ chặn 7 x 2 ô (x 35-41, hàng 22-23), thân là mảnh che plaza-lion. ChatGPT 9,2/10, CHỐT:
+  bản sắc Leo 10, Ả Rập + Ai Cập 9,7, chiều cao thân 9,0 (~2-2,5H), bệ 8,5 (hơi cao), footprint 8,5 (7 ô > chuẩn 5, chấp nhận ngoại lệ), quảng trường 9,5,
+  y-sort 9,5, ghép 9,7. P0 / P1: không. Còn: thử y-sort khi đi quanh bệ trong Unity. Obelisk bỏ (kim tự tháp xa trên trời giữ).
+- Ảnh: solara-lion-before-after.jpg, solara-lion-depth-offline.jpg, solara-lion-solids.jpg (cùng thư mục).

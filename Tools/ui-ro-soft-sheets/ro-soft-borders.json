@@ -311,6 +311,12 @@
   32,
   0
  ],
+ "ro-soft/hud-chat-bar-grey": [
+  28,
+  0,
+  28,
+  0
+ ],
  "ro-soft/hud-chat-input": [
   20,
   20,
@@ -353,6 +359,24 @@
   24,
   0
  ],
+ "ro-soft/hud-minimap-ch-pill": [
+  24,
+  0,
+  24,
+  0
+ ],
+ "ro-soft/hud-minimap-name-pill": [
+  24,
+  0,
+  24,
+  0
+ ],
+ "ro-soft/hud-minimap-tray": [
+  32,
+  0,
+  32,
+  0
+ ],
  "ro-soft/hud-name-hp-fill": [
   8,
   0,
@@ -389,11 +413,47 @@
   44,
   44
  ],
+ "ro-soft/hud-status-exp": [
+  16,
+  0,
+  16,
+  0
+ ],
+ "ro-soft/hud-status-hp": [
+  16,
+  0,
+  16,
+  0
+ ],
+ "ro-soft/hud-status-lv": [
+  24,
+  0,
+  24,
+  0
+ ],
+ "ro-soft/hud-status-mp": [
+  16,
+  0,
+  16,
+  0
+ ],
+ "ro-soft/hud-status-panel": [
+  36,
+  36,
+  36,
+  36
+ ],
  "ro-soft/hud-status-plate": [
   40,
   40,
   40,
   40
+ ],
+ "ro-soft/hud-status-track": [
+  16,
+  0,
+  16,
+  0
  ],
  "ro-soft/hud-toast-full": [
   28,
@@ -423,6 +483,18 @@
   20,
   0,
   20,
+  0
+ ],
+ "ro-soft/hud-worldmap-button": [
+  48,
+  0,
+  48,
+  0
+ ],
+ "ro-soft/mount-title-banner": [
+  64,
+  0,
+  64,
   0
  ],
  "ro-soft/panel": [
@@ -514,6 +586,60 @@
   30,
   30,
   30
+ ],
+ "ro-soft/star-gem-banner-bg": [
+  44,
+  44,
+  44,
+  44
+ ],
+ "ro-soft/star-gem-bonus-plate": [
+  28,
+  25,
+  28,
+  25
+ ],
+ "ro-soft/star-gem-card": [
+  44,
+  44,
+  44,
+  44
+ ],
+ "ro-soft/star-gem-first-plate": [
+  32,
+  28,
+  32,
+  28
+ ],
+ "ro-soft/star-gem-header": [
+  48,
+  40,
+  48,
+  40
+ ],
+ "ro-soft/star-gem-pill": [
+  34,
+  30,
+  34,
+  30
+ ],
+ "ro-soft/star-gem-row-mint": [
+  28,
+  25,
+  28,
+  25
+ ],
+ "ro-soft/star-gem-row-pink": [
+  28,
+  25,
+  28,
+  25
+ ],
+ "ro-soft/star-gem-warn-panel": [
+  36,
+  36,
+  36,
+  36
  ],
  "ro-soft/tab-off": [
   42,

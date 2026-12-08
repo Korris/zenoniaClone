@@ -1,0 +1,646 @@
+Text only, no image this time.
+ChatGPT said:
+Final art direction review — RO Soft Fantasy
+The official UI direction is now 100% RO Soft Fantasy. The Star Gem system consists of four screens, with no player-facing transaction history. The server ledger remains internal.
+The visual standards are the original 01-style-board, 02-hud and 08-shop references: cool white panels, soft blue borders, rounded shapes, mint buttons, colorful illustrated icons and rounded sans-serif typography.
+1. Final scores
+Screen
+ | 
+Fantasy purity
+ | 
+Data / logic
+ | 
+UX / readability
+1. HUD — Online / Offline
+ | 
+9.5
+ | 
+8.5
+ | 
+8.5
+2. Mount Shop
+ | 
+9.5
+ | 
+10
+ | 
+9.0
+3. Star Gem Center
+ | 
+9.5
+ | 
+9.5
+ | 
+9.5
+4. Purchase Confirmation
+ | 
+9.5
+ | 
+10
+ | 
+9.0
+Average
+ | 
+9.5
+ | 
+9.5
+ | 
+9.0
+Provisional overall score: 9.3/10. The HUD and original Fantasy references are directly visible for comparison. For the other three screens, the scores are based on our previous review findings and approved revisions; I cannot independently verify every pixel of those final renders here.
+2. Remaining flaws and production decisions
+Screen 1 — HUD
+The new currency pills fit the original Fantasy visual language well. The cyan-lavender Star Gem is distinguishable from gold and the blue Skills icon.
+Remaining issues:
+P1: The mockup changes the original gameplay background, character and HUD components.
+P1: It introduces additional party and mobile combat controls that are not part of the current PC HUD.
+P1: The Offline callout incorrectly suggests that the disabled + can still open the shop.
+P1: The displayed balance should be identified as the last synchronized balance when offline.
+Unity fix: Keep the existing HUD completely unchanged. Import only the currency group. Disable both Star Gem entry points when offline and display the Online only hint.
+Redraw required: No.
+Screen 2 — Mount Shop
+The cool blue and white panels, rounded header badge, mint Purchase button and sky-blue Try Mount button are consistent with 08-shop.
+The approved data is:
+Mount
+ | 
+Price
+ | 
+Move SPD
+Brambleback Boar
+ | 
+Free / Owned
+ | 
++30%
+Galebeak Runner
+ | 
+50,000 G
+ | 
++30%
+Moonblossom Stag
+ | 
+50,000 G
+ | 
++30%
+Imperius Leon
+ | 
+990 SG
+ | 
++40%
+Frostfang Sovereign
+ | 
+990 SG
+ | 
++40%
+Stormwing Drake
+ | 
+990 SG
+ | 
++40%
+Voidfang Kirin
+ | 
+990 SG
+ | 
++40%
+Remaining issues:
+P1: Imperius Leon's generated portrait differs from the original red-and-gold design. Use the existing game artwork.
+P1: My Mounts must be calculated dynamically, not permanently display 1/7.
+P1: Purchase, Equip and Equipped states must update according to ownership.
+P1: The Try Mount function should remain clearly distinct from purchasing or permanently unlocking a mount.
+Unity fix: Use existing mount sprites, dynamic data and button states.
+Redraw required: No.
+Screen 3 — Star Gem Center
+Removing the History tab is a good decision. The five packs are the main purpose of this window, so they deserve the available space.
+Price (VND)
+ | 
+Base
+ | 
+Regular bonus
+ | 
+Regular total
+ | 
+First purchase
+20,000
+ | 
+200
+ | 
+0
+ | 
+200
+ | 
+400
+50,000
+ | 
+500
+ | 
+25
+ | 
+525
+ | 
+1,000
+100,000
+ | 
+1,000
+ | 
+100
+ | 
+1,100
+ | 
+2,000
+200,000
+ | 
+2,000
+ | 
+300
+ | 
+2,300
+ | 
+4,000
+500,000
+ | 
+5,000
+ | 
+1,000
+ | 
+6,000
+ | 
+10,000
+Remaining implementation requirements:
+P0: First Purchase ×2 eligibility must be tracked separately for each pack, server-side.
+P0: Regular bonuses must not stack with the first-purchase bonus.
+P0: Gems must only be credited after successful server-side payment verification.
+P1: Remove the first-purchase ribbon and reward plate after that pack's first successful purchase.
+P1: Display the actual localized storefront price rather than hardcoding VND for every platform or country.
+P1: Include a small purchase-support entry point even though there is no transaction history screen.
+Redraw required: No. These are dynamic content and payment-state requirements.
+Screen 4 — Purchase Confirmation
+Both approved dialog states have correct arithmetic.
+Purchase Imperius Leon?
+Balance
+1,350
+Cost
+−990
+Remaining
+360
+Purchase
+Cancel
+Not Enough Star Gems
+Balance
+500
+Cost
+990
+Missing
+490
+Top Up
+Cancel
+Remaining implementation requirements:
+P0: Recheck the balance and ownership on the server before completing a purchase.
+P0: Prevent duplicate purchases from repeated clicks.
+P1: Keep all four account restrictions visible in both states.
+P1: After a successful top-up, return to the selected mount and refresh its confirmation dialog. Do not automatically purchase the mount.
+P1: Display only one centered dialog at a time.
+Redraw required: No.
+3. Redraw decision
+Screen
+ | 
+Full redraw
+ | 
+Unity corrections
+HUD
+ | 
+No
+ | 
+Required
+Mount Shop
+ | 
+No
+ | 
+Required
+Star Gem Center
+ | 
+No
+ | 
+Required
+Confirmation
+ | 
+No
+ | 
+Required
+Transaction History
+ | 
+Removed
+ | 
+Server ledger only
+There is no reason to regenerate the four full-screen mockups. However, some individual UI assets will require cleanup or isolated artwork preparation before they can become production PNGs.
+4. Unity implementation specification
+Official RO Soft Fantasy palette
+Use the original 01-style-board palette as the single source of truth for all future UI screens.
+Cloud White
+Main window background
+#F7F8F5
+Soft Mint
+Information panels
+#EAF4F2
+Sky Mist
+Secondary panels and inactive tabs
+#E4EDF7
+Ink Blue
+Titles, labels and text
+#32566B
+Mint
+Primary action buttons
+#48B6A5
+Sky Blue
+Secondary action buttons
+#78B7F0
+Coral
+Warnings and destructive actions
+#E46C77
+Reward Gold
+Rewards and premium highlights
+#F4C66A
+Success Green
+Positive values and ownership
+#24945A
+Disabled Grey
+Unavailable actions
+#B8C1CC
+The last two colors are proposed supporting colors. The first eight are the official reference palette.
+Forbidden style elements: cream parchment, brown wooden frames, antique-brass window corners, serif titles and medieval-style beveled buttons. The thin gold rim on the Star Gem icon remains an intentional exception.
+Master Star Gem icon
+Star Gem — locked design
+Five-point crystal star, cyan upper facets, lavender lower facets, thin gold rim.
+Master texture: 128 × 128 px.
+HUD display: 24–26 px.
+The illustration above describes the locked design. Extract the actual master artwork from the approved mockup, not a different version from each screen.
+Dimensions at 1280 × 720
+These are recommended implementation dimensions, rather than exact pixel measurements extracted from the generated images.
+Component
+ | 
+Size (px)
+Main shop window
+ | 
+1224 × 664
+Window corner radius
+ | 
+16–20
+Window header
+ | 
+52–56 high
+Round header badge
+ | 
+56 × 56
+Close button
+ | 
+36 × 36
+Primary button
+ | 
+44–48 high
+Filter tab
+ | 
+32–36 high
+Internal padding
+ | 
+12–16
+Component spacing
+ | 
+8–12
+Window title font
+ | 
+26–28
+Section title font
+ | 
+18–20
+Body font
+ | 
+14–16
+Supporting text
+ | 
+12–13
+Use Nunito or a visually equivalent rounded sans-serif font through TextMeshPro.
+HUD placement
+1280 × 720 layout schematic — only the currency group is new.
+HUD component
+ | 
+Recommended size
+Gold pill
+ | 
+148 × 34
+Star Gem pill
+ | 
+168 × 34
+Gap between pills
+ | 
+10
+Currency group width
+ | 
+326
+Top-up button
+ | 
+28 × 28
+Currency amount font
+ | 
+16–18
+Suggested currency group position: X = 348, Y = 14, measured from the upper-left corner. This places it between the existing character panel and menu shortcuts at the reference resolution.
+Use anchors and responsive layout rather than hardcoding this position at every resolution.
+Mount Shop dimensions
+Component
+ | 
+Size
+Left navigation
+ | 
+160 px wide
+Mount list
+ | 
+580–600 px wide
+Detail panel
+ | 
+400–420 px wide
+Legendary mount card
+ | 
+132 × 172 px
+Standard mount card
+ | 
+132 × 152 px
+Preview artwork area
+ | 
+400 × 250 px
+Purchase / Try Mount
+ | 
+190 × 46 px each
+Star Gem Center dimensions
+Component
+ | 
+Size
+Promotional banner
+ | 
+1192 × 116 px
+Pack cards
+ | 
+224 × 328 px each
+Gap between cards
+ | 
+12 px
+Pack artwork area
+ | 
+180 × 132 px
+First-purchase ribbon
+ | 
+26 px high
+Price button
+ | 
+200 × 44 px
+Restrictions and bonus information
+ | 
+80–96 px high
+No left navigation, no History tab and no unused navigation placeholders.
+Confirmation dialog dimensions
+Component
+ | 
+Size
+Modal window
+ | 
+460 × 440 px
+Corner radius
+ | 
+16 px
+Mount thumbnail
+ | 
+80 × 80 px
+Balance rows
+ | 
+32 px high
+Restriction text
+ | 
+13–14 px
+Action buttons
+ | 
+196 × 44 px
+Background dimming
+ | 
+Black, 45% opacity
+5. Component states
+Online
+Offline
+800,000 G
+1,350
+Tap Star Gem balance or + to open Star Gem Center.
+Interactive reference for currency component states.
+Component
+ | 
+State
+ | 
+Behavior
+Gold pill
+ | 
+Normal
+ | 
+Display balance, no top-up button
+Star Gem pill
+ | 
+Online
+ | 
+Opens Star Gem Center
+Star Gem pill
+ | 
+Offline
+ | 
+Disabled, Online only hint
+Mount
+ | 
+Not owned
+ | 
+Purchase
+Mount
+ | 
+Owned
+ | 
+Equip
+Mount
+ | 
+Equipped
+ | 
+Equipped, disabled
+Legendary mount
+ | 
+Insufficient gems
+ | 
+Opens insufficient-balance dialog
+Gem pack
+ | 
+First purchase available
+ | 
+×2 ribbon and first-purchase reward
+Gem pack
+ | 
+First purchase used
+ | 
+Regular reward and bonus
+Payment
+ | 
+Processing
+ | 
+Loading indicator, prevent repeated clicks
+Payment
+ | 
+Pending
+ | 
+No gems credited
+Payment
+ | 
+Successful
+ | 
+Refresh balance and pack eligibility
+Payment
+ | 
+Failed / Cancelled
+ | 
+No balance change
+Primary buttons should have normal, hover, pressed and disabled states. Use slightly darker mint for pressed states and lighter mint for hover states. There is no need to draw separate PNGs for every color variation.
+6. Final PNG extraction checklist
+The following replaces the previous Adventure-style checklist. It contains only assets required by the four Fantasy screens.
+Asset preparation checklist
+0/63 completed
+A. Currency and HUD
+0/6
+Source: Screen 1
+icon_star_gem.png
+icon_gold.png — reuse existing
+hud_currency_pill.png — 9-slice
+btn_topup_plus.png
+icon_connection_online.png — reuse existing
+icon_connection_offline.png — reuse existing
+B. Shared Fantasy components
+0/20
+Source: Screens 2–4
+frame_window_fantasy.png — 9-slice
+frame_modal_fantasy.png — 9-slice
+panel_inset_fantasy.png — 9-slice
+header_strip_blue.png — 9-slice
+header_badge_round.png
+btn_close.png
+btn_help.png
+btn_primary_mint.png — 9-slice
+btn_secondary_sky.png — 9-slice
+btn_neutral.png — 9-slice
+btn_danger_coral.png — 9-slice
+tab_pill.png — 9-slice
+frame_price_pill.png — 9-slice
+divider_horizontal.png
+icon_check.png
+icon_lock.png
+icon_info.png
+icon_warning.png
+icon_arrow_left.png
+icon_arrow_right.png
+C. Mount Shop
+0/15
+Source: Screen 2
+icon_mount_shop.png
+icon_my_mounts.png
+frame_mount_standard.png
+frame_mount_legendary.png
+frame_mount_selected.png
+ribbon_legendary.png — no text
+badge_free.png — no text
+banner_mount_name.png — no text
+bg_mount_preview.png
+icon_move_speed.png
+icon_try_mount.png
+icon_element_radiance.png
+icon_element_ice.png
+icon_element_lightning.png
+icon_element_void.png
+D. Star Gem Center
+0/17
+Source: Screen 3 — no History
+icon_star_gem_center.png — derived from master icon
+bg_topup_banner.png
+art_topup_banner.png
+art_pack_200.png — single Star Gem
+art_pack_500.png — small pile
+art_pack_1000.png — pouch
+art_pack_2000.png — chest
+art_pack_5000.png — royal chest
+frame_gem_pack.png — 9-slice
+ribbon_first_purchase.png — no text
+plate_regular_bonus.png — no text
+plate_first_purchase_reward.png — no text
+panel_account_restrictions.png — 9-slice
+icon_account_bound.png
+icon_no_trade.png
+icon_no_gold_conversion.png
+icon_online_only.png
+E. Purchase Confirmation
+0/5
+Source: Screen 4
+panel_balance_summary.png — 9-slice
+panel_insufficient_warning.png — 9-slice
+frame_mount_thumbnail.png
+icon_purchase_cart.png
+icon_loading.png
+Copy PNG checklist
+Assets that should NOT be extracted
+Existing character portraits, skill icons, hotbar, minimap and chat controls.
+The seven mount portraits — reuse original in-game artwork.
+Text, prices, currency amounts and numerical values.
+Entire completed windows as single images.
+Separate Star Gem icon variations.
+Transaction History icons, tables, banners and pagination controls.
+Any assets from the discontinued RO Soft Adventure version.
+Texture import settings
+Setting
+ | 
+Recommended value
+Format
+ | 
+PNG RGBA
+Background
+ | 
+Transparent
+Texture Type
+ | 
+Sprite (2D and UI)
+Sprite Mode
+ | 
+Single or Multiple for atlases
+Mesh Type
+ | 
+Full Rect
+Filter Mode
+ | 
+Bilinear
+Compression
+ | 
+None
+Mip Maps
+ | 
+Off
+Canvas Scaler
+ | 
+Scale With Screen Size
+Reference Resolution
+ | 
+1280 × 720
+Match Width or Height
+ | 
+0.5, initial setting
+Text
+ | 
+TextMeshPro
+Prepare clean text-free frames with 9-slice borders. Use 128 × 128 master textures for important currency icons, 64 × 64 for smaller functional icons and 256 × 256 or larger for gem pack illustrations.
+7. Final approval
+Overall art direction score
+9.3/10
+Approved for implementation
+HUD
+Keep original HUD + currency group
+Mount Shop
+Use original mount artwork
+Star Gem Center
+Five packs, no History
+Purchase Confirmation
+Two dynamic dialog states
+Final decision: lock RO Soft Fantasy for the entire game. No further full-screen redraws are necessary based on the reviewed issues.
+The next production step is preparing clean, reusable PNG components and implementing the dynamic states in Unity. The most important remaining work is payment verification, first-purchase eligibility, offline restrictions and preventing duplicate transactions—not further visual redesign.
+ChatGPT can make mistakes. Check important info.
+Latest response
+6.2 Instant

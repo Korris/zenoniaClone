@@ -1,0 +1,14 @@
+ChatGPT (Tan Pham, chat "Vẽ lại cửa sổ map" https://chatgpt.com/c/6b160eb5-f654-83ec-bfad-208eede39f70), 07/12/2026 ~11:50.
+Ảnh gửi: gilded-dunes-depth-composites-v1.jpg (ảnh ghép offline theo thứ tự vẽ game) + gilded-dunes-footprint-solids.jpg (thu nhỏ).
+Tóm tắt (không chép nguyên văn):
+
+Điểm chiều sâu / trước-sau: 8,9/10. Hướng xử lý đúng (footprint ở chân + phần cao đi ra sau + y-sort hàng chân + chỉ mờ hero mình). 5 ca mẫu (obelisk, hàng cột, tượng sư tử, bánh xe, cọ) đúng logic vật lý.
+
+P1:
+1. Vùng xanh / tím quanh tượng sư tử, hàng cột, bánh xe "vuông quá" -> nó đọc lớp tô ô (ô = va chạm theo lưới), mảnh che thật cắt theo hình (ảnh 1). Không đổi.
+2. Chân tượng sư tử mép trước nông -> thêm ô (31, 32..35) dưới chân trước bên phải (đã sửa).
+3. Lồng xương: chân phải bám gốc xương -> đã là hàng 20 (Sunfang) / 41 (tây nam); cụm "đông bắc" = vòm xương sân boss (63-67, 4-6) giữ nguyên khối vì sau là vách. Không đổi.
+4. Vòm nhỏ / cột rải rác còn "1 khối": vòm đá dưới banner giữa-trái (18-20, 22-25) dựa vào vách (sau là đá) nên giữ khối; vòm đổ nát đông nam (50-53, 38-39) đã tách (vật ruin-arch-south-east).
+P2: chân hàng cột ở mép bậc (kiểm trong game); mặt nạ cọ / banner bó sát hơn (ĐÃ LÀM: 3 banner mode "parts", cột / xà / bệ đúng hình + vải cắt theo màu); kiểm mọi obelisk cùng chuẩn hàng chân (đã rà từng vật bằng crop 80 px / ô).
+P3: mờ theo phần giao thay vì cả mảnh, hoặc 0,55-0,6 (runtime chung PaintedMapOccluders, không đổi riêng map này); stele rất nhỏ.
+Kết luận: đạt cảm giác "đi sau bị che, đi trước nổi lên"; P1 là điểm cần xác nhận trong game.

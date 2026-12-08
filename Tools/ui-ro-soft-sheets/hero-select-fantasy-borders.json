@@ -1,0 +1,62 @@
+{
+ "hero-select-fantasy/bar-fill-white": [
+  20,
+  0,
+  20,
+  0
+ ],
+ "hero-select-fantasy/bar-track": [
+  22,
+  0,
+  22,
+  0
+ ],
+ "hero-select-fantasy/btn-back": [
+  68,
+  0,
+  68,
+  0
+ ],
+ "hero-select-fantasy/btn-next": [
+  68,
+  0,
+  68,
+  0
+ ],
+ "hero-select-fantasy/info-panel": [
+  60,
+  60,
+  60,
+  60
+ ],
+ "hero-select-fantasy/name-plate": [
+  54,
+  0,
+  54,
+  0
+ ],
+ "hero-select-fantasy/name-plate-selected": [
+  54,
+  0,
+  54,
+  0
+ ],
+ "hero-select-fantasy/portrait-frame": [
+  40,
+  40,
+  40,
+  40
+ ],
+ "hero-select-fantasy/preview-frame": [
+  48,
+  48,
+  48,
+  48
+ ],
+ "hero-select-fantasy/title-banner": [
+  104,
+  0,
+  104,
+  0
+ ]
+}

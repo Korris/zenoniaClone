@@ -1,0 +1,3270 @@
+Nguồn: ChatGPT (Tan Pham Plus), chat "Thiết kế lại Solara Oasis" https://chatgpt.com/c/6b165e8e-476c-83ec-ad25-f224ee8095ce (07/12/2026). Chat mới (không dùng lại chat "Thiết kế Tinh Vực Leo" vì tab đó đang mở ở agent khác); gửi kèm ảnh map V1 + ảnh phủ va chạm (Assets/ArtLibrary/maps/leo/solara-oasis/solara-oasis-blended-ungraded.png, docs/reference/world-design/leo-solara-desert/solara-oasis/solara-footprint-solids-after.jpg).
+Người dùng: "hiện tại bạn có thể nói chatgpt design lại cái map solara oasis không, không biết những game khác sao vì trong map này vẫn có những địa điểm không đi vào được nhưng vẫn vẽ, kêu nó tham khảo cách làm map mấy game khác thử".
+Ảnh: solara-redesign-concept-v1.png (V2, 7,6/10), -v2.png (V2.1, 8,0), -v3.png (V2.2, 8,5 - DUYỆT làm concept chốt bố cục, có 3 P0 sửa khi vẽ cửa sổ chi tiết). CHƯA dựng vào game.
+Nguyên văn ChatGPT (bảng biểu bị dàn thành từng dòng khi chép từ trang). Mỗi mục có prompt mình gửi ở đầu.
+
+==================== BƯỚC 1 - NGHIÊN CỨU GAME KHÁC + PHÂN TÍCH MAP CŨ + NGUYÊN TẮC ====================
+
+Bạn đã nói:
+Mình đang làm game RPG 2D online kiểu Zenonia (Unity, nhìn chéo từ nam như Trickster Online, map vẽ liền MỘT bức tranh). Đây là map làng Solara Oasis (id solaraOasis, 72 x 48 ô, vùng Leo "The Kingdom of the Dying Sun", Lv72-78, thành phố ốc đảo sa mạc) mà bạn đã thiết kế trước đây. Ảnh 1 = tranh map hiện tại. Ảnh 2 = cùng tranh phủ lớp va chạm: vùng ĐỎ là nhân vật không đi vào được, vùng sáng là đi được. Người chơi (chủ game) nói nguyên văn: "hiện tại bạn có thể nói chatgpt design lại cái map solara oasis không, không biết những game khác sao vì trong map này vẫn có những địa điểm không đi vào được nhưng vẫn vẽ, kêu nó tham khảo cách làm map mấy game khác thử". Ý là: map vẽ nhiều nhà / khu (ví dụ dãy nhà bậc thang tây bắc, cụm nhà đông bắc trên vách, cung điện phía bắc, các nhà vòm quanh viền) mà nhân vật không vào / không tới được, chỉ để nhìn, gây cảm giác khó chịu. BƯỚC 1 (chỉ chữ, chưa vẽ): bạn hãy tự tìm hiểu các game khác làm thị trấn thế nào (game 2D / 2.5D nhìn từ trên xuống hoặc chéo: Zenonia, Ragnarok Online / RO Mobile, Trickster Online, Tree of Savior, Stardew Valley, Octopath Traveler, các MMORPG khác... bạn tự chọn game nào phù hợp): chỗ nào cho đi vào được, chỗ nào chỉ là nền trang trí, và họ làm cách nào để người chơi không thấy "vẽ mà không vào được" là khó chịu. Sau đó phân tích map hiện tại (dựa trên 2 ảnh): khu nào đang gây cảm giác đó và vì sao. Cuối cùng rút ra bộ NGUYÊN TẮC cụ thể cho làng của game này. Ràng buộc kỹ thuật để bạn biết: map vẽ 1 ảnh painted; va chạm chỉ ở CHÂN vật thể (phần cao như mái, tán cọ, cột thì nhân vật đi ra sau được và bị che); game HIỆN CHƯA CÓ hệ thống nội thất (đi vào trong nhà) - nếu bạn đề xuất có nội thất thì nói rõ phạm vi (bao nhiêu nhà, nhà nào, đơn giản hay không), còn không thì đề xuất cách khác. Bạn cứ tự quyết theo ý bạn, mình muốn ý của bạn.
+Đã xử lý trong 56s
+ChatGPT đã nói:
+Định hướng thiết kế lại Solara Oasis – Town Design V2
+
+Sau khi xem hai ảnh và tham khảo cách tổ chức thành phố trong các game RPG khác, mình đồng ý với phản hồi của chủ game. Đây không đơn thuần là vấn đề collision, mà là vấn đề kỳ vọng khám phá của người chơi do chính thiết kế bản đồ tạo ra.
+
+Solara Oasis hiện tại rất đẹp nếu xét như một bức concept art thành phố fantasy, nhưng chưa thực sự tốt nếu xét như một bản đồ thị trấn dành cho MMORPG.
+
+Một nguyên tắc mình muốn đặt ra cho bản V2:
+
+Không nhất thiết nhà nào cũng vào được bên trong, nhưng người chơi phải có thể tiếp cận những địa điểm mà hình ảnh bản đồ khiến họ nghĩ rằng có thể tiếp cận.
+
+1. Tham khảo cách các game khác thiết kế thị trấn
+1.1. Trickster Online – Beach Town Paradise và Megalopolis
+
+Đây là game mình cho rằng phù hợp nhất để tham khảo về cách tổ chức không gian cho Solara Oasis.
+
+Trickster Online có các khu dịch vụ như cửa hàng, Monster Guild, spa, quảng trường và khu vực NPC. Một số công trình có bản đồ nội thất riêng, chẳng hạn Megalopolis Shop. Tại Paradise, nhiều dịch vụ được bố trí gần khu trung tâm. 
+ggFTW Trickster Wiki
++2
+
+Điểm nên học hỏi:
+
+Thị trấn được thiết kế xoay quanh mặt đất mà nhân vật thực sự sử dụng.
+
+Các công trình chức năng kết nối với đường đi và quảng trường.
+
+Không cần biến toàn bộ thành phố thành một mê cung nhà cửa.
+
+Công trình trang trí hỗ trợ nhận diện chủ đề của khu vực thay vì cạnh tranh với khu vực gameplay.
+
+Mức độ phù hợp với Solara Oasis: 10/10.
+
+1.2. Ragnarok Online – Prontera
+
+Prontera có nhiều công trình kiến trúc, nhưng các địa điểm chức năng như cửa hàng vũ khí, quán trọ, thư viện, nhà thờ, cung điện và các khu dịch vụ được phân biệt bằng tên, vị trí và lối vào. Một số công trình dẫn sang bản đồ nội thất riêng. 
+Renewal
++2
+
+Điều đáng học hỏi không phải là xây thật nhiều nhà, mà là tổ chức thành phố theo mạng lưới đường phố:
+
+Đường chính kết nối những địa điểm quan trọng.
+
+Người chơi có thể tiếp cận các công trình từ đường phố.
+
+Công trình không có chức năng vẫn có thể tồn tại như một phần kiến trúc đô thị.
+
+Quảng trường là nơi tập trung người chơi, giao dịch và gặp gỡ.
+
+Mức độ phù hợp: 9/10.
+
+1.3. Tree of Savior – Klaipeda
+
+Tree of Savior sử dụng thành phố như một trung tâm dịch vụ cho người chơi. Các hoạt động như cửa hàng cá nhân, NPC làm đẹp, NPC nhiệm vụ và điểm vào dungeon được tổ chức quanh thành phố. Một số nội dung như housing được truy cập qua giao diện hoặc hệ thống riêng. 
+treeofsavior.com
++3
+
+Đây là hướng rất phù hợp với game online chưa có hệ thống nội thất:
+
+NPC đứng tại những địa điểm dễ tiếp cận.
+
+Người chơi tương tác với NPC thay vì bắt buộc phải đi vào nhà.
+
+Các khu kiến trúc có thể tạo thành sân dịch vụ ngoài trời.
+
+Công trình lớn có giá trị về nhận diện, định hướng và không khí thành phố.
+
+Mức độ phù hợp: 9,5/10.
+
+1.4. Stardew Valley – Pelican Town
+
+Stardew Valley chọn cách khác: phần lớn nhà dân và cửa hàng quan trọng có nội thất, lịch mở cửa và điều kiện tiếp cận. Community Center ban đầu bị khóa nhưng có sự kiện mở khóa rõ ràng. 
+Stardew Valley Wiki
++2
+
+Bài học ở đây là khi một địa điểm không vào được, người chơi cần hiểu tại sao không vào được. Cửa đóng, giờ hoạt động hoặc điều kiện nhiệm vụ đều tạo ra lời giải thích hợp lý.
+
+Tuy nhiên, mình không đề xuất sao chép hệ thống nội thất của Stardew Valley vì trọng tâm gameplay của hai game khác nhau.
+
+Mức độ phù hợp: 6/10.
+
+Tổng hợp hướng tham khảo
+
+Tiêu chí
+
+Trickster
+
+Ragnarok
+
+Tree of Savior
+
+Stardew Valley
+
+Đường phố dễ tiếp cận
+
+Cao
+
+Cao
+
+Cao
+
+Cao
+
+Dịch vụ ngoài trời
+
+Phù hợp
+
+Phù hợp
+
+Rất phù hợp
+
+Ít hơn
+
+Phụ thuộc nội thất
+
+Một phần
+
+Một phần
+
+Thấp hơn
+
+Cao
+
+Phù hợp map painted 2D
+
+Rất cao
+
+Cao
+
+Cao
+
+Trung bình
+
+Nên học hỏi
+
+Bố cục
+
+Mạng lưới đường
+
+NPC và chức năng
+
+Logic cửa đóng
+
+Mình chọn kết hợp bố cục Trickster Online + đường phố Ragnarok + mô hình dịch vụ ngoài trời của Tree of Savior.
+
+Các nhận xét trên là bài học thiết kế rút ra từ bản đồ và tài liệu của những game này, không phải quy định chính thức của nhà phát triển hay kết quả kiểm tra từng ô collision trong game.
+
+2. Phân tích vấn đề của Solara Oasis hiện tại
+
+Mình thấy bản đồ hiện tại mắc một lỗi lớn: vẽ thành phố theo tư duy làm concept art hơn là thiết kế level có thể chơi được.
+
+Có quá nhiều tầng kiến trúc, cầu thang, cửa nhà và hành lang khiến người chơi tưởng rằng thành phố có rất nhiều nơi để khám phá, nhưng thực tế không phải vậy.
+
+Đánh giá từng khu vực
+
+Khu vực
+
+Vấn đề hiện tại
+
+Mức độ
+
+Tây Bắc – dãy nhà bậc thang
+
+Nhiều cửa, sân và hành lang nhưng gần như cả khu bị chặn
+
+Rất nặng
+
+Bắc – cung điện mặt trời
+
+Cầu thang và sân tiếp cận được, nhưng cửa cung điện phát sáng tạo kỳ vọng đi vào
+
+Nặng
+
+Tây Bắc – đường núi lửa
+
+Có con đường hoàn chỉnh với lan can, nhưng bị chặn toàn bộ
+
+Rất nặng
+
+Đông Bắc – bến khinh khí cầu
+
+Có đường dẫn tới bến, nhưng cần chức năng tương tác với khinh khí cầu
+
+Trung bình
+
+Đông – khu nhà trên vách
+
+Nhiều cầu thang và cửa dẫn tới những khu bị chặn
+
+Rất nặng
+
+Đông Nam – dãy nhà vòm
+
+Trông như một khu phố có thể khám phá nhưng phần lớn không tiếp cận được
+
+Nặng
+
+Đông – nhà vòm giữa hồ
+
+Có thể tiếp cận qua cầu, phù hợp để khám phá
+
+Tốt
+
+Tây Nam – khu chợ
+
+Nhiều khoảng trống đi lại giữa các gian hàng
+
+Tốt
+
+Trung tâm – quảng trường
+
+Rộng, dễ định hướng, phù hợp tập trung người chơi
+
+Rất tốt
+
+Nam – cổng mặt trời
+
+Con đường kéo dài qua cổng nhưng bị tô đỏ; dễ gây hiểu nhầm nếu không có portal tại đây
+
+Nặng
+
+Vì sao người chơi khó chịu?
+
+Có bốn yếu tố hình ảnh đang tạo ra kỳ vọng sai:
+
+Cửa mở và phát sáng
+
+Ngôn ngữ hình ảnh quen thuộc của RPG là cửa phát sáng thường dẫn tới map khác, nhiệm vụ hoặc nội dung đặc biệt.
+
+Cầu thang
+
+Khi nhìn thấy cầu thang nối hai tầng, người chơi mặc định rằng mình có thể đi lên tầng trên.
+
+Hành lang và hàng cột
+
+Một hành lang có mặt sàn hoàn chỉnh nhìn giống khu vực gameplay chứ không phải vật trang trí.
+
+Đường đi không có điểm kết thúc hợp lý
+
+Đường lát đá, có lan can và đủ rộng cho nhân vật nhưng lại bị chặn vô hình là lỗi khó chấp nhận nhất.
+
+Ước lượng tỷ lệ sử dụng bản đồ
+
+Dựa trên lớp collision trong ảnh 2, mình ước lượng bằng mắt như sau, chưa thống kê trực tiếp từng ô:
+
+Solara Oasis hiện tại
+~30%
+Khu vực đi lại được
+30% đi được
+70% bị chặn
+Mục tiêu đề xuất cho V2
+50–60%
+Khu vực đi lại được
+55% đi được
+45% bị chặn
+
+Tỷ lệ này là mục tiêu riêng mình đề xuất cho Solara Oasis, không phải tiêu chuẩn chung của ngành game. Quan trọng hơn cả tỷ lệ là phần nào trông như có thể đi được thì thực sự phải đi được.
+
+3. Bộ 12 nguyên tắc thiết kế thị trấn cho game của bạn
+
+Đây là bộ quy tắc mình đề xuất áp dụng cho tất cả các làng và thành phố sau này, không chỉ riêng Solara Oasis.
+
+#
+
+Nguyên tắc
+
+Quy định cụ thể
+
+01
+
+Gameplay trước, art sau
+
+Thiết kế đường đi, collision, vị trí NPC trước khi vẽ tranh hoàn chỉnh.
+
+02
+
+Không có tường vô hình
+
+Không chặn giữa đường, sân trống hoặc cầu thang mà không có lý do trực quan.
+
+03
+
+Cầu thang phải sử dụng được
+
+100% cầu thang trong khu vực gameplay phải đi được và dẫn tới một địa điểm hợp lý.
+
+04
+
+Cầu phải sử dụng được
+
+Mọi cây cầu nối các khu vực gameplay phải có lối đi xuyên suốt.
+
+05
+
+Nhà phải tiếp cận được
+
+Không bắt buộc vào bên trong, nhưng phải tới được trước cửa những nhà nằm trong khu phố có thể khám phá.
+
+06
+
+Phân biệt cửa chức năng
+
+Chỉ cửa portal thực sự mới có ánh sáng mạnh hoặc hiệu ứng dẫn đường.
+
+07
+
+Dịch vụ ngoài trời
+
+NPC đứng ở quầy hàng, mái hiên, sân trước hoặc nhà vòm mở.
+
+08
+
+Trang trí đúng vị trí
+
+Nhà không thể tiếp cận nên nằm ngoài tường thành hoặc trên vách núi hậu cảnh, không có đường giả dẫn tới.
+
+09
+
+Collision theo chân vật
+
+Cột, cọ, banner, mái che sử dụng footprint và y-sort đúng vật lý.
+
+10
+
+Hạn chế đường cụt
+
+Đường phụ nên nối trở lại đường chính hoặc kết thúc bằng một địa điểm có giá trị.
+
+11
+
+Không gian cho multiplayer
+
+Đường chính rộng 4–6 ô, đường phụ 3–4 ô, hạn chế điểm thắt dưới 2 ô.
+
+12
+
+Mỗi khu vực có mục đích
+
+Mua bán, nhiệm vụ, giao dịch, dịch chuyển, khám phá hoặc nghỉ ngơi.
+
+Riêng nguyên tắc số 9, vẫn giữ nguyên cơ chế che khuất mà mình và bạn đã áp dụng: đi phía sau cột thì cột che nhân vật, đi phía trước thì nhân vật hiện trước cột. Không cần thay đổi kiến trúc engine vì thiết kế V2.
+
+4. Có nên làm hệ thống nội thất không?
+
+Mình chọn không làm nội thất ở giai đoạn hiện tại. Số lượng nội thất cần vẽ cho Solara Oasis V2 là 0.
+
+Game của bạn là online ARPG, người chơi chủ yếu về làng để nhận nhiệm vụ, mua bán, nâng cấp trang bị, giao dịch và chuẩn bị đi săn. Việc phải loading qua một map khác chỉ để nói chuyện với NPC bán thuốc không mang lại nhiều giá trị.
+
+Thay vào đó, mình đề xuất chuyển kiến trúc từ nhà kín sang công trình mở.
+
+Công trình
+
+Thiết kế đề xuất
+
+Tiệm vũ khí
+
+Lò rèn ngoài trời, mái che, giá vũ khí
+
+Tiệm giáp
+
+Quầy trưng bày giáp dưới mái hiên
+
+Tiệm thuốc
+
+Gian hàng có bình thuốc và thảo dược
+
+Kho đồ
+
+Sân chứa rương và NPC thủ kho
+
+Quán trọ
+
+Sân nghỉ ngơi có mái che, bàn ghế
+
+Hội mạo hiểm
+
+Nhà vòm mở, bảng nhiệm vụ
+
+Cung điện
+
+Sảnh tiếp kiến ngoài trời có hàng cột
+
+Bến khinh khí cầu
+
+Sân dịch chuyển, NPC vận chuyển nếu có chức năng tương ứng
+
+Nhà dân
+
+Cửa gỗ đóng, sân trước tiếp cận được
+
+Người chơi có thể bước vào dưới mái hiên, đi giữa hàng cột, đứng cạnh quầy hàng và nói chuyện với NPC. Đây vẫn là cảm giác khám phá kiến trúc thực sự dù không có nội thất riêng.
+
+5. Định hướng bố cục Solara Oasis V2
+
+Mình sẽ giữ kích thước 72 × 48 ô, giữ chủ đề thành phố ốc đảo hoàng gia của tinh vực Leo, nhưng thiết kế lại mặt bằng theo hướng ít tầng hơn và nhiều không gian sử dụng được hơn.
+
+Sơ đồ chức năng V2 minh họa bằng khối bố cục, không phải tranh map mới. Vị trí cổng chính xác cần giữ theo kết nối map hiện có.
+Những thay đổi lớn so với V1
+
+Thành phần
+
+V1 hiện tại
+
+V2 đề xuất
+
+Địa hình
+
+Nhiều tầng cao thấp
+
+Một tầng chính, một tầng cao cho cung điện
+
+Nhà cửa
+
+Nhiều cụm nhà kín
+
+Ít cụm nhà hơn, ưu tiên sân và công trình mở
+
+Tây Bắc
+
+Khu phố không vào được
+
+Khu hội mạo hiểm có thể khám phá
+
+Đông Bắc
+
+Nhiều nhà trên vách
+
+Một bến khinh khí cầu dễ tiếp cận
+
+Đông Nam
+
+Dãy nhà trang trí
+
+Khu dân cư nhỏ có đường đi trước nhà
+
+Hồ nước
+
+Chia cắt nhiều khu
+
+Hồ tập trung chủ yếu ở phía đông
+
+Chợ
+
+Nhiều lều sát nhau
+
+Các gian hàng có lối đi rộng
+
+Cung điện
+
+Cửa lớn phát sáng
+
+Sảnh hoàng gia mở, đi vào được
+
+Đường đi
+
+Nhiều đường cụt giả
+
+Mạng lưới đường liên thông
+
+Nội thất
+
+Không có
+
+Không cần bổ sung
+
+Mình muốn giảm khoảng 40–50% số lượng mặt tiền nhà đang nhìn thấy, nhưng tăng đáng kể số công trình mà người chơi thực sự có thể sử dụng.
+
+Thành phố vẫn phải có vẻ giàu có, tráng lệ và xứng tầm vùng Leo Lv72–78. Không nên giải quyết vấn đề bằng cách xóa gần hết kiến trúc rồi biến thành một bãi đất trống.
+
+6. Tiêu chuẩn nghiệm thu map V2
+Checklist nghiệm thu
+0/10 đạt
+Tất cả cầu thang gameplay đều đi được.
+Tất cả cầu trong khu vực khám phá đều đi qua được.
+Mọi cửa phát sáng đều có portal hoặc chức năng thực sự.
+Có thể đi tới mặt tiền mọi công trình trong khu phố gameplay.
+Không có collision vô hình giữa đường lát đá.
+Tất cả NPC đều tiếp cận được từ cổng vào.
+Có thể đi vòng quanh thành phố mà không cần quay lại đường cũ nhiều lần.
+Nhân vật bị che đúng khi đi sau cột, mái hiên và lan can.
+Các cổng kết nối vùng giữ đúng chức năng hiện có.
+Camera ở cỡ chơi thật không khiến hậu cảnh bị hiểu nhầm là đường đi.
+7. Chấm điểm thiết kế hiện tại
+
+Chất lượng tranh và thẩm mỹ
+
+9.2/10
+
+Bản sắc thành phố Leo
+
+9.5/10
+
+Khả năng khám phá
+
+4.5/10
+
+Logic kiến trúc và collision
+
+4.5/10
+
+Khả năng tổ chức NPC và dịch vụ
+
+7.0/10
+
+Phù hợp MMORPG online
+
+6.5/10
+
+Điểm tổng thể khi xét là bản đồ chơi game
+6.9/10
+8. Kết luận
+
+Mình đề xuất vẽ lại toàn bộ Solara Oasis, không chỉ sửa collision của tranh hiện tại.
+
+Vẫn giữ những yếu tố nhận diện đẹp nhất:
+
+Quảng trường biểu tượng mặt trời.
+
+Cổng sư tử hoàng gia.
+
+Cung điện vàng và ngọc lam.
+
+Bến khinh khí cầu.
+
+Chợ sa mạc.
+
+Hồ nước xanh, cầu cong và hàng cọ.
+
+Nhưng thay đổi tư duy thiết kế từ thành phố để ngắm sang thành phố để sinh hoạt và khám phá.
+
+Ở bước tiếp theo, mình đề xuất chốt sơ đồ mặt bằng và vùng đi được trước khi vẽ tranh, tránh lặp lại quy trình vẽ một thành phố rất đẹp rồi mới tìm cách đặt collision cho phù hợp.
+
+Mục tiêu của V2 là khi người chơi nhìn thấy một địa điểm hấp dẫn, họ có thể điều khiển nhân vật tới đó mà không gặp những rào cản vô hình. Đây mới là điều giải quyết đúng phản hồi của chủ game.
+
+
+==================== BƯỚC 2 - BỐ CỤC V2 BẰNG CHỮ ====================
+
+Cảm ơn, phân tích rất hợp ý. Mình đồng ý hướng của bạn (không nội thất, công trình mở, phân biệt cửa chức năng, nhà trang trí chỉ ở ngoài tường thành / trên vách hậu cảnh không có đường giả). BƯỚC 2 (chỉ chữ, chưa vẽ): bạn hãy thiết kế bố cục mặt bằng Solara Oasis V2 chi tiết theo đúng 12 nguyên tắc của bạn. Ràng buộc bắt buộc: (a) 72 x 48 ô, hero cao khoảng 1,6-1,8 ô, 3 hàng dưới cùng nằm dưới HUD nên không đặt gì quan trọng ở đó; (b) giữ 3 cổng: cổng sư tử TÂY (mép trái, về hẻm núi tro lửa Cinderfall), bến khí cầu ĐÔNG BẮC (lên Skydrift Isles), cổng mặt trời NAM (ra sa mạc Gilded Dunes) - cổng có vòm thì portal đặt ở chân vòm, nhân vật không đi xuyên qua vòm; (c) 5 NPC: Zahra (bán thuốc), Karim (thợ rèn, bán đồ T7), Elder Amun (trưởng lão), Captain Riya (ở bến khí cầu), Gate Guard Tariq (lính gác) - mỗi NPC đứng ở chỗ hợp lý, có ít nhất 2-3 ô trống quanh; (d) đường, cầu, cầu thang, quảng trường phải trống, trang trí ở ven đường, chân vách, góc map; (e) mọi khu vẽ trong tranh mà trông như đi được thì phải đi tới được (đây cũng là luật của dự án); (f) map là làng an toàn, không quái. Hãy ghi: danh sách khu (tên, vị trí theo ô x,y gần đúng, kích thước, mục đích), mạng đường chính / phụ (bề rộng), khu nào ĐI ĐƯỢC, công trình nào chỉ là trang trí và vì sao người chơi sẽ không khó chịu (nó nằm ở đâu, nhìn ra sao, ví dụ cửa đóng gỗ, sau tường thành, trên vách), vị trí 3 cổng + 5 NPC + điểm xuất phát / hồi sinh, chỗ chuyển tầng (nếu có), và một sơ đồ ASCII khoảng 72 x 24 ký tự (mỗi ký tự = 1 x 2 ô) để mình hình dung. Bạn tự quyết mọi thứ khác.
+ChatGPT đã nói:
+SOLARA OASIS V2 — Thiết kế mặt bằng chi tiết
+
+Map ID: solaraOasis
+Tinh vực: Leo – The Kingdom of the Dying Sun
+Cấp độ vùng: Lv72–78
+Loại map: Safe Town – thành phố ốc đảo hoàng gia
+Kích thước: 72 × 48 ô (4608 × 3072 px nếu mỗi ô là 64 px).
+
+1. Ý tưởng thiết kế tổng thể
+
+Mình chọn thiết kế Solara Oasis V2 theo mô hình thành phố ốc đảo mở, một quảng trường trung tâm, hai khu dịch vụ, một khu hoàng gia và một khu vườn nước.
+
+Thành phố vẫn phải tạo cảm giác giàu có, tráng lệ, mang bản sắc của vương quốc mặt trời, nhưng lần này mọi kiến trúc thuộc không gian gameplay đều có thể tiếp cận.
+
+Giữ khoảng 60–70% bản sắc thị giác của V1, không giữ nguyên mặt bằng.
+
+Giảm khoảng 50% số lượng nhà và công trình kín.
+
+Chỉ có hai cao độ mặt đất, với một khu vực chuyển tầng duy nhất tại bến khí cầu.
+
+Cung điện chuyển thành sảnh hoàng gia mở, cùng cao độ với quảng trường.
+
+Không xây nội thất, không có loading sang nhà riêng.
+
+Không có quái, boss, bẫy hay sát thương môi trường.
+
+Tất cả khu chức năng nối với nhau bằng mạng đường liên thông.
+
+Người chơi có thể chạy một vòng thành phố, đi qua chợ, lò rèn, sảnh hoàng gia, bến khí cầu và khu vườn mà không gặp đường cụt vô lý.
+
+2. Quy ước tọa độ và phân bổ không gian
+
+Sử dụng tọa độ tile bắt đầu từ 0:
+
+X = 0–71, tăng từ Tây sang Đông.
+
+Y = 0–47, tăng từ Bắc xuống Nam.
+
+Y45–47: vùng dành cho HUD, không đặt NPC, portal hoặc nội dung quan trọng.
+
+Hero cao 1,6–1,8 ô, tương đương 102–115 px ở kích thước asset gốc.
+
+Diện tích toàn map
+3.456 ô
+Mục tiêu đi lại được
+55–60%
+Chiều rộng đường chính
+5–6 ô
+320–384 px
+Chiều rộng đường phụ
+3–4 ô
+192–256 px
+
+Tỷ lệ đi lại được mục tiêu tương đương khoảng 1.900–2.074 ô. Đây là chỉ tiêu thiết kế, sẽ cần đo lại khi dựng collision thật, không phải tỷ lệ đã được kiểm chứng.
+
+3. Danh sách các khu vực trong Solara Oasis V2
+
+Mình chia thành 8 khu chính. Tất cả tọa độ bên dưới tính theo ô, khoảng tọa độ bao gồm cả hai đầu.
+
+Khu vực
+
+Phạm vi (X, Y)
+
+Kích thước
+
+Mục đích
+
+Sun Plaza
+
+X27–45, Y18–33
+
+19 × 16
+
+Quảng trường trung tâm
+
+Golden Forge
+
+X3–22, Y6–15
+
+20 × 10
+
+Thợ rèn, trang bị T7
+
+Royal Sun Court
+
+X27–45, Y6–15
+
+19 × 10
+
+Trưởng lão, nhiệm vụ
+
+Skyport Terrace
+
+X50–68, Y4–13
+
+19 × 10
+
+Bến khí cầu
+
+Lion Gate
+
+X0–7, Y18–23
+
+8 × 6
+
+Cổng Tây
+
+Sunleaf Bazaar
+
+X3–22, Y24–37
+
+20 × 14
+
+Thuốc, chợ sa mạc
+
+Oasis Garden
+
+X50–68, Y24–37
+
+19 × 14
+
+Hồ nước, cầu, nghỉ ngơi
+
+Southern Sun Gate
+
+X27–44, Y34–43
+
+18 × 10
+
+Cổng Nam, lính gác, hồi sinh
+
+3.1. Sun Plaza – Quảng trường mặt trời
+
+Vị trí: Chính giữa thành phố.
+
+Thiết kế:
+
+Quảng trường lát đá sa thạch sáng, mặt đất bằng phẳng.
+
+Biểu tượng mặt trời vàng và ngọc lam đường kính 10–12 ô, vẽ chìm trên nền.
+
+Không đặt tượng, đài phun nước, cột hoặc bồn hoa giữa quảng trường.
+
+Cột banner và đèn vàng chỉ nằm ở bốn góc ngoài.
+
+Bốn hướng đều có đường kết nối.
+
+Đi được: Toàn bộ mặt sân và biểu tượng mặt trời.
+
+Đây là nơi tập trung người chơi, giao dịch, lập party và gặp gỡ. Khi có nhiều người online, quảng trường vẫn đủ rộng để không bị chật.
+
+3.2. Golden Forge – Khu lò rèn hoàng gia
+
+Vị trí: Tây Bắc, thay thế toàn bộ cụm nhà bậc thang không thể tiếp cận của V1.
+
+Thiết kế:
+
+Một lò rèn lớn xây bằng đá sa thạch.
+
+Mái che ngọc lam, mặt trước hoàn toàn mở.
+
+Lò nung, đe, giá kiếm, khiên và thùng nguyên liệu đặt sát phía sau.
+
+Sân làm việc rộng khoảng 12 × 6 ô.
+
+Hai lối vào từ phía Nam và phía Đông.
+
+Karim đứng tại sân phía trước lò rèn.
+
+Đi được: Sân làm việc, khu vực dưới mái che, hành lang bên cạnh và trước mặt tiền.
+
+Không đi được: Thân lò nung, đe, giá vũ khí, tường sau và chân cột.
+
+Không cần xây thêm một cửa hàng trang bị riêng. Lò rèn lớn đủ làm điểm nhận diện dịch vụ T7.
+
+3.3. Royal Sun Court – Sảnh hoàng gia mặt trời
+
+Vị trí: Chính Bắc.
+
+Đây vẫn là công trình hoành tráng nhất thành phố, nhưng được thiết kế lại theo dạng sảnh tiếp kiến mở.
+
+Mái vòm vàng ngọc lam, đỉnh trang trí vầng mặt trời.
+
+Mặt tiền mở hoàn toàn, không có cánh cửa phát sáng.
+
+Bốn cột đá lớn đỡ mái.
+
+Sân tiếp kiến lát đá sáng, rộng khoảng 14 × 7 ô.
+
+Phù điêu mặt trời trên tường phía sau.
+
+Elder Amun đứng gần trung tâm sảnh.
+
+Hai lối phụ ở hai bên nối về đường thành phố.
+
+Đi được: Toàn bộ sân tiếp kiến và phần sàn dưới mái, kể cả phía sau những cột trước.
+
+Không đi được: Chân cột, tường sau và các bồn cây sát tường.
+
+Công trình này không phải portal và không có nội thất riêng. Người chơi vẫn có thể thực sự bước vào sảnh hoàng gia.
+
+Mình chủ động bỏ cầu thang lớn trước cung điện để tránh tạo thêm tầng không cần thiết.
+
+3.4. Skyport Terrace – Bến khinh khí cầu
+
+Vị trí: Đông Bắc.
+
+Đây là khu vực duy nhất được nâng cao hơn mặt bằng chính.
+
+Một sân đá hình bán nguyệt.
+
+Một khinh khí cầu hoàng gia lớn, thân vải trắng kem, khung vàng và cờ ngọc lam.
+
+Khinh khí cầu neo ở mép Bắc của sân.
+
+Thùng hàng, dây neo và cột đèn đặt ở ven bến.
+
+Captain Riya đứng giữa sân.
+
+Một cầu thang rộng 6 ô nối sân với đường chính phía dưới.
+
+Điểm lên Skydrift Isles nằm cạnh vị trí lên tàu.
+
+Đi được: Toàn bộ sân bến, cầu thang và khu vực trước khinh khí cầu.
+
+Không đi được: Thân tàu, hàng hóa, chân cột neo và vách đá.
+
+Không vẽ thêm cụm nhà nằm bên dưới hoặc phía sau bến. Điều đó sẽ tái tạo đúng vấn đề của V1.
+
+3.5. Lion Gate – Cổng sư tử phía Tây
+
+Vị trí: Mép trái bản đồ, nối Cinderfall.
+
+Giữ hai tượng đầu sư tử lớn bằng đá vàng.
+
+Cổng xây liền với tường thành và vách núi.
+
+Hai banner đỏ mang biểu tượng mặt trời.
+
+Đường lát đá rộng 6 ô kéo từ quảng trường đến chân cổng.
+
+Phía sau cổng chỉ thấy một phần ánh sáng đỏ cam của vùng núi lửa.
+
+Không vẽ con đường uốn lượn phía sau cổng như V1.
+
+Đi được: Sân trước cổng và đường dẫn đến portal.
+
+Không đi được: Tượng sư tử, trụ cổng và toàn bộ phần sau vòm.
+
+Portal kích hoạt tại chân vòm. Hero không phải đi xuyên qua kiến trúc.
+
+3.6. Sunleaf Bazaar – Chợ ốc đảo
+
+Vị trí: Tây Nam.
+
+Đây là khu vực mang cảm giác sinh hoạt nhộn nhịp nhất của thành phố.
+
+Một gian thuốc lớn dành cho Zahra.
+
+Hai gian hàng phụ bán vải vóc, trái cây hoặc vật dụng sinh hoạt, dùng làm trang trí.
+
+Mái vải màu đỏ, kem và ngọc lam.
+
+Các bình gốm, giỏ hàng, thảm và thùng gỗ đặt sát quầy.
+
+Sân chợ nhỏ ở giữa, rộng khoảng 10 × 8 ô.
+
+Có lối vào từ phía Bắc, Đông và Nam.
+
+Đi được: Sân chợ, đường giữa các gian hàng, khu vực dưới mái che mở và trước các quầy.
+
+Không đi được: Bàn bán hàng, thùng hàng, bình gốm và chân cột lều.
+
+Không cần đặt thêm NPC cho các gian hàng phụ. Chúng là quầy trưng bày mở, không có cửa phát sáng hay biểu tượng tương tác giả.
+
+3.7. Oasis Garden – Vườn nước hoàng gia
+
+Vị trí: Đông Nam.
+
+Giữ vẻ đẹp của hồ nước và nhà vòm từ V1, nhưng đơn giản hóa đáng kể.
+
+Một hồ nước xanh ngọc kích thước khoảng 14 × 10 ô.
+
+Một đảo nhỏ ở giữa hồ.
+
+Một nhà vòm mở bốn phía trên đảo.
+
+Hai cầu cong nối từ phía Bắc và Nam.
+
+Đường đi vòng quanh hồ rộng 3–4 ô.
+
+Hoa súng, cọ, bụi hoa và đá ven hồ.
+
+Đi được: Hai cây cầu, đảo nhỏ, toàn bộ sàn nhà vòm và đường vòng quanh hồ.
+
+Không đi được: Mặt nước, chân cột, thân cọ và đá ven hồ.
+
+Đây là khu vực không có NPC chức năng. Mục đích là tạo không gian khám phá, nghỉ ngơi và chụp ảnh. Không phải khu vực nào trong thành phố cũng cần cửa hàng.
+
+Nhưng khác V1, người chơi có thể tới được mọi nơi có mặt sàn.
+
+3.8. Southern Sun Gate – Cổng mặt trời phía Nam
+
+Vị trí: Giữa mép Nam, phía trên vùng HUD.
+
+Vòm đá lớn trang trí biểu tượng mặt trời.
+
+Tường thành thấp hai bên nối tới vách đá.
+
+Cổng hướng về Gilded Dunes.
+
+Sân đón khách rộng 18 × 8 ô.
+
+Gate Guard Tariq đứng lệch về phía Tây đường chính.
+
+Điểm hồi sinh nằm giữa sân đón khách, phía Bắc portal.
+
+Đi được: Sân đón khách, đường chính và khu vực trước vòm.
+
+Không đi được: Chân trụ, tường thành và phần sa mạc bên ngoài cổng.
+
+Portal đặt ở phía trong chân vòm, không đặt tại hàng cuối bản đồ.
+
+4. Mạng lưới đường đi
+
+Mình chọn mạng đường dạng trục chữ thập kết hợp đường vòng, thay vì những con đường ngoằn ngoèo nhiều tầng như V1.
+
+Đường
+
+Phạm vi gần đúng
+
+Rộng
+
+Kết nối
+
+Trục Đông – Tây
+
+X0–68, Y18–23
+
+6 ô
+
+Cổng Sư tử → quảng trường → phía Đông
+
+Trục Bắc – Nam
+
+X33–38, Y14–43
+
+6 ô
+
+Sảnh hoàng gia → quảng trường → cổng Nam
+
+Đường vòng Tây
+
+X23–26, Y6–39
+
+4 ô
+
+Lò rèn → quảng trường → chợ
+
+Đường vòng Đông
+
+X46–49, Y18–39
+
+4 ô
+
+Đường chính → vườn nước
+
+Đường ngang phía Bắc
+
+X3–48, Y16–17
+
+2 ô, mở rộng vào sân
+
+Kết nối các sân phía Bắc
+
+Đường ngang phía Nam
+
+X3–68, Y38–41
+
+4 ô
+
+Chợ → sân hồi sinh → vườn nước
+
+Cầu thang bến khí cầu
+
+X56–61, Y14–17
+
+6 ô
+
+Đường chính → bến khí cầu
+
+Hai cầu qua hồ
+
+X57–60, Y26–29 và Y32–35
+
+4 ô
+
+Đường ven hồ → nhà vòm
+
+Đường ngang phía Bắc thực tế là mép sân mở của các công trình, không phải hành lang hẹp có tường hai bên. Tổng bề rộng sử dụng tại đây cần đạt ít nhất 4 ô.
+
+Quy định khi vẽ đường:
+
+Chiều rộng được tính theo phần mặt sàn đi được, không tính lan can hay cột.
+
+Không đặt NPC giữa đường chính.
+
+Không đặt bồn hoa giữa giao lộ.
+
+Không sử dụng cây cọ để chia đôi đường.
+
+Không có bậc thang chỉ dùng làm trang trí.
+
+Các góc đường nên bo nhẹ để giảm cảm giác bản đồ chia lưới.
+
+5. Vị trí chính xác của 3 cổng
+
+Portal
+
+Tọa độ tâm
+
+Vùng kích hoạt
+
+Hướng tiếp cận
+
+Đích đến
+
+Lion Gate
+
+(1, 21)
+
+X0–2, Y20–22
+
+Đi sang Tây
+
+Cinderfall
+
+Skyport
+
+(62, 6)
+
+X61–63, Y5–7
+
+Đi lên Bắc
+
+Skydrift Isles
+
+Sun Gate
+
+(36, 43)
+
+X34–37, Y42–43
+
+Đi xuống Nam
+
+Gilded Dunes
+
+Quy tắc portal
+
+Đối với hai cổng có vòm, đường đi kết thúc tại chân vòm. Phần kiến trúc phía sau không có collision mở.
+
+Khi người chơi bước vào vùng kích hoạt:
+
+Dừng di chuyển.
+
+Phát hiệu ứng dịch chuyển ngắn.
+
+Chuyển sang map đích.
+
+Portal tại bến khí cầu đặt trước vị trí lên tàu, không bắt buộc người chơi bước lên thân tàu.
+
+Ba điểm xuất hiện khi quay về Solara Oasis:
+
+Từ map
+
+Vị trí xuất hiện
+
+Hướng hero
+
+Cinderfall
+
+(6, 21)
+
+Đông
+
+Skydrift Isles
+
+(62, 10)
+
+Nam
+
+Gilded Dunes
+
+(36, 39)
+
+Bắc
+
+Các điểm xuất hiện đều nằm ngoài vùng kích hoạt portal, tránh trường hợp vừa load map đã bị chuyển ngược lại.
+
+6. Vị trí 5 NPC
+
+NPC
+
+Tọa độ
+
+Khu vực
+
+Hướng mặc định
+
+Khoảng trống
+
+Zahra
+
+(12, 30)
+
+Sunleaf Bazaar
+
+Nam
+
+7 × 7 ô
+
+Karim
+
+(12, 12)
+
+Golden Forge
+
+Nam
+
+7 × 7 ô
+
+Elder Amun
+
+(36, 10)
+
+Royal Sun Court
+
+Nam
+
+7 × 7 ô
+
+Captain Riya
+
+(59, 10)
+
+Skyport Terrace
+
+Nam
+
+7 × 7 ô
+
+Gate Guard Tariq
+
+(29, 36)
+
+Southern Sun Gate
+
+Đông Nam
+
+7 × 7 ô
+
+Zahra – Bán thuốc
+
+Đứng trước gian thuốc, phía sau có kệ bình thủy tinh, thảo dược và vải che nắng.
+
+Karim – Thợ rèn, bán đồ T7
+
+Đứng trước lò rèn, phía sau có đe, giá kiếm và khiên. Người chơi nhìn thấy là hiểu ngay chức năng.
+
+Elder Amun – Trưởng lão
+
+Đứng dưới mái sảnh hoàng gia, tạo cảm giác đây là nơi tiếp kiến chính thức.
+
+Captain Riya – Thuyền trưởng
+
+Đứng trên sân bến, lệch khỏi lối cầu thang và lối lên tàu.
+
+Gate Guard Tariq – Lính gác
+
+Đứng bên cạnh đường dẫn vào thành phố, không đứng chắn giữa cổng.
+
+Mỗi NPC có vùng bảo vệ bố cục 7 × 7 ô, tức khoảng 3 ô trống về mỗi phía tính từ tâm NPC. Không đặt đạo cụ cố định trong vùng này, ngoại trừ mặt sàn và họa tiết lát nền.
+
+7. Điểm xuất phát và hồi sinh
+
+Thuộc tính
+
+Thiết kế
+
+Điểm hồi sinh mặc định
+
+(36, 36)
+
+Vùng hồi sinh phân tán
+
+X34–38, Y34–38
+
+Hướng hero
+
+Bắc
+
+Khu vực
+
+Sân đón khách phía Nam
+
+Quái vật
+
+Không
+
+Sát thương môi trường
+
+Không
+
+PvP
+
+Tắt
+
+Không cần vẽ một bệ hồi sinh khổng lồ. Chỉ cần họa tiết hình mặt trời nhỏ, đường kính khoảng 3 ô, chìm dưới nền đá.
+
+Đối với game online, nên phân bổ người chơi hồi sinh trong vùng 5 × 5 ô thay vì tất cả xuất hiện tại một tọa độ duy nhất.
+
+8. Thiết kế chuyển tầng
+
+V2 chỉ có một khu vực chuyển tầng: bến khinh khí cầu Đông Bắc.
+
+Khu vực
+
+Cao độ quy ước
+
+Quảng trường
+
+0
+
+Chợ
+
+0
+
+Lò rèn
+
+0
+
+Sảnh hoàng gia
+
+0
+
+Vườn nước và cầu
+
+0
+
+Bến khinh khí cầu
+
++1,5 ô
+
+Vách núi hậu cảnh
+
+Không thuộc gameplay
+
+Cầu thang bến khí cầu:
+
+Rộng 6 ô.
+
+Dài 4 ô theo trục Y.
+
+Khoảng 7–9 bậc vẽ trong tranh.
+
+Có lan can hai bên.
+
+Không đặt cột hoặc đèn trên mặt bậc.
+
+Chân và đỉnh cầu thang đều nối với sân đi được.
+
+Vì map là tranh painted 2D, không cần triển khai hệ thống độ cao 3D thực sự. Cầu thang chỉ cần thể hiện cao độ bằng hình ảnh, collision và lớp che khuất đúng thứ tự.
+
+Không có đường đi bên dưới bến khí cầu. Như vậy engine không phải xử lý hai nhân vật đứng ở cùng tọa độ XY nhưng khác tầng.
+
+9. Công trình trang trí và ranh giới bản đồ
+
+Đây là phần phải kiểm soát nghiêm ngặt nhất khi vẽ V2.
+
+Công trình trang trí
+
+Vị trí
+
+Cách thể hiện để không tạo kỳ vọng sai
+
+Mái nhà dân hậu cảnh
+
+Phía Bắc, sau tường thành
+
+Chỉ thấy mái vòm và phần trên công trình
+
+Kiến trúc trên vách núi
+
+Hai góc Bắc
+
+Nằm cao, tách biệt rõ bằng vách đá đứng, không có cầu thang
+
+Nhà dân nhỏ
+
+Ven biên thành phố
+
+Cửa gỗ đóng, mặt tiền tiếp cận được
+
+Tường thành
+
+Mép Tây, Bắc, Nam
+
+Liền khối, không có hành lang giả
+
+Núi lửa
+
+Ngoài tường phía Tây
+
+Đá đen, khe dung nham, không có đường lát đá
+
+Đồi cát
+
+Ngoài cổng Nam
+
+Địa hình tự nhiên, không có điểm tương tác
+
+Quầy hàng phụ
+
+Trong khu chợ
+
+Quầy mở, tới gần được nhưng không có NPC tương tác
+
+Cọ, hoa, banner
+
+Ven đường và góc sân
+
+Collision đúng theo chân vật
+
+Mình chỉ đề xuất khoảng 4–6 mái nhà hậu cảnh, tối đa 2 nhà dân cửa đóng có thể tiếp cận mặt tiền. Không cần xây cả khu phố dân cư không có chức năng.
+
+Điểm quan trọng là không được vẽ sân trống, đường lát đá hay cầu thang bên cạnh những công trình hậu cảnh bị chặn.
+
+10. Sơ đồ ASCII mặt bằng 72 × 24
+
+Mỗi ký tự đại diện cho 1 ô theo chiều ngang và 2 ô theo chiều dọc. Bắc ở trên, Nam ở dưới.
+
+Văn bản thuần túy
+########################################################################
+########################################################################
+##################################################ddddddddddddddddddd###
+###aaaaaaaaaaaaaaaaaaaa....rrrrrrrrrrrrrrrrrrr....ddddddddddddEdddddd###
+###aaaaaaaaaaaaaaaaaaaa....rrrrrrrrrrrrrrrrrrr....ddddddddddddddddddd###
+###aaaaaaaaaaaaaaaaaaaa....rrrrrrrrrArrrrrrrrr....dddddddddRddddddddd###
+###aaaaaaaaaKaaaaaaaaaa....rrrrrrrrrrrrrrrrrrr....ddddddddddddddddddd###
+###aaaaaaaaaaaaaaaaaaaa....rrrrrr......rrrrrrr...#######^^^^^^##########
+###..............................................#######^^^^^^##########
+WWW..................................................................###
+WWW..................................................................###
+WWW..................................................................###
+###mmmmmmmmmmmmmmmmmmmm....pppppp......ppppppp....ggggggggggggggggggg###
+###mmmmmmmmmmmmmmmmmmmm....pppppp......ppppppp....gg~~~~~====~~~~~ggg###
+###mmmmmmmmmmmmmmmmmmmm....pppppp......ppppppp....gg~~~~~====~~~~~ggg###
+###mmmmmmmmmZmmmmmmmmmm....pppppp......ppppppp....gg~~~oooooooo~~~ggg###
+###mmmmmmmmmmmmmmmmmmmm...........................gg~~~~~====~~~~~ggg###
+###mmmmmmmmmmmmmmmmmmmm...........................gg~~~~~====~~~~~ggg###
+###mmmmmmmmmmmmmmmmmmmm......T......H.............ggggggggggggggggggg###
+###..................................................................###
+###..................................................................###
+###..............................SSSSSS..............................###
+########################################################################
+########################################################################
+
+Ký hiệu
+
+Ý nghĩa
+
+Ký hiệu
+
+Ý nghĩa
+
+#
+
+Biên chặn, vách, tường
+
+.
+
+Đường và sân trống
+
+a
+
+Golden Forge
+
+r
+
+Royal Sun Court
+
+d
+
+Bến khí cầu
+
+p
+
+Sun Plaza
+
+m
+
+Sunleaf Bazaar
+
+g
+
+Oasis Garden
+
+~
+
+Hồ nước
+
+=
+
+Cầu
+
+o
+
+Đảo và nhà vòm
+
+^
+
+Cầu thang
+
+W
+
+Cổng Tây
+
+E
+
+Portal Đông Bắc
+
+S
+
+Cổng Nam
+
+H
+
+Hồi sinh
+
+K
+
+Karim
+
+A
+
+Elder Amun
+
+Z
+
+Zahra
+
+R
+
+Captain Riya
+
+T
+
+Gate Guard Tariq
+
+Sơ đồ thể hiện phân khu, chưa phải collision mask cuối cùng. Ví dụ khu a vẫn sẽ chứa footprint của lò rèn, khu m chứa các quầy hàng, khu r chứa chân cột. Hai hàng ASCII cuối được dành cho biên trang trí, tương ứng bốn hàng tile, nhiều hơn yêu cầu HUD một hàng để tạo vùng đệm.
+
+11. Quy định collision và che khuất kiến trúc
+
+Vật thể
+
+Collision
+
+Y-sort / Occlusion
+
+Cột đá
+
+Chỉ chân cột
+
+Thân cột che hero phía sau
+
+Cây cọ
+
+Chỉ gốc cây
+
+Thân và tán che hero phía sau
+
+Mái lều chợ
+
+Chân cột, quầy hàng
+
+Mái che hero khi đứng bên dưới
+
+Mái sảnh hoàng gia
+
+Chân cột, tường sau
+
+Mái che hero khi đứng bên dưới
+
+Nhà vòm
+
+Chân bốn cột
+
+Hero đi được giữa các cột
+
+Banner
+
+Chân trụ
+
+Phần cao che hero
+
+Lan can cầu
+
+Mép ngoài mặt cầu
+
+Lan can trước che hero
+
+Hồ nước
+
+Toàn bộ mặt nước
+
+Không áp dụng
+
+Vách núi
+
+Toàn bộ khối đá
+
+Không áp dụng
+
+Cổng thành
+
+Chân trụ và khối tường
+
+Portal tại chân vòm
+
+Đạo cụ
+
+Footprint thực tế
+
+Y-sort theo chân
+
+Riêng mái sảnh hoàng gia, mái lều và mái nhà vòm nên giảm alpha xuống khoảng 0,35–0,5 khi nhân vật của người chơi đứng bên dưới. Người chơi khác không kích hoạt hiệu ứng này.
+
+Không giảm alpha toàn bộ công trình. Chỉ giảm phần mái hoặc vật thể đang che nhân vật.
+
+12. Kiểm tra 12 nguyên tắc đã thống nhất
+
+Gameplay trước, art sau: đã xác định vùng chức năng và mạng đường.
+
+Không có tường vô hình trên mặt đường.
+
+Cầu thang duy nhất dẫn tới bến khí cầu thật.
+
+Hai cây cầu đều dẫn tới nhà vòm có thể khám phá.
+
+Các công trình gameplay đều tiếp cận được mặt tiền.
+
+Chỉ ba portal có hiệu ứng nhận diện dịch chuyển.
+
+Cả năm NPC sử dụng không gian dịch vụ ngoài trời.
+
+Kiến trúc hậu cảnh tách khỏi không gian gameplay.
+
+Collision và y-sort dựa trên footprint.
+
+Mạng đường chính có vòng kết nối.
+
+Quảng trường và đường chính đủ rộng cho multiplayer.
+
+Mọi khu vực đều có chức năng hoặc giá trị khám phá.
+
+Cả 12 nguyên tắc đã được đưa vào phương án mặt bằng. Tuy nhiên, đây mới là thiết kế, chưa thể xác nhận đã đạt trong engine cho tới khi có tranh và kiểm tra collision bằng flood fill.
+
+13. So sánh mục tiêu V1 và V2
+
+Tiêu chí
+
+V1
+
+V2
+
+Tỷ lệ đi lại được
+
+~30%
+
+Mục tiêu 55–60%
+
+Số cao độ gameplay
+
+Nhiều
+
+2
+
+Số khu chức năng
+
+Phân tán
+
+8
+
+Cổng kết nối
+
+3
+
+3
+
+NPC
+
+5
+
+5
+
+Nội thất riêng
+
+0
+
+0
+
+Cầu thang trang trí
+
+Có
+
+0
+
+Đường giả
+
+Có
+
+0
+
+Cầu qua hồ
+
+Nhiều
+
+2
+
+Khả năng chạy vòng
+
+Hạn chế
+
+Có
+
+Cảm giác khám phá
+
+4,5/10
+
+Mục tiêu 9/10
+
+14. Chốt định hướng mỹ thuật cho bước vẽ
+
+Mình muốn Solara Oasis V2 giữ nguyên vẻ đẹp hoàng gia của V1, nhưng thay đổi tỷ trọng hình ảnh:
+
+Phân bổ diện tích mục tiêu
+
+35%
+
+22%
+
+16%
+
+8%
+
+19%
+
+Đường và quảng trường
+
+35%
+
+Sân chức năng, sàn mở, vườn đi được
+
+22%
+
+Kiến trúc và đạo cụ
+
+16%
+
+Hồ nước
+
+8%
+
+Vách núi, tường thành, hậu cảnh
+
+19%
+
+Vẫn giữ bảng màu đá sa thạch trắng kem, vàng hoàng gia, ngọc lam, cờ đỏ, nước xanh và cây cọ nhiệt đới. Góc nhìn chéo từ Nam kiểu Trickster Online, không chuyển sang isometric 45 độ.
+
+Những điều tuyệt đối không được vẽ ở bước tiếp theo:
+
+Dãy nhà nhiều tầng trên vách có đường dẫn giả.
+
+Cửa lớn phát sáng ngoài ba điểm dịch chuyển.
+
+Cầu thang kết thúc tại vùng collision chặn.
+
+Hành lang đẹp nhưng không thể bước vào.
+
+Đồ trang trí chiếm giữa đường.
+
+Công trình quan trọng nằm ở ba hàng dưới cùng.
+
+Quá nhiều nhà chỉ để lấp khoảng trống.
+
+Mình chốt phương án này làm Solara Oasis V2 – Open Royal Oasis.
+
+Thay vì cố gắng thể hiện một thành phố khổng lồ bằng nhiều kiến trúc không sử dụng được, mình muốn xây một thành phố vừa đủ lớn, có bản sắc mạnh, thực sự sống được trong thế giới game.
+
+Thà có 8 địa điểm và người chơi khám phá được cả 8, còn hơn có 25 địa điểm đẹp nhưng chỉ tới được 5.
+
+
+==================== BƯỚC 3 + 4 - CONCEPT V1 (solara-redesign-concept-v1.png) + REVIEW VÒNG 1 -> VẼ LẠI V2.1 (solara-redesign-concept-v2.png) ====================
+
+Tuyệt, chốt Solara Oasis V2 – Open Royal Oasis. BƯỚC 3: hãy VẼ concept art tổng thể của map V2: ảnh ngang 1536 x 1024 (3:2), toàn bộ 72 x 48 ô (khoảng 21 px / ô), nhìn chéo từ phía nam kiểu Trickster Online (KHÔNG isometric 45 độ), CÙNG phong cách vẽ, độ chi tiết, ánh sáng và bảng màu với ảnh 1 (map V1) - painted, sa thạch kem, vàng hoàng gia, ngọc lam, cờ đỏ, nước xanh ngọc, cọ. Vẽ đúng mặt bằng bước 2 của bạn (vị trí khu, trục đường, cầu thang bến khí cầu, hồ đông nam 2 cầu + nhà vòm đảo, 3 cổng, cổng nam nằm phía trên dải 3 hàng HUD). Không vẽ chữ, nhãn, lưới hay NPC (NPC thêm sau trong game). Tuân thủ tuyệt đối danh sách "không được vẽ" của bạn: mọi sân / đường / cầu thang / hành lang / sàn nhìn như đi được thì phải nối liền vào mạng đường; nhà trang trí chỉ ở sau tường thành hoặc trên vách hậu cảnh, không đường tới; cửa phát sáng chỉ ở 3 cổng. Hero cao khoảng 1,7 ô (~36 px trong ảnh này) để bạn canh cỡ cửa, cột, quầy hàng theo tỉ lệ người.
+ChatGPT đã nói:
+Bạn đã nói:
+BƯỚC 4: hãy tự review concept vừa vẽ thật khắt khe theo đúng 12 nguyên tắc, checklist nghiệm thu 10 mục và danh sách "không được vẽ" của chính bạn, đối chiếu với mặt bằng bước 2 (vị trí khu, đường, 3 cổng, chỗ đứng 5 NPC, sảnh hoàng gia cùng cao độ quảng trường, chỉ 1 chỗ chuyển tầng ở bến khí cầu). Soi từng khu: chỗ nào trông như đi được mà sẽ không tới được (sân, hành lang, bậc, nhà có cửa, nhà ven mép), cầu / cầu thang có nối đúng 2 đầu không, đường nào chạy ra mép ảnh vào hư không, có vật cản giữa đường không, cổng nam có nằm trên dải 3 hàng HUD không, cỡ cửa / quầy so với hero ~36 px. Chấm điểm từng mục + điểm tổng /10, liệt kê lỗi theo mức P0 / P1 / P2. Nếu có lỗi sửa được thì VẼ LẠI NGAY bản V2 đã sửa (cùng khung 1536 x 1024, cùng phong cách, giữ những gì đã tốt), không cần hỏi mình.
+ChatGPT đã nói:
+REVIEW SOLARA OASIS V2 – Open Royal Oasis
+
+Sau khi đối chiếu concept vừa vẽ với mặt bằng đã chốt ở bước 2, mình đánh giá bản này tiến bộ rõ rệt so với V1 nhưng chưa đạt yêu cầu để đưa vào production.
+
+Vấn đề lớn nhất là chính mình đã lặp lại một phần lỗi thiết kế cũ: ưu tiên sự hoành tráng của kiến trúc hơn tính chính xác của mặt bằng gameplay. Đặc biệt, sảnh hoàng gia vẫn nằm trên một tầng cao riêng, trái với thiết kế đã thống nhất.
+
+1. Chấm điểm tổng thể
+
+Phong cách mỹ thuật so với V1
+
+9.3/10
+
+Bản sắc thành phố hoàng gia Leo
+
+9.5/10
+
+Độ chính xác mặt bằng bước 2
+
+6.5/10
+
+Khả năng khám phá
+
+7.8/10
+
+Logic kiến trúc và collision
+
+7.0/10
+
+Mạng lưới đường đi
+
+7.5/10
+
+Bố trí 3 portal
+
+7.0/10
+
+Không gian cho 5 NPC
+
+7.0/10
+
+Tỷ lệ kiến trúc so với hero
+
+7.5/10
+
+Khả năng triển khai Unity 2D
+
+7.0/10
+
+Điểm tổng thể
+7.6/10
+Chưa duyệt làm tranh nền production
+
+Các điểm số dưới đây dựa trên kiểm tra hình ảnh concept, chưa phải kết quả chạy collision thực tế.
+
+2. Soi chi tiết từng khu vực
+2.1. Sun Plaza – Quảng trường trung tâm
+
+9/10 — Giữ lại.
+
+Biểu tượng mặt trời đẹp, nằm chìm trên mặt sàn.
+
+Quảng trường rộng, không có tượng hoặc vật cản giữa sân.
+
+Bốn hướng kết nối tương đối rõ.
+
+Đủ không gian cho nhiều người chơi cùng xuất hiện.
+
+Hoa, cọ và banner chủ yếu nằm ngoài luồng di chuyển.
+
+Điểm trừ nhỏ: quảng trường hơi lệch sang Đông so với tâm tọa độ đã chốt, nhưng có thể điều chỉnh khi vẽ lại.
+
+2.2. Golden Forge – Lò rèn Tây Bắc
+
+7/10 — Cần chỉnh sửa.
+
+Lò rèn có bản sắc rất tốt, nhìn vào nhận biết ngay đây là khu bán trang bị. Lò nung, ống khói, giá vũ khí và đe đều hợp lý.
+
+Tuy nhiên:
+
+Đe và các giá vũ khí vẫn nằm rải rác giữa sân.
+
+Chưa có vùng trống 7 × 7 ô rõ ràng dành cho Karim.
+
+Có những công trình vòm nhỏ phía trước lò rèn, khiến người chơi muốn đi xuyên qua.
+
+Các bồn cây và hàng cột phía Nam tạo cảm giác chia cắt sân lò rèn khỏi đường chính.
+
+Cách sửa: Đưa toàn bộ đe, giá kiếm, giá khiên và nguyên liệu về phía sau hoặc hai bên. Để một sân làm việc trống phía trước, có hai lối tiếp cận rộng.
+
+2.3. Royal Sun Court – Sảnh hoàng gia
+
+5/10 — Lỗi nghiêm trọng nhất.
+
+Concept đã không tuân thủ thiết kế mặt bằng:
+
+Xuất hiện một cầu thang lớn từ quảng trường lên sảnh.
+
+Sảnh hoàng gia nằm trên một sân cao riêng.
+
+Có lan can bao quanh sân cao.
+
+Bên trong sảnh vẫn xuất hiện một số bậc nhỏ.
+
+Hai cánh kiến trúc có nhiều ô vòm nhỏ, một số trông như cửa có thể đi vào.
+
+Trong khi đó, yêu cầu đã chốt là sảnh hoàng gia cùng cao độ với Sun Plaza.
+
+Cách sửa: Xóa toàn bộ cầu thang lớn, sân nâng cao và lan can phía trước. Kéo mặt sàn lát đá từ quảng trường vào thẳng sảnh. Giữ mái vòm mặt trời, nhưng làm mặt trước mở rộng, bốn cột đỡ mái, nền phẳng và một sân tiếp kiến đủ chỗ cho Elder Amun.
+
+2.4. Skyport Terrace – Bến khí cầu
+
+8/10 — Giữ kiến trúc, sửa luồng di chuyển.
+
+Khinh khí cầu đẹp, đúng bản sắc Leo.
+
+Cầu thang chính có kết nối tới sân bến.
+
+Sân bến tương đối rộng.
+
+Không còn cụm nhà trên vách như V1.
+
+Vấn đề:
+
+Cầu thang quá dài và quá cao so với cao độ +1,5 ô đã thiết kế.
+
+Chưa có điểm portal lên Skydrift Isles rõ ràng.
+
+Cần dành thêm khoảng trống cho Captain Riya và điểm xuất hiện khi quay về.
+
+Một số mặt sàn hẹp bên phải sân bến có nguy cơ tạo đường cụt.
+
+Cần hạ chiều cao bến và rút ngắn cầu thang xuống còn khoảng 4–5 ô chiều sâu.
+
+2.5. Lion Gate – Cổng Tây
+
+8/10 — Gần đạt.
+
+Hai tượng sư tử rất đẹp.
+
+Cổng nằm sát mép Tây.
+
+Portal phát sáng ngay chân vòm.
+
+Không còn đường núi lửa giả kéo dài phía sau cổng.
+
+Điểm chưa đạt là chân cổng nằm hơi sâu vào thành phố và hơi cao so với tọa độ Y20–22 dự kiến. Cần dịch nhẹ về đúng trục Đông–Tây, bảo đảm đường kết thúc rõ ràng tại portal.
+
+2.6. Sunleaf Bazaar – Chợ Tây Nam
+
+7/10 — Cần giảm mật độ.
+
+Chợ đẹp, có nhiều vật dụng đặc trưng và không khí sinh hoạt tốt. Nhưng số lượng mái lều vẫn nhiều hơn thiết kế.
+
+Có khoảng 5–6 cụm mái che thay vì 3 gian hàng chính.
+
+Một số bình gốm và hàng hóa lấn vào lối đi.
+
+Dãy vòm ven mép Tây tạo cảm giác có những căn nhà khác để khám phá.
+
+Chưa nhận diện được sân 7 × 7 ô dành cho Zahra.
+
+Nên giữ một gian thuốc lớn, hai gian hàng nhỏ và một sân chợ rộng. Xóa dãy mặt tiền có cửa ở sát mép Tây.
+
+2.7. Oasis Garden – Vườn nước Đông Nam
+
+7/10 — Có hai lỗi logic cần sửa.
+
+Hồ nước và nhà vòm đẹp, rất đáng giữ lại.
+
+Hai cầu hiện tại nối đảo với bờ Tây và bờ Đông, thay vì hướng Bắc–Nam như mặt bằng đã chốt. Đây không phải lỗi nghiêm trọng nếu thay đổi thiết kế có chủ đích, nhưng bản concept chưa được phép tự thay đổi vị trí này.
+
+Lỗi nghiêm trọng hơn là:
+
+Nhà vòm có một cầu thang ở mặt Nam đi xuống sát mép nước, không dẫn tới đường hoặc cầu.
+
+Đường vòng phía Đông bị cắt sát mép ảnh, chưa thể hiện rõ ranh giới ngăn người chơi chạy ra ngoài map.
+
+Cách sửa: Bỏ cầu thang cụt trước nhà vòm, nối hai cầu từ Bắc và Nam vào sàn đảo, giữ đường vòng quanh hồ rộng 3–4 ô và nằm hoàn toàn bên trong biên map.
+
+2.8. Southern Sun Gate – Cổng Nam
+
+6.5/10 — Cần sửa ngay.
+
+Bản thân cổng rất đẹp và đúng phong cách.
+
+Dải HUD gồm ba hàng tile cuối, tương ứng khoảng 64 px cuối ảnh, bắt đầu từ Y ảnh ≈ 960 px. Portal hiện nằm khoảng Y ảnh 850–865 px, nên đạt yêu cầu không nằm dưới HUD.
+
+Tuy nhiên:
+
+Đường lát đá tiếp tục kéo dài qua cổng tới tận mép dưới ảnh.
+
+Có thêm các trụ đèn dọc đoạn đường ngoài thành phố.
+
+Người chơi sẽ nghĩ rằng có thể tiếp tục đi bộ xuyên qua cổng.
+
+Chưa có sân đón khách rõ ràng cho Tariq và vùng hồi sinh.
+
+Cần giữ portal ở chân vòm, nhưng bỏ đoạn đường hoàn chỉnh dẫn ra mép ảnh. Phía ngoài chỉ nên là cát tự nhiên và địa hình không thuộc gameplay.
+
+3. Đối chiếu 12 nguyên tắc thiết kế
+
+#
+
+Nguyên tắc
+
+Điểm /10
+
+01
+
+Gameplay trước, art sau
+
+6.5
+
+02
+
+Không có tường vô hình
+
+7.0
+
+03
+
+Cầu thang phải sử dụng được
+
+6.0
+
+04
+
+Cầu kết nối xuyên suốt
+
+8.0
+
+05
+
+Nhà và mặt tiền tiếp cận được
+
+7.0
+
+06
+
+Phân biệt cửa chức năng
+
+7.5
+
+07
+
+Dịch vụ ngoài trời
+
+9.0
+
+08
+
+Trang trí đúng vị trí
+
+7.5
+
+09
+
+Collision theo chân vật
+
+8.0
+
+10
+
+Hạn chế đường cụt
+
+6.5
+
+11
+
+Không gian multiplayer
+
+8.5
+
+12
+
+Mỗi khu vực có mục đích
+
+9.5
+
+Trung bình
+
+7.6
+
+4. Kiểm tra checklist nghiệm thu 10 mục
+
+Tất cả cầu thang gameplay đi được và có đích hợp lý
+
+Chưa đạt
+
+Tất cả cầu nối xuyên suốt
+
+Đạt sơ bộ
+
+Mọi portal được nhận diện rõ
+
+Chưa đạt
+
+Tiếp cận được mọi mặt tiền gameplay
+
+Chưa đạt
+
+Không có collision vô hình trên đường
+
+Chưa test
+
+Cả 5 NPC đều có vị trí và khoảng trống phù hợp
+
+Chưa đạt
+
+Có mạng đường chạy vòng
+
+Đạt sơ bộ
+
+Có thể triển khai occlusion đúng vật lý
+
+Chưa test
+
+Ba cổng giữ đúng vị trí và chức năng
+
+Chưa đạt
+
+Hậu cảnh không gây hiểu nhầm ở camera thật
+
+Chưa test
+2/10
+Đạt sơ bộ
+5/10
+Chưa đạt
+3/10
+Chưa kiểm thử
+5. Kiểm tra tỷ lệ kiến trúc so với hero
+
+Với hero cao khoảng 36 px trong ảnh concept, các kích thước dưới đây được ước lượng trực tiếp bằng mắt.
+
+Vật thể
+
+Hiện tại
+
+Mục tiêu
+
+Đánh giá
+
+Vòm cổng Nam
+
+~3,5–4H
+
+3–4H
+
+Đạt
+
+Cổng sư tử
+
+~3–4H
+
+3–4H
+
+Đạt
+
+Cột nhà vòm
+
+~2H
+
+1,7–2,3H
+
+Đạt
+
+Mái lều chợ
+
+~2–3H
+
+1,8–2,5H
+
+Hơi lớn
+
+Quầy bán hàng
+
+~0,7–1H
+
+0,45–0,65H
+
+Hơi cao
+
+Bình gốm lớn
+
+~0,8H
+
+0,4–0,7H
+
+Hơi lớn
+
+Trụ banner
+
+~2–2,7H
+
+1,8–2,5H
+
+Gần đạt
+
+Cầu thang bến khí cầu
+
+Quá dài
+
+4–5 ô chiều sâu
+
+Chưa đạt
+
+H = chiều cao hero.
+
+Tỷ lệ tổng thể không sai nghiêm trọng. Kiến trúc hoàng gia có thể lớn hơn bình thường để tạo sự hùng vĩ, nhưng các vật dụng sinh hoạt như quầy, đe và bình gốm cần gần với tỷ lệ con người hơn.
+
+6. Danh sách lỗi cần sửa theo mức ưu tiên
+P0
+
+Bắt buộc sửa trước khi duyệt
+
+Xóa cầu thang và cao độ riêng của Royal Sun Court.
+
+Xóa cầu thang cụt từ nhà vòm xuống hồ nước.
+
+Xóa đường giả xuyên cổng Nam kéo dài tới mép ảnh.
+
+Khép kín đường phía Đông bằng ranh giới tự nhiên rõ ràng.
+
+Bổ sung điểm portal lên khí cầu, không nằm trên thân tàu.
+
+P1
+
+Quan trọng đối với gameplay
+
+Dọn sân trống cho cả 5 NPC.
+
+Giảm số gian hàng chợ xuống 3.
+
+Di chuyển đe và giá vũ khí khỏi giữa sân lò rèn.
+
+Xóa các vòm cửa trang trí gây hiểu nhầm.
+
+Rút ngắn cầu thang bến khí cầu.
+
+Điều chỉnh hai cầu của hồ theo mặt bằng Bắc–Nam.
+
+Tạo sân hồi sinh phía trong cổng Nam.
+
+P2
+
+Hoàn thiện mỹ thuật và tỷ lệ
+
+Giảm chiều cao quầy bán hàng khoảng 15–25%.
+
+Giảm mật độ cột banner khoảng 20%.
+
+Dịch tâm quảng trường nhẹ về Tây.
+
+Hạn chế bồn hoa lấn vào các lối đi phụ.
+
+Giữ nguyên màu sắc, chất liệu và ánh sáng của concept hiện tại.
+
+7. Quyết định vẽ lại V2.1
+
+Mình không duyệt bản V2 hiện tại. Cần vẽ lại bản V2.1 – Open Royal Oasis (Gameplay Correction) ngay.
+
+Những phần đạt như biểu tượng mặt trời, cổng sư tử, mái cung điện, thiết kế khinh khí cầu, hồ nước và phong cách sa thạch vàng ngọc lam sẽ được giữ lại. Thay đổi tập trung vào mặt bằng, khả năng tiếp cận và sự trung thực giữa hình ảnh với collision, thay vì thay đổi bản sắc mỹ thuật.
+
+Mục tiêu quan trọng nhất của bản sửa: chỉ duy nhất bến khí cầu có cầu thang chuyển tầng; toàn bộ phần còn lại của thành phố nằm trên một mặt bằng gameplay liên thông.
+
+
+==================== REVIEW VÒNG 2 -> VẼ LẠI V2.2 (solara-redesign-concept-v3.png) ====================
+
+Vòng review 2: hãy review bản V2.1 vừa vẽ theo đúng cách vòng trước (12 nguyên tắc, checklist 10 mục, danh sách P0 / P1 / P2 vòng trước đã sửa được chưa). Mình thấy thêm vài chỗ để bạn kiểm (bạn tự quyết có đúng không): cửa sảnh hoàng gia vẫn phát sáng vàng (trái quy tắc chỉ 3 cổng phát sáng); đường lát + 2 trụ đèn vẫn chạy qua cổng nam ra tới mép dưới ảnh; dãy nhà có cửa ở mép tây khu chợ (cạnh vách dung nham) vẫn còn; chợ vẫn khoảng 5 cụm lều; cầu thang giữa nhà vòm đảo xuống cầu phía nam - đầu kia của cầu nam nối vào đâu; khoảng trống quanh Karim / Zahra. Chấm điểm từng mục + tổng /10, liệt kê lỗi P0 / P1 / P2. Nếu còn lỗi sửa được thì VẼ LẠI NGAY bản V2.2 (cùng khung 1536 x 1024, cùng phong cách, giữ bố cục và những gì đã tốt của V2.1, chỉ sửa lỗi), không cần hỏi mình.
+ChatGPT đã nói:
+REVIEW VÒNG 2 — Solara Oasis V2.1
+
+Điểm tổng thể: 8,0/10 — tăng từ 7,6/10 của V2, nhưng vẫn chưa duyệt production.
+
+Mình đồng ý với phần lớn những lỗi bạn phát hiện. V2.1 đã giải quyết được lỗi lớn nhất là cao độ của sảnh hoàng gia, nhưng vẫn chưa tuân thủ triệt để các quy tắc thiết kế gameplay. Một số lỗi đã yêu cầu sửa ở vòng trước vẫn xuất hiện trở lại.
+
+Lần này cần sửa có chọn lọc, không thay đổi toàn bộ bố cục nữa.
+
+1. Review từng khu vực
+1.1. Sun Plaza – Quảng trường trung tâm
+9,2/10
+Vòng trước: 9,0/10
+
+Quảng trường rộng, biểu tượng mặt trời đẹp, không có vật cản ở giữa.
+
+Bốn hướng kết nối rõ ràng hơn.
+
+Cây cọ, bồn hoa và banner được đưa ra ven đường.
+
+Trục Bắc – Nam thông thoáng hơn nhiều sau khi bỏ cầu thang cung điện.
+
+Kết luận: Giữ nguyên. Đây là khu vực đạt yêu cầu nhất của V2.1.
+
+1.2. Royal Sun Court – Sảnh hoàng gia
+8,0/10
+Vòng trước: 5,0/10
+Đã bỏ cầu thang lớn, sân nâng cao và lan can. Sảnh cùng cao độ với quảng trường như yêu cầu.
+Chính giữa sảnh vẫn có vùng ánh sáng vàng mạnh giống hệt portal. Đây là lỗi bạn nhận xét hoàn toàn chính xác.
+Các bồn cây và đạo cụ bên trong sảnh làm giảm diện tích dành cho Elder Amun.
+
+Sửa V2.2: Thay vùng phát sáng bằng phù điêu mặt trời bằng đá vàng không phát quang trên tường phía sau. Giữ mặt tiền mở, sàn phẳng và dọn khoảng trống bên dưới mái.
+
+1.3. Golden Forge – Lò rèn Tây Bắc
+8,0/10
+Vòng trước: 7,0/10
+
+Đã giảm đáng kể vật cản giữa sân, nhưng chưa đạt hoàn toàn:
+
+Đe vẫn đặt khá gần mặt trước lò rèn.
+
+Sân phía trước có thể sử dụng, nhưng bồn hoa phía Đông Nam làm thu hẹp không gian.
+
+Vị trí dự kiến của Karim chưa có vùng trống 7 × 7 ô rõ ràng.
+
+Ở tỷ lệ 21,33 px/ô, vùng 7 × 7 tương đương khoảng 149 × 149 px trên concept.
+
+Sửa V2.2: Đưa đe vào sát lò nung, dồn toàn bộ giá kiếm và thùng nguyên liệu về hai bên, dành sân lát đá trống phía trước cho Karim.
+
+Lửa trong lò nung được phép giữ vì người chơi nhận biết rõ đó là lửa rèn, không phải portal.
+
+1.4. Skyport Terrace – Bến khí cầu
+8,0/10
+Vòng trước: 8,0/10
+
+Cầu thang đã ngắn hơn và nối đúng hai đầu.
+
+Sân bến đủ rộng về tổng thể.
+
+Không có nhà cửa không thể tiếp cận trên vách.
+
+Kiến trúc khí cầu rất đẹp.
+
+Tuy nhiên, vẫn thiếu portal nhận diện rõ ràng tại sân bến. Các thùng hàng bên phải cũng chiếm một phần không gian dành cho Captain Riya.
+
+Sửa V2.2: Thêm vòng dịch chuyển vàng nhỏ trên mặt sân trước khí cầu, dồn hàng hóa sát lan can và dành vùng đứng trống cho Riya.
+
+1.5. Lion Gate – Cổng Tây
+9,0/10
+Vòng trước: 8,0/10
+
+Cổng nằm đúng phía Tây.
+
+Portal nằm ngay chân vòm.
+
+Không còn đường giả chạy lên vùng núi lửa phía sau.
+
+Đường tiếp cận rộng và thông thoáng.
+
+Hai tượng sư tử tạo điểm nhận diện rất tốt.
+
+Kết luận: Giữ nguyên kiến trúc và bố cục hiện tại.
+
+1.6. Sunleaf Bazaar – Chợ Tây Nam
+6,5/10
+Vòng trước: 7,0/10
+
+Đây là khu vực sửa chưa đạt nhất.
+
+Bạn nhận xét đúng cả hai vấn đề:
+
+Vẫn có khoảng 5 cụm mái lều chính, chưa tính các mái phụ.
+
+Mép Tây vẫn xuất hiện dãy kiến trúc có các ô cửa vòm, nằm ngay cạnh vách dung nham.
+
+Các ô cửa này trông như mặt tiền nhà có thể bước vào, trong khi dự kiến collision sẽ chặn toàn bộ công trình.
+
+Ngoài ra, vị trí Zahra tại khoảng (12,30) có nguy cơ trùng với gian hàng hoặc đạo cụ. Không có sân trống 7 × 7 ô rõ ràng ở vị trí đã chốt.
+
+Sửa V2.2: Chỉ giữ đúng 3 gian hàng:
+
+Một gian thuốc lớn.
+
+Một gian vải vóc nhỏ.
+
+Một gian trái cây nhỏ.
+
+Ba gian nằm ven khu chợ, hướng mặt quầy vào sân chung. Xóa toàn bộ dãy cửa vòm phía Tây, thay bằng tường thành kín, vách đá và cây cọ.
+
+1.7. Oasis Garden – Vườn nước Đông Nam
+6,5/10
+Vòng trước: 7,0/10
+
+Khu vực này xuất hiện một lỗi kết nối kiến trúc mới.
+
+Sơ đồ giản lược lỗi kết nối của V2.1, không phải mặt bằng chính xác theo pixel.
+
+Quan sát kỹ:
+
+Cầu phía Tây nối từ bờ Tây đến đảo, tương đối hợp lý.
+
+Cầu phía Nam thực chất chạy ngang từ bờ Tây sang đường ven hồ phía Đông.
+
+Cầu thang của nhà vòm đổ xuống gần giữa cây cầu ngang này.
+
+Điểm giao nhau tạo thành một kết nối chữ T khó đọc về cao độ, lan can và mặt sàn.
+
+Như vậy, cầu Nam có đầu nối ra bờ, nhưng không phải là cây cầu độc lập nối trực tiếp đảo với bờ Nam như thiết kế bước 2.
+
+Đường vòng ven hồ phía Đông vẫn chạm mép ảnh.
+
+Sửa V2.2: Bố trí hai cầu độc lập theo trục Bắc – Nam. Mỗi cầu có một đầu trên đảo và một đầu trên bờ. Bỏ cầu thang riêng của nhà vòm, sử dụng sàn đảo cùng cao độ gameplay với đường ven hồ.
+
+1.8. Southern Sun Gate – Cổng Nam
+7,0/10
+Vòng trước: 6,5/10
+
+Tường thành phía Nam đã rõ ràng hơn, nhưng lỗi quan trọng vẫn chưa được sửa:
+
+Đường lát đá chạy xuyên qua vòm đến tận mép dưới.
+
+Hai trụ đèn bên ngoài cổng củng cố cảm giác đây là một đường đi chính thức.
+
+Người chơi sẽ kỳ vọng có thể điều khiển hero đi tiếp xuống dưới.
+
+Về HUD: portal nằm khoảng Y830–860 px, trong khi vùng HUD bắt đầu từ Y960 px. Vị trí portal đạt yêu cầu, lỗi là phần đường giả phía sau.
+
+Sửa V2.2: Xóa hoàn toàn đoạn đường và hai trụ đèn bên ngoài cổng. Thay bằng cát, đá và bụi cây sa mạc tự nhiên. Bên trong cổng cần giữ sân rộng cho Tariq và điểm hồi sinh.
+
+2. Chấm lại 12 nguyên tắc thiết kế
+
+#
+
+Nguyên tắc
+
+V2
+
+V2.1
+
+01
+
+Gameplay trước, art sau
+
+6,5
+
+7,5
+
+02
+
+Không có tường vô hình
+
+7,0
+
+7,0
+
+03
+
+Cầu thang có chức năng
+
+6,0
+
+8,0
+
+04
+
+Cầu kết nối xuyên suốt
+
+8,0
+
+7,0
+
+05
+
+Mặt tiền công trình tiếp cận được
+
+7,0
+
+7,5
+
+06
+
+Phân biệt cửa chức năng
+
+7,5
+
+6,5
+
+07
+
+Dịch vụ ngoài trời
+
+9,0
+
+9,0
+
+08
+
+Trang trí đúng vị trí
+
+7,5
+
+8,0
+
+09
+
+Collision theo chân vật
+
+8,0
+
+8,0
+
+10
+
+Hạn chế đường cụt
+
+6,5
+
+7,5
+
+11
+
+Không gian multiplayer
+
+8,5
+
+9,0
+
+12
+
+Mỗi khu vực có mục đích
+
+9,5
+
+9,5
+
+Trung bình
+
+7,6
+
+7,9
+
+V2.1 cải thiện rõ ở cao độ và độ thông thoáng, nhưng giảm điểm ở thiết kế cầu và phân biệt portal.
+
+3. Checklist nghiệm thu 10 mục
+
+Cầu thang đi được và có đích hợp lý
+
+Chưa đạt
+
+Hai cây cầu kết nối chính xác
+
+Chưa đạt
+
+Chỉ ba portal có hiệu ứng nhận diện dịch chuyển
+
+Chưa đạt
+
+Mọi mặt tiền gameplay tiếp cận được
+
+Chưa đạt
+
+Không có collision vô hình giữa đường
+
+Chưa test
+
+Cả 5 NPC có khoảng trống phù hợp
+
+Chưa đạt
+
+Có mạng đường chạy vòng
+
+Đạt sơ bộ
+
+Occlusion kiến trúc đúng vật lý
+
+Chưa test
+
+Ba cổng giữ vị trí và chức năng
+
+Chưa đạt
+
+Hậu cảnh rõ ràng ở camera thật
+
+Chưa test
+1/10
+Đạt sơ bộ
+6/10
+Chưa đạt
+3/10
+Chưa kiểm thử
+
+Checklist này áp dụng nghiêm ngặt theo mặt bằng đã chốt. Điểm mỹ thuật có thể tăng dù số mục nghiệm thu chưa tăng.
+
+4. Đối chiếu lỗi P0/P1/P2 từ vòng trước
+
+Mức
+
+Yêu cầu sửa vòng trước
+
+Kết quả V2.1
+
+P0
+
+Bỏ cao độ sảnh hoàng gia
+
+Đã sửa
+
+P0
+
+Bỏ cầu thang cụt nhà vòm
+
+Chưa đạt
+
+P0
+
+Xóa đường giả ngoài cổng Nam
+
+Chưa sửa
+
+P0
+
+Khép kín biên đường Đông
+
+Chưa sửa
+
+P0
+
+Thêm portal bến khí cầu
+
+Chưa sửa
+
+P1
+
+Dọn sân trống cho 5 NPC
+
+Một phần
+
+P1
+
+Giảm chợ xuống 3 gian
+
+Chưa sửa
+
+P1
+
+Dời đạo cụ lò rèn
+
+Một phần
+
+P1
+
+Xóa cửa vòm trang trí giả
+
+Một phần
+
+P1
+
+Rút ngắn cầu thang khí cầu
+
+Đã sửa tương đối
+
+P1
+
+Hai cầu hồ theo hướng Bắc–Nam
+
+Chưa sửa
+
+P1
+
+Sân hồi sinh phía Nam
+
+Một phần
+
+P2
+
+Giảm kích thước quầy hàng
+
+Một phần
+
+P2
+
+Giảm mật độ banner
+
+Một phần
+
+P2
+
+Dịch tâm quảng trường về Tây
+
+Rất ít
+
+P2
+
+Bồn hoa không lấn đường
+
+Cải thiện tốt
+
+P2
+
+Giữ phong cách mỹ thuật
+
+Đã đạt
+
+5. Kiểm tra khoảng trống NPC
+
+NPC
+
+Điểm /10
+
+Nhận xét
+
+Karim
+
+7,0
+
+Có sân nhưng cần dời đe và đạo cụ
+
+Zahra
+
+5,5
+
+Chợ quá nhiều lều, chưa có vị trí đứng rõ
+
+Elder Amun
+
+8,0
+
+Sảnh đã phẳng, cần bỏ hiệu ứng sáng và dọn đạo cụ
+
+Captain Riya
+
+8,0
+
+Sân bến khá rộng, cần phân biệt vùng portal
+
+Tariq
+
+8,0
+
+Có không gian phía trong cổng, cần dành vùng đứng riêng
+
+Trung bình
+
+7,3
+
+Chưa xác nhận đủ vùng trống 7 × 7 ô
+
+Tỷ lệ quầy hàng hiện vẫn hơi lớn so với hero cao 36 px. Nên đưa chiều cao mặt quầy về khoảng 18–24 px, không tính mái che. Các cổng và công trình hoàng gia không cần thu nhỏ.
+
+6. Danh sách lỗi cần sửa cho V2.2
+P0
+
+Bắt buộc sửa – 5 lỗi
+
+Bỏ ánh sáng giống portal trong sảnh hoàng gia.
+
+Xóa đường lát đá và hai trụ đèn ngoài cổng Nam.
+
+Làm lại hai cầu hồ, bỏ kết nối chữ T với cầu thang.
+
+Khép kín đường ven hồ phía Đông, không chạy ra mép ảnh.
+
+Thêm portal thực sự tại bến khí cầu.
+
+P1
+
+Quan trọng – 5 lỗi
+
+Xóa dãy cửa vòm sát vách dung nham phía Tây khu chợ.
+
+Giảm chợ xuống đúng 3 gian hàng.
+
+Dọn sân 7 × 7 ô cho Zahra.
+
+Dọn sân 7 × 7 ô cho Karim.
+
+Giữ khoảng trống cho Elder Amun, Riya, Tariq và vùng hồi sinh.
+
+P2
+
+Hoàn thiện – 3 lỗi
+
+Giảm kích thước mặt quầy hàng.
+
+Giảm thêm mật độ đạo cụ và banner không cần thiết.
+
+Giữ đúng tỷ lệ và màu sắc của V2.1.
+
+7. Vẽ lại V2.2 – Final Layout Correction
+
+Lần sửa này mình giữ nguyên Sun Plaza, cổng sư tử, mặt bằng phẳng của sảnh hoàng gia, thiết kế khí cầu, tường thành, bảng màu và phong cách painted hiện tại.
+
+Không được tái thiết kế những khu đã tốt. Chỉ sửa các lỗi đã liệt kê, đặc biệt là 5 lỗi P0. Bản V2.2 vẫn cần được kiểm tra collision thực tế trước khi duyệt làm nền production.
+
+
+==================== REVIEW CUỐI V2.2 + ƯỚC LƯỢNG DỰNG GAME ====================
+
+Review cuối bản V2.2 vừa vẽ (CHỈ chấm, KHÔNG vẽ lại nữa - phần còn lại sẽ sửa ở bước vẽ lại từng cửa sổ chi tiết khi dựng vào game): đối chiếu 5 P0 + 5 P1 + 3 P2 của vòng 2, cái nào đã đạt / chưa. Mình thấy có thể còn: ngoài cổng nam vẫn có mảng lát + vòng mặt trời + 2 trụ đèn; hồ đông nam vẫn là cầu thang nhà vòm đổ xuống giữa một cầu ngang (chữ T) chứ chưa thành 2 cầu Bắc-Nam độc lập; đường ven hồ phía đông vẫn chạm mép ảnh. Hãy chấm điểm tổng /10 + từng khu, kết luận có duyệt V2.2 làm concept chốt bố cục không, và ghi danh sách NGẮN những sửa bắt buộc phải làm khi vẽ lại cửa sổ chi tiết. Cuối cùng ước lượng theo kinh nghiệm của bạn: khi dựng vào game cần những bước gì (vẽ lại bức tổng thể + mấy cửa sổ chi tiết, collision, mảnh che, test).
+ChatGPT đã nói:
+REVIEW CUỐI — Solara Oasis V2.2
+Điểm tổng thể
+8,5/10
+Duyệt concept có điều kiện
+
+V1 – Original
+
+6.9/10
+
+V2 – Open Royal Oasis
+
+7.6/10
+
+V2.1 – Gameplay Correction
+
+8.0/10
+
+V2.2 – Final Concept
+
+8.5/10
+
+V2.2 đã giải quyết được phần lớn vấn đề về mật độ kiến trúc và không gian sinh hoạt. Cả ba lỗi bạn vừa phát hiện đều chính xác. Tuy nhiên, chúng mang tính cục bộ và có thể sửa khi vẽ từng cửa sổ chi tiết, không cần thay đổi bố cục tổng thể nữa.
+
+1. Đối chiếu 13 yêu cầu sửa của vòng 2
+P0 – Lỗi bắt buộc sửa
+
+Yêu cầu
+
+Kết quả
+
+Nhận xét
+
+Bỏ portal giả trong sảnh hoàng gia
+
+Đạt
+
+Không còn luồng sáng vàng dưới sàn. Biểu tượng mặt trời phía trên là trang trí.
+
+Xóa đường và hai trụ đèn ngoài cổng Nam
+
+Chưa đạt
+
+Vẫn còn sân lát đá, vòng mặt trời và hai trụ đèn. Chỉ mới bỏ đoạn đường kéo dài đến mép dưới.
+
+Hai cầu độc lập, bỏ kết nối chữ T
+
+Chưa đạt
+
+Gần như giữ nguyên lỗi V2.1.
+
+Khép kín đường ven hồ phía Đông
+
+Chưa đạt
+
+Đường vẫn chạm mép ảnh.
+
+Thêm portal bến khí cầu
+
+Một phần
+
+Đã có vòng mặt trời trên sân bến, nhưng chưa có hiệu ứng portal rõ ràng. Có thể thêm bằng engine.
+
+P1 – Lỗi ảnh hưởng gameplay
+
+Yêu cầu
+
+Kết quả
+
+Nhận xét
+
+Xóa dãy cửa vòm phía Tây chợ
+
+Đạt
+
+Không còn dãy nhà giả sát vách dung nham.
+
+Giảm chợ xuống 3 gian hàng
+
+Đạt
+
+Đúng 3 gian, bố cục thoáng hơn rõ rệt.
+
+Dọn sân cho Zahra
+
+Đạt sơ bộ
+
+Sân giữa ba gian đủ rộng, cần kiểm tra chính xác tọa độ NPC.
+
+Dọn sân cho Karim
+
+Đạt sơ bộ
+
+Đe và giá vũ khí đã được đưa sát lò rèn.
+
+Khoảng trống Amun, Riya, Tariq và hồi sinh
+
+Một phần
+
+Đủ không gian tổng thể, nhưng sảnh Amun còn nhiều cột và đạo cụ; sân hồi sinh phải nằm trong cổng Nam.
+
+P2 – Hoàn thiện mỹ thuật
+
+Yêu cầu
+
+Kết quả
+
+Nhận xét
+
+Giảm kích thước quầy hàng
+
+Một phần
+
+Một số mặt quầy vẫn hơi cao so với hero 36 px.
+
+Giảm mật độ đạo cụ và banner
+
+Đạt
+
+Không còn gây cản trở đáng kể.
+
+Giữ tỷ lệ, màu sắc và phong cách
+
+Đạt
+
+Rất tốt, không mất bản sắc Solara Oasis.
+
+7/13
+Đạt hoặc đạt sơ bộ
+3/13
+Đạt một phần
+3/13
+Chưa đạt
+2. Chấm điểm từng khu vực
+
+Khu vực
+
+V2
+
+V2.1
+
+V2.2
+
+Sun Plaza
+
+9,0
+
+9,2
+
+9,3
+
+Golden Forge
+
+7,0
+
+8,0
+
+9,0
+
+Royal Sun Court
+
+5,0
+
+8,0
+
+9,0
+
+Skyport Terrace
+
+8,0
+
+8,0
+
+8,5
+
+Lion Gate
+
+8,0
+
+9,0
+
+9,2
+
+Sunleaf Bazaar
+
+7,0
+
+6,5
+
+9,2
+
+Oasis Garden
+
+7,0
+
+6,5
+
+6,5
+
+Southern Sun Gate
+
+6,5
+
+7,0
+
+7,3
+
+Khu cải thiện tốt nhất: Sunleaf Bazaar. Ba gian hàng vừa đủ tạo cảm giác thị trấn sinh hoạt, có khoảng trống khám phá và không còn kiến trúc giả gây khó chịu.
+
+Khu yếu nhất: Oasis Garden. Đẹp về mỹ thuật nhưng logic cầu, cao độ và ranh giới di chuyển vẫn chưa đạt.
+
+Sảnh hoàng gia cùng cao độ với quảng trường đã đạt về bố cục. Bến khí cầu là khu chuyển tầng chính duy nhất, ngoại trừ lỗi bậc thang nhà vòm cần loại bỏ.
+
+3. Danh sách sửa bắt buộc khi vẽ cửa sổ chi tiết
+
+Mức
+
+Cửa sổ
+
+Yêu cầu sửa
+
+P0
+
+Tây Nam / Đông Nam
+
+Xóa toàn bộ sân lát đá, vòng mặt trời và hai trụ đèn ngoài cổng Nam. Thay bằng cát tự nhiên.
+
+P0
+
+Đông Nam
+
+Vẽ lại hai cầu Bắc–Nam độc lập, nối trực tiếp bờ với đảo. Không cầu chữ T, không cầu thang nhà vòm.
+
+P0
+
+Đông Nam
+
+Lùi đường ven hồ khỏi mép Đông, thêm vách đá hoặc tường thành làm biên rõ ràng.
+
+P1
+
+Đông Bắc
+
+Giữ vòng portal khí cầu, bổ sung hiệu ứng dịch chuyển bằng engine.
+
+P1
+
+Tất cả
+
+Đảm bảo vùng trống 7 × 7 ô cho 5 NPC; điểm hồi sinh nằm phía trong cổng Nam.
+
+P2
+
+Tây Nam / Tây Bắc
+
+Chuẩn hóa kích thước quầy, bình gốm, đe theo tỷ lệ hero.
+
+Ngoài các điểm trên, không tự ý thêm nhà, cửa, cầu thang hoặc gian hàng mới khi vẽ chi tiết.
+
+4. Quy trình dựng V2.2 vào game
+
+Mình đề xuất sử dụng quy trình chia bốn cửa sổ đã áp dụng cho các map 72 × 48 ô trước đây.
+
+Phân chia bốn cửa sổ chi tiết theo lưới 36 × 24 ô mỗi cửa sổ.
+Các bước thực hiện
+
+Bước
+
+Công việc
+
+Thời gian ước tính
+
+1
+
+Khóa concept V2.2, đánh dấu tọa độ portal, NPC, đường và vùng chặn dự kiến
+
+20–30 phút
+
+2
+
+Vẽ lại 4 cửa sổ chi tiết, sửa các lỗi đã chốt
+
+3–5 giờ
+
+3
+
+Ghép 4 cửa sổ, cân màu, sửa đường nối và kiểm tra tỷ lệ
+
+30–60 phút
+
+4
+
+Dựng collision 72 × 48 ô
+
+45–90 phút
+
+5
+
+Tách mảnh che cột, mái, cọ, banner, lan can
+
+1,5–3 giờ
+
+6
+
+Đặt 5 NPC, 3 portal, spawn, hồi sinh, minimap
+
+30–60 phút
+
+7
+
+Thêm hiệu ứng nước, lò rèn, portal và khí cầu
+
+30–60 phút
+
+8
+
+Test flood fill, di chuyển, occlusion, camera, multiplayer
+
+1–2 giờ
+
+Tổng công sức dự kiến
+8–15 giờ
+
+Khoảng 1–2 ngày làm việc thực tế nếu các công cụ dựng map hiện tại có thể tái sử dụng và không phải vẽ lại nhiều lần.
+
+Đây là ước lượng công sức, chưa bao gồm thời gian phát sinh nếu các cửa sổ chi tiết không khớp nhau.
+
+Số lượng asset dự kiến
+
+Asset
+
+Số lượng
+
+Concept tổng thể
+
+1 – dùng V2.2 hiện tại
+
+Concept tổng thể vẽ lại
+
+0
+
+Cửa sổ chi tiết
+
+4
+
+Tranh nền production hoàn chỉnh
+
+1
+
+Collision mask
+
+1
+
+Mảnh che khuất
+
+Khoảng 40–65
+
+Portal
+
+3
+
+NPC
+
+5
+
+Nội thất
+
+0
+
+Quái vật
+
+0
+
+Nếu độ phân giải production là 4608 × 3072 px, mỗi cửa sổ tương ứng 2304 × 1536 px. Nếu tranh chi tiết được vẽ ở 1536 × 1024 px thì cần upscale 1,5 lần khi ghép.
+
+Khi ghép cần đặc biệt chú ý ba kiến trúc nằm trên đường chia cửa sổ: quảng trường, sảnh hoàng gia và cổng Nam. Không được để lệch họa tiết nền hoặc biến dạng kiến trúc tại đường nối.
+
+5. Kết luận cuối cùng
+
+DUYỆT V2.2 làm concept chốt bố cục. Chưa duyệt làm background production trực tiếp.
+
+Mỹ thuật: 9,4/10
+
+Bố cục gameplay: 8,7/10
+
+Khả năng khám phá: 8,5/10
+
+Logic kiến trúc: 7,8/10
+
+Phù hợp Unity 2D online: 8,5/10
+
+Không cần V2.3. Việc tiếp tục vẽ lại toàn bộ concept có nguy cơ làm hỏng những khu đã đạt và phát sinh lỗi mới.
+
+Sau khi sửa ba lỗi P0 còn tồn tại, triển khai collision và mảnh che đúng vật lý, mình kỳ vọng Solara Oasis đạt khoảng 9,2–9,5/10 trong game. Quan trọng nhất là V2.2 đã giải quyết về mặt bố cục vấn đề ban đầu của chủ game: giảm mạnh những địa điểm được vẽ ra chỉ để nhìn mà không thể tiếp cận.
+
+
+==================== CỬA SỔ CHI TIẾT + TRANH GHÉP PRODUCTION (07/12, agent) ====================
+
+5 cửa sổ ChatGPT vẽ lại trong chat này (Tan Pham), nguồn Assets/ArtLibrary/maps/leo/solara-oasis/v2-open-royal/solara-oasis-v2-w{0..4}-chatgpt-*.png:
+w0 TL ô (0,0) 39x26 lò rèn + cổng sư tử; w1 TM (15,0) 45x30 sảnh + quảng trường; w2 TR (33,0) 39x26 bến khí cầu; w3 BL (0,22) 39x26 chợ;
+w4 BR (27,17) 45x30 cổng nam + hồ (sửa 3 P0; bản 2 = sửa trực tiếp bản 1: bậc thềm ngoài cổng + sân ngắm thác).
+Ghép: python Tools/build-solara-oasis-v2-painted.py master|install|check|grid (affine ECC cứng, bản đồ sở hữu OWNERS, mối ghép qua sàn lát).
+Tranh ghép: v2-open-royal/solara-oasis-v2-ground-full.png (4608 x 3072, 64 px / ô). Ảnh xem: windows/solara-oasis-v2-composed-1536.jpg.
+Review tranh ghép vòng 1: 9,0/10, không P0; P1 hình ảnh: dải lát ngoài cổng nam, đường ven hồ đông cụt ở đầu bắc -> sửa w4 bản 2.
+Review vòng 2: 9,4/10, DUYỆT tranh nền production, không còn P0 / P1 tranh nền. P1 còn lại chuyển sang collision: chỗ đứng Riya / Amun, lòng cầu hồ >= 2 ô liên tục.
+
+--- review vòng 1 (nguyên văn) ---
+REVIEW PRODUCTION — Solara Oasis V2.2
+Điểm tổng thể bản ghép 5 cửa sổ
+9,0/10
+Concept V2.2 trước khi ghép: 8,5/10
+Độ chính xác bố cục V2.2
+9.2/10
+Xử lý 3 lỗi P0 vòng trước
+9.0/10
+Chất lượng ghép 5 cửa sổ
+9.3/10
+Logic kiến trúc và khả năng khám phá
+8.5/10
+Không gian NPC và multiplayer
+8.8/10
+Chất lượng mỹ thuật
+9.4/10
+Bản ghép đã cải thiện rất rõ so với concept V2.2. Thành phố trông giống một bản đồ MMORPG thực sự hơn nhiều so với V1: các khu chức năng dễ nhận diện, đường đi rộng, kiến trúc có mục đích và không còn nhiều khu phố chỉ để nhìn.
+Mình duyệt tranh nền production có điều kiện, không cần vẽ lại tổng thể. Còn một vài vị trí cần xử lý cục bộ trước khi khóa collision.
+Lưu ý: review dựa trên ảnh thu nhỏ 1536 × 1024, chưa có ảnh collision hoặc bản gốc 4608 × 3072 để kiểm tra từng pixel.
+1. Đánh giá 8 khu vực
+Khu vực
+Điểm /10
+Nhận xét
+Sun Plaza
+9,5
+Rộng, thông thoáng, biểu tượng mặt trời hoàn chỉnh, không vật cản giữa sân.
+Golden Forge
+9,0
+Đe và giá vũ khí đã tập trung sát lò. Sân phía trước rộng.
+Royal Sun Court
+9,3
+Sàn phẳng, mặt tiền mở, không portal giả, kết nối tốt với quảng trường.
+Skyport Terrace
+9,0
+Có portal rõ ràng, hàng hóa sát lan can, cầu thang nối đúng hai đầu.
+Lion Gate
+9,4
+Đúng chức năng, portal tại chân vòm, không còn đường giả phía sau.
+Sunleaf Bazaar
+9,4
+Đúng 3 gian thuốc, vải và trái cây. Sân sinh hoạt rộng.
+Oasis Garden
+8,5
+Hai cầu đã đúng thiết kế, nhưng còn vấn đề đường vòng phía Đông và độ rộng cầu.
+Southern Sun Gate
+8,7
+Cổng đúng vị trí, còn một phần sân lát bên ngoài cần xử lý nhẹ.
+Cả 8 khu đều đúng vị trí tương đối theo thiết kế đã chốt. Ba cổng kết nối vẫn đầy đủ, sảnh hoàng gia không còn tầng riêng. Bến khí cầu là khu vực chuyển tầng chính duy nhất.
+2. Kiểm tra khoảng trống 5 NPC
+Ở ảnh thu nhỏ, 1 ô tương đương 21,33 px. Vùng trống 7 × 7 ô phải tương đương khoảng 149 × 149 px.
+NPC
+Điểm
+Đánh giá
+Karim
+8,5/10
+Sân trước lò rèn đủ rộng nếu dịch nhẹ về phía Nam.
+Zahra
+9,5/10
+Sân giữa ba gian hàng rất thoáng.
+Elder Amun
+8,0/10
+Khoảng cách giữa hai cột chính đủ rộng, nhưng cần đứng hơi ra phía trước sảnh để đủ chiều sâu.
+Captain Riya
+7,5/10
+Sân bến rộng nhưng bị chia bởi portal, thân khí cầu và hàng hóa. Chưa chắc đủ 7 × 7 ô riêng biệt.
+Tariq
+9,0/10
+Có thể đứng lệch Tây đường chính, phía trong cổng Nam.
+Không cần vẽ lại các khu NPC. Tuy nhiên, cần điều chỉnh tọa độ NPC theo tranh production thay vì áp dụng cứng tọa độ concept bước 2.
+3. Kiểm tra 3 lỗi P0 vòng trước
+P0 cũ #1 — Sân lát ngoài cổng Nam
+Đạt khoảng 85%
+Hai trụ đèn và vòng mặt trời đã biến mất. Tuy nhiên, vẫn còn một mảng lát đá phía ngoài chân cổng, khoảng X660–980, Y855–920 px.
+Mảng này sâu khoảng 2–3 ô. Nếu chỉ là bậc thềm sát chân cổng thì hợp lý, nhưng hiện tại vẫn hơi giống một sân nhỏ có thể đi tới.
+Đề xuất: Thu hẹp phần lát ngoài cổng còn tối đa 0,5–1 ô chiều sâu. Phần còn lại chuyển thành cát tự nhiên.
+P0 cũ #2 — Hai cầu Bắc–Nam độc lập
+Đạt 95%
+Cầu Bắc nối sân dưới bến khí cầu với đảo. Cầu Nam nối đảo với đường ven hồ phía Nam. Không còn kết nối chữ T hoặc cầu thang riêng trước nhà vòm.
+Tuy nhiên, mặt cầu có nhiều đường ngang giống bậc thang và chiều rộng lọt lòng chỉ khoảng 2–2,5 ô. Cần kiểm tra collision khi đi qua và không coi các cầu này là tầng gameplay riêng.
+P0 cũ #3 — Đường ven hồ phía Đông
+Đạt 85%
+Đường không còn chạy ra mép ảnh. Vách đá tạo biên rất rõ.
+Tuy nhiên, bạn nhận xét đúng: đầu Bắc của đường kết thúc ngay cạnh cây cọ và vách thác nước, khoảng X1450–1500, Y465–490 px.
+Đây là đường cụt có ranh giới vật lý, không phải tường vô hình. Vì vậy mình hạ mức lỗi này xuống P1. Nên biến điểm cuối thành một sân ngắm thác nhỏ hoặc nối lại với đường phía Bắc hồ.
+4. Kiểm tra mối ghép 5 cửa sổ
+9,3/10 ở độ phân giải ảnh review.
+Vị trí kiểm tra
+Nhận xét
+Biểu tượng la bàn trung tâm
+Không thấy lệch hình hoặc đứt họa tiết rõ rệt.
+Sảnh hoàng gia
+Mái vòm, hàng cột và mặt sàn liền mạch.
+Lò rèn – sảnh hoàng gia
+Không thấy đường cắt hoặc bóng ma đáng kể.
+Bến khí cầu – bờ Bắc hồ
+Kết nối tương đối tự nhiên, cần kiểm tra mặt lát ở chân cầu Bắc.
+Chợ – quảng trường
+Màu gạch và hướng lát tương đồng.
+Cổng Nam – tường thành hai bên
+Kiến trúc liền mạch, không thấy lỗi nhân đôi trụ.
+Vách đá và thác nước phía Đông
+Màu sắc và chất liệu khá đồng nhất.
+Bản ghép tốt hơn mình dự kiến. Không thấy lỗi mối ghép nghiêm trọng ở ảnh thu nhỏ như vật thể bị cắt đôi, bóng ma, cây nhân đôi hoặc đổi tông màu đột ngột.
+Ở bản gốc 4608 × 3072 vẫn nên kiểm tra các vùng overlap ở zoom 100%.
+5. Những chỗ có nguy cơ gây hiểu nhầm khi di chuyển
+Sơ đồ vị trí 6 điểm cần chú ý, giản lược từ tranh production.
+#
+Vị trí trên ảnh
+Vấn đề
+1
+Ngoài cổng Nam
+Mảng lát đá dư, tạo kỳ vọng đi xuyên cổng.
+2
+Đầu Bắc đường ven hồ Đông
+Đường cụt cạnh thác nước.
+3
+Cầu Nam hồ
+Mặt cầu tương đối hẹp, cần giữ toàn bộ lòng cầu đi được.
+4
+Đầu cầu Bắc hồ
+Kiểm tra khoảng trống nối đường dưới bến khí cầu, không để bồn hoa chặn.
+5
+Sân bến khí cầu
+Cần bố trí Riya ngoài vùng portal và footprint khí cầu.
+6
+Sảnh hoàng gia
+Phải cho đi dưới mái và giữa các cột, không chặn cả công trình.
+Không phát hiện đường nào chạy thẳng ra ngoài mép map mà không có ranh giới. Quảng trường và các trục đường chính cũng không có vật cản bất hợp lý.
+6. Danh sách lỗi P0 / P1 / P2
+P0 — Lỗi chặn production
+Không còn lỗi P0 rõ ràng về bố cục tranh nền.
+Điều kiện là phải triển khai collision đúng ở hai cầu, sảnh hoàng gia, ba portal và bến khí cầu. Nếu chặn nguyên khối các công trình mở thì sẽ tái tạo vấn đề của V1.
+P1 — Nên sửa trước khi dựng collision
+Cổng Nam: Thu nhỏ mảng lát đá bên ngoài thành bậc thềm sát chân vòm.
+Đường ven hồ Đông: Tạo điểm kết thúc hợp lý bằng sân ngắm thác hoặc nối đường vòng.
+Bến khí cầu: Kiểm tra và điều chỉnh vùng đứng Captain Riya.
+Sảnh hoàng gia: Điều chỉnh vị trí Elder Amun để không bị cột hoặc mái che quá nhiều.
+Hai cầu hồ: Bảo đảm lòng cầu đi được rộng tối thiểu 2 ô liên tục.
+P2 — Hoàn thiện
+Kiểm tra mối ghép ở độ phân giải gốc.
+Kiểm tra tỷ lệ hero khi đứng cạnh quầy hàng và đe.
+Tách chính xác mảnh che của mái nhà vòm, cột sảnh hoàng gia, mái lều, cây cọ và lan can.
+Kiểm tra lại 3 hàng HUD phía Nam. Hiện tại không thấy nội dung quan trọng nằm trong vùng này.
+7. Kết luận nghiệm thu
+Tiêu chí
+Kết quả
+Đủ 8 khu vực
+Đạt
+Đủ 3 cổng
+Đạt về hình ảnh
+Không cần nội thất
+Đạt
+Sảnh hoàng gia cùng cao độ quảng trường
+Đạt
+Chỉ bến khí cầu chuyển tầng chính
+Đạt về bố cục
+Hai cầu Bắc–Nam
+Đạt
+Không có khu phố giả như V1
+Đạt
+Khoảng trống 5 NPC
+Cần kiểm tra theo tile
+Chất lượng ghép
+Đạt sơ bộ
+Sẵn sàng dựng collision
+Đạt có điều kiện
+Chốt bản production: 9,0/10.
+Mình không đề xuất vẽ lại bất kỳ cửa sổ nào nữa. Hai lỗi hình ảnh còn lại ở cổng Nam và đầu Bắc đường ven hồ Đông đều có thể chỉnh cục bộ.
+Bước tiếp theo nên tập trung vào collision, mảnh che và test trong game. Đặc biệt, hãy dùng flood fill từ điểm hồi sinh để kiểm tra khả năng tiếp cận toàn bộ 8 khu, 5 NPC và 3 portal.
+So với V1, bản này đã giải quyết được phần lớn phản hồi ban đầu của chủ game. Thành phố không chỉ đẹp để nhìn mà đã có mặt bằng phù hợp để người chơi thực sự khám phá.
+ChatGPT có thể mắc lỗi. Hãy kiểm tra thông tin quan trọng.
+Phản hồi mới nhất
+Vừa
+
+--- review vòng 2 (nguyên văn) ---
+Review cuối – Solara Oasis V2.2 Production
+Điểm tổng thể sau chỉnh sửa
+9,4/10
+Tăng 0,4 điểm so với bản trước
+Duyệt tranh nền production
+Hạng mục
+Điểm
+Kết quả
+Bậc thềm ngoài cổng Nam
+9,5/10
+Đạt
+Sân ngắm thác phía Đông
+9,5/10
+Đạt
+Logic đường đi và kiến trúc
+9,3/10
+Đạt sơ bộ
+Chất lượng mối ghép
+9,4/10
+Đạt
+Mỹ thuật tổng thể
+9,5/10
+Đạt
+Hai lỗi P1 hình ảnh đã được giải quyết:
+Cổng Nam: Bậc thềm gọn, sát chân vòm, tiếp giáp cát tự nhiên. Không còn tạo cảm giác có đường đi tiếp ra ngoài thành phố.
+Sân ngắm thác: Đường cụt đã trở thành một địa điểm khám phá có mục đích. Lan can bán nguyệt hợp lý về kiến trúc, không còn cảm giác đường đi bị chặn vô lý.
+Mối ghép hai vùng chỉnh sửa tự nhiên, không thấy lệch màu, bóng ma hay đứt kiến trúc rõ ràng ở ảnh thu nhỏ.
+Lỗi còn lại
+P0: Không phát hiện.
+P1 về tranh nền: Không còn.
+P2 về tranh nền: Không có lỗi đáng kể cần vẽ lại.
+Các vấn đề về Riya, Amun, chiều rộng lòng cầu, footprint, y-sort và occlusion chuyển sang bước dựng collision và kiểm thử trong game. Chưa thể xác nhận các mục này chỉ từ tranh nền.
+CHỐT FINAL BACKGROUND — 9,4/10.
+Không cần vẽ lại bất kỳ khu vực hay cửa sổ nào nữa. Có thể khóa tranh nền và chuyển sang triển khai Unity. Bản này đã giải quyết tốt phản hồi ban đầu của chủ game về những địa điểm được vẽ ra nhưng không thể tiếp cận.
+ChatGPT có thể mắc lỗi. Hãy kiểm tra thông tin quan trọng.
+Phản hồi mới nhất
+Vừa
+
+--- Toạ độ ô đo trên tranh ghép (agent, đọc trên lưới 40 px / ô; ước lượng ±0,5 ô, giai đoạn 2 soát lại khi làm rows) ---
+Cổng sư tử TÂY: vòm x6-8 y16-20, chân vòm / portal đề xuất x6-8 hàng 21 (đi lên bắc vào vòm), sân lát trước cổng y21-23, đến (8,23). Tượng sư tử x2-5 và x9-11 y14-20.
+Bến khí cầu: sân x54-70 y7-11 (lan can trước y~11), vòng portal tâm (61,9) (x59-63 y8-10), đến đề xuất (61,11)~(60,10). Cầu thang chéo: đỉnh x56-60 y10-11 -> chân x53-57 y15-16.
+Cổng mặt trời NAM: vòm x36-43, lòng vòm x37-42 y35-40, đường chân (chân cột) y~40,5, bậc thềm ngoài y40-41, ngoài là cát. Portal đề xuất x38-41 hàng 39 (chân vòm phía trong), đến (39,32).
+Hồ: cầu bắc mặt cầu x58,5-60,5 y17,5-22; đảo x55-64 y21,5-27, nhà vòm tâm (59,5,24), sàn x57-62 y24-26; cầu nam x58,5-60,5 y27-35,5 nối đường ven nam hồ y35-37. Sân ngắm thác x63-68 y19-22, đường ven đông x64-69 y22-36, vách x>=69.
+NPC đề xuất: Zahra (12,32) trước gian thuốc (gian thuốc x2-11 y27-33, vải x11-18 y23-28, trái cây x18-26 y26-32); Karim (22,15) trước lò rèn (lò x12-27 y9-14, đe (22,12-13), bồn hoa x13-23 y16-21 nên chỉ trống 3 hàng y14-16 trước lò); Elder Amun (39,10) giữa sảnh (cột trước x35-36 / x42-43, sàn dưới mái y7,5-10,5); Captain Riya (65,9) (thùng hàng x67-70 y7,5-10, tránh vòng portal); Gate Guard Tariq (35,32) phía tây đường vào cổng nam. Xuất phát / hồi sinh: (39,29) sân trong cổng nam.

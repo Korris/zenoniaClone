@@ -1,0 +1,20 @@
+Select Class RO Soft Fantasy (ChatGPT pham tan Plus, 06/12/2026)
+Chat: https://chatgpt.com/c/6b153674-4408-83ec-8892-d90a9d7cbcac
+Gửi: 3 ảnh in-game Adventure (before) + ui-style-ro-soft-fantasy/13-class-select-level-up.png, 01-style-board.png. Chỉ nhờ đổi da, bố cục ChatGPT tự quyết.
+
+Điểm ChatGPT tự chấm: V1 7,9/10, V2 9,2/10 (mockup-chatgpt-2.jpg = bản chọn).
+V2 sửa: font serif -> sans đậm; panel trắng xanh nhạt, bớt viền vàng; Next teal, Back trắng xanh; nhãn class bo tròn trắng, đang chọn teal + vòng sáng teal; banner tiêu đề nhẹ; nút trang / Play đồng bộ.
+Còn (xử lý khi dựng Unity): dùng sprite nhân vật / portrait / bệ thật; 2 chấm trang; skill khoá; ATK đỏ; nền thanh xám; panel 2 lớp viền; cờ bớt vàng 30 %; cánh banner tiêu đề là sprite riêng.
+
+Spec:
+- Panel chính #F7F8F5, phụ / header #E4EDF7, viền ngoài #B8CDE2 2 px, viền sáng trong #FFFFFF 1-2 px
+- Chữ tiêu đề #173F75, thân #32566B, phụ #77879A
+- Nút chính Next #48B6A5 (chữ trắng), phụ Back #E4EDF7
+- Nhãn class thường #F7F8F5, đang chọn #48B6A5 chữ trắng
+- Thanh: ATK #E46C77, DEF #78B7F0, HP #65C879, MP #A68ADB, CRIT #F4C66A; nền #DCE3EB viền #A9BACB
+- Bo góc: panel lớn 18-20, nhỏ 12-14, nút 22-26, nhãn 16-18, thanh 5-6; padding panel 12-16
+- Font: Nunito ExtraBold tiêu đề, Nunito SemiBold thân; cỡ tiêu đề màn 34-38, panel 22-26, nút 22-24, nhãn 17-19, thân 14-16
+
+Dựng trong game (06/12): kit `Assets/Resources/Sprites/ui/hero-select-fantasy/` (nguồn `Assets/ArtLibrary/ui/hero-select-fantasy/src/`, cắt bằng `Tools/ui-ro-soft-sheets/hero-select-fantasy-{a-frames,b-pills,c-icons,d-logo}.json`). Dùng lại từ kit Adventure `hero-select-ro`: cờ class, chân dung, icon class / chỉ số, vòng skill + khoá, bệ, vòng chọn (tô teal), preview-ground.
+ChatGPT review ảnh trong game: vòng 1 Select 9,4 (lỗi: logo to, Next/Back khác cỡ, thanh mảnh, chữ nhỏ, gợi ý skill cao, vòng teal chìm) -> đã sửa -> vòng 2 Select 9,6/10 (P2 còn: cụm chỉ số nâng 3 px, đã sửa).
+Ảnh: ingame-select-{wizard,cleric,archer}.jpg, before-mockup-after.jpg (trước | mockup | sau).

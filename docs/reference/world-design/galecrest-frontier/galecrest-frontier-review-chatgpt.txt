@@ -1,0 +1,364 @@
+ChatGPT (Tan Pham) https://chatgpt.com/c/6b13a669-8d8c-83ec-8a8e-b1915e56dc71 review in game v2 (05/12/2026)
+
+Tổng điểm Galecrest Frontier: 8,5/10
+
+Đã đạt chất lượng của một map săn quái cấp cao. Địa hình có chiều sâu, quái to và dữ dằn, bản sắc cao nguyên gió rõ ràng. Tuy nhiên, gameplay collision và cách quái tập trung tấn công vẫn cần chỉnh.
+
+1. Chấm điểm từng mục
+
+Hạng mục
+
+	
+
+Điểm
+
+	
+
+Nhận xét
+
+
+
+
+Mỹ thuật map
+
+	
+
+9,5/10
+
+	
+
+Ba tầng địa hình đẹp, ghép ảnh tự nhiên, có bản sắc riêng.
+
+
+
+
+Collision và lối đi
+
+	
+
+8/10
+
+	
+
+Các cầu, cầu thang và cổng nhìn chung hợp lý. Một số mép vực cần kiểm tra lại.
+
+
+
+
+Thiết kế quái
+
+	
+
+9/10
+
+	
+
+To, ngầu, bờm trắng và giáp tối nổi bật trên nền cỏ vàng.
+
+
+
+
+Crescent Windshot
+
+	
+
+8,5/10
+
+	
+
+Có đủ ba giai đoạn hiệu ứng, nhưng lưỡi liềm bay còn hơi nhỏ.
+
+
+
+
+Đòn cận chiến
+
+	
+
+7,8/10
+
+	
+
+Trail đẹp nhưng động tác lấy đà và kết thúc chưa đủ mạnh.
+
+
+
+
+Tempest Chieftain
+
+	
+
+8,2/10
+
+	
+
+Uy nghi, hợp chủ đề nhưng chưa áp đảo tương xứng với sân boss.
+
+2. Đánh giá từng loại quái
+
+Quái
+
+	
+
+Điểm
+
+	
+
+Nhận xét
+
+
+
+
+Galefang Ravager
+
+	
+
+9/10
+
+	
+
+Thân hình khỏe, bờm lớn, dáng thú săn mồi rất tốt.
+
+
+
+
+Windveil Huntress
+
+	
+
+8,7/10
+
+	
+
+Cung và hiệu ứng gió tạo được cá tính riêng.
+
+
+
+
+Skyhorn Colossus
+
+	
+
+9/10
+
+	
+
+To khỏe, nặng nề, đúng chất quái cấp cao.
+
+
+
+
+Tempest Chieftain
+
+	
+
+8,2/10
+
+	
+
+Đẹp nhưng cần tăng sự khác biệt về kích thước và uy lực.
+
+Kích thước quái thường đã đạt yêu cầu. Không cần tăng thêm kích thước quái thường.
+
+3. Các lỗi cần sửa theo ưu tiên
+P0
+
+Gameplay – cần xử lý trước
+
+Ảnh 3: hero trông như đang đứng trên mặt vách đá. Kiểm tra collision theo vị trí bàn chân, không theo tâm sprite.
+
+Kiểm tra cả ba cầu, toàn bộ cầu thang và hai portal bằng pathfinding thực tế. Ảnh collision nhìn khá hợp lý nhưng chưa đủ để xác nhận tất cả đều thông.
+
+Ngăn quái cận chiến đánh xuyên vách hoặc đánh từ tầng khác chỉ vì đủ khoảng cách 2D.
+
+P1
+
+Combat – ảnh hưởng trực tiếp trải nghiệm
+
+Quái chồng nhau quá nhiều: rõ nhất ở ảnh 1 và ảnh 5. Thêm separation radius và phân bố vị trí tấn công quanh hero.
+
+Huntress: tăng kích thước lưỡi liềm gió 25–35%, giữ vòng áp suất khi trúng khoảng 180–250 ms. Ý tưởng khác biệt tốt, không cần đổi thiết kế.
+
+Colossus: tăng động tác kéo vũ khí về sau trước khi chém, thêm hit-stop khoảng 50–70 ms.
+
+Galefang: hạ thấp thân khi lấy đà, lao tới rõ hơn khi vồ. Hiện hiệu ứng móng vuốt nổi bật hơn chuyển động cơ thể.
+
+Boss: tăng scale khoảng 20–25%, mở rộng cung quét trường đao và thêm hiệu ứng gió lan sát mặt đất khi trúng.
+
+P2
+
+Hoàn thiện hình ảnh
+
+Giảm độ sáng portal khoảng 20% để không che mất đường vào.
+
+Hạn chế quái thường đuổi hero lên sân boss.
+
+Thêm bóng tiếp đất nhẹ dưới các quái lớn để tăng cảm giác trọng lượng.
+
+Tăng tương phản lõi hiệu ứng gió xanh ngọc trên nền đá sáng.
+
+4. Kết luận
+
+Mỹ thuật
+
+9,5/10
+
+Thiết kế quái
+
+9/10
+
+Gameplay & Combat
+
+8/10
+
+Duyệt map và thiết kế quái, không cần vẽ lại asset. Tập trung sửa collision, quái chồng nhau và lực đòn đánh. Sau khi xử lý tốt các mục P0/P1, map hoàn toàn có thể đạt 9,3/10.
+
+Lưu ý: đánh giá animation dựa trên chuỗi ảnh tĩnh, chưa thể xác nhận chính xác tốc độ ra đòn, timing sát thương và độ mượt thực tế.
+
+
+
+--- Review lần 2 (bản v3) ---
+sửa, ngắn gọn.
+ChatGPT đã nói:
+Galecrest Frontier V3: 9,2/10 ↑
+
+So với bản V2 (8,5/10), bản này đã cải thiện rõ rệt về uy lực của boss và khả năng đọc hiệu ứng chiến đấu.
+
+Hạng mục
+
+	
+
+V2
+
+	
+
+V3
+
+
+
+
+Mỹ thuật map
+
+	
+
+9,5
+
+	
+
+9,5
+
+
+
+
+Collision và lối đi
+
+	
+
+8,0
+
+	
+
+9,5
+
+
+
+
+Thiết kế quái
+
+	
+
+9,0
+
+	
+
+9,0
+
+
+
+
+Crescent Windshot
+
+	
+
+8,5
+
+	
+
+9,2
+
+
+
+
+Đòn vồ Galefang
+
+	
+
+7,8
+
+	
+
+8,8*
+
+
+
+
+Đòn chém Colossus
+
+	
+
+7,8
+
+	
+
+9,0*
+
+
+
+
+Ngoại hình boss
+
+	
+
+8,2
+
+	
+
+9,5
+
+
+
+
+Đòn quét trường đao boss
+
+	
+
+8,0
+
+	
+
+9,2
+
+Những cải thiện rõ nhất
+
+Boss: kích thước hiện tại rất đẹp, cao gần gấp 3 hero, đủ uy nghi và tương xứng với sân đấu. Không tăng thêm.
+
+Windshot: lưỡi liềm dày, rõ, có cá tính riêng. Đạt yêu cầu.
+
+Boss attack: cung quét rộng, sóng gió và bụi tạo cảm giác đòn đánh nặng hơn hẳn.
+
+Leash: sân boss sạch hơn, không còn quái thường làm loãng sự chú ý trong ảnh.
+
+Collision: chấp nhận kết quả flood fill và giải thích về lệnh dịch chuyển khi test.
+
+Lỗi còn lại
+
+P0: Không còn lỗi nào được xác nhận.
+
+P1: Huntress vẫn đứng chồng lên hero trong ảnh 3. Cần cải thiện separation và khoảng cách giữ vị trí bắn.
+
+P2: Thanh HP và tên boss che phần mặt, nên nâng lên trên đỉnh sừng. Giảm opacity bụi sau đòn quét khoảng 15–20%.
+
+(*) Điểm Galefang và Colossus là tạm tính theo thông số đã sửa, vì chưa có chuỗi frame V3 của hai quái này để kiểm chứng.
+
+Kết luận: Duyệt V3. Không cần vẽ lại map, quái hay boss. Chỉ cần hoàn thiện separation và UI boss là có thể chốt Galecrest Frontier.
+

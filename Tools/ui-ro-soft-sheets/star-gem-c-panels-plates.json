@@ -1,0 +1,28 @@
+{
+ "source": "Assets/ArtLibrary/ui/star-gem/src/star-gem-ui-sheet3-chatgpt-1.png",
+ "key": "#FF00FF",
+ "key_mode": "edge",
+ "out": "Assets/Resources/Sprites/ui/ro-soft/",
+ "borders_file": "Tools/ui-ro-soft-sheets/ro-soft-borders.json",
+ "contact_dir": "docs/reference/ui/star-gem-shop/fantasy/kit",
+ "ui_meta": true,
+ "rim_from_body": 2,
+ "flatten_edges": 6,
+ "rows": [
+  [
+   {"name": "star-gem-card", "height": 440, "border": [44, 44, 44, 44]},
+   {"name": "star-gem-ribbon", "height": 96},
+   {"name": "star-gem-bonus-plate", "height": 56, "border": [28, 25, 28, 25]},
+   {"name": "star-gem-first-plate", "height": 64, "border": [32, 28, 32, 28]}
+  ],
+  [
+   {"name": "star-gem-banner-bg", "height": 220, "border": [44, 44, 44, 44]},
+   {"name": "star-gem-warn-panel", "height": 120, "border": [36, 36, 36, 36]}
+  ],
+  [
+   {"name": "star-gem-row-mint", "height": 56, "border": [28, 25, 28, 25]},
+   {"name": "star-gem-row-pink", "height": 56, "border": [28, 25, 28, 25]},
+   {"name": "star-gem-check", "height": 48}
+  ]
+ ]
+}

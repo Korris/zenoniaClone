@@ -1,0 +1,17 @@
+ChatGPT ("Tan Pham", chat "Thiết kế pet cưỡi") review bản đầu trong game, 06/12/2026 (ảnh: ingame-shop-open-v1.png, aura-v1-warrior-contact.jpg, aura-v1-cleric-contact.jpg)
+Shop 8.8/10 (đồng bộ UI 9.2, bố cục 8.5, thẻ Legendary 9.0, preview 9.2, trạng thái mua/trang bị 8.0); bỏ bộ lọc + Collection/Preview là hợp lý.
+Aura: Leon 8.5 (giống tia sáng vàng hơn lửa), Frostfang 9.3, Drake 9.4, Kirin 8.8 (hơi giống điện tím, quá sáng). Tổng thể 9.1.
+P1 Leon: tàn lửa quá thẳng và nhạt -> vàng cam lõi sáng, viền đỏ cam, hình ngọn lửa cong nhọn.
+P1 Kirin: aura che chân / ngực thú / giày hero -> alpha -30 %, số hạt -25 %, ưu tiên đường xoáy cong thay vì tia nhọn.
+P1 Shop: 100,000 G mà nút Purchase vẫn vàng -> disabled + "Not enough gold".
+P1 Thú free: hình minh hoạ lệch thiết kế trong game (Boar thiếu bờm lá, giáp trán; Runner sai phối màu; Stag sai màu hoa, chiến bào).
+P2 Frostfang: mảnh băng nhiều ở hướng xuống, che mõm -> -20 %, chỉ quanh chân.
+P2 Drake: tia điện hơi dày hướng xuống -> LineRenderer -15-20 %.
+P2 Shop: thẻ cuối sát mép phải (padding 12); khoảng hàng Legendary - Free quá lớn (-20-25 px); chữ Legendary Premium đè cành nguyệt quế (tách 2 cành); chữ tên thẻ +10 %.
+P3: preview chưa có hero cưỡi; outline chữ nút hơi nặng (-50 %); FPS (debug) đè nút.
+
+Vòng 2 (sau khi sửa: lưỡi lửa war-flame cho Leon, Kirin -30 % alpha / -25 % hạt, Frostfang -20 % quanh chân, Drake tia -18 %, Purchase xám
+"Not enough gold", padding 12, nguyệt quế 2 cành, chữ thẻ +1, viền chữ nút nhẹ, thú free vẽ lại theo concept + sprite game; ảnh ingame-shop-open-v2.png,
+aura-v2-*-contact.jpg): "đạt, không còn lỗi P1. Có thể chốt giao người dùng." Shop 9.5, aura 9.2, đồng đều 4 con 9.3.
+P2 không bắt buộc (CHƯA làm): thẻ Moonblossom Stag nhỏ hơn Boar / Galebeak ~5 %; Frostfang hướng xuống bớt thêm ~10 % mảnh băng trước ngực;
+Kirin hướng ngang bớt 10-15 % vệt tím dưới bụng.

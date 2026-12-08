@@ -1,0 +1,123 @@
+REVIEW – Gilded Dunes (Leo, Lv72–78)
+8.7/10
+Đánh giá tổng thể
+Đạt chất lượng art để đưa vào game, cần thêm một vòng tinh chỉnh gameplay.
+Gilded Dunes đã thể hiện được bản sắc của một vùng săn quái cấp cao: hoang mạc đế quốc cổ đại, công trình đồ sộ, quái mặc giáp nặng, boss có uy thế. Bốn cửa sổ ghép khá liền mạch, không thấy đường nối rõ rệt trong các ảnh chơi thực tế.
+So với thiết kế ban đầu, điểm thành công nhất là map có nhiều không gian mở, không bị lặp lại kiểu địa hình nhiều tầng của Galecrest Frontier.
+1. Chấm điểm từng hạng mục
+Map trong game
+9.3/10
+Va chạm / đường đi
+8.5/10
+Sunfang Ravager
+8.4/10
+Dune Reaver
+8.7/10
+Obsidian Praetorian
+8.8/10
+Azrakhan – Field Boss
+9.3/10
+Tyrant's Charge
+8.5/10
+Falling Suns
+8.1/10
+Map trong game — 9.3/10
+Màu sắc, chất liệu sa thạch, cát và kiến trúc mặt trời rất đồng nhất.
+Tượng sư tử, xương thú và obelisk tạo được các điểm nhận diện khi di chuyển.
+Royal Hunt đủ hoành tráng để làm sân field boss.
+Điểm trừ: nền có mật độ chi tiết cao, đôi lúc làm chìm nhân vật và quái. Đặc biệt là hiệu ứng chiến đấu màu vàng trên nền cát vàng.
+Va chạm / đường đi — 8.5/10
+Qua 20 góc chụp F9, phần lớn vùng chặn bám đúng địa hình. Biên phía nam, vách đá, tượng và các công trình được xử lý khá hợp lý.
+Tuy nhiên, cần kiểm tra thêm chân xương thú tại sân boss, các góc chân cột và lối hẹp giữa phế tích. Ảnh tĩnh chưa đủ để xác nhận toàn bộ collision và khả năng tìm đường.
+Cổng dungeon chưa mở portal không tính là lỗi ở giai đoạn này.
+Ba quái thường
+Quái
+Điểm
+Nhận xét
+Sunfang Ravager
+8.4
+Hung dữ, kích thước tốt nhưng dễ chồng hình khi vây hero.
+Dune Reaver
+8.7
+Dáng cao, đầu chó rừng và song đao tạo silhouette riêng. Chân hơi chìm vào nền.
+Obsidian Praetorian
+8.8
+Cảm giác nặng nề, giáp đen tương phản tốt nhất với nền cát. Khi tụ tập thành nhóm dễ che hero.
+Cả ba đã đạt yêu cầu quái cấp cao phải trông mạnh mẽ như miniboss của những vùng đầu game. Không cần vẽ lại sprite.
+Azrakhan — 9.3/10
+Kích thước: 9.5/10.
+Thiết kế và độ uy nghiêm: 9.5/10.
+Khả năng đọc hình trên nền: 9.2/10.
+Đòn cào thường: 8.8/10.
+Boss nổi bật rõ ràng so với quái thường. Bờm đen tím, giáp vàng và nhật luân tạo được bản sắc riêng. Không cần tăng kích thước thêm.
+Vệt cào hiện tại đẹp nhưng hơi mỏng và sáng quá đồng màu với địa hình.
+Tyrant's Charge — 8.5/10
+Hành lang cảnh báo và mũi tên chỉ hướng là lựa chọn đúng. Chuỗi ảnh thể hiện được boss lao một khoảng cách lớn.
+Điểm chưa đạt:
+Viền hành lang chưa đủ nổi bật.
+Tư thế lấy đà chưa khác nhiều so với đứng thủ.
+Hiệu ứng lúc lao còn thiếu cảm giác sức nặng của một con sư tử chiến tranh khổng lồ.
+Falling Suns — 8.1/10
+Cơ chế phù hợp chủ đề mặt trời và tạo áp lực di chuyển khác với Tyrant's Charge.
+Tuy nhiên:
+Vòng cảnh báo đỏ nâu bị chìm trên nền sa mạc.
+Mặt trời rơi hiện giống tia sáng vàng chiếu xuống hơn là một khối mặt trời rơi.
+Va chạm cuối chưa tạo được cảm giác nổ mạnh.
+Tên map Gilded Dunes xuất hiện đè lên khu vực thanh cast boss trong một số frame.
+2. Danh sách lỗi cần sửa
+P0
+Bắt buộc kiểm tra trước khi phát hành
+Vấn đề
+Cách xử lý
+Boss lao xuyên địa hình
+Kiểm tra swept collision toàn bộ hành lang Charge 10 × 3 ô, không chỉ điểm đầu và cuối.
+Falling Suns có thể ép hero vào vùng chặn
+Kiểm tra cả 5 vòng sau khi sinh, bảo đảm tồn tại đường thoát đủ rộng trong 1,8 giây.
+Quái tụ tập chồng lên hero
+Kiểm tra body separation, giới hạn số quái áp sát và khả năng thoát khỏi vòng vây.
+Chưa thấy lỗi P0 nào được xác nhận chắc chắn qua ảnh. Ba mục trên là rủi ro gameplay cần test trực tiếp.
+P1
+Nên sửa ngay
+Vấn đề
+Thông số đề xuất
+Cảnh báo skill chìm vào nền
+Viền #A51E38, nền #E64150 alpha 0.25–0.32. Viền rộng 2–3 px ở 720p.
+Quái chồng hình quá nhiều
+Separation radius khoảng 0.85–1.0 lần bán kính thân quái; không tính vũ khí, đuôi.
+Charge thiếu sức nặng
+Thêm hạ thân khi lấy đà, bụi kéo sát đất khi lao, rung camera nhẹ 80–120 ms lúc kết thúc.
+Falling Suns giống laser
+Thêm lõi cầu lửa đường kính 0.7–1 ô, đuôi lửa vàng cam, nổ lan đúng bán kính 1.5 ô.
+Falling Suns thiếu impact
+Flash trắng vàng 60–80 ms, vòng xung kích 250–350 ms, 8–12 mảnh năng lượng mỗi điểm.
+Tên map đè thanh cast
+Ẩn banner tên map khi đang giao chiến boss.
+FPS giảm khi đánh boss
+Ảnh thường hiện 60 FPS nhưng ảnh skill khoảng 39–45 FPS. Cần dùng Profiler kiểm tra particle, overdraw, GC và camera effects.
+P2
+Tinh chỉnh độ hoàn thiện
+Vấn đề
+Cách sửa
+Vệt cào Azrakhan hơi mỏng
+Tăng độ dày 25%, thêm viền cam đỏ phía ngoài.
+Hero khó nhìn khi quái vây
+Tăng độ rõ của vòng chân hero hoặc silhouette outline khi bị che.
+Sa mạc hơi tĩnh
+Thêm hạt cát bay thưa sát mặt đất bằng Particle System.
+Boss đứng thủ hơi tĩnh
+Nhịp thở nhẹ 1–2% chiều cao thân, nhật luân xoay 10–15°/s nếu đã tách layer.
+3. Việc chọn đúng hai skill boss
+9.5/10 cho quyết định chọn cơ chế.
+Tyrant's Charge kiểm tra khả năng né ngang, Falling Suns kiểm tra khả năng chọn vị trí an toàn. Hai skill bổ trợ nhau mà không trùng cơ chế.
+Bỏ Royal Rend và Solar Roar là hợp lý. Không cần thêm skill thứ ba.
+4. Kết luận
+Art map: CHỐT.
+Sprite ba quái thường: CHỐT.
+Sprite Azrakhan: CHỐT.
+Collision: cần kiểm thử thêm.
+Boss VFX: cần một vòng chỉnh sửa.
+Hiệu năng: cần profiling.
+Nếu xử lý tốt các mục P1 và vượt qua kiểm thử P0, Gilded Dunes có thể đạt 9.3–9.5/10. Không cần vẽ lại bất kỳ map hay quái nào.
+ChatGPT có thể mắc lỗi. Hãy kiểm tra thông tin quan trọng.
+Phản hồi mới nhất
+Vừa

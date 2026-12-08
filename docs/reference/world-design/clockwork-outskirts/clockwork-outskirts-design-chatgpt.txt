@@ -1,0 +1,120 @@
+ChatGPT (Tan Pham) https://chatgpt.com/c/6b12f415-5908-83ec-82a3-474e41b0c791
+
+CLOCKWORK OUTSKIRTS
+
+Tinh Vực Libra · Map săn Lv.43–50 · 72 × 48 ô
+
+1. Chủ đề và phong cách
+
+Một vùng đồng bằng ngoại ô phía bắc Aurelith, nơi một cỗ máy đồng hồ cổ đại khổng lồ từng rơi xuống và vỡ thành nhiều mảnh. Trải qua hàng trăm năm, thiên nhiên mọc xen giữa những bánh răng, đường ống đồng và công trình cơ khí bị bỏ hoang.
+
+Phong cách: 2D top-down 3/4 như Frost Hollow, có địa hình nhiều tầng, vách đá và cầu thang.
+
+Màu chủ đạo: cỏ xanh ô liu, đá kem, đồng cổ, vàng kim xỉn, xanh ngọc oxy hóa.
+
+Điểm nhấn: bánh răng khổng lồ, đồng hồ cổ bị vỡ, lõi năng lượng phát sáng xanh lam.
+
+Không khí: ban ngày, thiên nhiên pha cơ khí cổ đại, không quá tối hoặc nặng chất công nghiệp.
+
+2. Bố cục tổng thể
+
+Map chia thành 4 vùng săn, độ khó tăng dần từ nam lên bắc.
+
+Khu vực | Vị trí | Cấp quái | Địa hình
+Copperfield Yard | Tây nam | 43–44 | Đồng cỏ, bánh răng vỡ
+Broken Aqueduct | Đông nam – trung tâm | 45–46 | Kênh nước cổ, cầu đá
+Gearworks Passage | Tây bắc | 47–48 | Cao nguyên, tàn tích cơ khí
+Grand Clock Basin | Đông bắc | 49–50 | Quảng trường đồng hồ cổ, field boss
+
+Lối vào: chính giữa mép nam, nối trực tiếp với cổng bắc Aurelith. Đường lát đá kem và viền vàng mang kiến trúc của kinh thành, sau đó chuyển dần thành đường đất và đá cổ.
+
+3. Thiết kế từng khu vực
+
+Copperfield Yard — Lv.43–44
+
+Đồng cỏ bằng phẳng, rộng rãi, có các mảnh bánh răng đồng nằm ở ven đường. Chia thành 3 bãi săn Gear Rat. Đây là khu vực dễ tiếp cận nhất.
+
+Broken Aqueduct — Lv.45–46
+
+Kênh dẫn nước cổ chạy qua địa hình, hai cây cầu đá rộng nối hai bờ. Các đường ống đồng bị vỡ nằm sát chân vách. Có 3 bãi săn Rogue Automaton.
+
+Gearworks Passage — Lv.47–48
+
+Cao nguyên phía tây bắc, cao hơn vùng trung tâm một tầng. Hai cầu thang rộng dẫn lên từ hai hướng. Bánh răng hóa đá và trụ máy cổ nằm dọc rìa cao nguyên. Có 3 bãi săn Clockwork Soldier.
+
+Grand Clock Basin — Lv.49–50
+
+Khu vực phía đông bắc, có mặt đồng hồ khổng lồ khảm phẳng xuống nền đất. Hai bãi săn Clockwork Soldier cấp cao nằm bên ngoài, đấu trường field boss nằm ở cuối map, kích thước khoảng 14 × 14 ô. Các mảnh đồng hồ vỡ bao quanh đấu trường nhưng không cản trở chiến đấu.
+
+4. Thiết kế quái vật
+
+Quy ước hero cao 1,6 ô.
+
+1. Gear Rat
+Lv.43–44 · Cận chiến · Cao 0,9 ô
+
+Thuộc tính | Thiết kế
+Tính cách | Tinh ranh, hiếu động
+Silhouette | Chuột máy thân tròn, tai lớn, đuôi dây cót
+Khuôn mặt | Mắt xanh sáng, hai răng cửa kim loại
+Màu sắc | Đồng cam, nâu, xanh ngọc
+Di chuyển | Chạy bốn chân, đuôi lắc liên tục
+Tấn công | Lao tới cắn, quật đuôi
+So với hero | Cao 56%, thân nhỏ
+
+2. Rogue Automaton
+Lv.45–46 · Tầm xa · Cao 1,3 ô
+
+Thuộc tính | Thiết kế
+Tính cách | Máy móc, cảnh giác, bất ổn
+Silhouette | Robot thân hình cầu, hai chân ngắn, một tay pháo
+Khuôn mặt | Một mắt kính tròn phát sáng
+Màu sắc | Đồng cổ, kem, xanh cyan
+Di chuyển | Bước lạch bạch, thân đung đưa
+Tấn công | Bắn cầu năng lượng từ tay pháo
+So với hero | Cao 81%, thân rộng hơn
+
+3. Clockwork Soldier
+Lv.47–50 · Cận chiến · Cao 1,9 ô
+
+Thuộc tính | Thiết kế
+Tính cách | Kỷ luật, hung hãn, bảo vệ lãnh địa
+Silhouette | Lính máy vai rộng, tay cầm đại kiếm răng cưa
+Khuôn mặt | Mũ giáp kín, khe mắt đỏ
+Màu sắc | Thép xám, vàng đồng, tím đậm
+Di chuyển | Bước nặng, đều như lính hành quân
+Tấn công | Chém ngang, bổ kiếm xuống đất
+So với hero | Cao 119%, to khỏe hơn
+
+4. Clockwork Juggernaut
+Lv.49 · Field Boss · Cao 4,5 ô
+
+Thuộc tính | Thiết kế
+Tính cách | Cỗ máy bảo vệ cổ đại mất kiểm soát
+Silhouette | Golem cơ khí khổng lồ, hai nắm đấm lớn, bánh răng sau lưng
+Khuôn mặt | Mặt nạ kim loại, hai mắt đỏ rực
+Màu sắc | Vàng đồng, thép đen, lõi năng lượng đỏ cam
+Di chuyển | Bước chậm, nặng nề
+Tấn công | Đấm đất AOE, xoay tay quét vòng, bắn tia năng lượng từ ngực
+Phân loại | Cận chiến chủ đạo, có kỹ năng tầm xa
+So với hero | Cao 281%, thân rộng khoảng 4 ô
+
+5. Quy chuẩn khi vẽ map
+
+Một bức tranh liền mạch, tỷ lệ 3:2, tương ứng 72 × 48 ô.
+
+Đường chính rộng 5–6 ô, đường phụ rộng 3–4 ô.
+
+Cầu và cầu thang rộng tối thiểu 4 ô.
+
+Mỗi bãi săn thông thường khoảng 8 × 10 ô trở lên.
+
+Mọi mặt đất, cao nguyên và bề mặt công trình có thể đứng được đều phải có đường tiếp cận.
+
+Các bãi săn liên kết thành vòng tuần hoàn, hạn chế đường cụt để thuận tiện auto train.
+
+Trang trí chỉ đặt ven đường, góc map và chân vách.
+
+Không vẽ sẵn quái, NPC, UI hay chữ lên map.
+
+Định hướng thiết kế: 70% thiên nhiên, 30% tàn tích cơ khí. Giữ cảm giác phiêu lưu ngoài trời giống Frost Hollow, đồng thời tạo bản sắc riêng cho Libra bằng bánh răng, đồng hồ và kiến trúc đồng cổ. Tôi giữ nguyên boss Lv.49 theo thiết kế ban đầu và mở rộng Clockwork Soldier lên Lv.50 để phủ đủ cấp độ mà không phải sản xuất thêm loài quái.

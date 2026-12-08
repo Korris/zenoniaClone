@@ -1,0 +1,1157 @@
+ChatGPT (Tan Pham) https://chatgpt.com/c/6b13a669-8d8c-83ec-8a8e-b1915e56dc71 (05/12/2026), chat "Thiết kế map kế tiếp"
+
+07 — Sagittarius: Skywind Plains (Lv51–57)
+1. Chốt map tiếp theo: Galecrest Frontier
+
+Mình chọn Galecrest Frontier — map săn Lv51–56, nối trực tiếp từ Clockwork Outskirts. Chưa làm Windrunner Camp.
+
+Lý do là người chơi vừa hoàn thành vùng Libra với kiến trúc cơ khí, đền thờ và dungeon xét xử. Bước sang Sagittarius nên tạo cảm giác mở rộng thế giới ngay lập tức: thiên nhiên hùng vĩ, không gian thoáng đãng, cao nguyên lộng gió, những vách đá dựng đứng và các cây cầu bắc qua vực sâu.
+
+Không cần bắt người chơi quay về Aurelith hoặc đi qua một làng mới rồi mới được săn tiếp.
+
+Vị trí các cổng
+
+Cổng
+
+	
+
+Tọa độ ô dự kiến
+
+	
+
+Vị trí
+
+
+
+
+Clockwork → Galecrest
+
+	
+
+(70–71, 13–15)
+
+	
+
+Mép đông Clockwork
+
+
+
+
+Galecrest → Clockwork
+
+	
+
+(0–1, 36–41)
+
+	
+
+Mép tây, lệch về nam
+
+
+
+
+Galecrest → Windrunner Camp
+
+	
+
+(30–35, 0–1)
+
+	
+
+Mép bắc
+
+
+
+
+Galecrest → Celestial Archery Grounds
+
+	
+
+(70–71, 8–13)
+
+	
+
+Mép đông, lệch về bắc
+
+Tận dụng đúng lối đá hiện có bên phải bãi Clockwork Soldier, phía dưới quảng trường đồng hồ. Không cần sửa lại bố cục Clockwork.
+
+Ở đầu bên Galecrest, đường thương mại lát đá sẽ dần chuyển thành đường đất màu kem, hai bên có cột mốc bằng đá và cờ vải du mục bay trong gió.
+
+Windrunner Camp sau này sẽ là một nhánh kết nối phía bắc, đóng vai trò điểm nghỉ chân và giao thương, không phải điểm bắt buộc đi qua để sang vùng mới.
+
+2. Thiết kế map — Galecrest Frontier
+Cao nguyên và cột đá nghiêng
+Cầu vượt hẻm núi
+Kiến trúc du mục Sagittarius
+Sân field boss trên đỉnh cao nguyên
+Art direction
+
+Tên đầy đủ: Galecrest Frontier — The Windswept Highlands.
+
+Khác với Clockwork có nhiều tầng đá đỏ, bánh răng và công trình nhân tạo, Galecrest phải mang vẻ đẹp hoang dã, rộng lớn và có chiều sâu địa hình.
+
+Cỏ vàng cao nguyên
+#C5B56D — màu chủ đạo
+
+Cỏ xanh xám
+#82958E — xen kẽ cỏ vàng
+
+Đường đất trắng kem
+#E1D3B2 — đường đi và nền săn
+
+Vách đá phong hóa
+#8A969E — địa hình cao nguyên
+
+Vực sâu xanh xám
+#465E70 — tạo chiều sâu
+
+Vải du mục xanh ngọc
+#397F82 — màu nhận diện Sagittarius
+
+Đặc điểm nhận diện quan trọng nhất là các cột đá bị gió bào mòn, nghiêng đồng loạt về phía đông nam, kết hợp cỏ dài, cờ vải và những cây thân cong cùng chiều gió.
+
+Không dùng lại bánh răng, tinh thể tím, rừng cây dày hoặc các thác nước lớn của Libra.
+
+3. Bố cục tổng thể 72×48 ô
+Lv51
+Lv53
+Lv55
+Cầu / cầu thang
+Sơ đồ blockout minh họa bố cục, không phải bản collision chính xác từng ô. Chữ và ký hiệu chỉ phục vụ thiết kế.
+
+Thông số chung:
+
+Thuộc tính
+
+	
+
+Thiết kế
+
+
+
+
+Kích thước
+
+	
+
+72×48 ô
+
+
+
+
+Tile
+
+	
+
+64×64 px
+
+
+
+
+Kích thước ảnh ground
+
+	
+
+4608×3072 px
+
+
+
+
+Góc nhìn
+
+	
+
+Top-down 3/4
+
+
+
+
+Số tầng địa hình
+
+	
+
+3
+
+
+
+
+Vùng chiến đấu
+
+	
+
+4, gồm sân boss
+
+
+
+
+Đường chính
+
+	
+
+5–6 ô
+
+
+
+
+Cầu và cầu thang
+
+	
+
+4–5 ô thông thủy
+
+
+
+
+Số bãi quái
+
+	
+
+9
+
+
+
+
+Số quái thường
+
+	
+
+41
+
+
+
+
+Field boss
+
+	
+
+1
+
+Tọa độ tính từ góc trên trái, x tăng sang phải, y tăng xuống dưới, bắt đầu từ 0.
+
+Vùng A — Windward Meadow (Lv51)
+
+Vị trí: phía tây nam, tầng thấp, ngay sau cổng vào từ Clockwork.
+
+Đồng cỏ vàng rộng, những tảng đá nghiêng thấp, đường thương mại uốn quanh các mỏm đá. Đây là vùng dễ di chuyển nhất, giúp người chơi làm quen với quái mới.
+
+Cổng vào có khoảng đệm an toàn, không đặt quái sát cổng.
+
+Hai bãi săn nối với nhau bằng đường vòng quanh một cụm đá lớn.
+
+Có hai lối lên tầng giữa, một cầu thang đá phía tây và một đường dốc phía trung tâm.
+
+Không gian chiến đấu thoáng, ít vật che khuất.
+
+Vùng B — Broken Spear Canyon (Lv53)
+
+Vị trí: tây bắc và trung tâm map, tầng giữa.
+
+Đây là khu vực đặc trưng nhất của Galecrest. Những cột đá dài, nghiêng như các mũi giáo khổng lồ cắm vào cao nguyên.
+
+Địa hình gồm nhiều mỏm đá rộng nối với nhau bằng cầu gỗ và cầu đá tự nhiên. Không làm những hành lang quá hẹp khiến người chơi chỉ có thể đánh quái theo hàng dọc.
+
+Có bốn bãi săn liên kết thành vòng. Nhánh phía bắc dẫn đến cổng Windrunner Camp tương lai, nhánh phía đông vượt qua hẻm núi để sang vùng C.
+
+Vùng C — Stormwatch Ridge (Lv55)
+
+Vị trí: phía đông và đông nam, tầng cao.
+
+Cao nguyên trống trải hơn, gió mạnh, cỏ thưa, nhiều đá trắng xám và các cột mốc khắc biểu tượng cung tên.
+
+Có ba bãi săn rộng, phù hợp cho quái tầm xa và người chơi né đạn. Hai đường lên sân boss nằm ở phía nam và tây nam sân, giúp người chơi không bị dồn vào một cầu thang duy nhất.
+
+Vùng D — Crown of the Gale (Field Boss Lv56)
+
+Vị trí: đông bắc, đỉnh cao nhất map.
+
+Một quảng trường nghi lễ cổ của các bộ tộc du mục, hình tròn, đường kính khoảng 16 ô, nền đá trắng kem với họa tiết la bàn gió và cung tên Sagittarius.
+
+Không làm quảng trường đồng hồ thứ hai. Sân này nên mang cảm giác cổ xưa, hoang dã, có bốn cột đá nghiêng ở vòng ngoài và những dải cờ dài bay trong gió.
+
+Tâm sân boss: (60, 10).
+
+Phạm vi sân: x52–67, y2–17.
+
+Hai lối vào rộng 5 ô.
+
+Không có quái thường trong sân.
+
+Cổng dungeon nằm ở phía đông, có đường vòng tiếp cận mà không bắt buộc đánh field boss.
+
+4. Tọa độ các bãi quái
+
+Bãi
+
+	
+
+Phạm vi ô (x, y)
+
+	
+
+Kích thước
+
+	
+
+Quái
+
+	
+
+SL
+
+
+
+
+A1
+
+	
+
+(3–13, 31–40)
+
+	
+
+11×10
+
+	
+
+Lv51
+
+	
+
+5
+
+
+
+
+A2
+
+	
+
+(18–27, 35–44)
+
+	
+
+10×10
+
+	
+
+Lv51
+
+	
+
+5
+
+
+
+
+B1
+
+	
+
+(3–12, 9–18)
+
+	
+
+10×10
+
+	
+
+Lv53
+
+	
+
+4
+
+
+
+
+B2
+
+	
+
+(15–24, 17–26)
+
+	
+
+10×10
+
+	
+
+Lv53
+
+	
+
+5
+
+
+
+
+B3
+
+	
+
+(30–39, 31–40)
+
+	
+
+10×10
+
+	
+
+Lv53
+
+	
+
+5
+
+
+
+
+B4
+
+	
+
+(37–44, 7–16)
+
+	
+
+8×10
+
+	
+
+Lv53
+
+	
+
+4
+
+
+
+
+C1
+
+	
+
+(45–54, 34–43)
+
+	
+
+10×10
+
+	
+
+Lv55
+
+	
+
+4
+
+
+
+
+C2
+
+	
+
+(51–60, 18–27)
+
+	
+
+10×10
+
+	
+
+Lv55
+
+	
+
+5
+
+
+
+
+C3
+
+	
+
+(62–69, 18–27)
+
+	
+
+8×10
+
+	
+
+Lv55
+
+	
+
+4
+
+
+
+
+Tổng
+
+				
+
+41
+
+Mình giảm mật độ quái so với Clockwork vì kích thước quái lớn hơn và cần không gian cho animation tấn công, né đòn.
+
+Các tọa độ trên là blockout đề xuất; khi có ground hoàn chỉnh cần đối chiếu lại với chân vách, cầu thang và collision thực tế trước khi chốt spawn.
+
+5. Quy tắc địa hình và trang trí
+
+Thành phần
+
+	
+
+Yêu cầu
+
+
+
+
+Cột đá nghiêng
+
+	
+
+Cao 4–7 ô, chỉ chặn tại chân
+
+
+
+
+Cây thân cong
+
+	
+
+Tán thưa, không che cả bãi săn
+
+
+
+
+Cầu dây
+
+	
+
+Rộng 5 ô, mặt cầu đi được hoàn toàn
+
+
+
+
+Cầu đá tự nhiên
+
+	
+
+Rộng tối thiểu 4 ô
+
+
+
+
+Cầu thang
+
+	
+
+Rộng 5 ô, không đặt vật cản ở hai đầu
+
+
+
+
+Cờ du mục
+
+	
+
+Đặt ở ven đường và đầu cầu
+
+
+
+
+Cỏ dài
+
+	
+
+Không collision
+
+
+
+
+Vực sâu
+
+	
+
+Collision theo mép địa hình thực tế
+
+
+
+
+Đá vụn
+
+	
+
+Tập trung sát chân vách
+
+
+
+
+Mép nam
+
+	
+
+Hai hàng ô cuối chặn hoàn toàn
+
+Tất cả mỏm đá có mặt phẳng trông như đứng được phải có đường tiếp cận. Không vẽ các bệ cỏ đẹp nhưng không thể leo lên.
+
+Các vật cao cần tách layer riêng, pivot tại chân để Y-sort chính xác. Khi hero đi phía sau cột đá hoặc cây, phần thân cao sẽ che hero tự nhiên.
+
+6. Thiết kế quái Sagittarius
+
+Mình không chọn thỏ, sói đồng cỏ hay chim nhỏ theo bible cũ. Sau những quái cơ khí của Clockwork và các chiến binh khổng lồ trong Hall of Judgement, việc quay lại đánh động vật nhỏ sẽ làm giảm cảm giác tiến triển.
+
+Chủ đề quái mới là mãnh thú cao nguyên và những thợ săn cổ đại của gió.
+
+Tỷ lệ kích thước lineup
+Minh họa tỷ lệ silhouette, chưa phải concept art nhân vật.
+
+Quái
+
+	
+
+Level
+
+	
+
+Loại
+
+	
+
+Chiều cao
+
+	
+
+Chiều rộng thân
+
+
+
+
+Galefang Ravager
+
+	
+
+51
+
+	
+
+Cận chiến
+
+	
+
+1.6H
+
+	
+
+2.1H
+
+
+
+
+Windveil Huntress
+
+	
+
+53
+
+	
+
+Tầm xa
+
+	
+
+1.8H
+
+	
+
+1.1H
+
+
+
+
+Skyhorn Colossus
+
+	
+
+55
+
+	
+
+Cận chiến
+
+	
+
+2.0H
+
+	
+
+1.5H
+
+
+
+
+Tempest Chieftain
+
+	
+
+56
+
+	
+
+Field boss
+
+	
+
+2.8H
+
+	
+
+2.4H
+
+6.1. Galefang Ravager — Lv51
+
+Mãnh thú nanh gió
+
+Cận chiến · Cao 1.6H
+
+Mãnh thú bốn chân lai giữa sư tử răng kiếm và thú sừng núi, cơ bắp lớn, bờm dài bị gió thổi ngược về sau.
+
+Silhouette: vai cao, đầu lớn, hai chân trước cực khỏe, hai sừng cong ôm quanh bờm, hai răng nanh dài. Đuôi dài với chùm lông nhọn. Dáng thấp dần từ vai về hông.
+
+Mặt: mắt vàng hổ phách, lông mày nặng, mõm ngắn, luôn để lộ răng nanh. Không có nét dễ thương.
+
+Màu sắc: thân nâu xám đậm, bờm trắng ngà, sừng than đen, các mảng lông xanh xám. Một vài vòng giáp da và đồng cổ ở chân.
+
+Di chuyển: bước nặng nhưng nhanh, vai nhấp nhô rõ, bờm và đuôi chuyển động theo quán tính. Không chạy lon ton như sói nhỏ.
+
+Đòn đánh — Rending Claw
+
+Giai đoạn
+
+	
+
+Thời gian
+
+	
+
+Hành động
+
+
+
+
+Lấy đà
+
+	
+
+420 ms
+
+	
+
+Hạ đầu, dồn trọng lượng sang một chân, giơ chân trước
+
+
+
+
+Ra đòn
+
+	
+
+110 ms
+
+	
+
+Vồ nhẹ về trước, quét móng ngang
+
+
+
+
+Impact
+
+	
+
+160 ms
+
+	
+
+Vệt chém trắng ngà, bụi đất và tia va chạm
+
+
+
+
+Hồi thế
+
+	
+
+320 ms
+
+	
+
+Hạ chân, lấy lại thăng bằng
+
+Dùng hệ Mesh Trail + impact cận chiến hiện tại. Không cần phát triển projectile hoặc hệ VFX riêng.
+
+6.2. Windveil Huntress — Lv53
+
+Nữ thợ săn màn gió
+
+Tầm xa · Cao 1.8H
+
+Một nữ thợ săn cổ đại đeo mặt nạ, sử dụng cung dài bất đối xứng làm từ xương mãnh thú và gỗ hóa đá.
+
+Silhouette: dáng cao thanh thoát, cung dài gần bằng chiều cao cơ thể, áo choàng chia thành ba dải vải dài, vai phủ lông thú. Nhìn từ xa phải nhận ra ngay đây là quái cung thủ.
+
+Mặt: mặt nạ trắng ngà che nửa mặt trên, hai khe mắt phát sáng xanh ngọc, tóc bạc dài. Không dùng mặt robot hoặc đầu lâu.
+
+Màu sắc: xanh ngọc đậm, trắng kem, da nâu sẫm và vàng đồng nhạt.
+
+Di chuyển: bước dài, nhẹ, thân hơi nghiêng. Khi hero áp sát, có thể lùi một đoạn ngắn rồi mới giương cung.
+
+Đòn đánh — Crescent Windshot
+
+Đây là projectile mới hoàn toàn, không phải mũi tên sprite, cầu năng lượng hay sao chổi hạt.
+
+Minh họa nguyên lý hình dạng VFX.
+
+Lấy đà 550 ms: giương cung, các luồng gió từ hai đầu cung hội tụ thành một lưỡi khí hình lưỡi liềm.
+
+Ra đòn 90 ms: thả dây cung, lưỡi gió bật thẳng về phía hero.
+
+Hình đạn: cung trăng mỏng, hai đầu nhọn hướng về sau, cao 0.65H, rộng 0.35H. Không có lõi hình cầu.
+
+Chuyển động: giữ mặt lưỡi vuông góc với hướng bay, không xoay, không homing. Tốc độ khoảng 8H/s.
+
+Màu: viền xanh ngọc #50DCC0, cạnh sắc trắng #E9FFF8, phần giữa bán trong suốt.
+
+Khi trúng: lưỡi gió bung thành vòng áp suất dẹt, tách thành các mảnh khí sắc nhọn rồi tan trong 220 ms.
+
+Tầm đánh: khoảng 6H.
+
+Kỹ thuật Unity: dùng procedural curved mesh kết hợp shader alpha và distortion nhẹ, Mesh Trail ngắn ở hai đầu lưỡi, particle dạng vệt khí khi impact. Không sử dụng sprite.
+
+Điểm khác biệt chính là đạn có hình lưỡi cắt rộng, mỏng, rỗng, không xoay như ấn của Justicar và không có đuôi hạt như Chrono Sentinel.
+
+6.3. Skyhorn Colossus — Lv55
+
+Cự nhân sừng trời
+
+Cận chiến · Cao 2H
+
+Một chiến binh bán thú khổng lồ mang đặc điểm của dê núi và Minotaur, sử dụng đại đao đá phong hóa.
+
+Silhouette: thân hình tam giác ngược, vai rộng, cánh tay dài, hai sừng xoắn lớn vươn ra hai bên. Chân thú có móng guốc. Đại đao bản rộng với cạnh đá gãy tự nhiên.
+
+Mặt: mõm dê núi ngắn, râu trắng, mắt xanh băng nhỏ, vẻ mặt dữ tợn và già dặn.
+
+Màu sắc: lông xám than, giáp đá xanh xám, sừng trắng kem, vải thắt lưng xanh ngọc. Các họa tiết khắc trên giáp không phát sáng quá mạnh.
+
+Di chuyển: bước chậm, thân nặng, mỗi bước tạo một ít bụi dưới móng. Khi truy đuổi thì hạ vai, nghiêng thân về trước.
+
+Đòn đánh — Highland Cleaver
+
+Giai đoạn
+
+	
+
+Thời gian
+
+	
+
+Hành động
+
+
+
+
+Lấy đà
+
+	
+
+650 ms
+
+	
+
+Kéo đại đao ra sau vai, xoay thân
+
+
+
+
+Ra đòn
+
+	
+
+130 ms
+
+	
+
+Bổ chéo từ trên xuống
+
+
+
+
+Impact
+
+	
+
+220 ms
+
+	
+
+Vệt chém rộng, đá vụn và bụi bật lên
+
+
+
+
+Hồi thế
+
+	
+
+450 ms
+
+	
+
+Nhấc đao lên, trở về thế chiến đấu
+
+Vệt chém dài khoảng 1.6H, màu trắng xám pha xanh ngọc nhạt. Tận dụng hệ đánh cận chiến chung nhưng tăng độ nặng của impact.
+
+Không dùng xích vàng, giáp tím hay rìu hai lưỡi giống Executioner trong Hall of Judgement.
+
+7. Field Boss — Tempest Chieftain (Lv56)
+
+Thủ lĩnh cuồng phong
+
+Cao 2.8H · Rộng 2.4H · Cận chiến kết hợp kỹ năng gió
+
+Một nhân mã chiến binh khổng lồ, thủ lĩnh của những bộ tộc cổ đại từng thống trị cao nguyên Sagittarius.
+
+Mình chọn nhân mã cho field boss vì đây là sinh vật nhận diện trực tiếp của cung Sagittarius. Tuy nhiên, boss này sử dụng trường đao, còn Stormhoof Centaur trong dungeon Lv57 sau này sẽ tập trung vào cung khổng lồ và kỹ năng bắn cung thiên thể.
+
+Silhouette: thân ngựa lớn, nửa thân trên lực lưỡng, bốn chân bọc giáp nhẹ, tóc và bờm trắng dài. Mũ trụ có hai sừng kéo về sau, áo choàng xanh ngọc rách ở đuôi. Trường đao hai đầu dài khoảng 2.6H.
+
+Mặt: mặt người trưởng thành góc cạnh, râu trắng, mắt xanh sáng, vết sẹo trên má.
+
+Màu sắc: thân ngựa xám đậm, bờm trắng, giáp đồng cổ pha đá trắng, vải xanh ngọc đậm.
+
+Di chuyển: phi nước kiệu, quay người có trọng lượng, bốn chân chuyển động rõ. Không lơ lửng như các pháp sư vùng trước.
+
+Bộ kỹ năng
+
+Kỹ năng
+
+	
+
+Cảnh báo
+
+	
+
+Cơ chế
+
+
+
+
+Tempest Sweep
+
+	
+
+0.7s
+
+	
+
+Quét trường đao theo cung 140°
+
+
+
+
+Stampede
+
+	
+
+1.1s
+
+	
+
+Lao thẳng theo hành lang rộng 3 ô
+
+
+
+
+Gale Prison
+
+	
+
+1.5s
+
+	
+
+Tạo vành gió nguy hiểm, tâm vòng an toàn
+
+
+
+
+Wrath of the Highlands
+
+	
+
+2.0s
+
+	
+
+Ba luồng gió quét qua sân, có khe né giữa các luồng
+
+Tempest Sweep
+
+Chém cung rộng phía trước.
+
+Stampede
+
+Hành lang lao thẳng.
+
+Gale Prison
+
+Đứng trong tâm để né vành gió.
+
+Wrath of the Highlands
+
+Né vào hai khe an toàn.
+
+Boss chỉ cần bốn kỹ năng, không cần chia nhiều phase phức tạp như Aegis Arbiter. Đây vẫn là field boss phục vụ săn đồ ngoài thế giới, không phải dungeon boss.
+
+Kỹ năng gió sử dụng các dải mesh dài, shader nhiễu không khí, bụi và particle cỏ bị cuốn lên. Không dùng cột sáng tím vàng giống Hall of Judgement.
+
+8. Những điểm cần tránh khi triển khai
+
+Map quá vụn: không chia thành hàng chục đảo đá nhỏ. Người chơi cần không gian gom quái và sử dụng kỹ năng AoE.
+
+Cỏ quá sáng: quái có bờm trắng và giáp kem nên nền bãi săn cần tối hơn quái đủ để đọc silhouette.
+
+Cầu quá hẹp: chiều rộng 4–5 ô phải là phần thực sự đi được, không tính lan can.
+
+Quái quá đông: Galefang có thân rộng, Skyhorn có vũ khí lớn. Không để các quái thường xuyên chồng kín lên nhau.
+
+Lạm dụng hiệu ứng gió: cỏ, cờ và bụi bay nên làm bằng layer động riêng trong Unity, không vẽ các vệt gió trắng cố định vào ground.
+
+Boss giống dungeon boss tương lai: Tempest Chieftain là nhân mã trường đao thiên về sức mạnh vật lý; Stormhoof Centaur phải là cung thủ thiên thể thiên về kỹ thuật và phép thuật.
+
+9. Chốt phương án sản xuất
+
+Hạng mục
+
+	
+
+Phương án
+
+
+
+
+Map kế tiếp
+
+	
+
+Galecrest Frontier
+
+
+
+
+Tinh vực
+
+	
+
+Sagittarius
+
+
+
+
+Level
+
+	
+
+51–56
+
+
+
+
+Kết nối
+
+	
+
+Mép đông Clockwork → mép tây Galecrest
+
+
+
+
+Ground
+
+	
+
+72×48 ô, 3 tầng cao nguyên
+
+
+
+
+Bãi săn
+
+	
+
+9 bãi, 3 loài
+
+
+
+
+Quái Lv51
+
+	
+
+Galefang Ravager
+
+
+
+
+Quái Lv53
+
+	
+
+Windveil Huntress
+
+
+
+
+Quái Lv55
+
+	
+
+Skyhorn Colossus
+
+
+
+
+Field boss Lv56
+
+	
+
+Tempest Chieftain
+
+
+
+
+Làng tương lai
+
+	
+
+Windrunner Camp, cổng bắc
+
+
+
+
+Dungeon tương lai
+
+	
+
+Celestial Archery Grounds Lv57, cổng đông
+
+Thứ tự sản xuất nên là ground map → collision và kiểm tra toàn bộ đường đi → props tách layer → concept lineup quái so với hero → animation → VFX → field boss.
+
+Mục tiêu thẩm mỹ: nếu Clockwork Outskirts gây ấn tượng bằng sự tinh xảo của nền văn minh cơ khí, Galecrest Frontier phải gây ấn tượng bằng sự hùng vĩ của thiên nhiên, độ cao của địa hình và sức mạnh hoang dã của quái vật. Hai map đứng cạnh nhau nhưng nhìn vào phải nhận ra ngay là hai tinh vực hoàn toàn khác biệt.
+

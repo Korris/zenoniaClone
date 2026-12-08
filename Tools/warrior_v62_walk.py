@@ -81,6 +81,9 @@ def v64_sources():
 
 
 V64 = v64_sources()
+# Per-dir extra body scale for V6.4 pictures whose clothes-top is not comparable to the idle one (04/12: d3 drawn over the 3D
+# pose template has a tall raised hood + slimmer torso, so clothes-top -> sole made the body ~12 % too small next to the shared head).
+V64_K_MUL = {3: 1.025}  # per-dir multipliers, set after measuring the 3D-template walk against the idle (04-12)
 FILES += [p for wh in V64.values() for p in wh] + ([os.path.join(V64_SRC, "sources.json")] if V64 else [])
 
 
@@ -181,7 +184,7 @@ def cells(idle_bodies):
                 m = a & ~C.skin(f)
                 top = np.nonzero(m.sum(1) > 3)[0].min()
                 hs.append(f.shape[0] - top)
-            k = idle_h / float(np.percentile(hs, 75))
+            k = idle_h / float(np.percentile(hs, 75)) * V64_K_MUL.get(d, 1.0)
             cx = chest_cx(ib)
             bl, wl, il = [], [], []
             for f, w in zip(hf, wf):

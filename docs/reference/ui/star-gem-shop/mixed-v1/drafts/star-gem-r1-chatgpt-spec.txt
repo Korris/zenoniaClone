@@ -1,0 +1,624 @@
+Star Gem UI - vong 1 (ChatGPT, tai khoan pham tan Plus, 06/12/2026)
+Chat: https://chatgpt.com/c/6b15242c-7d7c-83ec-a78b-eaf69c667c0e
+Ref gui kem: HUD in-game current-1206 (hud_1), Mount Shop in-game (shop_1, gia cu), docs/reference/mounts/shop-ui/mount-shop-mockup-chatgpt-2.png, docs/reference/ui-style-ro-soft-adventure/03-shop.png
+Ghi chu (Claude): 5 anh vong 1 KHONG dong bo icon gem, sai so lieu (gia mount, goi nap anh history), chu tieng Viet. Chi de tham khao; ban chot o thu muc cha.
+
+===== Tra loi nguyen van cua ChatGPT =====
+ChatGPT said:
+1. Final UI design direction — Star Gem
+
+I recommend RO Soft Adventure as the unified style: cream parchment, antique-brass ornaments, soft brown borders and teal interaction buttons. Premium currency should feel valuable without making the game look like a cash-shop-heavy mobile RPG.
+
+Star Gem — final icon concept
+
+Five-point faceted crystal, cyan upper facets, lavender lower facets and a thin antique-gold rim. Distinct from the existing blue crystal skill icon and circular gold coin.
+
+Use this same icon everywhere, rather than the different crystal variants appearing in the mockups.
+
+2. UI layout specification
+
+All measurements below are target Unity UI dimensions at 1280 × 720.
+
+Component
+
+	
+
+Size / specification
+
+
+
+
+Main shop window
+
+	
+
+1200 × 650 px
+
+
+
+
+Window header
+
+	
+
+56 px high
+
+
+
+
+Navigation sidebar
+
+	
+
+160 px wide
+
+
+
+
+Currency balance
+
+	
+
+156 × 34 px
+
+
+
+
+Currency icon
+
+	
+
+26–28 px
+
+
+
+
+Top-up + button
+
+	
+
+30 × 30 px
+
+
+
+
+Primary action button
+
+	
+
+48 px high
+
+
+
+
+Confirmation dialog
+
+	
+
+560 × 380 px
+
+
+
+
+Window border
+
+	
+
+4–6 px
+
+
+
+
+Internal spacing
+
+	
+
+8–12 px
+
+Color palette
+
+Parchment background
+
+#F5EDDF
+
+Secondary panel
+
+#E7DCC9
+
+Soft brown border
+
+#927454
+
+Antique brass
+
+#C6A064
+
+Primary teal
+
+#288F83
+
+Main text
+
+#34434A
+
+Star Gem cyan
+
+#53CDEB
+
+Star Gem lavender
+
+#9061DF
+
+Insufficient balance
+
+#B94B45
+3. Screen organization
+
+I would use two main shop windows and two modal types, rather than creating a separate window for every feature.
+
+Screen 1 — HUD
+
+Keep the existing gameplay HUD layout and artwork. Only add the compact Star Gem balance in the available upper-center space.
+
+Clicking the + opens the Star Gem Center.
+
+Clicking the balance opens transaction history.
+
+Offline: disable purchasing and show a small offline indicator.
+
+Do not introduce a large permanent cash-shop banner.
+
+Screen 2 — Mount Shop
+
+Retain the approved mount artwork and the large character-mounted preview.
+
+Mount
+
+	
+
+Price
+
+	
+
+Move SPD
+
+
+
+
+Brambleback Boar
+
+	
+
+Free
+
+	
+
++30%
+
+
+
+
+Galebeak Runner
+
+	
+
+50,000 G
+
+	
+
++30%
+
+
+
+
+Moonblossom Stag
+
+	
+
+50,000 G
+
+	
+
++30%
+
+
+
+
+Imperius Leon
+
+	
+
+990 SG
+
+	
+
++40%
+
+
+
+
+Frostfang Sovereign
+
+	
+
+990 SG
+
+	
+
++40%
+
+
+
+
+Stormwing Drake
+
+	
+
+990 SG
+
+	
+
++40%
+
+
+
+
+Voidfang Kirin
+
+	
+
+990 SG
+
+	
+
++40%
+
+Use three filters: All / Standard / Legendary.
+
+Standard mounts use cream cards. Legendary mounts retain their purple backgrounds, gold frames and elemental emblems.
+
+Screen 3 — Star Gem Center
+
+Use two tabs: Top Up and Transaction History. No separate first-purchase promotion tab is necessary.
+
+Display five equally sized pack cards, progressing visually from a single crystal to a royal treasure chest.
+
+FIRST TOP-UP ×2
+
+200
+
+Star Gem
+
+Base pack
+
+First: 400
+
+20,000 ₫
+
+FIRST TOP-UP ×2
+
+500
+
+Star Gem
+
++25 bonus
+
+First: 1,000
+
+50,000 ₫
+
+FIRST TOP-UP ×2
+
+1,000
+
+Star Gem
+
++100 bonus
+
+First: 2,000
+
+100,000 ₫
+
+FIRST TOP-UP ×2
+
+2,000
+
+Star Gem
+
++300 bonus
+
+First: 4,000
+
+200,000 ₫
+
+FIRST TOP-UP ×2
+
+5,000
+
+Star Gem
+
++1,000 bonus
+
+First: 10,000
+
+500,000 ₫
+
+First-purchase rule: I recommend doubling the base amount instead of stacking the regular bonus with the first-purchase bonus. This is an assumption that needs your approval before implementation.
+
+Once a pack's first purchase is consumed, remove its ×2 ribbon and show its normal bonus.
+
+Screen 4 — Purchase confirmation
+Enough gems
+Not enough
+Confirm Purchase
+Voidfang Kirin
+
+Legendary Premium
+
+Move SPD +40%
+
+990 Star Gem
+
+Current balance
+
+1,350 SG
+
+Balance after purchase
+
+360 SG
+
+Purchase this mount permanently for your account.
+
+Confirm Purchase
+
+Cancel
+
+Interactive state demonstration. Switch between the two balance states above.
+
+For real-money top-ups, use a separate confirmation showing the pack, total gems received, localized price and payment platform. Then launch the platform's official payment flow.
+
+Screen 5 — Transaction history
+
+Use the entire content area for transaction records when the History tab is selected. Do not squeeze gem packs and history into the same area.
+
+Example:
+
+Transaction
+
+	
+
+Change
+
+	
+
+Balance
+
+
+
+
+First top-up · 100,000 ₫
+
+	
+
++2,000
+
+	
+
+2,000
+
+
+
+
+Imperius Leon
+
+	
+
+−990
+
+	
+
+1,010
+
+
+
+
+Voidfang Kirin
+
+	
+
+−990
+
+	
+
+20
+
+
+
+
+Top-up · 50,000 ₫
+
+	
+
++525
+
+	
+
+545
+
+Include date/time, transaction ID, payment platform, real-money amount where applicable, and status in the expandable transaction details.
+
+4. Required UI states
+
+State
+
+	
+
+UI behavior
+
+
+
+
+Available
+
+	
+
+Teal purchase button
+
+
+
+
+Selected
+
+	
+
+Thin gold highlighted border
+
+
+
+
+Insufficient gems
+
+	
+
+Red missing amount, Top Up button
+
+
+
+
+Insufficient gold
+
+	
+
+Disabled purchase button
+
+
+
+
+Owned
+
+	
+
+Green checkmark
+
+
+
+
+Equipped
+
+	
+
+Equipped label
+
+
+
+
+First top-up used
+
+	
+
+Remove ×2 ribbon
+
+
+
+
+Payment pending
+
+	
+
+Spinner, prevent duplicate purchases
+
+
+
+
+Payment successful
+
+	
+
+Update balance after server verification
+
+
+
+
+Payment failed
+
+	
+
+Error message and retry
+
+
+
+
+Offline
+
+	
+
+Disable premium transactions
+
+Star Gem balances and first-purchase eligibility must be server-authoritative. Never credit gems based solely on a client-side payment success callback.
+
+5. PNG assets to extract
+
+Asset production checklist
+
+0/31
+
+Currency
+
+Star Gem icon — 128 × 128
+Gold coin icon
+Currency balance frame
+Teal plus button
+
+Gem pack artwork
+
+Single Star Gem
+Small crystal pile
+Gem pouch
+Small treasure chest
+Royal treasure chest
+First top-up ×2 ribbon
+Bonus ribbon
+
+Reusable UI
+
+Main window frame — 9-slice
+Parchment background texture
+Antique-brass corner ornaments
+Header ornament
+Teal button — normal / pressed / disabled
+Neutral button
+Red cancel button
+Close and help buttons
+Standard mount card frame
+Legendary mount card frame
+Selected card border
+Price plate
+Confirmation dialog frame
+
+Functional icons
+
+Top-up icon
+Transaction history icon
+Account-bound lock
+Online / offline icon
+Success checkmark
+Warning icon
+Payment pending icon
+
+Do not bake prices, labels, balances, descriptions or transaction records into PNG assets. Render those dynamically using Unity TextMeshPro. Use 9-sliced sprites for frames and buttons.
+
+6. Corrections before production
+
+The generated images are visual mockups, not pixel-perfect production assets. Some contain inconsistent gem colors, outdated prices, incorrect speed bonuses, contradictory purchase states and incorrect example history values. They also use a larger 16:9 canvas rather than native 1280 × 720.
+
+The specifications above override those discrepancies. I would also retain your original mount sprites instead of replacing them with the mockup illustrations.
+
+Final recommendation: keep the existing gameplay HUD, adopt the cream-and-teal shop styling, standardize the cyan-lavender Star Gem icon, and use one shared Star Gem Center for all future premium purchases—not just mounts.
+
+ChatGPT can make mistakes. Check important info.
+Latest response
+
+
+
+
+Instant

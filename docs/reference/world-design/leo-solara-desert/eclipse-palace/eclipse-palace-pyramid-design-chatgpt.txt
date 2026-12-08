@@ -1,0 +1,68 @@
+Eclipse Palace -> KIM TỰ THÁP ĐEN (07/12/2026, chỉ thiết kế, CHƯA dựng vào game).
+Nguồn: ChatGPT Tan Pham, chat "Thiết kế Kim Tự Tháp Black" https://chatgpt.com/c/6b169067-b49c-83ec-8efb-c213b54f9dbc
+Người dùng duyệt hướng vùng Leo: "thành phố đang sống kiểu Ả Rập, tàn tích cổ ngoài sa mạc kiểu Ai Cập" (RO Morroc + Pyramids/Sphinx; Cairo + Giza).
+Gửi kèm: concept cũ Assets/ArtLibrary/maps/leo/concepts/eclipse-palace-master-chatgpt-3.png, Gilded Dunes sau khi đổi Necropolis thành kim tự tháp,
+crop cổng đông Gilded Dunes (eclipse-palace-dunes-gate-before-x48y12.jpg = ô x 48-72, y 12-28). ChatGPT tự quyết mọi thứ.
+
+ECLIPSE PALACE – The Black Pyramid. Dungeon Leo Lv76-78, lăng mộ của Hắc Nhật Vương.
+Giữ tên Eclipse Palace; đổi ngôn ngữ kiến trúc từ cung điện ngoài trời sang quần thể lăng mộ hoàng gia BÊN TRONG kim tự tháp đen (cutaway, không vẽ trần).
+Bản sắc 3 map Leo: Solara Oasis = thành phố Ả Rập đang sống (cọ, nước, chợ, mái vòm); Gilded Dunes = sa mạc + tàn tích Ai Cập sa thạch vàng;
+Eclipse Palace = kim tự tháp đen của vua bị tha hoá (đá đen, vàng cổ, nghi lễ nhật thực).
+
+1. Bố cục (giữ tiến công tây -> đông của concept cũ; sân ngoài trời / vách / ban công -> phòng mộ, hành lang nghi lễ, điện thờ khép kín)
+| Khu | Ô | Cỡ | Cấp |
+| Lion Gate (tiền điện sư tử) | x2-14, y18-30 | 13 x 13 | 76 |
+| Hall of Guardians (điện hộ vệ) | x18-32, y17-32 | 15 x 16 | 76 |
+| Hall of Embalming (điện ướp xác, nhánh bắc) | x18-44, y2-14 | 27 x 13 | 76-77 |
+| Hall of Ashes (điện tro tàn, nhánh nam) | x18-44, y33-44 | 27 x 12 | 77-78 |
+| Judgement Chamber (điện phán xét, hội tụ) | x38-47, y18-30 | 10 x 13 | 77-78 |
+| Eclipse Throne (điện Hắc Nhật, boss) | x49-70, y13-33 | 22 x 21 | boss 78 |
+A. Lion Gate: portal về Gilded Dunes ở (2,24) sát cạnh tây; 2 tượng sư tử đá đen mắt vàng cổ KHÔNG phát sáng; tường khối lớn phù điêu mặt trời + đoàn quân;
+   gần portal là vùng an toàn, không spawn; lối đông rộng 6 ô sang Hall of Guardians.
+B. Hall of Guardians (thay Central Junction): sàn bazan xám đen, hoa văn mặt trời đồng khảm phẳng; tượng vệ binh + cột vuông chữ tượng hình sát tường, không vật lớn giữa
+   phòng; 3 hướng đi tiếp bắc / nam / đông. Quái: Eclipse Templar Lv76.
+C. Hall of Embalming: quan tài đá đen, quách mạ vàng, bình canopic, phù điêu ướp xác SÁT TƯỜNG BẮC; đèn dầu hổ phách yếu; sàn hoạ tiết các pha nhật thực không sáng.
+   Quái: Solar Revenant Lv77 + Eclipse Templar Lv76.
+D. Hall of Ashes: phòng hành lễ bị thiêu: đá ám khói, vết nứt TỐI, tro bụi, phù điêu vỡ sát tường, tượng đầu sư tử đen cầm quyền trượng ở rìa; không dung nham / khe sáng.
+   Quái: Royal Executioner Lv77-78 + Solar Revenant Lv77.
+E. Judgement Chamber: 2 tượng thần đầu chó rừng đá đen sát vách, phù điêu cân phán xét linh hồn; cửa sang boss là lối kiến trúc thường rộng 6-7 ô, không ánh portal;
+   chỉ 1 nhóm hộ vệ nhỏ. Quái: Royal Executioner + Eclipse Templar Lv78.
+
+2. Eclipse Throne (điện boss): 22 x 21 ô (1408 x 1344 px), ngai gần (60,13) trên bục thấp có bậc thang thật; tâm biểu tượng nhật thực (60,24); boss xuất hiện ~(60,20).
+   Sau ngai: phù điêu Hắc Nhật khổng lồ (đĩa mặt trời đen, cánh Horus vàng cổ, 2 tượng sư tử). Lối vào từ tây, cột sát chu vi, KHÔNG cột giữa / vực / hồ / vật cản giữa sân.
+   Biểu tượng nhật thực dưới sàn = khảm đá đen + vàng xỉn, tuyệt đối không quầng sáng. Phòng rộng ~12 lần chiều cao hero, đủ cho 5 skill Ra'Khalor.
+
+3. Quái: GIỮ cả 4, đổi trang phục sang Ai Cập, không đổi bộ skill.
+- Eclipse Templar Lv76-77: giáp phiến Ai Cập đen vàng, khăn nemes, cổ áo bản rộng, trường kích mặt trời.
+- Solar Revenant Lv77: xác ướp lơ lửng + nhật luân vỡ, thêm mặt nạ tang lễ vàng nứt, vải liệm ngà xám.
+- Royal Executioner Lv77-78: đầu sư tử + đại phủ, giáp hoàng gia Ai Cập, váy chiến binh ngắn, đai vàng bản lớn.
+- Ra'Khalor the Black Sun King Lv78: vua sư tử đen + vương miện pharaoh, cổ áo hoàng gia, giáp obsidian viền vàng, quyền trượng nhật thực; dáng pharaoh bị nguyền
+  (khác field boss thú Azrakhan ngoài Gilded Dunes).
+(ChatGPT ghi chiều cao 1,3H / 1,5H / 1,9H / 3-3,3H, thấp hơn thiết kế vùng cũ 2,1H / 2,3H / 2,7H / 3,8H trong leo-region-design-chatgpt.txt: khi làm sprite phải chốt lại.)
+
+4. Bảng màu: Obsidian #29262E (đá kiến trúc), Basalt #413B46 (tường), Ash Stone #655B65 (sàn chiến đấu), Ancient Gold #B69A60 (phù điêu, viền),
+   Royal Gold #D2AC59 (tượng, ngai), Royal Crimson #702D38 (vải lễ), Amber #F5AD46 (lửa đèn dầu), Eclipse Violet #50364F (điểm nhấn tối).
+   Tỉ lệ: 60 % đá đen, 25 % đá xám, 10 % vàng cổ, 3 % đỏ tím, 2 % nguồn sáng. Không tối kiểu hang kinh dị: sàn sáng hơn tường 20-30 %.
+   Nguồn sáng chỉ ở đèn dầu sát vách, ngai và portal thật; không cột sáng giữa phòng, không tia nhật thực xuyên trần.
+
+5. Mặt tiền cổng ở Gilded Dunes (GildedDunesMap.EclipseGateSpot (62,25), cửa hàng 24 đang chặn): giữ ~60 % ý cổng hiện tại:
+   vách đá sau 2 tượng sư tử -> mặt nghiêng kim tự tháp obsidian đen; 2 sư tử chuyển sang đá đen viền vàng; giữ mặt trời đen trên cửa + thêm cánh Horus;
+   vòm tròn -> cửa đá HÌNH THANG, lanh tô khối lớn; GIỮ cầu thang, sân tiếp cận, hướng vào cửa, bề rộng lối; giữ portal (62,25) và ánh cam trong lòng cửa (portal thật).
+   Kim tự tháp đen phải khác hẳn cụm tháp vàng Necropolis để nhìn xa đã biết là dungeon cấp cao.
+   Concept: eclipse-palace-dunes-gate-facade-chatgpt-1.png (ChatGPT sửa crop cổng nhưng PHÓNG TO khung ~1,5x, không ghép thẳng được: khi dựng phải xin vẽ lại khoá
+   khung theo crop gốc rồi đo lệch, xem map-design-rules quy trình sửa tại chỗ).
+
+6. Quy tắc khi dựng vào Unity (ChatGPT): hành lang đi được 5-7 ô; phòng săn >= ~14 x 12; 1 portal cạnh tây vào / ra; cửa giữa các phòng mở thông, không sáng;
+   tường / cột sát chu vi; tượng, quan tài chặn ở chân, phần cao là mảnh che (điều 11 map-design-rules); điện boss không vật cản; y45-47 chặn hết; sàn hoa văn tối, không bloom.
+   Toạ độ là đề xuất, chưa phải lưới va chạm: kiểm flood fill, bề rộng cửa, chân vật, bậc thang thật khi ghép tranh.
+
+7. Concept toàn map
+- V1: eclipse-palace-black-pyramid-concept-chatgpt-1.png. ChatGPT tự chấm 7,8/10 (kiến trúc Ai Cập 9, màu 8,5, bố cục 8, không gian săn 7, điện boss 9, ánh sáng gameplay 5,5).
+  P0: 3 biểu tượng nhật thực sàn phát sáng quá mạnh; 2 hố đá tím phát sáng (thay bằng khối móng đá tối); cầu thang nam điện boss dẫn xuống sân cụt (bỏ, khép tường nam);
+  2 nút giao trung tâm nhỏ (mở rộng Hall of Guardians thành phòng săn thật).
+  P1: quan tài / obelisk phòng nam sát tường hơn; đèn dầu dịu 25-35 %; phân biệt rõ Embalming (bắc) / Ashes (nam). Cổng tây 8,5: V1 vẽ tượng chó rừng, phải đồng bộ
+  sư tử đá đen như mặt tiền ngoài; chân cầu thang nối vùng đi được, portal ~(2,24).
+- V2 (CHỐT làm concept): eclipse-palace-black-pyramid-concept-chatgpt-2.png. ChatGPT chấm 9/10 (V1 7,8): 4 P0 đạt (nhật thực sàn khảm tối không bloom, 2 hố tím -> móng đá
+  tối, bỏ cầu thang + sân cụt nam điện boss, Hall of Guardians mở rộng). Không còn P0 (kiểm bề rộng hành lang trên lưới 72 x 48 khi dựng).
+  P1 xử lý khi vẽ cửa sổ chi tiết (giữ bố cục / đường V2, không vẽ V3): quan tài + bàn lễ Hall of Embalming còn giữa phòng -> sát tường; Hall of Ashes bớt ~30 %
+  vụn đá + đốm than đỏ; cổng tây đã có sư tử nhưng cửa còn vòm tròn -> hình thang như mặt tiền ngoài; đèn dầu dịu thêm 15-20 %.

@@ -1,0 +1,19 @@
+Cancer: chỗ đặt làng người cá "Mermaid Palace" (05/12/2026)
+
+Người dùng: "hình như có 1 cái làng ở đáy biển phải không, design nó thành 1 mermaid palace luôn đi".
+World design cũ chưa có làng dưới biển (Cancer Lv19-26: làng Pearlharbor là cảng TRÊN mặt nước, map săn Silvermoon Shores, dungeon Lunar Reef Temple dưới đáy biển).
+
+Hỏi ChatGPT (tài khoản "pham tan" Plus, chat "Thiết kế làng người cá" https://chatgpt.com/c/6b13cdfa-f1f8-83ec-8139-7a33347f62d9), để ChatGPT tự quyết. ChatGPT chọn phương án B:
+- GIỮ Pearlharbor là thành phố cảng trên mặt nước (biến nó thành thành phố dưới nước thì mất bản sắc cảng, vùng Cancer kém đa dạng).
+- THÊM một làng riêng dưới đáy biển: "Nacreveil Palace – Cung điện Xà Cừ" (tên riêng của mình, không dùng tên / bố cục / hình dáng "Mermaid Palace" của Trickster Online), cung điện hoàng gia của tộc người cá vùng Cancer.
+- Nối map:
+  - Pearlharbor -> Nacreveil Palace: vòm kết giới thủy triều ở cuối bến cảng Pearlharbor; vào làng ở CỔNG THỦY TRIỀU NAM. Kết giới cho nhân vật thở / đi lại bình thường dưới nước (không hệ bơi / oxy).
+  - Nacreveil Palace -> Lunar Reef Temple: CỔNG VỎ SÒ HOÀNG GIA phía đông làng, nối tới cổng vỏ sò cổ tây nam của dungeon (cổng dungeon đang đóng có thể làm cơ chế mở khoá bằng nhiệm vụ).
+  - Waystone ở giữa quảng trường: mở sau lần đầu tới làng.
+- Cancer theo bản này: Pearlharbor (cảng, mặt nước) -> Nacreveil Palace (làng dưới nước) -> Lunar Reef Temple (dungeon dưới nước); Silvermoon Shores vẫn là map săn trên bờ của Pearlharbor.
+
+Thiết kế chữ đầy đủ + bảng toạ độ + bảng màu: docs/reference/world-design/nacreveil-palace/nacreveil-palace-design-chatgpt.txt
+Mood test (ChatGPT tự chấm dưới nước 9/10): docs/reference/world-design/nacreveil-palace/nacreveil-palace-mood-test-chatgpt-1.png (+ -review-chatgpt.txt)
+Bản tổng thể dùng làm bố cục: Assets/ArtLibrary/maps/cancer/nacreveil-palace/nacreveil-palace-master-chatgpt-2.png (+ docs/.../nacreveil-palace-master-review-chatgpt.txt)
+
+Hiện trạng trong game: xem mục 05/12 "NACREVEIL PALACE" trong docs/pending-tasks.md (Pearlharbor chưa có nên cổng nam vẽ nhưng chặn).

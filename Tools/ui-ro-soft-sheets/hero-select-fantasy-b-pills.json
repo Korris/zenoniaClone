@@ -1,0 +1,16 @@
+{
+ "source": "Assets/ArtLibrary/ui/hero-select-fantasy/src/hero-select-fantasy-sheet-b-pills-chatgpt-1.png",
+ "key": "#FF00FF",
+ "key_mode": "edge",
+ "out": "Assets/Resources/Sprites/ui/hero-select-fantasy/",
+ "borders_file": "Tools/ui-ro-soft-sheets/hero-select-fantasy-borders.json",
+ "contact_dir": "docs/reference/ui/hero-select-fantasy/art-contact",
+ "ui_meta": true,
+ "rim_from_body": 3,
+ "flatten_edges": 6,
+ "rows": [
+  [{"name": "name-plate", "border": [54, 0, 54, 0]}, {"name": "name-plate-selected", "border": [54, 0, 54, 0]}, {"name": "btn-next", "border": [68, 0, 68, 0]}, {"name": "btn-back", "border": [68, 0, 68, 0]}],
+  [{"name": "gold-skip", "skip": true}, {"name": "step-skip", "skip": true}, {"name": "step-active-skip", "skip": true}, {"name": "field-skip", "skip": true}],
+  [{"name": "error-skip", "skip": true}, {"name": "bar-track", "border": [22, 0, 22, 0]}, {"name": "bar-fill-white", "border": [20, 0, 20, 0]}, {"name": "divider-skip", "skip": true}]
+ ]
+}

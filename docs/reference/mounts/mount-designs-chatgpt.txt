@@ -1,0 +1,107 @@
+THÚ CƯỠI (MOUNT): CONCEPT CHATGPT (05/12/2026)
+Người dùng: "design giúp tui 4 con pet cưỡi thử phải theo art style của game nhé"
+Chat ChatGPT (Tan Pham, Plus): "Thiết kế pet cưỡi" https://chatgpt.com/c/6b141e09-6d38-83ec-9c84-2edcd04e1ef6
+ChatGPT tự chọn loài, tên, chủ đề. Ảnh style gửi kèm: lineup hero V6.2 (`character-trickster-style/lineup-v6-proportion-chatgpt.png`),
+quái Taurus (`world-design/concepts/taurus-monsters-lineup-4c-2.png`), quái Hall of Judgement
+(`Assets/ArtLibrary/monsters/libra/concepts/hall-of-judgement-monsters-lineup-chatgpt-3.png`), ảnh chụp map Bramblewood trong game
+(`bramblewood-ingame-overview.png`).
+CHỈ LÀ CONCEPT, chưa có gì trong game. Chờ người dùng chọn / duyệt.
+
+Ảnh:
+- mounts-concept-sheet-chatgpt.png     = BẢN CHỐT (bản sao của v4), ChatGPT chấm 9,2/10 "ĐẠT, CHỐT V4 FINAL"
+- mounts-concept-sheet-chatgpt-v1.png  bản đầu; người cưỡi SAI (Warrior đời cũ tóc đỏ của lineup quái Taurus), ChatGPT tự chấm 7,5
+- mounts-concept-sheet-chatgpt-v2.png  người cưỡi đúng V6.2 nhưng ChatGPT tự đổi bộ thú (sói, chim đeo kính bay, hươu pha lê), lệch
+                                       thiết kế chữ; ChatGPT tự chấm 7,1 và BỎ
+- mounts-concept-sheet-chatgpt-v3.png  đúng bộ 4 con + Warrior đứng làm chuẩn tỉ lệ + tên; 8,7, nhưng mặt Leon giống sói
+- mounts-concept-sheet-chatgpt-v4.png  sửa từ v3: đầu Leon thành sư tử (mõm ngắn, tai tròn, bờm dày, bờm vàng kem); 3 con kia giữ thiết kế
+
+=== THIẾT KẾ (lời ChatGPT, tóm gọn) ===
+Bốn loài khác dáng, khác kiểu chạy, tiến triển từ tân thủ tới endgame; RO Soft Adventure: dễ thương, tươi sáng, càng về sau càng uy
+nghi. Mốc level / điều kiện mở khoá là đề xuất, chưa cố định.
+
+01. Brambleback Boar - Lợn Rừng Gai (9,0/10)
+- Chủ đề: rừng nguyên sinh, Taurus - Bramblewood.
+- Tính cách: bướng bỉnh, ham ăn, trung thành, thích húc vào mọi thứ.
+- Nhận diện: thân tròn chắc, lông nâu cam, hai nanh trắng lớn, bờm lá xanh, giáp gỗ khắc rune, yên da + túi hành trang.
+- Animation: chạy lạch bạch, tai và lá trên lưng nảy theo bước.
+- Mở khoá: Lv.10, chuỗi nhiệm vụ thuần hoá thú rừng. Mount phổ thông đầu tiên, đồng bộ với quái Bramble Boar.
+
+02. Galebeak Runner - Điểu Phong Hành (9,3/10, "con thành công nhất bộ")
+- Chủ đề: đồng cỏ, cao nguyên gió, Galecrest Frontier.
+- Tính cách: nhanh nhẹn, hiếu kỳ, thân thiện, thích chạy đua.
+- Nhận diện: chim chạy hai chân, thân gọn, mào gió xanh ngọc, lông kem-vàng, đuôi xoè lớn, mỏ vàng, yên du hành nhẹ;
+  KHÔNG kính phi công (bản chốt, hợp fantasy hơn).
+- Animation: sải chân dài, đầu nhún, đuôi + mào chuyển động theo gió.
+- Mở khoá: Lv.25, chuỗi nhiệm vụ đua đường dài hoặc giao hàng tốc hành. "Con mang tinh thần Ragnarok rõ nhất."
+
+03. Moonblossom Stag - Linh Lộc Nguyệt Hoa (8,6/10)
+- Chủ đề: rừng linh thiêng, shrine cổ, ánh trăng và hoa dại.
+- Tính cách: điềm tĩnh, thanh lịch, dịu dàng, chỉ gần người được công nhận.
+- Nhận diện: lông trắng kem, lá non + hoa trắng, sừng vàng nhạt phát sáng mềm, đá xanh ngọc, yên thêu hoa văn thiên nhiên;
+  KHÔNG đẩy mạnh pha lê (bản chốt).
+- Animation: chạy bằng bước nhảy nhẹ, để lại vài cánh hoa / đốm sáng nhỏ.
+- Mở khoá: Lv.40, nhiệm vụ thánh địa hoặc đổi nguyên liệu từ boss thiên nhiên. Hợp Wizard / Cleric, không giới hạn class.
+- ChatGPT: sừng vẫn hơi cao, đồ treo trên sừng hơi nhỏ; không ảnh hưởng nhận diện, không cần vẽ lại.
+
+04. Judicator Leon - Thánh Sư Phán Quyết (9,3/10 sau khi sửa ở v4)
+- Chủ đề: Hall of Judgement, quyền năng phán quyết; vàng - trắng - tím.
+- Tính cách: kiêu hãnh, uy nghiêm, dũng mãnh, bảo hộ chủ nhân.
+- Nhận diện (cập nhật theo v4): sư tử thân trắng, BỜM VÀNG KEM, giáp hoàng kim, áo choàng tím, tinh thể tím, móng lớn, rune phán quyết.
+- Animation: sải bước mạnh, bờm + vải giáp chuyển động, rune tím hiện nhẹ khi tăng tốc.
+- Mở khoá: Lv.50+, đổi nguyên liệu hiếm từ nhánh Hall of Judgement / boss Aegis Arbiter. Mount cao cấp, sưu tầm.
+
+=== TỈ LỆ ===
+Mục tiêu ban đầu ChatGPT đề ra (hero đứng = 1,00H, tính cả người cưỡi): Boar 1,60H, Galebeak 1,75H, Moonblossom 1,90H, Judicator 2,00H.
+Đo thực tế trên v3 (ChatGPT ước): Boar 1,29H, Galebeak 1,29H, Moonblossom 1,42H, Leon 1,34H. ChatGPT: nhỏ hơn mục tiêu nhưng HỢP HƠN
+cho game online 2.5D (ít che quái / người khác); hero ~60 px trên màn hình thì mount + người cưỡi ~77-85 px. Chưa thử trong game.
+Người cưỡi: đầu giữ cỡ như khi đứng, ngồi thật trên yên, gối gập, chân ôm hai bên thân, tay nắm dây cương; cùng góc 3/4.
+
+=== TỰ REVIEW CỦA CHATGPT QUA CÁC BẢN ===
+V1 (7,5/10): ý tưởng 9, style 8,5, tỉ lệ 8, đúng hero V6.2 5 (lỗi lớn nhất), tư thế 7, đọc khi thu nhỏ 7,5.
+  Boar 8,3 (lá xanh lẫn vào cỏ), Galebeak 8,6, Stag 7,8 (sừng cao, nhiều hoa nhỏ), Leon 7,3 (giống boss gắn yên, hào quang quá to).
+V2 (7,1/10): lệch brief (sói thay sư tử, chim đeo kính steampunk, hươu pha lê), không tên, không Warrior đứng. Sói 7,9, Boar 8,4,
+  chim kính 8,3, hươu pha lê 7,5. Quay về bộ theo thiết kế chữ.
+V3 (8,7/10): Boar 9,0, Runner 9,3, Stag 8,6, Leon 8,1 (mặt giống sói: mõm dài, mũi nhọn, tai tam giác).
+V4 (9,2/10): Leon 9,3, ba con kia giữ điểm; nét / sắc độ ba con kia đổi nhẹ so với v3 nhưng thiết kế, dáng, tỉ lệ giữ nguyên.
+  ChatGPT: "ĐẠT, CHỐT V4 FINAL"; bước sau nếu làm: sprite sheet 8 hướng + animation cưỡi.
+
+=== THÚ CƯỠI BÁN SHOP (PREMIUM), 05-06/12/2026 ===
+Người dùng: "làm con sói và sư tử ngầu ngầu lên 2 con đó sẽ bán trong shop , co thể đề xuat cho tui 2 con nữa để bán shop và những
+con bán shop phải đẹp và ngầu". Sau khi xem 2 đề xuất: "sao 2 con mới nó nhìn xịn hơn hẳn sói và sư tử vậy làm 4 con có vẻ đẹp ngầu
+ngang nhau" => duyệt rồng + kỳ lân, cả 4 con là mount shop, vào game hết.
+Chat ChatGPT (Tan Pham, Plus): cùng chat "Thiết kế pet cưỡi" https://chatgpt.com/c/6b141e09-6d38-83ec-9c84-2edcd04e1ef6
+ChatGPT tự đặt tên bộ: "Legendary Premium Collection", mỗi con một nguyên tố.
+
+Ảnh:
+- shop-mounts-lineup4-chatgpt-final.png  = BẢN CHỐT (bản sao v2): 4 con cạnh nhau, hero V6.2 cưỡi, ChatGPT chấm 9,5 / 9,5 / 9,4 / 9,4 "đều".
+- shop-mounts-lineup4-chatgpt-v1.png     lineup đầu; ChatGPT tự chấm lại: sói 8,3, sư tử 8,5 vs rồng / kỳ lân 9,5 => chưa đều, vẽ lại.
+- premium-mounts-wolf-lion-concept-chatgpt-v1.png  Frostfang + Solaris Leon (sư tử còn giống Judicator cũ)
+- premium-mounts-wolf-lion-concept-chatgpt-v2.png  Frostfang + Imperius Leon (pastel; người dùng thấy nhạt hơn 2 con đề xuất)
+- shop-mount-proposals-chatgpt-v1.png / -v2.png    đề xuất Stormwing Drake + Voidfang Kirin (v1: chữ ChatGPT ghi nhầm
+  "Obsidian Drakaris / Raijin Kirin", ChatGPT chốt theo ảnh: Stormwing + Voidfang)
+
+01. Frostfang Sovereign - Băng Lang Đế Vương (id frostfang): vua sói băng; V4: lông trắng bạc + cobalt đậm, giáp thép xanh đen viền
+    vàng, tinh thể băng sắc, mắt xanh băng lạnh. Aura: bão tuyết, sương lạnh, mảnh băng sát chân.
+02. Imperius Leon - Đế Sư Hoàng Kim (id leon, THAY art Judicator Leon): sư tử chiến trận mặt trời; V4: bờm lửa vàng cam chân đỏ, chiến
+    bào đỏ rượu vang, giáp đen viền vàng, đá đỏ cam, mắt hổ phách, giáp vai cánh. Aura: nhật diệm vàng đỏ, tàn lửa quanh móng.
+03. Stormwing Drake - Bạo Lôi Long (id drake): rồng chiến sấm; vảy xanh đen, mắt xanh điện, sừng vàng, giáp hoàng kim, tinh thể lam,
+    cánh màng xanh (sheet chạy: cánh GẬP sát thân). Aura: tia điện quanh chân + sống lưng.
+04. Voidfang Kirin - Hư Không Kỳ Lân (id kirin): thần thú hư vô; thân tím đen, mắt tím sáng, bờm trắng tím, sừng vàng, rune xoáy,
+    móng giáp vàng. Aura: hạt tím, khói hư không, vệt sáng sau bước.
+ChatGPT: giá trị premium nằm ở ngoại hình + animation + aura độc quyền, không phải phóng to thú hay tăng tốc.
+Sheet chạy: Assets/ArtLibrary/mounts/<mount>/<short>-run-chatgpt-N.png (nền #00FF00, aura KHÔNG vẽ vào sprite; game làm Particle System).
+Sheet sói / sư tử bản v2 (pastel, trước khi đổi V4) giữ ở <mount>/old-v2-design/.
+
+=== MOUNT SHOP (06/12/2026, cùng chat) ===
+Người dùng chốt: có shop (giao diện mua, giá, tiền tệ, lưu sở hữu); 4 con shop giữ +50 %; xoá art Judicator Leon cũ; KHÔNG đổi tên Frostfang;
+aura theo nguyên tố (Leon tàn lửa sắc, Frostfang mảnh băng, Drake tia sét gấp khúc, Kirin vệt xoáy hư không).
+ChatGPT: giá 150,000 G mỗi con (đồng giá: cùng hạng Legendary, cùng +50 %, chọn theo ngoại hình; ~3.500 quái Lv25 => mục tiêu dài hạn, cân lại theo
+vàng Lv60-90); bán bằng VÀNG vì game chưa có tiền premium; mở bằng HUD -> More -> Mounts (có thể thêm NPC "Mount Keeper" ở Aurelith, cùng cửa sổ);
+C chỉ để cưỡi / xuống thú đang trang bị. Bố cục: cột trái 2 trang (Legendary Mount Shop / My Mounts n/7), giữa lưới thẻ (Legendary hàng trên,
+Free "Always Owned" hàng dưới), phải preview trên bệ đá quảng trường + Move SPD + Element Aura + Purchase / Equip.
+Mockup: shop-ui/mount-shop-mockup-chatgpt-2.png. Mảnh UI + chân dung: shop-ui/*contact*.png. Review trong game: shop-ui/ingame-review-chatgpt-v1.txt.
+
+06/12 CHỐT LẠI (người dùng, Star Gem; plans/261206-1545-star-gem-premium-currency-mount-shop): giá + tốc độ ở trên ĐÃ ĐỔI.
+- Heo rừng free (+30 %). Galebeak Runner ("gà") và Moonblossom Stag ("hươu") bán 50.000 G mỗi con (+30 %), mua một lần, theo TÀI KHOẢN.
+- 4 con xịn (Leon / Frostfang / Drake / Kirin) 990 Star Gem mỗi con, nhanh +40 % (= nhanh hơn thú thường 7,7 %), Star Gem chỉ online, server-api quyết giá.
+- Aura premium giữ. Cưỡi online có từ protocol 41.

@@ -1,0 +1,7 @@
+ChatGPT Tan Pham, chat "Vẽ sprite đi Sunfang" https://chatgpt.com/c/6b1611c3-7398-83ec-8f7e-64ce828f0e31 (07/12/2026)
+Review trong game Sunspine Ravager (id leoSunfangRavager, basilisk thay sư tử). Ảnh: rv-boss-pair_3 (cạnh Azrakhan), rv-basin_1 (Sunfang Basin), g8 (phóng to trái / phải / vồ xuống), rv-basin-zoom_3 (camera gần, 3 con).
+
+Điểm: (a) khác Azrakhan 9,8 / (b) đọc hình cỡ game 9,0 / (c) tỉ lệ so hero + boss 8,8 / (d) màu trên nền cát 8,8 / (e) hướng, lật 9,3 / (f) đòn vồ 8,7 => tổng 9,1 ĐẠT.
+P1: không có (chồng quái lên hero = lỗi tách quái chung, không tính).
+P2 (chưa làm): giảm sáng vảy đỏ 5-8 % (vảy hơi hoà với đá đỏ); nhịp vồ đề xuất F1 220 / F2 100 / F3 140 / F4 180 ms, hit-stop 40-50 ms ở F3 + bụi cát tiếp đất; collider không tính đuôi + gai lưng.
+Kết luận: không vẽ lại sheet đi / đánh; chốt asset. Concept tự chấm 9,4.

@@ -1,0 +1,55 @@
+ChatGPT design plan for region route maps (05/12/2026, account Tan Pham Plus, chat 'Thiết kế bản đồ vùng' https://chatgpt.com/c/6b13e64d-e2c4-83ec-9672-37c7203d15b9)
+SVG concept sketches stripped; text kept as ChatGPT wrote it.
+
+assistant/text: Mình đã đọc toàn bộ `map-connections.txt` và đối chiếu với ba ảnh tham khảo. Đề xuất thiết kế hệ thống **Asteria – Regional Map & Travel Routes**, gồm **4 bản đồ vùng + 1 sơ đồ tuyến đường tổng**.
+Mình muốn giữ tính trực quan của bản đồ Trickster Online, nhưng sử dụng art fantasy riêng của Asteria và đồng bộ với bộ UI RO Soft Fantasy hiện tại. Đây phải là bản đồ giúp người chơi tìm đường thực tế, không chỉ là tranh minh họa thế giới.
+## 1. Phong cách thiết kế chung
+    **Art bản đồ**
+    Địa hình thu nhỏ, vẽ tay, góc nhìn từ trên xuống 3/4, màu sắc tươi sáng, mềm mại.
+    **Khung giao diện**
+    Trắng kem, xanh pastel, viền xanh xám, bo góc nhẹ theo RO Soft Fantasy.
+- Mỗi map là một khu vực hình chữ nhật riêng, bên trong có tranh địa hình thu nhỏ đặc trưng của map thật.
+- Giữ hướng Bắc ở trên, không xoay hoặc lật các map.
+- Các khu vực nối bằng đường ngắn giữa hai cổng tương ứng, không bắt buộc phải áp sát cạnh nhau.
+- Không dùng nền giấy da nâu như Trickster; ưu tiên màu sắc sáng, sạch, dễ đọc trên mobile.
+- Tỉ lệ khung thiết kế chung: **1536 × 1024**, ngang 3:2.
+## 2. Bố cục từng vùng
+Các sơ đồ dưới đây chỉ là bố cục concept, chưa phải art hoàn chỉnh.
+  **Chủ đề:** đồng cỏ xanh, làng mái ngói, cối xay gió, cổ thụ và phế tích rễ cây.
+  Willowbrook ở trên, Clover Meadows ở dưới, Shrine bên phải. Tuyến đi Aurelith xuất phát từ trạm xe phía tây làng.
+  Hai cổng nối làng và đồng cỏ đều nằm về phía nam trong map gốc, nên phải dùng đường nối vòng, không tự ý đổi vị trí cổng.
+  **Chủ đề:** thành phố trắng vàng, tháp đồng hồ, bánh răng đồng, thánh điện đá cổ.
+  Capital nằm dưới, Clockwork ở giữa, Hall of Judgement ở phía trên lệch trái. Đường phía đông Clockwork dẫn sang Sagittarius.
+  Thể hiện cả cổng tây tạm thời của Capital về Willowbrook bằng mũi tên một chiều riêng.
+  **Chủ đề:** cao nguyên, vách núi vàng, đồng cỏ gió, cối xay và thánh địa cung thủ.
+  Galecrest là map trung tâm, nối Libra ở phía tây và dungeon ở phía đông. Windrunner Camp nằm trên cùng, giảm bão hòa màu và có khóa tại cổng bắc.
+  **Chủ đề:** cung điện ngọc trai, san hô, ánh trăng dưới đáy biển, bến cảng nhiệt đới.
+  Thiết kế hai tầng cảnh quan: đáy biển và mặt biển. Nacreveil nối Lunar Reef; Pearlharbor và Silvermoon Shores hiển thị dạng Coming Soon.
+  Cancer hiện chưa kết nối với thế giới chính. Không vẽ tuyến tàu đang hoạt động hay đường từ Silvermoon tới dungeon.
+## 3. Quy chuẩn ký hiệu
+    Cổng đang hoạt động
+    Đường đi bộ hai chiều
+    Tuyến phương tiện di chuyển
+    Tuyến dự kiến, chưa sử dụng được
+**Quan trọng:** tọa độ cổng và boss sẽ được đặt bằng code theo phần trăm chiều rộng và chiều cao từng map. Không ép cổng ra sát mép khung nếu tọa độ thực tế nằm sâu bên trong.
+## 4. Có cần sơ đồ tổng không?
+**Có.** Nên có thêm tab World Routes, trình bày như sơ đồ tuyến giao thông fantasy. Không cần vẽ lại toàn bộ World Master Plan V2.
+Sau này có thể cho người chơi chọn điểm đến và highlight chuỗi map phải đi qua bằng thuật toán BFS trên travel graph lấy từ code.
+## 5. Có chữ hay không?
+Mình chọn **vẽ art hoàn toàn không chữ**, sau đó dùng Unity TextMeshPro và UI overlay để hiển thị thông tin.
+| Layer | Nội dung |
+|---|---|
+| Background | Cảnh quan tổng thể của vùng |
+| Map Art | Tranh thu nhỏ từng map |
+| Connections | Đường nối, mũi tên, tuyến xe/tàu |
+| Markers | Portal, boss, khóa, vị trí người chơi |
+| Labels | Tên map, Lv, Safe Zone, Coming Soon |
+Font **Nunito Bold / ExtraBold**, chữ navy `#32566B`, đồng bộ HUD hiện tại.
+Cách này tránh sai chính tả, dễ dịch ngôn ngữ, cập nhật level, mở thêm map và thay đổi đường nối mà không cần vẽ lại art.
+## 6. Các lưu ý phát hiện từ file code
+- Cancer chỉ là cụm map test, chưa thể đến từ thế giới chính.
+- Tuyến Willowbrook ↔ Aurelith hiện luôn mở trong code, chưa có điều kiện nhiệm vụ.
+- Mooncarapace Lv27 dù Cancer có dải level 19–26: giữ nguyên theo code.
+- Không thêm đường tới Gemini, Virgo, Scorpio vì chưa tồn tại portal.
+- Không đưa các Legacy Maps vào hệ thống bản đồ này.
+**Phương án chốt:** 4 regional map không chữ + 1 World Routes dựng bằng UI + bộ icon dùng chung. Ưu tiên vẽ Taurus đầu tiên để chuẩn hóa phong cách art, độ chi tiết và quy cách khung map, sau đó áp dụng thống nhất cho ba vùng còn lại.

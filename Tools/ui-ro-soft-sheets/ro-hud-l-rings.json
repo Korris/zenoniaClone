@@ -1,0 +1,24 @@
+{
+ "source": "Assets/ArtLibrary/ui/ro-soft-hud/src/ro-hud-l-rings-chatgpt-1.png",
+ "key": "#FF00FF",
+ "out": "Assets/Resources/Sprites/ui/ro-soft/",
+ "borders_file": "Tools/ui-ro-soft-sheets/ro-soft-borders.json",
+ "contact_dir": "docs/reference/ro-soft-hud/art-contact",
+ "ui_meta": true,
+ "rim_from_body": 2,
+ "flatten_edges": 6,
+ "rows": [
+  [
+   {
+    "name": "hud-minimap-ring-thin",
+    "height": 300,
+    "hole": "hud-minimap-ring-thin-mask"
+   },
+   {
+    "name": "hud-status-ring",
+    "height": 208,
+    "hole": "hud-status-ring-mask"
+   }
+  ]
+ ]
+}

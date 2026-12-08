@@ -1,0 +1,18 @@
+Gilded Dunes: Necropolis -> cụm kim tự tháp Ai Cập (07/12/2026). ChatGPT Tan Pham, chat "Thiết kế bản đồ Necropolis" https://chatgpt.com/c/6b168b64-4d90-83ec-a161-d043c96ed599
+(lưu ý: tin nhắn đầu của chat bị dính bản nháp prompt Embermaw của agent khác ở phía trước, ChatGPT chỉ trả lời phần Necropolis; xem Sổ lỗi map-design-rules 07/12)
+Người dùng duyệt hướng: "thành phố đang sống kiểu Ả Rập, tàn tích cổ ngoài sa mạc kiểu Ai Cập" (RO Morroc + Pyramids/Sphinx; Cairo + Giza).
+
+Gửi: crop nền đã cài ô x 12-54, y 20-48 (egypt-necropolis/gilded-dunes-necropolis-layout-x12y20.png) + toàn map; ChatGPT tự quyết thiết kế, sửa trực tiếp crop, giữ dải mép ~3 ô.
+ChatGPT ghi bảng chữ (tháp chính x23-35 y30-38, tháp phụ x38-44, nhân sư x17-22) nhưng TRANH khác: dùng theo tranh:
+- Kim tự tháp bậc thang lớn giữa (đáy x ~31-45, đỉnh (38,21)), điện thờ mặt tiền x 33-42 y 26-31: cánh mặt trời có cánh, 2 tượng Anubis ngồi, cửa đá kín (bản 2), cầu thang 2 đợt xuống sân (x 32-38, y 30-35), 2 chậu lửa trên bệ.
+- Tháp nhỏ tây (x 19-27, đỉnh (23,25)) + hàng cột đổ + cầu thang nhỏ lên chiếu nghỉ trước hàng cột; tháp nhỏ đông (x 45-51, đỉnh (48,27)) có cửa miếu nhỏ.
+- Sân trống lớn trước tháp (x ~18-46, y 35-42) = bãi Obsidian Praetorian; 2 obelisk + cột đổ hai bên sân; không nhân sư.
+Ảnh: egypt-necropolis/gilded-dunes-necropolis-chatgpt-1.png (bản chính), -chatgpt-2.png (chỉ lấy cửa lăng tối), gilded-dunes-arch-seam-chatgpt-1.png (vòm vùi cát ở mối ghép tây bắc). Ghép: Tools/gilded_dunes_egypt_patch.py.
+Ảnh map sau ghép: gilded-dunes-egypt-necropolis-patched.jpg, gilded-dunes-installed-ground.jpg; chiều sâu offline: footprint/gilded-dunes-egypt-*-depth.jpg.
+
+Review (art director) 9,0/10: mối ghép 8,5 (vòm cũ tây bắc bị cụt), đồng nhất phong cách 9,3, bản sắc Ai Cập 9,7, bãi săn 9,2, nhất quán gameplay 8,3.
+- P0: cửa lăng chính phát sáng cam giống portal -> cửa đá sa thạch tối đóng kín. ĐÃ SỬA (bản 2, chỉ dán vùng cửa).
+- P1: vòm đá cụt ở mối ghép tây bắc -> phế tích vùi cát. ĐÃ SỬA (ChatGPT sửa crop ảnh đã ghép, dán vùng vòm).
+- P1: collision 2 tầng cầu thang chính (đứng được trên cả 2 chiếu nghỉ): rows mở chiếu nghỉ trước cửa (36-38,30), đợt trên (35-37,31), đợt dưới (32-37,32-35).
+- P1: y-sort 2 obelisk trước sân, không chặn toàn bộ hình chiếu: chỉ bệ chặn, thân là mảnh che (obelisk-praetorian-west/east).
+Bãi quái: Praetorian (24,36,16,4) + (26,41,14,2); Reaver (25,21,6,3) (bãi cũ (30,23) nằm dưới thân tháp) + (41,21,7,2).

@@ -1,0 +1,21 @@
+ChatGPT ("pham tan" Plus) 05/12/2026, chat "Chấm điểm skill VFX" https://chatgpt.com/c/6b13bb68-4cf0-83ec-bc6f-bf8b79d10092
+Ảnh gửi: review-juggernaut-v2.jpg, review-chieftain-v2.jpg (chuỗi frame trong game: cảnh báo sớm / muộn / trúng / sau).
+
+LẦN 1 (bản v2): tổng 8/10 ("Game design 9/10 — VFX 8/10").
+- Piston Quake 8,0 (cảnh báo 8, uy lực 7, bản sắc 8,5, khác biệt 8,5): cảnh báo hơi chìm nền đá vàng, nổ giống vòng hào quang hơn cú đấm.
+  Sửa: nền #D12133 alpha 0,40, viền #991C29; 2 sóng cách 90 ms lan 0,5 -> 4,5 ô trong 280 ms; 18-24 mảnh đồng, 12 bụi, rung camera.
+- Furnace Beam 8,5 (8,5 / 7 / 9 / 9,5): tia lúc trúng mỏng, trong, thiếu lõi nóng.
+  Sửa: 3 lớp lõi #FFF4D6 0,65 ô a0,95 / thân #FF7826 1,6 ô a0,85 / hào quang #D93B16 2,4 ô a0,30; lõi ngực tích 200 ms cuối; tia đủ dài trong 60 ms, giữ 180, tắt 150; vệt cháy #79351D a0,35 700 ms.
+- Gale Prison 8,4 (7,5 / 8 / 9 / 9): đẹp nhất, nhưng tâm an toàn và vùng nguy hiểm cùng họ xanh.
+  Sửa: vành #465B9C a0,38, viền #304A80 a0,9; tâm #55DFC5 a0,08 + viền ngọc; tường gió cao 1,2-1,5 ô, 350 ms; không để particle tràn vào tâm.
+- Stampede 7,9 (7,5 / 6,5 / 8,5 / 9): giống dịch chuyển nhanh hơn là nhân mã lao nặng.
+  Sửa: hành lang #405D91 a0,40, viền #79C9DF a0,9; 4 mũi tên cách 120 ms; sóng gió chữ V trước ngực, 2 vệt hai bên thân (1,5-2 ô, a0,55, tan 180 ms), bụi dưới vó; cuối: bụi bung ngang 3 ô + rung camera.
+- Khác biệt giữa boss 9/10; không thêm cột sáng vàng / tím.
+
+LẦN 2 (bản v3, đã sửa theo lần 1; ảnh review-juggernaut-v3.jpg / review-chieftain-v3.jpg): tổng 8,8/10 "ĐẠT, không cần làm lại".
+- Piston Quake 9,0: giảm trắng ở tâm ~25 %, vết nứt + bụi sát đất rõ hơn 300-400 ms.
+- Furnace Beam 8,5: lõi trắng chưa nổi, tia lúc trúng giống dải cảnh báo cam -> lõi #FFF4D6 alpha 1,0 rộng 0,8 ô, thân alpha 0,95, giữ đỉnh 220 ms.
+- Gale Prison 9,0: vành alpha 0,38 -> 0,45.
+- Stampede 8,7: hành lang alpha 0,48; sóng chữ V +20 %, alpha 0,85; vệt dài 2,2 ô.
+- Ngoài VFX: chữ tên map che thân trên boss (chỉ vì ảnh chụp ngay lúc vào map) -> nên tự ẩn khi vào trận.
+Đã làm hết các sửa VFX ở trên (bản v4, chưa gửi ChatGPT chấm lại).

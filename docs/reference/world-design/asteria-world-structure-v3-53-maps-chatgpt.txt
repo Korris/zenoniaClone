@@ -1,0 +1,87 @@
+ASTERIA — WORLD STRUCTURE V3: 53 MAPS (+ Nacreveil Palace = 54)   05/12/2026
+SUPERSEDES the 3-maps-per-region table (asteria-world-layout-v2-table-chatgpt.txt section 2 and asteria-remaining-36-maps-frost-hollow-style-chatgpt.txt):
+those files are kept unchanged for history; names, themes and region links there still hold unless this file says otherwise.
+
+Decision: user approved ChatGPT's structure ("ok", 05/12/2026): every region (tinh vực) = 1 town + 2 hunting fields (Field A easier, Field B harder with the
+field boss) + 1 dungeon; XIII = 1 town + 2 endgame fields + 2 dungeons. 12 x 4 + 5 = 53 maps, plus Nacreveil Palace (Cancer sea-floor town, built 05/12).
+Level split: region-structure-fields-dungeons-chatgpt.txt. Design of the 14 new maps (13 fields + 1 XIII dungeon) and every map's links:
+ChatGPT ("Tan Pham" Plus), chat "Đề xuất cấu trúc bản đồ RPG" https://chatgpt.com/c/6b13f07b-7340-83ec-8430-8f36ac69ab7d (table below = its reply, verbatim
+except the one fix marked [FIX]). Layout type = map-layout-variety-chatgpt.txt (1 open plain, 2 closed loop, 3 branching, 4 island clusters, 5 high/low tiers, 6 hub).
+Status: built = in the game now (code), planned = in the old 39-map plan, new = added by this decision. Links: N/S/E/W = edge of THIS map; built maps keep their
+real portals (region-route-maps/map-connections.txt); "(Ship)" etc. = travel, not a walking edge.
+
+Vùng | Tên map | Loại | Lv | Trạng thái | Chủ đề + màu | Bố cục | Boss | Nối
+Taurus | Willowbrook Village | Town | 1-10 | built | Làng đồng quê, nhà gỗ, suối; xanh lá, kem, nâu | 6 | — | S: Clover Meadows; W: Aurelith Capital (Train)
+Taurus | Honeybrook Pastures | Field A | 1-5 | new | Đồng hoa mật ong, cối xay gió, suối nông, bãi cỏ; vàng mật, xanh non, kem | 1 | — | E: Clover Meadows
+Taurus | Clover Meadows | Field B | 5-10 | built | Đồng cỏ, rừng rễ cổ, đồi nấm; xanh lá, vàng đất, nâu | 2 | Brambleback Matriarch Lv9 | S: Willowbrook Village; N: Ancient Root Shrine; W: Honeybrook Pastures; E: Whispermirror Forest
+Taurus | Ancient Root Shrine | Dungeon | 8-10 | built | Đền rễ cổ, thềm đá, hồ thiêng; vàng nâu, rêu, ngọc | 5 | Elder Root Guardian Lv10 | W: Clover Meadows
+Gemini | Twinleaf Haven | Town | 11-18 | planned | Làng song sinh, quảng trường đôi; kem, bạc hà, tím nhạt | 6 | — | S: Whispermirror Forest; N: Pearlharbor (Ship)
+Gemini | Whispermirror Forest | Field A | 11-14 | planned | Rừng phản chiếu, hồ gương, cây lá bạc; xanh ngọc, lam bạc | 2 | — | N: Twinleaf Haven; W: Clover Meadows; E: Shardveil Thicket
+Gemini | Shardveil Thicket | Field B | 14-18 | new | Rừng tinh thể, đường phân nhánh qua các vách gương vỡ; tím lavender, cyan, xanh đậm | 3 | Mirrorfang Chimera Lv17 (thú hai đầu tạo phân thân) | W: Whispermirror Forest; N: Hall of Reflections
+Gemini | Hall of Reflections | Dungeon | 16-18 | planned | Mê cung gương, điện phản chiếu; bạc, lam tím, cyan | 6 | Janus the Mirrorbound Lv18 | S: Shardveil Thicket
+Cancer | Pearlharbor | Town | 19-26 | planned | Cảng biển trăng, bến tàu, chợ cá; cát kem, lam biển, hồng ngọc trai | 6 | — | W: Silvermoon Shores; N: Nacreveil Palace; S: Twinleaf Haven (Ship); E: Snowrest Village (Ship)
+Cancer | Silvermoon Shores | Field A | 19-22 | planned | Bãi biển, đầm triều, bãi vỏ sò; xanh biển, trắng cát, ngọc | 1 | — | E: Pearlharbor; N: Tideglass Atoll
+Cancer | Tideglass Atoll | Field B | 22-26 | new | Đảo san hô, cầu đá tự nhiên, hồ triều sâu; cyan, hồng san hô, lam đậm | 4 | Tiderend Leviathan Lv25 (quái giáp xác khổng lồ, càng pha lê) | S: Silvermoon Shores; E: Nacreveil Palace
+Cancer | Nacreveil Palace | Town | 19-26 | built | Cung điện người cá dưới biển, cổng vỏ sò; trắng ngọc trai, hồng tím, xanh ngọc | 6 | — | S: Pearlharbor (Tidal gate); E: Lunar Reef Temple; W: Tideglass Atoll (Dive gate)
+Cancer | Lunar Reef Temple | Dungeon | 24-26 | built | Thánh điện san hô chìm, vực biển; lam sâu, tím ngọc, vàng cát | 3 | Mooncarapace Lv26 | SW: Nacreveil Palace
+Capricorn | Snowrest Village | Town | 27-34 | planned | Làng núi tuyết, lò sưởi, nhà gỗ; trắng lạnh, xám, xanh thông | 6 | — | W: Pearlharbor (Ship); E: Rimepine Highlands
+Capricorn | Rimepine Highlands | Field A | 27-30 | planned | Rừng thông tuyết, hồ băng, khe núi; trắng, cyan, xanh thông | 5 | — | W: Snowrest Village; N: Whitefang Traverse
+Capricorn | Whitefang Traverse | Field B | 30-34 | new | Hẻm núi băng, hang sói, sông đóng băng, đường săn phân nhánh; lam băng, trắng bạc, tím lạnh | 3 | Frostmaw Behemoth Lv33 (mãnh thú lông trắng, sừng băng) | S: Rimepine Highlands; N: Glacial Crown Cavern; E: Everroot Wilds
+Capricorn | Glacial Crown Cavern | Dungeon | 32-34 | planned | Hang tinh thể băng, hồ đóng băng; cyan sáng, lam tối, bạc | 4 | Cryostone Monarch Lv34 | S: Whitefang Traverse
+Virgo | Sylvan Sanctuary | Town | 35-42 | planned | Thánh địa rừng, vườn chữa lành; xanh non, kem đá, vàng nhạt | 6 | — | S: Everroot Wilds
+Virgo | Everroot Wilds | Field A | 35-38 | planned | Rừng rễ cổ, đầm hoa, rừng nấm; xanh rêu, nâu gỗ, ngọc lục | 3 | — | N: Sylvan Sanctuary; W: Whitefang Traverse; E: Bloomveil Basin
+Virgo | Bloomveil Basin | Field B | 38-42 | new | Thung lũng hoa khổng lồ, hồ phấn hoa, đường vòng qua cây cổ thụ; vàng phấn, xanh lục, hồng hoa | 2 | Thornbloom Empress Lv41 (hoa quái khổng lồ có tay dây leo) | W: Everroot Wilds; N: Sanctuary of Renewal; E: Brasswater Terrace
+Virgo | Sanctuary of Renewal | Dungeon | 40-42 | planned | Điện rễ sống, hồ chữa lành, bậc thềm thiêng; kem, xanh ngọc, vàng nhạt | 5 | Verdant Seraph Lv42 | S: Bloomveil Basin
+Libra | Aurelith Capital | Town | 43-50 | built | Kinh thành ánh sáng, cung điện đồng hồ; trắng ngà, vàng đồng, lam tím | 6 | — | N: Clockwork Outskirts; E: Willowbrook Village (Train); W: Willowbrook Village (TEMP, một chiều)
+Libra | Brasswater Terrace | Field A | 43-46 | new | Kênh dẫn nước cơ khí, ruộng bậc thang, trạm bơm cổ; đồng sáng, xanh nước, kem đá | 5 | — | W: Bloomveil Basin; E: Clockwork Outskirts
+Libra | Clockwork Outskirts | Field B | 46-48 | built | Di tích bánh răng, cầu máy, bể đồng hồ; vàng đá, đồng, xanh thép | 4 | Clockwork Juggernaut Lv49 | S: Aurelith Capital; NW: Hall of Judgement; E: Galecrest Frontier; W: Brasswater Terrace
+Libra | Hall of Judgement | Dungeon | 47-49 | built | Điện phán xét, phòng cân, sân đại điện; trắng đá, vàng, tím than | 6 | Aegis Arbiter Lv50 | SW: Clockwork Outskirts
+Sagittarius | Windrunner Camp | Town | 51-57 | planned | Trại du mục, lều cung thủ, sân luyện tập; vàng cỏ, ngọc, nâu gỗ | 6 | — | S: Galecrest Frontier
+Sagittarius | Kestrelgrass Plains | Field A | 51-54 | new | Thảo nguyên cỏ cao, di tích trạm săn, hồ gió; xanh olive, vàng rơm, lam trời | 2 | — | N: Galecrest Frontier; E: Venomfen Expanse
+Sagittarius | Galecrest Frontier | Field B | 54-56 | built | Cao nguyên gió, hẻm núi, vách đá, cầu dây; xanh xám, vàng cỏ, kem | 1 | Tempest Chieftain Lv56 | W: Clockwork Outskirts; E: Celestial Archery Grounds; N: Windrunner Camp; S: Kestrelgrass Plains
+Sagittarius | Celestial Archery Grounds | Dungeon | 54-56 | built | Trường bắn thiên giới, hành lang tên, sân thử thách; trắng đá, vàng nhạt, xanh trời | 3 | Asterion Lv57 | W: Galecrest Frontier
+Scorpio | Duskmire Refuge | Town | 58-64 | planned | Trại đầm lầy, nhà sàn, cầu gỗ; tím than, rêu, nâu gỗ | 6 | — | S: Venomfen Expanse
+Scorpio | Venomfen Expanse | Field A | 58-61 | planned | Đầm độc, đảo bùn, rừng chết; olive, tím độc, nâu đen | 4 | — | N: Duskmire Refuge; W: Kestrelgrass Plains; E: Nightsting Hollow
+Scorpio | Nightsting Hollow | Field B | 61-64 | new | Rừng chết bao quanh hồ độc, tổ bọ cạp, bãi xương; tím đen, xanh acid, xám tro | 2 | Vespersting Queen Lv63 (bọ cạp hoàng hậu hai càng lớn) | W: Venomfen Expanse; E: Drowned Reliquary; S: Cinderfall Highlands
+Scorpio | Drowned Reliquary | Dungeon | 62-64 | planned | Di tích ngập nước, hành lang chìm; xanh đen, tím, cyan | 3 | Nhal'Zareth Lv64 | W: Nightsting Hollow
+Aries | Ashenhold Fortress | Town | 65-71 | planned | Pháo đài núi lửa, xưởng rèn, doanh trại; đỏ đất, than xám, vàng lửa | 6 | — | E: Cinderfall Highlands   [FIX: ChatGPT wrote "S:", but Cinderfall has Nightsting Hollow on its N and Ashenhold on its W; ChatGPT itself noted Ashenhold must be E]
+Aries | Cinderfall Highlands | Field A | 65-68 | planned | Cao nguyên dung nham, bãi tro, vách bazan; đỏ gạch, cam, xám than | 5 | — | N: Nightsting Hollow; W: Ashenhold Fortress; E: Embermaw Caldera
+Aries | Embermaw Caldera | Field B | 68-71 | new | Miệng núi lửa, đảo bazan giữa hồ magma, cầu đá đen; cam đỏ, đen, vàng nóng | 4 | Magmahide Ravager Lv70 (tê giác dung nham, giáp bazan) | W: Cinderfall Highlands; E: Infernal Forge; S: Gilded Dunes
+Aries | Infernal Forge | Dungeon | 69-71 | planned | Lò rèn cổ, đường dẫn magma, phòng nung; đỏ magma, vàng nóng, đen | 3 | Vulkar the Eternal Smith Lv71 | W: Embermaw Caldera
+Leo | Solara Oasis | Town | 72-78 | planned | Ốc đảo mặt trời, chợ sa mạc; vàng cát, ngọc, trắng ngà | 6 | — | N: Gilded Dunes; W: Aetherhaven (Airship)
+Leo | Gilded Dunes | Field A | 72-75 | planned | Đồi cát, phế tích sư tử, bãi săn; vàng mật, cam cát, nâu đá | 1 | — | N: Embermaw Caldera; S: Solara Oasis; E: Sunscar Necropolis
+Leo | Sunscar Necropolis | Field B | 75-78 | new | Nghĩa địa vương triều, tượng sư tử, lăng mộ, hẻm đá; vàng cổ, đỏ sa thạch, xanh lapis | 3 | Solarion Sphinx Lv77 (nhân sư giáp vàng, bờm lửa) | W: Gilded Dunes; E: Eclipse Palace
+Leo | Eclipse Palace | Dungeon | 76-78 | planned | Cung điện nhật thực, hành lang bóng tối; vàng cổ, tím than, đen lam | 5 | Raelios the Eclipsed King Lv78 | W: Sunscar Necropolis
+Aquarius | Aetherhaven | Town | 79-84 | planned | Thành phố trên mây, bến khí cầu; trắng ngà, xanh trời, vàng sáng | 6 | — | E: Solara Oasis (Airship); W: Skydrift Archipelago
+Aquarius | Skydrift Archipelago | Field A | 79-81 | planned | Quần đảo bay, cầu gió, thác mây; xanh trời, trắng, tím lam | 4 | — | E: Aetherhaven; S: Thunderwell Heights
+Aquarius | Thunderwell Heights | Field B | 81-84 | new | Núi nổi giữa biển mây, trụ thu sét, thác năng lượng, thềm đá; xanh cobalt, bạc, vàng điện | 5 | Fulgarion Lv83 (golem giông sét, lõi điện và giáp đá nổi) | N: Skydrift Archipelago; E: Starfall Observatory; W: Starlit Tides (Sky current)
+Aquarius | Starfall Observatory | Dungeon | 82-84 | planned | Đài thiên văn, vòng quỹ đạo, phòng thiên thể; xanh đêm, bạc, tím sao | 2 | Astral Conductor Lv84 | W: Thunderwell Heights
+Pisces | Moontide Haven | Town | 85-90 | planned | Bến cảng ký ức, hồ phản chiếu; lam ngọc, tím trăng, trắng bạc | 6 | — | S: Starlit Tides
+Pisces | Starlit Tides | Field A | 85-87 | planned | Biển sao, bãi cát phát sáng, đầm ký ức; lam sâu, cyan, tím bạc | 1 | — | N: Moontide Haven; E: Thunderwell Heights (Sky current); W: Reverie Shoals
+Pisces | Reverie Shoals | Field B | 87-90 | new | Đảo ký ức, rạn san hô sao, cầu ánh trăng, vực mộng; tím pastel, xanh đêm, bạc sáng | 4 | Oneiric Devourer Lv89 (cá đuối thiên thể khổng lồ, đuôi sao) | E: Starlit Tides; W: Abyss of Remembrance; N: Nameless Sanctuary (Memory gate)
+Pisces | Abyss of Remembrance | Dungeon | 88-90 | planned | Vực sâu ký ức, hành lang mộng, hồ gương; xanh đen, tím sương, bạc | 3 | Mnemos the Forgotten Lv90 | E: Reverie Shoals
+XIII | Nameless Sanctuary | Town | 90 | planned | Thánh địa bị lãng quên, đền ký ức; xám bạc, tím tro, vàng nhạt | 6 | — | S: Reverie Shoals (Memory gate); E: Ruins of the First World
+XIII | Ruins of the First World | Field A | 90 | planned | Rừng hóa đá, cầu đổ, tàn tích thế giới đầu; xám cổ, tím hư không, cyan | 3 | — | W: Nameless Sanctuary; S: Nullstar Wastes
+XIII | Nullstar Wastes | Field B | 90 | new | Bình nguyên vỡ vụn, hố sao chết, đảo đá phi trọng lực; đen tím, đỏ hư không, bạc lạnh | 4 | Worldbreaker Abomination Lv90 (cự thú hư không sáu chi, lõi sao chết) | N: Ruins of the First World; W: Echoes of Genesis; E: Throne of Oblivion
+XIII | Echoes of Genesis | Dungeon | 90 | new | Điện sáng thế đảo ngược, máy kiến tạo cổ, thềm đá lơ lửng; trắng bạc, vàng cổ, cyan | 5 | Primordius the First Architect Lv90 | E: Nullstar Wastes
+XIII | Throne of Oblivion | Dungeon | 90 | planned | Ngai quên lãng, điện phong ấn, đấu trường cuối; đen tím, bạc lạnh, vàng tàn | 6 | Ophiuchus the World Unmaker Lv90 | W: Nullstar Wastes
+
+BUILT FIELDS: A OR B (ChatGPT: all three become Field B, keeping their place, design and field boss)
+- Clover Meadows (Taurus): Lv 1-10 -> Field B Lv 5-10; camps 5,6,7,8,9,10; boss Brambleback Matriarch stays Lv 9. CODE CHANGE: the Lv 1-5 camps (Clover Slime Lv1,
+  Horn Rabbit Lv3, Reed Frog Lv4, Moss Mushroom Lv5 = C01-C05) would move to the new Field A Honeybrook Pastures (west edge of Clover).
+- Clockwork Outskirts (Libra): Lv 44-48 -> Field B Lv 46-48; camps 46,47,48; boss Clockwork Juggernaut stays Lv 49. CODE CHANGE: Gear Rat Lv44 camps (Copperfield Yard) -> 46.
+- Galecrest Frontier (Sagittarius): Lv 51-55 -> Field B Lv 54-56; camps 54,55,56; boss Tempest Chieftain stays Lv 56. CODE CHANGE: Galefang Ravager Lv51 and
+  Windveil Huntress Lv53 -> 54-55.
+- Lunar Reef Temple: ChatGPT proposes Mooncarapace Lv27 -> Lv26 (inside the Cancer band).
+None of these is done: docs only. Shared skill/monster table with the server: rebuild the server after any level change (CLAUDE.md).
+
+NEW PORTALS THE BUILT MAPS WOULD NEED (none exists yet)
+- Clover Meadows: W (Honeybrook Pastures) and E (Whispermirror Forest). Note Taurus -> Gemini is now EAST of Clover (old plan: north-west road).
+- Clockwork Outskirts: W (Brasswater Terrace).  Galecrest Frontier: S (Kestrelgrass Plains); open the painted N gate (Windrunner Camp).
+- Nacreveil Palace: W "dive gate" (Tideglass Atoll); open the painted S tidal gate (Pearlharbor). Move Nacreveil + Lunar Reef from UnlinkedTestMaps to linked when Pearlharbor exists.
+- Keep Aurelith's TEMP west gate until someone decides to drop it. XIII memory gate opens after the Pisces story.
+- ChatGPT: the first quest should send new players to Field A (Honeybrook) before Clover, since the village gate opens straight into Clover (Field B).
+
+COUNT: 14 towns (incl. Nacreveil), 13 Field A, 13 Field B, 14 dungeons = 54; 13 field bosses + 14 dungeon bosses; built 10, old planned 30, new 14; 44 maps left to paint.
+Boss names not in older docs are new proposals.
+World map with this structure: region-route-maps/world-map-routes-v5.png (Tools/build-world-route-map-rectangles.py).

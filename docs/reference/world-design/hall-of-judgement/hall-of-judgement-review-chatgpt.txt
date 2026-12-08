@@ -1,0 +1,9 @@
+ChatGPT (Tan Pham) https://chatgpt.com/c/6b136412-d040-83ec-ab6c-cc68a323a235 — review trong game 05/12/2026 (ảnh ingame/hj-review-ingame-8.jpg + hall-of-judgement-solids.jpg). Tóm tắt.
+
+Tổng: 8,6/10. Map: bố cục 9,3, mỹ thuật 9,5, liền mạch 4 khung 9, độ cao địa hình 9,5, không gian đánh 8,5, collision 7,5.
+Quái: Oathbreaker Knight 8,5 (3 con đứng sát khó phân biệt, che hero); Veilbound Justicar 9,3 (thành công nhất); Gravestone Executioner 8,5 (chưa chênh cỡ đủ với Knight); Aegis Arbiter 9,0 (thanh HP + tên che thiên bình). "Không cần vẽ lại quái nào."
+Lỗi collision (toạ độ ước lượng ±1): (1) (9–12, 38–45) lòng cổng vòm chặn, portal ở trong sân -> muốn cho đi vào lòng cổng; (2) (30–34, 20–22) ô sát vực ở mép hành lang gãy; (3) (59–69, 39–41) ô nhô khỏi mép sân dưới; (4) (45–49, 35–37) lối dốc hẹp; (5) (5–8, 19–20) chặn hơi rộng; (6) (47–49, 15) ô lẻ trước sân boss.
+Đề xuất: Executioner scale +15 %, boss +10 %; separation 1,2–1,8 ô; HP boss lên UI cố định; spawn cách cầu thang >= 2 ô; sân đông nam là nhánh cụt, cần lý do xuống.
+
+Đã sửa (agent): (2) chặn (34,22); (3) chặn (60,39-41) + hàng 40-41 x 59-71; (6) chặn (47-48,15); Executioner RenderScale 1,68 -> 1,93, boss 2,69 -> 2,96; bãi Executioner đông dời x 61-66 (cách chân cầu thang boss 2 ô).
+Không làm: (1) giữ theo docs/map-design-rules.md điều 34 (cổng vòm vẽ: ô dưới vòm chặn, portal ở chân vòm; hero luôn vẽ đè tranh nên đi vào lòng vòm sẽ như đứng trên đỉnh vòm); (4)/(5) giữ; separation (logic chung client + server); thanh HP boss (UI chung).

@@ -1,0 +1,53 @@
+ChatGPT review of world-map-routes-v3 (rectangle version), chat https://chatgpt.com/c/6b13e64d-e2c4-83ec-9672-37c7203d15b9
+
+**V3 đạt 8.7/10 — đúng tinh thần Desert Beach hơn V2 rất nhiều.** Đây là hướng nên giữ lại. Các ô map giáp cạnh nhau và chấm portal trên cạnh chung giúp người chơi hiểu cấu trúc thế giới trực quan hơn hẳn kiểu sơ đồ node của V2.
+Đối chiếu với `map-connections.txt`, mình thấy không thiếu map đã xây, nhưng vẫn còn một số sai lệch vị trí portal và cách biểu diễn kết nối cần sửa.
+## P0 — Sai đường nối gameplay
+**Không phát hiện lỗi P0 rõ ràng.** Đủ 10 map đã xây, đủ các kết nối đang hoạt động, kể cả cổng tây TEMP của Aurelith. Cancer đã có nhãn `NOT LINKED YET` và hai cổng đóng đã có khóa. Không thấy đường hoạt động nào bị bịa thêm.
+## P1 — Vị trí portal cần sửa
+Đối chiếu từng cổng với tọa độ trong file:
+| Map | Kết quả |
+|---|---|
+| Willowbrook Village | Cổng sang Clover sai cạnh; trạm xe phía tây đúng |
+| Clover Meadows | Cổng nam và cổng bắc đúng, vị trí tương đối tốt |
+| Ancient Root Shrine | Lối ra sai cạnh |
+| Aurelith Capital | Cổng bắc, trạm phía đông và cổng tây TEMP đúng phía |
+| Clockwork Outskirts | Cổng nam, tây bắc và đông đúng tương đối |
+| Hall of Judgement | Cổng tây nam đúng tương đối |
+| Galecrest Frontier | Cổng tây, đông và cổng bắc đóng đúng phía |
+| Celestial Archery Grounds | Cổng tây đúng, nhưng hơi cao so với 48% |
+| Nacreveil Palace | Cổng đông và cổng nam đóng đúng phía |
+| Lunar Reef Temple | Cổng đang nằm bên tây, thay vì tây nam phía trong map |
+Các vị trí trên được đánh giá bằng mắt từ ảnh nhận được 2048 × 1365, chưa phải kiểm tra tọa độ pixel chính xác trên canvas gốc.
+**Hai sai lệch Taurus mà bạn chủ động xử lý: mình chấp nhận.** Không cần phá bố cục chỉ để khớp hướng cổng. Tuy nhiên, nên thêm tooltip chỉ dẫn cổng thật:
+- Willowbrook → Clover: `South City Gate`.
+- Ancient Root Shrine → Clover: `West Exit`.
+**P1 — Các ô chưa xây quá mờ.** Viền nét đứt của Capricorn, Gemini, Aquarius và XIII gần như hòa vào địa hình. Tăng độ đậm viền khoảng 50%, dùng màu xanh xám `#70858D`.
+**P1 — Chấm portal còn nhỏ.** Đây là thành phần quan trọng nhất của kiểu bản đồ Desert Beach. Tăng kích thước portal 30–40%, thêm viền trắng rõ hơn.
+**P1 — Cạnh chung chưa đủ để phân biệt có đường đi hay không.** Ví dụ Taurus giáp Gemini nhưng kết nối chưa xây. Cần giữ portal xám hoặc khóa rõ ràng, tránh khiến người chơi hiểu rằng hai ô tiếp giáp là mặc nhiên đi qua được.
+## P2 — Cải thiện hình ảnh và khả năng đọc
+| Vấn đề | Cách sửa |
+|---|---|
+| Tên map hơi nhỏ | Tăng font 20–25%, dùng Nunito ExtraBold |
+| Viền map đã xây chưa nổi | Tăng độ dày 40%, thêm viền tương phản |
+| Boss marker hơi nhỏ | Tăng 25%, giữ màu đỏ |
+| Nền tranh cạnh tranh với chữ | Phủ trắng kem alpha 12–15% |
+| Đường chấm liên vùng | Tăng độ dày 25%, giữ viền trắng |
+| Mũi tên tàu/xe | Tăng kích thước 30%, phân biệt tuyến hai chiều và TEMP một chiều |
+| Chú giải | Tăng font 20%, giảm khoảng trống phía dưới |
+| Sagittarius | Cụm ô hơi thấp so với cao nguyên gió |
+| Aries | Cụm ô hơi thấp, lấn sang địa hình sa mạc Leo |
+| Libra | Các ô đúng vùng nhưng chưa tận dụng hết địa hình cơ khí phía trên |
+Tên map, dải level và level boss của 10 map đã xây đều khớp file. Riêng tên boss chưa hiển thị, chỉ có cấp boss; nên bổ sung tên khi hover hoặc bấm vào marker.
+## Chấm điểm
+| Hạng mục | Điểm |
+|---|---:|
+| Giống tinh thần Desert Beach | 9.3/10 |
+| Chính xác kết nối gameplay | 9.5/10 |
+| Chính xác vị trí portal | 8.5/10 |
+| Art và bố cục địa hình | 9.0/10 |
+| Khả năng đọc nhãn | 7.8/10 |
+| Khả năng lần theo đường đi | 8.5/10 |
+| **Tổng thể** | **8.7/10** |
+**Chốt: giữ V3, không quay lại V2, không cần vẽ lại nền.** Điểm cần cải thiện nhất bây giờ là độ nổi của viền chữ nhật và chấm portal. Hai thành phần này chính là đặc trưng giúp bản đồ Desert Beach dễ hiểu.
+Sau khi sửa các mục P1 và tăng kích thước chữ, mình đánh giá bản V4 có thể đạt **9.4/10**, đủ để tích hợp chính thức vào game.

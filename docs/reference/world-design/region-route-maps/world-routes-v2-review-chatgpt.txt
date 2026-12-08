@@ -1,0 +1,121 @@
+ChatGPT review of World Routes v2 (node-list version, later replaced by the rectangle version). Chat https://chatgpt.com/c/6b13e64d-e2c4-83ec-9672-37c7203d15b9
+
+assistant/text: # Review Asteria – World Routes V2
+**Đánh giá tổng thể: 8.2/10. Nên đưa vào game sau khi sửa một số lỗi về trạng thái kết nối và khả năng đọc tuyến đường.**
+Bản này đáp ứng đúng nhu cầu người chơi hơn phương án bốn bản đồ vùng riêng biệt ban đầu. Người chơi có thể nhìn được tiến trình khám phá thế giới, các map trung gian, dungeon và phương tiện di chuyển trên cùng một màn hình.
+Việc tách art nền và dựng toàn bộ node, nhãn, đường nối bằng code cũng là quyết định đúng, đặc biệt khi game vẫn đang phát triển thêm map.
+## 1. Đối chiếu với map-connections.txt
+      Đầy đủ
+      Đầy đủ
+      Chính xác
+### Kiểm tra các kết nối đang hoạt động
+| Kết nối | Kết quả |
+|---|---|
+| Willowbrook ↔ Clover Meadows | Đúng |
+| Clover Meadows ↔ Ancient Root Shrine | Đúng |
+| Willowbrook ↔ Aurelith (tàu/xe) | Đúng |
+| Aurelith ↔ Clockwork Outskirts | Đúng |
+| Clockwork ↔ Hall of Judgement | Đúng |
+| Clockwork ↔ Galecrest Frontier | Đúng |
+| Galecrest ↔ Celestial Archery Grounds | Đúng |
+| Nacreveil ↔ Lunar Reef Temple | Đúng, nhưng là map test |
+| Aurelith → Willowbrook (cổng tây TEMP) | Thiếu |
+### Lỗi cụ thể cần sửa
+**P0 — Cancer chưa thể đến được từ thế giới chính.**
+    Nacreveil Palace và Lunar Reef Temple đang sáng rõ giống các map có thể đến được bình thường. Nhưng cả hai vẫn thuộc `UnlinkedTestMaps`.
+    **Cách sửa:** giữ màu vàng và tím để thể hiện map đã xây, nhưng bổ sung badge `UNLINKED` hoặc `NOT ACCESSIBLE`. Đường Pearlharbor → Nacreveil phải là nét đứt kèm khóa.
+**P1 — Thiếu đường một chiều Aurelith → Willowbrook.**
+Code có cổng tây tạm thời của Capital dẫn thẳng về Willowbrook, ngoài tuyến tàu chính.
+Nên bổ sung tuyến nhỏ có mũi tên một chiều và ghi `Temporary Portal`. Khi cổng này bị xóa khỏi code, UI tự động ẩn.
+**P1 — Chưa thể hiện rõ hai cổng đã vẽ nhưng đang đóng.**
+- Galecrest Frontier → Windrunner Camp.
+- Nacreveil Palace → Pearlharbor.
+Hai tuyến này nên có biểu tượng khóa ngay giữa đường nối, khác với các tuyến dự kiến chưa tồn tại cổng.
+**P2 — Thiếu thông tin cổng chuyển map.**
+Đây là bản đồ tuyến tổng nên không cần tọa độ cổng chi tiết. Tuy nhiên, khi bấm vào đường nối, nên có tooltip như `East Road → West Gate` cho tuyến Clockwork → Galecrest.
+Tên, level và level boss của cả 10 map đã xây đều chính xác. Mooncarapace Lv27 cũng đúng với code, mặc dù vùng Cancer kết thúc ở Lv26.
+## 2. Đối chiếu tuyến dự kiến với World Master Plan
+| Tuyến vùng | Phương tiện | Đánh giá |
+|---|---|---|
+| Taurus → Gemini | Đi bộ | Đúng |
+| Gemini → Cancer | Tàu biển | Đúng |
+| Cancer → Capricorn | Tàu biển | Đúng |
+| Capricorn → Virgo | Đi bộ | Hợp lý |
+| Virgo → Libra | Đi bộ | Hợp lý |
+| Libra → Sagittarius | Đi bộ | Đúng code |
+| Sagittarius → Scorpio | Đi bộ | Hợp lý |
+| Scorpio → Aries | Đi bộ | Hợp lý |
+| Aries → Leo | Đi bộ | Hợp lý |
+| Leo → Aquarius | Khí cầu | Đúng |
+| Aquarius → Pisces | Dòng chảy thiên không | Cần đổi ký hiệu |
+| Pisces → XIII | Cổng ký ức | Cần chỉnh điểm xuất phát |
+Có đủ 12 tuyến liên vùng theo phương án thiết kế.
+Tuy nhiên, điểm đầu và cuối cụ thể của nhiều tuyến dự kiến chưa được xác nhận trong code. Việc nối map săn với map săn là quy ước thiết kế hợp lý, không phải kết nối đã được triển khai.
+**Có ba điểm mình sẽ chỉnh:**
+- **Aquarius → Pisces:** hiện dùng đường tím giống Magic Gate. Nên có đường màu xanh cyan riêng để thể hiện Celestial Current.
+- **Pisces → XIII:** hiện xuất phát từ Abyss of Remembrance. Điều này khiến người chơi hiểu rằng phải đi vào dungeon mới sang được vùng XIII. Nên chuyển điểm xuất phát về Starlit Tides hoặc giữ nguyên nhưng xác nhận lại thiết kế gameplay.
+- **Tuyến tàu Willowbrook ↔ Aurelith:** chính xác, giữ nguyên. Đây là tuyến tắt rất có giá trị đối với người chơi.
+Việc nối đường bộ từ map săn sang map săn là lựa chọn tốt. Dungeon nên là nhánh phụ, không mặc định trở thành đường bắt buộc để qua vùng kế tiếp.
+## 3. Review khả năng đọc và bố cục
+  {#each [{name:"Độ đẹp của art và UI",v:9.2},{name:"Khả năng phân biệt loại map",v:9},{name:"Khả năng lần theo tuyến đường",v:7.5},{name:"Phân biệt trạng thái map",v:7.5},{name:"Bố cục 13 vùng",v:8.2},{name:"Khả năng đọc trên mobile",v:7}] as item}
+  {/each}
+### Các lỗi visual và cách sửa
+**P1 — Khó phân biệt đường đi bộ đang mở và đường dự kiến.**
+Màu nâu hiện tại hơi chìm trên nền đất, núi đá và sa mạc. Đặc biệt, các đoạn Sagittarius → Scorpio → Aries → Leo khó lần theo vì nằm sát các khối map.
+Đề xuất bảng màu mới:
+  {#each [{name:"Đi bộ",color:"#527B58",dash:"",icon:"footprints"},{name:"Đi bộ dự kiến",color:"#829087",dash:"9 6",icon:"footprints"},{name:"Tàu / xe",color:"#D98226",dash:"",icon:"train-front"},{name:"Tàu biển",color:"#2585D8",dash:"9 6",icon:"ship"},{name:"Khí cầu",color:"#E5AA32",dash:"9 6",icon:"wind"},{name:"Dòng chảy thiên không",color:"#12B9C5",dash:"9 6",icon:"waves"},{name:"Cổng ký ức",color:"#9352CE",dash:"9 6",icon:"sparkles"}] as r}
+  {/each}
+Tại độ phân giải 3072 × 2048, đề xuất đường nối nội vùng dày 5–6 px, đường liên vùng 8–10 px, viền trắng bên ngoài thêm 3–4 px mỗi bên.
+**P1 — Tuyến tím Pisces → XIII cắt chéo gần như toàn bộ bản đồ.**
+Đây là lỗi bố cục lớn nhất. Đường này đi qua Aquarius, vùng biển trung tâm và gần Sagittarius, gây cảm giác các vùng đó có liên quan đến tuyến dịch chuyển.
+      {#each [[42,126],[131,19]] as p}
+      {/each}
+Vì đây là dịch chuyển phép thuật, có thể sử dụng hai icon cổng cùng ký hiệu và chỉ hiện đường nối dài khi người chơi chọn tuyến đó.
+**P1 — Các khối map chưa có thứ tự thống nhất.**
+Taurus và Libra xếp dungeon → field → village từ trên xuống. Các vùng khác lại xếp village → field → dungeon.
+Điều này không sai về kết nối, nhưng làm người chơi phải đọc lại từng khối.
+Mình đề xuất giữ thứ tự hiện tại nếu phù hợp địa hình và giúp giảm đường giao nhau, nhưng thêm icon rõ ràng và tăng khoảng cách giữa các node từ 12 lên khoảng 20 px ở canvas gốc.
+**P2 — Aries lệch khỏi vùng địa hình tương ứng.**
+Khối Aries đang nằm một phần trên nền sa mạc của Leo, trong khi núi lửa lại nằm gần khối Scorpio. Khối Cancer cũng khá sát vùng tuyết Capricorn.
+Nên dịch Aries lên khoảng 80–100 px và điều chỉnh lại Scorpio để mỗi cụm nhãn nằm đúng biome hơn.
+**P2 — Map Coming Soon hơi mờ quá mức.**
+Hiện phần chữ xám của các map chưa xây bị chìm trên nền trắng xanh. Người chơi vẫn cần đọc tên map để biết lộ trình tương lai.
+Đề xuất:
+| Thuộc tính | Đã xây | Dự kiến |
+|---|---|---|
+| Nền node | 100% | 90% |
+| Chữ | `#32566B` | `#687A85` |
+| Viền | Theo loại map | Xám |
+| Icon | Màu đầy đủ | Giảm saturation |
+| Badge | Không cần | COMING |
+Không nên giảm alpha toàn bộ node, chỉ giảm màu icon và viền.
+**P2 — Chú giải hơi nhỏ.**
+Chú giải dưới góc phải có đủ thông tin cơ bản nhưng chưa có trạng thái cổng đóng, map test và dòng chảy thiên không. Nên tăng kích thước khoảng 15% và tách thành hai nhóm: *Map Types* và *Travel Routes*.
+**P2 — Nền vẫn hơi nổi so với thông tin.**
+Art đẹp nhưng mục đích của màn hình này là tìm đường. Thử phủ một lớp trắng kem `#F7F8F5` alpha 12–18% lên toàn bộ art nền, giữ node và route nguyên màu.
+## 4. Có nên đưa vào game không?
+**Rất nên.** Mình sẽ lấy World Routes làm tính năng chính của cửa sổ World Map, không phải tính năng phụ.
+Bố cục UI đề xuất:
+      {#each [{x:35,y:95,t:"Willowbrook"},{x:160,y:65,t:"Aurelith"},{x:240,y:38,t:"Galecrest"}] as p}
+      {/each}
+Khi đưa vào Unity, nên có:
+- **World Routes:** tab mặc định khi mở nút World Map trên HUD.
+- **Regional Map:** bản chi tiết từng vùng như bản Taurus đã vẽ.
+- **You are here:** marker xanh nhấp nháy nhẹ tại map hiện tại.
+- **Track Route:** chọn map đích, dùng BFS trên graph các portal đang khả dụng để tìm tuyến ít lần chuyển map nhất.
+- **Zoom & Pan:** cuộn chuột trên PC, pinch trên mobile, zoom 1–3x.
+- **Show Planned Maps:** bật/tắt các vùng chưa xây, mặc định bật để người chơi thấy quy mô thế giới.
+Khi Track Route, chỉ làm sáng tuyến cần đi, giảm độ nổi của các tuyến không liên quan. Không cho hệ thống tìm đường xuyên qua các map Coming Soon hoặc Unlinked.
+## 5. Chấm điểm cuối cùng
+| Hạng mục | Điểm |
+|---|---:|
+| Đầy đủ map | 10/10 |
+| Độ chính xác theo code | 8.5/10 |
+| Tuyến theo World Master Plan | 8.5/10 |
+| Phong cách art | 9.2/10 |
+| UI và typography | 8.8/10 |
+| Tìm đường thực tế | 7.5/10 |
+| Sẵn sàng tích hợp game | 8/10 |
+| **Tổng thể** | **8.2/10** |
+Lưu ý: mình kiểm tra file ảnh đính kèm ở kích thước thực nhận được là 2048 × 1365, không phải bản gốc 3072 × 2048. Các nhận xét về độ dày pixel là thông số đề xuất cho canvas gốc, không phải số đo chính xác của bản build.
+**Không cần vẽ lại nền.** Chỉ cần chỉnh graph, trạng thái kết nối, màu đường, vị trí một vài cụm map và bổ sung chức năng highlight tuyến là bản này có thể đạt khoảng **9.3/10**, đủ chất lượng đưa vào game chính thức.

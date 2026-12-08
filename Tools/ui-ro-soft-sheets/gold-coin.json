@@ -1,0 +1,15 @@
+{
+ "source": "Assets/ArtLibrary/ui/gold-coin/src/gold-coin-chatgpt-2.png",
+ "key": "#FF00FF",
+ "key_mode": "edge",
+ "out": "Assets/Resources/Sprites/ui/ro-soft/",
+ "borders_file": "Tools/ui-ro-soft-sheets/ro-soft-borders.json",
+ "contact_dir": "docs/reference/ui/gold-coin",
+ "ui_meta": true,
+ "rim_from_body": 2,
+ "rows": [
+  [
+   {"name": "gold-coin", "height": 160}
+  ]
+ ]
+}

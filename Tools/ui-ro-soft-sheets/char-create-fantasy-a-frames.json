@@ -1,0 +1,16 @@
+{
+ "source": "Assets/ArtLibrary/ui/hero-select-fantasy/src/hero-select-fantasy-sheet-a-frames-chatgpt-1.png",
+ "key": "#FF00FF",
+ "key_mode": "all",
+ "out": "Assets/Resources/Sprites/ui/char-create-fantasy/",
+ "borders_file": "Tools/ui-ro-soft-sheets/char-create-fantasy-borders.json",
+ "contact_dir": "docs/reference/ui/character-create-fantasy/art-contact",
+ "ui_meta": true,
+ "rim_from_body": 2,
+ "flatten_edges": 6,
+ "rows": [
+  [{"name": "panel-tall", "border": [60, 60, 60, 60]}, {"name": "tray", "border": [36, 36, 36, 36]}, {"name": "portrait-skip", "skip": true}],
+  [{"name": "preview-skip", "skip": true}, {"name": "title-skip", "skip": true}, {"name": "wing-skip", "skip": true}],
+  [{"name": "card", "border": [36, 36, 36, 36]}, {"name": "card-selected", "border": [36, 36, 36, 36]}, {"name": "check"}]
+ ]
+}

@@ -1,0 +1,24 @@
+ChatGPT (Tan Pham, Plus), chat "Quy tắc va chạm trang trí" https://chatgpt.com/c/6b16c858-8ba8-83ec-b301-2a37642c9748 , 07/12/2026
+Gửi: ảnh trong game chân cầu thang Guild (--solids) + crop tranh có lưới ô chặn; câu hỏi người dùng về chậu cây / bàn ghế đi xuyên.
+
+TÓM TẮT TRẢ LỜI (gần nguyên văn):
+- Đồng ý: vật hữu hình đã vẽ trên map thì phải có va chạm; không cho đi xuyên chậu cây, bàn ghế, bồn hoa.
+1. Va chạm vật trang trí (1 ô = 64 px), tất cả đều che hero khi hero đứng sau:
+   chậu nhỏ elip 0,5-0,8 ô; chậu lớn elip 0,8-1,2 ô; bồn hoa dài polygon theo chân bồn; cây lớn elip theo gốc / bệ (tán che);
+   bàn polygon theo chân; ghế elip / hình chữ nhật nhỏ; băng ghế polygon theo footprint; thùng gỗ hình chữ nhật theo đáy;
+   cột đèn elip 0,3-0,5 ô; hoa văn / thảm / bóng: không chặn.
+   Không mặc định chặn nguyên ô vật nhỏ; lưới ô cho kiến trúc lớn, tường, vực.
+2. Chiều sâu: chỉ chặn diện tích chạm đất; thân, lá, tán, mặt bàn là mảnh y-sort; hero sau vật bị che (mờ 50 %), trước vật hiện đủ; client = server.
+3. Bề rộng lối (đề xuất, không phải số chính thức Trickster): phố chính min 4 ô (6-8); đường phụ 2,5 (3-4); cầu thang công trình 3 (4-5); lối cửa 2 (3); khe giữa vật trang trí 2 (3). Tính giữa collider.
+4. Hai ảnh Aurelith: 2 chậu cạnh chân cầu thang Guild GIỮ + collider sát đáy (P0); bồn hoa cạnh chậu Guild giữ, chặn cả footprint (P0); bồn hoa dài giữa phố trái giữ, polygon (P0); cột đèn giữ, elip chân (P1); cây lá vàng chặn bệ + y-sort tán (P1); bàn ghế sân thượng Guild chặn nếu sân thượng đi được (P1); chậu nhỏ sát tường gộp vào collider công trình (P2). Không cần xoá 2 chậu Guild, chỉ đừng lấn luồng đi chính. Chưa cần vẽ lại Guild.
+5. Quy tắc chung: không vẽ trang trí dư làm hẹp đường; vật rắn đã vẽ phải có va chạm; vật cao phải che đúng; không tạo khe nhỏ / góc kẹt / cản cửa; vật cản luồng đi thì ưu tiên dời / xoá trong tranh chứ không bỏ collider. Chọn phương án kết hợp: giảm trang trí dư từ khâu thiết kế + 100 % vật rắn trong vùng đi được có va chạm.
+
+REVIEW VÒNG 1 (cùng chat, ảnh trước / sau trong game --solids): bản SAU 7,5/10 (TRƯỚC 5/10; Guild 7, quảng trường 7,5, Market 8).
+P0: bồn hoa dài trái cầu thang Guild chỉ có 1 elip nhỏ; chậu cao phải cầu thang lệch lên lá; 2 băng ghế quảng trường chưa chặn chân trước; vài bồn hoa chỉ chặn 1 phần.
+P1: thân cột đèn, vùng chặn cây tràn ra đường, chặn dưới tán cây quảng trường, ô chặn đèn kéo xuống đường.
+Khuyên: chưa cần polygon, ghép nhiều elip nhỏ (bồn dài 2-4, ghế 2-3); mặt nạ ảnh != footprint vật lý, sửa tay các điểm trên; đường chỉ 1 ô thì dời / xoá vật trong tranh. Kỳ vọng 9-9,3 sau khi sửa.
+ĐÃ SỬA (07/12): cả chân bồn dài Guild (66-68,25-26), chân trước 2 ghế (37-38,43; 42-43,45), bỏ ô tán cây (39,40). CHƯA sửa: P1 lệch nửa ô do lưới 64 px (đèn, cây), chưa gửi review vòng 2.
+
+07/12 SAU TEST NGƯỜI DÙNG (không qua ChatGPT): còn đi xuyên tường / mặt tiền / mái (Guild). Đã chặn ô tường không có mảnh che (close_walls, 142 ô) + sân Guild.
+Luật người dùng (điều 14 map-design-rules): nhà chỉ có lối chính diện, hoặc lối bên hông kiểu Trickster: cầu thang là lối duy nhất lên sân + có cửa ở đầu cầu thang.
+Aurelith: sân Guild, sân mái Bank, sân tây Market KHÔNG có cửa ở đầu cầu thang -> hiện là ban công kín, chờ chọn: vẽ lại cửa hoặc bỏ cầu thang hông. Sân đông Market có cửa tháp tường (44,9).

@@ -1,0 +1,17 @@
+06/12/2026 ~16:40 Hỏi ChatGPT (pham tan, chat "Star Gem UI Design" https://chatgpt.com/c/6b15242c-7d7c-83ec-a78b-eaf69c667c0e)
+Người dùng: "mockup UI này đang theo style nào, ko giống style ro fantasy" -> "hỏi chatgpt với các quái và nhân vật trong game hiện tại nên theo style ro fantasy hay ro adventure".
+Gửi: tong-hop Fantasy, tong-hop Adventure, lineup nhân vật V6.2, lineup quái các vùng, ảnh trong game Nullstar (quái Refined).
+
+KẾT LUẬN: RO Soft Adventure (9,3) > RO Soft Fantasy (8,1). Đồng ý chốt 22/11.
+Tiêu chí (Fantasy | Adventure): hợp nhân vật chibi 9,5|9 ; quái 7,5|9,5 ; boss endgame 7|9,5 ; kiến trúc/map 8|9,5 ; map sáng lẫn tối 7,5|9,5 ;
+dễ thao tác 9,5|9 ; cảm giác RPG cao cấp 7,5|9,5 ; bản sắc fantasy 7,5|9,5 ; giống Ragnarok 3 8|9,5.
+Lý do: Fantasy hợp riêng nhân vật nhưng HUD xanh dương sáng trên map tối Nullstar như "giao diện game khác đặt lên"; Adventure hợp cả hành trình đầu -> endgame.
+Không lai. Khung cửa sổ, HUD, minimap, hotbar, shop/bag/skill/pet = Adventure. Tiêu đề serif, thông tin sans-serif. Nút chính teal, huỷ đỏ trầm.
+Giữ: icon skill / item rực rỡ, nhân vật, pet, quái, map, màu độ hiếm, icon Star Gem. Không ép mọi thứ thành lục giác.
+Bảng màu khoá: kem #F5EDDF, nền phụ #E7DCC9, viền nâu #927454, vàng cổ #C6A064, teal #438E85, xanh thép #587D9D, đỏ trầm #B9675C, chữ #34434A.
+Không quá nâu / tối / cổ điển; giữ nền kem sáng, nút teal sạch.
+Sửa:
+- HUD (nhiều nhất): HUD trong game còn đậm Fantasy -> reskin toàn bộ (avatar, HP/MP/EXP, minimap, chat, hotbar, Wanted, nút Bag/Skills/Pet/Quest/More), giữ vị trí / cỡ / chức năng.
+- Mount Shop (trung bình): thẻ thường giấy kem viền nâu nhạt; Legendary giữ nền tím nhưng giảm bão hoà và độ sáng khung vàng; huy hiệu vàng cổ; nút Purchase/Equip teal; giữ art 7 mount.
+- Star Gem Center (ít): bỏ khung xanh dương bóng; ribbon x2 đỏ trầm viền vàng cổ; giữ icon gem, 5 art gói, bố cục, giá.
+- Xác nhận (rất ít), Lịch sử (ít): đồng bộ khung, font, bảng, tab.

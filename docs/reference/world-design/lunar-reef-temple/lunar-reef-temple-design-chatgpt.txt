@@ -1,0 +1,733 @@
+ChatGPT (pham tan Plus) 05/12/2026, chat "Thiết kế Lunar Reef Temple" https://chatgpt.com/c/6b13c62c-4d4c-83ec-b345-f209b0ee1dd1 . Gửi kèm recent-maps-overview.jpg (4 map gần nhất) + lineup quái Celestial; yêu cầu bố cục khác khuôn cũ, thiết kế quái / boss 2 skill / hiệu ứng dưới nước có số.
+
+LUNAR REEF TEMPLE — Thánh Điện Nguyệt San Hô
+Dungeon Cancer · Lv26 · Thử nghiệm map dưới đáy biển
+Tôi muốn map này tạo cảm giác người chơi thực sự đang khám phá một nền văn minh cổ dưới đáy đại dương, chứ không phải một dungeon trên cạn được đổi màu xanh.
+Nhìn lại bốn map gần nhất, cả kiến trúc, nền đá vàng, cầu thang, lan can và các sân chiến đấu đã xuất hiện khá nhiều. Lunar Reef Temple cần thay đổi cả địa hình, vật liệu, ánh sáng lẫn hình dáng quái vật để người chơi nhận ra ngay mình đã đến một vùng thế giới mới.
+A. Bố cục tổng thể
+Chọn kiểu 4/6: Cụm khu vực nối bằng lối hẹp — biến thể thánh điện chìm trong khe vực đại dương.
+Ba cụm săn quái nằm trên các thềm đá san hô tự nhiên, nối với nhau bằng nền đền cổ bị vỡ. Điện boss nằm trên một mỏm đá lớn nhô ra vực sâu ở phía đông, cùng cao độ di chuyển với phần còn lại của map.
+Không sử dụng cầu thang để tạo tiến trình dungeon. Thay vào đó, dùng độ sâu của vực biển và sự thay đổi của hệ sinh thái san hô.
+Khu săn
+Đường đi
+Sân boss
+Vực chặn
+Sơ đồ kỹ thuật minh họa bố cục, không phải tranh nền hoàn chỉnh. Tọa độ triển khai chính xác theo bảng bên dưới.
+Tuyến khám phá đi từ tây nam lên tây bắc, vòng xuống trung tâm rồi tiến sang phía đông. Không có đường tắt bỏ qua các khu săn.
+B. Tọa độ triển khai map 72×48
+Kích thước nền gốc
+4608×3072
+pixel
+Quái thường
+21
+3 loài
+Sân boss
+19×24
+ô
+Quy ước tọa độ: x từ 0–71, y từ 0–47. Rect tính cả hai đầu. Tất cả tọa độ là tọa độ lưới logic, không phải tọa độ pixel.
+B1. Phân khu
+Khu vực
+	
+Rect (x1,y1) → (x2,y2)
+	
+Chức năng
+Cổng Silvermoon Shores
+	
+(7,40) → (12,41)
+	
+Vẽ, chặn
+Sảnh tiếp nhận
+	
+(4,36) → (21,41)
+	
+An toàn
+A. Pearl Reef
+	
+(4,24) → (21,35)
+	
+Săn Lv24
+B. Tidal Chamber
+	
+(11,6) → (32,21)
+	
+Săn Lv25
+C. Moonlit Trench
+	
+(29,23) → (46,40)
+	
+Săn Lv26
+D. Lunar Sanctum
+	
+(50,11) → (68,34)
+	
+Boss Lv27
+Dải HUD
+	
+(0,45) → (71,47)
+	
+Chặn toàn bộ
+Điểm xuất hiện người chơi: (10,38).
+Cổng Silvermoon Shores là một vòm đá hình vỏ sò cổ, có màng kết giới ngọc trai đóng kín. Chưa cần liên kết sang map khác.
+B2. Bãi quái
+Bãi
+	
+Rect spawn
+	
+Loài
+	
+Số lượng
+A1
+	
+(6,26) → (11,33)
+	
+Pearl Guardian
+	
+4
+A2
+	
+(14,26) → (19,33)
+	
+Pearl Guardian
+	
+4
+B1
+	
+(13,8) → (19,19)
+	
+Moon Eel
+	
+3
+B2
+	
+(23,8) → (29,19)
+	
+Moon Eel
+	
+4
+C1
+	
+(31,25) → (37,38)
+	
+Coralback Lobster
+	
+3
+C2
+	
+(40,25) → (44,38)
+	
+Coralback Lobster
+	
+3
+Tổng
+			
+21
+Thông số khởi điểm để test: quái hồi sinh sau 20–30 giây, tầm phát hiện 4–5 ô, giới hạn truy đuổi 7–8 ô từ điểm spawn. Không cho quái thường đuổi vào sân boss hoặc sảnh xuất hiện.
+B3. Tuyến đường và collision
+Đoạn
+	
+Tim đường theo thứ tự
+	
+Rộng
+Spawn → A
+	
+(10,38) → (10,30)
+	
+6 ô
+A → B
+	
+(10,30) → (19,30) → (19,16)
+	
+5 ô
+B → C
+	
+(19,16) → (37,16) → (37,30)
+	
+5 ô
+C → Boss
+	
+(37,30) → (49,30) → (49,23) → (53,23)
+	
+6 ô
+Trong sân boss
+	
+(53,23) → (59,22)
+	
+Mở toàn sân
+Các đoạn nối sử dụng nền đá tự nhiên hoặc hành lang đền cổ chìm dưới biển, không dùng cầu treo hay cầu vòm.
+Quy tắc collision:
+Walkable là hợp của các rect khu vực và hành lang, trừ vật cản được đánh dấu rõ.
+Tất cả phần nền còn lại mặc định blocked: vực sâu, vách đá, cụm san hô lớn, chân cột.
+Mép vực phải nhìn thấy rõ bằng đường gãy địa tầng, không dùng tường vô hình trên nền trông có thể đi được.
+Không vẽ thêm sân, hành lang hoặc cửa mở dẫn đến nơi không thể tiếp cận.
+Hàng y42–44 dùng làm mép cảnh quan phía nam, chặn toàn bộ.
+Kiểm tra flood-fill từ spawn đến mọi ô walkable trước khi đưa vào game.
+B4. Sân boss
+Thành phần
+	
+Tọa độ
+Sân chiến đấu
+	
+(50,11) → (68,34)
+Boss spawn
+	
+(59,22)
+Vị trí bắt đầu giao chiến đề xuất
+	
+(53,23)
+Bệ thờ trang trí, nằm ngoài sân
+	
+(55,7) → (63,10)
+Rương thưởng tùy chọn
+	
+(66,13)
+Sân boss hình chữ nhật bo góc tự nhiên, giống một mỏm đá lớn được cải tạo thành điện thờ. Không làm sân tròn như Clockwork Outskirts và Galecrest Frontier.
+Giữ vùng (51,12) → (67,33) thông thoáng, ngoại trừ rương thưởng nếu triển khai. Không đặt cột giữa sân.
+C. Art direction — Tranh nền
+Bảng màu chính thức
+Lam vực sâu
+Khe vực, hậu cảnh
+#15334F
+Lam đại dương
+Không gian nước
+#28576F
+Ngọc biển
+Đá ngập nước
+#497F88
+Đá đền cổ
+Nền kiến trúc
+#8CAFA8
+Vàng cát dịu
+Đường đi
+#C6BA98
+Hồng san hô
+Cụm san hô
+#C77D9F
+Cam san hô
+Điểm nhấn ấm
+#D89970
+Tím ngọc
+Sinh vật, vỏ sò
+#8B79B3
+Ngọc phát quang
+Rong và san hô sáng
+#75C8B8
+Trắng ngọc trai
+Bệ thờ, hoa văn
+#E8DFBE
+Tỷ lệ màu đề xuất: 45% lam đại dương, 25% đá ngọc, 15% vàng cát, 10% san hô màu ấm, 5% phát quang.
+Đặc trưng từng khu
+Khu
+	
+Vật nhận diện
+Cổng vào
+	
+Vòm vỏ sò khổng lồ, ngọc trai ở đỉnh
+Pearl Reef
+	
+Rạn san hô dạng quạt, trai lớn hé miệng, nền cát có vân nước
+Tidal Chamber
+	
+Tàn tích phòng thủy triều, cột đá cong như vỏ ốc, tường đổ phủ hàu
+Moonlit Trench
+	
+Khe vực lam sâu, rong dài, san hô phát sáng tím ngọc
+Lunar Sanctum
+	
+Bệ thờ hình trăng khuyết ôm viên ngọc trai khổng lồ, phù điêu cua cổ
+Vật liệu chủ đạo là đá vôi biển, xà cừ, vỏ trai, san hô hóa thạch, cát mịn và đá cổ bị nước bào mòn.
+Giữ nét vẽ tay mềm, chi tiết vừa phải, viền màu thay vì viền đen nặng, ánh sáng dịu tương đồng với bốn map trước.
+Những gì không được dùng lại
+Không bánh răng, ống đồng, máy móc của Clockwork.
+Không cột vàng tím, tượng cán cân của Libra.
+Không đồng cỏ vàng, đá nhọn nghiêng, cầu treo của Galecrest.
+Không bia bắn cung, lều vải, hoa văn mũi tên của Sagittarius.
+Không cây trên cạn, thác nước, mặt hồ hay đường chân trời.
+Đặc biệt, không vẽ thác nước dưới biển. Thay bằng dòng hạt phù du, dòng nước ngầm và bọt khí chuyển động để thể hiện nước chảy qua phế tích.
+Vùng cần giữ sạch
+Đường đi và bãi quái chỉ có vân cát, vỏ sò nhỏ, đá vụn phẳng. San hô lớn tập trung ở mép địa hình.
+Sân boss dùng nền đá ngọc sáng vừa phải, hoa văn trăng khuyết rất mờ. Không vẽ vòng phép sáng lớn trên nền vì dễ nhầm với vùng cảnh báo skill.
+D. Ba quái thường mới
+Quy ước H = chiều cao hero = 1,8 ô = khoảng 115 px.
+Ba loài có silhouette hoàn toàn khác nhau: dạng vỏ sò đứng, dạng lươn uốn dài và dạng giáp xác bò ngang. Không làm thêm vệ binh hình người hay golem đá như lineup map trước.
+1. Pearl Guardian
+Hộ Vệ Ngọc Trai · Lv24 · Cận chiến
+Cỡ: 1,4H — khoảng 161 px.
+Sinh vật trai cổ có hai mảnh vỏ xà cừ lớn mở như đôi vai, thân mềm tròn, hai tay bằng vỏ sò, đôi mắt xanh ngọc nằm dưới viên ngọc trai trên trán.
+Tính cách lì lợm, hay khép vỏ khi bị đánh. Không có chân người, di chuyển bằng phần thân mềm bên dưới.
+2. Moon Eel
+Lươn Nguyệt Hải · Lv25 · Đánh xa
+Cỡ: 1,7H — khoảng 196 px.
+Lươn biển tím lam, thân cuộn chữ S dựng đứng, vây mỏng như lụa, đầu tròn với đôi mắt vàng. Dọc sống lưng có các đốm sáng hình trăng khuyết.
+Lơ lửng sát đáy biển, thân uốn nhẹ liên tục, biểu cảm tinh nghịch.
+3. Coralback Lobster
+Tôm Giáp San Hô · Lv26 · Cận chiến
+Cỡ: 1,9H — khoảng 219 px.
+Tôm hùm cổ đại có giáp cam san hô pha tím, hai càng bất đối xứng, đuôi xòe như quạt. Trên lưng mọc một cụm san hô nhỏ.
+Tính cách nóng nảy, mắt tròn sắc, khi tấn công dựng râu và nhấc càng lớn lên.
+Đòn đánh thường của quái
+Pearl Guardian — Shell Clap
+Hai tay vỏ sò mở ra rồi đập khép vào trước mặt.
+VFX: hai vệt cong hình nửa vỏ sò ép vào nhau.
+Màu: thân vệt #E1C9AE, lõi #FFF0D8.
+Lấy đà 300 ms, trúng 90 ms, hồi thế 300 ms.
+Tầm đánh 1,5 ô.
+Hiệu ứng trúng là vài mảnh xà cừ nhỏ tan nhanh, không tạo vụ nổ lớn.
+Moon Eel — Pearl Pulse
+Đòn đánh xa riêng của vùng Cancer. Không dùng cầu năng lượng, tên, kim, lưỡi liềm hoặc ấn phép.
+Minh họa hình học VFX: chuỗi vòng áp suất rỗng, không có viên đạn đặc ở giữa.
+Thuộc tính
+	
+Thông số
+Hình đạn
+	
+3 vòng áp suất nước hình elip rỗng nối tiếp
+Màu viền
+	
+#F5E6CB
+Màu khúc xạ
+	
+#A8E5D7
+Kích thước
+	
+0,45–0,8 ô
+Chiều dài cụm đạn
+	
+1,2 ô
+Tốc độ
+	
+6 ô/giây
+Tầm bắn
+	
+7 ô
+Lấy đà
+	
+400 ms
+Chuyển động
+	
+Bay thẳng, các vòng co giãn nhẹ
+Khi trúng
+	
+Vòng áp suất vỡ ra thành 6 bọt trắng, tan trong 180 ms
+Dùng ba mesh vòng elip billboard với shader trong suốt, UV distortion nhẹ. Particle chỉ dùng cho hiệu ứng trúng. Cả cụm là một projectile, gây sát thương một lần.
+Điểm khác biệt là người chơi nhìn thấy một xung áp suất nước dạng chuỗi vòng, không phải vật thể đặc đang bay.
+Coralback Lobster — Reef Crusher
+Càng lớn giơ lên rồi đập mạnh xuống trước mặt.
+VFX: vệt nêm ngắn hình quạt dẹt, màu cam san hô #E6A078, viền kem #F5D7AE.
+Lấy đà 420 ms, trúng 100 ms, hồi thế 380 ms.
+Tầm đánh 2 ô.
+Khi trúng, 4–6 mảnh san hô nhỏ bật lên rồi tan.
+Không tạo sóng chấn động rộng như boss.
+E. Boss dungeon — Mooncarapace
+Cự Giáp Nguyệt Hải · Lv27
+Giữ nguyên tên boss trong world plan.
+Thiết kế ngoại hình
+Một con cua thần điện cổ đại, mang mai khổng lồ bằng xà cừ và đá san hô hóa thạch.
+Mai có hình trăng khuyết bao quanh viên ngọc trai phát sáng. Hai càng lớn bất đối xứng: một càng tròn nặng để đập, một càng dài cong như lưỡi trăng.
+Sáu chân bò thấp, mắt vàng hổ phách, các khớp màu tím lam đậm.
+Thông số
+	
+Giá trị
+Chiều cao
+	
+2,8H ≈ 323 px
+Chiều rộng
+	
+6–6,5 ô
+Collision thân
+	
+Khoảng 4×3 ô
+Màu mai
+	
+#C9C4BC
+Màu khớp
+	
+#44476B
+Màu viền mai
+	
+#8B79B3
+Lõi ngọc trai
+	
+#FFF0D0
+Boss phải là sinh vật biển thật, không phải robot hình cua. Tránh bánh răng, khớp máy và lõi cơ khí màu cam như boss Sagittarius.
+Đánh thường — Crescent Claw
+Boss kéo càng lớn ra sau, nâng nhẹ thân rồi quét càng trước mặt.
+Thuộc tính
+	
+Giá trị
+Tầm đánh
+	
+3,5 ô
+Góc quét
+	
+100°
+Lấy đà
+	
+450 ms
+Khoảnh khắc trúng
+	
+100 ms
+Hồi thế
+	
+450 ms
+Chu kỳ đánh
+	
+Khoảng 2,2 giây
+Sát thương mục tiêu test
+	
+8% HP tối đa hero chuẩn Lv26
+Animation chỉ cần 4 frame chính: chuẩn bị, đỉnh lấy đà, trúng đòn, hồi thế.
+Boss có đúng hai skill đặc biệt, dùng lại animation đánh thường. Không triệu hồi quái, không phase riêng, không thêm skill ẩn.
+Skill 1 — Lunar Undertow (Nguyệt Triều Chấn)
+AOE buộc người chơi rời khỏi khu vực quanh boss.
+Cảnh báo sớm
+Cảnh báo muộn
+Trúng đòn
+Thuộc tính
+	
+Thông số
+Vùng nguy hiểm
+	
+Hình tròn bán kính 5,5 ô
+Màu nền cảnh báo
+	
+#D84B54, alpha 0,40
+Viền
+	
+#FFB0A0, alpha 0,95
+Thời gian báo
+	
+1.500 ms
+Hồi chiêu
+	
+12 giây
+Sát thương test
+	
+24% HP tối đa
+Safe zone
+	
+Toàn bộ bên ngoài vòng tròn
+Boss nâng càng, lõi ngọc trai sáng lên trong 250 ms cuối rồi đập xuống.
+VFX khi trúng là hai vòng sóng áp suất trắng ngọc lan sát mặt đất, cách nhau 100 ms. Sát thương chỉ tính một lần tại thời điểm va chạm, không tính riêng từng vòng sóng.
+Skill 2 — Moonclaw Eclipse (Nguyệt Thực Song Ngao)
+Skill nhận diện riêng của Mooncarapace. Hai càng tạo ra hai vùng quét lớn bên trái và phải, để lại một hành lang an toàn phía trước mặt boss.
+Hướng skill khóa theo mục tiêu khi bắt đầu cảnh báo. Hai vùng quét không xoay theo người chơi trong lúc báo.
+Thuộc tính
+	
+Thông số
+Hình cảnh báo
+	
+Hai quạt cong đối xứng
+Bán kính
+	
+7 ô
+Góc mỗi quạt
+	
+92°
+Khe an toàn phía trước
+	
+26°
+Màu nền cảnh báo
+	
+#D8793D, alpha 0,45
+Viền cảnh báo
+	
+#FFD1A0, alpha 0,95
+Viền safe zone
+	
+#A1E9C9, alpha 0,8
+Thời gian báo
+	
+1.800 ms
+Hồi chiêu
+	
+18 giây
+Sát thương test
+	
+32% HP tối đa
+Người chơi có ba cách né: chạy vào khe an toàn phía trước, vòng ra sau boss hoặc chạy ra ngoài bán kính 7 ô.
+Khi trúng, hai vệt xà cừ hình quạt quét sát sàn trong 180 ms, không phủ lên vùng an toàn. Dùng animation đánh thường kết hợp VFX đối xứng, không cần vẽ thêm sprite sheet skill riêng.
+Nhịp chiến đấu
+Boss đánh thường xen kẽ hai skill. Không cho hai vùng cảnh báo xuất hiện đồng thời. Giữ ít nhất 2 giây nghỉ giữa hai lần thi triển skill.
+Dungeon Lv26 là dungeon săn thường xuyên, vì vậy tôi không đề xuất phase theo phần trăm máu ở bản này. Hai skill đủ để tạo bản sắc mà vẫn dễ farm.
+Các tỷ lệ sát thương trên là mục tiêu cân bằng ban đầu với hero chuẩn Lv26, không nên lập trình thành sát thương cố định theo phần trăm HP bỏ qua toàn bộ giáp và phòng thủ.
+F. Hiệu ứng dưới nước — Thông số Unity
+Đây là phần quan trọng nhất để map thực sự có cảm giác dưới biển.
+F1. Caustics — Vân ánh sáng khúc xạ
+Các vân sáng mềm chuyển động chậm trên cát và nền đá. Không dùng hình sóng nước chạy ngang toàn màn hình.
+Dùng hai lớp noise caustics cuộn UV ngược chiều, mask theo vùng nền có thể nhận ánh sáng.
+Thuộc tính
+	
+Thông số
+Màu
+	
+#BCE8DF
+Cỡ một mắt vân
+	
+0,8–1,8 ô
+Alpha khu thường
+	
+0,10–0,16
+Alpha sân boss
+	
+0,04–0,06
+Tốc độ lớp 1
+	
+0,10 ô/s
+Tốc độ lớp 2
+	
+0,06 ô/s
+Chu kỳ biến dạng
+	
+8–12 giây
+Texture
+	
+256×256 hoặc 512×512 seamless
+Chỉ áp dụng trên nền map. Không chiếu caustics lên HUD, quái, hero hoặc vùng báo skill.
+F2. Tia sáng xuyên từ mặt biển
+Tia sáng dài, rộng, mềm, chiếu từ góc trên trái xuống dưới phải.
+Đây là dấu hiệu thị giác quan trọng để phân biệt đáy biển với hang động màu xanh.
+Thuộc tính
+	
+Thông số
+Số tia toàn map
+	
+6
+Số tia thấy cùng lúc
+	
+Khoảng 2–3
+Góc nghiêng
+	
+25° so với phương thẳng đứng
+Rộng mỗi tia
+	
+2–4 ô
+Dài
+	
+14–24 ô
+Màu
+	
+#C7F0E7
+Alpha
+	
+0,04–0,09
+Dao động góc
+	
+±2° trong 14 giây
+Dùng quad với texture gradient mềm, không cần volumetric lighting thật.
+F3. Bọt khí
+Thuộc tính
+	
+Thông số
+Điểm phát toàn map
+	
+8
+Tốc độ phát
+	
+0,6–1,2 bọt/s/điểm
+Đường kính
+	
+3–12 px
+Tốc độ bay lên
+	
+0,6–1,1 ô/s
+Dao động ngang
+	
+±0,12 ô
+Lifetime
+	
+3–5 giây
+Alpha
+	
+0,25–0,55
+Màu
+	
+#D6F5EF
+Bọt phát ra từ khe đá, vỏ trai và chân rạn san hô. Không phát ngẫu nhiên dày đặc giữa sân chiến đấu.
+F4. Hạt phù du lơ lửng
+Thuộc tính
+	
+Thông số
+Số hạt trong camera
+	
+20–35
+Kích thước
+	
+1–3 px
+Tốc độ
+	
+0,03–0,12 ô/s
+Alpha
+	
+0,12–0,30
+Màu
+	
+#C4DDD4
+Lifetime
+	
+8–14 giây
+Hạt trôi chậm theo dòng nước, không rơi từ trên xuống như tuyết. Không tạo hiệu ứng lấp lánh liên tục.
+F5. Rong biển đung đưa
+Rong có chân cố định, phần ngọn chuyển động mềm theo dòng nước. Các cụm rong nằm sát mép vực và cạnh cột đền.
+Thuộc tính
+	
+Thông số
+Cụm rong động
+	
+12–16 cụm
+Chiều cao
+	
+1,5–3 ô
+Biên độ ngọn
+	
+0,12–0,25 ô
+Chu kỳ
+	
+3,5–6 giây
+Góc nghiêng tối đa
+	
+±8°
+Phương pháp
+	
+Vertex shader sine, cố định chân
+Vì map là một bức tranh nền duy nhất, những cụm rong cần chuyển động phải được tách thành sprite riêng. Không vẽ trùng chúng trên nền tĩnh.
+F6. Ánh sáng phát quang
+Vật thể
+	
+Màu
+	
+Bán kính halo
+	
+Alpha
+Ngọc trai
+	
+#FFF1D5
+	
+0,8–1,2 ô
+	
+0,15–0,22
+San hô ngọc
+	
+#75C8B8
+	
+0,6–1 ô
+	
+0,10–0,15
+San hô tím
+	
+#A58ACF
+	
+0,6–0,9 ô
+	
+0,10–0,15
+Bệ thờ boss
+	
+#E8DFBE
+	
+2–2,5 ô
+	
+0,12–0,18
+Nhịp sáng 4–7 giây, biên độ cường độ ±10%. Không nhấp nháy nhanh.
+Dùng sprite halo additive thay cho hàng chục nguồn sáng động.
+F7. Sân boss khác khu săn như thế nào?
+So sánh cường độ hiệu ứng đề xuất
+Caustics
+Thường
+100%
+Boss　
+36%
+Tia sáng
+Thường
+100%
+Boss　
+38%
+Hạt phù du
+Thường
+100%
+Boss　
+27%
+Bọt khí
+Thường
+100%
+Boss　
+20%
+Rong chuyển động
+Thường
+100%
+Boss　
+25%
+Tỷ lệ tương đối so với hiệu ứng môi trường ở khu săn thường.
+Sân boss ít hiệu ứng chuyển động hơn nhưng có nền đá sáng hơn khoảng 8–12% để hero, quái và telegraph nổi bật. Khi boss bắt đầu báo skill, có thể giảm thêm 50% cường độ caustics tại sân.
+F8. Thứ tự render và hiệu năng
+Thứ tự lớp đề xuất từ dưới lên:
+Layer
+	
+Nội dung
+0
+	
+Tranh nền tĩnh
+1
+	
+Caustics có mask
+2
+	
+Halo môi trường, bóng chân
+3
+	
+Vùng báo skill
+4
+	
+Hero, quái, boss, vật thể Y-sort
+5
+	
+Projectile, VFX combat
+6
+	
+Bọt khí, hạt phù du, tia sáng nhẹ
+7
+	
+Thanh máu, damage text, HUD
+Các hiệu ứng môi trường ở layer 6 phải giảm alpha hoặc mask khỏi khu vực combat nếu làm giảm độ rõ.
+Không dùng full-screen blue filter, blur toàn màn hình, distortion toàn màn hình hoặc hàng chục đèn realtime. Hero giữ nguyên màu sắc, thiết kế, tốc độ đi và animation đánh hiện tại.
+Lưu ý kỹ thuật: texture 4608×3072 vượt giới hạn 4096 của một số thiết bị hoặc thiết lập import. Nên giữ nguyên một bức tranh nguồn nhưng cho phép Unity chia thành các chunk texture khi đóng gói, tránh tự động thu nhỏ làm mất nét.
+Tổng kết phương án
+Hạng mục
+	
+Chốt thiết kế
+Map
+	
+Lunar Reef Temple — Cancer Lv26
+Bố cục
+	
+Cụm khu vực nối bằng lối hẹp
+Địa hình
+	
+Thánh điện chìm trong khe vực biển
+Quái thường
+	
+3 loài, 21 con, Lv24–26
+Boss
+	
+Mooncarapace Lv27
+Skill boss
+	
+1 đánh thường + đúng 2 skill
+Phase
+	
+Không
+Di chuyển
+	
+Đi bộ và chiến đấu như map thường
+Bơi / oxy
+	
+Không
+Cách vào test
+	
+Lệnh dev tại (10,38)
+Hiệu ứng chủ đạo
+	
+Caustics, tia sáng, bọt khí, rong, ngọc trai
+Thứ tự sản xuất tôi đề xuất: vẽ nền map trước, cài collision, đưa hero hiện tại vào đi thử, bật hiệu ứng dưới nước, sau đó mới sản xuất ba quái và boss.
+Như vậy có thể cho người dùng test cảm giác dưới biển ngay mà chưa cần chờ hoàn thành toàn bộ dungeon. Các tọa độ, mật độ quái, sát thương và thông số shader ở trên là thiết kế đề xuất, chưa được kiểm nghiệm trực tiếp trong Unity.
+ChatGPT can make mistakes. Check important info.
+Latest response
+Instant

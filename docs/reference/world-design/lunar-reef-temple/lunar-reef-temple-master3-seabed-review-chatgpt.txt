@@ -1,0 +1,9 @@
+ChatGPT (pham tan Plus) 05/12/2026, chat "Thiết kế Lunar Reef Temple" https://chatgpt.com/c/6b13c62c-4d4c-83ec-b345-f209b0ee1dd1 — người dùng chê bản 2: "sao map dưới đáy biển mà vẫn vẽ gạch đi trên đất liền mà không phải nền biển, làm lại map thử"; ChatGPT vẽ bản 3 (master-chatgpt-3) và tự review:
+Tự review bản 3: 9/10 — ĐẠT về cảm giác đáy biển.
+Nền biển: 9,5/10. Đã loại bỏ đường lát gạch và viền gạch, cảm giác tự nhiên hơn bản 2 rõ rệt.
+Bản sắc dưới nước: 9,5/10. Cát gợn sóng, rạn san hô, rong biển và phế tích chìm phối hợp tốt.
+Bố cục: 9/10. Giữ được các khu chính, đường đi liền mạch, bệ thờ có lối tiếp cận.
+Gameplay: 8,5/10. Bãi quái và sân boss đủ thoáng về mặt thị giác, nhưng cần kiểm tra lại chiều rộng đường theo lưới collision.
+Điểm cần cải thiện: Vân cát hơi sáng và dày, nên giảm tương phản khoảng 20% để không cạnh tranh với caustics và cảnh báo skill.
+Nên chọn bản 3 thay thế bản 2. Ngay cả khi chưa thêm shader và particle, bức tranh đã đọc được là đáy biển chứ không còn giống map đất liền trang trí san hô.
+ChatGPT can make mistakes. Check important info.

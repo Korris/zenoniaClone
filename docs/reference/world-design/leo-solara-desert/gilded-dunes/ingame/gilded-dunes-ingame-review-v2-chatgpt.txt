@@ -1,0 +1,32 @@
+Chấm lại Azrakhan V2
+Hạng mục
+V1
+V2
+Đánh giá
+Tyrant's Charge
+8.5
+9.3
+Cảnh báo rõ hơn, bụi sát đất tạo cảm giác lao mạnh và nặng.
+Falling Suns
+8.1
+9.0
+Cầu lửa có hình khối rõ hơn, impact tốt, vết cháy tạo cảm giác sát thương thực sự.
+Đòn cào thường
+8.8
+8.9
+Tư thế boss tốt, nhưng ảnh 3 chưa bắt được frame vệt cào trúng đích nên chưa thể đánh giá đầy đủ VFX mới.
+Điểm trung bình: 9.1/10.
+P1 còn lại
+Chỉ còn hai điểm đáng kiểm tra:
+Falling Suns: Viền cảnh báo ở một số frame mờ đi quá nhiều. Nên duy trì alpha viền tối thiểu 0.75 trong suốt thời gian cảnh báo. Cầu lửa vẫn hơi thiên về quả cầu ánh sáng, nhưng đã đủ đẹp.
+Khả năng né skill: Một số vòng Falling Suns nằm chồng lên xương thú và vách đá. Cần đảm bảo hero luôn có đường thoát hợp lệ trong 1,8 giây. Đây là rủi ro cần kiểm thử, chưa phải lỗi được xác nhận.
+Không tính lại separation, banner tên map và FPS vì đã chuyển sang danh sách sửa hệ thống chung.
+Quyết định chốt
+Tyrant's Charge: CHỐT.
+Falling Suns: CHỐT sau khi kiểm tra cảnh báo và đường né.
+Đòn cào thường: CHỐT có điều kiện kiểm tra frame impact.
+Thiết kế boss và sprite: CHỐT.
+Không cần vẽ lại asset hoặc thiết kế thêm skill. Gilded Dunes đã đủ chất lượng art để chuyển sang dựng Eclipse Palace.
+ChatGPT có thể mắc lỗi. Hãy kiểm tra thông tin quan trọng.
+Phản hồi mới nhất
+Vừa

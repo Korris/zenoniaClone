@@ -1,0 +1,38 @@
+ChatGPT (pham tan Plus) 05/12/2026, chat "Thiết kế quái biển dữ tợn" https://chatgpt.com/c/6b13d6f7-6c58-83ec-923c-e522f8491d6b — người dùng: "ủa mà sao quái dưới đáy biển mắt to cute vậy, sao tự nhiên nó khác thiết kế với lính như Oathbreaker Knight vậy", "thử design theo kiểu dữ dằn hơn, không cute ở đáy biển xem thử". Gửi kèm lineup cute-v1 + lineup Hall of Judgement / Galecrest làm đích style. Lineup mới: Assets/ArtLibrary/monsters/cancer/concepts/lunar-reef-monsters-fierce-lineup-chatgpt-1.png
+ChatGPT said:
+Lunar Reef Temple – Redesign V2: Abyssal Guardians
+Bản cũ quá thiên về linh vật fantasy dễ thương: mắt lớn, má tròn, màu pastel, giáp bóng như kẹo. Trong khi Oathbreaker Knight và Skyhorn Colossus có hình khối chắc, sắc cạnh, ánh mắt nguy hiểm và chất liệu giáp rất rõ.
+Bản mới sẽ theo hướng sinh vật biển sâu cổ đại bảo vệ thánh điện, dữ tợn nhưng vẫn giữ chất fantasy vẽ tay của game, không chuyển sang phong cách kinh dị hiện thực.
+Quái
+	
+Thiết kế mới
+	
+Cách đánh giữ nguyên
+Pearl Guardian – Lv24
+	
+Cao 1,4H. Hộ vệ trai biển dạng giáp sống, thân bè chắc, hai tay vỏ sò lớn có mép răng cưa. Mắt nhỏ vàng hổ phách nằm sâu dưới giáp trán. Vỏ xám ngà, xanh lam thép, hàu bám và vết nứt.
+	
+Shell Clap – hai tay vỏ sò đập khép nghiền mục tiêu.
+Moon Eel – Lv25
+	
+Cao 1,7H. Lươn săn mồi thân chữ S, đầu thuôn dài, hàm răng nhọn, mắt hẹp, vây lưng gai sắc. Da xanh đen pha tím than, mồi nhử phát sáng lam nhạt trên đầu.
+	
+Pearl Pulse – phóng chuỗi vòng áp suất nước từ miệng.
+Coralback Lobster – Lv26
+	
+Cao 1,9H. Tôm hùm chiến binh nặng, thân gù, giáp phân đốt dày, đúng hai càng bất đối xứng. Càng chính cực lớn, mắt nhỏ đỏ cam. Giáp đỏ gạch, nâu sẫm, san hô hóa đá và sẹo chiến đấu.
+	
+Reef Crusher – nâng càng lớn rồi bổ mạnh xuống đất.
+Mooncarapace – Lv27 (Boss)
+	
+Cao 2,8H. Cua thần điện cổ đại, thân rộng đồ sộ, mai giáp đá nhiều tầng, hai sừng trăng khuyết ôm viên ngọc trai. Mắt vàng sắc dưới hốc giáp sâu, hai càng khổng lồ, chân nhọn, hàu và san hô cổ bám trên mai. Màu tím than, đá xám, ngà cổ và vàng đồng.
+	
+Đánh thường quét càng; Lunar Undertow đập càng tạo sóng vòng; Moonclaw Eclipse quét hai quạt hai bên.
+Giữ nguyên cả bốn tên, vì vẫn phù hợp với chủ đề thánh điện mặt trăng và không cần thay đổi hệ thống quái, skill hiện tại.
+Định hướng nét vẽ: viền nâu đen rõ, đổ bóng 2–3 cấp, giảm độ bão hòa, tăng tương phản giữa các tấm giáp, hạn chế phát quang. Tuyệt đối không mắt tròn long lanh, không má hồng, không biểu cảm cười dễ thương.
+Lineup thiết kế mới
+ChatGPT can make mistakes. Check important info.
+Latest response
+Instant
+
+KẾT QUẢ (05/12 tối): người dùng chốt "thôi tui thấy để cute như cũ vẫn ổn hơn" — giữ bộ quái cute v1 (Pearl Guardian, Moon Eel, Coralback Lobster, Mooncarapace). Thiết kế này KHÔNG dùng; ảnh ở Assets/ArtLibrary/monsters/cancer/rejected/.

@@ -65,7 +65,7 @@ function Start-Zone {
   $script:zoneLog = "$OutDir\zone-$($script:runs).log"
   $env:ZENONIA_SERVICE_KEY = $serviceKey
   # The cheats are there on purpose: they must have no effect on a real account.
-  $script:zoneProc = Start-Process $Exe -PassThru -WindowStyle Hidden -ArgumentList @("-batchmode", "-nographics", "--mode", "server", "--port", $ZonePort, "--api-url", $api, "--zone-id", "e2e-zone", "--save-interval", $SaveInterval, "--save-spool", "`"$OutDir\spool`"", "--shutdown-file", "`"$shutdownFile`"", "--dev-gold", 99999, "--dev-level", 60, "--dev-items", 5, "-logFile", "`"$($script:zoneLog)`"")
+  $script:zoneProc = Start-Process $Exe -PassThru -WindowStyle Hidden -ArgumentList (@("-batchmode", "-nographics", "--mode", "server", "--port", $ZonePort, "--api-url", $api, "--zone-id", "e2e-zone", "--save-interval", $SaveInterval, "--save-spool", "`"$OutDir\spool`"", "--shutdown-file", "`"$shutdownFile`"", "--dev-gold", 99999, "--dev-level", 60, "--dev-items", 5, "-logFile", "`"$($script:zoneLog)`"") + $(if ($PetsOnly) { @("--legacy-maps") } else { @() })) # the pet sellers (merchantDale) stand in Oakhaven / Sunspire, pre-Taurus maps
   Remove-Item env:ZENONIA_SERVICE_KEY
   if (-not (Wait-Log $script:zoneLog "zone sessions reset" 40)) { throw "the zone never got ready, see $($script:zoneLog)" }
 }
@@ -167,7 +167,7 @@ try {
   $pia = "pia$suffix"; $quin = "quin$suffix"
   Register-Account $pia "warrior" | Out-Null
   Register-Account $quin "wizard" | Out-Null
-  Seed @("--name", $pia, "--gold", "10000", "--stones", "3", "--level", "5") # Lv 5: the pet combat slot opens there (V2 PetRules.SlotUnlockLevel)
+  Seed @("--name", $pia, "--gold", "10000", "--stones", "3", "--level", "5", "--map", "oakhavenVillage", "--x", "328", "--y", "200") # the Taurus start has no pet seller: begin at the Oakhaven start tile (20,12). Lv 5: the pet combat slot opens there (V2 PetRules.SlotUnlockLevel)
   $c = Start-Account "pia-1-far" $pia "pet-far"
   Ok "the far round finished" (Wait-Exit $c 60)
   Show-Lines $c; Copy-Failures $c

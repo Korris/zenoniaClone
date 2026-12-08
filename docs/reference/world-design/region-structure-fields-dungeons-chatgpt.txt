@@ -1,0 +1,9 @@
+ChatGPT (Tan Pham Plus) 05/12/2026, chat "Đề xuất cấu trúc bản đồ RPG" https://chatgpt.com/c/6b13f07b-7340-83ec-8430-8f36ac69ab7d
+Người dùng hỏi: mỗi tinh vực 1 làng + 1 map săn + 1 dungeon có ít không; Trickster có làm mỗi khu 1 dungeon không.
+(1) 1 map săn / 7-8 cấp: hơi ít (nhàm, tranh quái online, ít cột mốc). Đề xuất 2 map săn / tinh vực (không 4-5 như MMO truyền thống).
+  Trickster (theo wiki lưu trữ ggFTW 2012-13): Coral Beach 3 map săn (Lv1-13); Desert Beach 4 (~Lv18-30: Delta Island 18-20, Sand Palace 21-29, Statue of Anubis 22-28, Parasol River 26+); Megalopolis 3. Cấp chồng lấn để người chơi chọn nơi săn.
+  Chia cấp đề xuất (A dễ / B khó hơn, B có field boss): Taurus 1-5/5-10, Gemini 11-14/14-18, Cancer 19-22/22-26, Capricorn 27-30/30-34, Virgo 35-38/38-42, Libra 43-46/46-50, Sagittarius 51-54/54-57, Scorpio 58-61/61-64, Aries 65-68/68-71, Leo 72-75/75-78, Aquarius 79-81/81-84, Pisces 85-87/87-90.
+(2) 1 dungeon / tinh vực là quy tắc của Asteria, không phải của Trickster. Trickster có dungeon ở nhiều khu nhưng quy mô khác nhau: Coral Beach - Dark Cave (boss Master Mong); Desert Beach - Pyramid Dungeon (7 tầng + phòng thử thách, boss Tutankhamen Lv71); Megalopolis - Poppuri Dungeon; Rose Garden - Vamp Castle; Snow Hill - Blue Ice Dungeon; Techichi Volcano - Black Ash Dungeon. ChatGPT nói đã đối chiếu wiki lưu trữ; chi tiết có thể khác giữa phiên bản/server.
+  Đề xuất GIỮ 1 dungeon / tinh vực (12 thử thách, 12 boss đại diện, mục tiêu săn đồ cuối khung cấp); không cần nhiều tầng, 1 map 72x48 chia phòng / hành lang / sân boss.
+(3) Cấu trúc chuẩn đề xuất: mỗi tinh vực 1 làng + 2 map săn + 1 dungeon, 1 field boss + 1 dungeon boss = 4 map; 12 tinh vực = 48 map; vùng XIII: 1 làng + 2 map săn endgame + 2 dungeon. Tổng 53 map (hiện 39, +14 map ~ +14 ngày vẽ). Không đập thiết kế cũ, chỉ thêm map săn thứ hai và mở rộng XIII.
+CHƯA ÁP DỤNG: chờ người dùng quyết.

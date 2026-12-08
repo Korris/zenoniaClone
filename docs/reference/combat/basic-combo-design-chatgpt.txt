@@ -1,0 +1,451 @@
+Basic attack combo design - ChatGPT (account Tan Pham), 07/12/2026
+Chat: https://chatgpt.com/c/6b16e01c-bc50-83ec-af61-e3773e0fa12b  ("Thiết kế combo RPG 2D")
+Cau hoi nguyen van cua nguoi dung: "game này nên làm đánh combo và có thể đánh lan nếu là nhân vật warrior, assassin, còn mấy nhân vật còn lại thì cũng có lan nhưng ở combo nổ cuối cùng, tất cả nhân vật sẽ đánh 4 hit combo, hay nên để như hiện tại? mục tiêu của tui là làm cho game này chơi phê lòi"
+(Gui kem tom tat danh thuong hien tai tu Assets/Scripts/ComboConfigs.cs.)
+Tra loi (gan nguyen van, bang duoc gop dong):
+======================================================================
+
+Đề xuất: Chuyển cả 6 class sang combo 4 hit
+
+Với mục tiêu làm game đánh phải phê, đã tay, săn quái đông không chán, mình chọn thay đổi hệ thống hiện tại. Tuy nhiên, không nên làm 6 class giống nhau theo công thức 3 đòn yếu + 1 đòn nổ mạnh. Nên thống nhất cấu trúc 4 hit nhưng khác nhau về nhịp đánh, phạm vi sát thương, trọng lượng đòn đánh và hiệu ứng kết thúc.
+
+Đặc biệt, Warrior và Assassin hiện tại đang bị thiệt về trải nghiệm. Hai class cận chiến phải tiếp cận quái, chịu nhiều rủi ro hơn, nhưng lại chỉ đánh được một mục tiêu, trong khi các class tầm xa có cả combo lẫn AoE.
+
+1. Tổng quan
+Class | Hit | Đánh lan | Đặc trưng
+Warrior | 4 | 1–4 | Nặng, quét rộng
+Assassin | 4 | 1–4 | Nhanh, liên hoàn
+Wizard | 4 | 4 | Bùng nổ phép
+Mechanic | 4 | 4 | Dồn dập, đại bác
+Cleric | 4 | 4 | Thánh quang
+Archer | 4 | 4 | Chính xác, xuyên phá
+Cận chiến có lợi thế đánh nhiều mục tiêu thường xuyên. Tầm xa có lợi thế vị trí và AoE ở đòn kết.
+Điểm quan trọng nhất: đánh lan không đồng nghĩa với đẩy lùi. Lỗi của Warrior trước đây không phải do combo 4 hit, mà do knockback khiến người chơi phải liên tục đuổi theo quái. Hoàn toàn có thể khôi phục combo mà không mang lỗi đó trở lại.
+
+2. Chi tiết từng class (thông số khởi điểm để playtest; 1 ô = 16 đơn vị)
+
+Warrior — Heavy Impact Combo (quạt phía trước, tâm tại nhân vật)
+ 1 Chém ngang 320 ms, 100°, r24 | 2 Chém ngược 320 ms, 120°, r24 | 3 Chém chéo mạnh 360 ms, 100°, r26 | 4 Đại trảm 600 ms, 160°, r32. Chu kỳ 1,6 s.
+ Hit-stop 35/40/45/75 ms. Rung: hit 1–3 1–2 px; hit 4 4 px trong 120 ms (màn 1080p).
+ Knockback: không ở cả 4 hit; hit cuối quái giật người tại chỗ.
+ VFX cung kiếm vàng trắng viền cam, hit cuối sóng chém sát đất + bụi. Âm: kim loại nặng, hit cuối thêm lớp trầm.
+ Skill: sau hit 4, skill vật lý kế tiếp trong 2 s +10% dmg.
+ Warrior nên là class có đánh thường AoE tốt nhất game.
+
+Assassin — Rapid Blade Combo
+ 1 Dao tay phải 200 ms, 70°, r19 | 2 Dao tay trái 200 ms, 80°, r19 | 3 Chém chéo hai dao 240 ms, 90°, r21 | 4 Cross Execution 440 ms, AoE r20 tại mục tiêu. Chu kỳ 1,08 s.
+ Hit-stop 12/15/20/45 ms. Rung chỉ hit cuối 2 px 70 ms. Không knockback, không tự lướt xuyên quái.
+ VFX vệt dao mảnh trắng tím, tàn ảnh ngắn, hit cuối chữ X. Âm nhanh sắc, đòn cuối tiếng xé mạnh.
+ Skill: sau hit 4, skill kế tiếp trong 2 s +10 điểm % chí mạng.
+ Không nên cho Assassin quét rộng ngang Warrior.
+
+Wizard — Arcane Burst Combo
+ 1-3 đạn phép đơn mục tiêu 300/300/350 ms | 4 Arcane Orb 650 ms AoE r30. Chu kỳ 1,6 s.
+ Hit-stop 0/0/15/45 ms. Rung hit cuối 3 px 110 ms. Knockback hit cuối tối đa 0,2 ô (quái thường).
+ VFX cầu lớn dần, nổ vòng năng lượng + rune. Âm 3 phát cao độ tăng dần, phát cuối nổ trầm vang.
+ Skill: sau hit 4, skill phép kế tiếp trong 2 s +12% dmg.
+
+Mechanic — Overdrive Cannon Combo
+ 1-2 đạn nhanh 110 ms | 3 đạn cỡ lớn 150 ms | 4 Plasma Cannon 380 ms AoE r28. Chu kỳ 750 ms.
+ Hit-stop 0/0/10/35 ms. Rung: phát 3 1 px, phát cuối 3 px 80 ms. Knockback hit cuối tối đa 0,2 ô.
+ VFX muzzle flash, vỏ đạn, giật nòng; cuối lõi plasma trắng xanh + sóng xung kích. Âm "tạch – tạch – đoàng – BÙM".
+ Skill: sau hit 4, skill kế tiếp 2 s +10% dmg. Mechanic có tốc độ ra hit cao nhất, không kéo về ngang Warrior.
+
+Cleric — Divine Radiance Combo
+ 1-2 mũi tên sáng 160 ms | 3 Thánh ấn 200 ms | 4 Divine Judgment 380 ms AoE r32. Chu kỳ 900 ms.
+ Hit-stop 0/0/10/30 ms. Rung hit cuối 1,5–2 px 80 ms. Không knockback, thay bằng hit reaction + lóe sáng.
+ VFX vàng trắng, vòng thánh ấn dưới mục tiêu, cột sáng ở hit cuối. Âm chuông thánh, đòn cuối hợp xướng ngắn.
+ Skill: sau hit 4, skill kế tiếp 2 s +10% hiệu quả dmg hoặc hồi máu. Nổ rộng hơn Mechanic nhưng lực/dmg thấp hơn.
+
+Archer — Piercing Volley Combo
+ 1 Bắn nhanh 260 ms | 2 Bắn liên tiếp 260 ms | 3 Tên cường lực 300 ms | 4 Piercing Arrow 500 ms xuyên thẳng. Chu kỳ 1,32 s.
+ Hit 4 lan theo đường thẳng: rộng 16 đơn vị (1 ô), dài bằng tầm bắn + tối đa 1,5 ô sau mục tiêu.
+ Hit-stop 0/0/10/35 ms. Rung hit cuối 2 px 80 ms. Knockback chỉ mục tiêu chính, tối đa 0,25 ô.
+ VFX vệt tên trắng xanh, sóng khí xoắn, xuyên hàng quái. Âm dây cung mạnh dần, cuối tiếng xé gió.
+ Skill: sau hit 4, skill kế tiếp 2 s +10% dmg. Không cho Archer bắn quả cầu nổ như Wizard/Mechanic/Cleric.
+
+3. Nhịp đánh: phải có khoảng nhanh, khoảng chậm. 4 hit giống nhau về thời gian/âm/hiệu ứng thì vẫn nhàm.
+
+4. Cân bằng sát thương (không vô tình tăng DPS đơn mục tiêu)
+Phân bổ % sát thương chuỗi (hit1/2/3/4): Warrior 20/20/25/35; Assassin 20/20/25/35; Wizard 18/18/24/40; Mechanic 15/15/25/45; Cleric 18/18/24/40; Archer 20/20/25/35.
+Ví dụ: Warrior DPS hiện tại 4,375x/s -> hệ số 1,4/1,4/1,75/2,45. Assassin 5,1875x/s -> 1,12/1,12/1,4/1,96. Giữ gần nguyên DPS đơn mục tiêu, tăng cày quái nhờ AoE.
+Sát thương lên quái phụ / số mục tiêu tối đa: Warrior 75%/6; Assassin 60%/4; Wizard 80%/6; Mechanic 70%/5; Cleric 65%/6; Archer 80%/5. Mục tiêu chính luôn 100%. Giới hạn mục tiêu để tránh gom 30–40 quái giết bằng đánh thường.
+
+5. Làm sao để đánh thật sự phê?
+Hit-stop nằm trong thời lượng đòn, không cộng thêm chu kỳ. Đúng lúc va chạm: damage, hit spark, âm thanh, phản ứng quái, hit-stop, số damage xuất hiện đồng thời.
+Âm nhiều lớp: tiếng vung + va chạm + âm trầm ở đòn kết; 3–5 biến thể mỗi loại.
+Quái giật 2–4 px rồi về chỗ, không đổi collider hay tọa độ thật.
+Phân biệt: Hit reaction (anim giật), Hit-stop (khựng hình), Knockback (dịch tọa độ thật). Hai cái đầu dùng thường xuyên, cái cuối rất hạn chế.
+
+6. Combo tương tác với skill
+Không bắt đánh hết 4 hit mới được dùng skill.
+- Skill giữa combo: cancel được sau thời điểm phát sát thương / phóng đạn.
+- Skill trước impact: hủy đòn thường, không nhận dmg hit bị hủy.
+- Dash/né: ưu tiên cao nhất.
+- Skill sau hit 4: nhận buff đặc trưng class.
+- Sau khi dùng skill: combo về hit 1.
+- Giữ combo 900 ms sau khi kết thúc hit; ngừng lâu hơn reset về hit 1.
+- Input buffer 150–200 ms.
+Buff đòn kết chỉ khi hit 4 thực sự trúng mục tiêu hợp lệ, không cộng dồn, áp dụng một lần.
+Auto-skill: có thể ưu tiên hoàn thành combo nếu đang ở hit 3 và không khẩn cấp; né, hồi máu khẩn cấp, skill người chơi bấm luôn ưu tiên.
+Nhịp: đánh thường -> combo kết -> skill cường hóa -> đánh thường -> né -> skill -> combo.
+
+7. Auto-attack trên mobile
+- Bấm nút đánh: 1 hit, bấm tiếp nối combo. Giữ nút / bật auto: chạy 1-2-3-4 rồi lặp.
+- Lock mục tiêu chính, mục tiêu phụ xét theo vùng sát thương thực tế.
+- Quái chết giữa combo: tự chọn mục tiêu gần và đánh hit kế tiếp nếu còn trong thời gian giữ combo.
+- Không có mục tiêu hợp lệ: dừng, không tích combo đánh vào không khí.
+- Cận chiến tự tiến tới đủ tầm khi auto, nhưng không khi người chơi đang dùng joystick. Di chuyển/né thủ công luôn ưu tiên.
+- Hiện tiến độ combo bằng 4 đoạn viền vàng quanh nút đánh (hợp HUD trắng/navy/vàng), không thêm thanh riêng.
+
+8. Online MMO server-authoritative
+Không để client báo "đã đánh hit 4" và server tin.
+Client: đọc input, predict anim, vẽ cung kiếm/đạn, hit-stop cục bộ, rung camera, progress combo, nội suy quái/projectile.
+Server: xác thực input, quản lý combo index, kiểm tra tầm/hướng, xác định mục tiêu AoE, tính dmg, buff/cooldown, HP/chết/knockback.
+Luồng: Client gửi Attack Intent (target ID, hướng, input sequence) -> server xác thực (combo index, attack interval, trạng thái, khoảng cách) -> impact (spatial query -> mục tiêu -> damage -> buff) -> broadcast Attack Result (attack ID, hit index, mục tiêu, dmg, HP) -> client render & reconcile.
+Khuyến nghị: tick 20–30 Hz; render 60 FPS; timing theo timestamp server, không phụ thuộc FPS; AoE = spatial grid + kiểm góc/khoảng cách; knockback immunity 1,5–2 s; boss miễn knockback từ đánh thường; dedup bằng Attack ID + Hit Index + Target ID; server quyết va chạm projectile; hit-stop chỉ trình diễn cục bộ.
+Tuyệt đối không dùng Time.timeScale = 0 làm hit-stop trong MMO; chỉ dừng/giảm tốc anim của đối tượng hình ảnh liên quan.
+Mechanic chuỗi rất nhanh: server lập lịch hit bằng timestamp, không làm tròn lên tick kế (sai tích lũy).
+10–20 người đánh boss: giảm VFX/âm/hit reaction của người khác; chỉ đòn của mình mới rung camera và phản hồi đầy đủ.
+
+9. Công cụ thử thông số cân bằng: (ChatGPT đưa một bảng tính tương tác DPS trong chat, không chép được.)
+
+(Bổ sung từ cùng chat: mục 10 Thứ tự triển khai: P0 Warrior 4 hit AoE cả 4 hit bỏ knockback; P0 Assassin 4 hit nhanh AoE hẹp; P0 combo state machine phía server; P1 Archer 4 hit phát cuối xuyên; P1 nâng đòn kết Wizard/Mechanic/Cleric; P1 đồng bộ hit-stop/âm/camera/hit reaction; P2 buff sau finisher + skill cancel; P2 tiến độ combo trên nút đánh.
+Mục 11 Kết luận: chấm hiện tại -> mới: Warrior 6.0->9.3, Assassin 5.5->9.2, Wizard 8.0->9.0, Mechanic 8.5->9.3, Cleric 7.5->8.8, Archer 7.0->9.0. "Mình chốt phương án cả 6 class đều đánh combo 4 hit." Nguyên tắc: Normal Attack = Combo; Melee = Cleave; Ranged = Finisher AoE; Skill = Bùng nổ sức mạnh.)
+
+======================================================================
+FOLLOW-UP 07/12/2026: Warrior cầm đại đao 2 tay hay giữ kiếm 1 tay + khiên?
+Câu hỏi nguyên văn: "nếu làm warrior như vậy thì nên cho warrior cầm cây đao to bằng 2 tay hay vẫn giữ như hiện tại?"
+(Gửi kèm: Warrior hiện kiếm 1 tay + khiên, sprite tách lớp body/bare + overlay kiếm/khiên, 8 hướng; skill Warrior không có skill đỡ/khiên nào; Assassin 2 dao, Cleric gậy + khiên.)
+Trả lời (gần nguyên văn, bảng gộp dòng):
+----------------------------------------------------------------------
+Nếu mục tiêu là làm Warrior đánh thật phê, chém lan diện rộng, mình nghiêng về đại đao hai tay hơn kiếm một tay + khiên. Tuy nhiên, mình sẽ giữ tên class Warrior, không đổi class và cũng không loại bỏ hệ thống kiếm khiên đã làm. Warrior của bạn mang bản chất Heavy DPS/Berserker hơn là Knight/Tank.
+
+1. So sánh (kiếm+khiên / đại đao): Cảm giác đánh nặng 8 / 9.5; combo 4 hit 8 / 9.5; đánh lan 8 / 9.5; độ ngầu chibi 8.5 / 9.5; khác Assassin 8 / 10; khác Cleric 7 / 10; hợp bộ skill 8 / 10; tận dụng asset cũ 10 / 4; cảm giác phòng thủ 10 / 6. (Điểm định hướng, chưa playtest.)
+
+2. Bản sắc: Warrior đại đao (chậm, nặng, càn quét); Assassin hai dao (nhanh, liên hoàn); Wizard trượng; Mechanic đại bác; Cleric gậy + khiên (thánh thuật, bảo hộ); Archer cung. Warrior và Assassin thành hai thái cực cận chiến: sức mạnh vs tốc độ. Chỉ Cleric mang khiên giúp Cleric đặc trưng hơn.
+
+3. Combo 4 hit:
+ Kiếm + khiên: thân ổn định, tay khiên giữ trước, tay kiếm đổi hướng chém; cảm giác kỹ thuật, kỷ luật.
+ Đại đao: vai, hông, thân xoay theo vũ khí, lấy đà sâu, đường chém lớn; dùng toàn bộ trọng lượng cơ thể.
+ Hit 1 (100°): chém ngang phải->trái / vung đao ngang từ hông. Hit 2 (120°): chém ngược / xoay hông vung ngược. Hit 3 (100°): chém chéo trên xuống / bổ chéo hai tay. Hit 4 (160°): đại trảm một tay / xoay thân quét đại đao cực mạnh.
+ Đại đao: người chơi dễ tin vũ khí lớn chém trúng 5–6 con. Kiếm ngắn mà vệt chém quá lớn dễ có cảm giác sát thương đến từ VFX thay vì vũ khí.
+
+4. Khiên: không có skill nào khai thác khiên (Charging Strike hợp kiếm khiên hơn; 7 skill kia "rất phù hợp" đại đao). Khiên vẫn có ý nghĩa nếu cho DEF / Block Rate / giảm sát thương thụ động, không cần nút đỡ. Nhưng nếu khiên chỉ là chỉ số còn gameplay xoay quanh chém thì đại đao truyền tải đúng bản chất Warrior hơn.
+
+5. Cỡ đại đao (chibi V6.2, H = chiều cao nhân vật): tổng dài 105–115% H; lưỡi 78–85% H; rộng lưỡi 20–25% H; cán + chuôi 25–30% H; đầu giữ nguyên. Không làm dài 150–180% H ngay: trên mobile che quái, người khác, cảnh báo skill boss.
+
+6. Khối lượng sprite (nhược điểm lớn nhất): không thể chỉ bỏ khiên thay overlay vì tư thế hai tay khác hẳn.
+ Đầu/tóc/mặt: không làm lại. Giáp/quần/giày: giữ thiết kế. Body idle: làm lại 8 hướng. Body walk: làm lại 8 hướng. Body attack combo: làm lại (4 nhát x 8 hướng). Hurt/death: tùy. Anchor vũ khí: làm lại. Overlay khiên: không dùng khi cầm đao. Icon skill: phần lớn giữ. Anim cast skill: kiểm từng skill. Logic skill server: phần lớn giữ.
+ Ước tính (idle 4 frame, walk 8, combo 4/4/4/8): idle 32 + walk 64 + attack 32+32+32+64 = 256 frame body, chưa tính skill, dash, hurt, death, overlay vũ khí.
+ Đã có 10 bộ kiếm + khiên tiến cấp kiểu MU: bỏ hẳn lúc này rất lãng phí.
+
+7. Một class Warrior, hai trường phái vũ khí (chung level, class, cây skill, giáp; đổi vũ khí thì đổi bộ anim + thông số đánh thường):
+ Guardian Style (kiếm + khiên): phòng thủ cao, combo nhanh hơn, chém nhỏ hơn, block thụ động.
+ Slayer Style (đại đao): sát thương cao, combo nặng, chém lớn, không block.
+ Thông số (kiếm khiên / đại đao): 4 hit / 4 hit; chuỗi 1.600 / 1.800 ms; góc 100/120/100/160° / 110/130/120/160°; bán kính hit 4 32 / 36; dmg mục tiêu phụ 65% / 75%; tối đa 5 / 6 mục tiêu; hit-stop đòn kết 60 / 80 ms; rung đòn kết 3 / 5 px; knockback không / không; DPS đơn mục tiêu 100% / 110%; phòng thủ cao / trung bình.
+
+8. Triển khai: không làm ngay 256 frame. Prototype một hướng DOWN: idle cầm đao, walk cầm đao, combo 4 hit hoàn chỉnh, VFX chém lan + hit-stop + âm thanh, so trực tiếp với kiếm khiên ở camera mặc định. Đao vượt trội thì mới nhân sang 7 hướng còn lại.
+
+Lựa chọn cuối cùng: Đại đao hai tay làm vũ khí chủ lực về combat của Warrior, kiếm + khiên giữ lại làm nhánh vũ khí thiên phòng thủ. Không tách thành hai class.
+Assassin lao vào giữa đám quái chém liên tục; Warrior chỉ cần vung một cây đại đao khổng lồ đã khiến cả đàn quái giật người.
+
+======================================================================
+FOLLOW-UP 2 07/12/2026: 1 job hay 2 job? Đồ rơi có thành 3 loại (kiếm, khiên, đao)?
+Câu hỏi nguyên văn: "vậy ý nó là 2 job khác nhau hay vẫn là 1 job nhân vật nhưng có thể thay đổi thoải mái? nếu vậy vật phẩm rơi ra giờ sẽ rơi cả 3 loại (kiếm, khiên, đao) ở mỗi cấp độ quái vật à?"
+(Gửi kèm: loot hiện tại (vũ khí + offhand gắn classId, khiên Warrior rơi riêng, field boss random ô + random đều 6 class, rương theo class người mở, 10 tier, +N, có giao dịch) và 3 phương án: (1) rơi theo vũ khí đang cầm, (2) đao và kiếm+khiên là 2 dạng cùng 1 vật phẩm đổi ở thợ rèn, (3) bỏ 2 nhánh.)
+Trả lời (nguyên văn, bảng mỗi ô một dòng):
+----------------------------------------------------------------------
+Vẫn là 1 job Warrior duy nhất, có thể thay đổi giữa kiếm + khiên và đại đao hai tay. Không cần chuyển job, không cần luyện lại level, không cần học lại skill.
+Tuy nhiên, sau khi xem xét hệ thống loot, cường hóa và giao dịch hiện tại của game, mình chọn phương án 2: Đại đao và kiếm một tay là hai dạng của cùng một vật phẩm vũ khí Warrior, có thể chuyển đổi tại thợ rèn. Khiên vẫn là trang bị offhand riêng.
+Như vậy không cần thêm đại đao thành một dòng vật phẩm rơi độc lập ở cả 10 tier.
+1. Đánh giá 3 phương án
+Tiêu chí
+(1) Rơi theo vũ khí đang cầm
+(2) Đổi dạng vũ khí
+(3) Chỉ giữ một kiểu
+Tự do lựa chọn lối chơi
+8/10
+10/10
+4/10
+Kinh tế MMO
+6/10
+9/10
+10/10
+Không làm loãng loot
+6/10
+10/10
+10/10
+Trải nghiệm cường hóa
+6/10
+10/10
+10/10
+Tận dụng asset hiện tại
+9/10
+10/10
+5–10/10
+Đơn giản khi lập trình
+7/10
+8/10
+10/10
+Chiều sâu gameplay
+9/10
+9/10
+6/10
+Tổng đánh giá
+7.3/10
+9.4/10
+7.9/10
+Điểm số mang tính đánh giá thiết kế, không phải kết quả đo lường thực tế.
+Phương án 1 — Rơi theo kiểu vũ khí đang cầm
+Mình không chọn phương án này vì game của bạn có giao dịch giữa người chơi và field boss rơi đồ ngẫu nhiên cho cả 6 class.
+Ví dụ, nếu 80% Warrior sử dụng đại đao, nguồn cung kiếm và khiên có thể bị lệch đáng kể so với nhu cầu. Ngoài ra, người chơi có thể đổi vũ khí trước khi mở rương để thao túng loại đồ nhận được.
+Nếu mở rộng loot table thành ba loại kiếm, khiên, đại đao độc lập thì cũng làm tăng số lượng vật phẩm cần săn và phân mảnh thị trường.
+Phương án 2 — Cùng một vật phẩm, hai dạng vũ khí
+Giải quyết được cả vấn đề loot, cường hóa, giao dịch và tự do lựa chọn gameplay. Người chơi không phải farm lại một cây vũ khí mới chỉ vì muốn đổi cách đánh.
+Đây là phương án mình chọn.
+Phương án 3 — Chỉ giữ một kiểu vũ khí
+Đơn giản nhất về code, animation và cân bằng game. Nếu buộc phải chọn duy nhất một kiểu, mình vẫn chọn đại đao hai tay vì phù hợp bộ skill Warrior hiện tại.
+Tuy nhiên, bạn đã đầu tư 10 bộ kiếm + khiên theo hệ thống tiến cấp kiểu MU Online. Không nên bỏ toàn bộ giá trị của những asset này nếu có cách giữ lại hợp lý.
+2. Hệ thống trang bị Warrior mới
+Warrior — 1 Job, 2 lối chơi
+Kiếm một tay
+Khiên
+Công thủ cân bằng
+Đại đao hai tay
+Offhand bị khóa
+Thiên về sát thương
+Dùng chung level, EXP, chỉ số cơ bản, giáp và toàn bộ 8 skill Warrior.
+Khi chuyển sang đại đao, khiên đang trang bị được chuyển về túi đồ hoặc lưu trong bộ trang bị không hoạt động. Toàn bộ chỉ số của khiên sẽ không còn hiệu lực.
+Khi chuyển về kiếm một tay, người chơi có thể trang bị lại chiếc khiên cũ.
+Không được vừa hưởng chỉ số khiên vừa cầm đại đao hai tay.
+3. Vật phẩm rơi ra từ quái như thế nào?
+Không rơi cả ba loại kiếm, khiên, đao. Vẫn giữ đúng hai loại vật phẩm như hiện tại.
+Ví dụ 10 bộ trang bị Warrior:
+Tier
+Vũ khí có thể đổi dạng
+Offhand
+T1
+Starward Weapon
+Starward Shield
+T2
+Lionheart Weapon
+Lionheart Shield
+T3
+Flameguard Weapon
+Flameguard Shield
+T4
+Frostborne Weapon
+Frostborne Shield
+T5
+Verdant Guard Weapon
+Verdant Guard Shield
+T6
+Shadowfang Weapon
+Shadowfang Shield
+T7
+Sunseeker Weapon
+Sunseeker Shield
+T8
+Earthshaker Weapon
+Earthshaker Shield
+T9
+Tideward Weapon
+Tideward Shield
+T10
+Astral Aegis Weapon
+Astral Aegis Shield
+Mỗi món Weapon có hai hình dạng, nhưng vẫn chỉ là một định danh vật phẩm trong hệ thống.
+Flameguard Sword +7
+Warrior · Tier 3 · Item ID #10582
+Kiếm một tay
+Chuyển dạng tại thợ rèn
+Flameguard Greatblade +7
+Warrior · Tier 3 · Item ID #10582
+Đại đao hai tay
+Cùng một vật phẩm, cùng tier, cùng cấp cường hóa. Chỉ thay đổi dạng sử dụng, ngoại hình và bộ chỉ số tương ứng.
+Giữ nguyên loot table hiện tại
+Nguồn loot
+Cách xử lý
+Quái thường
+Rơi theo item level như hiện tại
+Field boss
+Ngẫu nhiên 1 ô, ngẫu nhiên 1 trong 6 class
+Rương
+Rơi theo class người mở
+Vũ khí Warrior
+Nhận vũ khí có khả năng chuyển dạng
+Khiên Warrior
+Rơi riêng như hiện tại
+Không cần phụ thuộc vào vũ khí người giết quái, người nhặt đồ hay người gây sát thương cuối cùng đang cầm.
+4. Ảnh hưởng đến tỷ lệ rơi và kinh tế MMO
+Giả sử field boss chọn đều giữa 6 class và 6 ô trang bị như mô tả.
+Tổng định nghĩa item của 6 class, 10 tier
+360
+Giữ nguyên với phương án đổi dạng
+Số item vũ khí và khiên Warrior
+20
+Thay vì tăng lên 30 item
+Vật phẩm từ field boss
+Xác suất
+Bất kỳ trang bị Warrior
+16,67%
+Vũ khí Warrior
+2,78%
+Khiên Warrior
+2,78%
+Mỗi ô giáp Warrior
+2,78%
+Đây là xác suất khi tất cả class và ô trang bị đều có trọng số bằng nhau.
+Ưu điểm lớn là người mua kiếm và người mua đại đao đều tham gia chung một thị trường vũ khí Warrior. Không bị chia nhỏ nguồn cung thành hai dòng vũ khí khác nhau.
+Tuy nhiên, có một vấn đề cần lưu ý: nếu phần lớn Warrior chọn đại đao, giá khiên có thể giảm vì nhu cầu thấp.
+Ví dụ, 100 Warrior nhưng 70 người dùng đại đao thì chỉ còn 30 người có nhu cầu trang bị khiên. Do đó kiếm khiên phải có giá trị phòng thủ thực sự, đặc biệt khi đánh boss, PvP hoặc săn quái cấp cao, chứ không chỉ là lựa chọn ngoại hình.
+Không nên vội chỉnh tỷ lệ rơi khiên trước khi có dữ liệu người chơi thực tế.
+5. Cường hóa có giữ nguyên khi đổi dạng không?
+Giữ nguyên 100%.
+Thuộc tính
+Khi chuyển dạng
+Cường hóa +N
+Giữ nguyên
+Độ hiếm
+Giữ nguyên
+Tier / Item level
+Giữ nguyên
+Chỉ số ngẫu nhiên
+Giữ nguyên giá trị roll gốc
+Ngọc khảm nếu có
+Giữ nguyên
+Trạng thái giao dịch
+Giữ nguyên
+Base ATK
+Tính theo dạng vũ khí
+Ngoại hình
+Thay đổi
+Animation
+Thay đổi
+Không được reset cường hóa hoặc bắt người chơi cường hóa lại từ +0. Điều đó sẽ khiến họ ngại thử nghiệm lối chơi khác.
+Phí chuyển dạng
+Mình đề xuất:
+Lần chọn dạng đầu tiên: Miễn phí.
+Những lần đổi sau: Tốn một lượng vàng nhỏ.
+Phí bằng khoảng 3–5% chi phí một lần cường hóa +5 lên +6 của tier tương ứng.
+Không yêu cầu kim cương, tiền nạp hoặc vật phẩm hiếm.
+Không có tỷ lệ thất bại.
+Phí vàng giúp tạo một cơ chế tiêu hao tiền trong nền kinh tế MMO mà không gây khó chịu.
+Chỉ cho đổi dạng tại thợ rèn, ngoài combat. Không cho đổi liên tục trong lúc đánh boss để tận dụng đồng thời ưu điểm của cả hai dạng.
+6. Thiết kế UI thợ rèn
+Nên thêm một tab Reforge — Chuyển dạng vũ khí vào NPC thợ rèn hiện tại.
+Blacksmith
+Enhance
+Craft
+Reforge
+Flameguard Weapon +7
+Sword
+Guardian Style
+Greatblade
+Slayer Style
+Attack
+440
+Offhand
+Disabled
+Combo duration
+1.80 s
+Finisher radius
+2.25 tiles
+Enhancement
++7 retained
+Your equipped shield will become inactive.
+Reforge cost
+2,500 G
+Convert to Greatblade
+Mockup tương tác chọn dạng vũ khí. Chỉ số và giá vàng minh họa.
+UI túi đồ
+Trong túi đồ, vật phẩm hiển thị icon và tên theo dạng hiện tại. Không tạo thêm một vật phẩm thứ hai.
+Tooltip nên hiển thị thêm thông tin có thể chuyển dạng, ví dụ:
+Flameguard Greatblade +7
+Two-handed Weapon · Tier 3
+Class: Warrior
+Physical Attack: 440
+Required Level: 15
+Enhancement Level: +7
+Convertible Weapon
+Can be reforged into Flameguard Sword at a Blacksmith. All enhancement levels are retained.
+Occupies both weapon hands.
+Tradeable
+Trên chợ giao dịch, nên cho phép tìm theo tên vũ khí gốc và lọc dạng hiện tại. Người mua kiếm vẫn có thể mua một cây đại đao rồi chuyển dạng, không cần chờ người khác rao đúng loại.
+7. Lưu ý quan trọng về cân bằng trang bị
+Có một điểm bất lợi cho kiếm + khiên: người chơi phải farm và cường hóa hai món, trong khi đại đao chỉ cần một món.
+Do đó không được thiết kế đại đao vừa có sát thương vượt trội, vừa tiết kiệm chi phí trang bị, vừa sống sót gần bằng kiếm khiên.
+Đặc tính
+Kiếm + khiên
+Đại đao
+DPS đơn mục tiêu
+100%
+110%
+DPS đánh nhóm
+100%
+120–130%
+Giảm sát thương nhận vào
+Thêm 15–20% từ khiên
+Không
+Block thụ động
+15–20% cơ hội
+Không
+Phạm vi chém
+Rộng
+Rất rộng
+Tốc độ combo
+Nhanh hơn
+Chậm hơn
+Chi phí trang bị
+Hai món
+Một món
+Chi phí cường hóa vũ khí
+Chuẩn
+Giữ nguyên khi chuyển dạng
+Các tỷ lệ phòng thủ trên cần playtest và tính chung với công thức DEF, tránh cộng dồn khiến Warrior kiếm khiên quá trâu.
+Mình cũng đề xuất tính chỉ số đại đao theo tổng ngân sách sức mạnh của cả hai tay, thay vì đơn giản nhân sát thương kiếm lên 1,5 lần.
+8. Về code server-authoritative
+Không cần thêm classId, chỉ cần bổ sung thuộc tính dạng vũ khí.
+Ví dụ cấu trúc minh họa:
+JSON
+{
+  "instanceId": 10582,
+  "templateId": "warrior_weapon_t3",
+  "classId": "Warrior",
+  "slot": "Weapon",
+  "weaponForm": "Greatblade",
+  "enhanceLevel": 7,
+  "tier": 3,
+  "tradeable": true
+}
+Khi chuyển dạng, server kiểm tra quyền sở hữu, trạng thái combat, vàng, khoảng trống túi đồ và trang bị offhand. Sau đó cập nhật weaponForm, trừ vàng và tính lại chỉ số trong cùng một transaction.
+Không xóa item cũ rồi tạo item mới. Giữ nguyên instanceId giúp quản lý giao dịch, lịch sử cường hóa và tránh lỗi nhân bản vật phẩm.
+9. Chốt thiết kế chính thức
+Hạng mục
+Quyết định
+Số job Warrior
+1
+Số kiểu chiến đấu
+2
+Số loại vật phẩm rơi mỗi tier
+2 — Vũ khí và khiên
+Số bộ vũ khí qua 10 tier
+10
+Số bộ khiên qua 10 tier
+10
+Số ngoại hình vũ khí qua 10 tier
+20
+Đổi dạng
+Tại thợ rèn
+Cường hóa khi đổi
+Giữ nguyên
+Skill
+Dùng chung 8 skill
+Combo
+Cả hai đều 4 hit
+Giao dịch
+Dùng chung thị trường
+Loot table
+Giữ nguyên
+Mình muốn người chơi được chọn cách đánh, chứ không phải chọn lại cả con đường phát triển nhân vật.

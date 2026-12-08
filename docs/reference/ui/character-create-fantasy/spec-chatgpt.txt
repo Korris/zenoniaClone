@@ -1,0 +1,11 @@
+Customize Character + Name & Create RO Soft Fantasy (ChatGPT pham tan Plus, 06/12/2026)
+Chat: https://chatgpt.com/c/6b153674-4408-83ec-8892-d90a9d7cbcac (cùng chat với Select Class, theo ngôn ngữ Select Class V2: docs/reference/ui/hero-select-fantasy/)
+
+Điểm ChatGPT tự chấm: Customize 9,3/10, Name & Create 9,2/10; "Đạt, không cần vẽ lại".
+Customize còn: dùng sprite / màu thật; vũ khí không bị panel che khi xoay; viền panel giảm 20 %; thẻ chọn vàng #F4C66A bớt glow; thẻ Hair / Face cùng cỡ; viền chấm màu 1-2 px; Random vàng bớt bóng để Next nổi nhất.
+Name & Create còn: thanh 3 bước nằm trong panel lớn (như bố cục cũ); nút xoá chỉ hiện khi có chữ; dải lỗi chỉ hiện khi sai; panel trong bớt nổi (khung lồng khung); ô nhập lõm nhẹ; lông vũ + nguyệt quế nhỏ 15 %; đường kẻ xanh xám nhạt; dải lỗi nền #FCE8EB chữ #C94C59.
+Màu / font / bo góc: như hero-select-fantasy/spec-chatgpt.txt (panel #F7F8F5, viền #B8CDE2, tiêu đề #173F75, thân #32566B, chính teal #48B6A5, Random vàng #F4C66A, Back trắng xanh #E4EDF7; Nunito ExtraBold / SemiBold).
+
+Dựng trong game (06/12): kit `Assets/Resources/Sprites/ui/char-create-fantasy/` (cùng 3 tấm nguồn của hero-select-fantasy, `Tools/ui-ro-soft-sheets/char-create-fantasy-{a-frames,b-pills,c-icons}.json`); nền, logo, banner tiêu đề lấy từ hero-select-fantasy; bệ + vòng chấm màu (`character-flow/swatch-ring`) dùng lại bản cũ.
+ChatGPT review ảnh trong game: vòng 1 Customize 9,4, Wizard 9,4, Name & Create 9,3 (lỗi: đường kẻ lệch tâm, placeholder nâu, chữ thẻ tóc sát đáy, panel trong xanh đậm) -> đã sửa -> vòng 2 Customize 9,5, Name & Create 9,6/10. Còn (không sửa, giữ bố cục): mũi kiếm Warrior chạm viền panel trái (có từ bản Adventure), viền đen chấm màu hơi cứng (asset cũ). Gợi ý logic (chưa làm, ngoài phạm vi đổi da): nút xoá chỉ hiện khi có chữ (đang vậy), Create disabled khi tên sai.
+Ảnh: ingame-customize-{warrior,wizard}.jpg, ingame-name-{error,typed}.jpg, customize-before-mockup-after.jpg, name-before-mockup-after.jpg.

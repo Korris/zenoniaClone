@@ -1,0 +1,16 @@
+{
+ "source": "Assets/ArtLibrary/ui/hero-select-fantasy/src/hero-select-fantasy-sheet-c-icons-chatgpt-1.png",
+ "key": "#FF00FF",
+ "key_mode": "edge",
+ "close": 8,
+ "out": "Assets/Resources/Sprites/ui/hero-select-fantasy/",
+ "borders_file": "Tools/ui-ro-soft-sheets/hero-select-fantasy-borders.json",
+ "contact_dir": "docs/reference/ui/hero-select-fantasy/art-contact",
+ "ui_meta": true,
+ "rim_from_body": 2,
+ "rows": [
+  [{"name": "arrow-left", "height": 96}, {"name": "dot-on", "height": 40}, {"name": "dot-off", "height": 40}, {"name": "play", "height": 96}, {"name": "clear-skip", "skip": true}, {"name": "dice-skip", "skip": true}, {"name": "header-star", "height": 64}],
+  [{"name": "back-arrow", "height": 72}, {"name": "chevron-right", "height": 72}, {"name": "check-skip", "skip": true}, {"name": "dicei-skip", "skip": true}, {"name": "info-skip", "skip": true}, {"name": "error-skip", "skip": true}],
+  [{"name": "s1", "skip": true}, {"name": "s2", "skip": true}, {"name": "s3", "skip": true}, {"name": "s4", "skip": true}]
+ ]
+}
