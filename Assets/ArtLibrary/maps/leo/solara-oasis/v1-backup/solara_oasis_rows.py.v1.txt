@@ -1,0 +1,186 @@
+"""Collision of Solara Oasis (72 x 48, 07/12/2026, Leo trade city), read by Tools/build-willowbrook-village-painted.py rows solara.
+Shared method: Tools/xiii_painted_rows_common.py. Walkable on the painting = the pink-beige sandstone paving of the Sun Compass plaza, its avenues, bridges,
+stairs, the palace terrace and the airship dock; solid = cliffs, lava rock, dunes, water, houses, market stalls, palms, flower beds, pillars / lamp posts,
+and the two painted gate arches (west lion gate to Cinderfall, south sun gate to Gilded Dunes: hero would walk on top of the arch, map rule 34), so their
+portal spots sit at the arch foot on the city side (SolaraOasisMap.GateSpots). Overrides read on zoomed solids crops.
+"""
+import os
+import sys
+sys.path.insert(0, os.path.dirname(os.path.abspath(__file__)))
+import xiii_painted_rows_common as common
+
+ROOT = os.path.dirname(os.path.dirname(os.path.abspath(__file__)))
+SRC = os.path.join(ROOT, "Assets", "ArtLibrary", "maps", "leo", "solara-oasis")
+PAINTING = os.path.join(SRC, "ground", "solara-oasis-ground-full.jpg")
+W, H = 72, 48
+START = (36, 26)       # SolaraOasisMap.Plaza (Sun Compass plaza)
+
+# Hand-drawn walkable shapes (the paving, palace terrace, bridges and stairs share their colours with the cream houses / sand, so the classifier alone
+# loses them): OPEN rects (x0, y0, x1, y1 inclusive) and LANES = polylines of tile centres + half width, painted open on top of the classifier.
+OPEN = [
+    (8, 20, 14, 20), (8, 21, 16, 21), (8, 22, 16, 22), (10, 23, 35, 23), (32, 21, 35, 22),   # west avenue from the lion gate foot to the plaza
+    (16, 23, 36, 25),                         # plaza west lobe / market street
+    (33, 16, 48, 27),                         # Sun Compass plaza (+ the grand stair landing)
+    (38, 11, 42, 16),                         # grand stair to the palace
+    (32, 8, 50, 10), (37, 11, 43, 11),        # palace terrace (balustrade row 11 except the stair head)
+    (27, 8, 31, 10),                          # west balcony of the palace terrace
+    (36, 27, 44, 33),                         # south avenue to the sun gate (portal spots on row 33, arch above solid)
+    (18, 23, 22, 37), (10, 28, 22, 30),       # SW market lanes
+    (8, 30, 9, 34), (9, 35, 20, 35), (10, 36, 17, 37), (19, 30, 20, 35),          # lanes around the big market tent
+    (10, 27, 12, 29),                         # west workshop front stairs
+    (33, 33, 36, 35),                         # lane north of the south wall, west of the gate
+    (44, 33, 49, 36),                         # lane north of the south wall, east of the gate
+    (56, 7, 70, 10),                          # airship dock deck (ship hull above row 8 is solid below)
+    (62, 18, 66, 20), (66, 19, 71, 23), (66, 23, 71, 28),   # east shore road (the pool at x 60-65 rows 21-23 stays solid)
+    (55, 24, 62, 25),                         # gazebo island walk (in front of the gazebo)
+    (64, 28, 69, 30),                         # SE: paving off the east shore road in front of the corner house
+    (62, 35, 66, 36),                         # SE: terrace in front of the domed house door (ChatGPT review P1: open the SE forecourts / stairs)
+    (25, 26, 29, 26),                         # west pond bridge deck (behind its one visible near rail; row 27 is the arch face)
+    (25, 10, 31, 10),                         # walk from the palace balcony to the west terrace houses
+]
+LANES = [
+    ([(45, 20.6), (48.5, 19.5), (51, 18)], 1.0),                   # east arch bridge from the plaza to the dock stair foot
+    ([(52, 17), (55, 13.5), (58, 10.5)], 1.2),                     # long stair up to the airship dock
+    ([(48, 10), (51, 9.6), (54, 8.2), (56, 7.6)], 1.0),            # palace terrace -> small stair -> dock
+    ([(62, 14.6), (66, 14.6)], 0.8),                               # terrace in front of the east houses (reached by the stair below)
+    ([(61, 15), (63.5, 17), (65, 19)], 1.2),                       # stair down to the east shore road
+    ([(48, 24.6), (52, 24.6), (56, 24.6)], 1.0),                   # west bridge to the gazebo island
+    ([(61, 24.8), (64, 24.6), (67, 24.6)], 1.0),                   # east bridge to the east shore
+    ([(57.5, 26), (56.5, 28.5), (55.5, 30.2)], 1.0),               # stair down from the island to the lower bridge
+    ([(56, 29.6), (52, 29.8), (49.5, 30.8), (47, 32.6)], 0.8),     # lower bridge back to the plaza's south-east corner
+    ([(68, 31), (66, 33.5), (64.5, 35.5)], 1.0),                   # SE: stair down from the corner paving to the domed house terrace
+    ([(63, 36.5), (61.5, 38)], 0.9),                               # SE: lower stair toward the arcade walk
+]
+FORCE_SOLID = [
+    (8, 18, 12, 19),                          # lion gate arch floor (fire) / gate bases
+    (30, 19, 31, 22), (29, 22, 30, 23),       # lamp pillar + crate west of the plaza
+    (18, 20, 20, 22), (21, 21, 25, 22),       # flower beds in front of the domed shop
+    (35, 17, 37, 20), (42, 17, 44, 20),       # grand stair foot lamp pillars + flower beds
+    (45, 16, 48, 18), (33, 16, 34, 20),       # ponds east / west of the stair landing
+    (34, 27, 35, 31), (45, 27, 47, 31),       # banner pillars + flower beds flanking the south avenue
+    (35, 29, 36, 32), (43, 29, 44, 33),       # flower beds lining the south avenue
+    (39, 33, 41, 33),                         # sun ornament on top of the gate arch (portal spots on row 32)
+    (4, 19, 7, 22), (13, 20, 16, 21),         # lion gate fire columns + pedestals
+    (26, 21, 29, 21),                         # stall fronts east of the domed shop
+    (7, 35, 9, 37), (6, 33, 7, 35),          # flowers + small kiosk west of the lower lane
+    (26, 34, 28, 38), (31, 33, 32, 35),       # palm + pond pillar by the south wall
+    (33, 7, 35, 8), (44, 7, 46, 8),           # palace front flower beds
+    (37, 34, 44, 40),                         # sun gate arch (hero would stand on its crown): portal spots on row 33
+    (12, 24, 17, 27),                         # market stall crates north of the lane
+    (10, 30, 18, 34),                         # big market tent (canopy from row 30)
+    (20, 25, 21, 28), (21, 30, 22, 31),       # palm + flowers in the SW lane
+    (19, 36, 27, 39),                         # south tent + stall building
+    (28, 36, 36, 40),                         # south wall west of the gate
+    (59, 4, 67, 7),                           # airship hull
+    (66, 9, 69, 10),                          # crates on the dock
+    (56, 21, 61, 23),                         # gazebo dome / pillars
+    (48, 21, 51, 23),                         # flower bed south of the east bridge foot
+    (57, 25, 57, 25), (59, 25, 59, 25),       # gazebo front column bases (the bay between them, x 58, is the gazebo's front entrance)
+    (50, 25, 54, 25),                         # west arch bridge: arch face / water below the deck (deck = row 24; its near parapet is an occluder)
+    (62, 24, 67, 24),                         # east arch bridge: far railing / water behind the deck (deck = row 25)
+]
+FORCE_OPEN = [
+    (10, 20, 11, 20),                         # west lion gate portal spot (arch foot)
+    (39, 32, 41, 32),                         # south sun gate portal spots (arch foot)
+    (61, 8, 62, 8),                           # airship dock portal spot
+]
+POST_SOLID = [(0, 38, 36, 40)]          # rocky rim south of the market lanes (classifier opens sand-coloured rock tops)
+EDGE_OPEN = []
+
+
+def floor(hue, sat, val):
+    # pink-beige sandstone paving (#E9C9B5-ish): warm hue, mid-low saturation, light
+    return ((hue < 40) | (hue > 345)) & (sat > 0.10) & (sat < 0.42) & (val > 0.72)
+
+
+def build():
+    g = common.grid(PAINTING, W, H, START, floor, 0.6, noflood=True)
+    for x0, y0, x1, y1 in OPEN:
+        for y in range(y0, y1 + 1):
+            for x in range(x0, x1 + 1): g[y][x] = "p"
+    for pts, hw in LANES:
+        for y in range(H):
+            for x in range(W):
+                cx, cy = x + 0.5, y + 0.5
+                for (ax, ay), (bx, by) in zip(pts, pts[1:]):
+                    ax += 0.5; ay += 0.5; bx += 0.5; by += 0.5
+                    dx, dy = bx - ax, by - ay
+                    t = max(0.0, min(1.0, ((cx - ax) * dx + (cy - ay) * dy) / (dx * dx + dy * dy)))
+                    if (cx - ax - t * dx) ** 2 + (cy - ay - t * dy) ** 2 <= hw * hw: g[y][x] = "p"; break
+    return common.finish(["".join(r) for r in g], W, H, START, FORCE_SOLID, FORCE_OPEN, POST_SOLID, EDGE_OPEN)
+
+
+def grid():
+    """Rows BEFORE footprint collision (Tools/painted_map_occluders.py reads it as the 'old' rows)."""
+    return build()
+
+
+# ---------------------------------------------------------------------------------------------------------------------------------------------------
+# Footprint collision + occluders (07/12/2026, docs/map-design-rules.md rules 11-12; user: "kiến trúc phải thực tế: đi vào chỗ có cột thì cột che hero,
+# đi qua cột rồi thì hero hiện ra trước cột"). Same method as Aurelith Capital (Tools/painted_map_footprints.py): an object keeps only its base solid,
+# up to 2 rows above it open and its height is drawn over the hero by an occluder piece sorted at the base (Tools/painted_map_occluders.py solara).
+# Terrain is never an object: water (blue) and the cliff / lava rock faces stay whole ('R' while the pass runs). Painted stairs, bridge decks and the
+# raised terraces (palace terrace, airship dock) are protected: nothing opens under or beside them (walking "behind" a terrace edge = a shortcut).
+FOOTPRINT_MAX_OPEN = 2
+INSTALLED_CHUNKS = os.path.join(ROOT, "Assets", "Resources", "Sprites", "village", "tiles", "solara-oasis-ground-r%dc%d.png")
+PROTECT = [
+    (38, 11, 42, 16), (32, 8, 50, 11), (25, 8, 31, 11),        # grand stair, palace terrace + west balcony / walk (cliff garden below)
+    (52, 7, 70, 17),                                            # airship dock deck + its two stairs
+    (49, 24, 55, 24), (62, 25, 67, 25), (25, 26, 29, 26),       # bridge decks (west / east of the gazebo, west pond)
+    (48, 29, 57, 31), (56, 26, 58, 29), (45, 17, 53, 20),       # lower bridge + landing, island stair, plaza -> dock arch bridge
+    (60, 13, 66, 19), (61, 34, 69, 38),                         # east-house stair + terrace, SE stairs + terrace
+    (10, 26, 12, 29),                                           # west workshop front stairs
+]
+NO_FOOTPRINT = [
+    (36, 33, 44, 41),          # south sun gate: stays solid (the Gilded Dunes portals sit at its north foot); its arch is occluded via EXTRA_RUNS
+    (0, 12, 19, 21),           # west lion gate wall + lions (the canyon road behind it is not part of the town)
+    (55, 19, 62, 25),          # gazebo: hand pieces only (an automatic piece filled the open bays between its columns)
+    (0, 38, 71, 47),           # rocky rim / dunes south of the town (sand-coloured rock tops are not read as rock)
+    (26, 35, 36, 41), (44, 34, 52, 41),   # the town wall either side of the sun gate (behind it is outside the town)
+]
+# the sun gate arch: not opened (portal foot), but drawn over a hero standing north of it (he is inside the city, the gate is nearer the camera)
+# opened tiles whose automatic occluder piece covers < 25 % of the hero's 2-tile box (the colour mask missed the canopy / pillar): closed again so a hero
+# never stands "on top of" an object that is not drawn over him (checked by the coverage script in the 07/12 pending-tasks note)
+UNCOVERED_CLOSE = [(37, 17), (11, 24), (13, 24), (13, 25), (16, 24), (17, 24), (10, 25), (32, 27), (46, 27), (46, 28), (36, 29), (44, 29), (14, 30), (17, 30), (18, 30)]
+EXTRA_RUNS = []   # the sun gate arch is a hand piece (Tools/solara_oasis_hand_occluders.py): the colour mask cut it full of holes
+
+
+def terrain_tiles():
+    """Water + rock tiles (never footprint objects): per tile share of blue water / dark purple-grey rock pixels on the installed painting."""
+    import numpy as np
+    import cv2
+    from painted_map_footprints import load_chunks
+    img = load_chunks(INSTALLED_CHUNKS, 2, 3)
+    small = cv2.resize(img, (W * 32, H * 32), interpolation=cv2.INTER_AREA).astype(np.float32) / 255
+    hsv = cv2.cvtColor(small, cv2.COLOR_RGB2HSV)
+    h, sat, v = hsv[..., 0], hsv[..., 1], hsv[..., 2]
+    water = (h > 165) & (h < 215) & (sat > 0.35) & (v > 0.35)
+    rock = ((h > 240) | (h < 15)) & (sat < 0.35) & (v < 0.62) & (sat > 0.06)
+    share = lambda m: m.astype(np.float32).reshape(H, 32, W, 32).mean((1, 3))
+    return share(water) > 0.30, share(rock) > 0.45, img
+
+
+def footprint_grid():
+    from painted_map_footprints import footprint_open, object_mask
+    g = grid()
+    water, rock, img = terrain_tiles()
+    marked = [list(r) for r in g]
+    for y in range(H):
+        for x in range(W):
+            if marked[y][x] == "T" and (water[y, x] or rock[y, x]): marked[y][x] = "R"
+    obj = object_mask(img, g)
+    protect = {(x, y) for x0, y0, x1, y1 in PROTECT for y in range(y0, y1 + 1) for x in range(x0, x1 + 1)}
+    new, runs = footprint_open(["".join(r) for r in marked], protect=protect, no_open=NO_FOOTPRINT, max_open=FOOTPRINT_MAX_OPEN, obj=obj, start=START)
+    new = [["T" if ch == "R" else ch for ch in r] for r in new]
+    for x, y in UNCOVERED_CLOSE: new[y][x] = "T"
+    return new, list(runs) + EXTRA_RUNS
+
+
+# hand pieces (bridge near railings rule 12, gazebo columns, sun gate arch), merged into the same occluder data by Tools/painted_map_occluders.py solara
+from solara_oasis_hand_occluders import PIECES as HAND_PIECES   # noqa: E402  [(name, by, polygon)]
+
+if os.environ.get("SOLARA_NOFOOT"):
+    GRID, RUNS = grid(), []
+else:
+    GRID, RUNS = footprint_grid()
+PAINT = common.paint(GRID)

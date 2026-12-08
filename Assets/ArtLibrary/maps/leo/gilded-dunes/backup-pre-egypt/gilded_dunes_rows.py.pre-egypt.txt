@@ -1,0 +1,196 @@
+"""Collision of Gilded Dunes (72 x 48, 07/12/2026, Leo hunting map), read by Tools/build-willowbrook-village-painted.py rows dunes.
+An OPEN desert (ChatGPT design: a battlefield, not terraces): the golden sand and the sunken paved roads are walkable, the red sandstone cliffs / rock stacks,
+the pale ruins (columns, walls, obelisks, mausoleums), palms, bone heaps, statues and both gates are solid. Method (Tools/xiii_painted_rows_common.py):
+per-pixel colour classifier on the INSTALLED painting for sand + paving (warm hue, enough saturation, bright) with a per-tile smoothness test (ruins / rock
+are busy, sand is smooth), then hand overrides read on the zoomed solids crops (FORCE_SOLID / FORCE_OPEN / POST_SOLID), HUD rows + border solid, flood fill.
+Footprint collision (07/12/2026, docs/map-design-rules.md rule 11, user: "kiến trúc phải thực tế: đi vào chỗ có cột thì cột che hero, đi qua cột rồi
+thì hero hiện ra trước cột"): every standing OBJECT in OBJECTS (obelisks, steles, the sun wheel, the mausoleum colonnade, the fallen lion, palms, banners,
+rib cages, the free rock spires) blocks only at its FOOT (`foot` rects); the tiles of its height (`open` rects) become walkable and the same pixels are
+drawn over the hero, y-sorted at `base` (Tools/gilded_dunes_occluders.py -> Data/maps/gilded-dunes-occluders.json, PaintedMapOccluders.cs). Cliffs,
+mesas, the map rim, the Eclipse Palace lion gate and the north sun gate stay whole (walking "behind" a cliff edge puts the hero inside the rock; the
+gates are only ever stood in front of). Hand objects instead of Tools/painted_map_footprints.py: the sand, sandstone and gold ruins share one hue band,
+so neither the column-run split nor the colour-histogram mask finds them (same lesson as Clockwork, map rules Sổ lỗi 05/12).
+p ground  T solid.
+"""
+import os
+import sys
+sys.path.insert(0, os.path.dirname(os.path.abspath(__file__)))
+import xiii_painted_rows_common as common
+
+ROOT = os.path.dirname(os.path.dirname(os.path.abspath(__file__)))
+PAINTING = os.path.join(ROOT, "Assets", "ArtLibrary", "maps", "leo", "gilded-dunes", "ground", "gilded-dunes-ground-full.jpg")
+W, H = 72, 48
+START = (18, 9)        # GildedDunesMap.GateArrival (sand road below the sun-gate stair)
+
+
+def floor(hue, sat, val):
+    """Sand + paving = NOT an object pixel. Objects: red sandstone / ruin bases (hue < 24, the sand is 26-40, measured 07/12 on the installed painting),
+    the dark brown outlines and shadows every painted object has, palm green, banner red, pale grey stone / bone."""
+    rock = (hue < 24) & (sat > 0.30)
+    dark = val < 0.47
+    green = (hue > 55) & (hue < 170) & (sat > 0.25)
+    banner = (hue > 330) & (sat > 0.35)
+    pale = (sat < 0.24) & (val > 0.55)
+    return ~(rock | dark | green | banner | pale)
+
+
+FORCE_SOLID = []
+# read on the zoomed solids crops (docs/reference/world-design/leo-solara-desert/gilded-dunes/); x0, y0, x1, y1 inclusive tiles
+FORCE_OPEN = [
+    (17, 3, 20, 8),           # the sun gate's inner court + stair down to the road (the north portal row 3)
+    (60, 25, 65, 27),         # the Eclipse Palace stair up to the sealed lion gate (stand at the door; the door row 24 stays solid)
+    (41, 36, 44, 38),         # the Necropolis mausoleum's front stair
+    (46, 7, 59, 9),           # the Royal Hunt ground's open middle (boss court; pebbles only)
+    (46, 11, 48, 13), (48, 13, 50, 15),   # the paved road up into the Royal Hunt ground (the classifier read its red rock verges across it)
+]
+POST_SOLID = [
+    (30, 28, 31, 30),          # the red ruin blocks behind the fallen lion's head
+    (31, 16, 35, 22), (36, 16, 37, 21),   # the gold sun-wheel ruin (its ring is an OBJECT below: the ground behind the ring opens again)
+    (44, 24, 44, 26), (47, 24, 47, 26),   # the low ruin stubs beside the south-east obelisk
+    (63, 4, 67, 6),           # rib arcs on the north-east rim of the Royal Hunt ground (rocks behind them: no way round, stay whole)
+    (36, 32, 38, 35),         # pillars west of the mausoleum
+    (5, 12, 6, 12),           # the doorway of the cliff arch behind the twin steles (decor, not a passage)
+    (61, 20, 64, 24),         # the sealed lion gate's door
+]
+EDGE_OPEN = []
+
+# ---- footprint objects (rule 11). Coordinates in TILES (64 px each), read on 0.5-tile grid crops of the installed painting.
+#   base  sort row of the occluder piece (the row of the object's ground contact): a hero whose feet are north of base + 0.65 is drawn under it
+#   poly  outline of the piece (the part drawn over the hero); mask: "gc" GrabCut decides only a thin band round the polygon (tight outlines),
+#         "gcfull" GrabCut inside the polygon (rough outlines of ruins / rings with ground showing through), "obj" the colour object mask inside
+#         the polygon, the polygon itself ("poly": banners); "force" = polygons always drawn (palm trunks), "fill" = largest hole filled (px), "holes" minus "keep" = polygons forced to ground (seen through the object)
+#   foot  rects (x0, y0, x1, y1 inclusive) that block; open  rects of the object's height that become walkable (only if reachable afterwards)
+# the sun wheel: the opening inside the ring (paving behind it, the hero shows there) minus the sun disk and its 8 rays (read on a 1.6x crop)
+HOLES_SUN_WHEEL = [[(34.25, 20.6), (34.25, 19.4), (34.5, 18.55), (34.9, 17.85), (35.4, 17.45), (35.9, 17.3), (36.45, 17.4), (36.95, 17.75), (37.3, 18.35),
+                    (37.42, 19.2), (37.42, 20.6)]]
+KEEP_SUN_DISK = [[(35.95, 17.1), (36.24, 18.43), (37.0, 18.1), (36.6, 18.84), (37.35, 19.3), (36.5, 19.37), (36.8, 20.45), (36.15, 19.6), (36.0, 20.9), (35.84, 19.6), (35.15, 20.5), (35.51, 19.38), (34.45, 19.4), (35.39, 18.89), (34.85, 18.2), (35.71, 18.45)]]
+OBJECTS = [
+    # Obelisk Fields (middle)
+    dict(name="great-obelisk", base=15, mask="gc", foot=[(29, 14, 31, 15)], open=[(29, 9, 31, 13)],
+         poly=[(30.0, 9.2), (30.8, 10.0), (30.8, 13.9), (31.25, 13.9), (31.25, 16.0), (28.85, 16.0), (28.85, 13.9), (29.1, 13.9), (29.1, 10.0)]),
+    dict(name="small-obelisk-north", base=15, mask="gc", foot=[(28, 15, 28, 15)], open=[(27, 13, 28, 14)],
+         poly=[(28.0, 12.95), (28.35, 13.4), (28.35, 15.0), (28.7, 15.0), (28.7, 15.95), (27.3, 15.95), (27.3, 15.0), (27.6, 15.0), (27.6, 13.4)]),
+    dict(name="small-obelisk-middle", base=20, mask="gc", foot=[(29, 20, 30, 20)], open=[(29, 18, 30, 19)],
+         poly=[(30.0, 17.3), (30.35, 17.75), (30.35, 19.9), (30.55, 19.9), (30.55, 20.6), (29.45, 20.6), (29.45, 19.9), (29.65, 19.9), (29.65, 17.75)]),
+    dict(name="sun-wheel", base=20, mask="gcfull", foot=[(33, 20, 38, 20)], open=[(34, 16, 37, 19)],
+         poly=[(32.95, 20.65), (32.95, 18.8), (32.1, 18.05), (33.2, 17.6), (33.3, 16.9), (34.0, 16.5), (34.3, 15.75), (35.0, 16.0), (35.6, 15.2),
+               (36.2, 15.9), (37.0, 15.8), (37.3, 16.5), (38.1, 16.6), (38.0, 17.3), (38.95, 17.5), (38.5, 18.3), (38.7, 19.6), (38.7, 20.65)],
+         holes=HOLES_SUN_WHEEL, keep=KEEP_SUN_DISK),
+    dict(name="obelisk-south-west", base=27, mask="gc", foot=[(40, 27, 41, 27)], open=[(39, 23, 39, 25), (40, 23, 41, 26)],
+         poly=[(40.78, 21.8), (41.45, 22.6), (41.45, 26.7), (41.85, 26.7), (41.85, 27.75), (39.95, 27.75), (39.95, 26.7), (40.2, 26.7), (40.2, 22.6)]),
+    dict(name="obelisk-south-east", base=27, mask="gc", foot=[(45, 27, 46, 27)], open=[(45, 23, 46, 26)],
+         poly=[(45.6, 22.05), (46.2, 22.7), (46.2, 26.1), (46.65, 26.1), (46.65, 27.3), (44.9, 27.3), (44.9, 26.1), (45.1, 26.1), (45.1, 22.7)]),
+    dict(name="stele-east-clearing", base=20, mask="gc", foot=[(44, 20, 44, 20)], open=[(44, 18, 44, 19)],
+         poly=[(44.25, 18.3), (44.65, 18.75), (44.65, 20.4), (44.8, 20.4), (44.8, 21.05), (43.8, 21.05), (43.8, 20.4), (43.9, 20.4), (43.9, 18.75)]),
+    dict(name="banner-gate-road", base=10, mask="parts", fill=0, foot=[(25, 10, 25, 10)], open=[],
+         force=[[(25.05, 7.92), (26.55, 7.92), (26.55, 8.18), (25.05, 8.18)], [(25.25, 8.1), (25.42, 8.1), (25.42, 10.0), (25.25, 10.0)], [(26.12, 8.1), (26.27, 8.1), (26.27, 10.05), (26.12, 10.05)], [(25.27, 9.93), (26.29, 9.93), (26.29, 10.25), (25.27, 10.25)]],
+         cloth=[[(25.4, 8.1), (26.15, 8.1), (26.15, 10.05), (25.4, 10.05)]],
+         poly=[(25.05, 7.92), (26.55, 7.92), (26.55, 10.25), (25.05, 10.25)]),
+    dict(name="stele-twin-sunfang", base=14, mask="gcfull", foot=[(4, 14, 5, 14)], open=[(5, 13, 6, 13)],
+         poly=[(3.95, 12.8), (6.2, 12.8), (6.2, 14.85), (3.95, 14.85)]),
+    # palms (crown + trunk; the trunk tile is the foot)
+    dict(name="palm-gate-road", base=10, mask="gcfull", foot=[(17, 10, 17, 10)], open=[(16, 8, 17, 8), (17, 9, 17, 9)],
+         poly=[(15.55, 8.75), (16.2, 8.3), (17.0, 8.2), (17.8, 8.35), (18.55, 8.8), (18.4, 9.45), (17.4, 9.35), (17.4, 10.5), (16.45, 10.5), (16.45, 9.35), (15.6, 9.35)]),
+    dict(name="palm-planter", base=6, mask="gcfull", force=[[(9.2, 5.6), (9.5, 5.6), (9.5, 6.0), (9.98, 6.0), (9.98, 7.05), (8.65, 7.05), (8.65, 6.0), (9.2, 6.0)]],
+         foot=[(9, 6, 9, 6)], open=[],
+         poly=[(8.6, 5.1), (9.1, 4.5), (9.9, 4.5), (10.3, 5.0), (10.1, 5.7), (9.5, 5.75), (9.5, 6.0), (9.98, 6.0), (9.98, 7.05), (8.65, 7.05), (8.65, 6.0),
+               (9.2, 6.0), (9.2, 5.75)]),
+    dict(name="palm-gate-road-east-a", base=9, mask="gcfull", foot=[(23, 9, 23, 9)], open=[],
+         poly=[(22.1, 8.4), (22.6, 7.85), (23.4, 7.75), (24.15, 8.15), (24.1, 8.85), (23.75, 8.85), (23.75, 9.7), (22.95, 9.7), (22.95, 8.85), (22.2, 8.85)]),
+    dict(name="palm-gate-road-east-b", base=9, mask="gcfull", foot=[(24, 9, 24, 9)], open=[],
+         poly=[(23.25, 7.1), (23.8, 6.55), (24.6, 6.5), (25.3, 6.9), (25.6, 7.6), (25.0, 7.75), (24.6, 7.75), (24.6, 9.6), (23.8, 9.6), (23.8, 7.75), (23.35, 7.75)]),
+    dict(name="palm-rock-road", base=14, mask="gcfull", foot=[(23, 14, 23, 14)], open=[(23, 13, 24, 13)],
+         poly=[(22.75, 13.1), (23.2, 12.6), (24.1, 12.55), (24.8, 12.95), (24.5, 13.6), (23.65, 13.65), (23.65, 14.45), (22.85, 14.45), (22.85, 13.65), (22.85, 13.55)]),
+    dict(name="palm-west-rim", base=23, mask="gcfull", foot=[(2, 23, 2, 23)], open=[(1, 22, 2, 22)],
+         poly=[(1.1, 22.0), (1.7, 21.45), (2.8, 21.4), (3.3, 21.9), (3.0, 22.55), (2.6, 22.6), (2.6, 23.55), (1.75, 23.55), (1.75, 22.6), (1.2, 22.55)]),
+    dict(name="palm-shrine", base=20, mask="gcfull", foot=[(17, 20, 18, 20)], open=[(17, 19, 18, 19)],
+         poly=[(16.9, 18.95), (17.5, 18.5), (18.6, 18.45), (19.35, 18.9), (19.0, 19.45), (18.6, 19.45), (18.6, 20.5), (17.8, 20.5), (17.8, 19.45), (17.05, 19.4)]),
+    dict(name="palm-basin-south", base=30, mask="gcfull", foot=[(8, 30, 8, 30)], open=[],
+         poly=[(7.35, 28.8), (8.1, 28.2), (9.4, 28.15), (10.05, 28.75), (9.8, 29.35), (9.2, 29.35), (9.2, 30.15), (8.35, 30.15), (8.35, 29.35), (7.5, 29.3)]),
+    dict(name="palm-necropolis-west", base=35, mask="gcfull", foot=[(18, 35, 19, 35)], open=[(18, 33, 19, 34)],
+         poly=[(17.35, 33.6), (17.8, 33.05), (18.5, 32.85), (19.25, 32.9), (19.85, 33.3), (20.3, 34.0), (19.9, 34.6), (19.55, 34.1), (19.55, 35.35), (18.6, 35.35), (18.6, 34.1), (17.6, 34.2)]),
+    # small ruins / steles
+    dict(name="shrine-sunfang", base=20, mask="gcfull", foot=[(16, 20, 16, 20)], open=[(16, 19, 16, 19)],
+         poly=[(15.8, 19.15), (17.1, 19.15), (17.1, 21.05), (15.8, 21.05)]),
+    dict(name="ruin-pillar-west", base=26, mask="gcfull", foot=[(6, 26, 7, 26)], open=[(6, 25, 7, 25)],
+         poly=[(6.0, 24.95), (8.05, 24.95), (8.05, 27.15), (6.0, 27.15)]),
+    dict(name="stele-lion-road", base=29, mask="gc", foot=[(21, 29, 21, 29)], open=[(21, 28, 21, 28)],
+         poly=[(21.35, 27.55), (21.8, 28.1), (21.8, 29.2), (22.05, 29.2), (22.05, 29.8), (20.9, 29.8), (20.9, 29.2), (20.95, 29.2), (20.95, 28.1)]),
+    dict(name="stele-south-west", base=34, mask="gc", foot=[(3, 34, 3, 34)], open=[(3, 33, 3, 33)],
+         poly=[(3.3, 32.05), (3.9, 32.6), (3.9, 34.7), (2.7, 34.7), (2.7, 32.6)]),
+    dict(name="pillars-south-west", base=34, mask="gcfull", foot=[(6, 34, 8, 34)], open=[(6, 32, 8, 33)],
+         poly=[(6.3, 32.35), (7.15, 32.35), (7.15, 32.0), (8.65, 32.0), (8.65, 35.25), (6.3, 35.3)]),
+    dict(name="stele-lion-stair", base=34, mask="gcfull", foot=[(33, 34, 33, 34)], open=[],
+         poly=[(32.7, 33.9), (33.6, 33.9), (33.6, 35.15), (32.7, 35.15)]),
+    dict(name="stele-necropolis-1", base=39, mask="gcfull", foot=[(27, 39, 27, 39)], open=[],
+         poly=[(27.05, 37.55), (28.1, 37.55), (28.1, 39.8), (27.05, 39.8)]),
+    dict(name="stele-necropolis-2", base=41, mask="gcfull", foot=[(32, 41, 32, 41)], open=[],
+         poly=[(31.8, 39.6), (33.0, 39.6), (33.0, 41.2), (33.3, 41.2), (33.3, 41.9), (31.6, 41.9), (31.6, 41.2), (31.8, 41.2)]),
+    dict(name="stele-necropolis-3", base=39, mask="gcfull", foot=[(39, 39, 39, 39)], open=[(39, 37, 39, 38)],
+         poly=[(38.6, 37.1), (39.9, 37.1), (39.9, 39.3), (38.6, 39.3)]),
+    dict(name="pillars-necropolis-twin", base=40, mask="gcfull", foot=[(40, 40, 41, 40)], open=[],
+         poly=[(39.8, 38.5), (41.4, 38.5), (41.4, 40.6), (39.8, 40.6)]),
+    # Lion King's Necropolis: the fallen lion (slab + body block; head and mane are height) and the mausoleum colonnade (column feet + low walls block;
+    # beam and shafts are height: walk behind it from the north, the columns and beam cover the hero there)
+    dict(name="fallen-lion", base=35, mask="gc", foot=[(23, 31, 30, 35), (31, 32, 31, 35)], open=[(25, 28, 29, 30)],
+         poly=[(21.9, 35.45), (22.0, 32.6), (23.5, 31.95), (25.0, 31.2), (25.55, 29.8), (26.5, 28.7), (28.4, 28.5), (29.6, 29.15), (30.5, 29.9), (30.45, 30.9),
+               (30.1, 31.25), (30.65, 31.8), (31.1, 32.8), (30.95, 34.2), (30.65, 35.0), (30.35, 35.8), (27.95, 35.8), (27.55, 35.35)]),
+    dict(name="mausoleum-colonnade", base=35, mask="gcfull", foot=[(40, 34, 47, 35)], open=[(39, 32, 46, 33)],
+         poly=[(39.0, 33.75), (40.35, 33.75), (40.35, 32.0), (40.75, 31.8), (41.65, 31.8), (41.75, 32.0), (43.0, 32.0), (43.0, 31.4), (44.25, 31.4),
+               (44.25, 32.0), (45.55, 32.0), (45.55, 31.3), (46.65, 31.3), (46.65, 33.75), (48.5, 33.75), (48.5, 35.3), (46.85, 35.3), (46.85, 35.65),
+               (40.85, 35.95), (39.0, 35.45)]),
+    # the low ruined arch on the dune south-east of the mausoleum (ChatGPT P1 07/12: small arches must split too)
+    dict(name="ruin-arch-south-east", base=39, mask="gcfull", foot=[(50, 39, 53, 39)], open=[(50, 38, 53, 38)],
+         poly=[(49.6, 40.05), (49.8, 39.2), (50.6, 38.7), (51.3, 38.2), (52.0, 37.75), (52.6, 37.85), (53.0, 38.45), (53.75, 38.5), (53.9, 40.05)]),
+    # bones (pale on the sand)
+    dict(name="rib-cage-sunfang", base=20, mask="gcfull", foot=[(1, 20, 8, 20)], open=[(1, 16, 8, 19)],
+         poly=[(0.3, 21.3), (0.3, 19.8), (1.0, 18.6), (1.5, 17.3), (2.8, 17.25), (4.4, 16.55), (6.5, 16.3), (7.95, 16.85), (8.75, 18.6), (9.05, 19.7), (8.9, 21.3)]),
+    dict(name="rib-cage-south-west", base=41, mask="gcfull", foot=[(1, 41, 7, 41)], open=[(1, 38, 7, 40)],
+         poly=[(0.1, 42.0), (0.2, 39.4), (1.5, 38.55), (3.6, 38.3), (5.9, 38.1), (6.55, 39.0), (7.45, 40.3), (7.75, 41.3), (7.25, 42.0)]),
+    dict(name="rib-arcs-royal-hunt", base=6, mask="gcfull", foot=[(53, 6, 58, 6)], open=[(54, 5, 56, 5)],
+         poly=[(53.2, 7.05), (53.5, 6.0), (53.85, 5.6), (54.8, 4.95), (56.0, 4.8), (57.4, 4.9), (58.7, 5.35), (59.35, 6.3), (59.35, 7.1)]),
+    dict(name="bone-heap-royal-hunt", base=11, mask="gcfull", foot=[(51, 11, 55, 11)], open=[(52, 10, 55, 10)],
+         poly=[(51.25, 11.5), (51.35, 10.6), (52.2, 10.0), (52.75, 9.55), (53.35, 9.55), (53.65, 10.0), (54.6, 10.05), (55.5, 10.45), (56.05, 11.0), (56.05, 11.65), (51.2, 11.65)]),
+    # Royal Hunt ground banners
+    dict(name="banner-spire-royal-hunt", base=10, mask="parts", fill=0, foot=[(60, 10, 61, 10)], open=[(60, 8, 61, 9)],
+         force=[[(60.04, 10.48), (60.3, 8.6), (60.48, 7.55), (60.66, 8.6), (60.98, 10.48)], [(60.74, 6.98), (62.26, 6.98), (62.26, 7.18), (60.74, 7.18)], [(60.97, 7.1), (61.12, 7.1), (61.12, 10.23), (60.97, 10.23)], [(61.8, 7.1), (61.92, 7.1), (61.92, 10.2), (61.8, 10.2)]],
+         cloth=[[(61.12, 7.15), (61.82, 7.15), (61.82, 9.7), (61.12, 9.7)]],
+         poly=[(60.0, 6.98), (62.26, 6.98), (62.26, 10.48), (60.0, 10.48)]),
+    dict(name="banner-royal-hunt-north", base=5, mask="parts", fill=0, foot=[(49, 5, 50, 5)], open=[],
+         force=[[(49.58, 3.27), (50.98, 3.27), (50.98, 3.43), (49.58, 3.43)], [(49.72, 3.35), (49.89, 3.35), (49.89, 6.12), (49.72, 6.12)], [(50.62, 3.35), (50.76, 3.35), (50.76, 5.97), (50.62, 5.97)], [(49.68, 5.95), (49.93, 5.95), (49.93, 6.15), (49.68, 6.15)]],
+         cloth=[[(49.88, 3.4), (50.65, 3.4), (50.65, 5.75), (49.88, 5.75)]],
+         poly=[(49.58, 3.27), (50.98, 3.27), (50.98, 6.15), (49.58, 6.15)]),
+    # free-standing red rock spires (only these, not the mesas / cliffs)
+    dict(name="rock-spire-south", base=40, mask="gcfull", fill=6000, foot=[(56, 39, 58, 40)], open=[(56, 35, 58, 38)],
+         poly=[(55.25, 40.35), (55.55, 38.0), (56.15, 36.0), (56.95, 35.25), (58.05, 35.35), (58.65, 36.0), (58.85, 37.5), (59.45, 39.0), (59.55, 40.35)]),
+    dict(name="rock-blade-north", base=10, mask="gcfull", fill=6000, foot=[(34, 9, 35, 10)], open=[(34, 7, 35, 8)],
+         poly=[(33.35, 10.5), (33.55, 9.6), (34.35, 8.0), (35.15, 6.4), (35.65, 5.7), (35.8, 6.6), (35.55, 8.0), (35.35, 9.5), (35.25, 10.5)]),
+]
+
+
+def apply_objects(g):
+    """Opens the height of every OBJECT and blocks its foot (open first, so a foot never opens); the caller flood-fills afterwards."""
+    for o in OBJECTS:
+        for x0, y0, x1, y1 in o["open"]:
+            for y in range(y0, y1 + 1):
+                for x in range(x0, x1 + 1): g[y][x] = "p"
+    for o in OBJECTS:
+        for x0, y0, x1, y1 in o["foot"]:
+            for y in range(y0, y1 + 1):
+                for x in range(x0, x1 + 1): g[y][x] = "T"
+    return g
+
+
+def grid():
+    """The colour-classified rows BEFORE the footprint objects (Tools/gilded_dunes_occluders.py draws its 'before' image from this)."""
+    return common.grid(PAINTING, W, H, START, floor, open_frac=0.86, force_solid=FORCE_SOLID, force_open=FORCE_OPEN, post_solid=POST_SOLID,
+                       edge_open=EDGE_OPEN, noflood=bool(os.environ.get("DUNES_NOFLOOD")))
+
+
+if os.environ.get("DUNES_NOFOOT"):
+    GRID = grid()
+else:
+    _g = common.grid(PAINTING, W, H, START, floor, open_frac=0.86, force_solid=FORCE_SOLID, force_open=FORCE_OPEN, post_solid=POST_SOLID,
+                     edge_open=EDGE_OPEN, noflood=True)
+    GRID = common.finish(apply_objects(_g), W, H, START, edge_open=EDGE_OPEN)
+PAINT = common.paint(GRID)

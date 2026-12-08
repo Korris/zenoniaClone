@@ -1,0 +1,44 @@
+"""Hand-drawn occluder pieces of Solara Oasis (07/12/2026), merged with the automatic footprint pieces into ONE occluder file by
+`python Tools/painted_map_occluders.py solara` (rows module Tools/solara_oasis_rows.py exposes them as HAND_PIECES; they win over automatic pieces).
+
+Why by hand: the automatic pass (Tools/painted_map_footprints.py) only finds objects whose BASE blocks a tile; a bridge's near railing (map rule 12), the
+open columns of the gazebo and the sun gate arch (kept solid: the Gilded Dunes portals stand at its north foot) are not such bases, or the colour mask
+cuts them full of holes. User 07/12: "kiến trúc phải thực tế: đi vào chỗ có cột thì cột che hero, đi qua cột rồi thì hero hiện ra trước cột";
+before that: the near railing of the arched bridges must be drawn over a hero on the deck.
+
+Each piece = (name, by, polygon in ground px at 64 px / tile), read on native crops of the installed painting. The game draws it over every unit whose
+feet are north of row by + 0.65 and under the others (PaintedMapOccluders.cs). Re-check the polygons after any `install solara`.
+"""
+
+PIECES = [
+    # ---- bridges (rule 12): the near railing / parapet + arch face + front end posts; by = the row just south of the deck
+    # west arch bridge, plaza -> gazebo island: deck = row 24; front coping arches 1546 (middle) .. 1575 (ends); big lamp pillar at the plaza end, post at the island end
+    ("west-bridge-plaza-lamp", 26, [(3165, 1555), (3232, 1555), (3232, 1706), (3165, 1706)]),   # base row 26.6: its own sort row (no pop at the bridge end)
+    ("west-bridge", 25, [(3232, 1555), (3232, 1572), (3260, 1562), (3300, 1551), (3360, 1546), (3420, 1549), (3470, 1557), (3488, 1560),
+                         (3488, 1553), (3525, 1553), (3525, 1645), (3488, 1650), (3420, 1626), (3300, 1626), (3232, 1645)]),
+    # east arch bridge, gazebo island -> east shore: deck = row 25; front coping 1614 (middle) .. 1632 (ends); front post (island end), lamp pillar (shore end)
+    ("east-bridge", 26, [(3955, 1604), (3998, 1604), (3998, 1632), (4040, 1625), (4100, 1616), (4160, 1614), (4220, 1620), (4276, 1630),
+                         (4276, 1544), (4336, 1544), (4336, 1696), (4276, 1700), (4200, 1673), (4100, 1669), (3998, 1690), (3955, 1690)]),
+    # lower bridge, island stair foot -> plaza SE corner: only its NEAR gold rail is painted (deck hidden behind it), rail top 1893 .. 1955 down the west
+    # ramp; feet on row 30 have the legs behind the rail. Front pillar at the west end, lamp post at the landing corner, then the landing's own front rail
+    ("lower-bridge-west-post", 32, [(3182, 1958), (3236, 1958), (3236, 2096), (3182, 2096)]),   # base 2096 (row 32.75): own sort row, the stair beside it is row 31-32
+    ("lower-bridge", 31, [(3236, 1955), (3260, 1935), (3300, 1908), (3350, 1896), (3436, 1893), (3436, 1828), (3500, 1828),
+                          (3500, 1900), (3600, 1888), (3700, 1870), (3700, 1975), (3560, 1995), (3500, 1998), (3436, 1995), (3380, 1995),
+                          (3300, 2000), (3236, 2040), (3236, 2096), (3182, 2096)]),
+    # NE arch bridge, plaza -> airship-dock stair foot (the arch section; its plaza lamp post stands on row 22 and is left out): deck = rows 17-19
+    ("ne-bridge", 20, [(3232, 1280), (3280, 1220), (3350, 1180), (3450, 1142), (3470, 1138), (3470, 1300), (3400, 1340), (3330, 1372), (3232, 1420)]),
+    # west pond bridge (decorative, one visible gold rail = the near one, deck behind it = row 26)
+    ("west-pond-bridge", 27, [(1580, 1735), (1640, 1712), (1700, 1696), (1760, 1690), (1840, 1690), (1900, 1700), (1940, 1712), (1940, 1792), (1580, 1800)]),
+    # ---- gazebo on the island: dome rim + front arch beam + its 4 columns (open bays between them stay ground, the hero shows there); the floor is
+    # rows 24-25, the front column bases at 1662 (row 25.97): a hero inside / behind the columns is covered, one south of them is not
+    ("gazebo-rim", 25, [(3592, 1425), (3910, 1425), (3910, 1505), (3836, 1552), (3800, 1542), (3756, 1537), (3719, 1552), (3592, 1505)]),
+    ("gazebo-column-w", 25, [(3600, 1490), (3648, 1490), (3648, 1632), (3600, 1632)]),
+    ("gazebo-column-fw", 25, [(3676, 1495), (3722, 1495), (3722, 1664), (3676, 1664)]),
+    ("gazebo-column-fe", 25, [(3790, 1495), (3836, 1495), (3836, 1664), (3790, 1664)]),
+    ("gazebo-column-e", 25, [(3851, 1490), (3899, 1490), (3899, 1632), (3851, 1632)]),
+    # ---- south sun gate (stays solid, the Gilded Dunes portals are at its north foot): arch ring + sun crest + pillars, opening left out; base row 40
+    ("sun-gate", 40, [(2377, 2600), (2377, 2400), (2385, 2330), (2410, 2260), (2450, 2210), (2461, 2200), (2470, 2180), (2440, 2165), (2500, 2150),
+                      (2530, 2100), (2560, 2072), (2590, 2100), (2620, 2150), (2680, 2165), (2660, 2190), (2720, 2215), (2760, 2265), (2780, 2330),
+                      (2783, 2400), (2783, 2600), (2691, 2600), (2691, 2425), (2682, 2390), (2654, 2352), (2618, 2330), (2597, 2328), (2588, 2382),
+                      (2576, 2382), (2567, 2326), (2542, 2324), (2506, 2332), (2478, 2355), (2469, 2390), (2469, 2600)]),
+]
