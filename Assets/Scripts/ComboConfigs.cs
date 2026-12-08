@@ -17,12 +17,14 @@ namespace ZenoniaProto
         // exactly the old single slash (1.75x / 0.4 s): single-target DPS unchanged, crowds take more. Hit-stop (the picture holding the impact frame,
         // never a global freeze) 35 / 40 / 45 / 75 ms; camera kick 1.5-2 px on hits 1-3, 4 px for 120 ms on hit 4 (own hits only).
         // Chain window 900 ms, input buffer 180 ms (CleaveRules); a skill resets the chain to hit 1. Shared with the server: rebuild it.
+        // Combo feel pass 2026-12-08 (user: attacks looked boring next to the unityorigin branch): hit 4 pushes again, short (knockback 26 x 1.35 x
+        // 0.17 s = ~6 units, away from the hero, cancels the monster's windup) and gets the finisher impact; its kick 5 px / 150 ms.
         public static readonly ComboHit[] WarriorHits =
         {
             new ComboHit(96f, 72f, 152f, 1.4f, 12f, 32f, 0f, 4f, 1.5f, null, 1, new CleaveDef(100f, 24f, 0.75f, 6, 35f, 1.5f, 70f)),
             new ComboHit(96f, 72f, 152f, 1.4f, 12f, 32f, 0f, 4f, 1.5f, null, 1, new CleaveDef(120f, 24f, 0.75f, 6, 40f, 1.8f, 75f)),
             new ComboHit(108f, 81f, 171f, 1.75f, 12f, 32f, 0f, 4f, 1.5f, null, 1, new CleaveDef(100f, 26f, 0.75f, 6, 45f, 2f, 80f)),
-            new ComboHit(180f, 135f, 285f, 2.45f, 12f, 32f, 0f, 4f, 1.5f, null, 1, new CleaveDef(160f, 32f, 0.75f, 6, 75f, 4f, 120f)),
+            new ComboHit(180f, 135f, 285f, 2.45f, 12f, 32f, 26f, 4f, 1.5f, null, 1, new CleaveDef(160f, 32f, 0.75f, 6, 75f, 5f, 150f)),
         };
 
         // Ranged bolt ranges were halved on 2026-11-05 (user: the ranged classes hit from too far); shared with the server, rebuild it.

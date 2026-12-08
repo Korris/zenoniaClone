@@ -12,7 +12,7 @@ namespace ZenoniaProto
     public partial class DamageNumber
     {
         const float BurstLifeMs = 520f;
-        static Texture2D slashTex, ringTex, burstTex;
+        static Texture2D slashTex, ringTex, burstTex, labelTex;
         static readonly Texture2D[] SparkTex = new Texture2D[4];
         static readonly Rect FullUv = new Rect(0f, 0f, 1f, 1f);
         static bool fxLoaded;
@@ -21,7 +21,7 @@ namespace ZenoniaProto
         static void LoadFx()
         {
             fxLoaded = true;
-            slashTex = Fx("slash"); ringTex = Fx("finisher-ring"); burstTex = Fx("crit-burst");
+            slashTex = Fx("slash"); ringTex = Fx("finisher-ring"); burstTex = Fx("crit-burst"); labelTex = Fx("critical-label");
             for (int i = 0; i < SparkTex.Length; i++) SparkTex[i] = Fx("spark-" + i);
         }
 
@@ -41,6 +41,15 @@ namespace ZenoniaProto
         /// <summary>In front of the crit: 5 small sparks.</summary>
         static void DrawCritFront(float cx, float cy, float ms, float digitPx, float textW, float seed, float alpha, int layer)
         {
+            // CRITICAL banner back (combo feel pass 08/12, user wants the unityorigin punch): in at 70 ms with a pop, above the number
+            if (FeelConfig.FxOn && ms >= 70f)
+            {
+                if (!fxLoaded) LoadFx();
+                float s = ms < 140f ? Mathf.Lerp(0.5f, 1.15f, EaseOut((ms - 70f) / 70f)) : Mathf.Lerp(1.15f, 1f, Mathf.Clamp01((ms - 140f) / 80f));
+                float w = Mathf.Max(digitPx * 2.6f, textW * 0.9f) * s;
+                if (labelTex != null) DrawCentered(labelTex, cx - digitPx * 0.1f, cy - digitPx * 0.95f, w, -3f, alpha, layer);
+                else DamageNumberFont.Draw("CRITICAL", null, cx, cy - digitPx * 0.8f, digitPx * 0.42f * s, alpha, Color.white, layer);
+            }
             DrawSparks(cx, cy, ms, digitPx, seed, alpha, 5, 1f, layer);
         }
 

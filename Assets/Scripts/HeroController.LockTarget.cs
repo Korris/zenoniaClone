@@ -151,7 +151,8 @@ namespace ZenoniaProto
             if (lockTarget == null) return; // whiff: nothing in reach
             float mult = combo.MultiplierFor(step, 1);
             bool anyCrit = false;
-            if (h.Cleave == null) anyCrit = StrikeOne(lockTarget, mult, step);
+            bool fin = h.Cleave != null && step == combo.HitCount && combo.HitCount > 1; // combo hit 4: finisher impact (ring + big sparks) + the short push
+            if (h.Cleave == null) anyCrit = StrikeOne(lockTarget, mult, step, false, 0f);
             else
             {
                 IReadOnlyList<Monster> all = Monster.All;
@@ -172,7 +173,7 @@ namespace ZenoniaProto
                 {
                     Monster m = all[CleavePicks[k]];
                     if (!cleaveLedger.TryClaim(cleaveAttackId, step, m.NetId != 0 ? m.NetId : CleavePicks[k] + 0x10000)) continue; // one payout per attack + hit + target
-                    anyCrit |= StrikeOne(m, mult * CleaveRules.Share(k == 0, h.Cleave.SideMult), step);
+                    anyCrit |= StrikeOne(m, mult * CleaveRules.Share(k == 0, h.Cleave.SideMult), step, fin && k == 0, h.Knockback);
                 }
                 if (step == combo.HitCount) finisherBonus.Arm(ZoneNowMs); // hit 4 landed: the next skill within 2 s deals +10 %
             }
@@ -182,12 +183,20 @@ namespace ZenoniaProto
             // cycle, HeroController.Animation.cs); the monster flashes WarriorSlashFeel.FlashMs (Monster.Visuals.cs).
         }
 
-        /// <summary>One lock / cleave hit on `m` (crit rolled per monster, no push). Returns true on a crit.</summary>
-        bool StrikeOne(Monster m, float mult, int step)
+        /// <summary>One lock / cleave hit on `m` (crit rolled per monster). `finisher` = the finisher impact on this monster (combo hit 4, the locked
+        /// one only); `knockback` = ComboHit.Knockback, pushed away from the hero's chest (combo hit 4 only, 0 elsewhere; 08/12 combo feel pass,
+        /// like the unityorigin finisher push but short: about 6 units, the monster stays inside the next chain's reach). Returns true on a crit.</summary>
+        bool StrikeOne(Monster m, float mult, int step, bool finisher, float knockback)
         {
             bool crit = Random.value < CritChance + CritBonus;
             int dmg = CombatMath.Damage(AtkStat, mult * (crit ? 1.6f : 1f), m.Def);
-            m.TakeHit(dmg, Vector2.zero, crit, false, false, this); // finisher false: no finisher flash / shake per monster
+            Vector2 push = Vector2.zero;
+            if (knockback > 0f)
+            {
+                Vector2 d = m.Feet - new Vector2(x, y);
+                push = (d.sqrMagnitude > 0.01f ? d.normalized : (Vector2)DirVec[facing]) * knockback;
+            }
+            m.TakeHit(dmg, push, crit, finisher, false, this);
             return crit;
         }
 

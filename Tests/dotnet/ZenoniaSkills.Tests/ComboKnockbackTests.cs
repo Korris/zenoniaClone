@@ -83,9 +83,13 @@ public class ComboKnockbackTests
     [Fact]
     public void WarriorComboNeverPushes()
     {
-        // 2026-11-20: no push (the locked monster stays in reach); kept by the 4-hit cleave combo of 2026-12-07 on every hit
+        // 2026-11-20: no push (the locked monster stays in reach); 2026-12-08 combo feel pass: only hit 4 pushes, short (<= 8 units after
+        // FeelConfig's x1.35 over 0.17 s) so the monster stays inside the next chain's reach
         Assert.Equal(4, ComboConfigs.WarriorHits.Length);
-        foreach (ComboHit h in ComboConfigs.WarriorHits) { Assert.Equal(0f, h.Knockback); Assert.Null(h.Bolt); }
+        for (int i = 0; i < 3; i++) Assert.Equal(0f, ComboConfigs.WarriorHits[i].Knockback);
+        float push = ComboConfigs.WarriorHits[3].Knockback * 1.35f * 0.17f;
+        Assert.InRange(push, 3f, 8f);
+        foreach (ComboHit h in ComboConfigs.WarriorHits) Assert.Null(h.Bolt);
     }
 
     [Fact]
