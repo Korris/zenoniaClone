@@ -1,1 +1,34 @@
-{"0": ["v64walk-warrior-down-3.png", "v64walk-warrior-down-hl-3.png"], "1": ["v64walk-warrior-downright-2.png", "v64walk-warrior-downright-hl-2.png"], "2": ["v64walk-warrior-right-4.png", "v64walk-warrior-right-hl-4.png"], "4": ["v64walk-warrior-up-1.png", "v64walk-warrior-up-hl-1.png"], "6": ["v64walk-warrior-left-4.png", "v64walk-warrior-left-hl-4.png"]}
+{
+ "0": [
+  "v64walk-warrior-down-3d.png",
+  "v64walk-warrior-down-hl-3d.png"
+ ],
+ "1": [
+  "v64walk-warrior-downright-3d.png",
+  "v64walk-warrior-downright-hl-3d.png"
+ ],
+ "2": [
+  "v64walk-warrior-right-3d.png",
+  "v64walk-warrior-right-hl-3d.png"
+ ],
+ "3": [
+  "v64walk-warrior-upright-3d.png",
+  "v64walk-warrior-upright-hl-3d.png"
+ ],
+ "4": [
+  "v64walk-warrior-up-3d.png",
+  "v64walk-warrior-up-hl-3d.png"
+ ],
+ "5": [
+  "v64walk-warrior-upleft-3d.png",
+  "v64walk-warrior-upleft-hl-3d.png"
+ ],
+ "6": [
+  "v64walk-warrior-left-3d.png",
+  "v64walk-warrior-left-hl-3d.png"
+ ],
+ "7": [
+  "v64walk-warrior-downleft-3d.png",
+  "v64walk-warrior-downleft-hl-3d.png"
+ ]
+}
