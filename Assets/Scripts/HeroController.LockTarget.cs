@@ -20,6 +20,27 @@ namespace ZenoniaProto
         static readonly List<float> LockDist = new List<float>();
         static readonly List<bool> LockAlive = new List<bool>();
 
+        // Cleave (Warrior 4-hit combo 2026-12-07, ComboHit.Cleave / Rpg.CleaveRules)
+        static readonly List<CleaveBody> CleaveBodies = new List<CleaveBody>();
+        static readonly List<int> CleavePicks = new List<int>();
+        readonly CleaveHitLedger cleaveLedger = new CleaveHitLedger();
+        int cleaveAttackId;      // bumps every new swing: the damage dedupe key with the hit index and the monster id
+        int connectedStep;       // combo step whose blow connected (the picture's hit-stop length)
+
+        FinisherSkillBonusState finisherBonus; // hit 4 landed -> the next skill within 2 s deals +10 % (Rpg.CleaveRules)
+
+        /// <summary>Extra ms after a skill's cast lock during which its damage still counts for the finisher bonus (delayed strikes / bursts).</summary>
+        const float FinisherBonusTailMs = 800f;
+
+        /// <summary>This hero's zone clock (ms), the same on the server and offline.</summary>
+        float ZoneNowMs { get { return HomeZone != null ? HomeZone.TimeMs : Time.time * 1000f; } }
+
+        /// <summary>ATK skill damage is rolled from: AtkStat x the finisher bonus while a skill cast right after combo hit 4 deals its damage.</summary>
+        public float SkillAtkStat { get { return AtkStat * finisherBonus.SkillMul(ZoneNowMs); } }
+
+        /// <summary>A skill was cast: it takes the armed finisher bonus (once) for its cast lock + a short tail.</summary>
+        void TakeFinisherBonus(float castLockMs) { finisherBonus.OnSkillCast(ZoneNowMs, castLockMs + FinisherBonusTailMs); }
+
         float lockAt = -99f;     // Time.time the lock last landed on a monster (TargetMarker shows it this long after)
 
         /// <summary>The monster this hero's basic attack is locked on, or null (read by captures / HUD).</summary>
@@ -34,6 +55,9 @@ namespace ZenoniaProto
 
         /// <summary>True for a lock-target class (Warrior): AttackChase walks it to an out-of-reach monster.</summary>
         public bool LocksTarget { get { return cls != null && cls.LockTargetMelee; } }
+
+        /// <summary>True for the cleaving combo (Warrior since 2026-12-07): an attack press with no monster near does nothing (no air swings, no chain built).</summary>
+        public bool CleavesCombo { get { return cls != null && cls.Hits.Length > 0 && cls.Hits[0].Cleave != null; } }
 
         /// <summary>The monster a slash started now would lock (sim position, reach shrunk by `margin`), or null = nothing in reach.</summary>
         public Monster LockCandidateInReach(float margin)
@@ -78,6 +102,7 @@ namespace ZenoniaProto
             if (lockAcquired) return;
             lockAcquired = true;
             slashConnected = false;
+            cleaveAttackId++;
             ComboHit h = combo.CurrentHit;
             if (h == null) return;
             lockTarget = PickLockTarget(LockFrom, lockTarget, LockRange(h), -1);
@@ -111,31 +136,66 @@ namespace ZenoniaProto
             return pick >= 0 ? all[pick] : null;
         }
 
-        /// <summary>The blow of a lock slash (combo Hit event): damage to the locked monster only, if it is still alive and in reach.</summary>
+        /// <summary>The blow of a lock slash (combo Hit event): damage to the locked monster, and with a cleave step (Warrior combo) to every other live
+        /// monster in the fan toward it (Rpg.CleaveRules: 100 % locked, SideMult others, MaxTargets cap, no push). Authority only; a predicting client
+        /// shows the picture and the server decides the hits.</summary>
         void LockStrike(ComboHit h, int step)
         {
-            // The target can die or step out between the windup and the blow: pick again (keeps the lock when still valid).
+            // The target can die or step out between the windup and the blow: pick again (keeps the lock when still valid, else the nearest in reach).
             lockTarget = PickLockTarget(LockFrom, lockTarget, LockRange(h), -1);
             slashConnected = lockTarget != null;
-            if (predicted) { if (!replaying) { PlayLockSlashFx(step, lockTarget); if (slashConnected) LockImpactShake(false); } return; } // online: picture now, the server decides the hit
+            connectedStep = step;
+            if (predicted) { if (!replaying) { PlayLockSlashFx(step, lockTarget); if (slashConnected) LockImpactShake(false, h); } return; } // online: picture now, the server decides the hit
             PlayLockSlashFx(step, lockTarget);
             NetEventBus.AttackStep(this, step, false);
             if (lockTarget == null) return; // whiff: nothing in reach
-            bool crit = Random.value < CritChance + CritBonus;
             float mult = combo.MultiplierFor(step, 1);
-            int dmg = CombatMath.Damage(AtkStat, mult * (crit ? 1.6f : 1f), lockTarget.Def);
-            Vector2 v = DirVec[facing];
-            lockTarget.TakeHit(dmg, v * h.Knockback, crit, false, false, this); // finisher false: no finisher flash / shake on every slash
-            if (NetMode.RendersFx) ClassSfx.MeleeHit(cls.Id, crit);
-            LockImpactShake(crit);
-            // 22/11 V2: no global GameClock freeze (it lengthened the 400 ms swing offline); the hit-stop is the picture holding the impact frame
-            // WarriorSlashFeel.HoldMs inside the cycle (HeroController.Animation.cs), the monster flashes WarriorSlashFeel.FlashMs (Monster.Visuals.cs).
+            bool anyCrit = false;
+            if (h.Cleave == null) anyCrit = StrikeOne(lockTarget, mult, step);
+            else
+            {
+                IReadOnlyList<Monster> all = Monster.All;
+                CleaveBodies.Clear();
+                int primary = -1;
+                for (int i = 0; i < all.Count; i++)
+                {
+                    Monster m = all[i];
+                    bool alive = m != null && !m.IsDying && m.Hp > 0f;
+                    Rect b = alive ? m.MeleeBody : default(Rect);
+                    CleaveBodies.Add(new CleaveBody(b.xMin, b.yMin, b.xMax, b.yMax, alive));
+                    if ((object)m == (object)lockTarget) primary = i;
+                }
+                Vector2 c = LockFrom, d = ContactPoint(lockTarget, c) - c;
+                float aim = d.sqrMagnitude > 1f ? Mathf.Atan2(d.y, d.x) * Mathf.Rad2Deg : DirAngle[facing];
+                CleaveRules.Select(c.x, c.y, aim, h.Cleave.ArcDeg, h.Cleave.Radius, CleaveBodies, primary, h.Cleave.MaxTargets, CleavePicks);
+                for (int k = 0; k < CleavePicks.Count; k++)
+                {
+                    Monster m = all[CleavePicks[k]];
+                    if (!cleaveLedger.TryClaim(cleaveAttackId, step, m.NetId != 0 ? m.NetId : CleavePicks[k] + 0x10000)) continue; // one payout per attack + hit + target
+                    anyCrit |= StrikeOne(m, mult * CleaveRules.Share(k == 0, h.Cleave.SideMult), step);
+                }
+                if (step == combo.HitCount) finisherBonus.Arm(ZoneNowMs); // hit 4 landed: the next skill within 2 s deals +10 %
+            }
+            if (NetMode.RendersFx) ClassSfx.MeleeHit(cls.Id, anyCrit);
+            LockImpactShake(anyCrit, h);
+            // No global GameClock freeze (22/11 V2): the hit-stop is the picture holding the impact frame (WarriorSlashFeel.HoldMsFor, inside the
+            // cycle, HeroController.Animation.cs); the monster flashes WarriorSlashFeel.FlashMs (Monster.Visuals.cs).
+        }
+
+        /// <summary>One lock / cleave hit on `m` (crit rolled per monster, no push). Returns true on a crit.</summary>
+        bool StrikeOne(Monster m, float mult, int step)
+        {
+            bool crit = Random.value < CritChance + CritBonus;
+            int dmg = CombatMath.Damage(AtkStat, mult * (crit ? 1.6f : 1f), m.Def);
+            m.TakeHit(dmg, Vector2.zero, crit, false, false, this); // finisher false: no finisher flash / shake per monster
+            return crit;
         }
 
         /// <summary>Camera kick on this player's own connecting slash (1.8-2.2 px, 75-85 ms; was trauma 0.05, invisible).</summary>
-        void LockImpactShake(bool crit)
+        void LockImpactShake(bool crit, ComboHit h)
         {
             if (!NetMode.RendersFx || (object)this != (object)LocalPlayer.Hero) return;
+            if (h != null && h.Cleave != null) { CameraFollow.Kick(h.Cleave.ShakePx * (crit ? 1.2f : 1f), h.Cleave.ShakeMs); return; } // combo: per-hit kick, hit 4 the big one
             CameraFollow.Kick(crit ? WarriorSlashFeel.CritShakePx : WarriorSlashFeel.ShakePx, crit ? WarriorSlashFeel.CritShakeMs : WarriorSlashFeel.ShakeMs);
         }
 
@@ -155,7 +215,7 @@ namespace ZenoniaProto
                 else { Vector2 g = target.Feet - feet; if (g.sqrMagnitude > 1f) angle = Mathf.Atan2(g.y, g.x) * Mathf.Rad2Deg; }
                 dist = Mathf.Max(1f, d.magnitude);
             }
-            HeroFx.LockSlash(cls, feet, angle, dist, view != null ? view.FigureScale : 1f, this);
+            HeroFx.LockSlash(cls, feet, angle, dist, view != null ? view.FigureScale : 1f, this, step);
         }
 
         /// <summary>Proxy / replay picture of a lock slash: aim at the monster in reach along the replicated facing.</summary>

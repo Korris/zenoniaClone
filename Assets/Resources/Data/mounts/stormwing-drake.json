@@ -1,0 +1,101 @@
+{
+ "note": "Tools/build-mount-sheets.py; rows down, up, left, right; seat = rider crotch (cell px, y down) per frame; cut = rows below are drawn over the rider",
+ "sheet": "Sprites/mounts/stormwing-drake/run",
+ "cell": 448,
+ "feet": 440,
+ "unitsPerPx": 0.08422,
+ "rows": [
+  {
+   "seatX": [
+    224,
+    224,
+    224,
+    224
+   ],
+   "seatY": [
+    190,
+    191,
+    189,
+    193
+   ],
+   "cut": 0,
+   "clipBelow": 12,
+   "bob": [
+    0,
+    1,
+    -1,
+    3
+   ],
+   "idle": 0
+  },
+  {
+   "seatX": [
+    224,
+    224,
+    224,
+    224
+   ],
+   "seatY": [
+    236,
+    236,
+    236,
+    236
+   ],
+   "cut": -1,
+   "clipBelow": 12,
+   "bob": [
+    0,
+    0,
+    0,
+    0
+   ],
+   "idle": 0
+  },
+  {
+   "seatX": [
+    251,
+    251,
+    251,
+    251
+   ],
+   "seatY": [
+    289,
+    293,
+    289,
+    298
+   ],
+   "cut": 277,
+   "clipBelow": 12,
+   "bob": [
+    0,
+    4,
+    0,
+    9
+   ],
+   "idle": 0
+  },
+  {
+   "seatX": [
+    197,
+    197,
+    197,
+    197
+   ],
+   "seatY": [
+    289,
+    293,
+    289,
+    298
+   ],
+   "cut": 277,
+   "clipBelow": 12,
+   "bob": [
+    0,
+    4,
+    0,
+    9
+   ],
+   "idle": 0
+  }
+ ]
+}

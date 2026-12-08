@@ -12,7 +12,7 @@ namespace ZenoniaProto
     ///   RoHudStatus     top-left portrait, Lv, HP / MP / EXP (built by RpgHud)
     ///   RoHudParty      "Party (n/3)" under it (built by RpgHud)
     ///   RoHudMenu       Bag / Skills / Pet / Quest / More, top centre-right
-    ///   RoHudMapPanel   map name + connection pills, the round minimap's ring and "+" (the minimap itself: Minimap.RoRound.cs)
+    ///   RoHudMapPanel   map name + connection pills, the minimap zoom button and the "World Map" button under it (the minimap itself: Minimap.RoRound.cs)
     ///   RoHudWanted     the WANTED card under the minimap
     ///   RoHudControls   joystick, potions, Attack + 4 skills on an arc, Auto, Run (built by TouchControls.RoSoft.cs)
     ///   RoHudHotbar     PC profile instead of the joystick / arc cluster: the RO3-style tray at the bottom centre (potions, 1-8, Attack, Auto, Run),
@@ -38,15 +38,27 @@ namespace ZenoniaProto
         // ---- layout (canvas units from the safe-area corner the piece is anchored to) ----
         public const float Margin = 8f;
         // top-left
-        // compact sizes from ChatGPT (20/11, docs/reference/hud-compact-player-panel/): the old 92 / 256x96 covered the boss bar on 4:3
-        public const float PortraitSize = 64f, StatusPlateX = 50f, StatusPlateW = 218f, StatusPlateH = 69f;
+        // Proportions measured on 02-hud.png (05/12, user: "không giống cái design tí nào"; 1 mockup px = 0.68 units): portrait 132 px,
+        // plate 30..137 px high and up to 444 px right of the portrait's left edge. Was the compact 64 / 218x69 of 20/11, whose small
+        // portrait made the ring look thick; the boss bar keeps clear of the wider plate through StatusRight (RoHudBossBar band).
+        public const float PortraitSize = 94.5f, StatusPlateX = 45f, StatusPlateW = 257f, StatusPlateH = 77f;
         /// <summary>Right edge of the status plate from the safe area's left (the menu row and the boss bar stay right of it).</summary>
         public const float StatusRight = Margin + StatusPlateX + StatusPlateW;
         // top-right column (PC profile: the minimap 12 % smaller, ChatGPT review 21/11 section 11)
-        public const float PillTop = 6f, PillH = 26f, MinimapTop = PillTop + PillH + 2f, MinimapRight = 12f;
+        // 02-hud.png (05/12): the map-name + connection pills sit in ONE white capsule tray (PillH = the tray's height) whose lower edge
+        // overlaps the ring's top by 12 units (~9 % of the circle, ChatGPT review 05/12), centred over the minimap (RoHudMapPanel).
+        public const float PillTop = 4f, PillH = 26f, MinimapTop = PillTop + PillH - 12f, MinimapRight = 12f;
         public static float MinimapSize { get { return Pc ? 132f : 150f; } }
         public const float WantedW = 204f, WantedH = 100f;
-        public static float WantedTop { get { return MinimapTop + MinimapSize + 6f; } }
+        // Labelled "World Map" button under the minimap (ChatGPT design 05/12, user: the "M" badge on the ring was cryptic): as wide as
+        // the circle, 30 high, 5 below it. The Wanted card's red tag pokes 11 above the card (RoHudWanted puts the card 8 below
+        // WantedTop), so WantedTop = button bottom + 10 leaves 7 between the button and the tag (ChatGPT review: 6-8 PC, 4-6 touch).
+        // Touch profile: the canvas is always 640 high and the potion buttons sit under the Wanted card, so the button (28) overlaps the
+        // ring's bottom by 6, as the tray overlaps its top, the tag keeps 5 below it and the potions moved 10 down (PotionY).
+        public static float MapButtonGap { get { return Pc ? 5f : -6f; } }
+        public static float MapButtonH { get { return Pc ? 30f : 28f; } }
+        public static float MapButtonTop { get { return MinimapTop + MinimapSize + MapButtonGap; } }
+        public static float WantedTop { get { return MapButtonTop + MapButtonH + (Pc ? 10f : 8f); } }
         // menu row, right-aligned to the left of the minimap
         public const float MenuPlate = 56f, MenuPitch = 64f, MenuTop = 14f;
         public static float MenuRight { get { return MinimapRight + MinimapSize + 14f; } }
@@ -59,7 +71,8 @@ namespace ZenoniaProto
         // bottom-right cluster (centres)
         public const float AttackX = 226f, AttackY = 150f, AttackSize = 104f, SkillArc = 92f, SkillSize = 62f, ArcRing = 196f;
         public const float AutoX = 58f, AutoY = 200f, AutoSize = 68f, RunX = 74f, RunY = 90f, RunSize = 76f;
-        public const float PotionY = 306f, PotionSize = 64f, PotionHpX = 124f, PotionMpX = 46f;
+        public const float PotionY = 296f, // 306 until 05/12: 10 down so the Wanted card clears them under the World Map button
+             PotionSize = 64f, PotionHpX = 124f, PotionMpX = 46f;
         // bottom-left
         public const float JoyX = 122f, JoyY = 178f, JoySize = 164f, KnobSize = 70f, KnobTravel = 48f;
         public const float ChatY = 54f, ChatBubbleSize = 48f, ChatBarW = 360f, ChatBarH = 42f; // the group is centred by RoHudChatBar
@@ -136,6 +149,18 @@ namespace ZenoniaProto
             return t;
         }
 
+        /// <summary>
+        /// 02-hud.png's heavy HUD text: real Nunito ExtraBold (user 05/12 "ok" to the font download; before, Nunito Bold thickened by an
+        /// outline in its own colour, which smeared the counters). `faux` > 0 = heavy (ExtraBold); 0 = plain Nunito Bold (map panel, where
+        /// the review found the heavy face too much). Call before adding any other Outline.
+        /// </summary>
+        public static void Heavy(Text t, float faux)
+        {
+            Font f = faux > 0f && RoSoftTheme.ExtraBold != null ? RoSoftTheme.ExtraBold : RoSoftTheme.Bold;
+            if (f != null) t.font = f;
+            t.alignByGeometry = true;
+        }
+
         // Box model of every pill / labelled button (docs/ui-layout-rules.md section 1), canvas units.
         public const int PillPadX = 12, PillPadY = 3, PillGap = 4;
 
@@ -206,8 +231,13 @@ namespace ZenoniaProto
             readonly Image fill;
             float shown = -1f;
 
-            public Bar(Transform parent, string name, float x, float y, float w, float h, string track, string fillPiece)
+            readonly bool shrink;
+
+            /// <summary>`shrink`: the sliced fill narrows to the value (both rounded ends always show, like 02-hud.png's EXP bar) instead of
+            /// sliding out of the clip rect, which cut its left cap flat.</summary>
+            public Bar(Transform parent, string name, float x, float y, float w, float h, string track, string fillPiece, bool shrink = false)
             {
+                this.shrink = shrink;
                 Root = TopLeftBox(parent, name, x, y, w, h);
                 Art(Root, track);
                 fillArea = UiKit.Fill(Root, "FillArea", 1f);
@@ -215,7 +245,14 @@ namespace ZenoniaProto
                 RectTransform f = UiKit.Fill(fillArea, "Fill");
                 fill = Art(f, fillPiece);
                 f.anchorMin = Vector2.zero; f.anchorMax = Vector2.one; f.pivot = new Vector2(0f, 0.5f);
+                if (shrink) { Round(Root.GetComponent<Image>(), h); Round(fill, h - 2f); }
                 Set(1f);
+            }
+
+            /// <summary>Sliced pill art drawn `h` units high keeps semicircle ends (its caps scaled to the art's height).</summary>
+            static void Round(Image i, float h)
+            {
+                if (i != null && i.sprite != null && i.type == Image.Type.Sliced && h > 0f) i.pixelsPerUnitMultiplier = i.sprite.rect.height / h;
             }
 
             /// <summary>0..1; the fill slides out of the clip rect from the right (no stretched caps).</summary>
@@ -226,6 +263,13 @@ namespace ZenoniaProto
                 shown = v;
                 RectTransform f = fill.rectTransform;
                 float w = fillArea.rect.width;
+                if (shrink)
+                {
+                    fill.enabled = fill.sprite != null && v > 0.001f;
+                    f.offsetMin = Vector2.zero;
+                    f.offsetMax = new Vector2(-(1f - v) * w, 0f);
+                    return;
+                }
                 f.offsetMin = new Vector2(-(1f - v) * w, 0f);
                 f.offsetMax = new Vector2(-(1f - v) * w, 0f);
             }

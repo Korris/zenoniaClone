@@ -22,6 +22,8 @@ namespace ZenoniaProto.Rpg
                 case "tauBram": return PotionShops.TauWillowbrook;
                 case "smithHolt": return PotionShops.Thatchwick;
                 case "blacksmithKhaled": return PotionShops.Sunspire;
+                case "solaraKarim": return PotionShops.SolaraOasis;
+                case "aetherBrannoc": return PotionShops.Aetherhaven;
                 default: return null;
             }
         }
@@ -38,6 +40,8 @@ namespace ZenoniaProto.Rpg
                 case "tauBram": minTier = 0; maxTier = 1; return true; // Taurus: Willowbrook sells what Lv 1-10 can wear
                 case "smithHolt": minTier = 1; maxTier = 2; return true;        // Thatchwick, region Lv 11-20: T1 Lv 10, T2 Lv 20
                 case "blacksmithKhaled": minTier = 2; maxTier = 3; return true; // Sunspire, region Lv 21-30: T2 Lv 20, T3 Lv 30
+                case "solaraKarim": minTier = 7; maxTier = 7; return true;      // Solara Oasis (Leo), region Lv 72-78: T7 Lv 70
+                case "aetherBrannoc": minTier = 8; maxTier = 8; return true;    // Aetherhaven (Aquarius), region Lv 79-84: T8 Lv 80
                 default: minTier = maxTier = 0; return false;
             }
         }
@@ -85,6 +89,9 @@ namespace ZenoniaProto.Rpg
         // weight (weapon costliest, jewellery/gloves/boots cheapest). Tuned against the existing economy (LootTable gold drops, PotionCatalog
         // prices); always increases with tier, revisit once higher villages (docs/world-map-2-design.md) need real numbers.
         static readonly double[] SlotWeight = { 1.0, 0.4, 0.5, 0.35, 0.35, 0.85 }; // Weapon, Helmet, Armor, Gloves, Boots, Offhand (Slots.Generated order)
+
+        /// <summary>False for the offhand row of a two-handed class (Warrior greatsword): the shop shows no shield and refuses the buy.</summary>
+        public static bool SoldTo(int slotIndex, string classId) { return !(slotIndex >= 0 && slotIndex < Slots.Generated.Length && Slots.Generated[slotIndex] == Slots.Offhand && RpgClasses.IsTwoHanded(classId)); }
 
         public static int Price(int tier, int slotIndex)
         {

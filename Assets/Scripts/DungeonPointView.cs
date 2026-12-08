@@ -62,7 +62,7 @@ namespace ZenoniaProto
         string SpriteName(bool on)
         {
             if (Crystal != null) return Crystal.QuestOnly ? "tauQuestTouch" : "rbWarpCrystal"; // tauQuestTouch has no art yet (phase 04): the greybox marker is drawn
-            return Chest.Rare ? (on ? "rbChestRareOpen" : "rbChestRare") : (on ? "rbChestOpen" : "rbChest");
+            return Chest.Art + (Chest.Rare ? (on ? "ChestRareOpen" : "ChestRare") : (on ? "ChestOpen" : "Chest")); // rb = Rootburrow, hj = Hall of Judgement
         }
 
         void LateBuild()

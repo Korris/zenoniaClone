@@ -7,7 +7,7 @@ public class SecondWeaponTests
     {
         var p = PlayerState.NewGame(cls);
         p.Level = level;
-        p.GetEquipped(Slots.Offhand).enhance = plus;
+        (RpgClasses.IsTwoHanded(cls) ? p.GetEquipped(Slots.Weapon) : p.GetEquipped(Slots.Offhand)).enhance = plus; // Warrior: the greatsword drives Second
         p.RecomputeStats();
         return p;
     }
@@ -77,27 +77,37 @@ public class SecondWeaponTests
     }
 
     [Fact]
-    public void WarriorPlus15ShieldScalesDefByThirtyPercent()
+    public void WarriorPlus15GreatswordScalesDefByThirtyPercent()
     {
         PlayerState p = Hero("warrior", 60, 15);
         BaseStats b = Leveling.StatsForLevel(60, "warrior");
-        Item shield = p.GetEquipped(Slots.Offhand);
-        int raw = b.Def + p.GetEquipped(Slots.Weapon).stats.def + shield.stats.def; // offhand base stays flat
-        Assert.Equal(RpgMath.Round(raw * 1.3), p.Def);
-        Assert.Equal(RpgMath.Round((b.MaxHp + shield.stats.maxHp) * 1.2), p.MaxHp);
+        Assert.Null(p.GetEquipped(Slots.Offhand)); // two-handed: no shield
+        Assert.Equal(RpgMath.Round((b.Def + p.GetEquipped(Slots.Weapon).stats.def) * 1.3), p.Def);
+        Assert.Equal(RpgMath.Round(b.MaxHp * 1.2), p.MaxHp);
         Assert.Equal(1.0, p.Second.F, 12);
+    }
+
+    [Fact]
+    public void UnequippingGreatswordZeroesWarriorSecondAndRevertsStats()
+    {
+        PlayerState p = Hero("warrior", 30, 12);
+        int defWith = p.Def, hpWith = p.MaxHp;
+        Assert.True(p.Second.Equipped);
+        Assert.True(p.Unequip(Slots.Weapon).Ok);
+        Assert.Equal(SecondWeaponStats.Zero, p.Second);
+        Assert.True(p.Def < defWith && p.MaxHp < hpWith);
+        Assert.Equal(Leveling.StatsForLevel(30, "warrior").Def, p.Def);
     }
 
     [Fact]
     public void UnequippingOffhandZeroesSecondAndRevertsStats()
     {
-        PlayerState p = Hero("warrior", 30, 12);
-        int defWith = p.Def, hpWith = p.MaxHp;
+        PlayerState p = Hero("cleric", 30, 12);
+        int hpWith = p.MaxHp;
         Assert.True(p.Second.Equipped);
         Assert.True(p.Unequip(Slots.Offhand).Ok);
         Assert.Equal(SecondWeaponStats.Zero, p.Second);
-        Assert.True(p.Def < defWith && p.MaxHp < hpWith);
-        Assert.Equal(Leveling.StatsForLevel(30, "warrior").Def, p.Def);
+        Assert.True(p.MaxHp < hpWith);
     }
 
     [Fact]
@@ -132,21 +142,21 @@ public class SecondWeaponTests
     [Fact]
     public void OldSaveStarterOffhandPlusSevenMapsToPlusSevenRow()
     {
-        Item raw = ItemFactory.CreateStarterItem(Slots.Offhand, "warrior");
-        raw.enhance = 7; raw.name = "Shield"; // pre-rename save
+        Item raw = ItemFactory.CreateStarterItem(Slots.Offhand, "cleric");
+        raw.enhance = 7; raw.name = "Spirit"; // pre-rename save
         Item loaded = ItemFactory.Sanitize(raw);
-        var p = new PlayerState("warrior");
+        var p = new PlayerState("cleric");
         p.SetEquippedRaw(Slots.Offhand, loaded);
         p.RecomputeStats();
         Assert.Equal(7, p.Second.Level);
-        Assert.Equal(0.30 * SecondWeapon.F(7), p.Second.DefPct, 12);
+        Assert.Equal(0.40 * SecondWeapon.F(7), p.Second.HealPower, 12);
         Assert.Equal("starter-offhand", loaded.uid);
     }
 
     [Fact]
     public void OffhandEnhanceNoLongerScalesBaseStat()
     {
-        Item o = ItemFactory.CreateStarterItem(Slots.Offhand, "warrior");
+        Item o = ItemFactory.CreateStarterItem(Slots.Offhand, "cleric");
         o.enhance = 15;
         Assert.Equal(o.stats.def, EnhanceStats.Effective(o).def);
         Assert.Equal(0, EnhanceStats.OffhandScale);

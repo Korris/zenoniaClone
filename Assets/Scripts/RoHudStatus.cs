@@ -12,10 +12,18 @@ namespace ZenoniaProto
     /// </summary>
     public sealed class RoHudStatus
     {
-        // Compact layout from ChatGPT (20/11, docs/reference/hud-compact-player-panel/), units from Root's top-left (Root sits at
-        // Margin, 4): portrait 64, plate 218x69, bars 154x14 at pitch 20, labels 12, values 11, Lv 13, buff cells 20.
-        const float PortraitY = 2f, RowX = 72f, LabelW = 30f, BarX = RowX + LabelW, BarW = 154f, BarH = 14f, RowTop = 26f, RowPitch = 20f;
-        const float PlateTop = 15f, LvX = 69f, LvY = 4f, LvW = 65f, LvH = 21f;
+        // Layout measured on 02-hud.png (05/12, 1 mockup px = 0.68 units, origin = the portrait's top-left; Root sits at Margin, 4):
+        // portrait 94.5 (mockup 90 + 5 %, ChatGPT review; ring art sheet L, docs/reference/ui-hud-fix-261205/), plate 20..93, Lv pill 83,8 69x22 overlapping the
+        // plate's top edge, labels right-aligned at 121, bars 128..293 x 18.5 at pitch 21 (the art's soft rim eats ~2 units; ChatGPT
+        // reviews 05/12: "bars 40 % thicker", then "+15-20 %" and Lv pill 20-25 % wider; plate 77 high to hold them), Nunito Bold made heavy (RoHud.Heavy):
+        // Lv 16, labels 14, values 13 white with a thin outline in the bar's dark shade.
+        const float PortraitY = 0f, LabelX = 90f, LabelW = 31f, BarX = 127.8f, BarW = 164.6f, BarH = 18.5f, RowTop = 31f, RowPitch = 21f;
+        const float PlateTop = 20f, LvX = 83f, LvY = 7.5f, LvW = 84f, LvH = 24f;
+        // hud-status-ring (ChatGPT sheet L, band ~4.5 % after the review asked for a thinner, less blue ring) is 202x208 px with its circle
+        // centred at (100.5, 105.5) and 199 px across (the star pokes out top-right); hud-portrait-mask's disc is 77.7 % of its 180 px box,
+        // so the mask box is sized to put that disc under the ring's inner edge (181 px).
+        const float RingArtW = 202f, RingArtH = 208f, RingCx = 100.5f, RingCy = 105.5f, RingOuter = 199f, RingHole = 181f, MaskDisc = 140f / 180f;
+        static readonly Color LabelInk = RoSoftTheme.Hex("#1E3562");
         /// <summary>Top of the status icon row, units below the top of the safe area (RoHudParty starts under it).</summary>
         public const float IconsTop = PlateTop + RoHud.StatusPlateH + 4f, IconSize = 20f;
         public const float Bottom = IconsTop + IconSize + 4f; // the seconds badges hang 4 under the cells
@@ -39,38 +47,48 @@ namespace ZenoniaProto
             Root = UiKit.Rect(safe, "RoHudStatus", RoHud.Margin, 4f, RoHud.StatusPlateX + RoHud.StatusPlateW, Bottom);
             Root.localScale = new Vector3(RoHud.PcScale, RoHud.PcScale, 1f); // PC profile: 7 % smaller from the top-left pivot (RO3 review)
             RectTransform plate = RoHud.TopLeftBox(Root, "Plate", RoHud.StatusPlateX, PlateTop, RoHud.StatusPlateW, RoHud.StatusPlateH);
-            RoHud.Art(plate, "hud-status-plate");
+            RoHud.Art(plate, "hud-status-panel");
 
-            // Portrait: the round mask with its opaque sky gradient, the hero's face layers, the ring with its star on top.
-            RectTransform ring = RoHud.TopLeftBox(Root, "Portrait", 0f, PortraitY, RoHud.PortraitSize, RoHud.PortraitSize);
-            RectTransform m = RoHudPortraits.Frame(ring); // the disc fills the ring's hole: no map shows through (user 20/11)
+            // The Lv pill goes under the ring (02-hud.png: the ring overlaps its left end).
+            RectTransform lv;
+            level = RoHud.Pill(Root, "Level", RoHud.TopLeft, RoHud.TopLeft, LvX, -LvY, LvH, "hud-status-lv", null, 0f, "Lv. 1", 16, RoHud.TextOnNavy, out lv, LvW);
+            lv.GetComponent<Image>().pixelsPerUnitMultiplier = 48f / LvH; // hud-status-lv is 48 px high: round ends at this height
+            RoHud.Heavy(level, 0.45f);
+
+            // Portrait: the round mask with its opaque sky gradient, the hero's face layers, the thin ring with its star on top.
+            float d = RoHud.PortraitSize, k = d / RingOuter, c = d * 0.5f;
+            RectTransform ring = RoHud.TopLeftBox(Root, "Portrait", 0f, PortraitY, d, d);
+            float mw = RingHole * k / MaskDisc, mh = mw * 184f / 180f; // hud-portrait-mask art is 180x184
+            RectTransform maskBox = RoHud.TopLeftBox(ring, "MaskBox", c - mw * 0.5f, c - mh * 0.5f, mw, mh);
+            RectTransform m = RoHudPortraits.Frame(maskBox); // the disc fills the ring's hole: no map shows through (user 20/11)
             face = UiKit.Fill(m, "Face").gameObject.AddComponent<Image>();
             face.raycastTarget = false;
             face.rectTransform.localScale = new Vector3(0.88f, 0.88f, 1f); // a bust like 02-hud.png, not a face crop
             face.rectTransform.anchoredPosition = new Vector2(0f, -5f);
             portrait = new HeroPortraitLayers(face);
             live = RoHudPortraits.Make(m, 0);
-            RoHud.Art(UiKit.Fill(ring, "Ring"), "hud-portrait-ring");
+            RoHud.Art(RoHud.TopLeftBox(ring, "Ring", c - RingCx * k, c - RingCy * k, RingArtW * k, RingArtH * k), "hud-status-ring");
             NameTags.Occlude(ring); NameTags.Occlude(plate); // a hero walking under the HUD: its IMGUI name tag / role shield stays off the portrait
 
-            RectTransform lv;
-            level = RoHud.Pill(Root, "Level", RoHud.TopLeft, RoHud.TopLeft, LvX, -LvY, LvH, "hud-lv-badge", null, 0f, "Lv. 1", 13, RoHud.TextOnNavy, out lv, LvW);
-            lv.GetComponent<Image>().pixelsPerUnitMultiplier = 44f / LvH; // hud-lv-badge is 44 px high: round ends at this height
+            hp = Row("Hp", 0, "HP", "hud-status-hp", new Color32(112, 18, 30, 235), out hpText);
+            mp = Row("Mp", 1, "MP", "hud-status-mp", new Color32(18, 52, 122, 235), out mpText);
+            exp = Row("Exp", 2, "EXP", "hud-status-exp", new Color32(14, 92, 90, 235), out expText);
 
-            hp = Row("Hp", 0, "HP", "hud-bar-red", out hpText);
-            mp = Row("Mp", 1, "MP", "hud-bar-blue", out mpText);
-            exp = Row("Exp", 2, "EXP", "hud-bar-teal", out expText);
-
-            StatusIcons = RoHud.TopLeftBox(Root, "StatusIcons", RowX, IconsTop, BarW + LabelW, IconSize);
+            StatusIcons = RoHud.TopLeftBox(Root, "StatusIcons", LabelX, IconsTop, BarX + BarW - LabelX, IconSize);
             buffs = new HudBuffRow(StatusIcons, 0f, 0f, IconSize, true); // RO cells, seconds in a corner badge (poison first)
         }
 
-        RoHud.Bar Row(string name, int i, string caption, string fill, out Text value)
+        RoHud.Bar Row(string name, int i, string caption, string fill, Color shade, out Text value)
         {
             float y = RowTop + i * RowPitch;
-            RoHud.Label(RoHud.TopLeftBox(Root, name + "Label", RowX, y - 1f, LabelW, BarH + 2f), caption, 12, RoHud.Ink, TextAnchor.MiddleLeft);
-            var bar = new RoHud.Bar(Root, name, BarX, y, BarW, BarH, "hud-bar-track", fill);
-            value = RoHud.Label(UiKit.Fill(bar.Root, "Value"), "", 11, Color.white, TextAnchor.MiddleCenter, true, true);
+            Text label = RoHud.Label(RoHud.TopLeftBox(Root, name + "Label", LabelX, y - 2f, LabelW, BarH + 4f), caption, 14, LabelInk, TextAnchor.MiddleRight);
+            RoHud.Heavy(label, 0.5f);
+            var bar = new RoHud.Bar(Root, name, BarX, y, BarW, BarH, "hud-status-track", fill, true);
+            value = RoHud.Label(UiKit.Fill(bar.Root, "Value"), "", 13, Color.white, TextAnchor.MiddleCenter);
+            RoHud.Heavy(value, 0.35f);
+            Outline rim = value.gameObject.AddComponent<Outline>(); // 02-hud.png: white numbers rimmed thinly in the bar's own dark shade
+            rim.effectColor = shade;
+            rim.effectDistance = new Vector2(0.65f, -0.65f);
             return bar;
         }
 

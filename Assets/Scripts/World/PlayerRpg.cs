@@ -188,6 +188,7 @@ namespace ZenoniaProto
                 case InvOp.CardSell: r = CardOps.SellBySlot(State, itemUid, slot); break; // ItemUid = card id, Slot = copies; 0 = every spare copy (Sell all spare)
                 case InvOp.CardLock: r = CardOps.LockBySlot(State, itemUid, slot); break; // ItemUid = card id, Slot 1 lock / 0 unlock
                 case InvOp.CardHelp: r = CardOps.MarkHelp(State, slot); break; // Slot = hint bit (CardCollection.HelpTutorial)
+                case InvOp.MountPick: r = slot < MountRules.All.Length ? State.SelectMount(MountRules.All[slot].Id) : ActionResult.Fail("Unknown mount"); break; // Slot = MountRules.All index; the pick is per hero (SaveData.mountPick)
                 default: r = ActionResult.Fail("Unknown action"); break;
             }
             Touch();

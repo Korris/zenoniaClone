@@ -6,7 +6,8 @@ using ZenoniaProto.Rpg;
 namespace ZenoniaProto
 {
     /// <summary>
-    /// Hero select (class step of a new hero), RO Soft Adventure redesign by ChatGPT (26/11/2026, docs/reference/hero-select-ro-adventure/): six classes on pedestals over the courtyard
+    /// Hero select (class step of a new hero), ChatGPT's 26/11/2026 layout (docs/reference/hero-select-ro-adventure/), reskinned to RO Soft Fantasy on 06/12/2026
+    /// (docs/reference/ui/hero-select-fantasy/, kit Sprites/ui/hero-select-fantasy, see UiFantasyKit): six classes on pedestals over the courtyard
     /// (the real layered in-game heroes) and, below, the picked class's portrait, real stats, skills and a live in-game preview (HeroSelectPreview). A tap picks a hero, the gold button goes on.
     /// The Archer took the old Boxing (Fighter) slot: the Fighter is no longer offered (its enum value stays for old saves). Since the character select screen (CharacterListScreen, 19/11/2026) it is only the class step of a NEW hero:
     /// create mode (OpenCreate), opened from that list online and offline (also over the running game), with BACK to the list and NEXT to the look / name step; a class the
@@ -95,7 +96,14 @@ namespace ZenoniaProto
             }
         }
 
-        static Sprite Art(string name) { return UiArt.Get("hero-select-ro/" + name); }
+        /// <summary>A piece of the RO Soft Fantasy kit (Sprites/ui/hero-select-fantasy, 06/12/2026), or of the old Adventure kit (hero-select-ro) for the pieces it reuses
+        /// (class banners, portraits, class / stat icons, skill rings, pedestal). oldBorder = the 9-slice border of the old piece; the Fantasy one is in FantasyBorders.</summary>
+        static Sprite Art(string name, Vector4 oldBorder = default(Vector4))
+        {
+            Vector4 fb;
+            FantasyBorders.TryGetValue(name, out fb);
+            return UiFantasyKit.Get(UiFantasyKit.HeroSelect, UiFantasyKit.HeroSelectOld, name, fb, oldBorder);
+        }
 
         void Update()
         {
@@ -142,10 +150,10 @@ namespace ZenoniaProto
             heroes.Set(i, (HeroClass)s.ClassIndex, PickerLook(i), "", s.HeroScale);
             float flag = Mathf.Lerp(s.Banner.localScale.x, on ? PickedBanner : 1f, k);
             s.Banner.localScale = new Vector3(flag, flag, 1f);
-            float pulse = 0.72f + 0.14f * Mathf.Sin(Time.unscaledTime * Mathf.PI); // 2 s breathing light, softer than the face (ChatGPT V3)
+            float pulse = 0.86f + 0.14f * Mathf.Sin(Time.unscaledTime * Mathf.PI); // 2 s breathing light, softer than the face (ChatGPT V3)
             Color c = s.Ring.color; c.a = Mathf.Lerp(c.a, on ? pulse : 0f, k); s.Ring.color = c;
-            Sprite plate = UiArt.Get("hero-select-ro/" + (on ? "name-plate-selected" : "name-plate"), on ? new Vector4(56f, 18f, 56f, 18f) : new Vector4(48f, 12f, 48f, 12f));
-            if (s.PlateImage.sprite != plate) { s.PlateImage.sprite = plate; s.PlateImage.pixelsPerUnitMultiplier = (on ? 93f : 79f) / PlateH; }
+            Sprite plate = Art(on ? "name-plate-selected" : "name-plate", on ? new Vector4(56f, 18f, 56f, 18f) : new Vector4(48f, 12f, 48f, 12f));
+            if (s.PlateImage.sprite != plate) { s.PlateImage.sprite = plate; s.PlateImage.pixelsPerUnitMultiplier = PlateArtH / PlateH; s.Name.color = on ? Cream : TitleInk; } // white plate navy text, teal plate white text
         }
 
         /// <summary>Picks a slot: fills the panels and restarts the preview.</summary>
@@ -217,17 +225,17 @@ namespace ZenoniaProto
         void ShowSkillName(SkillDef d, int cell = -1)
         {
             for (int i = 0; i < VisibleSkills; i++) skillPicked[i].enabled = d != null && i == cell;
-            skillInfo.text = d == null ? "<color=#776C60>Tap a skill to see it</color>"
-                : "<size=15><b>" + d.Name + "</b></size>\n<size=12><color=#776C60D9>Unlocks at Lv " + d.UnlockLevel + "   MP " + d.Mp + "</color></size>";
+            skillInfo.text = d == null ? "<color=#77879A>Tap a skill to see it</color>"
+                : "<size=15><b>" + d.Name + "</b></size>\n<size=12><color=#77879AD9>Unlocks at Lv " + d.UnlockLevel + "   MP " + d.Mp + "</color></size>";
         }
 
         void ShowState(HeroClassDef c)
         {
-            Color ink = new Color32(0x4A, 0x2E, 0x12, 0xFF); // dark brown on the gold button
+            Color ink = Color.white; // white on the teal button (Fantasy)
             if (Creating)
             {
                 bool taken = createTaken((int)c.Id);
-                nextLabel.text = "NEXT"; // it leads on to the look / name step
+                nextLabel.text = "Next"; // it leads on to the look / name step
                 stateText.text = taken ? (createOnline ? "You already have this hero" : "This class already has a saved hero") : ""; // the mockup has no line over NEXT: only a refusal shows
                 startButton.interactable = !taken;
                 ink.a = taken ? 0.5f : 1f;
@@ -236,7 +244,7 @@ namespace ZenoniaProto
                 return;
             }
             stateText.text = ""; // a dev host: no saves
-            nextLabel.text = "START";
+            nextLabel.text = "Start";
             nextLabel.color = ink;
             startButton.interactable = true;
             startLabel.color = Color.white;

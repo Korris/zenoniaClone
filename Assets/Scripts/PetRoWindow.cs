@@ -114,9 +114,7 @@ namespace ZenoniaProto
             title.gameObject.AddComponent<Shadow>().effectColor = new Color(1f, 1f, 1f, 0.8f);
             W.Clickable(W.Img(window, "Help", 88f + title.preferredWidth + 10f, 20f, 30f, 30f, "pet-btn-help", true), () => Flash(PetViewModel.RulesText()));
 
-            Image gold = W.Img(window, "GoldPill", 298f, 14f, 172f, 41f, "bag-gold-pill"); // the coin is painted on its left end
-            goldText = W.Txt(gold.transform, "Gold", 44f, 0f, 88f, 38f, "", 17, W.Ink, TextAnchor.MiddleRight);
-            Plus(gold.rectTransform, 135f, () => Flash("Gold comes from monsters, quests and selling gear."));
+            goldText = Counter(298f, 172f, "Gold", LootSprites.Coin(), () => Flash("Gold comes from monsters, quests and selling gear.")); // the game gold coin, like the other counters
             crystalText = Counter(476f, 132f, "Crystals", W.Art("bag-gem"), () => Flash(PetGachaText.CrystalSource));
             coinText = Counter(618f, 132f, "Coins", PW.Picture("Sprites/ui/paper/kit/icon-gacha-coin"), OpenGachaShop);
             foodText = Counter(760f, 124f, "Food", W.Art("pet-ico-food"), () => Flash("Pet Food: " + PetViewModel.Pct(PetRules.MonsterFoodChance) + " from monsters, " + PetRules.BossFood + " per boss, " + PetRules.WantedFood + " per Wanted Boss."));
@@ -129,7 +127,7 @@ namespace ZenoniaProto
         {
             Image pill = W.Img(window, name + "Pill", x, 15f, w, 40f, "bag-pill-white");
             pill.pixelsPerUnitMultiplier = 104f / 80f;
-            Image ico = UiKit.Rect(pill.transform, "Icon", 3f, 1f, 37f, 37f).gameObject.AddComponent<Image>();
+            Image ico = UiKit.Rect(pill.transform, "Icon", 4f, 2.5f, 35f, 35f) /* ~88 % of the pill, ChatGPT review 2 */.gameObject.AddComponent<Image>();
             ico.sprite = icon; ico.preserveAspect = true; ico.raycastTarget = false; ico.enabled = icon != null;
             Text t = W.Txt(pill.transform, "Value", 40f, 0f, w - 40f - 38f, 39f, "", 18, W.Ink, TextAnchor.MiddleRight);
             Plus(pill.rectTransform, w - 34f, plus);

@@ -84,6 +84,13 @@ namespace ZenoniaProto
                     else v.Set(PetArt.Icon(PetConfig.All[0]), Faint, null, lit);
                     continue;
                 }
+                if (slot == Slots.Offhand && RpgClasses.IsTwoHanded(p.ClassId)) // two-handed greatsword: the offhand pedestal is locked, a faint copy of the weapon
+                {
+                    Item two = p.GetEquipped(Slots.Weapon) ?? new Item { slot = Slots.Weapon, itemLevel = 1, classId = p.ClassId };
+                    v.Set(LootSprites.Icon(two), Faint, null, lit);
+                    ItemEnhanceSlotFx.Show(v.Icon, null);
+                    continue;
+                }
                 Item item = p.GetEquipped(slot);
                 int plus = EnhanceStats.Level(item);
                 if (item != null) v.Set(LootSprites.Icon(item), Color.white, plus > 0 ? "+" + plus : null, lit);

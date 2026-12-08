@@ -180,6 +180,7 @@ namespace ZenoniaProto
         {
             HeroLayeredSet set = layered.Set;
             if (anim == null || anim == "idle" || anim == "hurt" || anim == "death" || anim == "walk" || anim == "dash") return set.Resolve(anim);
+            if (anim == "ride") return set.HasAnim("ride") ? "ride" : set.Resolve("idle"); // seated rider body (HeroRenderer.Mount.cs)
             if (set.HasAnim("attack") && !set.HasAnim("attack1")) return "attack"; // RO Fantasy bodies: one lock-target attack for every combo step / skill pose
             int step = cls.ComboAnims != null ? Array.IndexOf(cls.ComboAnims, anim) : -1;
             // a set painting every combo step (V6.2 Mechanic combo 02/12: attack1-4, the 4th fires the back cannon) plays its own step N;
@@ -226,7 +227,7 @@ namespace ZenoniaProto
             shadow.sortingOrder = orderBase;
             shadow.color = new Color(1f, 1f, 1f, 0.3f * a);
             float sy = painted == "idle" && anim != "death" ? 1f + BreathAmp * Mathf.Sin((Time.time + breathPhase) * (2f * Mathf.PI / BreathPeriod)) : 1f;
-            layered.Show(painted, SoftRow(dir), frame, orderBase, new Color(c.r, c.g, c.b, a), sy, LayeredWeaponOn, !offhandEmpty, shift, tilt);
+            layered.Show(painted, SoftRow(dir), frame, orderBase, new Color(c.r, c.g, c.b, a), sy, LayeredWeaponOn && !HideHeldGear, !offhandEmpty && !HideHeldGear, shift, tilt); // riding hides both (HeroRenderer.Mount.cs)
         }
     }
 }

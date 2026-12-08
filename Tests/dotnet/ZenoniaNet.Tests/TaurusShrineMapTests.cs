@@ -83,7 +83,7 @@ public class TaurusShrineMapTests
         Assert.Equal(TauAncientRootShrineMap.ArrivalTy, TaurusMapTests.StartTile(Shrine).y);
         string spawn = Src("Assets/Scripts/MapSpawnTable.cs");
         Assert.Contains("case TauAncientRootShrineId: return MonsterDef.TauElderRootGuardian;", spawn);
-        Assert.Contains("mapId == TauCloverMeadowsId || mapId == TauAncientRootShrineId; }", spawn); // HasOwnBoss: the Elder's kill is saved per map
+        Assert.Contains("mapId == TauCloverMeadowsId || mapId == TauAncientRootShrineId || mapId == ClockworkOutskirtsId || mapId == HallOfJudgementId || mapId == GalecrestFrontierId || mapId == CelestialArcheryGroundsId || mapId == LunarReefTempleId || mapId == NullstarWastesId || mapId == GildedDunesId || mapId == EmbermawCalderaId; }", spawn); // HasOwnBoss: the Elder's kill is saved per map
     }
 
     [Fact]
@@ -131,7 +131,7 @@ public class TaurusShrineMapTests
     public void TheWireIndexesAppendTheThreeNewDefsLastAndTheElderIsDrawnFromTheSharpSheets()
     {
         string src = Src("Assets/Scripts/MonsterDef.cs").Replace("\r\n", "\n");
-        Assert.Contains("TauAncientBarkling, TauBramblebackMatriarch,\n            TauAmberSporeling, TauRuneBarkGuardian, TauElderRootGuardian }; // Taurus: append only", src);
+        Assert.Contains("TauAncientBarkling, TauBramblebackMatriarch,\n            TauAmberSporeling, TauRuneBarkGuardian, TauElderRootGuardian, // Taurus: append only", src); // Libra (05/12/2026) appended after them
         foreach (string id in new[] { "tauAmberSporeling", "tauRuneBarkGuardian", "tauElderRootGuardian" }) Assert.Contains("case \"" + id + "\": return", src);
         string elder = Regex.Match(src, "TauElderRootGuardian = new MonsterDef[^;]*;[^;]*;", RegexOptions.Singleline).Value;
         Assert.Contains("WalkCellPx = 384", elder); Assert.Contains("AttackCellPx = 512", elder); Assert.Contains("SkillBoss = true", elder); Assert.Contains("EnrageRate = 0.87f", elder); Assert.Contains("RenderScale = 3.34f", elder);

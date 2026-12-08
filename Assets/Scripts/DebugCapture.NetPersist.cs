@@ -272,6 +272,11 @@ namespace ZenoniaProto
                     Application.Quit();
                     break;
                 }
+                case "mount-buy": yield return MountBuyRound(); break;
+                case "mount-show": yield return MountShowRound(); break;
+                case "mount-refresh": yield return MountRefreshRound(); break;
+                case "mount-ride": yield return MountRideRound(partner); break;
+                case "mount-see": yield return MountSeeRound(partner); break;
                 case "pet-far": yield return PetFar(); break;
                 case "pet-buy": yield return PetBuy(); break;
                 case "pet-buy-stay": yield return PetBuyStay(); break;

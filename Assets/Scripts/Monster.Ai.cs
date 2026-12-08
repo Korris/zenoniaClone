@@ -138,7 +138,8 @@ namespace ZenoniaProto
             if (BossFacingLog.On) facingLog.Turns++;
         }
 
-        /// <summary>Gentle push so monsters do not stack on one pixel.</summary>
+        /// <summary>Gentle push so monsters do not stack on one pixel. The radius grows with the hit boxes of the pair (05/12/2026, Clockwork Outskirts V2: the big Ironfang Hounds
+        /// piled into one blob round the hero; ChatGPT review: ~25-35 % more spacing): 0.3 x (hitW + hitW), never under the old 10 units, so small monsters keep the old feel.</summary>
         Vector2 Separation()
         {
             Vector2 push = Vector2.zero;
@@ -149,7 +150,8 @@ namespace ZenoniaProto
                 if (o == this || o.IsDying) continue;
                 Vector2 d = new Vector2(x - o.x, y - o.y);
                 float m = d.magnitude;
-                if (m < 10f && m > 0.001f) push += d / m * 30f;
+                float r = Mathf.Max(10f, 0.3f * (def.HitW + o.def.HitW));
+                if (m < r && m > 0.001f) push += d / m * 30f;
             }
             return push;
         }

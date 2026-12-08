@@ -7,6 +7,7 @@ namespace ZenoniaProto.Rpg
         public ActionResult BuyGear(int tier, int slotIndex, Rand rand = null)
         {
             if (tier < 0 || tier >= GearShops.Tiers || slotIndex < 0 || slotIndex >= Slots.Generated.Length) return ActionResult.Fail("Not sold here");
+            if (!GearCatalog.SoldTo(slotIndex, ClassId)) return ActionResult.Fail("Not sold here");
             if (Inventory.Count >= InventorySize) return ActionResult.Fail("Inventory full");
             int price = GearCatalog.Price(tier, slotIndex);
             if (Gold < price) return ActionResult.Fail("Not enough gold");

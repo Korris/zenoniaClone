@@ -43,6 +43,11 @@ namespace ZenoniaProto.Rpg
         public bool dayWanted, dayBossCaught, dayWantedCaught;
         /// <summary>AccountRewards.WeekKey these week counters belong to.</summary>
         public int rewardWeek, weekWantedClaims, weekBossKills;
+        /// <summary>Mounts the ACCOUNT owns (every hero rides them): gold mounts (galebeak, stag) and premium Star Gem mounts. The free boar is never listed. AccountMounts changes it.</summary>
+        public List<string> mounts = new List<string>();
+        /// <summary>Star Gem balance, a READ-ONLY mirror of server-api `accounts.wallet` (paid = bought with money, free = given). It is NOT part of the stored `state`: server-api strips these
+        /// two fields from account writes and only its wallet service changes the balance. The zone fills them from every server-api answer; the client reads them from the account push.</summary>
+        public int gemPaid, gemFree;
 
         public OwnedPet Pet(string id)
         {
@@ -56,6 +61,8 @@ namespace ZenoniaProto.Rpg
         public int LevelOf(string id) { OwnedPet p = Pet(id); return p != null ? p.level : 0; }
         /// <summary>Species owned, and the collection level that gives (PetRules.CollectionLevel).</summary>
         public int Species { get { return pets.Count; } }
+        /// <summary>Star Gem to spend: free + paid.</summary>
+        public int Gems { get { return gemPaid + gemFree; } }
         public int CollectionLevel { get { return PetRules.CollectionLevel(pets.Count); } }
 
         /// <summary>A deep copy: every account change is computed on a copy and only adopted once it is stored.</summary>
@@ -67,6 +74,7 @@ namespace ZenoniaProto.Rpg
             c.history = new List<PullRecord>();
             foreach (PullRecord h in history) c.history.Add(new PullRecord { at = h.at, id = h.id, dup = h.dup, shards = h.shards, pitySSR = h.pitySSR, pityUR = h.pityUR });
             c.compensated = new List<string>(compensated);
+            c.mounts = new List<string>(mounts ?? new List<string>());
             return c;
         }
 
@@ -80,6 +88,7 @@ namespace ZenoniaProto.Rpg
             starterGiven = c.starterGiven; compensated = c.compensated; levelReward = c.levelReward; wantedForRareBall = c.wantedForRareBall; ballsBoughtToday = c.ballsBoughtToday;
             rewardDay = c.rewardDay; dayWanted = c.dayWanted; dayBossCaught = c.dayBossCaught; dayWantedCaught = c.dayWantedCaught;
             rewardWeek = c.rewardWeek; weekWantedClaims = c.weekWantedClaims; weekBossKills = c.weekBossKills;
+            mounts = c.mounts; gemPaid = c.gemPaid; gemFree = c.gemFree;
         }
 
         /// <summary>Validates untrusted JSON data (save file, network push) with the server-api schema's limits: unknown ids and duplicates go, numbers are clamped.</summary>
@@ -110,6 +119,8 @@ namespace ZenoniaProto.Rpg
             a.rewardWeek = RpgMath.Clamp(raw.rewardWeek, 0, 1_000_000);
             a.weekWantedClaims = RpgMath.Clamp(raw.weekWantedClaims, 0, PetRules.WantedPerWeek);
             a.weekBossKills = RpgMath.Clamp(raw.weekBossKills, 0, 999);
+            a.mounts = AccountMounts.Sanitize(raw.mounts);
+            a.gemPaid = RpgMath.Clamp(raw.gemPaid, 0, MaxCounter); a.gemFree = RpgMath.Clamp(raw.gemFree, 0, MaxCounter);
             return a;
         }
 

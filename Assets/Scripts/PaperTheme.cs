@@ -39,7 +39,7 @@ namespace ZenoniaProto
         /// <summary>Text sizes in canvas units; nothing smaller than BarSize is allowed (readability on phones).</summary>
         public const int TitleSize = 22, SectionSize = 15, BodySize = 13, BarSize = 11;
 
-        static Font titleFont, bodyFont, boldFont;
+        static Font titleFont, bodyFont, boldFont, extraBoldFont;
 
         public static Color Hex(string hex) { Color c; ColorUtility.TryParseHtmlString(hex, out c); return c; }
 
@@ -54,6 +54,8 @@ namespace ZenoniaProto
         public static Font TitleFont { get { return titleFont != null ? titleFont : titleFont = Load("Fonts/Baloo2/Baloo2-ExtraBold"); } }
         public static Font BodyFont { get { return bodyFont != null ? bodyFont : bodyFont = Load("Fonts/Nunito/Nunito-Regular"); } }
         public static Font BoldFont { get { return boldFont != null ? boldFont : boldFont = Load("Fonts/Nunito/Nunito-Bold"); } }
+        /// <summary>Nunito ExtraBold (wght 800), cut from the official Nunito[wght].ttf with fontTools: the heavy RO Soft HUD text (RoHud.Heavy).</summary>
+        public static Font ExtraBoldFont { get { return extraBoldFont != null ? extraBoldFont : extraBoldFont = Load("Fonts/Nunito/Nunito-ExtraBold"); } }
 
         static Font Load(string path)
         {

@@ -60,6 +60,7 @@ namespace ZenoniaProto
             view.SetPet(PetConfig.IdOfWire(look.PetId));
             view.HairStyle = look.HairStyle; // the renderer wraps a style this build has no art for
             ProxyAppearance(look); // colours + headgear (HeroController.Look.cs)
+            ProxyMount(look.MountId); // the mount it rides (HeroController.Mount.cs)
         }
 
         /// <summary>Server side: the head layer style this hero shows to others (InvOp.HairStyle from its client; the host's own view directly).</summary>

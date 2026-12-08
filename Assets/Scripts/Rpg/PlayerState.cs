@@ -80,7 +80,7 @@ namespace ZenoniaProto.Rpg
                 ItemStats g = GemSockets.Sum(item); // socketed Soul Gems: flat, after (never multiplied by) the enhance bonus
                 atkAdd += s.atk; defAdd += s.def; hpAdd += s.maxHp; mpAdd += s.maxMp; gemAtk += g.atk; gemDef += g.def; gemHp += g.maxHp; gemMp += g.maxMp; speedMult += s.speedMult; crit += s.critChance + g.critChance;
             }
-            Item off = GetEquipped(Slots.Offhand);
+            Item off = RpgClasses.IsTwoHanded(ClassId) ? GetEquipped(Slots.Weapon) : GetEquipped(Slots.Offhand); // two-handed greatsword: its own enhance level drives the second-weapon stats (the old sword + shield budget in one weapon)
             Second = off != null ? SecondWeapon.For(ClassId, EnhanceStats.Level(off)) : SecondWeaponStats.Zero;
             RecomputePetBonus(); // the pet team (PetTeam: slots, stars, Bond, caps)
             MaxHp = RpgMath.Round((b.MaxHp + hpAdd) * (1 + Second.HpPct) * (1 + PetPassive(Rpg.PetPassive.MaxHp))) + gemHp; MaxMp = RpgMath.Round((b.MaxMp + mpAdd) * (1 + Second.MpPct)) + gemMp;

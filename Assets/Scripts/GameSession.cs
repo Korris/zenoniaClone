@@ -160,7 +160,9 @@ namespace ZenoniaProto
             if (InventoryPanel.IsOpen) return;
             if (NetMode.IsOffline)
                 for (int i = 0; i < HeroClassDef.All.Length && i < SwitchKeys.Length; i++) if (InputAdapter.Pressed(SwitchKeys[i])) { Spawn((HeroClass)i); return; }
-            if (InputAdapter.Pressed(GameKey.SolidDebug)) WorldBuilder.ToggleSolidOverlay();
+            bool ctrl = Input.GetKey(KeyCode.LeftControl) || Input.GetKey(KeyCode.RightControl);
+            if (ctrl && CollisionEditor.Allowed && Input.GetKeyDown(KeyCode.F9)) CollisionEditor.Toggle(); // Ctrl+F9: hand collision edit mode (test builds, offline)
+            else if (InputAdapter.Pressed(GameKey.SolidDebug)) WorldBuilder.ToggleSolidOverlay();
         }
 
         void OnGUI()

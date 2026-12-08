@@ -14,6 +14,10 @@ namespace ZenoniaProto
         public static readonly bool Legacy = Env("ZENONIA_BOSS_FACING_LEGACY");
         /// <summary>Capture only: a wanted boss casts Venom Drain whenever it is ready and has a victim (Monster.WantedSkills.cs).</summary>
         public static readonly bool PreferDrain = Env("ZENONIA_PREFER_DRAIN");
+        /// <summary>Capture only (05/12/2026, Aegis Arbiter skill shots): env ZENONIA_FORCE_SKILL=&lt;id&gt; makes a skill boss cast that skill id whenever it is off
+        /// cooldown, whatever its HP phase (UnlockHpFraction / Enrage); -1 = off. Ignored in a release build.</summary>
+        public static readonly int ForceSkill = ReleaseBuild.IsRelease ? -1 : ParseInt(System.Environment.GetEnvironmentVariable("ZENONIA_FORCE_SKILL"));
+        static int ParseInt(string s) { int v; return int.TryParse(s, out v) ? v : -1; }
         public const float WindowMs = 10000f;
 
         static bool Env(string name)

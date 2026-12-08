@@ -58,7 +58,7 @@ namespace ZenoniaProto
         {
             hero = owner;
             body = new HeroSkillBody(owner);
-            atk = owner.AtkStat * damageScale;
+            atk = owner.SkillAtkStat * damageScale;
             local = body.IsLocal;
             if (!NetMode.RendersFx) return; // headless server: damage timeline only, no picture
             owner.PlaySpinPose(PeakToMs); // the cast lock's pose shows first, then the hero turns inside the rings until the finish

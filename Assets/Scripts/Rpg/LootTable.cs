@@ -109,6 +109,53 @@ namespace ZenoniaProto.Rpg
             { "tauAmberSporeling", new MonsterLootDef { Type = "tauAmberSporeling", Exp = 150, GoldMin = 10, GoldMax = 21, ItemLevel = 9, UpgradeStone = 0.05 } },
             { "tauRuneBarkGuardian", new MonsterLootDef { Type = "tauRuneBarkGuardian", Exp = 246, GoldMin = 16, GoldMax = 33, ItemLevel = 10, UpgradeStone = 0.10 } },
             { "tauElderRootGuardian", new MonsterLootDef { Type = "tauElderRootGuardian", Exp = 900, GoldMin = 90, GoldMax = 160, ItemLevel = 10, IsBoss = true, HpPotion = 1, MpPotion = 1, UpgradeStone = 1, StoneCount = 2 } },
+            // Libra Clockwork Outskirts (05/12/2026): Ruin Wisp (Lv38, 609 exp) scaled up the line to each level, tougher species a little more; the field boss on the Mirefang Hydra recipe
+            { "libGearRat", new MonsterLootDef { Type = "libGearRat", Exp = 700, GoldMin = 50, GoldMax = 100, ItemLevel = 44 } },
+            { "libRogueAutomaton", new MonsterLootDef { Type = "libRogueAutomaton", Exp = 800, GoldMin = 56, GoldMax = 112, ItemLevel = 46, UpgradeStone = 0.04 } },
+            { "libClockworkSoldier", new MonsterLootDef { Type = "libClockworkSoldier", Exp = 960, GoldMin = 64, GoldMax = 128, ItemLevel = 48, UpgradeStone = 0.06 } },
+            { "libClockworkJuggernaut", new MonsterLootDef { Type = "libClockworkJuggernaut", Exp = 4600, GoldMin = 330, GoldMax = 660, ItemLevel = 49, IsBoss = true, HpPotion = 1, MpPotion = 1, UpgradeStone = 1, StoneCount = 2 } },
+            // Libra Hall of Judgement (05/12/2026): the same line one step on (dungeon guards a little richer than the field at the same level), the dungeon boss on the Juggernaut recipe
+            { "libOathbreakerKnight", new MonsterLootDef { Type = "libOathbreakerKnight", Exp = 930, GoldMin = 62, GoldMax = 124, ItemLevel = 47, UpgradeStone = 0.05 } },
+            { "libVeilboundJusticar", new MonsterLootDef { Type = "libVeilboundJusticar", Exp = 990, GoldMin = 66, GoldMax = 132, ItemLevel = 48, UpgradeStone = 0.06 } },
+            { "libGravestoneExecutioner", new MonsterLootDef { Type = "libGravestoneExecutioner", Exp = 1150, GoldMin = 74, GoldMax = 148, ItemLevel = 49, UpgradeStone = 0.08 } },
+            { "libAegisArbiter", new MonsterLootDef { Type = "libAegisArbiter", Exp = 5200, GoldMin = 380, GoldMax = 760, ItemLevel = 50, IsBoss = true, HpPotion = 1, MpPotion = 1, UpgradeStone = 1, StoneCount = 2,
+                GearChance = 0.30, GearRarity = "uncommon", PersonalLoot = true } },
+            // Sagittarius Galecrest Frontier (05/12/2026): the same line on from the Libra field (Lv51-55), the field boss on the Juggernaut recipe
+            { "sagGalefangRavager", new MonsterLootDef { Type = "sagGalefangRavager", Exp = 1080, GoldMin = 70, GoldMax = 140, ItemLevel = 51, UpgradeStone = 0.05 } },
+            { "sagWindveilHuntress", new MonsterLootDef { Type = "sagWindveilHuntress", Exp = 1200, GoldMin = 76, GoldMax = 152, ItemLevel = 53, UpgradeStone = 0.06 } },
+            { "sagSkyhornColossus", new MonsterLootDef { Type = "sagSkyhornColossus", Exp = 1420, GoldMin = 84, GoldMax = 168, ItemLevel = 55, UpgradeStone = 0.08 } },
+            { "sagTempestChieftain", new MonsterLootDef { Type = "sagTempestChieftain", Exp = 5600, GoldMin = 400, GoldMax = 800, ItemLevel = 56, IsBoss = true, HpPotion = 1, MpPotion = 1, UpgradeStone = 1, StoneCount = 2 } },
+            // Sagittarius Celestial Archery Grounds (05/12/2026): the line on (Lv54-56), the dungeon boss on the Arbiter recipe
+            { "sagIvoryHalberdSentinel", new MonsterLootDef { Type = "sagIvoryHalberdSentinel", Exp = 1310, GoldMin = 80, GoldMax = 160, ItemLevel = 54, UpgradeStone = 0.07 } },
+            { "sagAstralQuillkeeper", new MonsterLootDef { Type = "sagAstralQuillkeeper", Exp = 1380, GoldMin = 84, GoldMax = 168, ItemLevel = 55, UpgradeStone = 0.08 } },
+            { "sagZephyrBastion", new MonsterLootDef { Type = "sagZephyrBastion", Exp = 1520, GoldMin = 88, GoldMax = 176, ItemLevel = 56, UpgradeStone = 0.09 } },
+            { "sagAsterion", new MonsterLootDef { Type = "sagAsterion", Exp = 5900, GoldMin = 420, GoldMax = 840, ItemLevel = 57, IsBoss = true, HpPotion = 1, MpPotion = 1, UpgradeStone = 1, StoneCount = 2,
+                GearChance = 0.30, GearRarity = "uncommon", PersonalLoot = true } },
+            // Cancer Lunar Reef Temple (05/12/2026): Lv24-26 sea monsters on the Amber Dunes band's curve, boss Mooncarapace Lv27 like Asterion (personal loot)
+            { "canPearlGuardian", new MonsterLootDef { Type = "canPearlGuardian", Exp = 360, GoldMin = 26, GoldMax = 52, ItemLevel = 24, UpgradeStone = 0.06 } },
+            { "canMoonEel", new MonsterLootDef { Type = "canMoonEel", Exp = 372, GoldMin = 27, GoldMax = 54, ItemLevel = 25, UpgradeStone = 0.07 } },
+            { "canCoralbackLobster", new MonsterLootDef { Type = "canCoralbackLobster", Exp = 410, GoldMin = 29, GoldMax = 58, ItemLevel = 26, UpgradeStone = 0.08 } },
+            { "canMooncarapace", new MonsterLootDef { Type = "canMooncarapace", Exp = 1950, GoldMin = 140, GoldMax = 285, ItemLevel = 27, IsBoss = true, HpPotion = 1, MpPotion = 1, UpgradeStone = 1, StoneCount = 2,
+                GearChance = 0.30, GearRarity = "uncommon", PersonalLoot = true } },
+            // XIII Ophiuchus (06/12/2026, endgame Lv90): the same curve on (~0.42 L^2 exp), field boss Worldbreaker on the Chieftain recipe
+            { "ophForgottenSoldier", new MonsterLootDef { Type = "ophForgottenSoldier", Exp = 3400, GoldMin = 135, GoldMax = 270, ItemLevel = 90, UpgradeStone = 0.08 } },
+            { "ophMemoryDevourer", new MonsterLootDef { Type = "ophMemoryDevourer", Exp = 3300, GoldMin = 132, GoldMax = 264, ItemLevel = 90, UpgradeStone = 0.08 } },
+            { "ophEternalWatcher", new MonsterLootDef { Type = "ophEternalWatcher", Exp = 4300, GoldMin = 160, GoldMax = 320, ItemLevel = 90, UpgradeStone = 0.11 } },
+            { "ophNamelessBeast", new MonsterLootDef { Type = "ophNamelessBeast", Exp = 3550, GoldMin = 140, GoldMax = 280, ItemLevel = 90, UpgradeStone = 0.09 } },
+            { "ophChronicleGuardian", new MonsterLootDef { Type = "ophChronicleGuardian", Exp = 3500, GoldMin = 138, GoldMax = 276, ItemLevel = 90, UpgradeStone = 0.09 } },
+            { "ophNullColossus", new MonsterLootDef { Type = "ophNullColossus", Exp = 4700, GoldMin = 170, GoldMax = 340, ItemLevel = 90, UpgradeStone = 0.12 } },
+            { "ophWorldbreaker", new MonsterLootDef { Type = "ophWorldbreaker", Exp = 13600, GoldMin = 900, GoldMax = 1800, ItemLevel = 90, IsBoss = true, HpPotion = 1, MpPotion = 1, UpgradeStone = 1, StoneCount = 3 } },
+            // Leo Gilded Dunes (07/12/2026): Lv72-78, between Sagittarius (Lv51-57) and XIII (Lv90) on the same curve
+            { "leoSunfangRavager", new MonsterLootDef { Type = "leoSunfangRavager", Exp = 2200, GoldMin = 105, GoldMax = 210, ItemLevel = 72, UpgradeStone = 0.07 } },
+            { "leoDuneReaver", new MonsterLootDef { Type = "leoDuneReaver", Exp = 2450, GoldMin = 112, GoldMax = 224, ItemLevel = 74, UpgradeStone = 0.08 } },
+            { "leoObsidianPraetorian", new MonsterLootDef { Type = "leoObsidianPraetorian", Exp = 3000, GoldMin = 125, GoldMax = 250, ItemLevel = 76, UpgradeStone = 0.1 } },
+            { "leoAzrakhan", new MonsterLootDef { Type = "leoAzrakhan", Exp = 10500, GoldMin = 700, GoldMax = 1400, ItemLevel = 78, IsBoss = true, HpPotion = 1, MpPotion = 1, UpgradeStone = 1, StoneCount = 3 } },
+            // Aries Embermaw Caldera (07/12/2026): Lv68-71, just below Leo on the same curve (~0.42 L^2 exp), field boss Magmahide Ravager on the Chieftain recipe
+            { "ariCindercoilPangolin", new MonsterLootDef { Type = "ariCindercoilPangolin", Exp = 1950, GoldMin = 98, GoldMax = 196, ItemLevel = 68, UpgradeStone = 0.07 } },
+            { "ariScorchmawSalamander", new MonsterLootDef { Type = "ariScorchmawSalamander", Exp = 2000, GoldMin = 100, GoldMax = 200, ItemLevel = 69, UpgradeStone = 0.07 } },
+            { "ariPyrewingMoth", new MonsterLootDef { Type = "ariPyrewingMoth", Exp = 2050, GoldMin = 102, GoldMax = 204, ItemLevel = 70, UpgradeStone = 0.08 } },
+            { "ariCrucibleBrute", new MonsterLootDef { Type = "ariCrucibleBrute", Exp = 2550, GoldMin = 115, GoldMax = 230, ItemLevel = 71, UpgradeStone = 0.1 } },
+            { "ariMagmahideRavager", new MonsterLootDef { Type = "ariMagmahideRavager", Exp = 9200, GoldMin = 620, GoldMax = 1240, ItemLevel = 70, IsBoss = true, HpPotion = 1, MpPotion = 1, UpgradeStone = 1, StoneCount = 3 } },
         };
 
         public static MonsterLootDef For(string type) { MonsterLootDef d; return type != null && Table.TryGetValue(type, out d) ? d : null; }

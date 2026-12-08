@@ -37,6 +37,8 @@ namespace ZenoniaProto
             if (wantedTable == null) wantedTable = WantedSkillTable.For(def.Sheet);
             if (wantedTable == null) return false;
             int pick = WantedSkillPicker.Pick(wantedTable, wantedClock, hp / def.Hp, Random.value);
+            int forced = BossFacingLog.ForceSkill; // capture hook (env ZENONIA_FORCE_SKILL): one skill on repeat, any HP phase
+            if (forced >= 0 && forced < wantedTable.Length) pick = wantedClock.GapLeft <= 0f && wantedClock.CooldownLeft[wantedTable[forced].Id] <= 0f ? forced : -1;
             if (pick < 0) return false;
             // Capture hook (env ZENONIA_PREFER_DRAIN=1, Monster.FacingLog.cs): Venom Drain whenever it is ready and has a victim, so a playtest
             // shows the tethers within a minute instead of by luck.
@@ -70,6 +72,18 @@ namespace ZenoniaProto
                     int j = i + Random.Range(0, alive.Count - i);
                     (alive[i], alive[j]) = (alive[j], alive[i]);
                     Vector2 p = alive[i].Position;
+                    pendingShapes.Add(new WantedShapeInstance { OriginX = p.x, OriginY = p.y });
+                }
+                // ScatterTiles (Rain of Judgement): fewer heroes than circles -> the rest fall round the targeted heroes, on walkable ground
+                for (int k = take; skill.ScatterTiles > 0f && k < skill.Count; k++)
+                {
+                    Vector2 c = alive[Random.Range(0, take)].Position;
+                    Vector2 p = c;
+                    for (int tries = 0; tries < 6; tries++)
+                    {
+                        Vector2 q = c + Random.insideUnitCircle.normalized * Random.Range(1.2f, skill.ScatterTiles) * WantedSkillArea.TileUnits;
+                        if (homeZone == null || homeZone.Map == null || !homeZone.Map.IsSolidTile(Mathf.FloorToInt(q.x / WantedSkillArea.TileUnits), homeZone.Map.Height - 1 - Mathf.FloorToInt(q.y / WantedSkillArea.TileUnits))) { p = q; break; }
+                    }
                     pendingShapes.Add(new WantedShapeInstance { OriginX = p.x, OriginY = p.y });
                 }
                 return true;

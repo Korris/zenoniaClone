@@ -43,19 +43,26 @@ namespace ZenoniaProto.Rpg
             int ready = 0;
             for (int i = 0; i < skills.Length; i++)
             {
-                if (skills[i].Enrage && hpFraction >= WantedSkillClock.EnrageHpFraction) continue;
+                if (Locked(skills[i], hpFraction)) continue;
                 if (clock.CooldownLeft[skills[i].Id] <= 0f) ready++;
             }
             if (ready == 0) return -1;
             int pick = System.Math.Min(ready - 1, (int)(System.Math.Max(0f, System.Math.Min(0.999999f, roll)) * ready));
             for (int i = 0; i < skills.Length; i++)
             {
-                if (skills[i].Enrage && hpFraction >= WantedSkillClock.EnrageHpFraction) continue;
+                if (Locked(skills[i], hpFraction)) continue;
                 if (clock.CooldownLeft[skills[i].Id] > 0f) continue;
                 if (pick == 0) return i;
                 pick--;
             }
             return -1; // unreachable
+        }
+
+        /// <summary>Not in the pool yet: the enrage skill above EnrageHpFraction, a phase skill (UnlockHpFraction) above its own threshold.</summary>
+        public static bool Locked(WantedSkillDef s, float hpFraction)
+        {
+            if (s.Enrage && hpFraction >= WantedSkillClock.EnrageHpFraction) return true;
+            return s.UnlockHpFraction > 0f && hpFraction >= s.UnlockHpFraction;
         }
     }
 }

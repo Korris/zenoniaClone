@@ -11,6 +11,10 @@ namespace ZenoniaProto
         public string ReqId;
         public Func<AccountState, ActionResult> Compute;
         public Action<ActionResult> Done;
+        /// <summary>Not null = a Star Gem purchase of this catalog SKU (a server-api call that charges the wallet and adds the mount), not a snapshot write. Compute is unused. OkText = what the player reads on success.</summary>
+        public string GemSku, OkText;
+        /// <summary>True = no change: re-read the account (and the Star Gem wallet) from server-api, so gems granted elsewhere while online show up (Mount Shop opening).</summary>
+        public bool Refresh;
     }
 
     /// <summary>Where account changes are stored: a local file (offline), RAM (dev host without server-api) or server-api through the zone's queue (ZoneAccountQueue).</summary>
@@ -35,6 +39,18 @@ namespace ZenoniaProto
             backend.Submit(Live, new AccountJob { ReqId = NewReqId(kind), Compute = compute, Done = done });
         }
 
+        /// <summary>Re-reads the account from the backend (online: server-api). Offline there is nothing to read: answers Ok at once.</summary>
+        public void RunRefresh(Action<ActionResult> done)
+        {
+            backend.Submit(Live, new AccountJob { ReqId = NewReqId("refresh"), Refresh = true, Done = done });
+        }
+
+        /// <summary>Buys a Star Gem shop SKU. Only server-api can do it: offline / on a dev host the answer is a refusal.</summary>
+        public void RunGemBuy(string sku, string okText, Action<ActionResult> done)
+        {
+            backend.Submit(Live, new AccountJob { ReqId = NewReqId("gem"), GemSku = sku, OkText = okText, Done = done });
+        }
+
         /// <summary>Offline: the account file next to the class saves. Dev host: nothing on disk.</summary>
         public static AccountLink Local(bool persist) { return new AccountLink(persist ? AccountStore.Load() : new AccountState(), new LocalAccountBackend(persist)); }
     }
@@ -47,6 +63,8 @@ namespace ZenoniaProto
 
         public void Submit(AccountState live, AccountJob job)
         {
+            if (job.Refresh) { if (job.Done != null) job.Done(ActionResult.Success()); return; }
+            if (job.GemSku != null) { if (job.Done != null) job.Done(ActionResult.Fail("Star Gem works online only")); return; }
             AccountState copy = live.Clone();
             ActionResult r;
             try { r = job.Compute(copy); }

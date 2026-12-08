@@ -15,7 +15,7 @@ namespace ZenoniaProto
 
         static void ReadMouse(HeroController hero)
         {
-            if (!Desktop || Input.touchCount > 0) { holding = false; return; }
+            if (!Desktop || Input.touchCount > 0 || CollisionEditor.Active) { holding = false; return; } // collision edit mode paints with the mouse
             bool down = Input.GetMouseButtonDown(0), held = Input.GetMouseButton(0);
             if (!held) holding = false;
             Camera cam = Camera.main;

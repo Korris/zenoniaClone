@@ -35,15 +35,36 @@ namespace ZenoniaProto.Rpg
                 case WantedAreaShape.Line:
                     float len = Math.Max(0f, skill.LengthTiles * TileUnits - margin);
                     float w = Math.Max(0f, skill.WidthTiles * TileUnits - margin * 2f);
+                    if (skill.FanLines > 1) // Worldfracture: any of the fanned lines (one hit per cast however many lines cover the hero)
+                    {
+                        for (int i = 0; i < skill.FanLines; i++)
+                        {
+                            double a = (shape.DirDeg + (i - (skill.FanLines - 1) * 0.5f) * skill.FanSpreadDeg) * Math.PI / 180.0;
+                            if (SkillGeometry.InLine(shape.OriginX, shape.OriginY, (float)Math.Cos(a), (float)Math.Sin(a), len, w, px, py, px, py)) return true;
+                        }
+                        return false;
+                    }
                     return SkillGeometry.InLine(shape.OriginX, shape.OriginY, dx, dy, len, w, px, py, px, py);
                 case WantedAreaShape.Cone:
                     float coneR = Math.Max(0f, skill.RadiusTiles * TileUnits - margin);
+                    if (skill.TwinGapDeg > 0f) return InTwinFans(skill, shape, px, py, coneR); // Moonclaw Eclipse: two fans, a safe corridor ahead
                     return SkillGeometry.InSector(shape.OriginX, shape.OriginY, dx, dy, coneR, skill.AngleDeg, px, py, px, py);
                 default:
                     float r = Math.Max(0f, skill.RadiusTiles * TileUnits - margin);
                     if (!SkillGeometry.InCircle(shape.OriginX, shape.OriginY, r, px, py, px, py)) return false;
+                    if (skill.InnerSafeTiles > 0f && SkillGeometry.InCircle(shape.OriginX, shape.OriginY, skill.InnerSafeTiles * TileUnits + margin, px, py, px, py)) return false; // the ring's calm eye
                     return skill.SafeArcCount <= 0 || !InAnySafeLane(skill, shape, px, py, r);
             }
+        }
+
+        /// <summary>Twin fans: inside the radius and between TwinGapDeg / 2 and TwinGapDeg / 2 + AngleDeg off the facing on either side (edges pulled in by the margin).</summary>
+        static bool InTwinFans(WantedSkillDef skill, WantedShapeInstance shape, float px, float py, float radiusUnits)
+        {
+            float ddx = px - shape.OriginX, ddy = py - shape.OriginY;
+            if (ddx * ddx + ddy * ddy > radiusUnits * radiusUnits) return false;
+            float marginDeg = radiusUnits > 1f ? (float)(EdgeMarginTiles * TileUnits / radiusUnits * 180.0 / Math.PI) : 10f;
+            float off = Math.Abs(Diff(AngleDeg(ddx, ddy), shape.DirDeg));
+            return off >= skill.TwinGapDeg * 0.5f + marginDeg && off <= skill.TwinGapDeg * 0.5f + skill.AngleDeg - marginDeg;
         }
 
         static bool InAnySafeLane(WantedSkillDef skill, WantedShapeInstance shape, float px, float py, float radiusUnits)

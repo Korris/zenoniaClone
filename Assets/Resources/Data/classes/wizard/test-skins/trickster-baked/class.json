@@ -1,5 +1,5 @@
 {
- "note": "Wizard test skin 'trickster-baked' (Tools/build-female-baked-skins.py): idle 8 painted dirs, class body from the whole female drawing + the SHARED FEMALE heads (Sprites/heroes/heads/female-v1, own lineup hairstyle = style 0, HairBack behind the body) + class hair accessory (accSheet) + weapon layer; collar/ = the body's collar over the head's neck.",
+ "note": "Wizard test skin 'trickster-baked' (Tools/build-female-baked-skins.py): idle 8 painted dirs, class body from the whole female drawing + the SHARED FEMALE heads (Sprites/heroes/heads/female-v6, own lineup hairstyle = style 0, HairBack behind the body) + class hair accessory (accSheet) + weapon layer; collar/ = the body's collar over the head's neck.",
  "body": "Data/classes/wizard/test-skins/trickster-baked/body",
  "fixedOutfit": true,
  "headgear": [],
@@ -7,18 +7,50 @@
   {
    "part": "weapon",
    "sheet": "Sprites/classes/wizard/weapons/trickster-baked/staff",
-   "gx": 65.0,
-   "gy": 209.0,
+   "gx": 69.5,
+   "gy": 216.7,
    "overHand": false,
    "view": 0
   },
   {
    "part": "weapon",
-   "sheet": "Sprites/classes/wizard/weapons/trickster-baked/staff-front",
-   "gx": 65.0,
-   "gy": 209.0,
+   "sheet": "Sprites/classes/wizard/weapons/trickster-baked/staff-front-d2",
+   "gx": 69.5,
+   "gy": 216.7,
    "overHand": false,
-   "view": 1
+   "view": 12
+  },
+  {
+   "part": "weapon",
+   "sheet": "Sprites/classes/wizard/weapons/trickster-baked/staff-carry-front",
+   "gx": 69.5,
+   "gy": 216.7,
+   "overHand": false,
+   "view": 20
+  },
+  {
+   "part": "weapon",
+   "sheet": "Sprites/classes/wizard/weapons/trickster-baked/staff-carry-front-mid",
+   "gx": 69.5,
+   "gy": 216.7,
+   "overHand": false,
+   "view": 21
+  },
+  {
+   "part": "weapon",
+   "sheet": "Sprites/classes/wizard/weapons/trickster-baked/staff-unity-front",
+   "gx": 69.5,
+   "gy": 216.7,
+   "overHand": false,
+   "view": 30
+  },
+  {
+   "part": "weapon",
+   "sheet": "Sprites/classes/wizard/weapons/trickster-baked/staff-unity-front-walk",
+   "gx": 69.5,
+   "gy": 216.7,
+   "overHand": false,
+   "view": 31
   }
  ],
  "grips": [
@@ -27,9 +59,9 @@
    "anim": "idle",
    "dir": 0,
    "f": 0,
-   "x": 112.7,
-   "y": 322.8,
-   "angle": -135,
+   "x": 132.6,
+   "y": 293.9,
+   "angle": -6.8,
    "behind": true,
    "flip": false,
    "view": 0
@@ -39,33 +71,33 @@
    "anim": "idle",
    "dir": 1,
    "f": 0,
-   "x": 141.7,
-   "y": 328.8,
-   "angle": 120,
-   "behind": false,
+   "x": 125.3,
+   "y": 293.9,
+   "angle": -6.8,
+   "behind": true,
    "flip": false,
-   "view": 1
+   "view": 0
   },
   {
    "part": "weapon",
    "anim": "idle",
    "dir": 2,
    "f": 0,
-   "x": 179.6,
-   "y": 333.3,
-   "angle": 110,
+   "x": 166.3,
+   "y": 353.4,
+   "angle": 48.9,
    "behind": false,
    "flip": false,
-   "view": 1
+   "view": 30
   },
   {
    "part": "weapon",
    "anim": "idle",
    "dir": 3,
    "f": 0,
-   "x": 276,
-   "y": 336,
-   "angle": 105,
+   "x": 291.0,
+   "y": 283.0,
+   "angle": 7.0,
    "behind": true,
    "flip": false,
    "view": 0
@@ -75,9 +107,9 @@
    "anim": "idle",
    "dir": 4,
    "f": 0,
-   "x": 273.4,
-   "y": 335.8,
-   "angle": 115,
+   "x": 258.9,
+   "y": 283.0,
+   "angle": 6.8,
    "behind": true,
    "flip": false,
    "view": 0
@@ -87,9 +119,9 @@
    "anim": "idle",
    "dir": 5,
    "f": 0,
-   "x": 262,
-   "y": 330,
-   "angle": -105,
+   "x": 240.5,
+   "y": 283.9,
+   "angle": 6.2,
    "behind": true,
    "flip": false,
    "view": 0
@@ -99,9 +131,9 @@
    "anim": "idle",
    "dir": 6,
    "f": 0,
-   "x": 178,
-   "y": 326,
-   "angle": -110,
+   "x": 226.8,
+   "y": 302.3,
+   "angle": -18.9,
    "behind": true,
    "flip": false,
    "view": 0
@@ -111,9 +143,777 @@
    "anim": "idle",
    "dir": 7,
    "f": 0,
-   "x": 132.5,
-   "y": 328.8,
-   "angle": -120,
+   "x": 150.5,
+   "y": 293.3,
+   "angle": -4.9,
+   "behind": true,
+   "flip": false,
+   "view": 0
+  },
+  {
+   "part": "weapon",
+   "anim": "walk",
+   "dir": 0,
+   "f": 0,
+   "x": 128.3,
+   "y": 294.8,
+   "angle": -8.9,
+   "behind": true,
+   "flip": false,
+   "view": 0
+  },
+  {
+   "part": "weapon",
+   "anim": "walk",
+   "dir": 0,
+   "f": 1,
+   "x": 128.9,
+   "y": 294.6,
+   "angle": -8.3,
+   "behind": true,
+   "flip": false,
+   "view": 0
+  },
+  {
+   "part": "weapon",
+   "anim": "walk",
+   "dir": 0,
+   "f": 2,
+   "x": 130.8,
+   "y": 293.9,
+   "angle": -6.8,
+   "behind": true,
+   "flip": false,
+   "view": 0
+  },
+  {
+   "part": "weapon",
+   "anim": "walk",
+   "dir": 0,
+   "f": 3,
+   "x": 132.9,
+   "y": 293.5,
+   "angle": -5.3,
+   "behind": true,
+   "flip": false,
+   "view": 0
+  },
+  {
+   "part": "weapon",
+   "anim": "walk",
+   "dir": 0,
+   "f": 4,
+   "x": 134.0,
+   "y": 293.3,
+   "angle": -4.7,
+   "behind": true,
+   "flip": false,
+   "view": 0
+  },
+  {
+   "part": "weapon",
+   "anim": "walk",
+   "dir": 0,
+   "f": 5,
+   "x": 133.4,
+   "y": 293.5,
+   "angle": -5.3,
+   "behind": true,
+   "flip": false,
+   "view": 0
+  },
+  {
+   "part": "weapon",
+   "anim": "walk",
+   "dir": 0,
+   "f": 6,
+   "x": 131.5,
+   "y": 293.9,
+   "angle": -6.8,
+   "behind": true,
+   "flip": false,
+   "view": 0
+  },
+  {
+   "part": "weapon",
+   "anim": "walk",
+   "dir": 0,
+   "f": 7,
+   "x": 129.4,
+   "y": 294.6,
+   "angle": -8.3,
+   "behind": true,
+   "flip": false,
+   "view": 0
+  },
+  {
+   "part": "weapon",
+   "anim": "walk",
+   "dir": 1,
+   "f": 0,
+   "x": 145.5,
+   "y": 292.9,
+   "angle": -2.6,
+   "behind": true,
+   "flip": false,
+   "view": 0
+  },
+  {
+   "part": "weapon",
+   "anim": "walk",
+   "dir": 1,
+   "f": 1,
+   "x": 144.3,
+   "y": 293.1,
+   "angle": -3.8,
+   "behind": true,
+   "flip": false,
+   "view": 0
+  },
+  {
+   "part": "weapon",
+   "anim": "walk",
+   "dir": 1,
+   "f": 2,
+   "x": 141.5,
+   "y": 293.9,
+   "angle": -6.8,
+   "behind": true,
+   "flip": false,
+   "view": 0
+  },
+  {
+   "part": "weapon",
+   "anim": "walk",
+   "dir": 1,
+   "f": 3,
+   "x": 138.8,
+   "y": 295.3,
+   "angle": -9.8,
+   "behind": true,
+   "flip": false,
+   "view": 0
+  },
+  {
+   "part": "weapon",
+   "anim": "walk",
+   "dir": 1,
+   "f": 4,
+   "x": 137.8,
+   "y": 296.0,
+   "angle": -11.0,
+   "behind": true,
+   "flip": false,
+   "view": 0
+  },
+  {
+   "part": "weapon",
+   "anim": "walk",
+   "dir": 1,
+   "f": 5,
+   "x": 138.9,
+   "y": 295.3,
+   "angle": -9.8,
+   "behind": true,
+   "flip": false,
+   "view": 0
+  },
+  {
+   "part": "weapon",
+   "anim": "walk",
+   "dir": 1,
+   "f": 6,
+   "x": 141.5,
+   "y": 293.9,
+   "angle": -6.8,
+   "behind": true,
+   "flip": false,
+   "view": 0
+  },
+  {
+   "part": "weapon",
+   "anim": "walk",
+   "dir": 1,
+   "f": 7,
+   "x": 144.3,
+   "y": 293.1,
+   "angle": -3.8,
+   "behind": true,
+   "flip": false,
+   "view": 0
+  },
+  {
+   "part": "weapon",
+   "anim": "walk",
+   "dir": 2,
+   "f": 0,
+   "x": 241.9,
+   "y": 337.5,
+   "angle": 27.6,
+   "behind": true,
+   "flip": false,
+   "view": 0
+  },
+  {
+   "part": "weapon",
+   "anim": "walk",
+   "dir": 2,
+   "f": 1,
+   "x": 246.6,
+   "y": 341.7,
+   "angle": 39.7,
+   "behind": true,
+   "flip": false,
+   "view": 0
+  },
+  {
+   "part": "weapon",
+   "anim": "walk",
+   "dir": 2,
+   "f": 2,
+   "x": 252.4,
+   "y": 343.9,
+   "angle": 51.7,
+   "behind": false,
+   "flip": false,
+   "view": 30
+  },
+  {
+   "part": "weapon",
+   "anim": "walk",
+   "dir": 2,
+   "f": 3,
+   "x": 253.3,
+   "y": 338.7,
+   "angle": 42.9,
+   "behind": false,
+   "flip": false,
+   "view": 30
+  },
+  {
+   "part": "weapon",
+   "anim": "walk",
+   "dir": 2,
+   "f": 4,
+   "x": 252.1,
+   "y": 333.3,
+   "angle": 34.0,
+   "behind": false,
+   "flip": false,
+   "view": 30
+  },
+  {
+   "part": "weapon",
+   "anim": "walk",
+   "dir": 2,
+   "f": 5,
+   "x": 252.8,
+   "y": 332.9,
+   "angle": 41.5,
+   "behind": false,
+   "flip": false,
+   "view": 30
+  },
+  {
+   "part": "weapon",
+   "anim": "walk",
+   "dir": 2,
+   "f": 6,
+   "x": 251.7,
+   "y": 335.4,
+   "angle": 49.1,
+   "behind": false,
+   "flip": false,
+   "view": 30
+  },
+  {
+   "part": "weapon",
+   "anim": "walk",
+   "dir": 2,
+   "f": 7,
+   "x": 246.1,
+   "y": 335.9,
+   "angle": 38.4,
+   "behind": false,
+   "flip": false,
+   "view": 30
+  },
+  {
+   "part": "weapon",
+   "anim": "walk",
+   "dir": 3,
+   "f": 0,
+   "x": 309.2,
+   "y": 296.1,
+   "angle": 11.2,
+   "behind": true,
+   "flip": false,
+   "view": 0
+  },
+  {
+   "part": "weapon",
+   "anim": "walk",
+   "dir": 3,
+   "f": 1,
+   "x": 307.9,
+   "y": 295.4,
+   "angle": 10.0,
+   "behind": true,
+   "flip": false,
+   "view": 0
+  },
+  {
+   "part": "weapon",
+   "anim": "walk",
+   "dir": 3,
+   "f": 2,
+   "x": 305.3,
+   "y": 294.0,
+   "angle": 7.0,
+   "behind": true,
+   "flip": false,
+   "view": 0
+  },
+  {
+   "part": "weapon",
+   "anim": "walk",
+   "dir": 3,
+   "f": 3,
+   "x": 302.8,
+   "y": 293.1,
+   "angle": 4.0,
+   "behind": true,
+   "flip": false,
+   "view": 0
+  },
+  {
+   "part": "weapon",
+   "anim": "walk",
+   "dir": 3,
+   "f": 4,
+   "x": 302.3,
+   "y": 292.9,
+   "angle": 2.8,
+   "behind": true,
+   "flip": false,
+   "view": 0
+  },
+  {
+   "part": "weapon",
+   "anim": "walk",
+   "dir": 3,
+   "f": 5,
+   "x": 303.8,
+   "y": 293.1,
+   "angle": 4.0,
+   "behind": true,
+   "flip": false,
+   "view": 0
+  },
+  {
+   "part": "weapon",
+   "anim": "walk",
+   "dir": 3,
+   "f": 6,
+   "x": 306.5,
+   "y": 294.0,
+   "angle": 7.0,
+   "behind": true,
+   "flip": false,
+   "view": 0
+  },
+  {
+   "part": "weapon",
+   "anim": "walk",
+   "dir": 3,
+   "f": 7,
+   "x": 308.7,
+   "y": 295.4,
+   "angle": 10.0,
+   "behind": true,
+   "flip": false,
+   "view": 0
+  },
+  {
+   "part": "weapon",
+   "anim": "walk",
+   "dir": 4,
+   "f": 0,
+   "x": 287.9,
+   "y": 293.3,
+   "angle": 4.7,
+   "behind": true,
+   "flip": false,
+   "view": 0
+  },
+  {
+   "part": "weapon",
+   "anim": "walk",
+   "dir": 4,
+   "f": 1,
+   "x": 288.3,
+   "y": 293.5,
+   "angle": 5.3,
+   "behind": true,
+   "flip": false,
+   "view": 0
+  },
+  {
+   "part": "weapon",
+   "anim": "walk",
+   "dir": 4,
+   "f": 2,
+   "x": 289.7,
+   "y": 293.9,
+   "angle": 6.8,
+   "behind": true,
+   "flip": false,
+   "view": 0
+  },
+  {
+   "part": "weapon",
+   "anim": "walk",
+   "dir": 4,
+   "f": 3,
+   "x": 291.2,
+   "y": 294.6,
+   "angle": 8.3,
+   "behind": true,
+   "flip": false,
+   "view": 0
+  },
+  {
+   "part": "weapon",
+   "anim": "walk",
+   "dir": 4,
+   "f": 4,
+   "x": 291.9,
+   "y": 294.8,
+   "angle": 8.9,
+   "behind": true,
+   "flip": false,
+   "view": 0
+  },
+  {
+   "part": "weapon",
+   "anim": "walk",
+   "dir": 4,
+   "f": 5,
+   "x": 291.5,
+   "y": 294.6,
+   "angle": 8.3,
+   "behind": true,
+   "flip": false,
+   "view": 0
+  },
+  {
+   "part": "weapon",
+   "anim": "walk",
+   "dir": 4,
+   "f": 6,
+   "x": 290.3,
+   "y": 293.9,
+   "angle": 6.8,
+   "behind": true,
+   "flip": false,
+   "view": 0
+  },
+  {
+   "part": "weapon",
+   "anim": "walk",
+   "dir": 4,
+   "f": 7,
+   "x": 288.7,
+   "y": 293.5,
+   "angle": 5.3,
+   "behind": true,
+   "flip": false,
+   "view": 0
+  },
+  {
+   "part": "weapon",
+   "anim": "walk",
+   "dir": 5,
+   "f": 0,
+   "x": 240.5,
+   "y": 285.9,
+   "angle": 2.0,
+   "behind": true,
+   "flip": false,
+   "view": 0
+  },
+  {
+   "part": "weapon",
+   "anim": "walk",
+   "dir": 5,
+   "f": 1,
+   "x": 240.5,
+   "y": 285.9,
+   "angle": 3.2,
+   "behind": true,
+   "flip": false,
+   "view": 0
+  },
+  {
+   "part": "weapon",
+   "anim": "walk",
+   "dir": 5,
+   "f": 2,
+   "x": 240.5,
+   "y": 285.9,
+   "angle": 6.2,
+   "behind": true,
+   "flip": false,
+   "view": 0
+  },
+  {
+   "part": "weapon",
+   "anim": "walk",
+   "dir": 5,
+   "f": 3,
+   "x": 240.5,
+   "y": 285.9,
+   "angle": 9.2,
+   "behind": true,
+   "flip": false,
+   "view": 0
+  },
+  {
+   "part": "weapon",
+   "anim": "walk",
+   "dir": 5,
+   "f": 4,
+   "x": 240.5,
+   "y": 285.9,
+   "angle": 10.4,
+   "behind": true,
+   "flip": false,
+   "view": 0
+  },
+  {
+   "part": "weapon",
+   "anim": "walk",
+   "dir": 5,
+   "f": 5,
+   "x": 240.5,
+   "y": 285.9,
+   "angle": 9.2,
+   "behind": true,
+   "flip": false,
+   "view": 0
+  },
+  {
+   "part": "weapon",
+   "anim": "walk",
+   "dir": 5,
+   "f": 6,
+   "x": 240.5,
+   "y": 285.9,
+   "angle": 6.2,
+   "behind": true,
+   "flip": false,
+   "view": 0
+  },
+  {
+   "part": "weapon",
+   "anim": "walk",
+   "dir": 5,
+   "f": 7,
+   "x": 240.5,
+   "y": 285.9,
+   "angle": 3.2,
+   "behind": true,
+   "flip": false,
+   "view": 0
+  },
+  {
+   "part": "weapon",
+   "anim": "walk",
+   "dir": 6,
+   "f": 0,
+   "x": 245.8,
+   "y": 323.0,
+   "angle": -34.0,
+   "behind": false,
+   "flip": false,
+   "view": 0
+  },
+  {
+   "part": "weapon",
+   "anim": "walk",
+   "dir": 6,
+   "f": 1,
+   "x": 244.2,
+   "y": 311.7,
+   "angle": -26.8,
+   "behind": false,
+   "flip": false,
+   "view": 0
+  },
+  {
+   "part": "weapon",
+   "anim": "walk",
+   "dir": 6,
+   "f": 2,
+   "x": 246.3,
+   "y": 303.0,
+   "angle": -19.6,
+   "behind": true,
+   "flip": false,
+   "view": 0
+  },
+  {
+   "part": "weapon",
+   "anim": "walk",
+   "dir": 6,
+   "f": 3,
+   "x": 244.7,
+   "y": 307.8,
+   "angle": -23.8,
+   "behind": true,
+   "flip": false,
+   "view": 0
+  },
+  {
+   "part": "weapon",
+   "anim": "walk",
+   "dir": 6,
+   "f": 4,
+   "x": 244.2,
+   "y": 313.5,
+   "angle": -28.0,
+   "behind": true,
+   "flip": false,
+   "view": 0
+  },
+  {
+   "part": "weapon",
+   "anim": "walk",
+   "dir": 6,
+   "f": 5,
+   "x": 244.8,
+   "y": 307.3,
+   "angle": -23.4,
+   "behind": true,
+   "flip": false,
+   "view": 0
+  },
+  {
+   "part": "weapon",
+   "anim": "walk",
+   "dir": 6,
+   "f": 6,
+   "x": 246.7,
+   "y": 302.3,
+   "angle": -18.9,
+   "behind": true,
+   "flip": false,
+   "view": 0
+  },
+  {
+   "part": "weapon",
+   "anim": "walk",
+   "dir": 6,
+   "f": 7,
+   "x": 244.2,
+   "y": 311.3,
+   "angle": -26.4,
+   "behind": true,
+   "flip": false,
+   "view": 0
+  },
+  {
+   "part": "weapon",
+   "anim": "walk",
+   "dir": 7,
+   "f": 0,
+   "x": 125.6,
+   "y": 294.9,
+   "angle": -9.1,
+   "behind": true,
+   "flip": false,
+   "view": 0
+  },
+  {
+   "part": "weapon",
+   "anim": "walk",
+   "dir": 7,
+   "f": 1,
+   "x": 125.4,
+   "y": 294.4,
+   "angle": -7.9,
+   "behind": true,
+   "flip": false,
+   "view": 0
+  },
+  {
+   "part": "weapon",
+   "anim": "walk",
+   "dir": 7,
+   "f": 2,
+   "x": 126.4,
+   "y": 293.3,
+   "angle": -4.9,
+   "behind": true,
+   "flip": false,
+   "view": 0
+  },
+  {
+   "part": "weapon",
+   "anim": "walk",
+   "dir": 7,
+   "f": 3,
+   "x": 128.1,
+   "y": 292.8,
+   "angle": -1.9,
+   "behind": true,
+   "flip": false,
+   "view": 0
+  },
+  {
+   "part": "weapon",
+   "anim": "walk",
+   "dir": 7,
+   "f": 4,
+   "x": 129.1,
+   "y": 292.7,
+   "angle": -0.7,
+   "behind": true,
+   "flip": false,
+   "view": 0
+  },
+  {
+   "part": "weapon",
+   "anim": "walk",
+   "dir": 7,
+   "f": 5,
+   "x": 129.1,
+   "y": 292.8,
+   "angle": -1.9,
+   "behind": true,
+   "flip": false,
+   "view": 0
+  },
+  {
+   "part": "weapon",
+   "anim": "walk",
+   "dir": 7,
+   "f": 6,
+   "x": 128.2,
+   "y": 293.3,
+   "angle": -4.9,
+   "behind": true,
+   "flip": false,
+   "view": 0
+  },
+  {
+   "part": "weapon",
+   "anim": "walk",
+   "dir": 7,
+   "f": 7,
+   "x": 126.8,
+   "y": 294.4,
+   "angle": -7.9,
    "behind": true,
    "flip": false,
    "view": 0
@@ -123,142 +923,189 @@
   {
    "style": 0,
    "forFace": 0,
-   "name": "Twin Tails",
-   "sheet": "Sprites/heroes/heads/female-v1/head-0",
-   "mask": "Sprites/heroes/heads/female-v1/head-0-mask",
-   "backSheet": "Sprites/heroes/heads/female-v1/back-0",
+   "name": "Half-up Moon",
+   "sheet": "Sprites/heroes/heads/female-v6/head-3",
+   "mask": "Sprites/heroes/heads/female-v6/head-3-mask",
+   "backSheet": "Sprites/heroes/heads/female-v6/back-3",
    "neck": [
     [
-     204.0,
-     219
+     203.0,
+     259
     ],
     [
-     199.0,
-     221
+     203.0,
+     259
     ],
     [
-     197.0,
-     220
+     203.0,
+     259
     ],
     [
-     190.5,
-     216
+     203.0,
+     259
     ],
     [
-     194.0,
-     234
+     203.0,
+     259
     ],
     [
-     210.5,
-     212
+     203.0,
+     259
     ],
     [
-     219.0,
-     223
+     203.0,
+     259
     ],
     [
-     213.5,
-     225
+     203.0,
+     259
     ]
    ],
    "cellW": 406,
    "cellH": 510,
    "ax": 203.0,
-   "ay": 111.0,
+   "ay": 130.0,
    "refW": 1
   },
   {
    "style": 1,
    "forFace": 0,
-   "name": "High Ponytail",
-   "sheet": "Sprites/heroes/heads/female-v1/head-1",
-   "mask": "Sprites/heroes/heads/female-v1/head-1-mask",
-   "backSheet": "Sprites/heroes/heads/female-v1/back-1",
+   "name": "Twin Tails",
+   "sheet": "Sprites/heroes/heads/female-v6/head-0",
+   "mask": "Sprites/heroes/heads/female-v6/head-0-mask",
+   "backSheet": "Sprites/heroes/heads/female-v6/back-0",
    "neck": [
     [
-     204.0,
-     219
+     203.0,
+     259
     ],
     [
-     199.0,
-     221
+     203.0,
+     259
     ],
     [
-     197.0,
-     220
+     203.0,
+     259
     ],
     [
-     190.5,
-     216
+     203.0,
+     259
     ],
     [
-     194.0,
-     234
+     203.0,
+     259
     ],
     [
-     210.5,
-     212
+     203.0,
+     259
     ],
     [
-     219.0,
-     223
+     203.0,
+     259
     ],
     [
-     213.5,
-     225
+     203.0,
+     259
     ]
    ],
    "cellW": 406,
    "cellH": 510,
    "ax": 203.0,
-   "ay": 111.0,
+   "ay": 130.0,
    "refW": 1
   },
   {
    "style": 2,
    "forFace": 0,
-   "name": "Long Hair",
-   "sheet": "Sprites/heroes/heads/female-v1/head-2",
-   "mask": "Sprites/heroes/heads/female-v1/head-2-mask",
-   "backSheet": "Sprites/heroes/heads/female-v1/back-2",
+   "name": "High Ponytail",
+   "sheet": "Sprites/heroes/heads/female-v6/head-1",
+   "mask": "Sprites/heroes/heads/female-v6/head-1-mask",
+   "backSheet": "Sprites/heroes/heads/female-v6/back-1",
    "neck": [
     [
-     204.0,
-     219
+     203.0,
+     259
     ],
     [
-     199.0,
-     221
+     203.0,
+     259
     ],
     [
-     197.0,
-     220
+     203.0,
+     259
     ],
     [
-     190.5,
-     216
+     203.0,
+     259
     ],
     [
-     194.0,
-     234
+     203.0,
+     259
     ],
     [
-     210.5,
-     212
+     203.0,
+     259
     ],
     [
-     219.0,
-     223
+     203.0,
+     259
     ],
     [
-     213.5,
-     225
+     203.0,
+     259
     ]
    ],
    "cellW": 406,
    "cellH": 510,
    "ax": 203.0,
-   "ay": 111.0,
+   "ay": 130.0,
+   "refW": 1
+  },
+  {
+   "style": 3,
+   "forFace": 0,
+   "name": "Long Hair",
+   "sheet": "Sprites/heroes/heads/female-v6/head-2",
+   "mask": "Sprites/heroes/heads/female-v6/head-2-mask",
+   "backSheet": "Sprites/heroes/heads/female-v6/back-2",
+   "neck": [
+    [
+     203.0,
+     259
+    ],
+    [
+     203.0,
+     259
+    ],
+    [
+     203.0,
+     259
+    ],
+    [
+     203.0,
+     259
+    ],
+    [
+     203.0,
+     259
+    ],
+    [
+     203.0,
+     259
+    ],
+    [
+     203.0,
+     259
+    ],
+    [
+     203.0,
+     259
+    ]
+   ],
+   "cellW": 406,
+   "cellH": 510,
+   "ax": 203.0,
+   "ay": 130.0,
    "refW": 1
   }
  ],
@@ -268,13 +1115,13 @@
    "forHair": 0,
    "name": "Sweet",
    "gender": "female",
-   "sheet": "Sprites/heroes/heads/female-v1/iris-0",
-   "mask": "Sprites/heroes/heads/female-v1/iris-0-mask",
+   "sheet": "Sprites/heroes/heads/female-v6/iris-3",
+   "mask": "Sprites/heroes/heads/female-v6/iris-3-mask",
    "eyeRamp": "#6A44A8,#8C64CC,#B48CE8,#E8D2FF,#3A2266",
    "cellW": 406,
    "cellH": 510,
    "ax": 203.0,
-   "ay": 111.0,
+   "ay": 130.0,
    "refW": 1
   },
   {
@@ -282,13 +1129,13 @@
    "forHair": 1,
    "name": "Sweet",
    "gender": "female",
-   "sheet": "Sprites/heroes/heads/female-v1/iris-1",
-   "mask": "Sprites/heroes/heads/female-v1/iris-1-mask",
+   "sheet": "Sprites/heroes/heads/female-v6/iris-0",
+   "mask": "Sprites/heroes/heads/female-v6/iris-0-mask",
    "eyeRamp": "#6A44A8,#8C64CC,#B48CE8,#E8D2FF,#3A2266",
    "cellW": 406,
    "cellH": 510,
    "ax": 203.0,
-   "ay": 111.0,
+   "ay": 130.0,
    "refW": 1
   },
   {
@@ -296,13 +1143,27 @@
    "forHair": 2,
    "name": "Sweet",
    "gender": "female",
-   "sheet": "Sprites/heroes/heads/female-v1/iris-2",
-   "mask": "Sprites/heroes/heads/female-v1/iris-2-mask",
+   "sheet": "Sprites/heroes/heads/female-v6/iris-1",
+   "mask": "Sprites/heroes/heads/female-v6/iris-1-mask",
    "eyeRamp": "#6A44A8,#8C64CC,#B48CE8,#E8D2FF,#3A2266",
    "cellW": 406,
    "cellH": 510,
    "ax": 203.0,
-   "ay": 111.0,
+   "ay": 130.0,
+   "refW": 1
+  },
+  {
+   "style": 0,
+   "forHair": 3,
+   "name": "Sweet",
+   "gender": "female",
+   "sheet": "Sprites/heroes/heads/female-v6/iris-2",
+   "mask": "Sprites/heroes/heads/female-v6/iris-2-mask",
+   "eyeRamp": "#6A44A8,#8C64CC,#B48CE8,#E8D2FF,#3A2266",
+   "cellW": 406,
+   "cellH": 510,
+   "ax": 203.0,
+   "ay": 130.0,
    "refW": 1
   }
  ],

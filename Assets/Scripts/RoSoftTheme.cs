@@ -25,6 +25,7 @@ namespace ZenoniaProto
 
         public static Font Body { get { return PaperTheme.BodyFont; } }  // Nunito Regular (full Vietnamese)
         public static Font Bold { get { return PaperTheme.BoldFont; } }  // Nunito Bold: titles, buttons, numbers
+        public static Font ExtraBold { get { return PaperTheme.ExtraBoldFont; } }  // Nunito ExtraBold: heavy HUD text (02-hud.png)
 
         public static Color Hex(string hex) { Color c; ColorUtility.TryParseHtmlString(hex, out c); return c; }
 

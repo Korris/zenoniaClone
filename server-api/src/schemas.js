@@ -66,3 +66,4 @@ export const endSessionSchema = z.object({ characterId: z.string().length(24) })
 
 export const accountGetSchema = z.object({ sessionId });
 export const accountWriteSchema = z.object({ sessionId, rev, reqId, state: accountStateSchema });
+export const gemShopBuySchema = z.object({ sessionId, reqId, sku: z.string().min(1).max(40).regex(/^[a-z0-9._-]+$/) });

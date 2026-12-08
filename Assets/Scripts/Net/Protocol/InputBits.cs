@@ -8,10 +8,12 @@ namespace ZenoniaProto.Net
     {
         public const ushort Up = 1, Down = 2, Left = 4, Right = 8, Attack = 16, Dash = 32, Skill = 64, HpPotion = 128, MpPotion = 256;
         public const ushort MoveMask = Up | Down | Left | Right;
+        /// <summary>HELD (not a press): the player wants to ride its picked mount (protocol 41). The zone checks ownership and applies the speed; breaking events (attack, skill, dash, hit) end the ride on both sides.</summary>
+        public const ushort Mounted = 1 << 12;
         /// <summary>Which of the 8 tree skills the Skill press means: 3 bits above the potion bits (so a frame stays 2 B).</summary>
         public const int SkillIndexShift = 9;
         public const ushort SkillIndexMask = 7 << SkillIndexShift;
-        public const ushort AllMask = 511 | SkillIndexMask;
+        public const ushort AllMask = 511 | SkillIndexMask | Mounted;
 
         /// <summary>`bits` with a press of tree skill `index` (0-7) added; out-of-range indexes are ignored.</summary>
         public static ushort WithSkill(ushort bits, int index)
@@ -33,7 +35,7 @@ namespace ZenoniaProto.Net
         public static ushort Merge(ushort frame, ushort carried)
         {
             ushort skill = (frame & Skill) != 0 ? (ushort)(frame & (Skill | SkillIndexMask)) : (ushort)(carried & (Skill | SkillIndexMask));
-            return (ushort)(((frame | carried) & ~(Skill | SkillIndexMask)) | skill);
+            return (ushort)(((frame | (carried & ~Mounted)) & ~(Skill | SkillIndexMask)) | skill); // Mounted is a held state: only the frame's own counts
         }
     }
 }

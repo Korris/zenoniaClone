@@ -34,7 +34,7 @@ namespace ZenoniaProto
 
         /// <summary>Lock-target slash (Warrior since 2026-11-20): one whoosh + the Mesh Trail slash (WarriorSlashLightFx, RO3 style since 2026-11-21)
         /// aimed at the locked monster (`dist` = chest to it, 0 = none). `owner` = the swinging hero (crowd LOD), may be null.</summary>
-        public static void LockSlash(HeroClassDef cls, Vector2 feet, float angle, float dist, float figureScale, HeroController owner = null)
+        public static void LockSlash(HeroClassDef cls, Vector2 feet, float angle, float dist, float figureScale, HeroController owner = null, int step = 1)
         {
             if (!NetMode.RendersFx) return;
             if (cls.Id == HeroClass.Assassin && cls.Hits.Length > 0)
@@ -47,8 +47,10 @@ namespace ZenoniaProto
                 DaggerFx.Swing(feet + new Vector2(0f, 6f) + dir * off, feet, angle, h, 1, true, false);
                 return;
             }
-            ClassSfx.Swing(cls.Id, 4, false); // the heavy whoosh of the old finisher, without its shout (it would play every 400 ms)
-            if (WarriorLightLook.Ready) { WarriorSlashLightFx.Spawn(owner, feet, angle, dist, figureScale); return; }
+            ComboHit hit = step >= 1 && step <= cls.Hits.Length ? cls.Hits[step - 1] : null;
+            bool last = step == cls.Hits.Length && cls.Hits.Length > 1;
+            ClassSfx.Swing(cls.Id, cls.Hits.Length > 1 ? step : 4, false); // combo: slash1-4 per hit, the heavy one on the finisher (no shout)
+            if (WarriorLightLook.Ready) { WarriorSlashLightFx.Spawn(owner, feet, angle, dist, figureScale, hit, step, last); return; }
             SlashEffect.Spawn(feet.x + Mathf.Cos(angle * Mathf.Deg2Rad) * 20f, feet.y + 6f + Mathf.Sin(angle * Mathf.Deg2Rad) * 20f, angle, 1.5f, false, false, FeelConfig.FxOrder); // art missing: the old slash
         }
 

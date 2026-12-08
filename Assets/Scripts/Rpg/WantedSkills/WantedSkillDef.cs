@@ -37,11 +37,27 @@ namespace ZenoniaProto.Rpg
         /// <summary>&gt; 0 = a CHARGE: the shape (a Line) is only the warning; when the telegraph ends the boss dashes along it for this many ms and hits each hero it reaches once (Monster.WantedCharge.cs, WantedChargeRules).</summary>
         public int ChargeMs;
         public bool Enrage;
+        /// <summary>&gt; 0 = a PHASE skill: it joins the pool only once the boss is below this HP fraction (Aegis Arbiter's "The Judgement" phase at 0.7); 0 = from the start.
+        /// The enrage skill (Enrage, below WantedSkillClock.EnrageHpFraction) needs nothing here.</summary>
+        public float UnlockHpFraction;
+        /// <summary>OnPlayers only, &gt; 0: Count circles are always laid. With fewer living heroes than Count, the extra circles land within this many tiles of a
+        /// random targeted hero (Aegis Arbiter's Rain of Judgement: 5 falling swords even against a solo hero). 0 = one circle per hero, at most Count.</summary>
+        public float ScatterTiles;
+        /// <summary>Circle only, &gt; 0: a RING. The middle disc of this radius (tiles) round the origin is safe, widened by the edge margin (Tempest Chieftain's
+        /// Gale Prison: the wind walls rage round the boss, the eye of the storm at its feet is calm). 0 = the whole circle is danger.</summary>
+        public float InnerSafeTiles;
         /// <summary>A phase change, not an attack (Elder Root Guardian's Awakening): it takes its warning time and plays its pose, but no shape is drawn and nobody is hit.</summary>
         public bool Transition;
         /// <summary>Venom Drain (WantedVenomDrain): only POISONED heroes inside the shape are hit, their poison is removed, and the boss heals
         /// DrainHealShare of the HP really taken, at most DrainHealCap x its max HP per cast. Not picked while no poisoned hero is inside.</summary>
         public bool DrainPoisoned;
         public float DrainHealShare, DrainHealCap;
+        /// <summary>Cone only, &gt; 0: TWIN fans (Mooncarapace's Moonclaw Eclipse, 05/12/2026): two sectors of AngleDeg each, one either side of the facing, with a safe
+        /// corridor of this many degrees straight ahead between them (behind the boss is safe too). 0 = one sector centred on the facing.</summary>
+        public float TwinGapDeg;
+        /// <summary>Line only, &gt; 1: a FAN of this many lines (each LengthTiles x WidthTiles) from the origin, FanSpreadDeg apart, centred on the facing (Worldbreaker
+        /// Abomination's Worldfracture, 06/12/2026: three void cracks torn open toward the target). A hero standing where two lines cross is still hit only once per cast.</summary>
+        public int FanLines;
+        public float FanSpreadDeg;
     }
 }

@@ -1,0 +1,101 @@
+{
+ "note": "Tools/build-mount-sheets.py; rows down, up, left, right; seat = rider crotch (cell px, y down) per frame; cut = rows below are drawn over the rider",
+ "sheet": "Sprites/mounts/imperius-leon/run",
+ "cell": 448,
+ "feet": 440,
+ "unitsPerPx": 0.08422,
+ "rows": [
+  {
+   "seatX": [
+    224,
+    224,
+    224,
+    224
+   ],
+   "seatY": [
+    194,
+    196,
+    197,
+    197
+   ],
+   "cut": 0,
+   "clipBelow": 12,
+   "bob": [
+    0,
+    2,
+    3,
+    3
+   ],
+   "idle": 0
+  },
+  {
+   "seatX": [
+    224,
+    224,
+    224,
+    224
+   ],
+   "seatY": [
+    234,
+    233,
+    231,
+    234
+   ],
+   "cut": -1,
+   "clipBelow": 12,
+   "bob": [
+    0,
+    -1,
+    -3,
+    0
+   ],
+   "idle": 0
+  },
+  {
+   "seatX": [
+    246,
+    246,
+    246,
+    246
+   ],
+   "seatY": [
+    289,
+    291,
+    292,
+    298
+   ],
+   "cut": 277,
+   "clipBelow": 12,
+   "bob": [
+    0,
+    2,
+    3,
+    9
+   ],
+   "idle": 0
+  },
+  {
+   "seatX": [
+    202,
+    202,
+    202,
+    202
+   ],
+   "seatY": [
+    289,
+    291,
+    292,
+    298
+   ],
+   "cut": 277,
+   "clipBelow": 12,
+   "bob": [
+    0,
+    2,
+    3,
+    9
+   ],
+   "idle": 0
+  }
+ ]
+}

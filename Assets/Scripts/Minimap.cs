@@ -31,6 +31,7 @@ namespace ZenoniaProto
         Image heroImage;
         WantedMinimapMark wantedMark;
         DotPool portalDots, npcDots, monsterDots, otherDots, questTakeDots, questHandInDots;
+        DotPool roWarpIcons, roShopIcons, roHouseIcons; // round RO look only (Minimap.RoRound): 02-hud.png's painted map icons over the dots
         struct QuestGiver { public string Id; public Vector2 Feet; }
         readonly List<QuestGiver> questGivers = new List<QuestGiver>(); // the villagers of this map who give quests; which marker they show changes with the quest
         Texture2D baked;
@@ -68,6 +69,7 @@ namespace ZenoniaProto
             // Sibling order is the draw order: the hero is never hidden.
             portalDots = new DotPool(map, "Portals", null, PortalSize, PortalColor);
             npcDots = new DotPool(map, "Npcs", UiSprites.Circle(), NpcSize, NpcColor);
+            BuildRoIcons(map);
             monsterDots = new DotPool(map, "Monsters", UiSprites.Circle(), MonsterSize, MonsterColor);
             otherDots = new DotPool(map, "OtherHeroes", UiSprites.Circle(), OtherSize, OtherColor);
             questTakeDots = new DotPool(map, "QuestTake", QuestMarkerSprite(QuestionGlyph), QuestSize, Color.white);
@@ -126,10 +128,16 @@ namespace ZenoniaProto
 
             portalDots.Begin();
             npcDots.Begin();
+            RoIconsBegin();
             questGivers.Clear();
             if (shownPortalDots)
                 foreach (MapPortal p in map.Portals)
-                    if (!LowerOfPair(map, p)) portalDots.Put(new Vector2((p.Tx + 0.5f) * GameConfig.TileUnits, GameConfig.MapH - (p.Ty + 0.5f) * GameConfig.TileUnits));
+                    if (!LowerOfPair(map, p))
+                    {
+                        Vector2 at = new Vector2((p.Tx + 0.5f) * GameConfig.TileUnits, GameConfig.MapH - (p.Ty + 0.5f) * GameConfig.TileUnits);
+                        portalDots.Put(at);
+                        RoIconPut(roWarpIcons, at);
+                    }
             if (shownVillagerDots)
                 foreach (MapNpc n in map.Npcs)
                 {
@@ -138,9 +146,12 @@ namespace ZenoniaProto
                     Vector2 feet = FrostHollowMap.TileFeet(n.Tx, n.Ty, 2f);
                     npcDots.Put(feet);
                     if (def.QuestGiver) questGivers.Add(new QuestGiver { Id = n.Id, Feet = feet });
+                    if (PotionShops.IsSeller(n.Id)) RoIconPut(roShopIcons, feet);   // a shop: the striped stall
+                    else if (def.QuestGiver) RoIconPut(roHouseIcons, feet);          // the elder's house
                 }
             portalDots.End();
             npcDots.End();
+            RoIconsEnd();
         }
 
         /// <summary>
@@ -239,7 +250,7 @@ namespace ZenoniaProto
             wantedMark.Refresh();
 
             heroDot.anchoredPosition = MapPoint(hero.Position);
-            heroImage.color = (int)(Time.unscaledTime / BlinkSeconds) % 2 == 0 ? HeroOn : HeroOff;
+            if (!RoundHero(hero)) heroImage.color = (int)(Time.unscaledTime / BlinkSeconds) % 2 == 0 ? HeroOn : HeroOff;
         }
 
         /// <summary>World units to the ground rect's bottom-left corner (both are y-up; the ground sprite starts at the world origin).</summary>
@@ -303,6 +314,8 @@ namespace ZenoniaProto
             }
 
             public void Begin() { used = 0; }
+
+            public void SetVisible(bool on) { if (holder.gameObject.activeSelf != on) holder.gameObject.SetActive(on); }
 
             public void Put(Vector2 world)
             {

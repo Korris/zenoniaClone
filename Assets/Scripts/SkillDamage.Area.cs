@@ -16,7 +16,7 @@ namespace ZenoniaProto
         public const float BaseCritChance = 0.08f; // same base as HeroController / ComboProjectile
         public static SkillDamageCtx For(HeroController hero, float damageMul, ClassPalette sparks)
         {
-            return new SkillDamageCtx { Hero = hero, Atk = hero.AtkStat, DamageMul = damageMul, CritChance = BaseCritChance + hero.CritBonus, Sparks = sparks };
+            return new SkillDamageCtx { Hero = hero, Atk = hero.SkillAtkStat, DamageMul = damageMul, CritChance = BaseCritChance + hero.CritBonus, Sparks = sparks };
         }
     }
 

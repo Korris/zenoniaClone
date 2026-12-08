@@ -17,6 +17,8 @@ namespace ZenoniaProto
         public static HeroController Instance { get { return LocalPlayer.Hero; } }
         /// <summary>Scripted input: debug party members and network-driven heroes. Null = the keyboard / touch controls.</summary>
         public System.Func<GameKey, bool> AiHeld, AiPressed;
+        /// <summary>Online (predicted local hero and the server's hero of a remote player): the frame being simulated asks to ride. Null = offline rules (the C key, HeroController.Mount.cs).</summary>
+        public System.Func<bool> AiMounted;
         bool Held(GameKey k) { return AiHeld != null ? AiHeld(k) : InputAdapter.Held(k); }
         bool Pressed(GameKey k) { return AiPressed != null ? AiPressed(k) : InputAdapter.Pressed(k); }
         /// <summary>Screenshot tooling only (--god): this hero ignores all incoming damage.</summary>
@@ -98,7 +100,7 @@ namespace ZenoniaProto
         {
             cls = def;
             rpg = state ?? PlayerState.NewGame(RpgSession.ClassId(cls.Id));
-            combo = new ComboSystem(cls.Hits, cls.ChainMs);
+            combo = new ComboSystem(cls.Hits, cls.ChainMs, cls.InputBufferMs);
             ResetSkillState();
             if (view != null) SkillExecutor.Preload(rpg.ClassId); // first-cast hitch fix: load the painted skill art now
             x = GameConfig.HeroStart.x;
@@ -115,6 +117,7 @@ namespace ZenoniaProto
         public void ArriveInZone(Vector2 feet, int dir)
         {
             dashLeft = 0f; hurt = 0f; stabLeft = 0f; castLeft = 0f; castSkill = 0; moving = false; animTimer = 0f;
+            Dismount(false); // a portal ends the ride
             ClearWantedFreeze();
             combo.Reset();
             invuln = Mathf.Max(invuln, ZoneArrivalInvulnMs);
@@ -158,6 +161,7 @@ namespace ZenoniaProto
             else if (StepGate != null) GatedSteps(dt);  // server-side hero of a remote player: one input frame per fixed step
             else StepOnce(dt);
             TickPet(dtMs); // Pet Companion skills (authority only, HeroController.Pet.cs)
+            TickMount(dtMs); // mount keys + ride-breaking events (HeroController.Mount.cs)
             Vector2 at = Position;
             transform.position = new Vector3(at.x, at.y, 0f);
             Render();
@@ -180,6 +184,7 @@ namespace ZenoniaProto
 
         void Simulate(float dt, float dtMs)
         {
+            if (AiMounted != null) StepMount(AiMounted()); // ride / get off exactly at the input frame, on the client and on the server
             invuln = Mathf.Max(0f, invuln - dtMs);
             hurt = Mathf.Max(0f, hurt - dtMs);
             dashCooldown = Mathf.Max(0f, dashCooldown - dtMs);
@@ -231,7 +236,7 @@ namespace ZenoniaProto
             }
             else
             {
-                vel = input * rpg.Speed * WantedSpeedFactor;
+                vel = input * rpg.Speed * WantedSpeedFactor * MountSpeedFactor; // riding: +MountDef.SpeedBonus (HeroController.Mount.cs)
             }
             moving = !combo.IsAttacking && vel != Vector2.zero;
             if (moving && !dashing) animTimer += dtMs;

@@ -78,7 +78,7 @@ namespace ZenoniaProto
             U.Heading(d, "CostHeading", 16f, 304f, 200f, "Cost");
             costCard = new GemCardView(d, "CostCard", 18f, 336f, 60f, 74f, null, false, false);
             U.Txt(d, "Plus", 84f, 350f, 24f, 40f, "+", 28, U.Ink, TextAnchor.MiddleCenter);
-            GemUiArt.Img(d, "GoldIcon", 112f, 355f, 26f, 26f, GemUiArt.Icon("icon-gold"));
+            LootSprites.CoinOn(GemUiArt.Img(d, "GoldIcon", 112f, 355f, 26f, 26f, null)); // the game gold coin
             costGold = U.Txt(d, "CostGold", 142f, 350f, 90f, 36f, "", U.TextNormal + 2, U.Ink);
             U.Txt(d, "Arrow", 224f, 350f, 28f, 40f, ">", 28, U.Ink, TextAnchor.MiddleCenter);
             kindTiles[0].Root.SetAsLastSibling();

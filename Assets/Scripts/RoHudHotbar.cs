@@ -8,7 +8,7 @@ namespace ZenoniaProto
     /// PC profile of the RO Soft HUD (RoHud.Pc), RO3 style (docs/reference/willowbrook-25d/willowbrook-25d-vs-ro3-feel-chatgpt.md
     /// section 11: "chuyển hotbar về dưới giữa màn hình ... ưu tiên không gian chiến đấu"). Replaces the mobile cluster (joystick,
     /// Attack disc, skill arc, Auto, Run, potions) with one low tray at the bottom centre, like the RO3 CBT skill bar:
-    ///   [HP Q][MP E] | [1][2][3][4][5][6][7][8] | (Attack Space) [Auto V][Run Shift]
+    ///   [HP Q][MP E] | [1][2][3][4][5][6][7][8] | (Attack Space) [Auto V][Run K]
     /// Designed by ChatGPT for the RO Soft kit (user 21/11: "kêu chatgpt nó design cho hợp style ro fantasy"): mockup
     /// docs/reference/ro3-pc-hud/pc-hotbar-mockup-chatgpt.png, pieces of sheet G (Tools/ui-ro-soft-sheets/ro-hud-g-pc-hotbar.json):
     /// the navy capsule `hotbar-tray`, `hotbar-attack(-pressed)`, `hotbar-auto(-on)`, `hotbar-run`, `hotbar-divider`. Thin-ring fix 21/11
@@ -82,7 +82,7 @@ namespace ZenoniaProto
             RectTransform run = RoHud.Box(tray, "Run", RoHud.BottomLeft, x, Mid, RoHud.HotSmall, RoHud.HotSmall);
             RoHud.Art(run, "hotbar-run", true);
             PaperHudPress.Tap(run.gameObject, () => TouchControls.Press(GameKey.Dash));
-            Key(run, InputAdapter.KeyLabel(GameKey.Dash, 1), KeySpot.Top);
+            Key(run, InputAdapter.KeyLabel(GameKey.Dash), KeySpot.Top); // "K" (Shift no longer dashes, 04/12/2026)
         }
 
         /// <summary>Thin cream group divider (mockup 2x22 px), centred at `x` of the tray.</summary>

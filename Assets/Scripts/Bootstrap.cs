@@ -119,6 +119,8 @@ namespace ZenoniaProto
             var bloom = cam.GetComponent<BloomEffect>();
             if (bloom == null) bloom = cam.gameObject.AddComponent<BloomEffect>();
             root.AddComponent<FeelHotkeys>().Init(bloom);
+            MapTeleportTestList.Attach(root); // TEST builds, offline: M world map + list of every map, click = teleport
+            DayNightCycle.Attach(cam); // day / night screen grade, after bloom, before the HUD (shared UTC clock; `--time`, `--time-speed`, Ctrl+F7)
             GroundShadowRenderer.Attach(cam); // FakeSun soft shadows: unit blobs + baked prop shadows, max-opacity mask (`--shadows off` = old unit ellipses)
             View25DWorld.AttachIfRequested(root, cam); // 2.5D maps (View25D.Maps, + Hydra arena with --view25d); after bloom: the atmosphere pass runs last
             RenderScaleCamera.Attach(cam);            // world camera at RenderScale.Current (Settings > Resolution / Dynamic resolution), HUD stays native

@@ -127,6 +127,7 @@ namespace ZenoniaProto
             int n = 0;
                 for (int slotIndex = 0; slotIndex < Slots.Generated.Length && n < MaxRows; slotIndex++)
                 {
+                    if (!GearCatalog.SoldTo(slotIndex, classId)) continue; // two-handed Warrior: no shield row
                     Row row = rows[n++];
                     row.Tier = tier; row.SlotIndex = slotIndex; row.Entry = GearShops.Encode(tier, slotIndex); row.HatId = 0;
                     Item preview = GearCatalog.Preview(tier, slotIndex, classId);

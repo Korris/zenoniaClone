@@ -214,4 +214,14 @@ public class InputTests
         Assert.Equal(65530u, ServerInputState.Expand(65530, 65540u));
         Assert.Equal(131075u, ServerInputState.Expand(3, 131070u));
     }
+
+    [Fact]
+    public void MountedIsAHeldBitThatSurvivesTheWireAndIsNeverCarried()
+    {
+        ushort frame = (ushort)(InputBits.Left | InputBits.Mounted);
+        Assert.Equal(frame, (ushort)(frame & InputBits.AllMask));
+        Assert.Equal(-1, InputBits.SkillIndex(frame)); // the skill index bits (9-11) stay clear of it
+        Assert.Equal(0, InputBits.Merge(InputBits.Left, InputBits.Mounted) & InputBits.Mounted); // a cut frame's old "mounted" never rides on
+        Assert.NotEqual(0, InputBits.Merge(frame, InputBits.Attack) & InputBits.Mounted);
+    }
 }

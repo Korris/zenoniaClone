@@ -255,6 +255,7 @@ namespace ZenoniaProto
             DebugGemWindow(); // --gem-seed / --open-gems / --gem-press (DebugCapture.GemUi.cs)
             DebugDuel(); // --duel-seed / --duel-open / --duel-bot (DebugCapture.Duel.cs)
             DebugUiRedesign(); // --kit-sheet and the capture hooks of the rebuilt screens (DebugCapture.UiRedesign.cs)
+            DebugMountShop(hero, p); // --mount-gold / --mount-own / --open-mounts / --mount-shop-demo (DebugCapture.MountShop.cs)
         }
 
         /// <summary>--chat-demo: one line per channel, like the approved chat designs (screenshots of the chat layouts).</summary>
@@ -365,6 +366,7 @@ namespace ZenoniaProto
                 else if (botArg == "walk") InputAdapter.BotHeld = k => k == GameKey.Right;          // walk east
                 else if (botArg == "walk-down") InputAdapter.BotHeld = k => k == GameKey.Down;      // walk toward the camera (walk-down frames)
                 else if (botArg == "walk-left") InputAdapter.BotHeld = k => k == GameKey.Left;      // walk west (Willowbrook's west gate into Oakhaven)
+                else if (botArg == "walk-up") InputAdapter.BotHeld = k => k == GameKey.Up;          // walk north (footprint collision checks: stops at an object's base)
                 ApplyFace8Flags(hero); // --face8 DIR / --bot walk8 DIR: RO Soft 8-direction captures (DebugCapture.Face8.cs)
                 if (Attack8Requested()) { yield return RecordAttack8(); yield break; } // --record-attack8: 8-dir attack frames (DebugCapture.Attack8.cs)
                 if (zoom > 0f) Camera.main.orthographicSize = zoom;
@@ -386,6 +388,7 @@ namespace ZenoniaProto
             float start = Time.realtimeSinceStartup;
             if (skillTimes != null) StartCoroutine(CastSkills(start));
             if (skillUi != null) StartCoroutine(RunSkillUi(start));
+            if (RecordFramesRequested()) { yield return RecordFrames(); yield break; } // --record-frames: fixed-step frame dump (DebugCapture.MonsterSwing.cs)
             if (runSeconds > 0f) { while (Time.realtimeSinceStartup - start < runSeconds) yield return null; Application.Quit(); yield break; }
             if (shotTimes == null) yield break;
             for (int i = 0; i < shotTimes.Length; i++)

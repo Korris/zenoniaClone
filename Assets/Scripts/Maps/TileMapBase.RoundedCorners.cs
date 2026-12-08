@@ -16,6 +16,7 @@ namespace ZenoniaProto
 
         void BuildCornerCuts()
         {
+            EnsureCollisionEdits();
             var cuts = new byte[w * h];
             for (int ty = 0; ty < h; ty++)
                 for (int tx = 0; tx < w; tx++)
@@ -26,7 +27,7 @@ namespace ZenoniaProto
                         for (int dx = 0; dx < 2; dx++)
                         {
                             int sx = dx == 1 ? 1 : -1, sy = dy == 1 ? -1 : 1; // sy in top-down rows: north = row - 1
-                            if (!IsTerrainSolid(tx + sx, ty) && !IsTerrainSolid(tx, ty + sy) && !IsTerrainSolid(tx + sx, ty + sy)) m |= (byte)(1 << (dy * 2 + dx));
+                            if (!CornerBlocker(tx + sx, ty) && !CornerBlocker(tx, ty + sy) && !CornerBlocker(tx + sx, ty + sy)) m |= (byte)(1 << (dy * 2 + dx)); // a half tile counts as solid here (TileMapBase.HalfTiles.cs)
                         }
                     cuts[ty * w + tx] = m;
                 }
@@ -45,7 +46,11 @@ namespace ZenoniaProto
         public bool TerrainPointSolid(float x, float y)
         {
             int tx = (int)Math.Floor(x / Tile), tyUp = (int)Math.Floor(y / Tile), ty = h - 1 - tyUp;
-            if (!IsTerrainSolid(tx, ty)) return false;
+            if (!IsTerrainSolid(tx, ty))
+            {
+                int half = HalfTileAt(tx, ty);
+                return half != 0 && InHalf(half, x / Tile - tx, y / Tile - tyUp);
+            }
             int m = CornerCuts(tx, ty);
             if (m == 0) return true;
             float cx = (tx + 0.5f) * Tile, cy = (tyUp + 0.5f) * Tile;
@@ -79,7 +84,18 @@ namespace ZenoniaProto
                 for (int tx = tx0; tx <= tx1; tx++)
                 {
                     int ty = h - 1 - tyUp;
-                    if (!IsTerrainSolid(tx, ty)) continue;
+                    if (!IsTerrainSolid(tx, ty))
+                    {
+                        // half tile (TileMapBase.HalfTiles.cs): its straight edges block like a wall, its diagonal slides like a rounded corner
+                        int half = halves != null && tx >= 0 && ty >= 0 && tx < w && ty < h ? halves[ty * w + tx] : 0;
+                        bool hh; float hx, hy;
+                        if (half == 0 || !HalfContact(half, tx, tyUp, x, y, rw, rh, out hh, out hx, out hy)) continue;
+                        if (hh) { hard = true; return true; }
+                        hit = true;
+                        if (!wantNormal) return true;
+                        nx += hx; ny += hy;
+                        continue;
+                    }
                     int m = cornerCuts[ty * w + tx];
                     if (m == 0) { hard = true; return true; }
                     float cx = (tx + 0.5f) * Tile, cy = (tyUp + 0.5f) * Tile;

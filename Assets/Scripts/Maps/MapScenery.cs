@@ -23,6 +23,7 @@ namespace ZenoniaProto
         public static void Build(Transform parent, IGameMap map)
         {
             foreach (MapProp p in map.Props) BuildProp(parent, p);
+            PaintedMapOccluders.Build(parent, map); // painted one-picture maps: height of lamps / trees / buildings drawn over the hero (04/12/2026)
             if (ShowsPortals)
             {
                 // shader + particle + bloom light (user, 19/11/2026); `--portal-fx off` or missing shaders: edge exits fade into bright haze, inner ones keep the light column (13/11/2026)

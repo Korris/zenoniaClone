@@ -1,0 +1,101 @@
+{
+ "note": "Tools/build-mount-sheets.py; rows down, up, left, right; seat = rider crotch (cell px, y down) per frame; cut = rows below are drawn over the rider",
+ "sheet": "Sprites/mounts/moonblossom-stag/run",
+ "cell": 448,
+ "feet": 440,
+ "unitsPerPx": 0.09373,
+ "rows": [
+  {
+   "seatX": [
+    224,
+    224,
+    224,
+    224
+   ],
+   "seatY": [
+    208,
+    208,
+    212,
+    211
+   ],
+   "cut": 0,
+   "clipBelow": 12,
+   "bob": [
+    0,
+    0,
+    4,
+    3
+   ],
+   "idle": 0
+  },
+  {
+   "seatX": [
+    224,
+    224,
+    224,
+    224
+   ],
+   "seatY": [
+    261,
+    262,
+    260,
+    260
+   ],
+   "cut": -1,
+   "clipBelow": 12,
+   "bob": [
+    0,
+    1,
+    -1,
+    -1
+   ],
+   "idle": 0
+  },
+  {
+   "seatX": [
+    264,
+    264,
+    264,
+    264
+   ],
+   "seatY": [
+    289,
+    292,
+    289,
+    293
+   ],
+   "cut": 277,
+   "clipBelow": 12,
+   "bob": [
+    0,
+    3,
+    0,
+    4
+   ],
+   "idle": 2
+  },
+  {
+   "seatX": [
+    184,
+    184,
+    184,
+    184
+   ],
+   "seatY": [
+    289,
+    292,
+    289,
+    293
+   ],
+   "cut": 277,
+   "clipBelow": 12,
+   "bob": [
+    0,
+    3,
+    0,
+    4
+   ],
+   "idle": 2
+  }
+ ]
+}

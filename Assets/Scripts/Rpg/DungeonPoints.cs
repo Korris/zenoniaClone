@@ -12,7 +12,9 @@ namespace ZenoniaProto.Rpg
         public readonly int Floor;
         /// <summary>Rare chest: double gold and item chances, 24 h instead of 6 h (ChatGPT V5).</summary>
         public readonly bool Rare;
-        public ChestDef(string id, string mapId, int tx, int ty, int floor, bool rare) { Id = id; MapId = mapId; Tx = tx; Ty = ty; Floor = floor; Rare = rare; }
+        /// <summary>Prop art prefix: "&lt;Art&gt;Chest" / "&lt;Art&gt;ChestOpen" (+ "Rare") in Resources/Sprites/village/props ("rb" = Rootburrow's chest, "hj" = Hall of Judgement's coffer).</summary>
+        public readonly string Art;
+        public ChestDef(string id, string mapId, int tx, int ty, int floor, bool rare, string art = "rb") { Id = id; MapId = mapId; Tx = tx; Ty = ty; Floor = floor; Rare = rare; Art = art; }
         /// <summary>Per-character wait before this chest refills, real time.</summary>
         public long CooldownMs { get { return Rare ? DungeonPoints.RareChestCooldownMs : DungeonPoints.ChestCooldownMs; } }
     }
@@ -58,6 +60,12 @@ namespace ZenoniaProto.Rpg
             new ChestDef("rb1-a", "rootburrow", 57, 43, 1, false), new ChestDef("rb1-b", "rootburrow", 38, 2, 1, false), new ChestDef("rb1-c", "rootburrow", 15, 5, 1, true),
             new ChestDef("rb2-a", "rootburrow2", 55, 42, 2, false), new ChestDef("rb2-b", "rootburrow2", 33, 6, 2, false), new ChestDef("rb2-c", "rootburrow2", 23, 5, 2, true),
             new ChestDef("rb3-a", "rootburrow3", 54, 40, 3, false), new ChestDef("rb3-b", "rootburrow3", 45, 6, 3, false), new ChestDef("rb3-c", "rootburrow3", 24, 40, 3, true),
+            // Hall of Judgement (05/12/2026, user "ok" to a reward in the dead-end south-east courtyard, ChatGPT review): the Judgement Coffer on the rubble tile north of the
+            // courtyard path, opened from (67, 38); tier 4 of ChestLoot (Lv50), 6 h like a plain chest. Art: ChatGPT (hjChest / hjChestOpen).
+            new ChestDef("hj-coffer", "hallOfJudgement", 67, 37, 4, false, "hj"),
+            // Celestial Archery Grounds (05/12/2026, user: "yes" to ChatGPT's reward chest in the boss court's north-east corner): the Starfall Quiver Chest on the floor tile against the
+            // corner balustrade (made solid in Tools/celestial_archery_grounds_rows.py), opened from (67, 15) / (66, 14); tier 5 of ChestLoot (Lv57), 6 h. Art: ChatGPT (caChest / caChestOpen).
+            new ChestDef("ca-quiver", "celestialArcheryGrounds", 67, 14, 5, false, "ca"),
         };
 
         public static readonly WaypointDef[] Waypoints =

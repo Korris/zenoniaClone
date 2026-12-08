@@ -1,0 +1,6 @@
+[
+  { "sku": "mount.leon", "mountId": "leon", "price": 990 },
+  { "sku": "mount.frostfang", "mountId": "frostfang", "price": 990 },
+  { "sku": "mount.drake", "mountId": "drake", "price": 990 },
+  { "sku": "mount.kirin", "mountId": "kirin", "price": 990 }
+]

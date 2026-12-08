@@ -123,7 +123,7 @@ namespace ZenoniaProto
             GemUiArt.Img(window, "Frame", 0f, 0f, WinW, WinH, GemUiArt.Frame("window-frame"), true);
             U.Txt(window, "Title", 40f, 14f, 320f, 44f, "Monster Card", 30, U.Ink);
             GemUiArt.Img(window, "GoldPill", WinW - 330f, 14f, 240f, 44f, GemUiArt.Frame("gold-pill"));
-            GemUiArt.Img(window, "GoldIcon", WinW - 322f, 18f, 36f, 36f, GemUiArt.Icon("icon-gold"));
+            LootSprites.CoinOn(GemUiArt.Img(window, "GoldIcon", WinW - 322f, 18f, 36f, 36f, null)); // the game gold coin
             goldText = U.Txt(window, "Gold", WinW - 280f, 14f, 180f, 44f, "", 22, U.Ink, TextAnchor.MiddleRight);
             UiWinKit.MakeButton(GemUiArt.Img(window, "Close", WinW - 74f, 12f, 48f, 50f, GemUiArt.Frame("btn-close"), true), RequestClose);
             string[] names = { "My Cards", "Monster Album", "Convert to Soul Gem", "Gem Socketing", "Gem Removal", "Card Duel" };

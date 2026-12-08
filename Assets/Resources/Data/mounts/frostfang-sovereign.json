@@ -1,0 +1,101 @@
+{
+ "note": "Tools/build-mount-sheets.py; rows down, up, left, right; seat = rider crotch (cell px, y down) per frame; cut = rows below are drawn over the rider",
+ "sheet": "Sprites/mounts/frostfang-sovereign/run",
+ "cell": 448,
+ "feet": 440,
+ "unitsPerPx": 0.08422,
+ "rows": [
+  {
+   "seatX": [
+    224,
+    224,
+    224,
+    224
+   ],
+   "seatY": [
+    194,
+    198,
+    197,
+    203
+   ],
+   "cut": 0,
+   "clipBelow": 12,
+   "bob": [
+    0,
+    4,
+    3,
+    9
+   ],
+   "idle": 0
+  },
+  {
+   "seatX": [
+    224,
+    224,
+    224,
+    224
+   ],
+   "seatY": [
+    234,
+    233,
+    234,
+    236
+   ],
+   "cut": -1,
+   "clipBelow": 12,
+   "bob": [
+    0,
+    -1,
+    0,
+    2
+   ],
+   "idle": 0
+  },
+  {
+   "seatX": [
+    246,
+    246,
+    246,
+    246
+   ],
+   "seatY": [
+    291,
+    296,
+    294,
+    296
+   ],
+   "cut": 279,
+   "clipBelow": 12,
+   "bob": [
+    0,
+    5,
+    3,
+    5
+   ],
+   "idle": 0
+  },
+  {
+   "seatX": [
+    202,
+    202,
+    202,
+    202
+   ],
+   "seatY": [
+    291,
+    296,
+    294,
+    296
+   ],
+   "cut": 279,
+   "clipBelow": 12,
+   "bob": [
+    0,
+    5,
+    3,
+    5
+   ],
+   "idle": 0
+  }
+ ]
+}

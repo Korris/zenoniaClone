@@ -35,7 +35,7 @@ namespace ZenoniaProto
         public const float DungeonRespawnMs = 25000f, DungeonBossRespawnMs = 5f * 60f * 1000f;
 
         /// <summary>How long after its death the map's boss returns online.</summary>
-        public static float BossRespawnMs(string mapId) { return mapId == FrostfangDenId || mapId == ThornheartChamberId || mapId == Rootburrow3Id || mapId == TauAncientRootShrineId ? DungeonBossRespawnMs : BossRespawnTimer.DefaultRespawnMs; }
+        public static float BossRespawnMs(string mapId) { return mapId == FrostfangDenId || mapId == ThornheartChamberId || mapId == Rootburrow3Id || mapId == TauAncientRootShrineId || mapId == HallOfJudgementId || mapId == CelestialArcheryGroundsId || mapId == LunarReefTempleId ? DungeonBossRespawnMs : BossRespawnTimer.DefaultRespawnMs; }
 
         /// <summary>A few guards on the way to the boss: Lv16 goblins in the north cave, Lv18 wolves in the south cave (World Map 2.0 step 1, 13/11/2026 moved both from Lv2 to fill the Lv16-20
         /// band; Glacier Warden stays Lv20). The arena itself only holds the boss.</summary>
@@ -261,12 +261,224 @@ namespace ZenoniaProto
         /// <summary>The Elder Root Guardian's home: north half of the sanctuary ellipse (Tools/build-tau-ancient-root-shrine-rows.py BOSS); heroes come in from the south.</summary>
         static readonly Vector2Int TauElderRootGuardianTile = new Vector2Int(75, 10);
 
+        public const string ClockworkOutskirtsId = "clockworkOutskirts";
+
+        /// <summary>
+        /// Libra Clockwork Outskirts (72x48, Lv 43-50, 05/12/2026; camps after ChatGPT's design docs/reference/world-design/clockwork-outskirts/): 54 monsters in 10 rects, the level climbing with
+        /// the walk from the Aurelith gate in the middle of the south wall: Gear Rats Lv44 in Copperfield Yard (the south-west meadow, three rects), Rogue Automatons Lv46 along the Broken
+        /// Aqueduct (east meadow below the canal, the strip in front of the second bridge) and on the open middle tier west of the road terrace, Clockwork Soldiers Lv48 on the Gearworks tiers (middle
+        /// tier and plateau, NW) and round the Grand Clock Basin (eastern tier, the lawn under the plaza stairs). The Clockwork Juggernaut (field boss, BossFor) stands alone on the clock face.
+        /// Every rect is all open ground (Tools/clockwork_outskirts_rows.py rows), twice as many tiles as monsters or more, 16+ tiles from the gate (ClockworkOutskirtsCampsTests).
+        /// </summary>
+        public static readonly FrostHollowMap.Zone[] ClockworkOutskirts =
+        {
+            new FrostHollowMap.Zone("libGearRat", 6, 14, 32, 9, 5, 9000f),             // Copperfield Yard, west of the gate road
+            new FrostHollowMap.Zone("libGearRat", 6, 10, 28, 10, 4, 9000f),            // Copperfield Yard, north part
+            new FrostHollowMap.Zone("libGearRat", 5, 2, 25, 11, 3, 9000f),             // Copperfield Yard, west ledge
+            new FrostHollowMap.Zone("libRogueAutomaton", 6, 47, 34, 9, 5, 10000f),     // Broken Aqueduct, east meadow
+            new FrostHollowMap.Zone("libRogueAutomaton", 5, 44, 30, 9, 2, 10000f),     // Broken Aqueduct, before the second bridge
+            new FrostHollowMap.Zone("libRogueAutomaton", 5, 13, 18, 9, 3, 10000f),     // open middle tier south of the Gearworks soldiers (ChatGPT review: off the road terrace and its stairs)
+            new FrostHollowMap.Zone("libClockworkSoldier", 6, 5, 13, 13, 3, 12000f),   // Gearworks Passage, middle tier
+            new FrostHollowMap.Zone("libClockworkSoldier", 5, 17, 7, 10, 2, 12000f),   // Gearworks Passage, plateau road (east of the Hall of Judgement arch: 5+ tiles from its portal / arrival)
+            new FrostHollowMap.Zone("libClockworkSoldier", 4, 41, 11, 5, 2, 12000f),   // Grand Clock Basin, eastern tier (clear of the plaza stair x 46-48)
+            new FrostHollowMap.Zone("libClockworkSoldier", 6, 50, 14, 13, 2, 12000f),  // Grand Clock Basin, lawn under the plaza stairs (clear of the stair down to the first bridge)
+        };
+
+        /// <summary>The Clockwork Juggernaut's post: on the clock face of the Grand Clock plaza (NE), two tiles south of the raised hand axis (ChatGPT review: the axis would overlap the boss).</summary>
+        static readonly Vector2Int ClockworkJuggernautTile = new Vector2Int(59, 8);
+
+        public const string HallOfJudgementId = "hallOfJudgement";
+
+        /// <summary>
+        /// Libra Hall of Judgement (72x48 dungeon behind Clockwork Outskirts' NW arch, 05/12/2026; camps after ChatGPT's design docs/reference/world-design/hall-of-judgement/): 16 guards in
+        /// 7 rects, the level climbing with the walk from the arch gate: Oathbreaker Knights Lv47 in the Fallen Vestibule (east half) and the west end of the Chamber of Balance, Veilbound
+        /// Justicars Lv48 in the Chamber's east half and at the west end of the Tribunal Court, Gravestone Executioners Lv49 on the Tribunal Court (east) and in the south-east courtyard
+        /// below its arcade. The Shattered Passage has no camp (ChatGPT: big monsters would block the 5-tile route). The Aegis Arbiter (BossFor) stands alone in the Hall of Final Verdict.
+        /// Every rect is all open ground (Tools/hall_of_judgement_rows.py rows), twice as many tiles as monsters or more, 5+ tiles from the gate / arrival (HallOfJudgementMapTests).
+        /// </summary>
+        public static readonly FrostHollowMap.Zone[] HallOfJudgement =
+        {
+            new FrostHollowMap.Zone("libOathbreakerKnight", 3, 19, 32, 4, 2, 20000f),        // Fallen Vestibule, east end (8 tiles from the arrival: not on top of a hero coming in)
+            new FrostHollowMap.Zone("libOathbreakerKnight", 3, 9, 16, 6, 3, 20000f),         // Chamber of Balance, west end (top of the vestibule stair)
+            new FrostHollowMap.Zone("libVeilboundJusticar", 3, 18, 16, 7, 3, 20000f),        // Chamber of Balance, east half (in front of the two Libra statues)
+            new FrostHollowMap.Zone("libVeilboundJusticar", 3, 45, 23, 6, 3, 20000f),        // Tribunal Court, west end (top of the passage stair)
+            new FrostHollowMap.Zone("libGravestoneExecutioner", 2, 61, 23, 6, 3, 25000f),    // Tribunal Court, east of the boss stair (2+ tiles off its foot, ChatGPT review)
+            new FrostHollowMap.Zone("libGravestoneExecutioner", 2, 57, 37, 5, 2, 25000f),    // south-east courtyard below the arcade (down the walkway on the arches)
+        };
+
+        /// <summary>The Aegis Arbiter's post: the middle of the Hall of Final Verdict, a few tiles south of the giant Libra statue (its rectangle of open floor, rows 9-14).</summary>
+        static readonly Vector2Int AegisArbiterTile = new Vector2Int(55, 11);
+
+        public const string GalecrestFrontierId = "galecrestFrontier";
+
+        /// <summary>
+        /// Sagittarius Galecrest Frontier (72x48, Lv 51-56, 05/12/2026; camps after ChatGPT's design docs/reference/world-design/galecrest-frontier/, fitted to the painted rows): 40 monsters in
+        /// 9 rects, the level climbing with the walk from the west gate (Clockwork's trade road): Galefang Ravagers Lv51 on the Windward Meadow (SW low tier, both sides of the trade road and
+        /// the south meadow), Windveil Huntresses Lv53 on Broken Spear Canyon (the middle tier west of the chasm, the north plateau up the NW stair, the lawn east of the north rope bridge),
+        /// Skyhorn Colossi Lv55 on Stormwatch Ridge (under the plaza stair, the east ridge, the south-east meadow past the banner bridge). The Tempest Chieftain (field boss, BossFor) stands
+        /// alone on the Crown of the Gale. Every rect is all open ground (Tools/galecrest_frontier_rows.py rows), twice as many tiles as monsters or more, 5+ tiles from the gate / arrival
+        /// and 7+ from the boss post (GalecrestFrontierMapTests).
+        /// </summary>
+        public static readonly FrostHollowMap.Zone[] GalecrestFrontier =
+        {
+            new FrostHollowMap.Zone("sagGalefangRavager", 5, 15, 28, 6, 6, 12000f),     // Windward Meadow, north of the trade road (east of the gate posts)
+            new FrostHollowMap.Zone("sagGalefangRavager", 5, 14, 39, 10, 6, 12000f),    // Windward Meadow, south meadow
+            new FrostHollowMap.Zone("sagGalefangRavager", 4, 27, 35, 13, 4, 12000f),    // Windward Meadow, east end below the centre stair
+            new FrostHollowMap.Zone("sagWindveilHuntress", 5, 19, 17, 8, 6, 13000f),    // Broken Spear Canyon, middle tier (top of the west stair)
+            new FrostHollowMap.Zone("sagWindveilHuntress", 5, 12, 6, 12, 5, 13000f),    // Broken Spear Canyon, north plateau (up the NW stair)
+            new FrostHollowMap.Zone("sagWindveilHuntress", 4, 43, 17, 11, 3, 13000f),   // the lawn east of the north rope bridge
+            new FrostHollowMap.Zone("sagSkyhornColossus", 4, 54, 15, 9, 4, 15000f),     // Stormwatch Ridge, lawn under the Crown of the Gale stair
+            new FrostHollowMap.Zone("sagSkyhornColossus", 4, 62, 29, 6, 6, 15000f),     // Stormwatch Ridge, east meadow
+            new FrostHollowMap.Zone("sagSkyhornColossus", 4, 42, 41, 12, 3, 15000f),    // the south-east meadow past the banner bridge
+        };
+
+        /// <summary>The Tempest Chieftain's post: the middle of the Crown of the Gale's compass ring (NE), two tiles above its south stair.</summary>
+        static readonly Vector2Int TempestChieftainTile = new Vector2Int(59, 7);
+
+        public const string CelestialArcheryGroundsId = "celestialArcheryGrounds";
+
+        /// <summary>
+        /// Sagittarius Celestial Archery Grounds (72x48 dungeon behind Galecrest's east gate, Lv 54-56 + boss Lv 57, 05/12/2026; camps after ChatGPT's design
+        /// docs/reference/world-design/celestial-archery-grounds/, fitted to the painted rows): the level climbs with the walk east along the flat circuit: Ivory Halberd Sentinels Lv54
+        /// on the reception court and the west end of the arrow corridor, Astral Quillkeepers Lv55 in the north and south shooting ranges, Zephyr Bastions Lv56 on the wind trial court.
+        /// Asterion (BossFor) stands alone in the boss court. Every rect is all open ground (Tools/celestial_archery_grounds_rows.py rows), twice as many tiles as monsters or more,
+        /// 5+ tiles from the gate / arrival and 7+ from the boss post (CelestialArcheryGroundsMapTests).
+        /// </summary>
+        public static readonly FrostHollowMap.Zone[] CelestialArcheryGrounds =
+        {
+            new FrostHollowMap.Zone("sagIvoryHalberdSentinel", 4, 16, 22, 6, 4, 20000f),   // arrow corridor, west end (east of the reception court, 6 tiles from the arrival)
+            new FrostHollowMap.Zone("sagIvoryHalberdSentinel", 4, 26, 22, 12, 4, 20000f),  // arrow corridor, middle (between the two ranges)
+            new FrostHollowMap.Zone("sagIvoryHalberdSentinel", 3, 22, 10, 3, 4, 20000f),   // north loop, where it turns into the north range
+            new FrostHollowMap.Zone("sagAstralQuillkeeper", 5, 26, 9, 13, 6, 20000f),      // north shooting range lanes
+            new FrostHollowMap.Zone("sagAstralQuillkeeper", 5, 26, 33, 13, 5, 20000f),     // south shooting range lanes
+            new FrostHollowMap.Zone("sagZephyrBastion", 3, 46, 16, 7, 6, 25000f),          // wind trial court, north half
+            new FrostHollowMap.Zone("sagZephyrBastion", 3, 46, 27, 7, 5, 25000f),          // wind trial court, south half
+        };
+
+        /// <summary>Asterion's post: the middle of the rectangular boss court on the east edge.</summary>
+        static readonly Vector2Int AsterionTile = new Vector2Int(62, 23);
+
+        public const string LunarReefTempleId = "lunarReefTemple";
+        public const string NacreveilPalaceId = "nacreveilPalace"; // Cancer mermaid palace village on the sea floor (05/12/2026): a safe town, no monsters, no boss
+
+        /// <summary>
+        /// Cancer Lunar Reef Temple (72x48 sea-floor dungeon, Lv 24-26 + boss Lv 27, 05/12/2026; camps after ChatGPT's design docs/reference/world-design/lunar-reef-temple/,
+        /// fitted to the painted rows): the level climbs with the walk: Pearl Guardians Lv24 on the Pearl Reef shelf north of the shell gate, Moon Eels Lv25 in the Tidal Chamber ruins
+        /// (north-west), Coralback Lobsters Lv26 on the Moonlit Trench shelf (south-middle). Mooncarapace (BossFor) alone in the Lunar Sanctum court. Every rect is open ground, twice as
+        /// many tiles as monsters or more, 5+ tiles from the arrival and 7+ from the boss post (LunarReefTempleMapTests).
+        /// </summary>
+        public static readonly FrostHollowMap.Zone[] LunarReefTemple =
+        {
+            new FrostHollowMap.Zone("canPearlGuardian", 4, 6, 22, 6, 4, 25000f),     // Pearl Reef, west half (by the giant clam)
+            new FrostHollowMap.Zone("canPearlGuardian", 3, 14, 23, 4, 4, 25000f),    // Pearl Reef, east half
+            new FrostHollowMap.Zone("canMoonEel", 4, 14, 7, 6, 5, 25000f),           // Tidal Chamber, west ruins
+            new FrostHollowMap.Zone("canMoonEel", 3, 20, 8, 6, 4, 25000f),           // Tidal Chamber, east ruins
+            new FrostHollowMap.Zone("canCoralbackLobster", 3, 29, 26, 7, 7, 30000f), // Moonlit Trench, west
+            new FrostHollowMap.Zone("canCoralbackLobster", 3, 38, 29, 6, 6, 30000f), // Moonlit Trench, east
+        };
+
+        /// <summary>Mooncarapace's post: the middle of the Lunar Sanctum boss court on the east ledge.</summary>
+        static readonly Vector2Int MooncarapaceTile = new Vector2Int(59, 22);
+
+        public const string SolaraOasisId = "solaraOasis"; // Leo trade city (07/12/2026): a safe town, no monsters, no boss
+        public const string AetherhavenId = "aetherhaven"; // Aquarius cloud city with the airship dock (07/12/2026): a safe town, no monsters, no boss
+        public const string NamelessSanctuaryId = "namelessSanctuary"; // XIII Ophiuchus endgame town (06/12/2026): a safe town, no monsters, no boss
+        public const string RuinsOfTheFirstWorldId = "ruinsOfTheFirstWorld";
+        public const string NullstarWastesId = "nullstarWastes";
+        public const string GildedDunesId = "gildedDunes"; // Leo hunting map (07/12/2026, Lv72-78 + field boss Azrakhan)
+
+        /// <summary>
+        /// Leo Gilded Dunes (72x48, Lv72-78 + field boss, 07/12/2026; zones after ChatGPT's design docs/reference/world-design/leo-solara-desert/leo-region-design-chatgpt.txt section 3,
+        /// fitted to the rows of Tools/gilded_dunes_rows.py): levels rise away from the north sun gate. Sunspine Ravagers (id leoSunfangRavager; fast pouncing desert basilisks, Lv72) in Sunfang Basin (W, the rib-cage
+        /// basin), Dune Reavers (twin blades, Lv74) in Obelisk Fields (middle, three clearings between the obelisks / ruins), Obsidian Praetorians (slow tanks, Lv76) in Lion King's
+        /// Necropolis (S, round the fallen lion and the mausoleum). Azrakhan (field boss, BossFor) alone on the Royal Hunt ground (NE); every camp 8+ tiles from its post.
+        /// No camp on the gate road (a hero can always walk round them). Respawn like Nullstar.
+        /// </summary>
+        public static readonly FrostHollowMap.Zone[] GildedDunes =
+        {
+            new FrostHollowMap.Zone("leoSunfangRavager", 7, 9, 14, 5, 18, 13000f),     // Sunfang Basin (W)
+            new FrostHollowMap.Zone("leoSunfangRavager", 2, 4, 21, 4, 3, 13000f),      // Sunfang Basin, west rim by the rib cage
+            new FrostHollowMap.Zone("leoDuneReaver", 4, 25, 16, 4, 8, 14000f),         // Obelisk Fields, under the great obelisk
+            new FrostHollowMap.Zone("leoDuneReaver", 4, 25, 21, 6, 3, 14000f),         // Obelisk Fields, south-west of the sun wheel (x 32-44 from row 23 = great pyramid, Egypt patch 07/12)
+            new FrostHollowMap.Zone("leoDuneReaver", 3, 41, 21, 7, 2, 14000f),         // Obelisk Fields, east clearing (row 20 = foot of the stele, rule 11; x 36-40 = great pyramid apex, Egypt patch 07/12)
+            new FrostHollowMap.Zone("leoObsidianPraetorian", 6, 24, 36, 16, 4, 16000f), // Pyramid Necropolis (Egypt patch 07/12/2026): the open court below the great pyramid's temple stair, between the pillar ruins (rows 38-39 = pillar feet)
+            new FrostHollowMap.Zone("leoObsidianPraetorian", 3, 26, 41, 14, 2, 16000f), // Pyramid Necropolis, the sand south of the court (the east obelisk + pillars now stand at x 44-48)
+        };
+
+        /// <summary>Azrakhan's post: the open middle of the Royal Hunt ground, north-east (GildedDunesMap.BossTx / BossTy).</summary>
+        static readonly Vector2Int AzrakhanTile = new Vector2Int(53, 8);
+
+        public const string EmbermawCalderaId = "embermawCaldera"; // Aries hunting map (07/12/2026, Lv68-71 + field boss Magmahide Ravager)
+
+        /// <summary>
+        /// Aries Embermaw Caldera (72x48, Lv68-71 + field boss, 07/12/2026; camps after ChatGPT's design docs/reference/world-design/aries-embermaw-caldera/embermaw-design-chatgpt.txt,
+        /// fitted to the hand rows of Tools/embermaw_caldera_rows.py): levels rise away from the east Solara arch. Cindercoil Pangolins (rolling, Lv68) on the sand road and the
+        /// south-east road nearest the arch, Scorchmaw Salamanders (fast claws, Lv69) on the central plaza's south side and the south loop road, Pyrewing Moths (ranged, Lv70)
+        /// on the plaza's north side and the west gate court, Crucible Brutes (slow heavy slams, Lv71) on the north-west road (the court in front of the sealed Infernal Forge gate stays clear). Rects as ChatGPT's map review 07/12 suggested. Magmahide Ravager
+        /// (field boss, BossFor) alone in the Magmaheart Arena up its stair (NE); every camp 8+ tiles from its post; no camp on a bridge. Respawn like Gilded Dunes.
+        /// </summary>
+        public static readonly FrostHollowMap.Zone[] EmbermawCaldera =
+        {
+            new FrostHollowMap.Zone("ariCindercoilPangolin", 4, 50, 38, 7, 3, 13000f),   // south-east road below the ruined pillars
+            new FrostHollowMap.Zone("ariCindercoilPangolin", 3, 60, 35, 4, 2, 13000f),   // sand road south of the arch
+            new FrostHollowMap.Zone("ariScorchmawSalamander", 4, 35, 26, 5, 4, 14000f),  // central plaza, south of the crystal rock
+            new FrostHollowMap.Zone("ariScorchmawSalamander", 4, 31, 41, 10, 2, 14000f), // south loop road
+            new FrostHollowMap.Zone("ariPyrewingMoth", 3, 33, 17, 4, 3, 14000f),         // central plaza, north side
+            new FrostHollowMap.Zone("ariPyrewingMoth", 3, 10, 21, 4, 3, 14000f),         // west gate court, before the left bridge
+            new FrostHollowMap.Zone("ariCrucibleBrute", 2, 15, 9, 4, 3, 16000f),         // north-west road below the forge court (the court in front of the sealed gate stays clear: ChatGPT review 07/12)
+            new FrostHollowMap.Zone("ariCrucibleBrute", 2, 12, 14, 4, 3, 16000f),        // north-west road below the ruined arch
+        };
+
+        /// <summary>Magmahide Ravager's post: the middle of the Magmaheart Arena, north-east (EmbermawCalderaMap.BossTx / BossTy).</summary>
+        static readonly Vector2Int MagmahideRavagerTile = new Vector2Int(54, 10);
+
+        /// <summary>
+        /// XIII Ruins of the First World (72x48 field A, Lv90, 06/12/2026; camps after ChatGPT's design docs/reference/world-design/xiii-forgotten-realm/xiii-region-design-chatgpt.txt,
+        /// fitted to the drawn rows of Tools/ruins_of_the_first_world_rows.py): every species is Lv90, set apart by role, met in the walk order of the loop road from the west entrance:
+        /// Forgotten Soldiers (melee) in the Petrified Grove clearing (NW), Memory Devourers (ranged) in the Shattered Archive clearing (NE), Eternal Watchers (tanks) in the
+        /// Eternal Observatory clearing between the meteorite slabs (SE). No camp on the loop road or the Memory Bridge (a hero can always walk round them). Respawn like Galecrest.
+        /// </summary>
+        public static readonly FrostHollowMap.Zone[] RuinsOfTheFirstWorld =
+        {
+            new FrostHollowMap.Zone("ophForgottenSoldier", 6, 15, 7, 6, 7, 13000f),     // Petrified Grove clearing (NW)
+            new FrostHollowMap.Zone("ophMemoryDevourer", 6, 53, 9, 7, 4, 14000f),       // Shattered Archive clearing (NE)
+            new FrostHollowMap.Zone("ophEternalWatcher", 4, 51, 32, 11, 6, 16000f),     // Eternal Observatory clearing (SE)
+        };
+
+        /// <summary>
+        /// XIII Nullstar Wastes (72x48 field B, Lv90 + field boss, 06/12/2026; camps after ChatGPT's design, fitted to Tools/nullstar_wastes_rows.py): Nameless Beasts (fast melee) on the
+        /// Shattered Plains (NW), Chronicle Guardians (ranged) on the Broken Chronicle (NE), Null Colossi (tanks) on the Last Fragments (S). Fewer, bigger monsters than field A (ChatGPT:
+        /// endgame is not more crowding). Worldbreaker Abomination (field boss, BossFor) alone on Worldbreaker's Rest south of the crater; every camp 8+ tiles from its post.
+        /// </summary>
+        public static readonly FrostHollowMap.Zone[] NullstarWastes =
+        {
+            new FrostHollowMap.Zone("ophNamelessBeast", 7, 7, 8, 13, 5, 13000f),       // Shattered Plains (NW)
+            new FrostHollowMap.Zone("ophChronicleGuardian", 6, 51, 14, 13, 3, 14000f),  // Broken Chronicle (NE)
+            new FrostHollowMap.Zone("ophNullColossus", 3, 30, 35, 11, 7, 18000f),      // Last Fragments (S)
+        };
+
+        /// <summary>Worldbreaker Abomination's post: the middle of Worldbreaker's Rest, south of the dead-star crater (NullstarWastesMap.BossTx / BossTy).</summary>
+        static readonly Vector2Int WorldbreakerTile = new Vector2Int(36, 27);
+
         public static FrostHollowMap.Zone[] ZonesFor(string mapId)
         {
             switch (mapId)
             {
                 case TauWillowbrookVillageId: return NoZones;
                 case AurelithCapitalId: return NoZones;
+                case NacreveilPalaceId: return NoZones;
+                case NamelessSanctuaryId: return NoZones;
+                case SolaraOasisId: return NoZones;
+                case AetherhavenId: return NoZones;
+                case RuinsOfTheFirstWorldId: return RuinsOfTheFirstWorld;
+                case NullstarWastesId: return NullstarWastes;
+                case GildedDunesId: return GildedDunes;
+                case EmbermawCalderaId: return EmbermawCaldera;
+                case ClockworkOutskirtsId: return ClockworkOutskirts;
+                case HallOfJudgementId: return HallOfJudgement;
+                case GalecrestFrontierId: return GalecrestFrontier;
+                case CelestialArcheryGroundsId: return CelestialArcheryGrounds;
+                case LunarReefTempleId: return LunarReefTemple;
                 case TauCloverMeadowsId: return TauCloverMeadows;
                 case TauAncientRootShrineId: return TauAncientRootShrine;
                 case AmberDunesId: return AmberDunes;
@@ -294,6 +506,19 @@ namespace ZenoniaProto
             {
                 case AmberDunesId: case EmberfenMarshId: case WillowbrookMeadowsId: case TauWillowbrookVillageId: return null;
                 case AurelithCapitalId: return null; // the capital: a safe town
+                case NacreveilPalaceId: return null; // Cancer sea-floor village: a safe town
+                case NamelessSanctuaryId: return null; // XIII endgame town: a safe town
+                case SolaraOasisId: return null; // Leo trade city: a safe town
+                case AetherhavenId: return null; // Aquarius cloud city: a safe town
+                case RuinsOfTheFirstWorldId: return null; // XIII field A: no field boss (the region's field boss is on Nullstar Wastes)
+                case NullstarWastesId: return MonsterDef.OphWorldbreaker; // XIII field boss (30 min respawn: BossRespawnMs default)
+                case GildedDunesId: return MonsterDef.LeoAzrakhan; // Leo field boss (30 min respawn: BossRespawnMs default)
+                case EmbermawCalderaId: return MonsterDef.AriMagmahideRavager; // Aries field boss (30 min respawn: BossRespawnMs default)
+                case HallOfJudgementId: return MonsterDef.LibAegisArbiter; // Libra dungeon boss, back after DungeonBossRespawnMs
+                case ClockworkOutskirtsId: return MonsterDef.LibClockworkJuggernaut; // Libra field boss (30 min respawn: BossRespawnMs default)
+                case CelestialArcheryGroundsId: return MonsterDef.SagAsterion; // Sagittarius dungeon boss, back after DungeonBossRespawnMs
+                case LunarReefTempleId: return MonsterDef.CanMooncarapace; // Cancer dungeon boss, back after DungeonBossRespawnMs
+                case GalecrestFrontierId: return MonsterDef.SagTempestChieftain; // Sagittarius field boss (30 min respawn: BossRespawnMs default)
                 case TauAncientRootShrineId: return MonsterDef.TauElderRootGuardian; // story boss, back after DungeonBossRespawnMs
                 case TauCloverMeadowsId: return MonsterDef.TauBramblebackMatriarch; // TAU-FB01, the field boss (30 min respawn: BossRespawnMs default)
                 case FrostfangDenId: return MonsterDef.GlacierWarden;
@@ -315,6 +540,14 @@ namespace ZenoniaProto
             {
                 case FrostfangDenId: return FrostfangDenBossTile;
                 case TauCloverMeadowsId: return TauBramblebackNestTile;
+                case ClockworkOutskirtsId: return ClockworkJuggernautTile;
+                case HallOfJudgementId: return AegisArbiterTile;
+                case GalecrestFrontierId: return TempestChieftainTile;
+                case CelestialArcheryGroundsId: return AsterionTile;
+                case LunarReefTempleId: return MooncarapaceTile;
+                case NullstarWastesId: return WorldbreakerTile;
+                case GildedDunesId: return AzrakhanTile;
+                case EmbermawCalderaId: return MagmahideRavagerTile;
                 case TauAncientRootShrineId: return TauElderRootGuardianTile;
                 case SunkenReliquaryId: return SunkenReliquaryBossTile;
                 case BramblewoodForestId: return BramblewoodForestBossTile;
@@ -327,7 +560,7 @@ namespace ZenoniaProto
         }
 
         /// <summary>True for a map with a boss of its own, whose kill is saved in SaveData.defeatedBossMaps; the king's kill stays in SaveData.bossDefeated.</summary>
-        public static bool HasOwnBoss(string mapId) { return mapId == FrostfangDenId || mapId == SunkenReliquaryId || mapId == BramblewoodForestId || mapId == ThornheartChamberId || mapId == SunbreakFoothillsId || mapId == ScorpionGorgeId || mapId == TauCloverMeadowsId || mapId == TauAncientRootShrineId; }
+        public static bool HasOwnBoss(string mapId) { return mapId == FrostfangDenId || mapId == SunkenReliquaryId || mapId == BramblewoodForestId || mapId == ThornheartChamberId || mapId == SunbreakFoothillsId || mapId == ScorpionGorgeId || mapId == TauCloverMeadowsId || mapId == TauAncientRootShrineId || mapId == ClockworkOutskirtsId || mapId == HallOfJudgementId || mapId == GalecrestFrontierId || mapId == CelestialArcheryGroundsId || mapId == LunarReefTempleId || mapId == NullstarWastesId || mapId == GildedDunesId || mapId == EmbermawCalderaId; }
 
         /// <summary>
         /// True when a spot of a table-driven map is too close to where heroes arrive (its portals, its start tile). Monsters are placed before the

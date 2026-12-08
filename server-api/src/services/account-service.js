@@ -1,6 +1,9 @@
 import { ApiError, conflict } from '../errors.js';
 import { accountStateSchema, findAccountTamper, migrateAccountState, newAccountState } from '../rpg/account-validation.js';
 
+/** The Star Gem wallet of an account document ({paid, free}); it lives outside `state` (see wallet-service.js). Absent = 0. */
+export const walletOf = (doc) => ({ paid: 0, free: 0, ...(doc?.wallet ?? {}) });
+
 const RECENT_OPS = 30; // idempotency window per account, same policy as character-service
 
 /**
@@ -36,7 +39,7 @@ export function createAccountService({ db, now, characters }) {
   }
 
   return {
-    getOrCreate, getForCharacterSession,
+    getOrCreate, getForCharacterSession, walletOf, normalizeState: (state) => accountStateSchema.parse(migrateAccountState(state)),
 
     /**
      * Idempotent, rev-checked, anti-tamper write of the whole account state.
@@ -45,7 +48,7 @@ export function createAccountService({ db, now, characters }) {
     async write(characterId, sessionId, rev, reqId, state) {
       const { char, account } = await getForCharacterSession(characterId, sessionId);
       const prior = account.recentOps?.find((o) => o.reqId === reqId);
-      if (prior) return { rev: prior.rev, replayed: true };
+      if (prior) return { rev: prior.rev, replayed: true, wallet: walletOf(account) };
       if (account.rev !== rev) throw rev409(account.rev);
       const reason = findAccountTamper(account.state, state);
       if (reason) throw new ApiError(422, 'account_tamper', reason);
@@ -64,7 +67,7 @@ export function createAccountService({ db, now, characters }) {
         type: 'account', userId: char.userId, characterId: String(char._id), reqId, at: new Date(now()),
         before, after: pickLedgerFields(state),
       });
-      return { rev: r.rev, replayed: false };
+      return { rev: r.rev, replayed: false, wallet: walletOf(r) };
     },
   };
 }

@@ -14,6 +14,7 @@ import { resetPageRoutes } from './routes/reset-page.js';
 import { createMailer } from './mail/mailer.js';
 import { createAccountService } from './services/account-service.js';
 import { createCardWagerService } from './services/card-wager-service.js';
+import { createWalletService } from './services/wallet-service.js';
 import { createCharacterService } from './services/character-service.js';
 
 /** Uniform [0,1) with 48 bits from the OS CSPRNG (enhance rolls must not be predictable). randomInt's range stops just short of 2^48, so the bytes are read directly. */
@@ -64,6 +65,9 @@ export function buildApp({ db, cfg, now = Date.now, rand = secureRandom, mailer,
     // Real SMTP when SMTP_* is complete. The reset token is never returned over HTTP.
     mailer: mailer ?? createMailer({ cfg, log: app.log }),
   };
+
+  deps.wallet = createWalletService({ db, now, accounts: deps.accounts, characters });
+  app.decorate('wallet', deps.wallet); // tests and dev scripts grant gems through it
 
   app.get('/health', async () => ({ ok: true }));
   resetPageRoutes(app);

@@ -6,7 +6,7 @@ namespace ZenoniaProto.Rpg
         // ---- bag + equipment ----
 
         /// <summary>Class gear (weapon / offhand carry classId) only fits its own class; armor fits everyone.</summary>
-        public bool CanEquip(Item item) { return string.IsNullOrEmpty(item.classId) || item.classId == ClassId; }
+        public bool CanEquip(Item item) { return (string.IsNullOrEmpty(item.classId) || item.classId == ClassId) && !(item.slot == Slots.Offhand && RpgClasses.IsTwoHanded(ClassId)); } // two-handed (Warrior greatsword): nothing goes in the offhand
 
         /// <summary>Weapon / off-hand level gate (EquipLevel). Checked only when equipping: what is already worn stays worn, and trade / drop / store ignore it.</summary>
         public bool MeetsLevel(Item item) { return EquipLevel.Meets(item, Level); }
@@ -63,6 +63,7 @@ namespace ZenoniaProto.Rpg
             bool changed = false;
             foreach (string slot in new[] { Slots.Weapon, Slots.Offhand })
             {
+                if (slot == Slots.Offhand && RpgClasses.IsTwoHanded(ClassId)) continue; // the greatsword takes both hands
                 if (GetEquipped(slot) != null || Inventory.Exists(i => i.uid == "starter-" + slot)) continue;
                 SetEquippedRaw(slot, ItemFactory.CreateStarterItem(slot, ClassId));
                 changed = true;

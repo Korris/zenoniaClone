@@ -6,14 +6,23 @@ namespace ZenoniaProto
         // Knockback (7th number) 2026-11-15, chosen with ChatGPT (docs/reference/combo-knockback-chatgpt.md; user: every hit shoved the monster so it
         // never hit back): hits 1-3 never push (0), only the finisher does. Finisher push = knockback x 1.35 x 0.17 s, about Warrior 25, Fighter 22,
         // Assassin 14, Wizard 18, Mechanic 20, Cleric 16 units; a crit no longer doubles it. Shared with the server: rebuild it.
-        // Warrior 2026-11-20 (user: no more combo, one hard lock-target slash on a single monster): ONE heavy step, chained by holding / pressing
-        // again. It locks a monster (Rpg/LockTargetRules, HeroController.LockTarget.cs), turns the hero to it and damages only that monster; no
-        // cleave box, no push (the target stays in reach and keeps fighting back). 400 ms per slash, 1.75x: about the old 4-hit chain's damage
-        // per second on one target (5.2x over ~1.18 s). The hit lands at the end of the 120 ms windup = attack frame f1 (sword coming down).
-        // Width is unused by the lock strike. Shared with the server: rebuild it.
+        // Warrior 2026-11-20 .. 12-06: one 400 ms lock slash, 1.75x on one monster (4.375x per second).
+        // Warrior 2026-12-07 (ChatGPT "Thiết kế combo RPG 2D", docs/reference/combat/basic-combo-design-chatgpt.txt, user approved Warrior first): a
+        // 4-hit chain where EVERY hit cleaves. It still locks a monster (Rpg/LockTargetRules, HeroController.LockTarget.cs: reach 12 + slack 4 to its
+        // body edge, AttackChase walks him there) and turns to it; the blow then hits every live monster in a fan from the chest toward it
+        // (Rpg/CleaveRules): 100 / 120 / 100 / 160 degrees, radius 24 / 24 / 26 / 32 to the body edge (1 tile = 16). The locked one takes 100 %,
+        // the others 75 %, at most 6 monsters a hit. No knockback on any hit (the old combo's push made him chase monsters).
+        // Steps 320 / 320 / 360 / 600 ms = 1.6 s a chain; the blow at 30 % of each step (the 8-frame "attack" art's impact frame f4 sits at 120/400 of
+        // WarriorSlashFeel's table, which scales with the step). Damage 1.4 / 1.4 / 1.75 / 2.45 = 7.0x per 1.6 s = 4.375x per second on one target,
+        // exactly the old single slash (1.75x / 0.4 s): single-target DPS unchanged, crowds take more. Hit-stop (the picture holding the impact frame,
+        // never a global freeze) 35 / 40 / 45 / 75 ms; camera kick 1.5-2 px on hits 1-3, 4 px for 120 ms on hit 4 (own hits only).
+        // Chain window 900 ms, input buffer 180 ms (CleaveRules); a skill resets the chain to hit 1. Shared with the server: rebuild it.
         public static readonly ComboHit[] WarriorHits =
         {
-            new ComboHit(120f, 90f, 190f, 1.75f, 12f, 32f, 0f, 4f, 1.5f), // Reach 12 (+ LockTargetRules.ReachSlack 4) = sword tip at the monster's body edge (2026-11-20; was 34)
+            new ComboHit(96f, 72f, 152f, 1.4f, 12f, 32f, 0f, 4f, 1.5f, null, 1, new CleaveDef(100f, 24f, 0.75f, 6, 35f, 1.5f, 70f)),
+            new ComboHit(96f, 72f, 152f, 1.4f, 12f, 32f, 0f, 4f, 1.5f, null, 1, new CleaveDef(120f, 24f, 0.75f, 6, 40f, 1.8f, 75f)),
+            new ComboHit(108f, 81f, 171f, 1.75f, 12f, 32f, 0f, 4f, 1.5f, null, 1, new CleaveDef(100f, 26f, 0.75f, 6, 45f, 2f, 80f)),
+            new ComboHit(180f, 135f, 285f, 2.45f, 12f, 32f, 0f, 4f, 1.5f, null, 1, new CleaveDef(160f, 32f, 0.75f, 6, 75f, 4f, 120f)),
         };
 
         // Ranged bolt ranges were halved on 2026-11-05 (user: the ranged classes hit from too far); shared with the server, rebuild it.

@@ -65,8 +65,14 @@ namespace ZenoniaProto
             string id = def != null ? def.Id : "";
             int gold0 = State.Gold, heroTop = State.Level, n;
             Func<AccountState, ActionResult> compute;
+            if (op == InvOp.GemShopBuy) { BuyMountWithGems(slot, done); return; } // a server-api purchase, not an account snapshot write
             switch (op)
             {
+                case InvOp.MountBuy: // gold mount (Galebeak / Stag), once per account; the gold part is applied once the account is stored
+                    MountDef gm = slot < MountRules.All.Length ? MountRules.All[slot] : null;
+                    compute = a => Note(AccountMounts.Buy(a, gm, gold0), ref gold);
+                    Account.Run(op.ToString(), compute, r => { if (r.Ok) { Stored(gold, r, false); State.SelectMount(gm.Id); } done(r); });
+                    return;
                 case InvOp.PetBuy: compute = a => Note(AccountPets.Buy(a, def, gold0), ref gold); break;
                 case InvOp.PetStarUp: compute = a => Note(PetGrowth.StarUp(a, id, gold0), ref gold); break;
                 case InvOp.PetLevelUp: compute = a => Note(PetGrowth.LevelUp(a, id, heroTop), ref gold); break;
@@ -80,6 +86,26 @@ namespace ZenoniaProto
                 default: done(ActionResult.Fail("Unknown action")); return;
             }
             Account.Run(op.ToString(), compute, r => { if (r.Ok) Stored(gold, r, false); done(r); });
+        }
+
+        /// <summary>GemShopBuy with this Slot buys nothing: it re-reads the account and the wallet (the Mount Shop asks when it opens).</summary>
+        public const byte RefreshSlot = 255;
+
+        /// <summary>
+        /// Premium mount for Star Gem: only server-api can charge the wallet, so this goes through the account queue as a remote job (online only: offline there is no wallet).
+        /// The client sends the mount (index), never a price; server-api prices the SKU from its own catalog. On success the mount becomes the hero's pick.
+        /// </summary>
+        void BuyMountWithGems(byte slot, Action<ActionResult> done)
+        {
+            if (slot == RefreshSlot) { Account.RunRefresh(r => { Stored(0, r, false); done(r); }); return; }
+            MountDef m = slot < MountRules.All.Length ? MountRules.All[slot] : null;
+            if (m == null || m.Currency != MountCurrency.StarGem) { done(ActionResult.Fail("Not sold for Star Gem")); return; }
+            if (State.OwnsMount(m.Id)) { done(ActionResult.Fail("You already own " + m.Name)); return; }
+            Account.RunGemBuy(StarGemCatalog.Sku(m.Id), m.Name + " unlocked for every hero. Press C to ride", r =>
+            {
+                if (r.Ok) { Stored(0, r, false); State.SelectMount(m.Id); }
+                done(r);
+            });
         }
 
         /// <summary>A ball thrown (PetCaptureService checked the target): spends the ball and, on a catch, adds the pet; the outcome comes back once stored.</summary>

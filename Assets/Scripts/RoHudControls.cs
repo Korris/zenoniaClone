@@ -26,6 +26,7 @@ namespace ZenoniaProto
         readonly RoHudMapPanel map;
         readonly RoHudWanted wanted;
         readonly RoHudBossBar boss;
+        readonly RoHudCurrency currency; // gold + Star Gem pills (Star Gem phase 03)
         readonly RoHudHotbar hotbar; // PC profile: the RO3 bottom tray instead of everything below (null on mobile)
         readonly RoHudSkillSlot[] slots = new RoHudSkillSlot[PerPage];
         readonly Text[] slotKeys = new Text[PerPage]; // PC: the digit of each ring slot (1-4, page 2: 5-8)
@@ -49,6 +50,7 @@ namespace ZenoniaProto
             map = new RoHudMapPanel(safe);
             wanted = new RoHudWanted(safe);
             boss = new RoHudBossBar(safe);
+            currency = new RoHudCurrency(safe);
             Menu = new RoHudMenu(safe); // last: its More column lies over the rest
             root.gameObject.SetActive(false);
         }
@@ -101,7 +103,7 @@ namespace ZenoniaProto
             NameTags.Occlude(run);
             PaperHudPress.Tap(run.gameObject, () => TouchControls.Press(GameKey.Dash));
             Caption(run, "Run", RoHud.RunSize * 0.14f, 14);
-            RoHud.KeyCap(run, RoHud.TopRight, -11f, -11f, InputAdapter.KeyLabel(GameKey.Dash, 1));
+            RoHud.KeyCap(run, RoHud.TopRight, -11f, -11f, InputAdapter.KeyLabel(GameKey.Dash)); // "K" (Shift no longer dashes, 04/12/2026)
 
             hpCount = Potion(safe, "HpPotion", -RoHud.PotionHpX, true, out hpIcon);
             mpCount = Potion(safe, "MpPotion", -RoHud.PotionMpX, false, out mpIcon);
@@ -172,6 +174,7 @@ namespace ZenoniaProto
             if (RoHud.Pc && InputAdapter.Pressed(GameKey.Quests)) QuestLogWindow.Open(); // N (the other HUDs read it in their own controls)
             map.Tick(dt);
             Menu.Fit(Mathf.Max(RoHud.MenuRight, RoHud.Margin + map.PillsWidth + 12f), safe.rect.width); // a long map name pushes the row left; 4:3 shrinks it
+            currency.Tick(p, Menu.Left, Menu.Right, Menu.Bottom); // in the strip between the status plate and the menu, or under the menu when it is too narrow
             wanted.Tick(true);
             boss.Tick(true);
             if (hotbar != null) { hotbar.Tick(hero); return; }

@@ -73,7 +73,9 @@ namespace ZenoniaProto
             int salt = CastSalt();
             Vector2? ground = GroundTargetRules.IsGround(def) ? GroundAimFor(index) : null, used = null;
             // The executor decides first (a skill that needs a target refuses when none is in range) so a refused cast costs nothing.
-            if (!replaying && !SkillExecutor.Cast(this, index, rank, salt, ground, out used)) { SkillCastFeedback.Refused(this, def, SkillCastFeedback.Reason.NoTarget); return false; }
+            FinisherSkillBonusState bonusBefore = finisherBonus;
+            TakeFinisherBonus(Mathf.Max(1f, def.CastLockMs)); // Warrior combo: a skill within 2 s of a landed hit 4 deals +10 % (once), before the executor rolls its first hits
+            if (!replaying && !SkillExecutor.Cast(this, index, rank, salt, ground, out used)) { finisherBonus = bonusBefore; SkillCastFeedback.Refused(this, def, SkillCastFeedback.Reason.NoTarget); return false; }
             if (HomeZone != null && HomeZone.Pump != null) HomeZone.Pump.Adopt();
             NetEventBus.SkillCast(this, index, rank, salt, used); // viewers replay a Ground skill on the authority's clamped point
             if (!replaying) mp -= cost;

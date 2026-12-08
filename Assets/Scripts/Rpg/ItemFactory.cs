@@ -39,6 +39,7 @@ namespace ZenoniaProto.Rpg
         public static Item Generate(Rand rand, int itemLevel, string slot = null, string forceRarity = null, string classId = "warrior")
         {
             string chosen = slot ?? Slots.Generated[(int)Math.Floor(rand() * Slots.Generated.Length)];
+            if (chosen == Slots.Offhand && RpgClasses.IsTwoHanded(OffhandClass(classId))) chosen = Slots.Weapon; // two-handed class (Warrior): an offhand roll becomes its greatsword, never a shield
             ItemTemplate t = PickTemplate(chosen, itemLevel, rand, classId);
             string rarity = forceRarity ?? RollRarity(rand);
             RarityDef r = ItemDefs.Rarity(rarity);

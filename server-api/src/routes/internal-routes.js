@@ -2,10 +2,10 @@ import { ApiError, parse } from '../errors.js';
 import { applyOps } from '../rpg/inventory-ops.js';
 import { attemptEnhance, findDurabilityTamper, findEnhanceTamper } from '../rpg/enhance-logic.js';
 import { keepWantedDay } from '../rpg/wanted-day.js';
-import { accountGetSchema, accountWriteSchema, endSessionSchema, enhanceSchema, opsRequestSchema, redeemSchema, saveSchema, tradeCommitSchema, wagerEscrowSchema, wagerMatchParamsSchema, wagerSettleSchema } from '../schemas.js';
+import { accountGetSchema, gemShopBuySchema, accountWriteSchema, endSessionSchema, enhanceSchema, opsRequestSchema, redeemSchema, saveSchema, tradeCommitSchema, wagerEscrowSchema, wagerMatchParamsSchema, wagerSettleSchema } from '../schemas.js';
 
 /** Zone-server routes, guarded by the shared service key (x-service-key). Every write needs the session lock + the current rev. */
-export function internalRoutes(app, { cfg, characters, accounts, tickets, guards, rand, wagers }) {
+export function internalRoutes(app, { cfg, characters, accounts, tickets, guards, rand, wagers, wallet }) {
   const opts = { preHandler: guards.requireService };
   const noEnhanceTamper = (oldState, newState) => {
     const uid = findEnhanceTamper(oldState, newState);
@@ -24,7 +24,7 @@ export function internalRoutes(app, { cfg, characters, accounts, tickets, guards
     await wagers.refundExpiredFor(characterId).catch((e) => req.log.error({ err: e, characterId }, 'card wager refund failed'));
     const { sessionId, doc } = await characters.lockSession(characterId, cfg.ZONE_ID);
     const account = await accounts.getOrCreate(doc.userId);
-    return { sessionId, userId: String(doc.userId), character: characters.full(doc), account: { rev: account.rev, state: account.state } };
+    return { sessionId, userId: String(doc.userId), character: characters.full(doc), account: { rev: account.rev, state: account.state, wallet: accounts.walletOf(account) } };
   });
 
   // Periodic / event snapshot (level-up, rare drop, zone change, logout). Returns the new rev.
@@ -75,7 +75,13 @@ export function internalRoutes(app, { cfg, characters, accounts, tickets, guards
   app.post('/internal/characters/:id/account/get', opts, async (req) => {
     const { sessionId } = parse(accountGetSchema, req.body);
     const { account } = await accounts.getForCharacterSession(req.params.id, sessionId);
-    return { rev: account.rev, state: account.state };
+    return { rev: account.rev, state: account.state, wallet: accounts.walletOf(account) };
+  });
+
+  // Star Gem shop: buys one mount for the account. Price from the server catalog only; free gems first; mount + wallet + ledger in one transaction. Idempotent per reqId.
+  app.post('/internal/characters/:id/gem-shop/buy', opts, async (req) => {
+    const { sessionId, reqId, sku } = parse(gemShopBuySchema, req.body);
+    return wallet.buyMount(req.params.id, sessionId, reqId, sku);
   });
 
   // Writes the whole account snapshot. Idempotent per reqId, rev-checked, rejects any rollback (account_tamper).

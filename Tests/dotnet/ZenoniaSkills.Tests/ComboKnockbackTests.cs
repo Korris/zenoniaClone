@@ -69,8 +69,7 @@ public class ComboKnockbackTests
     }
 
     [Theory]
-    [InlineData("warrior")]
-    [InlineData("assassin")]
+    [InlineData("assassin")] // the Warrior was one step too until 2026-12-07 (now the 4-hit cleave combo, WarriorCleaveComboTests)
     public void OneStepChainsDealTheirFlatMultiplierEverySlash(string cls)
     {
         // user 03/12 on the Assassin bonus: "như các nhân vật khác giống warrior". The game resolves every hit with MultiplierFor(step, 1)
@@ -82,12 +81,11 @@ public class ComboKnockbackTests
     }
 
     [Fact]
-    public void WarriorLockSlashIsOneStepThatNeverPushes()
+    public void WarriorComboNeverPushes()
     {
-        // 2026-11-20: the Warrior's basic attack is one heavy lock-target slash (no combo, no push: the locked monster stays in reach)
-        Assert.Single(ComboConfigs.WarriorHits);
-        Assert.Equal(0f, ComboConfigs.WarriorHits[0].Knockback);
-        Assert.Null(ComboConfigs.WarriorHits[0].Bolt);
+        // 2026-11-20: no push (the locked monster stays in reach); kept by the 4-hit cleave combo of 2026-12-07 on every hit
+        Assert.Equal(4, ComboConfigs.WarriorHits.Length);
+        foreach (ComboHit h in ComboConfigs.WarriorHits) { Assert.Equal(0f, h.Knockback); Assert.Null(h.Bolt); }
     }
 
     [Fact]

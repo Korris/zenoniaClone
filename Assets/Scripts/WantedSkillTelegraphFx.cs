@@ -103,7 +103,14 @@ namespace ZenoniaProto
                 case WantedAreaShape.Cone:
                     fill = WantedWarningSprites.Fill(transform, skill.AngleDeg, shape.DirDeg, Fill);
                     fillFull = new Vector3(skill.RadiusTiles * u, skill.RadiusTiles * u, 1f);
-                    area = WantedWarningSprites.Cone(transform, skill.RadiusTiles * u, skill.AngleDeg, shape.DirDeg, Danger);
+                    if (skill.TwinGapDeg > 0f) // twin fans (Mooncarapace): one either side of the safe corridor ahead
+                    {
+                        float off = skill.TwinGapDeg * 0.5f + skill.AngleDeg * 0.5f;
+                        fill.transform.localRotation = Quaternion.Euler(0f, 0f, shape.DirDeg + off + 90f);
+                        area = WantedWarningSprites.Cone(transform, skill.RadiusTiles * u, skill.AngleDeg, shape.DirDeg + off, Danger);
+                        WantedWarningSprites.Cone(transform, skill.RadiusTiles * u, skill.AngleDeg, shape.DirDeg - off, Danger);
+                    }
+                    else area = WantedWarningSprites.Cone(transform, skill.RadiusTiles * u, skill.AngleDeg, shape.DirDeg, Danger);
                     break;
                 case WantedAreaShape.Line:
                     fill = WantedWarningSprites.FillLine(transform, shape.DirDeg, Fill);

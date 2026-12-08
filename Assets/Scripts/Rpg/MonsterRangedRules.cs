@@ -43,6 +43,52 @@ namespace ZenoniaProto.Rpg
         /// Sprite null = particle comet (MonsterShotParticles).</summary>
         public static readonly MonsterRangedProfile AmberSpore = new MonsterRangedProfile
             { Range = 72f, ProjectileSpeed = 95f, MaxTravel = 110f, HitSize = 6f, ColorRgb = 0xF6DE8A, Sprite = null };
+
+        /// <summary>Libra Rogue Automaton (Lv 46, Clockwork Outskirts, 05/12/2026): a cyan energy orb from its arm cannon (ChatGPT design "bắn cầu năng lượng từ tay pháo"),
+        /// straight, not homing, 5 tiles of reach, about as fast as the thorn seed so it can still be sidestepped.</summary>
+        public static readonly MonsterRangedProfile CogCannonOrb = new MonsterRangedProfile
+            { Range = 84f, ProjectileSpeed = 115f, MaxTravel = 124f, HitSize = 7f, ColorRgb = 0x8FE3F0, Sprite = null };
+
+        /// <summary>Libra Veilbound Justicar (Lv 48, Hall of Judgement, 05/12/2026): "Soul Verdict", a purple magic blade (ChatGPT design "phóng một lưỡi ma thuật tím"), straight, not homing,
+        /// 5.5 tiles of reach (she keeps her distance), as fast as the cog orb so it can still be sidestepped. Particle comet (Sprite null).</summary>
+        public static readonly MonsterRangedProfile SoulVerdictBlade = new MonsterRangedProfile
+            { Range = 88f, ProjectileSpeed = 115f, MaxTravel = 128f, HitSize = 7f, ColorRgb = 0xB98CF5, Sprite = null };
+
+        /// <summary>Sagittarius Windveil Huntress (Lv 53, Galecrest Frontier, 05/12/2026): "Crescent Windshot", a wide hollow crescent blade of wind (ChatGPT design, its own look:
+        /// HuntressWindshotFx), straight, not homing, 6 tiles of reach (she keeps her distance), a little faster than the seal but still sidestepped at the hero's walk; a wide hit box (the blade spans ~0.7 H).</summary>
+        public static readonly MonsterRangedProfile CrescentWindshot = new MonsterRangedProfile
+            { Range = 96f, ProjectileSpeed = 125f, MaxTravel = 140f, HitSize = 9f, ColorRgb = 0x50DCC0, Sprite = null };
+
+        /// <summary>Sagittarius Astral Quillkeeper (Lv 55, Celestial Archery Grounds, 05/12/2026): "Astral Needle", a long thin metal needle with a copper-orange core (ChatGPT design, its own look:
+        /// AstralNeedleShotFx), dead straight, no spin, the fastest monster shot so far but thin (small hit box), 7 tiles of reach (it keeps its distance).</summary>
+        public static readonly MonsterRangedProfile AstralNeedle = new MonsterRangedProfile
+            { Range = 108f, ProjectileSpeed = 150f, MaxTravel = 156f, HitSize = 6f, ColorRgb = 0xF09A4A, Sprite = null };
+
+        /// <summary>Sagittarius boss Asterion, the Celestial Ballista (Lv 57, Celestial Archery Grounds, 05/12/2026): its plain attack, one heavy ballista bolt (metal head, V tail; AsterionBoltShotFx),
+        /// straight, a wide hit box, 7.5 tiles of reach from its post in the court, still slow enough to sidestep at a walk.</summary>
+        public static readonly MonsterRangedProfile AsterionBolt = new MonsterRangedProfile
+            { Range = 120f, ProjectileSpeed = 130f, MaxTravel = 176f, HitSize = 10f, ColorRgb = 0xE7B65C, Sprite = null };
+
+        /// <summary>Cancer Moon Eel (Lv 25, Lunar Reef Temple, 05/12/2026): "Pearl Pulse", a chain of three HOLLOW elliptical water-pressure rings, no solid core (ChatGPT design, its own look:
+        /// PearlPulseShotFx), straight, the rings breathe as they fly, 6 tiles / s, 7 tiles of reach; the cluster is ~1.2 tiles long, so a wider hit box than a bolt.</summary>
+        public static readonly MonsterRangedProfile PearlPulse = new MonsterRangedProfile
+            { Range = 112f, ProjectileSpeed = 96f, MaxTravel = 150f, HitSize = 9f, ColorRgb = 0xF5E6CB, Sprite = null };
+
+        /// <summary>XIII Memory Devourer (Lv 90, Ruins of the First World, 06/12/2026): "Memory Shard", a solid distorted rhombus of mirror glass ~0.65 H long that spins as it flies and
+        /// shatters into 5-7 mirror chips on a hit (ChatGPT design: a reflective solid object, not an orb / beam / arrow; MemoryShardShotFx), straight, 7 tiles of reach, 9 tiles / s.</summary>
+        public static readonly MonsterRangedProfile MemoryShard = new MonsterRangedProfile
+            { Range = 112f, ProjectileSpeed = 144f, MaxTravel = 156f, HitSize = 8f, ColorRgb = 0xD6CFD4, Sprite = null };
+
+        /// <summary>XIII Chronicle Guardian (Lv 90, Nullstar Wastes, 06/12/2026): "Erased Scripture", a glowing strip of glyphs 1.1 H long, 0.35 H wide; the glyphs at its tail vanish one by one
+        /// as the head flies on, a hit breaks three glyphs loose and erases them from the middle out (ChatGPT design: no spiral tail / orb / arrow / laser; ErasedScriptureShotFx), straight,
+        /// 8 tiles of reach, 7 tiles / s (slower than the shard, a long hit box).</summary>
+        public static readonly MonsterRangedProfile ErasedScripture = new MonsterRangedProfile
+            { Range = 124f, ProjectileSpeed = 112f, MaxTravel = 170f, HitSize = 10f, ColorRgb = 0xC28592, Sprite = null };
+
+        /// <summary>Aries Pyrewing Moth (Lv 70, Embermaw Caldera, 07/12/2026): "Ember Clot", a SOLID lumpy clot of glowing coal ~0.42 H (dark crust, orange cracks) that tumbles as it
+        /// flies with a short black smoke tail, breaking into embers on a hit (ChatGPT design: hot matter, not magic energy; EmberClotShotFx), straight, 6 tiles / s, 6.5 tiles of reach.</summary>
+        public static readonly MonsterRangedProfile EmberClot = new MonsterRangedProfile
+            { Range = 104f, ProjectileSpeed = 96f, MaxTravel = 144f, HitSize = 8f, ColorRgb = 0xF08A3A, Sprite = null };
     }
 
     public enum MonsterShotEnd { Flying, Hit, Wall, Expired }

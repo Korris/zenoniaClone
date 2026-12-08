@@ -118,6 +118,7 @@ namespace ZenoniaProto
         /// <summary>Sheet row to draw: the view Dir8 while it agrees with the facing (one of its axes), else that facing's cardinal row.</summary>
         int SoftRow(int dir)
         {
+            if (ForceScreenRow >= 0) return ForceScreenRow; // riding: the mount's 4-direction row (HeroRenderer.Mount.cs)
             int d = Dir8;
             return View25D.ScreenDir8(d >= 0 && Dir8Util.Matches(d, dir) ? d : Dir8Util.FromCardinal(dir), ViewYaw); // world facing -> screen row (camera yaw)
         }

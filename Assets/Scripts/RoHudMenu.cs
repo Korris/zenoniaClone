@@ -9,7 +9,7 @@ namespace ZenoniaProto
     /// Round menu buttons of the RO Soft HUD (02-hud.png), top centre-right left of the minimap: Bag, Skills, Pet, Quest, More, each an
     /// ivory plate with its painted icon and the English caption under it. Badges: a red dot-badge on Bag for an unseen item
     /// (NewItemFlags), the free skill points on Skills, the red "!" on Quest when a quest waits to be handed in. More opens a small column
-    /// under it with Gacha, Cards (the Monster Card window) and Settings. Bag / Skills / Pet press their GameKey, so they open exactly what the keys open (UiScreens: the
+    /// under it with Gacha, Cards (the Monster Card window), Mounts (the Mount Shop) and Settings. Bag / Skills / Pet press their GameKey, so they open exactly what the keys open (UiScreens: the
     /// current Bag window, whichever look it has); Quest and Settings open their windows.
     /// </summary>
     public sealed class RoHudMenu
@@ -38,13 +38,14 @@ namespace ZenoniaProto
             skillCount = RoHud.Label(UiKit.Fill(skillBadge.transform, "Count"), "", 11, Color.white, TextAnchor.MiddleCenter);
             itemBadge.SetActive(false); questBadge.SetActive(false); skillBadge.SetActive(false);
 
-            // More: a short column under the More button (Gacha, Cards, Settings), closed by a second tap or after a choice.
-            more = RoHud.Box(root, "MoreColumn", RoHud.TopRight, 0f, 0f, 104f, 100f);
+            // More: a short column under the More button (Gacha, Cards, Mounts, Settings), closed by a second tap or after a choice.
+            more = RoHud.Box(root, "MoreColumn", RoHud.TopRight, 0f, 0f, 104f, 134f);
             more.pivot = RoHud.TopRight;
             more.anchoredPosition = new Vector2(0f, -(RoHud.MenuTop + Plate + CaptionH + 6f)); // right-aligned under More
             MoreItem("Gacha", 0, "hud-icon-gacha", () => { CloseMore(); TouchControls.Press(GameKey.PetGacha); }); // G on PC
             MoreItem("Cards", 1, "hud-icon-cards", () => { CloseMore(); UiScreens.Toggle(UiScreen.Card); });
-            MoreItem("Settings", 2, "hud-icon-settings", () => { CloseMore(); SettingsWindow.Open(); });
+            MoreItem("Mounts", 2, "hud-icon-mounts", () => { CloseMore(); MountShopWindow.Open(); }); // Mount Shop (06/12, ChatGPT: "HUD -> More -> Mounts")
+            MoreItem("Settings", 3, "hud-icon-settings", () => { CloseMore(); SettingsWindow.Open(); });
             more.gameObject.SetActive(false);
             moreBtn.SetAsLastSibling();
         }
@@ -93,7 +94,13 @@ namespace ZenoniaProto
             float s = Mathf.Clamp((safeW - leftLimit - rowRight) / rowW, 0.7f, 1f) * RoHud.PcScale; // PC profile: 7 % smaller (RO3 review)
             if (Mathf.Abs(root.offsetMax.x + rowRight) > 0.5f) root.offsetMax = new Vector2(-rowRight, root.offsetMax.y);
             if (Mathf.Abs(root.localScale.x - s) > 0.005f) root.localScale = new Vector3(s, s, 1f);
+            Left = safeW - rowRight - rowW * s; Right = safeW - rowRight; Bottom = (RoHud.MenuTop + Plate + CaptionH) * s;
         }
+
+        /// <summary>The row's left / right edge from the safe area's left and its bottom under the safe top, as last fitted (RoHudCurrency keeps clear of it).</summary>
+        public float Left { get; private set; }
+        public float Right { get; private set; }
+        public float Bottom { get; private set; }
 
         void ToggleMore() { more.gameObject.SetActive(!more.gameObject.activeSelf); }
 

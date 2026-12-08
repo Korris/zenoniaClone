@@ -6,7 +6,8 @@ namespace ZenoniaProto
 {
     public sealed partial class CharacterCustomizeScreen
     {
-        // ---- art: ChatGPT kit (docs/reference/ui/character-creation-appearance/mockup-chatgpt-2-appearance.png, -3-name-create.png), cut by
+        // ---- art (RO Soft Fantasy since 06/12/2026: Sprites/ui/char-create-fantasy, docs/reference/ui/character-create-fantasy/, FantasyBorders below; the
+        // Adventure kit below stays as the backup and fills pieces Fantasy did not repaint): ChatGPT kit (docs/reference/ui/character-creation-appearance/mockup-chatgpt-2-appearance.png, -3-name-create.png), cut by
         // Tools/cut-ui-paper-sheet.py Tools/ui-ro-soft-sheets/char-create-a-kit.json into Sprites/ui/char-create; background, logo, title ribbon and
         // pedestal are the hero select's (Sprites/ui/hero-select-ro). Borders = Tools/ui-ro-soft-sheets/char-create-borders.json (art px: l, b, r, t).
         static readonly Dictionary<string, Vector4> Borders = new Dictionary<string, Vector4>
@@ -18,17 +19,36 @@ namespace ZenoniaProto
             { "name-field", new Vector4(40, 0, 40, 0) }, { "error-strip", new Vector4(30, 0, 30, 0) },
         };
 
-        static readonly Color Ink = new Color32(0x34, 0x2F, 0x2B, 0xFF), InkSoft = new Color32(0x5E, 0x4A, 0x3A, 0xFF), Cream = new Color32(0xFF, 0xF8, 0xED, 0xFF);
-        static readonly Color NameInk = new Color32(0x5E, 0x4A, 0x3A, 0xFF), NameBad = new Color32(0xC0, 0x3A, 0x30, 0xFF), ButtonShadow = new Color32(0x3A, 0x22, 0x10, 0x90);
+        // RO Soft Fantasy ink (docs/reference/ui/character-create-fantasy/spec-chatgpt.txt): titles navy, body ink blue, hints grey blue, white on teal, error rose.
+        static readonly Color Ink = new Color32(0x17, 0x3F, 0x75, 0xFF), InkSoft = new Color32(0x32, 0x56, 0x6B, 0xFF), Cream = Color.white;
+        static readonly Color NameInk = new Color32(0x32, 0x56, 0x6B, 0xFF), NameBad = new Color32(0xC9, 0x4C, 0x59, 0xFF), ButtonShadow = new Color32(0x0E, 0x5E, 0x55, 0x80);
 
-        static Font serif;
-        static Font Serif { get { return serif != null ? serif : serif = Resources.Load<Font>("Fonts/CrimsonText/CrimsonText-Bold"); } }
+        // Fantasy titles / buttons: Nunito ExtraBold (the Adventure look used Crimson Text serif).
+        static Font Serif { get { return RoSoftTheme.ExtraBold; } }
 
+        // 9-slice borders (art px: l, b, r, t) of the RO Soft Fantasy kit (06/12/2026, Sprites/ui/char-create-fantasy, Tools/ui-ro-soft-sheets/char-create-fantasy-*.json).
+        static readonly Dictionary<string, Vector4> FantasyBorders = new Dictionary<string, Vector4>
+        {
+            { "btn-gold", new Vector4(61, 0, 61, 0) },
+            { "btn-teal", new Vector4(68, 0, 68, 0) },
+            { "btn-white", new Vector4(68, 0, 68, 0) },
+            { "card", new Vector4(36, 36, 36, 36) },
+            { "card-selected", new Vector4(36, 36, 36, 36) },
+            { "error-strip", new Vector4(38, 0, 38, 0) },
+            { "name-field", new Vector4(52, 0, 52, 0) },
+            { "panel-tall", new Vector4(60, 60, 60, 60) },
+            { "step", new Vector4(51, 0, 51, 0) },
+            { "step-active", new Vector4(52, 0, 52, 0) },
+            { "tray", new Vector4(36, 36, 36, 36) },
+        };
+
+        /// <summary>A piece of the RO Soft Fantasy kit, or of the old Adventure kit (char-create, kept as the backup) when Fantasy did not repaint it.</summary>
         static Sprite Kit(string name)
         {
-            Vector4 b;
+            Vector4 b, fb;
             Borders.TryGetValue(name, out b);
-            return UiArt.Get("char-create/" + name, b);
+            FantasyBorders.TryGetValue(name, out fb);
+            return UiFantasyKit.Get(UiFantasyKit.CharCreate, UiFantasyKit.CharCreateOld, name, fb, b);
         }
 
         /// <summary>Plain art at stage coordinates (top-left origin, y down); pivot = which point of the image sits at (x, y).</summary>
@@ -72,21 +92,22 @@ namespace ZenoniaProto
         }
 
         /// <summary>
-        /// A kit button like a CSS box: sliced skin (btn-blue / btn-gold / btn-teal), content row = icon + label centred both ways
-        /// (HorizontalLayoutGroup, padding 0 / 18, gap 10). Light label on blue / teal with a thin brown shadow, ink label on gold.
+        /// A kit button like a CSS box: sliced skin (btn-white / btn-gold / btn-teal), content row = icon + label centred both ways
+        /// (HorizontalLayoutGroup, padding 0 / 18, gap 10). White label on teal with a thin dark teal shadow, navy label on white and gold.
         /// </summary>
         static Button KitButton(Transform parent, string name, string skin, string icon, float x, float y, float w, float h, string text, int size, System.Action onClick, out Text label)
         {
-            Image bg = Sliced(parent, name, skin, x, y, w, h, 108f / h);
+            Image bg = Sliced(parent, name, skin, x, y, w, h, 1f);
+            if (bg.sprite != null) bg.pixelsPerUnitMultiplier = bg.sprite.rect.height / h; // the whole art height fits the button: round ends stay round
             bg.raycastTarget = true;
             RectTransform row = UiKit.Fill(bg.rectTransform, "Row");
             var lay = row.gameObject.AddComponent<HorizontalLayoutGroup>();
-            lay.padding = new RectOffset(18, 18, 0, 4); // the painted bevel is thicker at the bottom
+            lay.padding = new RectOffset(18, 18, 0, 3); // the painted bevel is a little thicker at the bottom
             lay.spacing = 10f;
             lay.childAlignment = TextAnchor.MiddleCenter;
             lay.childControlWidth = lay.childControlHeight = true;
             lay.childForceExpandWidth = lay.childForceExpandHeight = false;
-            bool gold = skin == "btn-gold";
+            bool gold = skin != "btn-teal"; // navy text on the white and gold skins
             if (icon != null)
             {
                 Image ic = Pic(row, "Icon", Kit(icon), 0f, 0f, 1f, 1f);
@@ -116,21 +137,14 @@ namespace ZenoniaProto
             return b;
         }
 
-        /// <summary>Section title "◆—— Hair Style ——◆": the serif title centred, the kit divider split in two halves (Filled) leaving a gap of `gap` around the words.</summary>
+        /// <summary>Section title "✦ Hair Style ✦" (Fantasy mockup): the navy ExtraBold title centred, a small blue four-point star each side. lineW is unused since the divider lines went (kept for the callers).</summary>
         static Text Header(Transform panel, string name, float panelW, float y, string text, float lineW)
         {
             Text t = Txt(panel, name, 0f, y, panelW, 34f, text, 24, Ink, TextAnchor.MiddleCenter, Serif);
-            float half = t.preferredWidth * 0.5f + 12f, cx = panelW * 0.5f, w = lineW;
+            const float S = 18f, Gap = 12f;
+            float half = t.preferredWidth * 0.5f + Gap, cx = panelW * 0.5f;
             for (int side = 0; side < 2; side++)
-            {
-                Image d = Pic(panel, name + (side == 0 ? "LineL" : "LineR"), Kit("divider"), side == 0 ? cx - half - w * 0.5f : cx + half - w * 0.5f, y + 10f, w, 14f);
-                d.preserveAspect = false;
-                d.type = Image.Type.Filled;
-                d.fillMethod = Image.FillMethod.Horizontal;
-                d.fillOrigin = side == 0 ? (int)Image.OriginHorizontal.Left : (int)Image.OriginHorizontal.Right;
-                d.fillAmount = 0.5f;
-                d.rectTransform.SetAsFirstSibling();
-            }
+                Pic(panel, name + (side == 0 ? "StarL" : "StarR"), Kit("header-star"), side == 0 ? cx - half - S : cx + half, y + 17f - S * 0.5f, S, S);
             return t;
         }
     }

@@ -24,6 +24,13 @@ namespace ZenoniaProto
         HeroController touched;
         SpriteRenderer body, shadow;
         MonsterShotParticles comet;
+        JusticarSealShotFx seal; // Veilbound Justicar's own look (each ranged monster has its own, sprite-rules 05/12)
+        HuntressWindshotFx windshot; // Windveil Huntress's crescent wind blade (Galecrest Frontier, 05/12)
+        CelestialShotFx celestial;   // Astral Quillkeeper's needle / Asterion's ballista bolt (Celestial Archery Grounds, 05/12)
+        PearlPulseShotFx pulse;      // Moon Eel's chain of hollow pressure rings (Lunar Reef Temple, 05/12)
+        MemoryShardShotFx shard;     // Memory Devourer's spinning mirror rhombus (XIII Ruins of the First World, 06/12)
+        ErasedScriptureShotFx script; // Chronicle Guardian's strip of vanishing glyphs (XIII Nullstar Wastes, 06/12)
+        EmberClotShotFx clot;        // Pyrewing Moth's tumbling clot of glowing coal (Aries Embermaw Caldera, 07/12)
 
         public static void Fire(Transform parent, Zone zone, MonsterRangedProfile profile, Vector2 from, float angleDeg, float atk)
         {
@@ -41,6 +48,41 @@ namespace ZenoniaProto
             p.shadow = ProceduralSprites.Child(go.transform, "Shadow", ProceduralSprites.Shadow());
             p.shadow.transform.localScale = new Vector3(6f, 6f, 1f);
             p.shadow.color = new Color(1f, 1f, 1f, 0.3f);
+            if (JusticarSealShotFx.For(profile))
+            {
+                p.seal = JusticarSealShotFx.Create(go, profile, from, angleDeg);
+                if (p.seal != null) { p.Place(); return; }
+            }
+            if (HuntressWindshotFx.For(profile))
+            {
+                p.windshot = HuntressWindshotFx.Create(go, profile, from, angleDeg);
+                if (p.windshot != null) { p.Place(); return; }
+            }
+            if (CelestialShotFx.For(profile))
+            {
+                p.celestial = CelestialShotFx.Create(go, profile, from, angleDeg);
+                if (p.celestial != null) { p.Place(); return; }
+            }
+            if (MemoryShardShotFx.For(profile))
+            {
+                p.shard = MemoryShardShotFx.Create(go, profile, from, angleDeg);
+                if (p.shard != null) { p.Place(); return; }
+            }
+            if (ErasedScriptureShotFx.For(profile))
+            {
+                p.script = ErasedScriptureShotFx.Create(go, profile, from, angleDeg);
+                if (p.script != null) { p.Place(); return; }
+            }
+            if (EmberClotShotFx.For(profile))
+            {
+                p.clot = EmberClotShotFx.Create(go, profile, from, angleDeg);
+                if (p.clot != null) { p.Place(); return; }
+            }
+            if (PearlPulseShotFx.For(profile))
+            {
+                p.pulse = PearlPulseShotFx.Create(go, profile, from, angleDeg);
+                if (p.pulse != null) { p.Place(); return; }
+            }
             if (profile.Sprite == null) // no painted picture (Taurus spore / thorn seed): a particle comet, the quill only when the light toolkit is unusable
             {
                 p.comet = MonsterShotParticles.Create(go, profile, angleDeg, GameConfig.OrderBase(from.y) + 4);
@@ -71,6 +113,13 @@ namespace ZenoniaProto
             MonsterShotEnd end = MonsterRangedRules.Advance(ref x, ref y, dirX, dirY, profile.ProjectileSpeed * dt, ref travelled, profile.MaxTravel, Monster.SolidAt, hitAt);
             if (end == MonsterShotEnd.Flying) { Place(); return; }
             if (end == MonsterShotEnd.Hit && NetMode.IsAuthority && touched != null) touched.TakeDamage(CombatMath.Damage(atk, 1f, touched.DefStat)); // a client's shot is a picture: the server decides the hit
+            if (seal != null) seal.End(end, new Vector2(x, y)); // shatter / dissolve on the same frame as the hit
+            if (windshot != null) windshot.End(end, new Vector2(x, y));
+            if (celestial != null) celestial.End(end, new Vector2(x, y));
+            if (pulse != null) pulse.End(end, new Vector2(x, y));
+            if (shard != null) shard.End(end, new Vector2(x, y));
+            if (script != null) script.End(end, new Vector2(x, y));
+            if (clot != null) clot.End(end, new Vector2(x, y));
             Destroy(gameObject);
         }
 
@@ -96,6 +145,7 @@ namespace ZenoniaProto
             transform.position = new Vector3(x, y, 0f);
             int order = GameConfig.OrderBase(y);
             if (comet != null) { comet.SetOrder(order + 4); shadow.sortingOrder = order; return; }
+            if (seal != null || windshot != null || celestial != null || pulse != null) { shadow.sortingOrder = order; return; }
             if (body == null) return;
             body.sortingOrder = order + 4;
             shadow.sortingOrder = order;

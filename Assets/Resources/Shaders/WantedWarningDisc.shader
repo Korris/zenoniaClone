@@ -20,6 +20,7 @@ Shader "ZenoniaProto/WantedWarningDisc"
         _HalfAngle ("Sector half angle (deg, >= 180 = disc)", Float) = 180
         _RimWidth ("Rim width (r units)", Range(0.002, 0.3)) = 0.04
         _Fade ("Fade", Range(0, 1)) = 1
+        _Inner ("Ring hole radius 0..1 (0 = full disc)", Range(0, 1)) = 0
     }
     SubShader
     {
@@ -30,7 +31,7 @@ Shader "ZenoniaProto/WantedWarningDisc"
         #include "UnityCG.cginc"
         sampler2D _NoiseTex;
         float4 _FillColor, _FleckColor, _RimColor, _RimGlow;
-        float _Base, _Progress, _HalfAngle, _RimWidth, _Fade;
+        float _Base, _Progress, _HalfAngle, _RimWidth, _Fade, _Inner;
 
         struct appdata { float4 vertex : POSITION; float2 uv : TEXCOORD0; };
         struct v2f { float4 pos : SV_POSITION; float2 uv : TEXCOORD0; };
@@ -53,6 +54,11 @@ Shader "ZenoniaProto/WantedWarningDisc"
                 inside *= smoothstep(-aaE, aaE, edgeDist);
                 rim = max(rim, (1.0 - smoothstep(0.0, _RimWidth * 1.2, abs(edgeDist - _RimWidth))) * step(r, 1.0));
                 rim *= step(-_RimWidth, edgeDist);
+            }
+            if (_Inner > 0.001) // a ring (Gale Prison): the hole is empty, with its own rim on the inner edge
+            {
+                inside *= smoothstep(_Inner - aa, _Inner, r);
+                rim = max(rim, (1.0 - smoothstep(0.0, _RimWidth, abs(r - (_Inner + _RimWidth)))) * step(_Inner, r));
             }
             float front = 1.0 - smoothstep(0.0, 0.08, abs(r - _Progress));      // bright band at the growing edge
             float fill = (1.0 - smoothstep(_Progress - 0.01, _Progress + 0.01, r)) * 0.8 + front * 0.6 * step(0.02, _Progress);

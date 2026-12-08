@@ -96,6 +96,12 @@ namespace ZenoniaProto
             Post("/internal/characters/" + characterId + "/account/get", "{\"sessionId\":" + Str(sessionId) + "}", done);
         }
 
+        /// <summary>Star Gem shop: buys catalog `sku` for the account (server-api prices it, takes free gems first, adds the mount: one transaction). Answer = {rev, state, wallet, replayed}; the same reqId is safe to send again.</summary>
+        public void GemShopBuy(string characterId, string sessionId, string reqId, string sku, Action<int, string> done)
+        {
+            Post("/internal/characters/" + characterId + "/gem-shop/buy", "{\"sessionId\":" + Str(sessionId) + ",\"reqId\":" + Str(reqId) + ",\"sku\":" + Str(sku) + "}", done);
+        }
+
         // ---- the rest of what a zone asks ----
 
         /// <summary>Consumes a ticket: `done` gets the HTTP status (0 = no answer) and the body.</summary>

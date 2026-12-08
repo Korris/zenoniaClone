@@ -50,14 +50,14 @@ public class LockTargetRulesTests
     [Fact]
     public void OneStepChainRepeatsTheSlashWhenPressedDuringIt()
     {
-        var combo = new ComboSystem(ComboConfigs.WarriorHits, 400f);
+        var combo = new ComboSystem(ComboConfigs.AssassinHits, 380f); // one-step lock chain (the Warrior's was, until the 2026-12-07 combo)
         var ev = new List<ComboEvent>();
         Assert.True(combo.PressAttack());
         combo.Update(150f, ev);
         Assert.Contains(ev, e => e.Type == ComboEventType.Hit);
         Assert.False(combo.PressAttack()); // buffered
         ev.Clear();
-        combo.Update(260f, ev); // past the 400 ms swing
+        combo.Update(260f, ev); // past the 320 ms swing
         Assert.Contains(ev, e => e.Type == ComboEventType.End);
         Assert.True(combo.IsAttacking); // the buffered press started the next slash
         Assert.Equal(1, combo.Step);

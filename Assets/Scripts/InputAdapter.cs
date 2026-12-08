@@ -51,7 +51,7 @@ namespace ZenoniaProto
             new[] { KeyCode.A, KeyCode.LeftArrow },
             new[] { KeyCode.D, KeyCode.RightArrow },
             new[] { KeyCode.J, KeyCode.Space },
-            new[] { KeyCode.K, KeyCode.LeftShift, KeyCode.RightShift },
+            new[] { KeyCode.K }, // Dash (Shift removed 04/12/2026, user: "bỏ nút shift là dash đi")
             new[] { KeyCode.E, KeyCode.X }, // TierUp (debug gear look: weapon + armour outfit)
             new[] { KeyCode.Q, KeyCode.Z }, // TierDown
             new[] { KeyCode.R },
@@ -118,7 +118,7 @@ namespace ZenoniaProto
             new[] { Key.A, Key.LeftArrow },
             new[] { Key.D, Key.RightArrow },
             new[] { Key.J, Key.Space },
-            new[] { Key.K, Key.LeftShift, Key.RightShift },
+            new[] { Key.K }, // Dash (Shift removed 04/12/2026)
             new[] { Key.E, Key.X }, // TierUp (debug gear look: weapon + armour outfit)
             new[] { Key.Q, Key.Z }, // TierDown
             new[] { Key.R },
@@ -192,6 +192,7 @@ namespace ZenoniaProto
         /// <summary>Keys that still work while a window owns the keyboard (dialogue, quest offer, chat typing): the window keys themselves.</summary>
         static bool Gated(GameKey k)
         {
+            if (CollisionEditor.BlocksKey(k)) return true; // Ctrl+F9 collision edit mode: only the move keys reach the hero
             if (k == GameKey.SkillTree) return UiWindows.ChatTyping || UiWindows.DialogueOpen; // T also closes the tree, but never while typing / in a dialogue
             if (k == GameKey.Inventory && ArmoryWindow.IsOpen) return UiWindows.ChatTyping || UiWindows.DialogueOpen; // B also closes the rebuilt bag, which is a modal (the old bag is not)
             return UiWindows.BlocksGameplay && k != GameKey.Close && k != GameKey.Interact && k != GameKey.Chat;

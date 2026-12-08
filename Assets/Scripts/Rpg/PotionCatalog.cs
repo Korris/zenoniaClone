@@ -31,7 +31,7 @@ namespace ZenoniaProto.Rpg
     /// <summary>Who sells potions and where. The server checks a purchase against this and the distance to the seller; the client window only shows the same list.</summary>
     public static class PotionShops
     {
-        public const string TauWillowbrook = "tauWillowbrookVillage", Oakhaven = "oakhavenVillage", Thatchwick = "thatchVillage", Sunspire = "sunspireOasis";
+        public const string TauWillowbrook = "tauWillowbrookVillage", Oakhaven = "oakhavenVillage", Thatchwick = "thatchVillage", Sunspire = "sunspireOasis", SolaraOasis = "solaraOasis", Aetherhaven = "aetherhaven";
         /// <summary>World units a buyer may stand from the seller: the talk range plus some slack for movement the server saw last.</summary>
         public const float ReachUnits = 44f;
 
@@ -45,6 +45,8 @@ namespace ZenoniaProto.Rpg
                 case "tauMira": return TauWillowbrook;
                 case "herbalistWren": return Thatchwick;
                 case "apothecaryNara": return Sunspire;
+                case "solaraZahra": return SolaraOasis; // Leo trade city (07/12/2026)
+                case "aetherCeleste": return Aetherhaven; // Aquarius cloud city (07/12/2026)
                 default: return null;
             }
         }

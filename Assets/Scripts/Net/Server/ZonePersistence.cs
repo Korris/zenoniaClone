@@ -39,7 +39,8 @@ namespace ZenoniaProto
             public int AccountRev;
         }
 
-        [Serializable] class AccountDto { public int rev; public AccountState state; }
+        [Serializable] class WalletDto { public int paid, free; }
+        [Serializable] class AccountDto { public int rev; public AccountState state; public WalletDto wallet; }
         [Serializable] class RedeemDto { public string sessionId, userId; public CharacterDetail character; public AccountDto account; }
         [Serializable] class KeptDto { public string characterId; public int rev; public string why; public SaveData state; }
 
@@ -225,9 +226,12 @@ namespace ZenoniaProto
                 KeptPath = keptPath,
                 Ok = true, CharacterId = dto.character.id, SessionId = dto.sessionId, UserId = dto.userId, Rev = dto.character.rev, Name = DevLoginStub.SanitizeName(dto.character.name),
                 Def = def, Save = save, State = SaveSerializer.Restore(save),
-                Account = AccountState.Sanitize(dto.account != null ? dto.account.state : null), AccountRev = dto.account != null ? dto.account.rev : 0, // an older API without accounts: a fresh one, rev 0
+                Account = WithWallet(AccountState.Sanitize(dto.account != null ? dto.account.state : null), dto.account != null ? dto.account.wallet : null), AccountRev = dto.account != null ? dto.account.rev : 0, // an older API without accounts: a fresh one, rev 0
             };
         }
+
+        /// <summary>The Star Gem balance server-api holds (outside `state`) goes onto the account the zone keeps for this hero.</summary>
+        static AccountState WithWallet(AccountState a, WalletDto w) { if (w != null) { a.gemPaid = Math.Max(0, w.paid); a.gemFree = Math.Max(0, w.free); } return a; }
 
         static LoadedCharacter Refused(RejectReason why, string text) { return new LoadedCharacter { Refusal = why, Text = text }; }
 

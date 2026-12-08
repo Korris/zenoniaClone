@@ -11,6 +11,8 @@
  *  tickets{_id=sha256(ticket), characterId, userId, expiresAt(TTL)}
  *  accounts{_id=userId, rev, state(AccountState shape: gacha pets/pity/daily-weekly rewards), recentOps, createdAt}
  *    one per user, not per character; _id is already the only lookup key, no extra index needed
+ *  accounts.wallet{paid, free}: Star Gem balance, OUTSIDE state (zone account writes never touch it); only services/wallet-service.js changes it, in a transaction with a gem_ledger row
+ *  gem_ledger{opId uniq, userId, kind grant|purchase|spend|refund|adjust, paid, free (deltas), after{paid,free}, sku?, platform?, orderId?, actor, reason?, at}: append-only, no API edits or deletes it
  *  ledger{characterId, reqId, type, ...} audit trail of economy ops; a trade entry carries a unique tradeId, which is what makes a commit idempotent
  *    (an 'account' entry additionally carries userId and before/after currency snapshots, see services/account-service.js)
  *  card_wagers{_id=matchId, status held|settled|refunded, zoneId, createdAt, expiresAt, a/b{characterId,userId,deck[8],lockedIds}, result, pick, settledAt, refundedAt, credited}
@@ -33,6 +35,8 @@ export async function ensureIndexes(db) {
   await db.collection('tickets').createIndex({ expiresAt: 1 }, { expireAfterSeconds: 0 });
   await db.collection('ledger').createIndex({ characterId: 1, at: -1 });
   await db.collection('ledger').createIndex({ tradeId: 1 }, { unique: true, partialFilterExpression: { tradeId: { $type: 'string' } } });
+  await db.collection('gem_ledger').createIndex({ opId: 1 }, { unique: true }); // the same grant / purchase / spend never counts twice
+  await db.collection('gem_ledger').createIndex({ userId: 1, at: -1 });
   await db.collection('card_wagers').createIndex({ status: 1, expiresAt: 1 });
   await db.collection('card_wagers').createIndex({ status: 1, zoneId: 1 });
   await db.collection('card_wagers').createIndex({ 'a.characterId': 1 });

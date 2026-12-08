@@ -136,6 +136,8 @@ namespace ZenoniaProto
                 int plus = EnhanceStats.Level(item);
                 v.Count.text = plus > 0 ? "+" + plus : "";
                 if (item != null) v.SetIcon(LootSprites.Icon(item), Color.white);
+                else if (slot == Slots.Offhand && RpgClasses.IsTwoHanded(p.ClassId)) // locked: the greatsword takes both hands, a faint copy of it sits here
+                    v.SetIcon(LootSprites.Icon(p.GetEquipped(Slots.Weapon) ?? new Item { slot = Slots.Weapon, itemLevel = 1, classId = p.ClassId }), new Color(0.55f, 0.6f, 0.7f, 0.3f), 0.7f);
                 else // greyed outline of what belongs there
                 {
                     bool classGear = slot == Slots.Weapon || slot == Slots.Offhand;

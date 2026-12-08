@@ -241,7 +241,7 @@ public class TaurusMeadowCampsTests
         string spawn = File.ReadAllText(TaurusMapTests.RepoFile("Assets/Scripts/MapSpawnTable.cs"));
         Assert.Contains("TauBramblebackNestTile = new Vector2Int(8, 5)", spawn);
         Assert.Contains("case TauCloverMeadowsId: return TauBramblebackNestTile;", spawn);
-        Assert.Contains("mapId == TauCloverMeadowsId || mapId == TauAncientRootShrineId; }", spawn); // HasOwnBoss: the kill is saved per map, never the Frostfang King's flag
+        Assert.Contains("mapId == TauCloverMeadowsId || mapId == TauAncientRootShrineId || mapId == ClockworkOutskirtsId || mapId == HallOfJudgementId || mapId == GalecrestFrontierId || mapId == CelestialArcheryGroundsId || mapId == LunarReefTempleId || mapId == NullstarWastesId || mapId == GildedDunesId || mapId == EmbermawCalderaId; }", spawn); // HasOwnBoss: the kill is saved per map, never the Frostfang King's flag
         // the boss is far from the road a newbie takes (the road to the door passes the junction at x 46-49, row 12-15, 30+ tiles east of the nest's centre)
         Assert.True(TaurusMapTests.Dist(8, 5, 47, 20) > 30);
         // the boss's leash (6.5 tiles) keeps it inside the 12-wide nest

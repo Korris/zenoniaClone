@@ -80,11 +80,11 @@ namespace ZenoniaProto
                 anim = steps != null && comboStep >= 1 && comboStep <= steps.Length ? steps[comboStep - 1]
                     : finisherStep ? "attack3" : (((comboStep - 1) % 2) + 1 == 1 ? "attack1" : "attack2");
                 int n = Mathf.Max(1, view.FrameCount(anim, facing));
-                ComboHit swing = proxy ? (cls.Hits.Length > 0 ? cls.Hits[0] : null) : combo.CurrentHit;
+                ComboHit swing = proxy ? (comboStep >= 1 && comboStep <= cls.Hits.Length ? cls.Hits[comboStep - 1] : cls.Hits.Length > 0 ? cls.Hits[0] : null) : combo.CurrentHit;
                 if (cls.LockTargetMelee && cls.Id == HeroClass.Warrior && swing != null) // Assassin locks too (2026-12-03) but strikes in place: even frames, no lunge
                 {
                     // Warrior heavy slash (WarriorSlashFeel): impact frame on the blow, visual hit-stop, lunge toward the locked monster (else the facing)
-                    float total = swing.TotalMs, vis = WarriorSlashFeel.VisualMs(phase * total, total, !proxy && slashConnected);
+                    float total = swing.TotalMs, vis = WarriorSlashFeel.VisualMs(swing, phase * total, !proxy && slashConnected && connectedStep == comboStep);
                     frame = WarriorSlashFeel.Frame(n, vis, total);
                     rigPhase = total > 0f ? vis / total : -1f;
                     Vector2 toward = DirVec[drawFacing];
@@ -107,10 +107,13 @@ namespace ZenoniaProto
             }
             view.RigPhase = rigPhase;
             if (view.IsSoft) { UpdateDir8(); view.Dir8 = dir8; view.ViewYaw = View25D.YawDeg; } // view-only 8-way facing (HeroController.Dir8.cs)
-            // Raised over whatever stands in front of the landing line while in the air.
-            view.Show(anim, drawFacing, frame, GameConfig.OrderBase(y - skillPoseLift), (skillPoseAnim != null && anim == skillPoseAnim ? skillPoseAlpha : 1f) * CrowdFadeAlpha());
-            view.Lean(anim == "walk", facing, GameClock.Dt);
-            view.Lift(skillPoseLift, skillPoseSideways, lunge);
+            if (!RenderMounted(GameConfig.OrderBase(y), CrowdFadeAlpha())) // riding: idle rider on the mount, 4 directions (HeroController.Mount.cs)
+            {
+                // Raised over whatever stands in front of the landing line while in the air.
+                view.Show(anim, drawFacing, frame, GameConfig.OrderBase(y - skillPoseLift), (skillPoseAnim != null && anim == skillPoseAnim ? skillPoseAlpha : 1f) * CrowdFadeAlpha());
+                view.Lean(anim == "walk", facing, GameClock.Dt);
+                view.Lift(skillPoseLift, skillPoseSideways, lunge);
+            }
             view.TickDashTrail(!dead && dashLeft > 0f, GameClock.Dt * 1000f);
             UpdateFrozenFx();
             UpdatePoisonFx();

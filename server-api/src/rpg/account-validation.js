@@ -1,4 +1,5 @@
 import { z } from 'zod';
+import { OWNABLE_MOUNT_IDS, PREMIUM_MOUNT_IDS } from './mount-ids.js';
 import { ACCOUNT_HISTORY_MAX, MAX_INT, PET_IDS, PET_MAX_LEVEL, PET_MAX_STARS } from './rpg-constants.js';
 
 // Mirrors Assets/Scripts/Rpg/Account/AccountState.cs (JsonUtility, OwnedPet/PullRecord/AccountState, version 2 = PetRules).
@@ -54,6 +55,8 @@ export const accountStateSchema = z
     rewardWeek: z.number().int().min(0).max(1_000_000).default(0),
     weekWantedClaims: z.number().int().min(0).max(WANTED_PER_WEEK).default(0),
     weekBossKills: z.number().int().min(0).max(999).default(0),
+    // Mounts the ACCOUNT owns (every hero rides them); boar is free and never listed. Gold mounts come from the zone, premium ones only from gem-shop/buy.
+    mounts: z.array(z.enum(OWNABLE_MOUNT_IDS)).max(OWNABLE_MOUNT_IDS.length).default([]),
   })
   .superRefine((s, ctx) => {
     const dup = (arr, path, label) => {
@@ -65,6 +68,7 @@ export const accountStateSchema = z
     };
     dup(s.pets.map((p) => p.id), 'pets', 'pet id');
     dup(s.compensated, 'compensated', 'pet id');
+    dup(s.mounts, 'mounts', 'mount id');
   });
 
 /** Brand-new account: no pets/pulls yet, nothing claimed today or this week. */
@@ -108,6 +112,13 @@ export function findAccountTamper(oldState, newState) {
   }
   for (const id of oldState.compensated) {
     if (!newState.compensated.includes(id)) return `compensated ${id} is missing`;
+  }
+  for (const id of oldState.mounts) {
+    if (!newState.mounts.includes(id)) return `mount ${id} is missing`;
+  }
+  // Premium mounts are paid in Star Gem: only POST gem-shop/buy may add one, never a plain account write.
+  for (const id of PREMIUM_MOUNT_IDS) {
+    if (newState.mounts.includes(id) && !oldState.mounts.includes(id)) return `premium mount ${id} added without a Star Gem purchase`;
   }
   if (oldState.starterGiven && !newState.starterGiven) return 'starterGiven went from true to false';
   if (newState.totalPulls < oldState.totalPulls) return `totalPulls went from ${oldState.totalPulls} to ${newState.totalPulls}`;

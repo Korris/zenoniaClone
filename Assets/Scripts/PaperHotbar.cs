@@ -58,7 +58,7 @@ namespace ZenoniaProto
             bool dashArt = PaperArt.Has(PaperPiece.CDash); // the cut button is round: it sits in a slot like the attack button
             if (dashArt) PaperHudCompact.Plate(TouchControls.Place(root, "DashSlot", Origin, x, SlotY, Slot), PaperPiece.CHotbarSlot, 8f);
             dashIcon = PaperTouchPad.BuildDash(root, Origin, new Vector2(x, SlotY), dashArt ? Slot - 8f : Slot, 8f);
-            Key(x, InputAdapter.KeyLabel(GameKey.Dash, 1)); // "Shift" (K, the first key of the row, dashes too)
+            Key(x, InputAdapter.KeyLabel(GameKey.Dash)); // "K" (Shift no longer dashes, 04/12/2026)
             pageKey = InputAdapter.KeyLabel(GameKey.SkillPage);
             BuildPage(x + Slot * 0.5f + Near + PageW * 0.5f);
             BuildExp();

@@ -100,7 +100,9 @@ namespace ZenoniaProto
             messageText = W.Txt(win, "Message", 420f, 16f, 250f, 40f, "", 15, RoSoftTheme.GoldText, TextAnchor.MiddleCenter);
             messageText.horizontalOverflow = HorizontalWrapMode.Wrap;
 
-            Image gold = W.Img(win, "GoldPill", 680f, 14f, 186f, 38f, "bag-gold-pill"); // coin painted on its left end
+            Image gold = W.Img(win, "GoldPill", 680f, 14f, 186f, 36f, "bag-pill-white"); // same capsule as the gem pill; the game gold coin on its left end
+            gold.color = RoSoftTheme.Hex("#FFF6E2"); // a hint of warm gold
+            LootSprites.CoinOn(W.Img(gold.transform, "Coin", 6f, 3f, 30f, 30f, null)); // ~85 % of the capsule (ChatGPT review 2)
             goldText = W.Txt(gold.transform, "Gold", 40f, 0f, 104f, 35f, "", 18, W.Ink, TextAnchor.MiddleRight);
             W.Clickable(W.Img(gold.transform, "Plus", 150f, 2f, 32f, 32f, "btn-plus", true), () => Flash("Gold comes from monsters, quests and selling gear."));
 

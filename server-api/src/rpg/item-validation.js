@@ -1,5 +1,6 @@
 import { z } from 'zod';
 import { ALBUM_MILESTONES, APPEARANCE_HAIR_COLORS, APPEARANCE_OUTFIT_COLORS, CARD_COUNT, CARD_DECK_MAX, CARD_IDS, CARD_MAX_STACK, CLASS_IDS, GEM_MAX_ROWS, GEM_SLOTS, HEADGEAR_COUNT, HEADGEAR_TEMPLATE_IDS, INVENTORY_SIZE, MAX_ENHANCE, MAX_INT, MAX_ITEM_SOCKETS, MAX_LEVEL, MAX_STONES, PET_IDS, PET_MAX_DURABILITY, PET_TEAM_SIZE, PET_TEMPLATE_IDS, RARITIES, SKILL_COUNT, SKILL_MAX_RANK, SLOTS } from './rpg-constants.js';
+import { ALL_MOUNT_IDS } from './mount-ids.js';
 
 // Field names match Assets/Scripts/Rpg/Item.cs (Item, ItemStats) and SaveSerializer.cs (SaveData) so Unity's JsonUtility reads them as-is.
 
@@ -91,6 +92,8 @@ export const stateSchema = z
     cardNpcFirstWins: z.number().int().min(0).max(0xffff).default(0), // bit per duel NPC beaten once
     cardHelp: z.number().int().min(0).max(7).default(0), // bit per first-time card hint shown (bit 0 = guided tour of More > Cards, bit 1 = first PvP risk box confirmed, bit 2 = Orin Guidance accepted); older saves = 0 = not shown yet
     cardRank: z.object({ season: int0.default(0), mmr: int0.default(0), lp: int0.default(0), wins: int0.default(0), losses: int0.default(0), draws: int0.default(0), best: int0.default(0), prevBest: int0.default(0), rewards: z.number().int().min(0).max(31).default(0) }).default({}), // rewards = bit per tier (Bronze..Diamond) reached at a season end
+    // SaveData.mountPick: the mount C rides ('' = the free boar). Which mounts exist is ACCOUNT data (accounts.state.mounts); the zone checks ownership. Absent = ''.
+    mountPick: z.union([z.enum(ALL_MOUNT_IDS), z.literal('')]).catch('').default(''), // an id this server does not know (rollback, old build) = the free boar, like the C# side
     inventory: z.array(itemSchema).max(INVENTORY_SIZE).default([]),
     equipment: z.array(itemSchema).max(SLOTS.length).default([]),
     // Skill tree (SaveData.skillRanks / skillSlots): ranks by tree index, magazine slot -> tree index or -1. Absent in old saves = nothing learned.

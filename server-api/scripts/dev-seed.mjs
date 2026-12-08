@@ -13,6 +13,7 @@ const doc = await col.findOne({ nameLower: name });
 if (!doc) throw new Error(`no character ${name}`);
 if (doc.session) console.log('warning: the character holds a session lock');
 const state = doc.state;
+state.version = Math.max(state.version ?? 0, 7); // SaveSerializer.SaveVersion: the zone turns an older save into a NEW character (Taurus V4), which would throw every seeded value away
 if (arg('--gold')) state.gold = Number(arg('--gold'));
 if (arg('--stones')) state.upgradeStone = Number(arg('--stones'));
 if (arg('--level')) state.level = Number(arg('--level')); // the pet combat slot opens at Lv 5 (PetRules.SlotUnlockLevel)

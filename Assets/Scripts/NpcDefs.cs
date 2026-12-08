@@ -84,6 +84,30 @@ namespace ZenoniaProto
                 "Fresh potions for brave adventurers! A little preparation goes a long way.", "Don't wait until you're in trouble to buy a potion, sweetheart!") },
             { "tauFinn", Def("tauFinn", "Gatekeeper Finn", Down, false,
                 "The east gate leads to Clover Meadows. Watch out for those little Clover Slimes!", "The ancient forest beyond the meadows is dangerous. Don't venture too far unprepared!") },
+            // Solara Oasis (Leo, Lv72-78 trade city, 07/12/2026): art reused from the old Sunspire Oasis desert folk (no new art yet). Zahra: potion shop; Karim: T7 gear shop;
+            // Amun / Riya / Tariq: dialogue (the airship to Skydrift Isles, Cinderfall and Gilded Dunes are not built yet).
+            { "solaraZahra", DefArt("solaraZahra", "Zahra", "apothecaryNara", Down, false,
+                "Oasis water, desert aloe and sunflower honey: the dunes forgive no one who walks out thirsty.", "Large bottles for the long road south, friend.") },
+            { "solaraKarim", DefArt("solaraKarim", "Smith Karim", "blacksmithKhaled", Left, false,
+                "Sunsteel, folded in the heat of a dying sun. Nothing finer this side of Cinderfall.", "The beasts of the Gilded Dunes bite through lesser armour. Choose well.") },
+            { "solaraElderAmun", DefArt("solaraElderAmun", "Elder Amun", "elderSahir", Down, false,
+                "Welcome to Solara, traveller. Our lake is the last gift of the old Sun Empire.", "The palace above remembers the kings who ruled before the sun began to fade.") },
+            { "solaraCaptainRiya", DefArt("solaraCaptainRiya", "Captain Riya", "bountyLeila", Down, false,
+                "This airship flies to Aetherhaven, the city above the clouds. Step into the light by the gangway when you're ready.", "Hold on to something. The winds over the Skydrift Isles are kind, but never gentle.") },
+            { "solaraGuardTariq", DefArt("solaraGuardTariq", "Gate Guard Tariq", "guardRook", Down, false,
+                "Beyond the sun gate lie the Gilded Dunes. Sunfang beasts hunt there, and worse.", "The gate stays shut until the scouts return.\n(Gilded Dunes: coming soon)") },
+            // Aetherhaven (Aquarius "Skydrift Isles", Lv79-84 cloud city with the airship dock, 07/12/2026): art reused from the Taurus / Oakhaven folk (no new art yet).
+            // Celeste: potion shop (Nimbus Bazaar); Brannoc: T8 gear (Cloudsteel Forge); Aurelian / Zephyra / Kael: dialogue (Skydrift Archipelago not built yet).
+            { "aetherCeleste", DefArt("aetherCeleste", "Celeste", "healerNina", Down, false,
+                "Cloud dew, sky lily and a drop of the Aquarius spring: nothing heals cleaner up here.", "The air is thin above the clouds. Carry more than you think you need.") },
+            { "aetherBrannoc", DefArt("aetherBrannoc", "Smith Brannoc", "tauBram", Down, false,
+                "Cloudsteel, tempered in wind instead of water. Light as a feather, hard as a mountain.", "The beasts of the Skydrift Isles strike from every side. Armour up before you leave the city.") },
+            { "aetherElderAurelian", DefArt("aetherElderAurelian", "Elder Aurelian", "elderRowan", Down, false,
+                "Welcome to Aetherhaven, traveller. The Bearer of Waters watches over every soul above the clouds.", "Our spring never runs dry. Where its water falls, it turns to crystal and holds these isles in the sky.") },
+            { "aetherCaptainZephyra", DefArt("aetherCaptainZephyra", "Captain Zephyra", "merchantDale", Down, false,
+                "The Zephyr sails for Solara Oasis whenever you're ready. Step into the light by the gangway.", "Down there the sun is dying, they say. Up here we just call it a warm afternoon.") },
+            { "aetherSkyguardKael", DefArt("aetherSkyguardKael", "Skyguard Kael", "guardRook", Down, false,
+                "The Westwind Gate leads to the Skydrift Archipelago. The wind bridges are sealed for now.", "Storm rifts tore the outer isles apart. Nobody crosses until the bridges hold again.\n(Skydrift Archipelago: coming soon)") },
             // Oakhaven's blacksmith (world-map-2 step 1): same look as the carpenter, a hammer at the forge.
             { "smithBram", DefArt("smithBram", "Bram", "carpenterBrol", Down, false,
                 "Steel and leather, nothing fancy, but it holds an edge.", "Oakhaven forges plain gear. Good enough until you see higher country.") },

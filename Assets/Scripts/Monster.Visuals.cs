@@ -43,6 +43,7 @@ namespace ZenoniaProto
         /// <summary>Attack frame index (0..3) like the web renderer, or -1 when not striking.</summary>
         int AttackIndex()
         {
+            if (swing != null) return SwingAttackIndex(swing); // weapon monsters: paced round the strike instant (Monster.Swing.cs)
             if (state == State.Windup) return timer > def.WindupMs * 0.5f ? 0 : 1;
             if (state == State.Cooldown)
             {
@@ -65,7 +66,7 @@ namespace ZenoniaProto
             body.color = !fx && flash > 0f ? new Color(1f, 0.55f, 0.55f, alpha) : new Color(tint.r, tint.g, tint.b, alpha);
             FeelMaterials.SetFlash(body, fx ? Mathf.Clamp01(flash / (flashLen * 0.6f)) : 0f, flashCap);
             float jitter = fx && !def.IsBoss ? (Time.frameCount % 2 == 0 ? FeelConfig.HitJitterUnits : -FeelConfig.HitJitterUnits) : 0f; // a boss is too heavy to jitter (it is not shoved either)
-            body.transform.localPosition = new Vector3(jitter, AirLift(), 0f);
+            body.transform.localPosition = new Vector3(jitter + SwingShiftX(), AirLift(), 0f); // + swing coil / lunge / shudder (Monster.Swing.cs)
         }
 
         void Render()
@@ -81,6 +82,7 @@ namespace ZenoniaProto
             Sprite[] attackRow = SpriteSheet.Row(attack, facing);
             Sprite[] walkRow = SpriteSheet.Row(walk, facing);
             int ai = proxy ? proxyAttack : AttackIndex();
+            UpdateSwingFx(ai); // glint / trail of a weapon swing (Monster.Swing.cs)
             bool wantedCasting = state == State.Telegraph || state == State.Execute; // skill telegraph / impact: Monster.WantedTelegraphVisuals.cs
             Sprite s = null;
             if (wantedCasting && TryWantedCastFrame(out s)) { }

@@ -1,6 +1,7 @@
 using System;
 using System.Collections.Generic;
 using UnityEngine;
+using ZenoniaProto.Net;
 using ZenoniaProto.Rpg;
 
 namespace ZenoniaProto
@@ -15,8 +16,9 @@ namespace ZenoniaProto
     {
         const int MaxSends = 3;
 
-        [Serializable] class RevDto { public int rev = -1; }
-        [Serializable] class AccountDto { public int rev = -1; public AccountState state; }
+        [Serializable] class WalletDto { public int paid, free; }
+        [Serializable] class RevDto { public int rev = -1; public WalletDto wallet; }
+        [Serializable] class AccountDto { public int rev = -1; public AccountState state; public WalletDto wallet; }
 
         readonly ZoneApiHttp http;
         readonly string characterId, sessionId;
@@ -46,6 +48,8 @@ namespace ZenoniaProto
 
         void Attempt(AccountJob job, bool reloaded)
         {
+            if (job.Refresh) { Refresh(job); return; }
+            if (job.GemSku != null) { GemBuy(job, 1); return; }
             AccountState copy = live.Clone();
             ActionResult r;
             try { r = job.Compute(copy); }
@@ -63,6 +67,7 @@ namespace ZenoniaProto
                     RevDto d = Parse<RevDto>(text);
                     if (d != null && d.rev >= 0) rev = d.rev;
                     live.CopyFrom(copy);
+                    if (d != null) AdoptWallet(d.wallet); // CopyFrom brought the copy's balance: the answer's is the truth
                     Finish(job, r);
                 }
                 else if (status == 409 && !reloaded) Reload(job);
@@ -84,9 +89,50 @@ namespace ZenoniaProto
                 if (d == null || d.state == null || d.rev < 0) { Finish(job, ActionResult.Fail("Could not save, try again")); return; }
                 rev = d.rev;
                 live.CopyFrom(AccountState.Sanitize(d.state));
+                AdoptWallet(d.wallet);
                 Attempt(job, true);
             });
         }
+
+        /// <summary>Star Gem purchase: one server-api call (it charges the wallet and adds the mount in one transaction). No answer: send the same reqId again (replay-safe); a lost race on the rev: once more.</summary>
+        void GemBuy(AccountJob job, int sends)
+        {
+            http.GemShopBuy(characterId, sessionId, job.ReqId, job.GemSku, (status, text) =>
+            {
+                if (status >= 200 && status < 300)
+                {
+                    AccountDto d = Parse<AccountDto>(text);
+                    if (d == null || d.state == null || d.rev < 0) { Finish(job, ActionResult.Fail("Could not buy, try again")); return; }
+                    rev = d.rev;
+                    live.CopyFrom(AccountState.Sanitize(d.state));
+                    AdoptWallet(d.wallet);
+                    Finish(job, ActionResult.Success(job.OkText));
+                    return;
+                }
+                if ((status == 0 || status == 409) && sends < MaxSends) { GemBuy(job, sends + 1); return; }
+                string code = ZoneApiReplyParser.Reply(status, text).Code;
+                Debug.LogWarning("[ZenoniaProto] account: gem buy " + job.GemSku + " of character " + characterId + " refused (" + status + " " + code + ")");
+                Finish(job, ActionResult.Fail(code == "insufficient_gems" ? "Not enough Star Gem" : code == "already_owned" ? "You already own this mount" : status == 0 ? "The server is busy, try again" : "Could not buy, try again"));
+            });
+        }
+
+        /// <summary>Re-reads the account and wallet (nothing is written). A failed read just answers Ok: the player keeps the numbers it had.</summary>
+        void Refresh(AccountJob job)
+        {
+            http.AccountGet(characterId, sessionId, (status, text) =>
+            {
+                AccountDto d = status >= 200 && status < 300 ? Parse<AccountDto>(text) : null;
+                if (d != null && d.state != null && d.rev >= 0)
+                {
+                    rev = d.rev;
+                    live.CopyFrom(AccountState.Sanitize(d.state));
+                    AdoptWallet(d.wallet);
+                }
+                Finish(job, ActionResult.Success());
+            });
+        }
+
+        void AdoptWallet(WalletDto w) { if (w != null) { live.gemPaid = Math.Max(0, w.paid); live.gemFree = Math.Max(0, w.free); } }
 
         void Finish(AccountJob job, ActionResult r)
         {

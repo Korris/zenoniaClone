@@ -1,0 +1,101 @@
+{
+ "note": "Tools/build-mount-sheets.py; rows down, up, left, right; seat = rider crotch (cell px, y down) per frame; cut = rows below are drawn over the rider",
+ "sheet": "Sprites/mounts/voidfang-kirin/run",
+ "cell": 448,
+ "feet": 440,
+ "unitsPerPx": 0.09571,
+ "rows": [
+  {
+   "seatX": [
+    224,
+    224,
+    224,
+    224
+   ],
+   "seatY": [
+    190,
+    190,
+    190,
+    191
+   ],
+   "cut": 0,
+   "clipBelow": 12,
+   "bob": [
+    0,
+    0,
+    0,
+    1
+   ],
+   "idle": 0
+  },
+  {
+   "seatX": [
+    224,
+    224,
+    224,
+    224
+   ],
+   "seatY": [
+    238,
+    238,
+    238,
+    238
+   ],
+   "cut": -1,
+   "clipBelow": 12,
+   "bob": [
+    0,
+    0,
+    0,
+    0
+   ],
+   "idle": 0
+  },
+  {
+   "seatX": [
+    253,
+    253,
+    253,
+    253
+   ],
+   "seatY": [
+    291,
+    290,
+    291,
+    297
+   ],
+   "cut": 279,
+   "clipBelow": 12,
+   "bob": [
+    0,
+    -1,
+    0,
+    6
+   ],
+   "idle": 0
+  },
+  {
+   "seatX": [
+    195,
+    195,
+    195,
+    195
+   ],
+   "seatY": [
+    291,
+    290,
+    291,
+    297
+   ],
+   "cut": 279,
+   "clipBelow": 12,
+   "bob": [
+    0,
+    -1,
+    0,
+    6
+   ],
+   "idle": 0
+  }
+ ]
+}

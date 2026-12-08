@@ -218,12 +218,13 @@ namespace ZenoniaProto
             c.Bg.raycastTarget = true;
             bool twoLines = false;
             float labelH = string.IsNullOrEmpty(text) ? 0f : twoLines ? 32f : 18f, pad = string.IsNullOrEmpty(text) ? 8f : 5f;
-            float picH = h - labelH - pad - (labelH == 0f ? pad : 0f), picW = g.Wide ? w - 2f * pad : Mathf.Min(w - 2f * pad, picH);
+            const float LabelBottom = 5f; // ChatGPT review 06/12: the names sat on the card's bottom edge
+            float picH = h - labelH - pad - (labelH == 0f ? pad : LabelBottom - 2f), picW = g.Wide ? w - 2f * pad : Mathf.Min(w - 2f * pad, picH);
             Transform picParent = c.Bg.rectTransform;
             float px = (w - picW) * 0.5f, py = pad;
             c.Pic = UiKit.Rect(picParent, "Pic", px, py, picW, picH).gameObject.AddComponent<RawImage>();
             c.Pic.raycastTarget = false;
-            c.Label = Txt(c.Bg.rectTransform, "Label", 3f, h - labelH - 2f, w - 6f, labelH, text, 14, Ink, TextAnchor.MiddleCenter);
+            c.Label = Txt(c.Bg.rectTransform, "Label", 4f, h - labelH - LabelBottom, w - 8f, labelH, text, 14, Ink, TextAnchor.MiddleCenter);
             c.Label.lineSpacing = 0.8f;
             c.Label.resizeTextForBestFit = true; c.Label.resizeTextMinSize = 12; c.Label.resizeTextMaxSize = 14; // min <= max, or best fit grows the window; 12 = ChatGPT's floor
             c.Label.verticalOverflow = VerticalWrapMode.Truncate;

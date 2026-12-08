@@ -54,6 +54,9 @@ namespace ZenoniaProto
             }
         }
 
+        /// <summary>True while the frame being simulated asks to ride (InputBits.Mounted).</summary>
+        public bool Mounted() { return (bits & InputBits.Mounted) != 0; }
+
         /// <summary>Ground point of the frame being simulated (null = none: the hero auto-picks, as the server will).</summary>
         public Vector2? CurrentAim() { return current.HasAim ? new Vector2(current.AimWorldX, current.AimWorldY) : (Vector2?)null; }
 

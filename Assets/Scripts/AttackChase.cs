@@ -75,7 +75,7 @@ namespace ZenoniaProto
                 if (!InputAdapter.PressedNoChase(GameKey.Attack)) return;
                 // One press engages (RO style, user 2026-11-20 "ấn attack 1 cái nó đánh 2 cái rồi dừng"): the monster in reach, else the nearest one to walk to.
                 target = hero.LockCandidateInReach(0f) ?? PickTarget(hero, hero.ChestPoint);
-                if (target == null) return; // nobody near: the slash whiffs where the hero stands
+                if (target == null) { owns = hero.CleavesCombo; return; } // nobody near: the slash whiffs where the hero stands; the Warrior combo does nothing (design 07/12)
                 startedAt = movedAt = now; lastPos = at;
             }
             owns = true; // swallow the player's presses (a held attack key would whiff every frame on the way)

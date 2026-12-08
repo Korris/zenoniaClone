@@ -17,6 +17,11 @@ namespace ZenoniaProto.Rpg
             new Tier { GoldMin = 100, GoldMax = 180, Potions = 2, PotionChance = 0.70, StoneChance = 0.10, GearChance = 0.05, ItemLevel = 8 },   // 1F, Lv6-8
             new Tier { GoldMin = 200, GoldMax = 350, Potions = 3, PotionChance = 0.80, StoneChance = 0.20, GearChance = 0.08, ItemLevel = 11 },  // 2F, Lv9-11
             new Tier { GoldMin = 350, GoldMax = 550, Potions = 4, PotionChance = 0.90, StoneChance = 0.35, GearChance = 0.12, ItemLevel = 14 },  // 3F, Lv12-14
+            // Hall of Judgement's coffer (Lv50 dungeon, 05/12/2026): about two Lv49 Executioners' gold (74-148 each) x 6, a good stone chance, gear at the dungeon's level
+            new Tier { GoldMin = 900, GoldMax = 1500, Potions = 4, PotionChance = 0.90, StoneChance = 0.45, GearChance = 0.15, ItemLevel = 50 },
+            // Celestial Archery Grounds' Starfall Quiver Chest (Lv57 dungeon, 05/12/2026, user "yes" to ChatGPT's reward in the boss court): about two Lv56 Bastions' gold (88-176 each) x 6,
+            // stone chance a step over Hall's, gear at the dungeon's level (the boss is Lv57)
+            new Tier { GoldMin = 1050, GoldMax = 1750, Potions = 4, PotionChance = 0.90, StoneChance = 0.50, GearChance = 0.16, ItemLevel = 57 },
         };
 
         public static List<LootEntry> Roll(ChestDef chest, string classId, Rand rand)

@@ -107,6 +107,7 @@ namespace ZenoniaProto
             timer = 600f;
             animTimer = Random.value * 1000f;
             headless = NetMode.NoViews;
+            swing = MonsterSwingStyle.For(def); // weapon swing pacing (also the server's snapshot frame) + trail: Monster.Swing.cs
             transform.position = new Vector3(x, y, 0f);
             if (headless) return; // server: no sprite sheets, shadow, body or HP bar
             LoadSheets();
@@ -202,8 +203,9 @@ namespace ZenoniaProto
         void Strike(HeroController hero)
         {
             if (def.Ranged != null) { FireRangedShot(hero); return; } // the projectile does the hitting (MonsterProjectile)
-            if (Vector2.Distance(hero.Position, new Vector2(x, y)) <= def.AttackRange + 10f || TouchesHero(hero, 10f))
-                hero.TakeDamage(CombatMath.Damage(def.Atk, 1f, hero.DefStat));
+            bool landed = Vector2.Distance(hero.Position, new Vector2(x, y)) <= def.AttackRange + 10f || TouchesHero(hero, 10f);
+            if (landed) hero.TakeDamage(CombatMath.Damage(def.Atk, 1f, hero.DefStat));
+            SwingStruck(hero, landed); // impact picture on the damage frame (Monster.Swing.cs)
             if (def.IsBoss) CameraFollow.AddTrauma(0.25f); // was 0.5: with the hurt shake on top it pinned the camera (2026-11-17)
         }
 
@@ -251,7 +253,7 @@ namespace ZenoniaProto
                 knockTotal = knockLeft = fx ? FeelConfig.KnockbackMs : KnockbackMs;
                 // 2026-11-15 (docs/reference/combo-knockback-chatgpt.md): a push (combo finisher or a skill) cancels the strike being wound up; the
                 // recovery only counts down once the slide ends (Think does not run while sliding). Hits that do not push leave the windup alone.
-                if (state == State.Windup) Enter(State.Cooldown, Rpg.StatusRules.KnockInterruptRecoverMs);
+                if (state == State.Windup) { Enter(State.Cooldown, Rpg.StatusRules.KnockInterruptRecoverMs); CancelSwingFx(); }
             }
             provoked = true;
             if (state == State.Idle || state == State.Wander || state == State.Return) { state = State.Chase; timer = 0f; }

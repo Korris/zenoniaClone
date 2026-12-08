@@ -37,6 +37,7 @@ namespace ZenoniaProto.Rpg
         public int cardNpcFirstWins;                          // bit per duel NPC beaten once (phase 05)
         public CardRankData cardRank = new CardRankData();    // Ranked season (phase 07)
         public int cardHelp;                                  // bit per card hint already shown (CardCollection.HelpTutorial): the first-time guided hint (phase 08)
+        public string mountPick;                         // the mount C rides (PlayerState.Mounts); missing / not owned by the account = MountRules.DefaultId. Which mounts exist is ACCOUNT data (AccountState.mounts)
         public CharacterAppearanceData appearance; // look (hair style / colours / headgear); missing or stored = false in older saves = not chosen (no version bump needed)
     }
 
@@ -75,6 +76,7 @@ namespace ZenoniaProto.Rpg
             d.appearance = CharacterAppearanceData.Sanitize(p.Appearance, p.ClassId);
             d.chests = p.ChestCooldownsToList(d.savedAt);
             d.waypoints = new List<string>(p.Waypoints);
+            d.mountPick = p.MountPick;
             p.Cards.ToSave(d);
             return d;
         }
@@ -140,6 +142,7 @@ namespace ZenoniaProto.Rpg
             d.appearance = CharacterAppearanceData.Sanitize(raw.appearance, d.classId);
             d.chests = PlayerState.SanitizeChests(raw.chests);
             d.waypoints = PlayerState.SanitizeWaypoints(raw.waypoints);
+            d.mountPick = MountRules.Get(raw.mountPick) != null ? raw.mountPick : MountRules.DefaultId; // ownership is checked once the account is attached (PlayerState.AttachAccount)
             new CardCollection().Load(raw).ToSave(d); // sanitised copy of every card field
             return d;
         }
@@ -174,6 +177,7 @@ namespace ZenoniaProto.Rpg
             p.LoadDungeon(d.chests, d.waypoints); // after the quests: nothing here moves a quest
             p.Appearance = CharacterAppearanceData.Sanitize(d.appearance, p.ClassId);
             p.Cards.Load(d);
+            p.LoadMountPick(d.mountPick);
             for (int i = 0; i < p.Team.Length; i++) p.Team[i] = d.petTeam != null && i < d.petTeam.Count && d.petTeam[i] != null ? d.petTeam[i] : i == 0 ? d.petId ?? "" : "";
             p.RecomputeStats();
             p.Hp = Math.Min(p.MaxHp, d.hp > 0f ? d.hp : p.MaxHp); // never load a dead hero

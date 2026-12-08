@@ -13,6 +13,9 @@ namespace ZenoniaProto
     public sealed class MapTransfer : MonoBehaviour
     {
         const float FadeSeconds = 0.4f;
+        /// <summary>Airship ride (Solara Oasis dock <-> Aetherhaven harbour, AetherhavenMap.IsAirshipRoute): a slower fade through cloud white-blue instead of black.</summary>
+        const float FlightFadeSeconds = 1.1f;
+        static readonly Color SkyVeil = new Color(0.86f, 0.93f, 1f);
         static MapTransfer instance;
 
         Transform world;
@@ -21,6 +24,7 @@ namespace ZenoniaProto
         int phase; // 0 idle, 1 fading out, 2 fading in
         MapPortal portal;
         System.Action onlineArrive;
+        bool flight; // this transfer is an airship ride
 
         /// <summary>True while a fade is running (input is ignored by the hero because the clock is paused).</summary>
         public static bool Busy { get { return instance != null && instance.phase != 0; } }
@@ -57,8 +61,18 @@ namespace ZenoniaProto
         {
             if (instance == null || instance.phase != 0 || !NetMode.IsOffline || MapRegistry.Get(p.TargetMapId) == null) return;
             instance.portal = p;
+            instance.flight = AetherhavenMap.IsAirshipRoute(MapRegistry.Current != null ? MapRegistry.Current.Id : null, p.TargetMapId);
             instance.phase = 1;
             instance.timer = 0f;
+        }
+
+        /// <summary>Online the server only says "moved": the local hero still stands on the portal tile it took, so read the route from there.</summary>
+        static bool OnAirshipPortal()
+        {
+            HeroController h = GameSession.Hero;
+            IGameMap map = MapRegistry.Current;
+            MapPortal p;
+            return h != null && map != null && MapPortals.TryFind(map.Portals, h.Position.x, h.Position.y, out p) && AetherhavenMap.IsAirshipRoute(map.Id, p.TargetMapId);
         }
 
         /// <summary>
@@ -71,7 +85,8 @@ namespace ZenoniaProto
             instance.onlineArrive = arrive;
             if (instance.phase != 1)
             {
-                instance.timer = instance.phase == 2 ? Mathf.Max(0f, FadeSeconds - instance.timer) : 0f; // told again while fading in: back out from the same darkness
+                if (instance.phase == 0) instance.flight = OnAirshipPortal();
+                instance.timer = instance.phase == 2 ? Mathf.Max(0f, instance.FadeTime - instance.timer) : 0f; // told again while fading in: back out from the same darkness
                 instance.phase = 1;
             }
             GameClock.Paused = true; // this very frame: the hero updates after the client
@@ -79,7 +94,7 @@ namespace ZenoniaProto
         }
 
         /// <summary>Puts the camera on its target without the smoothing lag.</summary>
-        static void SnapCamera()
+        internal static void SnapCamera()
         {
             Camera cam = Camera.main;
             CameraFollow follow = cam != null ? cam.GetComponent<CameraFollow>() : null;
@@ -125,18 +140,21 @@ namespace ZenoniaProto
             if (phase == 0) { CheckPortal(); return; }
             GameClock.Paused = true; // frozen sim: the hero neither walks nor takes hits during the fade
             timer += Time.unscaledDeltaTime;
-            float t = Mathf.Clamp01(timer / FadeSeconds);
+            float t = Mathf.Clamp01(timer / FadeTime);
+            Color c = flight ? SkyVeil : Color.black;
             if (phase == 1)
             {
-                veil.color = new Color(0f, 0f, 0f, t);
+                veil.color = new Color(c.r, c.g, c.b, t);
                 if (t >= 1f) { Arrive(); phase = 2; timer = 0f; }
             }
             else
             {
-                veil.color = new Color(0f, 0f, 0f, 1f - t);
-                if (t >= 1f) { phase = 0; GameClock.Paused = false; }
+                veil.color = new Color(c.r, c.g, c.b, 1f - t);
+                if (t >= 1f) { phase = 0; flight = false; GameClock.Paused = false; }
             }
         }
+
+        float FadeTime { get { return flight ? FlightFadeSeconds : FadeSeconds; } }
 
         void CheckPortal()
         {

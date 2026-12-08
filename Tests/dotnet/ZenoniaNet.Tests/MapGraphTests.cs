@@ -65,7 +65,7 @@ public class MapGraphTests
         while (open.Count > 0)
             foreach (MapPortal p in open.Dequeue().PortalsFor(true))
                 if (seen.Add(p.TargetMapId)) open.Enqueue(MapRegistry.Get(p.TargetMapId));
-        foreach (IGameMap map in MapRegistry.Live) Assert.True(seen.Contains(map.Id), map.Id + " cannot be reached from the start map");
+        foreach (IGameMap map in MapRegistry.Live) Assert.True(seen.Contains(map.Id) || System.Array.IndexOf(MapRegistry.UnlinkedTestMaps, map.Id) >= 0, map.Id + " cannot be reached from the start map"); // a region not built yet (Lunar Reef Temple): entered with --map
         foreach (IGameMap map in MapRegistry.Live) Assert.DoesNotContain(map.Id, System.Linq.Enumerable.Select(MapRegistry.Legacy, m => m.Id)); // no id shared with a pre-Taurus map
         foreach (IGameMap map in MapRegistry.Live) Assert.All(map.Portals, p => Assert.Contains(MapRegistry.Live, m => m.Id == p.TargetMapId)); // a live map never leads into the old world
     }
@@ -134,6 +134,10 @@ public class MapGraphTests
     [InlineData(WillowbrookMeadowsMap.MapId)]
     [InlineData(SunbreakFoothillsMap.MapId)]
     [InlineData(ScorpionGorgeMap.MapId)]
+    [InlineData(ClockworkOutskirtsMap.MapId)]
+    [InlineData(HallOfJudgementMap.MapId)]
+    [InlineData(GalecrestFrontierMap.MapId)]
+    [InlineData(CelestialArcheryGroundsMap.MapId)]
     public void EveryWalkableTileOfAPaintedMapConnectsToItsPortalsAndRowsUnderTheHudAreBlocked(string mapId)
     {
         IGameMap map = MapRegistry.Get(mapId);

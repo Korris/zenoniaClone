@@ -6,13 +6,13 @@ namespace ZenoniaProto
 {
     /// <summary>
     /// Sprites for loot, shared by the ground drops and the UI: the 96px item icons (Resources/Sprites/icons, built by Tools/build-item-icons.py)
-    /// and small generated pixel sprites for coins, HP / MP potions, upgrade stones and the soft rarity glow.
+    /// the painted gold coin, and small generated pixel sprites for the potion fallback, upgrade stones and the soft rarity glow.
     /// Generated sprites are 32px; `ppu` decides the world size (UI images ignore it).
     /// </summary>
     public static class LootSprites
     {
         public const float IconPpu = 8f;   // 96px icon => 12 world units on the ground
-        public const float SmallPpu = 4.5f; // 32px coin / potion / stone => about 7 units
+        public const float SmallPpu = 4.5f; // 32px potion / stone => about 7 units
         static readonly Dictionary<string, Sprite> Icons = new Dictionary<string, Sprite>();
         static Sprite coin, hpPotion, mpPotion, stone, glow;
         static readonly Sprite[] PotionArt = new Sprite[PotionCatalog.Sizes * 2];
@@ -88,21 +88,31 @@ namespace ZenoniaProto
 
         static Color32 C(float r, float g, float b, float a = 1f) { return new Color(r, g, b, a); }
 
-        /// <summary>Gold coin with a darker rim, an embossed centre and a highlight.</summary>
+        /// <summary>
+        /// The game's ONE gold coin (ChatGPT painted, RO Soft Fantasy: Resources/Sprites/ui/ro-soft/gold-coin.png, sources Assets/ArtLibrary/ui/gold-coin/src)
+        /// for the HUD / bag / shop / reward icons and the ground pickup. The PNG is cut tight to the coin, so its width = the coin, drawn
+        /// CoinWorldWidth units wide on the ground (the size of the old 32 px code-drawn coin), pivot at its bottom.
+        /// </summary>
         public static Sprite Coin()
         {
             if (coin != null) return coin;
-            coin = Paint((x, y) =>
-            {
-                float dx = (x - 0.5f) / 0.42f, dy = (y - 0.5f) / 0.42f, d = Mathf.Sqrt(dx * dx + dy * dy);
-                if (d > 1f) return C(0, 0, 0, 0);
-                if (d > 0.82f) return C(0.62f, 0.4f, 0.08f);
-                float light = Mathf.Clamp01(0.75f + (dy - dx) * 0.25f);
-                if (d > 0.5f && d < 0.6f) light *= 0.82f; // embossed inner ring
-                if (dx < -0.2f && dy > 0.2f && d < 0.72f) light = 1.15f; // highlight
-                return C(1f * light, 0.8f * light, 0.22f * light);
-            }, SmallPpu, new Vector2(0.5f, 0.1f));
+            var tex = Resources.Load<Texture2D>(CoinArt);
+            if (tex == null) { Debug.LogWarning("LootSprites: missing " + CoinArt); return null; }
+            coin = Sprite.Create(tex, new Rect(0, 0, tex.width, tex.height), new Vector2(0.5f, 0.04f), tex.width / CoinWorldWidth, 0, SpriteMeshType.FullRect);
             return coin;
+        }
+
+        const string CoinArt = "Sprites/ui/ro-soft/gold-coin";
+        const float CoinWorldWidth = 6f; // old coin: 27 px disc / SmallPpu 4.5
+
+        /// <summary>Shows the gold coin on a UI image (aspect kept).</summary>
+        public static UnityEngine.UI.Image CoinOn(UnityEngine.UI.Image img)
+        {
+            img.sprite = Coin();
+            img.color = Color.white;
+            img.preserveAspect = true;
+            img.enabled = img.sprite != null;
+            return img;
         }
 
         /// <summary>Painted icon of one potion size (Resources/Sprites/ui/potions); the Small one is also the ground pickup.</summary>

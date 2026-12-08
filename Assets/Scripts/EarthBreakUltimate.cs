@@ -64,7 +64,7 @@ namespace ZenoniaProto
             center = at ?? caster + DirVec[dir] * Range + new Vector2(0f, -6f);
             Vector2 toward = center - caster;
             toward = toward.sqrMagnitude > 1f ? toward.normalized : DirVec[dir]; // the sword flies from the hero toward the chosen spot
-            atk = owner.AtkStat * damageScale;
+            atk = owner.SkillAtkStat * damageScale;
             if (!NetMode.RendersFx) return; // headless server: damage timeline only, no picture
             WarriorEarthBreakLightFx.Build(owner, caster, center, toward, Radius, SlamMs, SmallStepMs, Rpg.LegacySkillNumbers.EarthBreakSmallHits, PenultMs, FinishMs, BurnAt, TotalMs);
             Pose();

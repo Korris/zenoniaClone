@@ -52,6 +52,7 @@ namespace ZenoniaProto.Rpg
         {
             Account = account;
             PetTeam.Sanitize(Team, Level, account);
+            FixMountPick();
             RecomputeStats();
         }
 

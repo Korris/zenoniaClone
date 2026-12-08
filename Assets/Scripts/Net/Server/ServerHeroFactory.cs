@@ -58,6 +58,7 @@ namespace ZenoniaProto
             if (state.Appearance != null && state.Appearance.stored) hero.NetHairStyle = (byte)state.Appearance.hairStyle; // the saved head, before the client says anything
             hero.AiHeld = p.Input.Held;
             hero.AiPressed = p.Input.Pressed;
+            hero.AiMounted = p.Input.Mounted;
             hero.StepGate = p.Input.Advance;
             hero.ExtraStepGate = p.Input.AdvanceExtra;
             hero.InputSeq = () => p.Input.State.LastSeq;

@@ -62,6 +62,7 @@ namespace ZenoniaProto
                 if (InputAdapter.Held(GameKey.Left)) bits |= InputBits.Left;
                 if (InputAdapter.Held(GameKey.Right)) bits |= InputBits.Right;
                 bits |= latched;
+                if (LocalPlayer.Hero != null && LocalPlayer.Hero.MountWanted) bits |= InputBits.Mounted; // held: the player wants to ride (HeroController.Mount.cs)
             }
             LastHasAim = Live && aimLatched && InputBits.SkillIndex(bits) >= 0;
             LastAim = aim;

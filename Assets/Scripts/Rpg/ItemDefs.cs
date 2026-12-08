@@ -76,7 +76,6 @@ namespace ZenoniaProto.Rpg
             G(Slots.Boots, "swiftBoots", "Swift Boots", 5, new ItemStats { def = 2, speedMult = 0.06f });
             G(Slots.Boots, "knightGreaves", "Knight Greaves", 10, new ItemStats { def = 4, speedMult = 0.09f });
             // Offhands: one type per class; `enhanceStat` is legacy (offhand +N now feeds SecondWeapon; display names only changed, ids kept for saves).
-            O("shield", "Kite Shield", "def", new ItemStats { def = 3, maxHp = 10 });
             O("dagger", "Off-hand Dagger", "atk", new ItemStats { atk = 2, critChance = 0.02f });
             O("robot", "Drone", "atk", new ItemStats { atk = 3 });
             O("spirit", "Holy Shield", "maxHp", new ItemStats { def = 2, maxHp = 10, maxMp = 6 }); // the cleric's shield: softer than the warrior's, id kept for saves

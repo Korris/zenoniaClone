@@ -1,0 +1,101 @@
+{
+ "note": "Tools/build-mount-sheets.py; rows down, up, left, right; seat = rider crotch (cell px, y down) per frame; cut = rows below are drawn over the rider",
+ "sheet": "Sprites/mounts/galebeak-runner/run",
+ "cell": 448,
+ "feet": 440,
+ "unitsPerPx": 0.07565,
+ "rows": [
+  {
+   "seatX": [
+    224,
+    224,
+    224,
+    224
+   ],
+   "seatY": [
+    184,
+    182,
+    185,
+    185
+   ],
+   "cut": 0,
+   "clipBelow": 12,
+   "bob": [
+    0,
+    -2,
+    1,
+    1
+   ],
+   "idle": 0
+  },
+  {
+   "seatX": [
+    224,
+    224,
+    224,
+    224
+   ],
+   "seatY": [
+    240,
+    232,
+    236,
+    233
+   ],
+   "cut": -1,
+   "clipBelow": 12,
+   "bob": [
+    0,
+    -8,
+    -4,
+    -7
+   ],
+   "idle": 0
+  },
+  {
+   "seatX": [
+    239,
+    239,
+    239,
+    239
+   ],
+   "seatY": [
+    288,
+    284,
+    288,
+    284
+   ],
+   "cut": 276,
+   "clipBelow": 12,
+   "bob": [
+    0,
+    -4,
+    0,
+    -4
+   ],
+   "idle": 0
+  },
+  {
+   "seatX": [
+    209,
+    209,
+    209,
+    209
+   ],
+   "seatY": [
+    288,
+    284,
+    288,
+    284
+   ],
+   "cut": 276,
+   "clipBelow": 12,
+   "bob": [
+    0,
+    -4,
+    0,
+    -4
+   ],
+   "idle": 0
+  }
+ ]
+}

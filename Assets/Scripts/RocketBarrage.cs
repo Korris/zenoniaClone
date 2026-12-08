@@ -53,7 +53,7 @@ namespace ZenoniaProto
             caster = owner.Position;
             dir = owner.Facing;
             center = caster + DirVec[dir] * Range * 0.78f + new Vector2(0f, CenterLift);
-            atk = owner.AtkStat * damageScale;
+            atk = owner.SkillAtkStat * damageScale;
             for (int i = 0; i < Rockets; i++) rockets[i] = MakeRocket(i);
             if (!NetMode.RendersFx || !MechanicLightLook.Active) return; // headless server: damage timeline only
             dim = MechanicLightLook.Dim(owner);

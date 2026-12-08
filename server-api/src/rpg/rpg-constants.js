@@ -14,6 +14,8 @@ export const HEADGEAR_TEMPLATE_IDS = HEADGEAR_KEYS.map((k) => `hat-${k}`);
 export const PET_TEMPLATE_IDS = ['pet-spirit', 'pet-imp']; // PetConfig.All: the only things the pet slot holds. Their bonuses live in C#, these items carry no stats.
 export const RARITIES = ['common', 'uncommon', 'rare', 'epic'];
 export const ENHANCEABLE_SLOTS = ['weapon', 'offhand'];
+/** RpgClasses.IsTwoHanded: classes whose weapon takes both hands, so nothing goes in the offhand (Warrior greatsword, 08/12/2026). */
+export const TWO_HANDED_CLASS_IDS = ['warrior'];
 /** EquipLevel.ByTier: hero level needed to equip gear of art tier itemLevel / 10 (clamped 0..9): T0 1, T(n) = n * 10 (16/11/2026). Every slot but pet; enhancement never raises it. */
 export const EQUIP_LEVEL_BY_TIER = [1, 10, 20, 30, 40, 50, 60, 70, 80, 90];
 export const requiredEquipLevel = (item) =>

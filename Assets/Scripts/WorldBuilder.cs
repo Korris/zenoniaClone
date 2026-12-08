@@ -36,6 +36,8 @@ namespace ZenoniaProto
             if (Map3D.Active) Map3D.Finish(mapRoot); // merge the generated props per cell
             DungeonLights.Build(mapRoot, map); // dark 2.5D dungeon: point lights from the props + floor light pools (no-op elsewhere)
             View25DGroundApron.Build(mapRoot, map); // 2.5D map: render-only forest border past every edge (no visible end of the ground)
+            NullstarAmbience.Build(mapRoot, map);   // Nullstar Wastes (06/12/2026): void ash, abyssal breath, dead-star crater pulse, cliff veins (no-op elsewhere)
+            UnderwaterAmbience.Build(mapRoot, map); // underwater map (Lunar Reef Temple, 05/12/2026): caustics, light shafts, bubbles, plankton, kelp, pearl glow (no-op elsewhere)
             BuildSolidOverlay(map);
         }
 
@@ -48,6 +50,7 @@ namespace ZenoniaProto
                     for (int c = 0; c < cols; c++) SpriteSheet.Unload(ChunkPath(map, r, c));
             else SpriteSheet.Unload(map.GroundTexture);
             SpriteSheet.Unload(map.GroundTexture + "-minimap");
+            PaintedMapOccluders.Unload(map);
         }
 
         static string ChunkPath(IGameMap map, int row, int col) { return map.GroundTexture + "-r" + row + "c" + col; }
@@ -85,13 +88,43 @@ namespace ZenoniaProto
         {
             overlayOn = !overlayOn;
             if (solidOverlay != null) solidOverlay.enabled = overlayOn;
+            if (!overlayOn) CollisionEditor.OverlayHidden();
+        }
+
+        public static bool SolidOverlayOn { get { return overlayOn; } }
+
+        /// <summary>Redraws the collision tint after the in-game CollisionEditor changed the current map's tiles.</summary>
+        public static void RefreshSolidOverlay()
+        {
+            if (mapRoot == null || builtMap == null) return;
+            if (solidOverlay != null)
+            {
+                Texture2D old = solidOverlay.sprite != null ? solidOverlay.sprite.texture : null;
+                Object.Destroy(solidOverlay.gameObject);
+                if (old != null) Object.Destroy(old);
+            }
+            BuildSolidOverlay(builtMap);
         }
 
         static int OverlayPx = 16; // overlay pixels per tile (16, or 8 on maps over 100 tiles): enough to see the prop ellipses / boxes and the rounded terrain corners
 
+        /// <summary>The solid triangle of a half tile (TileMapBase.HalfTiles.cs) in the overlay, yellow with a brighter diagonal edge.</summary>
+        static void PaintHalf(Color32[] px, int W, int mapH, int tx, int ty, int half)
+        {
+            int y0 = (mapH - 1 - ty) * OverlayPx;
+            for (int y = 0; y < OverlayPx; y++)
+                for (int x = 0; x < OverlayPx; x++)
+                {
+                    float u = (x + 0.5f) / OverlayPx, v = (y + 0.5f) / OverlayPx;
+                    if (!TileMapBase.InHalf(half, u, v)) continue;
+                    float d = half == CollisionEdits.HalfSW || half == CollisionEdits.HalfNE ? System.Math.Abs(u + v - 1f) : System.Math.Abs(u - v);
+                    px[(y0 + y) * W + tx * OverlayPx + x] = d < 1.6f / OverlayPx ? new Color32(255, 250, 120, 230) : new Color32(255, 210, 40, 130);
+                }
+        }
+
         /// <summary>
         /// The F9 / `--solids` collision tint: terrain tiles red (rounded convex corners cut), prop collision shapes cyan (outline brighter), and tiles that only the shapes close to
-        /// navigation (TileNav, click-to-move) a faint orange.
+        /// navigation (TileNav, click-to-move) a faint orange. Hand edits (Ctrl+F9 CollisionEditor): solid magenta, walkable faint green, half tiles a yellow triangle.
         /// </summary>
         static void BuildSolidOverlay(IGameMap map)
         {
@@ -103,7 +136,11 @@ namespace ZenoniaProto
                 for (int tx = 0; tx < map.Width; tx++)
                 {
                     bool terrain = tm != null ? tm.IsTerrainSolid(tx, ty) : map.IsSolidTile(tx, ty);
-                    Color32 c = terrain ? new Color32(255, 40, 40, 110) : map.IsSolidTile(tx, ty) ? new Color32(255, 150, 40, 45) : new Color32(0, 0, 0, 0);
+                    bool? hand = tm != null ? CollisionEdits.Get(map.Id, tx, ty) : null; // hand edits (CollisionEditor): magenta solid, faint green walkable
+                    Color32 c = terrain ? (hand == true ? new Color32(255, 40, 220, 120) : new Color32(255, 40, 40, 110)) : map.IsSolidTile(tx, ty) ? new Color32(255, 150, 40, 45)
+                        : hand == false ? new Color32(60, 255, 90, 40) : new Color32(0, 0, 0, 0);
+                    int half = tm != null && !terrain ? tm.HalfTileAt(tx, ty) : 0;
+                    if (half != 0) { PaintHalf(px, W, map.Height, tx, ty, half); continue; } // hand half tile: its solid triangle in yellow
                     if (c.a == 0) continue;
                     int y0 = (map.Height - 1 - ty) * OverlayPx;
                     bool rounded = terrain && tm != null && tm.CornerCuts(tx, ty) != 0; // convex corners cut to quarter circles (TileMapBase.RoundedCorners)

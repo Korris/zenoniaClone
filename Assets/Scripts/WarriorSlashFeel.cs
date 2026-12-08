@@ -6,6 +6,8 @@ namespace ZenoniaProto
     /// Warrior lock-target heavy slash force (2026-11-22, V2 Adventure redraw; ChatGPT "attack force" analysis,
     /// docs/reference/ro-soft-adventure-redesign/proportions-and-attack-force-chatgpt.md). VIEW ONLY: the sim, the server and the 400 ms swing
     /// (ComboConfigs.WarriorHits, blow at 120 ms) are unchanged, so nothing here needs a server rebuild.
+    /// 4-hit combo (2026-12-07): every step uses the same 8-frame art with this table scaled to the step (320 / 320 / 360 / 600 ms, blow at 30 %),
+    /// holding the impact frame CleaveDef.HitStopMs on a connecting blow.
     /// - Frame timing: the 8-frame art is not spread evenly over the swing; its impact frame f4 starts exactly at the blow (120 ms):
     ///   f0 0-30 crouch, f1 30-70 wind-up peak, f2 70-95 hips / shoulders turn, f3 95-120 smear, f4 120 IMPACT, f5 overshoot, f6 settle, f7 guard.
     /// - Hit-stop inside the cycle: when the blow connects the picture holds the impact frame (and the lunge) for HoldMs, then runs the rest a
@@ -24,24 +26,39 @@ namespace ZenoniaProto
 
         // frame starts (ms) of the 8-frame art inside the 400 ms swing; f4 = the impact pose at the blow
         static readonly float[] FrameStartMs = { 0f, 30f, 70f, 95f, 120f, 175f, 245f, 320f };
+        // 6-frame combo art (greatsword, 08/12/2026): f0 wind-up, f1 swing, f2 IMPACT at the blow (120/400 = 30 % of the step), f3 overshoot,
+        // f4 settle, f5 guard
+        static readonly float[] FrameStartMs6 = { 0f, 50f, 120f, 175f, 245f, 320f };
 
         /// <summary>Visual time of the swing: real time with a HoldMs freeze at the blow (connected only), caught up by the end.</summary>
-        public static float VisualMs(float elapsedMs, float totalMs, bool connected)
+        public static float VisualMs(float elapsedMs, float totalMs, bool connected) { return VisualMs(elapsedMs, totalMs, connected, BlowMs, HoldMs); }
+
+        /// <summary>Same for a combo step (2026-12-07): the blow at `blowMs` (the step's windup, 30 % of it, where the table's impact frame f4 sits once
+        /// scaled), holding `holdMs` (CleaveDef.HitStopMs 35 / 40 / 45 / 75).</summary>
+        public static float VisualMs(float elapsedMs, float totalMs, bool connected, float blowMs, float holdMs)
         {
-            if (!connected || elapsedMs <= BlowMs) return elapsedMs;
-            if (elapsedMs <= BlowMs + HoldMs) return BlowMs;
-            float rest = totalMs - BlowMs - HoldMs;
+            if (!connected || elapsedMs <= blowMs) return elapsedMs;
+            if (elapsedMs <= blowMs + holdMs) return blowMs;
+            float rest = totalMs - blowMs - holdMs;
             if (rest <= 1f) return totalMs;
-            return BlowMs + (elapsedMs - BlowMs - HoldMs) * (totalMs - BlowMs) / rest;
+            return blowMs + (elapsedMs - blowMs - holdMs) * (totalMs - blowMs) / rest;
         }
 
-        /// <summary>Frame of an n-frame attack sheet at this visual time (8 frames: the impact-aligned table, else even).</summary>
+        /// <summary>Visual time of `swing` (combo step or the old single slash): its own blow time and hit-stop.</summary>
+        public static float VisualMs(ComboHit swing, float elapsedMs, bool connected)
+        {
+            float hold = swing.Cleave != null ? swing.Cleave.HitStopMs : HoldMs;
+            return VisualMs(elapsedMs, swing.TotalMs, connected, swing.Cleave != null ? swing.WindupMs : BlowMs, hold);
+        }
+
+        /// <summary>Frame of an n-frame attack sheet at this visual time (8 or 6 frames: the impact-aligned tables, else even).</summary>
         public static int Frame(int n, float visualMs, float totalMs)
         {
-            if (n != FrameStartMs.Length || totalMs <= 0f) return Mathf.Clamp(Mathf.FloorToInt(visualMs / totalMs * n), 0, n - 1);
+            float[] table = n == FrameStartMs.Length ? FrameStartMs : n == FrameStartMs6.Length ? FrameStartMs6 : null;
+            if (table == null || totalMs <= 0f) return Mathf.Clamp(Mathf.FloorToInt(visualMs / totalMs * n), 0, n - 1);
             float t = visualMs * (400f / totalMs); // the table is written for 400 ms
             int f = 0;
-            for (int i = 1; i < FrameStartMs.Length; i++) if (t >= FrameStartMs[i]) f = i;
+            for (int i = 1; i < table.Length; i++) if (t >= table[i]) f = i;
             return f;
         }
 

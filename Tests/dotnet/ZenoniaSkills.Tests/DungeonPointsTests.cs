@@ -101,4 +101,16 @@ public class DungeonPointsTests
         Assert.Single(back.Waypoints);
         Assert.Single(back.ChestCooldownsToList(now));
     }
+
+    [Fact]
+    public void HallOfJudgementCofferIsALevel50ChestWithItsOwnArt()
+    {
+        ChestDef c = DungeonPoints.Chest("hj-coffer");
+        Assert.NotNull(c);
+        Assert.Equal("hallOfJudgement", c.MapId); Assert.Equal(67, c.Tx); Assert.Equal(37, c.Ty); Assert.Equal("hj", c.Art); Assert.False(c.Rare);
+        Assert.Equal("rb", DungeonPoints.Chest("rb1-a").Art);
+        int g = 0; foreach (LootEntry e in ChestLoot.Roll(c, "warrior", Low)) if (e.Kind == LootKind.Coin) g += e.Value;
+        Assert.InRange(g, 900, 1500);
+        Assert.Contains(ChestLoot.Roll(c, "warrior", Low), e => e.Kind == LootKind.Equipment && e.Item.itemLevel == 50);
+    }
 }

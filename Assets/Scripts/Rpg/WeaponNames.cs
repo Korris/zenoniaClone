@@ -13,7 +13,7 @@ namespace ZenoniaProto.Rpg
 
         public static readonly Dictionary<string, string[]> Weapons = new Dictionary<string, string[]>
         {
-            { "warrior", new[] { "Lightning Blade", "Star Lance", "Crimson Blade", "Balrog", "Frost Blade", "Thunder Hammer", "Chaos Axe", "Dark Reaper", "Divine Sword", "Dragon Slayer" } },
+            { "warrior", new[] { "Starbreaker Greatsword", "Ironoath Greatsword", "Crimson Greatsword", "Balrog Cleaver", "Frostbite Greatsword", "Thunderclap Greatsword", "Chaos Greatsword", "Reaper Greatsword", "Divine Greatsword", "Dragon Slayer" } }, // two-handed greatswords (08/12/2026), tier 0 = the Starbreaker design
             { "wizard", new[] { "Apprentice Staff", "Woodland Crescent", "Crystal Lance Staff", "Moonlit Scepter", "Arcane Spire", "Inferno Staff", "Glacier Spire", "Verdant Bloom Staff", "Seraph Wing Staff", "Void Hex Staff" } },
             { "mechanic", new[] { "Scrap Repeater", "Brass Duelist", "Copper Hammerlock", "Plasma Revolver", "Ember Hellfire", "Frost Shardgun", "Volt Arc Pistol", "Gatling Sidearm", "Starfall Magnum", "Dragonfire Twin" } },
             { "assassin", new[] { "Nightfall Kunai", "Gilded Talons", "Amethyst Rapier", "Serpent's Tooth", "Glacier Twinblade", "Inferno Saber", "Stormring Blade", "Skull Sickle", "Crescent Moonblade", "Voidreaver Blade" } },
@@ -24,7 +24,6 @@ namespace ZenoniaProto.Rpg
 
         public static readonly Dictionary<string, string[]> Offhands = new Dictionary<string, string[]>
         {
-            { "warrior", new[] { "Lightning Shield", "Star Shield", "Crimson Shield", "Balrog Shield", "Frost Shield", "Thunder Shield", "Chaos Shield", "Reaper Shield", "Divine Shield", "Dragon Shield" } },
             { "wizard", new[] { "Apprentice Tome", "Woodland Codex", "Crystal Grimoire", "Moonlit Almanac", "Arcane Grimoire", "Inferno Codex", "Glacier Tome", "Verdant Herbal", "Holy Scripture", "Void Codex" } },
             { "mechanic", new[] { "Scrap Cannon", "Brass Mortar", "Copper Bombard", "Plasma Thunderer", "Ember Blaster", "Frost Railgun", "Volt Coil Cannon", "Gatling Barrage", "Star Lance Cannon", "Dragon Maw Cannon" } },
             { "assassin", new[] { "Nightfall Dirk", "Gilded Talon", "Amethyst Stiletto", "Serpent Fang", "Glacier Splinter", "Inferno Kukri", "Stormring Chakram", "Skull Scythe", "Moonlit Sickle", "Void Fang" } },

@@ -1,0 +1,62 @@
+{
+ "note": "Tools/build-mount-rider-seated.py: crotch (cell px, y down) of the seated body per Dir8 row; the game puts it on the mount's seat",
+ "cellW": 406,
+ "cellH": 510,
+ "feetY": 498,
+ "seats": [
+  {
+   "x": 203,
+   "y": 400
+  },
+  {
+   "x": 170,
+   "y": 400
+  },
+  {
+   "x": 170,
+   "y": 400
+  },
+  {
+   "x": 170,
+   "y": 400
+  },
+  {
+   "x": 201,
+   "y": 400
+  },
+  {
+   "x": 233,
+   "y": 400
+  },
+  {
+   "x": 233,
+   "y": 400
+  },
+  {
+   "x": 233,
+   "y": 400
+  }
+ ],
+ "fit": {
+  "0": {
+   "iou": 0.975,
+   "scale": 0.635,
+   "sole": 495
+  },
+  "2": {
+   "iou": 0.952,
+   "scale": 0.63,
+   "sole": 495
+  },
+  "4": {
+   "iou": 0.967,
+   "scale": 0.675,
+   "sole": 493
+  },
+  "6": {
+   "iou": 0.971,
+   "scale": 0.635,
+   "sole": 496
+  }
+ }
+}

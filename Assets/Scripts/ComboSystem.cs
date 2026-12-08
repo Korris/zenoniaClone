@@ -11,11 +11,12 @@ namespace ZenoniaProto
         public readonly float WindupMs, ActiveMs, RecoverMs, Mult, Reach, Width, Knockback, StepPx, FxScale;
         public readonly BoltDef Bolt; // null = melee swing
         public readonly int Stabs;    // melee hits per step: 2 = double stab (second hit 90 ms after the first, assassin finisher)
+        public readonly CleaveDef Cleave; // null = single target; set = the lock blow also hits monsters in a fan (Warrior 4-hit combo, 2026-12-07)
 
-        public ComboHit(float windup, float active, float recover, float mult, float reach, float width, float knockback, float stepPx, float fxScale, BoltDef bolt = null, int stabs = 1)
+        public ComboHit(float windup, float active, float recover, float mult, float reach, float width, float knockback, float stepPx, float fxScale, BoltDef bolt = null, int stabs = 1, CleaveDef cleave = null)
         {
             WindupMs = windup; ActiveMs = active; RecoverMs = recover; Mult = mult; Reach = reach;
-            Width = width; Knockback = knockback; StepPx = stepPx; FxScale = fxScale; Bolt = bolt; Stabs = stabs;
+            Width = width; Knockback = knockback; StepPx = stepPx; FxScale = fxScale; Bolt = bolt; Stabs = stabs; Cleave = cleave;
         }
 
         public float TotalMs { get { return WindupMs + ActiveMs + RecoverMs; } }
@@ -25,6 +26,22 @@ namespace ZenoniaProto
         /// reach and neither shoves it nor cancels its windup (2026-11-15, docs/reference/combo-knockback-chatgpt.md). laterStab = the echo stab.
         /// </summary>
         public float KnockbackFor(bool laterStab) { return Stabs > 1 && !laterStab ? 0f : Knockback; }
+    }
+
+    /// <summary>
+    /// Fan cleave of a lock-target melee step (Warrior combo, docs/reference/combat/basic-combo-design-chatgpt.txt): centred on the hero's chest,
+    /// pointing at the locked monster, ArcDeg wide, Radius units to the monsters' body edge. The locked monster takes 100 %, the others SideMult,
+    /// at most MaxTargets in all (Rpg.CleaveRules picks them). HitStopMs = the picture's hold on the impact frame (view only, never a global freeze).
+    /// </summary>
+    public sealed class CleaveDef
+    {
+        public readonly float ArcDeg, Radius, SideMult, HitStopMs, ShakePx, ShakeMs;
+        public readonly int MaxTargets;
+
+        public CleaveDef(float arcDeg, float radius, float sideMult, int maxTargets, float hitStopMs, float shakePx, float shakeMs)
+        {
+            ArcDeg = arcDeg; Radius = radius; SideMult = sideMult; MaxTargets = maxTargets; HitStopMs = hitStopMs; ShakePx = shakePx; ShakeMs = shakeMs;
+        }
     }
 
     /// <summary>Projectile parameters of a ranged combo step (web `bolt`): speed u/s, range u, FX sprite name, scale, hit box, optional AoE burst.</summary>
@@ -71,6 +88,7 @@ namespace ZenoniaProto
 
         readonly ComboHit[] hits;
         readonly float chainWindowMs;
+        readonly float bufferMs; // > 0: a press is kept for the next step only within this many ms of the swing's end (0 = any time in the swing)
         ComboPhase phase = ComboPhase.Idle;
         int step;
         int lastStep;
@@ -78,7 +96,18 @@ namespace ZenoniaProto
         float chainTimer;
         bool queued;
 
-        public ComboSystem(ComboHit[] config, float chainWindow) { hits = config; chainWindowMs = chainWindow; }
+        public ComboSystem(ComboHit[] config, float chainWindow, float inputBufferMs = 0f) { hits = config; chainWindowMs = chainWindow; bufferMs = inputBufferMs; }
+
+        /// <summary>Ms left in the current swing (0 when idle).</summary>
+        public float RemainingMs
+        {
+            get
+            {
+                ComboHit hit = CurrentHit;
+                if (hit == null || phase == ComboPhase.Idle) return 0f;
+                return hit.TotalMs * (1f - PhaseProgress);
+            }
+        }
 
         public ComboPhase Phase { get { return phase; } }
         public bool IsAttacking { get { return phase != ComboPhase.Idle; } }
@@ -130,7 +159,8 @@ namespace ZenoniaProto
                 StartHit(canChain ? lastStep + 1 : 1);
                 return true;
             }
-            if (step < hits.Length || hits.Length == 1) queued = true; // a one-step chain (Warrior lock slash) buffers the next slash
+            if (bufferMs > 0f && RemainingMs > bufferMs) return false; // too early: the input buffer only keeps a press near the swing's end
+            if (step < hits.Length || hits.Length == 1) queued = true; // a one-step chain (lock slash) buffers the next slash
             return false;
         }
 

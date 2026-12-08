@@ -9,7 +9,7 @@ namespace ZenoniaProto.Rpg
         public bool Equipped;               // offhand worn: signature combos are active even at +0
         public int Level;                   // enhance level 0..15
         public double F;                    // curve value 0..1 (SecondWeapon.Curve)
-        public double DefPct, HpPct, DmgReduction;          // warrior Kite Shield
+        public double DefPct, HpPct, DmgReduction;          // warrior: the two-handed greatsword (was the Kite Shield; driven by the weapon enhance since 08/12/2026)
         public double MpPct, CastSpeed, MpCostCut;          // wizard Spellbook (CastSpeed = cast lock reduction)
         public double RobotDmg, RobotRate;                  // mechanic Drone (RobotRate: interval / (1 + x))
         public double CritRate, CritDmg;                    // assassin Off-hand Dagger (points added); the fighter's second glove also uses CritRate (+ HpPct)

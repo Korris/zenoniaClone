@@ -31,7 +31,7 @@ namespace ZenoniaProto
         {
             if (!View25DCameraControl.Applies) { dragButton = -1; twoFinger = false; return; }
             float dt = Time.unscaledDeltaTime;
-            bool blocked = CameraWheelZoom.WindowOwnsPointer();
+            bool blocked = CameraWheelZoom.WindowOwnsPointer() || CollisionEditor.Active; // collision edit mode: the right button clears tiles, it does not turn the camera
             bool turning = false;
             float s = 720f / Mathf.Max(1f, Screen.height), inv = View25DCameraControl.Invert ? -1f : 1f;
 

@@ -22,7 +22,7 @@ namespace ZenoniaProto
         public ClassPalette Palette { get { return hero.Class.ActivePalette; } }
         public bool IsDead { get { return hero == null || hero.IsDead; } }
         public bool IsLocal { get { return hero == LocalPlayer.Hero; } }
-        public float Atk { get { return hero.AtkStat; } } // AtkStat already includes the buffs
+        public float Atk { get { return hero.SkillAtkStat; } } // AtkStat already includes the buffs
         public float SupportAtk { get { return hero.SupportAtkStat; } }
         public BuffState Buffs { get { return HeroBuffs.For(hero); } }
 

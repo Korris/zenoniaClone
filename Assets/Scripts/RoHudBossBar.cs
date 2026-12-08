@@ -22,7 +22,9 @@ namespace ZenoniaProto
     public sealed class RoHudBossBar
     {
         const float Face = 52f, ColX = Face + 6f, W = 242f, GroupW = ColX + W, PillH = 22f, BarY = PillH + 4f, BarH = 18f;
-        const float CastY = BarY + BarH + 5f, CastH = 18f, Top = 92f, Gap = 8f;
+        const float CastY = BarY + BarH + 5f, CastH = 18f, BaseTop = 92f, Gap = 8f;
+        /// <summary>Under the menu row; lower when the HUD currency pills moved under the menu (narrow screens, RoHudCurrency).</summary>
+        static float Top { get { return Mathf.Max(BaseTop, RoHudCurrency.BelowMenuBottom + 6f); } }
         const float HintW = 200f, HintH = 64f, HintGap = 10f, HintUnderH = 54f, TagW = 100f, TagH = 26f;
         const float HintRightW = GroupW + HintGap + HintW, HintArtH = 80f, NameIcon = 15f;
         static readonly Color EnragedFace = new Color(1f, 0.7f, 0.66f);
@@ -124,7 +126,7 @@ namespace ZenoniaProto
             float bandL = RoHud.StatusRight + Gap, bandR = safeW - (RoHud.MinimapRight + RoHud.MinimapSize) - Gap;
             bool right = showHint && bandR - bandL >= HintRightW;
             float groupX = Mathf.Clamp(safeW * 0.5f - GroupW * 0.5f, bandL, Mathf.Max(bandL, bandR - (right ? HintRightW : GroupW)));
-            if (Mathf.Abs(root.anchoredPosition.x - groupX) > 0.5f) root.anchoredPosition = new Vector2(groupX, -Top);
+            if ((root.anchoredPosition - new Vector2(groupX, -Top)).sqrMagnitude > 0.25f) root.anchoredPosition = new Vector2(groupX, -Top);
             float bottom = Top + Face;
             if (casting)
             {

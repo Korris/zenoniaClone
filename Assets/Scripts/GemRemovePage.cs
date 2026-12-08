@@ -31,7 +31,7 @@ namespace ZenoniaProto
             stage = new GemItemStage(Root, MidX, 0f, MidW, i => { socket = i; Refresh(); });
             U.Panel(Root, "CostBox", MidX, 308f, MidW, 96f, true);
             U.Heading(Root, "CostHeading", MidX + 16f, 314f, 200f, "Removal Cost");
-            GemUiArt.Img(Root, "GoldIcon", MidX + 40f, 354f, 34f, 34f, GemUiArt.Icon("icon-gold"));
+            LootSprites.CoinOn(GemUiArt.Img(Root, "GoldIcon", MidX + 40f, 354f, 34f, 34f, null)); // the game gold coin
             costText = U.Txt(Root, "Cost", MidX + 82f, 350f, MidW - 100f, 42f, "", 24, U.Ink);
             Image note = GemUiArt.Img(Root, "LockedNote", MidX, 414f, MidW, 90f, GemUiArt.Frame("panel-detail"));
             lockIcon = GemUiArt.Img(Root, "LockIcon", MidX + 20f, 436f, 40f, 44f, GemUiArt.Icon("icon-lock"));

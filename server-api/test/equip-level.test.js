@@ -39,3 +39,15 @@ describe('equip op', () => {
     expect(applyOps(s, [{ type: 'unequip', slot: 'weapon' }]).inventory.map((i) => i.uid)).toEqual(['w']);
   });
 });
+
+describe('two-handed Warrior (greatsword only, 08/12/2026)', () => {
+  const shield = (uid) => ({ ...weapon(uid), templateId: 'shield', slot: 'offhand', name: 'Kite Shield' });
+  const book = (uid) => ({ ...weapon(uid), templateId: 'spellbook', slot: 'offhand', classId: 'wizard', name: 'Spellbook' });
+  it('a Warrior cannot equip anything in the offhand', () => {
+    expect(() => applyOps(stateAt(10, [shield('s')]), [{ type: 'equip', uid: 's' }])).toThrow(/both hands/);
+  });
+  it('other classes keep their offhand', () => {
+    const s = { ...newCharacterState('wizard'), level: 10, inventory: [book('b')] };
+    expect(applyOps(s, [{ type: 'equip', uid: 'b' }]).equipment.map((e) => e.uid)).toEqual(['b']);
+  });
+});

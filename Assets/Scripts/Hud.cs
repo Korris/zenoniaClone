@@ -91,9 +91,9 @@ namespace ZenoniaProto
             float ly = y + h + 34f * s;
             Fill(new Rect(x - 4f, ly - 2f, 560f * s, 112f * s), new Color(0.03f, 0.07f, 0.12f, 0.72f)); // keeps the text readable on bright snow
             GUI.Label(new Rect(x, ly, 600f * s, 18f * s), hero.GearLabel, small);
-            GUI.Label(new Rect(x, ly + 18f * s, 600f * s, 18f * s), "Move WASD/Arrows   Attack J/Space (" + hero.Class.ComboLabel + ")   Dash K/Shift", small);
+            GUI.Label(new Rect(x, ly + 18f * s, 600f * s, 18f * s), "Move WASD/Arrows   Attack J/Space (" + hero.Class.ComboLabel + ")   Dash K", small);
             GUI.Label(new Rect(x, ly + 36f * s, 600f * s, 18f * s), "[B] Inventory / enhance   [1] HP potion   [2] MP potion   Loot: walk over it", small);
-            GUI.Label(new Rect(x, ly + 54f * s, 600f * s, 18f * s), "Switch class F1 Warrior F2 Wizard F3 Mechanic F4 Assassin F5 Cleric F11 Fighter F6 Archer (own save)   [F12] bloom   [F7] touch buttons   [F9] collision", small);
+            GUI.Label(new Rect(x, ly + 54f * s, 600f * s, 18f * s), "Switch class F1 Warrior F2 Wizard F3 Mechanic F4 Assassin F5 Cleric F11 Fighter F6 Archer (own save)   [F12] bloom   [F7] touch buttons   [F9] collision  [Ctrl+F9] edit it", small);
             ly += 18f * s;
             int state = (FeelConfig.BloomOn ? 1 : 0) | (FeelConfig.FxOn ? 2 : 0);
             if (state != toggleState)

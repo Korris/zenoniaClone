@@ -17,6 +17,7 @@ namespace ZenoniaProto.Rpg
                 // Hand-made timeline: EarthBreakUltimate (Multi-Hit Barrage: 8 sweep hits + 100 % + the 300 % slam = 880 %, then 4 burns of 20 %; LegacySkillNumbers).
                 Def(C, 2, "Earth Break", 15, 26, 12f, SkillTargeting.Ground, NoFx(), Req(0, 5), lockMs: (int)LegacySkillNumbers.EarthBreakSlamMs, legacy: LegacySkill.EarthBreak, castRange: 3f), // Ground (ChatGPT 26/11): the sword falls on the chosen point
                 Def(C, 3, "Flame Cleave", 20, 22, 10f, SkillTargeting.Facing, Fx(Strike(AreaShape.Arc, 300f, radius: 3f, angle: 140f, status: burn)), Req(1, 3), lockMs: 450),
+                // Charging Strike (08/12/2026): a greatsword lunge-slash, no shield bash; numbers unchanged (no zone server rebuild needed for this line).
                 Def(C, 4, "Charging Strike", 26, 24, 12f, SkillTargeting.Facing,
                     Fx(Move(MotionKind.Dash, 5f, 250), Strike(AreaShape.Line, 300f, length: 5f, width: 2f, atMs: 250)), Req(2, 3)),
                 // Hand-made timeline: BladeCycloneUltimate (Multi-Hit Barrage: 18 hits within 2.5 tiles, 1080 %, the last knocks back; LegacySkillNumbers). Hit count is the same at every rank.

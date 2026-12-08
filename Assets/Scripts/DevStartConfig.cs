@@ -34,6 +34,8 @@ namespace ZenoniaProto
         public string warriorTestEyeColor;   // TEST (29/11) "trickster-modular": iris colour "" = the face's own, "0".."7" = class.json eyeRamps (Ctrl+Shift+H in game cycles)
         public int warriorTestFaceStyle;     // TEST (28/11) "trickster-modular": face style (brows + eyes + mouth layer) 0 = the approved face, 1 = second face (Ctrl+H in game cycles)
         public string classTestSkin;   // TEST (29/11): test skin of EVERY class that has it (Data/classes/<class>/test-skins/<skin>/, e.g. "trickster-modular": Tools/build-class-trickster-modular-skin.py); warriorTestSkin wins for the Warrior; the warriorTest* hair / face / eye picks apply to all
+        public float timeOfDay = -1f;  // TEST (07/12): day / night start hour 0-24 like `--time` (-1 = the shared real-time hour); DayNightTime
+        public float timeSpeed = 1f;   // TEST (07/12): day / night pace like `--time-speed` (1 = normal, 0 = frozen at timeOfDay)
 
         static DevStartConfig visual;
         static bool visualRead;
@@ -68,6 +70,14 @@ namespace ZenoniaProto
         {
             DevStartConfig c = Visual();
             return c != null && c.heroScale > 0f ? Mathf.Clamp(c.heroScale, 0.5f, 2f) : 1f;
+        }
+
+        /// <summary>dev-start.json timeOfDay / timeSpeed (-1 / 1 when unset): the day / night test clock when the command line has no --time / --time-speed.</summary>
+        public static void DayNightOverride(out float hour, out float speed)
+        {
+            DevStartConfig c = Visual();
+            hour = c != null ? c.timeOfDay : -1f;
+            speed = c != null ? c.timeSpeed : 1f;
         }
 
         /// <summary>dev-start.json startMap (trimmed), or null when unset: Bootstrap treats it as `--map &lt;startMap&gt;` when the command line names no map.</summary>
@@ -167,6 +177,7 @@ namespace ZenoniaProto
             const int Tiers = 10;
             foreach (string slot in new[] { Slots.Weapon, Slots.Offhand })
             {
+                if (slot == Slots.Offhand && Rpg.RpgClasses.IsTwoHanded(p.ClassId)) continue; // two-handed Warrior: no offhand to grant
                 Item best = null;
                 for (int tier = 0; tier < Tiers; tier++)
                 {

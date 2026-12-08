@@ -18,6 +18,8 @@ namespace ZenoniaProto
     {
         const int PadX = 14, PadY = 4, Gap = 8;
         const float BubbleGap = 6f, MinBarW = 170f, MaxBarW = 400f;
+        const string WorldTealHex = "5FE0CF"; // 02-hud.png's "Thế giới" (ChatGPT review 05/12: teal, not green)
+        static readonly Color WorldTeal = RoSoftTheme.Hex("#" + WorldTealHex);
         /// <summary>Free span edges: right of the joystick ring, left of the skill ring (its left slot), units from the safe-area sides.</summary>
         static readonly float JoyRight = RoHud.JoyX + RoHud.JoySize * 0.5f + 8f, RingLeft = RoHud.AttackX + RoHud.SkillArc * 0.951f + RoHud.SkillSize * 0.5f + 8f;
 
@@ -70,8 +72,8 @@ namespace ZenoniaProto
             RectTransform bar = UiKit.Fill(group, "Bar");
             bar.offsetMin = new Vector2(RoHud.ChatBubbleSize + BubbleGap, 0f); // right of the button, the rest of the group
             v.root.gameObject.AddComponent<Centre>().group = group;
-            Image barArt = RoHud.Art(bar, "hud-chat-bar", true);
-            barArt.color = new Color(1f, 1f, 1f, RoHud.Pc ? 0.6f : 0.9f); // PC profile: see-through while nobody types (RO3 review); typing opens the panel
+            Image barArt = RoHud.Art(bar, "hud-chat-bar-grey", true); // 02-hud.png: opaque grey-blue (ChatGPT sheet K, review 05/12), not bright blue
+            barArt.color = new Color(0.92f, 0.93f, 0.92f, RoHud.Pc ? 0.85f : 0.95f); // review: 8 % darker, a touch greener; // PC: a little see-through while nobody types (RO3 review); typing opens the panel
             UiWinKit.MakeButton(barArt, () => open());
             var row = bar.gameObject.AddComponent<HorizontalLayoutGroup>();
             row.padding = new RectOffset(PadX, PadX, PadY, PadY);
@@ -80,7 +82,7 @@ namespace ZenoniaProto
             row.childControlWidth = row.childControlHeight = true;
             row.childForceExpandWidth = row.childForceExpandHeight = false;
             float h = RoHud.ChatBarH - PadY * 2;
-            v.channel = RoHud.Label(UiKit.Rect(bar, "Channel", 0f, 0f, 10f, h), "World", 14, RoSoftTheme.Hex("#8BE36B"), TextAnchor.MiddleLeft);
+            v.channel = RoHud.Label(UiKit.Rect(bar, "Channel", 0f, 0f, 10f, h), "World", 14, WorldTeal, TextAnchor.MiddleLeft);
             Text sep = RoHud.Label(UiKit.Rect(bar, "Sep", 0f, 0f, 4f, h), "|", 13, new Color(1f, 1f, 1f, 0.5f), TextAnchor.MiddleCenter, false);
             v.line = RoHud.Label(UiKit.Rect(bar, "Line", 0f, 0f, 10f, h), "", 14, Color.white, TextAnchor.MiddleLeft, false);
             v.line.horizontalOverflow = HorizontalWrapMode.Wrap;
@@ -108,7 +110,7 @@ namespace ZenoniaProto
             ChatMessage m = history[history.Count - 1];
             if (m.Time == shownTime) return; // the bar has no fading: only a new line changes it
             shownTime = m.Time;
-            channel.text = "<color=#" + ChatTextFormat.Feed.Tag(m.Channel) + ">" + m.Channel + "</color>";
+            channel.text = "<color=#" + (m.Channel == ChatChannel.World ? WorldTealHex : ChatTextFormat.Feed.Tag(m.Channel)) + ">" + m.Channel + "</color>"; // World in 02-hud.png's teal
             line.text = string.IsNullOrEmpty(m.Sender) ? m.Text : m.Sender + ": " + m.Text;
         }
     }

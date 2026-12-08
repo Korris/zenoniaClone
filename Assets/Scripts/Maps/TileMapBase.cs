@@ -44,6 +44,9 @@ namespace ZenoniaProto
         /// <summary>The backdrop is cols x rows images named GroundTexture-r{row}c{col} (row 0 = top); 1x1 = a single GroundTexture image.</summary>
         public virtual int GroundChunkCols { get { return 1; } }
         public virtual int GroundChunkRows { get { return 1; } }
+        /// <summary>Painted one-picture maps: Resources path (no extension) of the occluder list cut by Tools/painted_map_occluders.py (the height of
+        /// lamps / trees / buildings drawn again over the hero, y-sorted at their base; PaintedMapOccluders). Null = none. Render only.</summary>
+        public virtual string OccluderData { get { return null; } }
 
         public abstract string Id { get; }
         public abstract string Name { get; }
@@ -101,6 +104,7 @@ namespace ZenoniaProto
 
         void BuildNav()
         {
+            EnsureCollisionEdits(); // hand edits (TileMapBase.CollisionEdits.cs) go in on the first query, after the constructor's post-processing
             var n = new bool[w * h];
             for (int ty = 0; ty < h; ty++)
                 for (int tx = 0; tx < w; tx++)
@@ -127,6 +131,7 @@ namespace ZenoniaProto
         public bool IsTerrainSolid(int tx, int ty)
         {
             if (tx < 0 || ty < 0 || tx >= w || ty >= h) return true;
+            EnsureCollisionEdits();
             return solid[ty * w + tx];
         }
 

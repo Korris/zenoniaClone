@@ -28,6 +28,9 @@ namespace ZenoniaProto
             }
         }
 
+        /// <summary>The frame being simulated asks to ride (held bit).</summary>
+        public bool Mounted() { return State.Has(InputBits.Mounted); }
+
         /// <summary>Presses live for exactly the step of their frame (the predicting client drops an unusable press the same way).</summary>
         public bool Pressed(GameKey k)
         {

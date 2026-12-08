@@ -1,11 +1,13 @@
+using System.Collections.Generic;
 using UnityEngine;
 using UnityEngine.UI;
 
 namespace ZenoniaProto
 {
     /// <summary>
-    /// Hero select layout (RO Soft Adventure, 26/11/2026), from ChatGPT's mockup docs/reference/hero-select-ro-adventure/mockup-chatgpt-1.png. All art is ChatGPT's, cut by
-    /// Tools/cut-ui-paper-sheet.py (Tools/ui-ro-soft-sheets/hero-select-ro-*.json) into Sprites/ui/hero-select-ro. Numbers are units of a 1280 x 720 stage that is scaled to fit the
+    /// Hero select layout (26/11/2026), from ChatGPT's mockup docs/reference/hero-select-ro-adventure/mockup-chatgpt-1.png; skin RO Soft Fantasy since 06/12/2026
+    /// (docs/reference/ui/hero-select-fantasy/mockup-chatgpt-2.jpg). All art is ChatGPT's, cut by Tools/cut-ui-paper-sheet.py (Tools/ui-ro-soft-sheets/hero-select-fantasy-*.json)
+    /// into Sprites/ui/hero-select-fantasy; pieces Fantasy did not repaint come from the old Adventure kit Sprites/ui/hero-select-ro. Numbers are units of a 1280 x 720 stage that is scaled to fit the
     /// screen and centred; the painted courtyard covers the whole screen behind it. Six classes stand in six even columns, each under its banner on a pedestal with a name plate;
     /// the heroes themselves are the real in-game layered sprites (HeroPreviewStage, idle facing down), so the picker always shows the V3 look. The panels are in .Panels.cs.
     /// </summary>
@@ -18,9 +20,26 @@ namespace ZenoniaProto
         const float PickedScale = 1.12f, PickedBanner = 1.08f;
         const float BannerTop = 92f, BannerH = 138f;
         const float PedestalW = 170f, PedestalAspect = 500f / 197f, PedestalFeet = 0.36f; // feet at the centre of the pedestal's top ellipse: row 71 of 197
-        const float PlateW = 140f, PlateH = 34f, PlateBelowFeet = 44f;
+        const float PlateW = 146f, PlateH = 36f, PlateBelowFeet = 44f, PlateArtH = 110f; // Fantasy pill plates are 110 art px tall
         const float RingW = 176f, RingH = 68f;
-        static readonly Color Ink = new Color32(0x34, 0x2F, 0x2B, 0xFF), Cream = new Color32(0xFF, 0xF8, 0xED, 0xFF);
+        // RO Soft Fantasy ink (ChatGPT spec, docs/reference/ui/hero-select-fantasy/spec-chatgpt.txt): titles navy, body ink blue, hints grey blue, white on teal.
+        static readonly Color Ink = new Color32(0x32, 0x56, 0x6B, 0xFF), TitleInk = new Color32(0x17, 0x3F, 0x75, 0xFF), Cream = Color.white;
+        static readonly Color PickedGlow = new Color32(0x6F, 0xE3, 0xD0, 0xFF); // teal light under the picked hero (the grey ring tinted)
+
+        // 9-slice borders (art px: l, b, r, t) of the Fantasy kit pieces (Tools/ui-ro-soft-sheets/hero-select-fantasy-*.json); a piece missing here is drawn unsliced.
+        static readonly Dictionary<string, Vector4> FantasyBorders = new Dictionary<string, Vector4>
+        {
+            { "bar-fill-white", new Vector4(20, 0, 20, 0) },
+            { "bar-track", new Vector4(22, 0, 22, 0) },
+            { "btn-back", new Vector4(68, 0, 68, 0) },
+            { "btn-next", new Vector4(68, 0, 68, 0) },
+            { "info-panel", new Vector4(60, 60, 60, 60) },
+            { "name-plate", new Vector4(54, 0, 54, 0) },
+            { "name-plate-selected", new Vector4(54, 0, 54, 0) },
+            { "portrait-frame", new Vector4(40, 40, 40, 40) },
+            { "preview-frame", new Vector4(48, 48, 48, 48) },
+            { "title-banner", new Vector4(104, 0, 104, 0) },
+        };
 
         RectTransform bannerLayer, pedestalLayer;
         RawImage heroStrip;
@@ -28,9 +47,9 @@ namespace ZenoniaProto
 
         static float ColumnX(int i) { return StageW * 0.5f + (i - 2.5f) * ColumnStep; }
 
-        static Font serif, serifRegular;
-        static Font Serif { get { return serif != null ? serif : serif = Resources.Load<Font>("Fonts/CrimsonText/CrimsonText-Bold"); } }
-        static Font SerifRegular { get { return serifRegular != null ? serifRegular : serifRegular = Resources.Load<Font>("Fonts/CrimsonText/CrimsonText-Regular"); } }
+        // Fantasy fonts: Nunito ExtraBold for titles, buttons and plates, Nunito Bold for labels (the Adventure look used Crimson Text serif).
+        static Font TitleFont { get { return RoSoftTheme.ExtraBold; } }
+        static Font LabelFont { get { return RoSoftTheme.Bold; } }
 
         void Build()
         {
@@ -50,10 +69,8 @@ namespace ZenoniaProto
             stage.anchorMin = stage.anchorMax = stage.pivot = new Vector2(0.5f, 0.5f);
             stage.sizeDelta = new Vector2(StageW, StageH);
 
-            ArtRect(stage, "Logo", "logo", 18f, 6f, 214f, 86f);
-            Image title = ArtRect(stage, "Title", "title-banner", StageW * 0.5f, 8f, 480f, 94f, new Vector2(0.5f, 1f));
-            Text titleText = Txt(title.rectTransform, "Text", 0f, 0f, 480f, 80f, "Select Class", 34, Ink, TextAnchor.MiddleCenter, Serif);
-            titleText.rectTransform.anchoredPosition = new Vector2(0f, 4f); // ChatGPT review: 8 units higher than first built, off the plate's lower edge
+            ArtRect(stage, "Logo", "logo", 20f, 12f, 225f, 78f); // ChatGPT review: 10 % smaller, 20 / 12 from the edges
+            TitleBanner(stage, "Select Class", 360f);
 
             bannerLayer = Layer("Banners");
             pedestalLayer = Layer("Pedestals");
@@ -68,6 +85,24 @@ namespace ZenoniaProto
             BuildPreviewPanel();
             BuildButtons();
             FitStage();
+        }
+
+        /// <summary>Fantasy title: a white-blue pill (9-slice, stars at both ends) between two white wings (one painted wing, mirrored), centred at the top; navy ExtraBold text.
+        /// Shared with the character customize screen.</summary>
+        internal static Text TitleBanner(Transform parent, string text, float w)
+        {
+            const float H = 70f, Top = 10f, WingW = 74f, WingH = 66f, WingIn = 22f;
+            float x = StageW * 0.5f - w * 0.5f;
+            for (int side = 0; side < 2; side++)
+            {
+                Image wing = ArtRect(parent, side == 0 ? "TitleWingL" : "TitleWingR", "title-wing", side == 0 ? x + WingIn : x + w - WingIn, Top + H * 0.5f, WingW, WingH, new Vector2(1f, 0.5f));
+                if (side == 1) wing.rectTransform.localScale = new Vector3(-1f, 1f, 1f); // pivot at the inner edge: the mirror opens outwards
+            }
+            RectTransform rt = UiKit.Rect(parent, "Title", x, Top, w, H);
+            Sliced(rt.gameObject.AddComponent<Image>(), "title-banner", default(Vector4), 132f / H);
+            Text t = Txt(rt, "Text", 0f, 0f, w, H, text, 34, TitleInk, TextAnchor.MiddleCenter, TitleFont);
+            t.alignByGeometry = true;
+            return t;
         }
 
         RectTransform Layer(string name)
@@ -115,11 +150,11 @@ namespace ZenoniaProto
             s.Pedestal = ArtRect(pedestalLayer, "Pedestal_" + art, "pedestal", x, FeetY, PedestalW, ph, new Vector2(0.5f, 1f - PedestalFeet)).rectTransform;
             s.Ring = ArtRect(pedestalLayer, "Ring_" + art, "picked-ring-white", x, FeetY, RingW, RingH, new Vector2(0.5f, 0.5f));
             s.Ring.preserveAspect = false;
-            s.Ring.color = new Color(1f, 0.83f, 0.45f, 0f); // warm gold (rim #FFC65D, core #FFF5CC) on the grey ring; alpha set by Ease
+            s.Ring.color = new Color(PickedGlow.r, PickedGlow.g, PickedGlow.b, 0f); // Fantasy teal glow on the grey ring; alpha set by Ease
 
             // Name plate: a box like CSS (padding 0 / 14, icon-text gap 6, vertically centred), the selected skin swapped in when picked.
             RectTransform plate = UiKit.Rect(pedestalLayer, "Plate_" + art, x - PlateW * 0.5f, FeetY + PlateBelowFeet - PlateH * 0.5f, PlateW, PlateH);
-            s.PlateImage = Sliced(plate.gameObject.AddComponent<Image>(), "name-plate", new Vector4(48f, 12f, 48f, 12f), 79f / PlateH);
+            s.PlateImage = Sliced(plate.gameObject.AddComponent<Image>(), "name-plate", new Vector4(48f, 12f, 48f, 12f), PlateArtH / PlateH);
             var row = plate.gameObject.AddComponent<HorizontalLayoutGroup>();
             row.padding = new RectOffset(14, 14, 0, 0);
             row.spacing = 6f;
@@ -129,7 +164,7 @@ namespace ZenoniaProto
             Image icon = ArtRect(plate, "Icon", "class-" + art, 0f, 0f, 22f, 22f);
             var le = icon.gameObject.AddComponent<LayoutElement>();
             le.preferredWidth = le.minWidth = 20f; le.preferredHeight = le.minHeight = 24f;
-            s.Name = Txt(plate, "Name", 0f, 0f, 90f, PlateH, HeroClassDef.Get(id).Name, 17, Cream, TextAnchor.MiddleLeft, Serif);
+            s.Name = Txt(plate, "Name", 0f, 0f, 90f, PlateH, HeroClassDef.Get(id).Name, 17, TitleInk, TextAnchor.MiddleLeft, TitleFont);
             s.Name.alignByGeometry = true;
             var nle = s.Name.gameObject.AddComponent<LayoutElement>();
             nle.preferredHeight = PlateH;
@@ -162,7 +197,7 @@ namespace ZenoniaProto
         /// <summary>A 9-slice skin (border in art px: left, bottom, right, top); density = art px per UI unit, so the painted corners keep their look at any box size.</summary>
         static Image Sliced(Image img, string art, Vector4 border, float density)
         {
-            img.sprite = UiArt.Get("hero-select-ro/" + art, border);
+            img.sprite = Art(art, border);
             img.type = Image.Type.Sliced;
             img.pixelsPerUnitMultiplier = density;
             img.raycastTarget = false;

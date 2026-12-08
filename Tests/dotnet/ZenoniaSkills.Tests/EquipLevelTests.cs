@@ -18,6 +18,7 @@ public class EquipLevelTests
         foreach (string cls in RpgClasses.Ids)
             foreach (string slot in new[] { Slots.Weapon, Slots.Offhand })
             {
+                if (slot == Slots.Offhand && RpgClasses.IsTwoHanded(cls)) { Assert.Null(WeaponNames.BaseName(cls, slot, 0)); continue; } // Warrior: no offhand names
                 var seen = new HashSet<string>();
                 for (int tier = 0; tier < WeaponNames.Tiers; tier++)
                 {

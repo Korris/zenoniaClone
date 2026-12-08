@@ -34,6 +34,8 @@ namespace ZenoniaProto
         public string FallbackSheet;           // existing sheet drawn (tinted) until Resources/Sprites/monsters/<Sheet>.png lands; see Monster.LoadSheets
         public Color FallbackTint = Color.white;
         public Rpg.MonsterRangedProfile Ranged; // null = melee. Set = stops at its range and fires a projectile when the windup ends (Monster.Ranged.cs); AttackRange is then unused
+        /// <summary>Weapon swing look of a melee monster (pose pacing round the strike, Mesh Trail, impact; Monster.Swing.cs, 05/12/2026); null = the old even 4-frame pacing.</summary>
+        public MonsterSwingStyle Swing;
 
         public MonsterDef(string name, string sheet, float hp, float atk, float def, float speed, int itemLevel, float aggro = 70f, float leash = 150f,
             float attackRange = 12f, float windupMs = 350f, float cooldownMs = 1200f, float hitW = 12f, float hitH = 10f, float bodyHeightPx = 152f)
@@ -247,6 +249,159 @@ namespace ZenoniaProto
             attackRange: 56f, windupMs: 500f, cooldownMs: 2100f, hitW: 64f, hitH: 30f, bodyHeightPx: 184f)
             { SheetFile = TauSheets + "tauElderRootGuardian/tauElderRootGuardian", RenderScale = 3.34f, Stationary = true, IsBoss = true, SkillBoss = true, WalkCellPx = 384, AttackCellPx = 512, EnrageRate = 0.87f,
               FallbackSheet = "thornheartTreant", FallbackTint = new Color(0.8f, 0.7f, 0.4f) };
+        // Libra Clockwork Outskirts (05/12/2026, Lv 43-50, ChatGPT design docs/reference/world-design/clockwork-outskirts/clockwork-outskirts-design-chatgpt.txt): the same line
+        // (HP 14+22L / Atk 3+4L / Def 1+L at the species level) and role factors as the legacy bands (Ruin Wisp Lv38, Mirefang Hydra Lv40). Gear Rat (V2: Ironfang Hound) Lv44 fast and frail (Spectral Wolf
+        // timings, HP x0.7, Def x0.3); Rogue Automaton (V2: Chrono Sentinel) Lv46 ranged (HP x0.8, Def x0.5, slow, CogCannonOrb); Clockwork Soldier Lv48 heavy melee (HP x1.25, Atk x1.1, Def x0.9, big sword reach).
+        // Clockwork Juggernaut Lv49 = the field boss (Hydra's recipe: line HP x7, Atk x1.5, Def x0.75, boss timings); 2 skills since 05/12/2026 (WantedSkillTable.ClockworkJuggernaut: Piston Quake + Furnace Beam, user: map boss = 2 skills). The ctor doubles HP (farm rule).
+        // Sheets (Tools/build-taurus-monsters.py, region libra): walk 192 / attack 256 cells in Sprites/monsters/libra/<id>/; bodyHeightPx = the share of H (164 px) drawn into the cells.
+        const string LibSheets = "libra/";
+        // V2 05/12/2026 (user after playing: "mấy con quái vật nhìn hơi chán nhất là mấy con chuột và con robot càng cua, làm con nào trông ngầu hơn và to hơn đi"): ChatGPT redesigned both
+        // (docs/reference/world-design/clockwork-outskirts/clockwork-monsters-v2-design-chatgpt.txt). Ids, wire indexes, levels, stats and camps unchanged; only the look, name, size and hit box:
+        // libGearRat = Ironfang Hound (mechanical wolf, 1.10H tall, ~1.6H long, pounce / bite), libRogueAutomaton = Chrono Sentinel (hovering clockwork mage, 1.25H, arm cannon).
+        // Both cut at double cells (384 / 512) like the bosses; RenderScale lifts the cell-capped body to the designed height.
+        public static readonly MonsterDef LibGearRat = new MonsterDef("Ironfang Hound", "libGearRat", 690f, 170f, 14f, 62f, 44, aggro: 90f, leash: 120f, attackRange: 18f, windupMs: 300f, cooldownMs: 900f, hitW: 22f, hitH: 10f, bodyHeightPx: 135f)
+            { SheetFile = LibSheets + "libGearRat/libGearRat", RenderScale = 1.33f, Swing = MonsterSwingStyle.Claw, WalkCellPx = 384, AttackCellPx = 512, FallbackSheet = "frostSlime", FallbackTint = new Color(0.85f, 0.6f, 0.35f) };
+        public static readonly MonsterDef LibRogueAutomaton = new MonsterDef("Chrono Sentinel", "libRogueAutomaton", 820f, 187f, 24f, 30f, 46, aggro: 96f, leash: 130f, windupMs: 500f, cooldownMs: 1700f, hitW: 16f, hitH: 10f, bodyHeightPx: 177f)
+            { SheetFile = LibSheets + "libRogueAutomaton/libRogueAutomaton", RenderScale = 1.16f, WalkCellPx = 384, AttackCellPx = 512, FallbackSheet = "frostSlime", FallbackTint = new Color(0.6f, 0.85f, 0.9f), Ranged = Rpg.MonsterRangedProfile.CogCannonOrb };
+        public static readonly MonsterDef LibClockworkSoldier = new MonsterDef("Clockwork Soldier", "libClockworkSoldier", 1338f, 215f, 44f, 36f, 48, aggro: 80f, leash: 130f, attackRange: 20f, windupMs: 650f, cooldownMs: 1500f, hitW: 16f, hitH: 10f, bodyHeightPx: 187f)
+            { SheetFile = LibSheets + "libClockworkSoldier/libClockworkSoldier", RenderScale = 1.04f, Swing = MonsterSwingStyle.Spear, FallbackSheet = "iceGoblin", FallbackTint = new Color(0.7f, 0.7f, 0.8f) };
+        public static readonly MonsterDef LibClockworkJuggernaut = new MonsterDef("Clockwork Juggernaut", "libClockworkJuggernaut", 7644f, 298f, 37f, 26f, 49, aggro: 100f, leash: 160f,
+            attackRange: 30f, windupMs: 700f, cooldownMs: 1700f, hitW: 40f, hitH: 20f, bodyHeightPx: 170f)
+            { SheetFile = LibSheets + "libClockworkJuggernaut/libClockworkJuggernaut", RenderScale = 2.71f, Stationary = true, IsBoss = true, SkillBoss = true, WalkCellPx = 384, AttackCellPx = 512, FallbackSheet = "frostfangKing", FallbackTint = new Color(0.85f, 0.7f, 0.45f) };
+
+        // Libra Hall of Judgement (05/12/2026, dungeon behind Clockwork's NW arch, ChatGPT design docs/reference/world-design/hall-of-judgement/hall-of-judgement-design-chatgpt.txt): three NEW
+        // species, one per level (user: no species at several levels), all big (1.5-1.9H), same line (HP 14+22L / Atk 3+4L / Def 1+L) and role factors as Clockwork. Oathbreaker Knight Lv47
+        // aggressive greatsword melee (HP x1.1, Atk x1.1, Def x0.8, fast walker, long reach); Veilbound Justicar Lv48 hovering ranged judge (HP x0.8, Def x0.5, SoulVerdictBlade);
+        // Gravestone Executioner Lv49 heavy axe melee (HP x1.45, Atk x1.2, slow, longest reach, slow windup). Aegis Arbiter Lv50 = the dungeon boss (Juggernaut's recipe: line HP x7,
+        // Atk x1.5, Def x0.75), plain attack = its sword swing; its 5 skills in WantedSkillTable.AegisArbiter (phases at 70 % / 30 %, EnrageRate 0.8 = +20 % pace in the last phase). ChatGPT in-game review (8,6/10): Executioner drawn 15 % and the boss 10 % above the tool's RenderScale (1.68 / 2.69) so the size steps read (its 5 skills of the design are not in WantedSkillTable yet). The ctor doubles HP (farm rule).
+        // Sheets: Tools/build-taurus-monsters.py (region libra, double cells 384 / 512 like the Clockwork V2 pair; RenderScale lifts the cell-capped body to the designed height).
+        public static readonly MonsterDef LibOathbreakerKnight = new MonsterDef("Oathbreaker Knight", "libOathbreakerKnight", 1153f, 210f, 38f, 44f, 47, aggro: 88f, leash: 130f, attackRange: 24f, windupMs: 500f, cooldownMs: 1400f, hitW: 20f, hitH: 12f, bodyHeightPx: 180f)
+            { SheetFile = LibSheets + "libOathbreakerKnight/libOathbreakerKnight", RenderScale = 1.37f, Swing = MonsterSwingStyle.Greatsword, WalkCellPx = 384, AttackCellPx = 512, FallbackSheet = "iceGoblin", FallbackTint = new Color(0.6f, 0.6f, 0.7f) };
+        public static readonly MonsterDef LibVeilboundJusticar = new MonsterDef("Veilbound Justicar", "libVeilboundJusticar", 856f, 195f, 25f, 30f, 48, aggro: 96f, leash: 130f, windupMs: 550f, cooldownMs: 1700f, hitW: 18f, hitH: 12f, bodyHeightPx: 171f)
+            { SheetFile = LibSheets + "libVeilboundJusticar/libVeilboundJusticar", RenderScale = 1.68f, WalkCellPx = 384, AttackCellPx = 512, FallbackSheet = "frostSlime", FallbackTint = new Color(0.7f, 0.55f, 0.9f), Ranged = Rpg.MonsterRangedProfile.SoulVerdictBlade };
+        public static readonly MonsterDef LibGravestoneExecutioner = new MonsterDef("Gravestone Executioner", "libGravestoneExecutioner", 1583f, 239f, 50f, 28f, 49, aggro: 80f, leash: 130f, attackRange: 28f, windupMs: 700f, cooldownMs: 1800f, hitW: 24f, hitH: 14f, bodyHeightPx: 184f)
+            { SheetFile = LibSheets + "libGravestoneExecutioner/libGravestoneExecutioner", RenderScale = 1.93f, Swing = MonsterSwingStyle.Greataxe, WalkCellPx = 384, AttackCellPx = 512, FallbackSheet = "iceGoblin", FallbackTint = new Color(0.45f, 0.4f, 0.55f) };
+        public static readonly MonsterDef LibAegisArbiter = new MonsterDef("Aegis Arbiter", "libAegisArbiter", 7798f, 305f, 38f, 24f, 50, aggro: 110f, leash: 200f,
+            attackRange: 36f, windupMs: 650f, cooldownMs: 1700f, hitW: 44f, hitH: 22f, bodyHeightPx: 179f)
+            { SheetFile = LibSheets + "libAegisArbiter/libAegisArbiter", RenderScale = 2.96f, Stationary = true, IsBoss = true, SkillBoss = true, EnrageRate = 0.8f, WalkCellPx = 384, AttackCellPx = 512, FallbackSheet = "frostfangKing", FallbackTint = new Color(0.9f, 0.85f, 0.7f) };
+
+        // Sagittarius Galecrest Frontier (05/12/2026, first Sagittarius hunting map east of Clockwork, ChatGPT design docs/reference/world-design/galecrest-frontier/galecrest-frontier-design-chatgpt.txt):
+        // three NEW species, one per level, big highland beasts / ancient wind hunters (1.6-2H), same line (HP 14+22L / Atk 3+4L / Def 1+L) and role factors as Libra. Galefang Ravager Lv51
+        // horned sabre-lion (HP x0.9, Atk x1.05, Def x0.6, fast, claw swing); Windveil Huntress Lv53 masked archer (HP x0.8, Def x0.5, CrescentWindshot); Skyhorn Colossus Lv55 goat-giant with
+        // a stone cleaver (HP x1.45, Atk x1.2, slow, long reach). Tempest Chieftain Lv56 = the field boss (Juggernaut's recipe: line HP x7, Atk x1.5, Def x0.75), a glaive centaur on the Crown
+        // of the Gale (drawn 20 % above the tool's RenderScale, ChatGPT in-game review: the boss must tower over the Colossus; Colossus leash 100 so it does not chase up the plaza stair); 2 of its 4 designed wind skills since 05/12/2026 (WantedSkillTable.TempestChieftain: Gale Prison + Stampede, user: map boss = 2 skills). The ctor doubles HP (farm rule).
+        // Sheets: Tools/build-taurus-monsters.py (region sagittarius, double cells 384 / 512 like Libra; RenderScale lifts the cell-capped body to the designed height).
+        const string SagSheets = "sagittarius/";
+        public static readonly MonsterDef SagGalefangRavager = new MonsterDef("Galefang Ravager", "sagGalefangRavager", 1022f, 217f, 31f, 58f, 51, aggro: 90f, leash: 130f, attackRange: 22f, windupMs: 420f, cooldownMs: 1200f, hitW: 26f, hitH: 12f, bodyHeightPx: 141f)
+            { SheetFile = SagSheets + "sagGalefangRavager/sagGalefangRavager", RenderScale = 1.86f, Swing = MonsterSwingStyle.GaleClaw, WalkCellPx = 384, AttackCellPx = 512, FallbackSheet = "frostSlime", FallbackTint = new Color(0.6f, 0.5f, 0.4f) };
+        public static readonly MonsterDef SagWindveilHuntress = new MonsterDef("Windveil Huntress", "sagWindveilHuntress", 944f, 215f, 27f, 32f, 53, aggro: 100f, leash: 130f, windupMs: 550f, cooldownMs: 1700f, hitW: 16f, hitH: 12f, bodyHeightPx: 188f)
+            { SheetFile = SagSheets + "sagWindveilHuntress/sagWindveilHuntress", RenderScale = 1.57f, WalkCellPx = 384, AttackCellPx = 512, FallbackSheet = "frostSlime", FallbackTint = new Color(0.4f, 0.8f, 0.75f), Ranged = Rpg.MonsterRangedProfile.CrescentWindshot };
+        public static readonly MonsterDef SagSkyhornColossus = new MonsterDef("Skyhorn Colossus", "sagSkyhornColossus", 1775f, 268f, 56f, 30f, 55, aggro: 82f, leash: 100f, attackRange: 28f, windupMs: 650f, cooldownMs: 1800f, hitW: 24f, hitH: 14f, bodyHeightPx: 184f)
+            { SheetFile = SagSheets + "sagSkyhornColossus/sagSkyhornColossus", RenderScale = 1.78f, Swing = MonsterSwingStyle.StoneCleaver, WalkCellPx = 384, AttackCellPx = 512, FallbackSheet = "iceGoblin", FallbackTint = new Color(0.5f, 0.55f, 0.6f) };
+        public static readonly MonsterDef SagTempestChieftain = new MonsterDef("Tempest Chieftain", "sagTempestChieftain", 8722f, 341f, 43f, 26f, 56, aggro: 110f, leash: 180f,
+            attackRange: 36f, windupMs: 700f, cooldownMs: 1700f, hitW: 44f, hitH: 22f, bodyHeightPx: 173f)
+            { SheetFile = SagSheets + "sagTempestChieftain/sagTempestChieftain", RenderScale = 3.2f, Stationary = true, IsBoss = true, SkillBoss = true, Swing = MonsterSwingStyle.TempestGlaive, WalkCellPx = 384, AttackCellPx = 512, FallbackSheet = "frostfangKing", FallbackTint = new Color(0.55f, 0.75f, 0.75f) };
+
+        // Sagittarius Celestial Archery Grounds (05/12/2026, the dungeon behind Galecrest's east gate, ChatGPT design docs/reference/world-design/celestial-archery-grounds/celestial-archery-grounds-design-chatgpt.txt):
+        // three NEW species, one per level, celestial guardians of the old range (no horns / white fur / turquoise cloth like Galecrest), same line (HP 14+22L / Atk 3+4L / Def 1+L):
+        // Ivory Halberd Sentinel Lv54 porcelain-armoured guard with a gold halberd (HP x1.1, Atk x1.1, Def x0.8, level sweep, long reach), 1.65H; Astral Quillkeeper Lv55 astronomer owl with a
+        // U-shaped needle launcher (HP x0.8, Def x0.5, AstralNeedle), 1.45H; Zephyr Bastion Lv56 floating white-stone guardian with two shield arms (HP x1.45, Atk x1.2, slow, shield slam), 1.95H.
+        // Asterion, the Celestial Ballista Lv57 = the dungeon boss (Arbiter's recipe: line HP x7, Atk x1.5, Def x0.75), a four-legged living ballista, 2.8H tall / 3.5H wide; plain attack = a
+        // ballista bolt (AsterionBolt), exactly 2 skills (WantedSkillTable.Asterion: Celestial Arrowfall + Heaven's Piercer), a light enrage below 30 % (EnrageRate 0.85). The ctor doubles HP.
+        public static readonly MonsterDef SagIvoryHalberdSentinel = new MonsterDef("Ivory Halberd Sentinel", "sagIvoryHalberdSentinel", 1322f, 241f, 44f, 40f, 54, aggro: 90f, leash: 130f, attackRange: 26f, windupMs: 480f, cooldownMs: 1300f, hitW: 20f, hitH: 12f, bodyHeightPx: 182f)
+            { SheetFile = SagSheets + "sagIvoryHalberdSentinel/sagIvoryHalberdSentinel", RenderScale = 1.48f, Swing = MonsterSwingStyle.HalberdSweep, WalkCellPx = 384, AttackCellPx = 512, FallbackSheet = "iceGoblin", FallbackTint = new Color(0.95f, 0.9f, 0.8f) };
+        public static readonly MonsterDef SagAstralQuillkeeper = new MonsterDef("Astral Quillkeeper", "sagAstralQuillkeeper", 979f, 223f, 28f, 32f, 55, aggro: 104f, leash: 130f, windupMs: 560f, cooldownMs: 1700f, hitW: 20f, hitH: 12f, bodyHeightPx: 184f)
+            { SheetFile = SagSheets + "sagAstralQuillkeeper/sagAstralQuillkeeper", RenderScale = 1.29f, WalkCellPx = 384, AttackCellPx = 512, FallbackSheet = "frostSlime", FallbackTint = new Color(0.55f, 0.6f, 0.75f), Ranged = Rpg.MonsterRangedProfile.AstralNeedle };
+        public static readonly MonsterDef SagZephyrBastion = new MonsterDef("Zephyr Bastion", "sagZephyrBastion", 1807f, 272f, 57f, 28f, 56, aggro: 82f, leash: 110f, attackRange: 28f, windupMs: 650f, cooldownMs: 1800f, hitW: 26f, hitH: 14f, bodyHeightPx: 173f)
+            { SheetFile = SagSheets + "sagZephyrBastion/sagZephyrBastion", RenderScale = 1.85f, Swing = MonsterSwingStyle.ShieldSlam, WalkCellPx = 384, AttackCellPx = 512, FallbackSheet = "iceGoblin", FallbackTint = new Color(0.85f, 0.85f, 0.85f) };
+        public static readonly MonsterDef SagAsterion = new MonsterDef("Asterion", "sagAsterion", 8876f, 347f, 44f, 24f, 57, aggro: 120f, leash: 200f,
+            attackRange: 36f, windupMs: 700f, cooldownMs: 1800f, hitW: 52f, hitH: 24f, bodyHeightPx: 166f)
+            { SheetFile = SagSheets + "sagAsterion/sagAsterion", RenderScale = 2.77f, Stationary = true, IsBoss = true, SkillBoss = true, EnrageRate = 0.85f, WalkCellPx = 384, AttackCellPx = 512, FallbackSheet = "frostfangKing", FallbackTint = new Color(0.9f, 0.85f, 0.7f), Ranged = Rpg.MonsterRangedProfile.AsterionBolt };
+
+        // Cancer Lunar Reef Temple (05/12/2026, the sunken coral dungeon, ChatGPT design docs/reference/world-design/lunar-reef-temple/lunar-reef-temple-design-chatgpt.txt): three NEW sea
+        // species, one per level, three silhouettes (an upright shell, a coiled eel, a crawling crustacean), same line (HP 14+22L / Atk 3+4L / Def 1+L) and role factors as before:
+        // Pearl Guardian Lv24 stubborn clam (HP x1.25, Def x1.1, slow, "Shell Clap" swing), 1.4H; Moon Eel Lv25 hovering eel (HP x0.8, Def x0.5, PearlPulse: a chain of hollow pressure
+        // rings), 1.7H; Coralback Lobster Lv26 hot-headed lobster (HP x1.45, Atk x1.2, Def x0.9, slow, "Reef Crusher" claw slam), 1.9H. Mooncarapace Lv27 = the dungeon boss (Asterion's
+        // recipe: line HP x7, Atk x1.5, Def x0.75), a temple crab with a crescent nacre shell, 2.8H; plain attack "Crescent Claw" (a wide claw sweep), exactly 2 skills
+        // (WantedSkillTable.Mooncarapace: Lunar Undertow + Moonclaw Eclipse), no phase / enrage (ChatGPT: a farm dungeon). The ctor doubles HP (farm rule).
+        // Sheets: Tools/build-taurus-monsters.py (region cancer, double cells 384 / 512; RenderScale lifts the cell-capped body to the designed height).
+        const string CanSheets = "cancer/";
+        public static readonly MonsterDef CanPearlGuardian = new MonsterDef("Pearl Guardian", "canPearlGuardian", 678f, 99f, 28f, 26f, 24, aggro: 72f, leash: 120f, attackRange: 22f, windupMs: 300f, cooldownMs: 1300f, hitW: 20f, hitH: 12f, bodyHeightPx: 184f)
+            { SheetFile = CanSheets + "canPearlGuardian/canPearlGuardian", RenderScale = 1.25f, Swing = MonsterSwingStyle.ShellClap, WalkCellPx = 384, AttackCellPx = 512, FallbackSheet = "frostSlime", FallbackTint = new Color(1f, 0.85f, 0.85f) };
+        public static readonly MonsterDef CanMoonEel = new MonsterDef("Moon Eel", "canMoonEel", 451f, 103f, 13f, 32f, 25, aggro: 96f, leash: 120f, windupMs: 400f, cooldownMs: 1700f, hitW: 16f, hitH: 12f, bodyHeightPx: 174f)
+            { SheetFile = CanSheets + "canMoonEel/canMoonEel", RenderScale = 1.61f, WalkCellPx = 384, AttackCellPx = 512, FallbackSheet = "frostSlime", FallbackTint = new Color(0.6f, 0.55f, 0.9f), Ranged = Rpg.MonsterRangedProfile.PearlPulse };
+        public static readonly MonsterDef CanCoralbackLobster = new MonsterDef("Coralback Lobster", "canCoralbackLobster", 850f, 128f, 24f, 28f, 26, aggro: 80f, leash: 120f, attackRange: 28f, windupMs: 420f, cooldownMs: 1700f, hitW: 24f, hitH: 14f, bodyHeightPx: 157f)
+            { SheetFile = CanSheets + "canCoralbackLobster/canCoralbackLobster", RenderScale = 1.99f, Swing = MonsterSwingStyle.ReefCrusher, WalkCellPx = 384, AttackCellPx = 512, FallbackSheet = "iceGoblin", FallbackTint = new Color(1f, 0.6f, 0.45f) };
+        public static readonly MonsterDef CanMooncarapace = new MonsterDef("Mooncarapace", "canMooncarapace", 4256f, 167f, 21f, 22f, 27, aggro: 120f, leash: 200f,
+            attackRange: 44f, windupMs: 450f, cooldownMs: 1750f, hitW: 56f, hitH: 26f, bodyHeightPx: 149f)
+            { SheetFile = CanSheets + "canMooncarapace/canMooncarapace", RenderScale = 3.09f, Stationary = true, IsBoss = true, SkillBoss = true, Swing = MonsterSwingStyle.CrescentClaw, WalkCellPx = 384, AttackCellPx = 512, FallbackSheet = "frostfangKing", FallbackTint = new Color(0.85f, 0.8f, 0.95f) };
+
+        // XIII Ophiuchus "The Forgotten Realm" (06/12/2026, endgame Lv90; user: "thêm 1 agent làm các map cuối tinh vệ 13 và cả quái"; ChatGPT design
+        // docs/reference/world-design/xiii-forgotten-realm/xiii-region-design-chatgpt.txt): six NEW species with unnatural bodies (not old monsters tinted violet), all Lv90, set apart by role.
+        // Line at Lv90: HP 14+22L = 1994, Atk 3+4L = 363, Def 1+L = 91; ChatGPT's factors (Soldier = 100 %): Ruins of the First World: Forgotten Soldier (cracked porcelain warrior, broken
+        // stone sword, 1.55H, melee), Memory Devourer (masked spindle with six mirror arms, 1.85H, HP x0.8 Atk x1.1, MemoryShard), Eternal Watcher (celestial stone pillar with a floating eye,
+        // 2.4H, HP x2.1 Atk x1.35, slow); Nullstar Wastes: Nameless Beast (unstable shadow beast, bone mask, 1.6H tall 2.1H long, HP x1.1 Atk x1.15, fast lunge), Chronicle Guardian (floating
+        // arc of stone pages round a square core, 1.9H, HP x0.9 Atk x1.25, ErasedScripture), Null Colossus (inverted triangle of five floating rock slabs round a tiny black hole, 2.7H, HP x2.6
+        // Atk x1.5, very slow). Field B leashes kept short (Beast 110, Guardian 90, Colossus 70; ChatGPT in-game review 06/12: camp monsters must not chase into Worldbreaker's Rest). Worldbreaker Abomination = the Nullstar field boss (Juggernaut's recipe: line HP x7, Atk x1.5, Def x0.75), a six-limbed void beast with a dead-star core, 3.5H tall /
+        // 4.8H wide, exactly 2 skills (WantedSkillTable.Worldbreaker: Worldfracture + Death of a Star). The ctor doubles HP (farm rule).
+        // Sheets: Tools/build-taurus-monsters.py (region ophiuchus, double cells 384 / 512; RenderScale lifts the cell-capped body to the designed height).
+        const string OphSheets = "ophiuchus/";
+        public static readonly MonsterDef OphForgottenSoldier = new MonsterDef("Forgotten Soldier", "ophForgottenSoldier", 1994f, 363f, 73f, 40f, 90, aggro: 90f, leash: 130f, attackRange: 24f, windupMs: 450f, cooldownMs: 1300f, hitW: 20f, hitH: 12f, bodyHeightPx: 182f)
+            { SheetFile = OphSheets + "ophForgottenSoldier/ophForgottenSoldier", RenderScale = 1.51f, Swing = MonsterSwingStyle.ShatteredBlade, WalkCellPx = 384, AttackCellPx = 512, FallbackSheet = "iceGoblin", FallbackTint = new Color(0.75f, 0.76f, 0.82f) };
+        public static readonly MonsterDef OphMemoryDevourer = new MonsterDef("Memory Devourer", "ophMemoryDevourer", 1595f, 399f, 46f, 32f, 90, aggro: 104f, leash: 130f, windupMs: 560f, cooldownMs: 1700f, hitW: 22f, hitH: 12f, bodyHeightPx: 184f)
+            { SheetFile = OphSheets + "ophMemoryDevourer/ophMemoryDevourer", RenderScale = 1.70f, WalkCellPx = 384, AttackCellPx = 512, FallbackSheet = "frostSlime", FallbackTint = new Color(0.66f, 0.6f, 0.72f), Ranged = Rpg.MonsterRangedProfile.MemoryShard };
+        public static readonly MonsterDef OphEternalWatcher = new MonsterDef("Eternal Watcher", "ophEternalWatcher", 4187f, 490f, 100f, 22f, 90, aggro: 80f, leash: 110f, attackRange: 30f, windupMs: 900f, cooldownMs: 2000f, hitW: 26f, hitH: 14f, bodyHeightPx: 184f)
+            { SheetFile = OphSheets + "ophEternalWatcher/ophEternalWatcher", RenderScale = 2.49f, Swing = MonsterSwingStyle.AncientPressure, WalkCellPx = 384, AttackCellPx = 512, FallbackSheet = "iceGoblin", FallbackTint = new Color(0.7f, 0.7f, 0.68f) };
+        public static readonly MonsterDef OphNamelessBeast = new MonsterDef("Nameless Beast", "ophNamelessBeast", 2193f, 417f, 64f, 54f, 90, aggro: 90f, leash: 110f, attackRange: 26f, windupMs: 400f, cooldownMs: 1300f, hitW: 26f, hitH: 12f, bodyHeightPx: 150f)
+            { SheetFile = OphSheets + "ophNamelessBeast/ophNamelessBeast", RenderScale = 2.02f, Swing = MonsterSwingStyle.UnformLunge, WalkCellPx = 384, AttackCellPx = 512, FallbackSheet = "frostSlime", FallbackTint = new Color(0.35f, 0.32f, 0.4f) };
+        public static readonly MonsterDef OphChronicleGuardian = new MonsterDef("Chronicle Guardian", "ophChronicleGuardian", 1795f, 454f, 46f, 34f, 90, aggro: 100f, leash: 90f, windupMs: 560f, cooldownMs: 1700f, hitW: 22f, hitH: 12f, bodyHeightPx: 184f)
+            { SheetFile = OphSheets + "ophChronicleGuardian/ophChronicleGuardian", RenderScale = 1.79f, WalkCellPx = 384, AttackCellPx = 512, FallbackSheet = "frostSlime", FallbackTint = new Color(0.68f, 0.7f, 0.74f), Ranged = Rpg.MonsterRangedProfile.ErasedScripture };
+        public static readonly MonsterDef OphNullColossus = new MonsterDef("Null Colossus", "ophNullColossus", 5184f, 545f, 100f, 18f, 90, aggro: 64f, leash: 70f, attackRange: 34f, windupMs: 1100f, cooldownMs: 2200f, hitW: 30f, hitH: 16f, bodyHeightPx: 184f)
+            { SheetFile = OphSheets + "ophNullColossus/ophNullColossus", RenderScale = 2.46f, Swing = MonsterSwingStyle.GravityCollapse, WalkCellPx = 384, AttackCellPx = 512, FallbackSheet = "iceGoblin", FallbackTint = new Color(0.32f, 0.3f, 0.38f) };
+        public static readonly MonsterDef OphWorldbreaker = new MonsterDef("Worldbreaker Abomination", "ophWorldbreaker", 13958f, 545f, 68f, 24f, 90, aggro: 120f, leash: 200f,
+            attackRange: 44f, windupMs: 700f, cooldownMs: 1800f, hitW: 60f, hitH: 26f, bodyHeightPx: 160f)
+            { SheetFile = OphSheets + "ophWorldbreaker/ophWorldbreaker", RenderScale = 3.70f, Stationary = true, IsBoss = true, SkillBoss = true, Swing = MonsterSwingStyle.WorldbreakerClaw, WalkCellPx = 384, AttackCellPx = 512, FallbackSheet = "frostfangKing", FallbackTint = new Color(0.3f, 0.27f, 0.33f) };
+
+        // Leo "Solara Desert, the Kingdom of the Dying Sun" (07/12/2026, Lv72-78; user approved the Leo designs and asked for them to be built; ChatGPT design
+        // docs/reference/world-design/leo-solara-desert/leo-region-design-chatgpt.txt section 5, lineup Assets/ArtLibrary/maps/leo/concepts/leo-monsters-lineup-chatgpt-4.png):
+        // Gilded Dunes field species, one per zone, same line (HP 14+22L / Atk 3+4L / Def 1+L) and role factors as before. Sunspine Ravager Lv72 (id leoSunfangRavager kept; redesigned 07/12 by ChatGPT from a sabre-tooth lion into a four-legged desert basilisk with obsidian back spikes and a
+        // gold-tipped curled tail, because the user said it read as the same creature as the lion boss Azrakhan) (Sunfang Basin;
+        // HP x0.9, Atk x1.05, Def x0.6, fast pounce, 1.8H), Dune Reaver Lv74 jackal-headed warrior with two curved greatblades (Obelisk Fields; HP x1.0, Atk x1.1, Def x0.8, wide twin sweep,
+        // 2.1H), Obsidian Praetorian Lv76 obsidian guard with a lava core and a stone mace (Lion King's Necropolis; HP x1.45, Atk x1.2, Def x0.9, slow, mace slam + shock, 2.5H).
+        // Azrakhan, the Gilded Tyrant Lv78 = the field boss (Juggernaut's recipe: line HP x7, Atk x1.5, Def x0.75), a four-legged war lion with a black flame mane, half-broken gold mask and a
+        // sun wheel behind its shoulders, 3.4H tall / ~4.5H wide; 2 of its 4 designed skills (WantedSkillTable.Azrakhan; user: a map boss gets exactly 2 skills). The ctor doubles HP (farm rule).
+        // Sheets: Tools/build-taurus-monsters.py (region leo, double cells 384 / 512; RenderScale lifts the cell-capped body to the designed height).
+        const string LeoSheets = "leo/";
+        public static readonly MonsterDef LeoSunfangRavager = new MonsterDef("Sunspine Ravager", "leoSunfangRavager", 1438f, 306f, 44f, 58f, 72, aggro: 90f, leash: 130f, attackRange: 24f, windupMs: 420f, cooldownMs: 1200f, hitW: 26f, hitH: 12f, bodyHeightPx: 156f)
+            { SheetFile = LeoSheets + "leoSunfangRavager/leoSunfangRavager", RenderScale = 1.90f, Swing = MonsterSwingStyle.SunfangPounce, WalkCellPx = 384, AttackCellPx = 512, FallbackSheet = "frostSlime", FallbackTint = new Color(0.85f, 0.7f, 0.45f) };
+        public static readonly MonsterDef LeoDuneReaver = new MonsterDef("Dune Reaver", "leoDuneReaver", 1642f, 329f, 60f, 40f, 74, aggro: 90f, leash: 130f, attackRange: 28f, windupMs: 480f, cooldownMs: 1300f, hitW: 22f, hitH: 12f, bodyHeightPx: 185f)
+            { SheetFile = LeoSheets + "leoDuneReaver/leoDuneReaver", RenderScale = 1.86f, Swing = MonsterSwingStyle.ReaverTwinBlades, WalkCellPx = 384, AttackCellPx = 512, FallbackSheet = "iceGoblin", FallbackTint = new Color(0.8f, 0.65f, 0.4f) };
+        public static readonly MonsterDef LeoObsidianPraetorian = new MonsterDef("Obsidian Praetorian", "leoObsidianPraetorian", 2445f, 368f, 69f, 28f, 76, aggro: 80f, leash: 110f, attackRange: 32f, windupMs: 900f, cooldownMs: 2000f, hitW: 28f, hitH: 16f, bodyHeightPx: 184f)
+            { SheetFile = LeoSheets + "leoObsidianPraetorian/leoObsidianPraetorian", RenderScale = 2.23f, Swing = MonsterSwingStyle.ObsidianMace, WalkCellPx = 384, AttackCellPx = 512, FallbackSheet = "iceGoblin", FallbackTint = new Color(0.3f, 0.27f, 0.33f) };
+        public static readonly MonsterDef LeoAzrakhan = new MonsterDef("Azrakhan, the Gilded Tyrant", "leoAzrakhan", 12110f, 473f, 59f, 24f, 78, aggro: 120f, leash: 200f,
+            attackRange: 44f, windupMs: 700f, cooldownMs: 1800f, hitW: 56f, hitH: 26f, bodyHeightPx: 184f)
+            { SheetFile = LeoSheets + "leoAzrakhan/leoAzrakhan", RenderScale = 3.2f, Stationary = true, IsBoss = true, SkillBoss = true, Swing = MonsterSwingStyle.TyrantClaw, WalkCellPx = 384, AttackCellPx = 512, FallbackSheet = "frostfangKing", FallbackTint = new Color(0.9f, 0.7f, 0.35f) };
+
+        // Aries Embermaw Caldera (07/12/2026, Lv68-71; ChatGPT design docs/reference/world-design/aries-embermaw-caldera/embermaw-design-chatgpt.txt section 3-4, lineup
+        // Assets/ArtLibrary/monsters/aries/concepts/): four new species, same line (HP 14+22L / Atk 3+4L / Def 1+L) and role factors as the other regions. Cindercoil Pangolin Lv68
+        // (volcanic pangolin, basalt scales; rolls into a spiked ball 2.5 tiles at its target; HP x1.0, Def x0.9, 1.25H), Scorchmaw Salamander Lv69 (upright lava salamander, two quick claw
+        // swipes; HP x0.95, Atk x1.1, Def x0.7, fast, 1.65H), Pyrewing Moth Lv70 (giant volcanic moth, ranged: one solid glowing ember clot, EmberClotShotFx; HP x0.8, Atk x1.1, Def x0.5,
+        // 1.5H with its hover), Crucible Brute Lv71 (four-armed charred brute, two-handed ground slam; HP x1.5, Atk x1.25, Def x0.9, slow, 2.05H). Magmahide Ravager Lv70 = the field boss
+        // (Juggernaut's recipe: line HP x7, Atk x1.5, Def x0.75), a lava rhinoceros with a volcanic-stone horn and basalt plates on its back, 2.7H tall / ~3.8H long (design 3.1H, shrunk after ChatGPT's map review: the arena is ~12 x 8 tiles); exactly 2 skills
+        // (WantedSkillTable.MagmahideRavager). The ctor doubles HP (farm rule). Sheets: Tools/build-taurus-monsters.py (region aries, double cells 384 / 512).
+        const string AriSheets = "aries/";
+        public static readonly MonsterDef AriCindercoilPangolin = new MonsterDef("Cindercoil Pangolin", "ariCindercoilPangolin", 1510f, 275f, 62f, 44f, 68, aggro: 90f, leash: 130f, attackRange: 26f, windupMs: 520f, cooldownMs: 1400f, hitW: 24f, hitH: 12f, bodyHeightPx: 133f)
+            { SheetFile = AriSheets + "ariCindercoilPangolin/ariCindercoilPangolin", RenderScale = 1.54f, Swing = MonsterSwingStyle.PangolinRoll, WalkCellPx = 384, AttackCellPx = 512, FallbackSheet = "frostSlime", FallbackTint = new Color(0.45f, 0.3f, 0.25f) };
+        public static readonly MonsterDef AriScorchmawSalamander = new MonsterDef("Scorchmaw Salamander", "ariScorchmawSalamander", 1455f, 307f, 49f, 56f, 69, aggro: 90f, leash: 130f, attackRange: 24f, windupMs: 420f, cooldownMs: 1200f, hitW: 20f, hitH: 12f, bodyHeightPx: 187f)
+            { SheetFile = AriSheets + "ariScorchmawSalamander/ariScorchmawSalamander", RenderScale = 1.45f, Swing = MonsterSwingStyle.SalamanderClaws, WalkCellPx = 384, AttackCellPx = 512, FallbackSheet = "iceGoblin", FallbackTint = new Color(0.8f, 0.3f, 0.2f) };
+        public static readonly MonsterDef AriPyrewingMoth = new MonsterDef("Pyrewing Moth", "ariPyrewingMoth", 1243f, 311f, 36f, 34f, 70, aggro: 100f, leash: 120f, windupMs: 560f, cooldownMs: 1700f, hitW: 22f, hitH: 12f, bodyHeightPx: 142f)
+            { SheetFile = AriSheets + "ariPyrewingMoth/ariPyrewingMoth", RenderScale = 1.74f, WalkCellPx = 384, AttackCellPx = 512, FallbackSheet = "frostSlime", FallbackTint = new Color(0.4f, 0.25f, 0.35f), Ranged = Rpg.MonsterRangedProfile.EmberClot };
+        public static readonly MonsterDef AriCrucibleBrute = new MonsterDef("Crucible Brute", "ariCrucibleBrute", 2364f, 359f, 65f, 26f, 71, aggro: 80f, leash: 110f, attackRange: 32f, windupMs: 900f, cooldownMs: 2000f, hitW: 28f, hitH: 16f, bodyHeightPx: 160f)
+            { SheetFile = AriSheets + "ariCrucibleBrute/ariCrucibleBrute", RenderScale = 2.11f, Swing = MonsterSwingStyle.BruteSlam, WalkCellPx = 384, AttackCellPx = 512, FallbackSheet = "iceGoblin", FallbackTint = new Color(0.3f, 0.22f, 0.2f) };
+        public static readonly MonsterDef AriMagmahideRavager = new MonsterDef("Magmahide Ravager", "ariMagmahideRavager", 10878f, 425f, 53f, 24f, 70, aggro: 120f, leash: 200f,
+            attackRange: 40f, windupMs: 450f, cooldownMs: 1800f, hitW: 60f, hitH: 26f, bodyHeightPx: 140f)
+            { SheetFile = AriSheets + "ariMagmahideRavager/ariMagmahideRavager", RenderScale = 3.18f, Stationary = true, IsBoss = true, SkillBoss = true, Swing = MonsterSwingStyle.MagmaHornHook, WalkCellPx = 384, AttackCellPx = 512, FallbackSheet = "frostfangKing", FallbackTint = new Color(0.4f, 0.25f, 0.2f) };
+
         /// <summary>Awakening: once below 30 % HP (WantedSkillClock.EnrageHpFraction) the gaps and cooldowns of this skill boss shrink to this fraction (1 = unchanged, every other boss).</summary>
         public float EnrageRate = 1f;
 
@@ -255,7 +410,15 @@ namespace ZenoniaProto
             ForestWolf, ThornSprite, ThornfangAlpha, ThornheartTreant, HighlandIbex, DustscaleLizard, CliffHarpy, StonebackGuardian, RidgehornBehemoth,
             GiantScorpion, SandWraith, RockBasilisk, DuneGolem, DuneDevourer, AmbercapWarden, AetherglyphOwl, CaveMantis, GloomWolf, CrystalSprite, HollowTreant,
             TauCloverSlime, TauHornRabbit, TauReedFrog, TauMossMushroom, TauBrambleBoar, TauLeafMantis, TauRootling, TauThornSprite, TauAncientBarkling, TauBramblebackMatriarch,
-            TauAmberSporeling, TauRuneBarkGuardian, TauElderRootGuardian }; // Taurus: append only (phase 06 appended the last three)
+            TauAmberSporeling, TauRuneBarkGuardian, TauElderRootGuardian, // Taurus: append only (phase 06 appended the last three)
+            LibGearRat, LibRogueAutomaton, LibClockworkSoldier, LibClockworkJuggernaut, // Libra Clockwork Outskirts (05/12/2026): append only
+            LibOathbreakerKnight, LibVeilboundJusticar, LibGravestoneExecutioner, LibAegisArbiter, // Libra Hall of Judgement (05/12/2026): append only
+            SagGalefangRavager, SagWindveilHuntress, SagSkyhornColossus, SagTempestChieftain, // Sagittarius Galecrest Frontier (05/12/2026): append only
+            SagIvoryHalberdSentinel, SagAstralQuillkeeper, SagZephyrBastion, SagAsterion, // Sagittarius Celestial Archery Grounds (05/12/2026): append only
+            CanPearlGuardian, CanMoonEel, CanCoralbackLobster, CanMooncarapace, // Cancer Lunar Reef Temple (05/12/2026): append only
+            OphForgottenSoldier, OphMemoryDevourer, OphEternalWatcher, OphNamelessBeast, OphChronicleGuardian, OphNullColossus, OphWorldbreaker, // XIII Ophiuchus (06/12/2026): append only
+            LeoSunfangRavager, LeoDuneReaver, LeoObsidianPraetorian, LeoAzrakhan, // Leo Gilded Dunes (07/12/2026): append only
+            AriCindercoilPangolin, AriScorchmawSalamander, AriPyrewingMoth, AriCrucibleBrute, AriMagmahideRavager }; // Aries Embermaw Caldera (07/12/2026): append only
         public static int IndexOf(MonsterDef d) { return System.Array.IndexOf(All, d); }
         public static MonsterDef ByIndex(int i) { return i >= 0 && i < All.Length ? All[i] : null; }
 
@@ -323,6 +486,42 @@ namespace ZenoniaProto
                 case "tauAmberSporeling": return TauAmberSporeling;
                 case "tauRuneBarkGuardian": return TauRuneBarkGuardian;
                 case "tauElderRootGuardian": return TauElderRootGuardian;
+                case "libGearRat": return LibGearRat;
+                case "libRogueAutomaton": return LibRogueAutomaton;
+                case "libClockworkSoldier": return LibClockworkSoldier;
+                case "libClockworkJuggernaut": return LibClockworkJuggernaut;
+                case "libOathbreakerKnight": return LibOathbreakerKnight;
+                case "libVeilboundJusticar": return LibVeilboundJusticar;
+                case "libGravestoneExecutioner": return LibGravestoneExecutioner;
+                case "libAegisArbiter": return LibAegisArbiter;
+                case "sagGalefangRavager": return SagGalefangRavager;
+                case "sagWindveilHuntress": return SagWindveilHuntress;
+                case "sagSkyhornColossus": return SagSkyhornColossus;
+                case "sagTempestChieftain": return SagTempestChieftain;
+                case "sagIvoryHalberdSentinel": return SagIvoryHalberdSentinel;
+                case "sagAstralQuillkeeper": return SagAstralQuillkeeper;
+                case "sagZephyrBastion": return SagZephyrBastion;
+                case "sagAsterion": return SagAsterion;
+                case "canPearlGuardian": return CanPearlGuardian;
+                case "canMoonEel": return CanMoonEel;
+                case "canCoralbackLobster": return CanCoralbackLobster;
+                case "canMooncarapace": return CanMooncarapace;
+                case "ophForgottenSoldier": return OphForgottenSoldier;
+                case "ophMemoryDevourer": return OphMemoryDevourer;
+                case "ophEternalWatcher": return OphEternalWatcher;
+                case "ophNamelessBeast": return OphNamelessBeast;
+                case "ophChronicleGuardian": return OphChronicleGuardian;
+                case "ophNullColossus": return OphNullColossus;
+                case "ophWorldbreaker": return OphWorldbreaker;
+                case "leoSunfangRavager": return LeoSunfangRavager;
+                case "leoDuneReaver": return LeoDuneReaver;
+                case "leoObsidianPraetorian": return LeoObsidianPraetorian;
+                case "leoAzrakhan": return LeoAzrakhan;
+                case "ariCindercoilPangolin": return AriCindercoilPangolin;
+                case "ariScorchmawSalamander": return AriScorchmawSalamander;
+                case "ariPyrewingMoth": return AriPyrewingMoth;
+                case "ariCrucibleBrute": return AriCrucibleBrute;
+                case "ariMagmahideRavager": return AriMagmahideRavager;
                 default: return null;
             }
         }
