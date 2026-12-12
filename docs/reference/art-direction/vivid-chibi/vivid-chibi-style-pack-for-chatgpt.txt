@@ -1,0 +1,518 @@
+=== PHẦN A: KẾ HOẠCH STYLE CHÍNH THỨC "Vivid Chibi Fantasy — Hand-Painted Cel V1.0" (toàn văn) ===
+
+Người dùng chốt: 'design lại cũng được không sao, nhưng tao muốn game của tao phải Y CHANG cái style đó' (ảnh 1 tham chiếu bãi biển). Bạn là đạo diễn: đặt lại chuẩn style chính thức của game = y chang ảnh 1 (đặt tên, quy tắc nét / shading / màu / mật độ chi tiết / tỉ lệ chibi cho map, hero, quái, prop). Rồi lên kế hoạch cụ thể: map Sunshore có cần vẽ lại 4 chunk không, 6 hero có cần thiết kế lại không (được phép thiết kế lại), quái nào giữ / vẽ lại, thứ tự làm. Sau đó bắt đầu ngay bước 1 của kế hoạch (vẽ luôn nếu là bước vẽ), mục tiêu điểm giống ảnh 1 ≥ 9.
+ChatGPT đã nói:
+Vậy tôi sẽ đặt lại định hướng mỹ thuật chính thức của toàn bộ game theo ảnh bãi biển tham chiếu, thay vì tiếp tục tìm cách dung hòa giữa phong cách cũ và mới.
+Lần này, tiêu chí duyệt asset không phải là vẽ đẹp khi nhìn riêng, mà là khi đặt hero, quái, cây cối và địa hình cạnh nhau, tất cả phải có cảm giác được vẽ bởi cùng một họa sĩ, dành cho cùng một thế giới game.
+Chấp nhận thiết kế lại asset nếu cần. Không vì tiếc công đã làm mà giữ một phong cách không đúng với mục tiêu cuối cùng.
+1. Phong cách chính thức mới
+Vivid Chibi Fantasy — Hand-Painted Cel V1.0
+Chuẩn này thay thế Soft Fantasy Hybrid V1.1 về ngôn ngữ hội họa.
+Đặc điểm
+Quy chuẩn chính thức
+Nét vẽ
+Sắc, rõ, có độ dày và biến thiên tự nhiên
+Shading
+Hand-painted cel shading
+Màu sắc
+Tươi, rực rỡ, tương phản tốt
+Hình khối
+Lớn, tròn, cường điệu, dễ nhận diện
+Texture
+Có chất cọ vẽ tay, không quá mịn
+Ánh sáng
+Nắng ấm, vùng tối có màu
+Nhân vật
+Chibi fantasy, dễ thương, giàu cá tính
+Môi trường
+Nền mềm, vật thể sắc
+Không sử dụng
+Anime illustration quá chi tiết, pastel bạc màu, blur toàn sprite
+Điểm quan trọng nhất: ảnh tham chiếu có nét đậm và sắc hơn bộ Hybrid hiện tại ở nhiều vật thể, nhưng lại đơn giản hơn về chi tiết. Đây là điều chúng ta cần học theo.
+2. Bảng màu chính thức
+Cát và đất
+#FFE9B5
+#F8D38D
+#E8B16B
+#BD884D
+#93643F
+Cây cối nhiệt đới
+#D4ED59
+#9DD43F
+#53AE3D
+#28763C
+#194C38
+Biển và nước
+#D7FFF5
+#6CE6EE
+#19C1E8
+#098AC9
+#185C91
+Đá và kiến trúc
+#FFF0CB
+#E8C89D
+#B99479
+#896879
+#57404B
+Gỗ và da thuộc
+#F7D18A
+#D99A52
+#B7743B
+#865135
+#50342C
+Da nhân vật
+#FFF0D5
+#FFDCB6
+#EFB18B
+#CC806C
+#9C5B50
+Màu viền chung
+#39272E
+#50332D
+#364D32
+#293B50
+#594052
+Màu nhận diện 6 class
+#3989D4
+#91BF32
+#A250C2
+#CF4543
+#EEA333
+#E77B9C
+Đây là Color Bible — Vivid Fantasy V1.0 đề xuất từ ảnh tham chiếu, các mã hex là màu chuẩn định hướng khi sản xuất asset, không phải kết quả trích xuất pixel chính xác.
+Các biome khác sẽ có biến thể màu riêng nhưng phải giữ chung độ tương phản, cách đổ bóng, màu viền và cách xây dựng hình khối. Map tuyết vẫn phải lạnh, map dung nham vẫn phải nóng, không ép tất cả map thành màu bãi biển.
+3. Quy chuẩn vẽ từng loại asset
+Tiêu chí
+Map
+Hero / NPC
+Quái
+Prop / cây
+Viền ngoài ở 720p
+0.8–1.5 px*
+1.2–1.8 px
+1.2–2.0 px
+1.2–2.0 px
+Tầng sáng tối chính
+3
+3–4
+3
+3
+Hình khối
+Lớn
+Chibi rõ khối
+Tròn, cường điệu
+Lớn, tự nhiên
+Mật độ chi tiết
+Thấp
+Trung bình
+Thấp
+Thấp–trung bình
+Cạnh sắc
+Chọn lọc
+Cao
+Cao
+Cao
+Texture cọ vẽ
+Có
+Nhẹ
+Nhẹ
+Có
+Gradient
+Hạn chế
+Hạn chế
+Hạn chế
+Hạn chế
+\* Viền map áp dụng cho vật thể, vách đá và kiến trúc, không áp dụng cho nền cát hoặc cỏ nền. Các thông số là mục tiêu tại camera gameplay chuẩn.
+Tỉ lệ hero mới
+Tôi muốn hero có cảm giác là nhân vật trong game nhập vai chibi, thay vì một hình minh họa anime thu nhỏ.
+Thành phần
+Quy chuẩn
+Chiều cao đầu / toàn thân
+40–44%
+Chiều cao thân và chân
+56–60%
+Tổng chiều cao
+Khoảng 2.3–2.5 đầu
+Tóc
+Cụm tóc lớn, ít đường chia nhỏ
+Mắt
+Rõ biểu cảm, giảm phản sáng phức tạp
+Tay, chân, giày
+Khối lớn, dễ đọc animation
+Chi tiết trang phục
+Giảm 25–35% so với Hybrid
+Chiều cao trong game
+Giữ chuẩn 1.6–1.8 tile
+Giữ tính modular của đầu, thân và vũ khí để có thể tiếp tục triển khai hệ thống 8 hướng và animation.
+4. Những asset nào cần làm lại?
+Map Sunshore hiện tại
+8.2/10
+6 hero Hybrid
+7.9/10
+Sandy Puffle
+9.1/10
+Mục tiêu phong cách mới
+9.3/10
+Điểm định hướng mỹ thuật dựa trên ảnh hiện có, không phải phép đo khách quan.
+Map Sunshore — vẽ lại cả 4 chunk nếu bản thử nghiệm đạt
+Không đổi layout, kích thước 4608×3072, collision, vị trí cầu, đường đi, portal và bãi quái. Chỉ thay phần hội họa.
+Map mới cần có cát mềm và ít chi tiết, đá viền đậm hơn, mảng sáng tối lớn hơn, cây cối xanh tươi, ít cảm giác bóng bẩy và pastel.
+Cây cối tiếp tục là sprite rời để có thể chuyển động theo gió. Không vẽ chết vào nền.
+6 hero — thiết kế lại theo phong cách mới
+Class
+Hướng thiết kế
+Warrior
+Giữ tóc trắng, đại kiếm xanh, áo xanh; đơn giản hóa phụ kiện
+Archer
+Giữ tóc vàng, mũ lưỡi trai, cung xanh lá
+Battlemage
+Giữ tóc tím, găng sao lớn; giảm chi tiết trang phục
+Assassin
+Giữ tóc đen tím, khăn đỏ và song đao
+Mechanic
+Giữ tóc xanh, kính cam, balô máy và súng
+Cleric
+Giữ tóc hồng, mũ y tá fantasy và trượng phép
+Không cần thay đổi bản sắc của cả 6 class. Cần vẽ lại chúng bằng ngôn ngữ hội họa của ảnh tham chiếu, thay vì ngôn ngữ anime illustration của Hybrid.
+Quái vật Sunshore
+Asset
+Quyết định
+Sandy Puffle
+Giữ thiết kế và sprite hiện tại làm mẫu đối chiếu
+Hermit Bouncer
+Giữ concept, kiểm tra và chuẩn hóa nét
+Coral Hopper
+Giữ concept, kiểm tra và chuẩn hóa nét
+5 quái còn lại
+Sản xuất trực tiếp theo chuẩn mới
+Chưa đủ ảnh gameplay của Hermit Bouncer và Coral Hopper để kết luận phải vẽ lại toàn bộ hai con này.
+5. Thứ tự triển khai
+Art Style Master Test
+Tạo một cảnh gameplay Sunshore hoàn chỉnh theo phong cách đích, có hero, quái, cây, đá, nước và bóng đổ. Đây sẽ là ảnh chuẩn để duyệt toàn bộ game.
+Hero Master Sheet
+Vẽ lại 6 hero hướng xuống. Test cùng kích thước thực tế trong Unity trước khi làm animation.
+Sunshore Map Pilot
+Vẽ lại chunk 1, giữ nguyên địa hình. Đặt cây sprite và triển khai Living Map.
+Monster Master Sheet
+Đồng bộ bộ 8 quái Sunshore theo cùng chuẩn.
+Production Rollout
+Hoàn thiện 3 chunk còn lại, hero 8 hướng, walk, attack, skill animation và các bộ quái.
+World Art Cohesion
+Sau khi Sunshore đạt chuẩn, mới triển khai lần lượt sang toàn bộ các biome khác.
+Environment Integration Pass vẫn giữ nguyên vai trò xử lý ánh sáng, bóng đổ, ám màu môi trường và ngày đêm. Shader không được dùng để che giấu sự khác biệt trong nét vẽ.
+6. Bắt đầu bước 1 — Art Style Master Test
+Tôi chọn vẽ một cảnh gameplay mẫu trước, thay vì vẽ ngay một sheet hero trên nền trắng. Bởi vì vấn đề cần giải quyết là độ đồng bộ của toàn bộ thế giới, không phải vẻ đẹp riêng của từng nhân vật.
+Cảnh mẫu sẽ có:
+Bãi biển vàng nắng, nước xanh cyan, cụm cỏ xanh rực.
+Cây dừa, hoa, đá, vỏ sò và prop với viền màu đậm.
+Cả 6 hero được thiết kế lại theo phong cách mới.
+Sandy Puffle, Hermit Bouncer và Coral Hopper.
+Góc nhìn top-down 3/4, tỷ lệ gameplay, bóng đổ thống nhất.
+Không HUD, không chữ, khung hình 3:2.
+Mục tiêu duyệt là ≥9/10 về độ giống phong cách ảnh tham chiếu, đồng thời vẫn giữ thiết kế và bản sắc riêng của game. Đây sẽ là ảnh chuẩn mỹ thuật, chưa phải texture map để đưa thẳng vào Unity.
+Gói của bạn hiện không còn đủ lượt sử dụng để tạo hình ảnh, nhưng bạn sẽ có thêm lượt ngày mai sau 08:28. Bạn có muốn thử nội dung khác không?
+Vừa
+TABLES:
+Thành phần | Điều chỉnh đề xuất
+Nền cát | Giữ nét mềm, vàng ấm
+Đá và vách | Giảm chi tiết mặt nhỏ 15–20%
+Viền đá | Tăng độ tương phản 10–15% tại cạnh khuất
+Highlight đá | Giảm diện tích 20%
+Đường đá | Giảm cảm giác bóng như kẹo
+Cây dừa | Xanh lá tươi, viền xanh đen rõ
+Bụi cỏ | Khối lớn, có vùng tối đậm
+Bóng đổ | Rõ hướng, không chỉ ellipse dưới chân
+==
+Tiêu chí | Điều chỉnh
+Chi tiết phụ kiện nhỏ | Giảm 15–25%
+Shading | 3–4 tầng sáng tối chính
+Viền ngoài | Tăng độ rõ khoảng 10% nếu cần
+Viền bên trong | Giảm mật độ 20%
+Highlight tóc | Giảm các vệt nhỏ, gộp thành mảng lớn
+Highlight kim loại | Giảm diện tích 15–20%
+Màu trắng | Trắng ngà ấm thay vì trắng lạnh
+Vùng tối | Nâu tím, xanh tím hoặc màu tối của vật liệu
+Silhouette | Giữ nguyên
+Mắt | Giữ sắc nét
+==
+Quy chuẩn | Giá trị mục tiêu
+Nền đất, cát, cỏ nền | 20–30% cạnh sắc
+Vách đá, kiến trúc | 60–70% cạnh sắc
+Cây cối, prop | 70–80% cạnh sắc
+Hero, quái, NPC | 75–85% cạnh sắc
+Vũ khí, mắt, pha lê | 90–100% cạnh sắc
+Số tầng sáng tối | 3–4 tầng chính
+Viền ngoài | Màu tối theo vật liệu
+Ánh sáng nguồn sprite | Trung tính, thống nhất hướng
+Ám màu môi trường | Shader trong game
+Blur toàn sprite | Không sử dụng
+==
+Đặc điểm | Quy chuẩn chính thức
+Nét vẽ | Sắc, rõ, có độ dày và biến thiên tự nhiên
+Shading | Hand-painted cel shading
+Màu sắc | Tươi, rực rỡ, tương phản tốt
+Hình khối | Lớn, tròn, cường điệu, dễ nhận diện
+Texture | Có chất cọ vẽ tay, không quá mịn
+Ánh sáng | Nắng ấm, vùng tối có màu
+Nhân vật | Chibi fantasy, dễ thương, giàu cá tính
+Môi trường | Nền mềm, vật thể sắc
+Không sử dụng | Anime illustration quá chi tiết, pastel bạc màu, blur toàn sprite
+==
+Tiêu chí | Map | Hero / NPC | Quái | Prop / cây
+Viền ngoài ở 720p | 0.8–1.5 px* | 1.2–1.8 px | 1.2–2.0 px | 1.2–2.0 px
+Tầng sáng tối chính | 3 | 3–4 | 3 | 3
+Hình khối | Lớn | Chibi rõ khối | Tròn, cường điệu | Lớn, tự nhiên
+Mật độ chi tiết | Thấp | Trung bình | Thấp | Thấp–trung bình
+Cạnh sắc | Chọn lọc | Cao | Cao | Cao
+Texture cọ vẽ | Có | Nhẹ | Nhẹ | Có
+Gradient | Hạn chế | Hạn chế | Hạn chế | Hạn chế
+==
+Thành phần | Quy chuẩn
+Chiều cao đầu / toàn thân | 40–44%
+Chiều cao thân và chân | 56–60%
+Tổng chiều cao | Khoảng 2.3–2.5 đầu
+Tóc | Cụm tóc lớn, ít đường chia nhỏ
+Mắt | Rõ biểu cảm, giảm phản sáng phức tạp
+Tay, chân, giày | Khối lớn, dễ đọc animation
+Chi tiết trang phục | Giảm 25–35% so với Hybrid
+Chiều cao trong game | Giữ chuẩn 1.6–1.8 tile
+==
+Class | Hướng thiết kế
+Warrior | Giữ tóc trắng, đại kiếm xanh, áo xanh; đơn giản hóa phụ kiện
+Archer | Giữ tóc vàng, mũ lưỡi trai, cung xanh lá
+Battlemage | Giữ tóc tím, găng sao lớn; giảm chi tiết trang phục
+Assassin | Giữ tóc đen tím, khăn đỏ và song đao
+Mechanic | Giữ tóc xanh, kính cam, balô máy và súng
+Cleric | Giữ tóc hồng, mũ y tá fantasy và trượng phép
+==
+Asset | Quyết định
+Sandy Puffle | Giữ thiết kế và sprite hiện tại làm mẫu đối chiếu
+Hermit Bouncer | Giữ concept, kiểm tra và chuẩn hóa nét
+Coral Hopper | Giữ concept, kiểm tra và chuẩn hóa nét
+5 quái còn lại | Sản xuất trực tiếp theo chuẩn mới
+
+=== PHẦN B: Kiểm tra style ảnh tham chiếu tong-mau.png, mục 4-6 (tông màu, cần chỉnh gì, quy chuẩn nét) ===
+
+4. Tông màu đã đúng Color Bible chưa?
+Đúng về nhóm màu, nhưng chưa hoàn toàn đúng về cách sử dụng màu.
+Ảnh tham chiếu sử dụng màu rực và tương phản mạnh hơn chúng ta đang áp dụng, đặc biệt ở vùng tối.
+Đây là bảng màu mục tiêu tôi đề xuất dựa trên quan sát ảnh 1 (mã hex định hướng, không phải kết quả lấy mẫu pixel chính xác).
+Cát — vàng nắng ấm
+#FFF0C1
+#F9D895
+#E9B36C
+#B98450
+Thực vật — xanh lá tươi
+#D7EB59
+#92CE3D
+#48A83B
+#24683F
+#19483C
+Biển — cyan nhiệt đới
+#D6FCF3
+#60DDEB
+#16B5E4
+#087FB9
+#185B91
+Đá — kem vàng, bóng nâu tím
+#FFF0CD
+#E4C49A
+#B48D79
+#866472
+#56434F
+Hero — màu vật liệu chung
+#FFF2E1
+#F2C6A4
+#E5B354
+#78606D
+#453340
+#30252F
+Accent — màu nhận diện class
+#438BC9
+#94BF3F
+#A35DC5
+#C84943
+#E9A23A
+#DE80A0
+Khác biệt quan trọng nhất là ảnh tham chiếu không sử dụng pastel đồng đều trên mọi vật thể. Nó kết hợp vùng sáng ấm với vùng tối có chiều sâu, tạo cảm giác màu sắc rất tươi mà không bị bạc màu.
+5. Cụ thể cần chỉnh những gì?
+A. Map Sunshore Beach
+Không cần vẽ lại toàn bộ map. Tuy nhiên, những asset tiếp theo nên bám sát các quy tắc sau:
+Thành phần
+Điều chỉnh đề xuất
+Nền cát
+Giữ nét mềm, vàng ấm
+Đá và vách
+Giảm chi tiết mặt nhỏ 15–20%
+Viền đá
+Tăng độ tương phản 10–15% tại cạnh khuất
+Highlight đá
+Giảm diện tích 20%
+Đường đá
+Giảm cảm giác bóng như kẹo
+Cây dừa
+Xanh lá tươi, viền xanh đen rõ
+Bụi cỏ
+Khối lớn, có vùng tối đậm
+Bóng đổ
+Rõ hướng, không chỉ ellipse dưới chân
+Đặc biệt, ảnh tham chiếu có sự tương phản rất đẹp giữa cát vàng và các cụm cây xanh. Map Sunshore chưa đặt cây nên hiện tại vẫn thiếu thành phần quan trọng này.
+B. Bộ 6 hero Hybrid
+Tôi giữ nguyên thiết kế nhân vật, nhưng đề xuất chuẩn hóa cách vẽ các sprite tiếp theo.
+Tiêu chí
+Điều chỉnh
+Chi tiết phụ kiện nhỏ
+Giảm 15–25%
+Shading
+3–4 tầng sáng tối chính
+Viền ngoài
+Tăng độ rõ khoảng 10% nếu cần
+Viền bên trong
+Giảm mật độ 20%
+Highlight tóc
+Giảm các vệt nhỏ, gộp thành mảng lớn
+Highlight kim loại
+Giảm diện tích 15–20%
+Màu trắng
+Trắng ngà ấm thay vì trắng lạnh
+Vùng tối
+Nâu tím, xanh tím hoặc màu tối của vật liệu
+Silhouette
+Giữ nguyên
+Mắt
+Giữ sắc nét
+Không làm hero mềm hơn bằng cách blur. Không giảm saturation toàn bộ nhân vật quá nhiều như thử nghiệm Frost Hollow trước đây.
+C. Quái vật
+Sandy Puffle nên được lấy làm mẫu chuẩn về nét vẽ quái vật cho Sunshore.
+Hermit Bouncer, Coral Hopper và các quái tiếp theo cần tuân theo cùng nguyên tắc: thân có khối lớn, viền nâu màu vật liệu, biểu cảm dễ đọc, highlight tập trung, màu sắc tươi và không có quá nhiều chi tiết li ti.
+6. Quy chuẩn nét vẽ chính thức
+Tôi đề xuất giữ tên Soft Fantasy Hybrid V1.1, nhưng làm rõ rằng chữ Soft không có nghĩa là hình ảnh phải mờ hoặc nhạt.
+ChatGPT có thể mắc lỗi. Hãy kiểm tra thông tin quan trọng.
+Phản hồi mới nhất
+Vừa
+TABLES:
+Nguyên nhân | Mức ảnh hưởng
+Không có bóng tiếp xúc dưới chân | Rất cao
+Không có bóng đổ theo hướng nắng | Rất cao
+Ánh sáng hero chưa phản ánh ánh nắng bãi biển | Cao
+Hero có mật độ chi tiết cao hơn map | Trung bình
+Viền hero tối hơn viền map | Trung bình
+Khác biệt bảng màu | Thấp
+==
+Tiêu chí | Map | Hero / NPC | Quái
+Kiểu shading | Semi-cel | Semi-cel | Semi-cel
+Số tầng sáng tối chính | 3–4 | 3–4 | 3–4
+Viền ngoài tại 720p | 0.7–1.3 px | 0.8–1.4 px | 0.8–1.4 px
+Viền bên trong | Nhẹ, chọn lọc | Mảnh hơn viền ngoài | Mảnh hơn viền ngoài
+Màu viền | Nâu, tím xám | Theo vật liệu | Theo màu cơ thể
+Cạnh sắc | Đá, gỗ, kiến trúc | Mắt, kim loại, vũ khí | Sừng, vỏ, pha lê
+Cạnh mềm | Cát, nước, thực vật | Da, tóc, vải | Lông, thân mềm
+==
+Thông số | Giá trị đề xuất
+Màu bóng cát | #947454
+Alpha contact shadow | 0.30–0.35
+Chiều rộng bóng tiếp xúc | 0.85–1.10 lần bề rộng chân
+Chiều cao ellipse | 0.22–0.30 lần chiều rộng
+Alpha bóng đổ hướng nắng | 0.18–0.24
+Chiều dài bóng đổ | 0.35–0.50H
+Hướng bóng | Xuống phải
+Mép bóng | Mềm nhẹ 1–2 px ở 720p
+==
+Thông số shader | Khởi điểm
+Beach ambient tint | 8%
+Hero saturation | ×0.97
+Hero contrast | ×0.98
+Da chịu tint | ×0.45
+Tóc chịu tint | ×0.80
+Vải chịu tint | ×1.00
+Kim loại chịu tint | ×1.15
+Quái bản địa chịu tint | ×0.45
+Ánh phản chiếu biển gần bờ | 3–6%
+Nội suy khi đi vào vùng phản chiếu | 300 ms
+==
+Thành phần | Điều chỉnh đề xuất
+Nền cát | Giữ nét mềm, vàng ấm
+Đá và vách | Giảm chi tiết mặt nhỏ 15–20%
+Viền đá | Tăng độ tương phản 10–15% tại cạnh khuất
+Highlight đá | Giảm diện tích 20%
+Đường đá | Giảm cảm giác bóng như kẹo
+Cây dừa | Xanh lá tươi, viền xanh đen rõ
+Bụi cỏ | Khối lớn, có vùng tối đậm
+Bóng đổ | Rõ hướng, không chỉ ellipse dưới chân
+==
+Tiêu chí | Điều chỉnh
+Chi tiết phụ kiện nhỏ | Giảm 15–25%
+Shading | 3–4 tầng sáng tối chính
+Viền ngoài | Tăng độ rõ khoảng 10% nếu cần
+Viền bên trong | Giảm mật độ 20%
+Highlight tóc | Giảm các vệt nhỏ, gộp thành mảng lớn
+Highlight kim loại | Giảm diện tích 15–20%
+Màu trắng | Trắng ngà ấm thay vì trắng lạnh
+Vùng tối | Nâu tím, xanh tím hoặc màu tối của vật liệu
+Silhouette | Giữ nguyên
+Mắt | Giữ sắc nét
+
+=== PHẦN C: Bóng đổ / ánh sáng — Sunshore Environment Integration Pass (mục 5) ===
+
+5. Xử lý trong Unity — Sunshore Environment Integration Pass
+Đây mới là phần tôi muốn dev tập trung làm tiếp.
+P1 — Bóng đổ và tiếp xúc mặt đất
+Trong clip bãi biển tham chiếu trước đó, bóng đổ có hướng là một yếu tố quan trọng tạo cảm giác nhân vật thực sự tồn tại trong không gian.
+Thông số
+Giá trị đề xuất
+Màu bóng cát
+#947454
+Alpha contact shadow
+0.30–0.35
+Chiều rộng bóng tiếp xúc
+0.85–1.10 lần bề rộng chân
+Chiều cao ellipse
+0.22–0.30 lần chiều rộng
+Alpha bóng đổ hướng nắng
+0.18–0.24
+Chiều dài bóng đổ
+0.35–0.50H
+Hướng bóng
+Xuống phải
+Mép bóng
+Mềm nhẹ 1–2 px ở 720p
+H là chiều cao hero. Bóng đổ có hướng phải đồng nhất giữa hero, quái, cây dừa và prop; cần đối chiếu với hướng nắng đã vẽ sẵn trên map trước khi khóa.
+P1 — Sunshore Color Harmony
+Beach Ambient Light
+#F2D7A6 — ánh sáng vàng kem
+Sea Bounce Light
+#A8DCE5 — ánh phản chiếu từ biển
+Sun Highlight
+#FFF1D2 — ánh nắng trực tiếp
+Thông số shader
+Khởi điểm
+Beach ambient tint
+8%
+Hero saturation
+×0.97
+Hero contrast
+×0.98
+Da chịu tint
+×0.45
+Tóc chịu tint
+×0.80
+Vải chịu tint
+×1.00
+Kim loại chịu tint
+×1.15
+Quái bản địa chịu tint
+×0.45
+Ánh phản chiếu biển gần bờ
+3–6%
+Nội suy khi đi vào vùng phản chiếu
+300 ms
+Dùng lại hệ thống Environment Harmony V2.1, không tạo thêm một lớp grading toàn màn hình làm mất màu gốc của hero. Các hệ số trên là giá trị khởi điểm cần A/B trong game, không cộng chồng với những hệ số material cũ cùng chức năng.
+P2 — Độ sắc nét sprite
+Filter Mode: Bilinear.
+Không dùng Point Filter cho hero và quái theo phong cách này.
+Kiểm tra mipmap khi camera thu nhỏ để tránh chi tiết trang phục bị răng cưa hoặc nhấp nháy.
+Không Gaussian Blur toàn bộ sprite.
+Không giảm alpha nhân vật để tạo cảm giác mềm.
+Không thêm outline đen bằng shader.
+Giữ độ sắc của mắt, vũ khí và các chi tiết nhận diện class.
+Tạm thời không cần shader làm mềm nét. Chỉ cân nhắc sửa sprite riêng lẻ nếu vẫn quá gắt sau khi đã có bóng và ánh sáng môi trường.

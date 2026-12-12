@@ -1,0 +1,762 @@
+
+Chỉnh sửa
+ChatGPT đã nói:
+Art Direction — Vibrant Anime Fantasy
+
+Chốt lại đúng hướng: ảnh bãi biển là chuẩn mỹ thuật của thế giới game, bộ 6 hero Hybrid là chuẩn thiết kế nhân vật. Hai bộ này sẽ được kết hợp thành một phong cách thống nhất.
+
+1. Có cần chỉnh lại 6 hero Hybrid không?
+
+Không cần thiết kế lại. Bộ Hybrid rất hợp với phong cách ảnh bãi biển, thậm chí hợp hơn với phong cách map mềm Frost Hollow hiện tại.
+
+Quan sát ảnh bãi biển, có những đặc điểm rất rõ:
+
+Màu sắc tươi, ấm, độ bão hòa tương đối cao nhưng vẫn phân biệt rõ từng vật liệu.
+
+Cây, đá, quái và nhân vật đều có đường viền rõ ràng.
+
+Shading chia khối sáng tối rõ, kết hợp chuyển sắc nhẹ.
+
+Sàn cát và cỏ ít nét viền, trong khi các vật thể đứng trên mặt đất có nét viền đậm hơn.
+
+Bóng đổ có hướng nhất quán, giúp nhân vật và quái thực sự có cảm giác đứng trong thế giới.
+
+Đây chính là những yếu tố còn thiếu khi ghép hero sắc nét vào Frost Hollow mềm trước đây.
+
+Điều chỉnh từng class
+
+Class
+
+	
+
+Độ phù hợp
+
+	
+
+Điều chỉnh
+
+
+
+
+Warrior
+
+	
+
+9.3/10
+
+	
+
+Giữ nguyên xanh, trắng, vàng
+
+
+
+
+Archer
+
+	
+
+9.5/10
+
+	
+
+Giữ xanh vàng, phân biệt trang phục với nền cỏ
+
+
+
+
+Battlemage
+
+	
+
+9.4/10
+
+	
+
+Giữ tím, găng trắng xanh, tránh glow quá lớn
+
+
+
+
+Assassin
+
+	
+
+9.6/10
+
+	
+
+Giữ đỏ crimson và tím than
+
+
+
+
+Mechanic
+
+	
+
+9.4/10
+
+	
+
+Giữ vàng đồng, xanh lam, kiểm soát phản sáng kim loại
+
+
+
+
+Cleric
+
+	
+
+9.3/10
+
+	
+
+Giữ hồng, trắng ngà, tăng nhẹ chiều sâu vùng bóng nếu cần
+
+Điểm trên là đánh giá thiết kế, chưa phải kết quả thử nghiệm trực tiếp trong map mới.
+
+Những gì cần giữ và thay đổi
+
+Thành phần
+
+	
+
+Quyết định
+
+
+
+
+Thiết kế 6 hero Hybrid
+
+	
+
+Giữ nguyên
+
+
+
+
+Tỉ lệ chibi
+
+	
+
+Giữ nguyên
+
+
+
+
+Nét viền sprite
+
+	
+
+Giữ nguyên phong cách sắc nét
+
+
+
+
+Màu nhận diện class
+
+	
+
+Giữ nguyên
+
+
+
+
+Shading nhân vật
+
+	
+
+Giữ anime cel-shading kết hợp gradient nhẹ
+
+
+
+
+Blur làm mềm sprite
+
+	
+
+Không dùng
+
+
+
+
+Environment Harmony
+
+	
+
+Giữ hệ thống, hiệu chỉnh profile cho art mới
+
+
+
+
+Map mới
+
+	
+
+Vẽ theo phong cách ảnh bãi biển
+
+
+
+
+Quái mới
+
+	
+
+Nét viền và shading cùng ngôn ngữ với hero
+
+
+
+
+Bóng đổ
+
+	
+
+Bổ sung hướng sáng thống nhất
+
+Không tiếp tục làm hero nhạt màu hoặc mềm hơn để phù hợp với map. Lần này thiết kế map để phù hợp với hero.
+
+2. Color Bible V4 — Vibrant Anime World
+
+Đây là bảng màu thay thế Color Bible V3. Nguồn tham chiếu chính là ảnh bãi biển, kết hợp các màu nhận diện của 6 hero Hybrid.
+
+Các mã HEX là màu chuẩn tôi đề xuất dựa trên quan sát ảnh tham chiếu, không phải số đo pixel trực tiếp. Bảng này dùng làm màu gốc khi sản xuất asset.
+
+A. Global Neutral & Outline
+Warm White
+
+#FFF7E8
+
+Ivory
+
+#F5E4CD
+
+Warm Stone
+
+#D6BDA7
+
+Stone Mid
+
+#B09B91
+
+Stone Shadow
+
+#807078
+
+Material Outline
+
+#59434B
+
+Deep Outline
+
+#352832
+
+B. Terrain — Sand & Earth
+Sunlit Sand
+
+#FFF0BA
+
+Sand Light
+
+#F9D99A
+
+Sand Base
+
+#EDBF79
+
+Sand Shade
+
+#D7A064
+
+Earth Mid
+
+#B77D4A
+
+Earth Dark
+
+#95603C
+
+Earth Crevice
+
+#684331
+
+C. Nature — cây, cỏ và rừng
+Leaf Highlight
+
+#E0F477
+
+Spring Lime
+
+#B9DE49
+
+Grass Light
+
+#8CCB3F
+
+Grass Base
+
+#65A936
+
+Leaf Mid
+
+#43852F
+
+Forest Shade
+
+#28643B
+
+Deep Forest
+
+#184637
+
+Đây là khác biệt lớn nhất so với Color Bible Frost Hollow: thiên nhiên được phép có màu xanh tươi và tương phản rõ, thay vì xanh xám pastel.
+
+D. Water, Ice & Sky
+Water Foam
+
+#F1FCFF
+
+Ice Highlight
+
+#B6ECFF
+
+Water Light
+
+#6DD9F7
+
+Water Cyan
+
+#30BDE6
+
+Ocean Blue
+
+#168EBF
+
+Deep Blue
+
+#2470AE
+
+Cold Shadow
+
+#354A7C
+
+E. Gold, Wood & Metal
+Gold Highlight
+
+#FFF0A3
+
+Gold Light
+
+#FFD061
+
+Gold Base
+
+#EBA43D
+
+Bronze
+
+#C47C35
+
+Wood Mid
+
+#A86C42
+
+Wood Shadow
+
+#79503B
+
+Dark Leather
+
+#503B36
+
+Steel Light
+
+#C4C8D9
+
+Steel Shadow
+
+#727B9A
+
+F. Hero Skin & Class Identity
+Skin Highlight
+
+#FFE5C8
+
+Skin Base
+
+#F7C4A5
+
+Skin Shadow
+
+#DF947D
+
+Warrior Cobalt
+
+#527CD8
+
+Archer Lime
+
+#A7C73E
+
+Battlemage Violet
+
+#A15ED0
+
+Assassin Crimson
+
+#C84546
+
+Mechanic Amber
+
+#EBA43D
+
+Cleric Rose
+
+#F18CA8
+
+Dark Purple
+
+#41354F
+
+G. Flowers, Magic & Elemental
+Sun Yellow
+
+#FFDB52
+
+Fire Orange
+
+#F7943E
+
+Flame Red
+
+#EC5445
+
+Flower Pink
+
+#FFB4CB
+
+Deep Magenta
+
+#D95C9B
+
+Magic Lavender
+
+#D6A4F5
+
+Arcane Purple
+
+#9255C6
+
+Healing Green
+
+#72E4B5
+
+Ice Energy
+
+#69DDFB
+
+Magic Core
+
+#FFFDF3
+
+H. UI Palette
+UI Ivory
+
+#FFF8E9
+
+UI Trim
+
+#E8D7BA
+
+UI Stroke
+
+#725C53
+
+UI Text
+
+#352C40
+
+UI Blue
+
+#548BCB
+
+UI Gold
+
+#E9B449
+
+UI Danger
+
+#E45454
+
+UI Success
+
+#78BF72
+
+3. Quy chuẩn vẽ toàn game
+
+Tên phong cách chính thức: Vibrant Anime Fantasy — Unified Cel Art.
+
+Tỷ lệ phân bổ màu đề xuất
+
+Map
+
+65 / 25 / 10%
+
+Cây / Prop
+
+55 / 30 / 15%
+
+Quái / NPC
+
+50 / 35 / 15%
+
+Hero
+
+45 / 35 / 20%
+Màu nền / vật liệu
+Màu phụ
+Màu nhấn
+Quy chuẩn nét vẽ
+
+Lấy hero Hybrid làm mốc 100% độ rõ nét.
+
+Asset
+
+	
+
+Độ rõ nét tương đối
+
+
+
+
+Hero
+
+	
+
+100%
+
+
+
+
+Vũ khí
+
+	
+
+100–110%
+
+
+
+
+Quái
+
+	
+
+90–100%
+
+
+
+
+NPC
+
+	
+
+90–100%
+
+
+
+
+Cây, hoa, công trình
+
+	
+
+80–95%
+
+
+
+
+Vách đá
+
+	
+
+75–90%
+
+
+
+
+Sàn cỏ, cát, đất
+
+	
+
+45–60%
+
+Các tỷ lệ này là mục tiêu thị giác để art director kiểm tra, không phải hệ số blur của shader.
+
+Hero, quái, cây và đá sử dụng 3–4 cấp sáng tối rõ ràng, có gradient nhẹ bên trong mảng màu. Nét viền lấy màu tối của chính vật liệu. Không viền đen toàn bộ từng viên đá nhỏ trên sàn.
+
+Quy chuẩn ánh sáng và Environment Harmony
+
+Hướng ánh sáng mặc định khi vẽ map: từ phía trên trái. Bóng đổ về dưới phải.
+
+Giữ hệ thống Harmony hiện có nhưng thử profile nhẹ hơn cho asset mới, vì bản thân màu nguồn đã được thiết kế đồng bộ.
+
+Biome
+
+	
+
+Màu ám môi trường
+
+	
+
+Tint khởi điểm
+
+
+
+
+Đồng cỏ
+
+	
+
+#C7D99A
+
+	
+
+6–8%
+
+
+
+
+Bãi biển
+
+	
+
+#F6D6A4
+
+	
+
+5–7%
+
+
+
+
+Tuyết
+
+	
+
+#B7C6E0
+
+	
+
+8–10%
+
+
+
+
+Sa mạc
+
+	
+
+#E7CFA1
+
+	
+
+8–10%
+
+
+
+
+Rừng
+
+	
+
+#A6BF83
+
+	
+
+8–10%
+
+
+
+
+Hang tím
+
+	
+
+#AA9BC9
+
+	
+
+10–13%
+
+
+
+
+Dung nham
+
+	
+
+#EBA279
+
+	
+
+10–14%
+
+
+
+
+Thành phố
+
+	
+
+#F3E5CE
+
+	
+
+3–5%
+
+Không giảm saturation toàn bộ hero mới theo mặc định. Bắt đầu sat 1.00, contrast 1.00, sau đó kiểm tra trong game.
+
+Quy chuẩn cho VFX và UI
+
+VFX được phép có lõi sáng, màu bão hòa cao và glow trong thời gian ngắn. Không dùng Harmony để nhuộm màu telegraph, skill hoặc hiệu ứng hồi máu.
+
+UI giữ màu độc lập với môi trường, ưu tiên nền kem, viền nâu tím, xanh lam và vàng. Chưa cần thay HUD hiện tại cho đến khi map và hero mới được duyệt.
+
+4. Áp dụng bảng màu cho các vùng hiện có
+
+Clover Meadows
+
+Xanh lá tươi, vàng nắng, đất ấm
+
+Frost Hollow
+
+Trắng tuyết, xanh băng, bóng xanh tím
+
+Gilded Dunes
+
+Cát vàng, đá nâu, đỏ hoàng gia
+
+Rootburrow
+
+Tím hang động, tinh thể phát quang
+
+Thornheart
+
+Rừng cổ thụ, xanh sâu, vàng ấm
+
+Embermaw
+
+Đá tối, dung nham đỏ cam
+
+Aurelith
+
+Trắng ngà, xanh hoàng gia, vàng kim
+
+Tất cả các vùng sử dụng chung Color Bible V4, cho phép nội suy màu để tạo shading. Không bắt buộc tất cả map phải có màu vàng xanh giống bãi biển; thứ cần thống nhất là cách vẽ, vật liệu, độ tương phản và ngôn ngữ màu.
+
+Lưu ý: ảnh palette vừa tạo có một số mã HEX và màu nhận diện class không trùng bản chữ V4. Dev lấy bản chữ V4 phía trên làm chuẩn chính thức, không lấy mã trực tiếp từ infographic.
+
+5. Map thử nghiệm — Emerald Coast
+
+Tôi chọn thiết kế một vùng ven biển mới, có bãi cát rộng để chiến đấu, cụm thực vật nhiệt đới, nước xanh trong, đá vàng kem và di tích cổ nhỏ.
+
+Giữ đúng tinh thần ảnh tham chiếu: sàn mềm, prop sắc nét, màu tươi, bóng đổ rõ hướng. Không sử dụng lại mảnh map trong infographic vì cần một ảnh nền độc lập để đưa vào Unity thử nghiệm.
+

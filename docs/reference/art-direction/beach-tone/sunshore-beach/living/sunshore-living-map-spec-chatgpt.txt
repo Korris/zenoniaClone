@@ -1,0 +1,177 @@
+
+ChatGPT đã nói:
+
+Đây là bản Sunshore Living Map v2 sau khi đối chiếu 4 khung từ clip người dùng gửi.
+Kết luận nhanh: đúng là phải bổ sung thêm 4 lớp quan trọng mà bản trước còn thiếu/chưa nhấn đủ:
+
+God rays chéo toàn màn
+Bụi vàng / đốm sáng lơ lửng
+Bóng chim bay theo đàn lướt qua cả cát lẫn nước
+Vệt gió mờ trên cỏ / bụi cây
+
+Ngoài ra mặt nước cần nhiều “specular sparkle” hơn và mép sóng phải mềm hơn, sống hơn.
+
+Sunshore Living Map v2 — đặc tả cho Unity 2D
+Bảng đặc tả lớp chuyển động
+Lớp	Cách làm Unity 2D	Số liệu gợi ý (tốc độ / chu kỳ / alpha / mật độ)	Texture / sprite dùng
+1. Water base drift	Shader UV pan 2 lớp trên vùng nước, dùng mask theo hình nước của map	Pan A: (0.010, -0.006) UV/s, Pan B: (-0.006, 0.004) UV/s; blend 0.35–0.5	Water surface tile seamless, 2 biến thể
+2. Water sparkle / glint	Overlay additive hoặc screen, mask chỉ trên nước	18–40 sparkle / 1 màn hình; nhấp nháy 0.6–1.8s; alpha 0.18–0.42; drift nhẹ 4–10 px/s	Sparkle atlas: chấm sáng, dấu cộng, đốm elongated
+3. Water highlight streaks	Shader hoặc sprite overlay panning rất chậm trên nước	Chu kỳ 5–9s; alpha 0.06–0.14; scale lớn, mảng dài	Highlight streak mask mềm, trắng-xanh nhạt
+4. Shore wave wash	Sprite strip / shader mask chạy dọc mép bờ, lặp 2 phase	1 nhịp vỗ bờ mỗi 2.4–3.2s; tiến/lùi 6–12 px; alpha bọt 0.45–0.75	Shoreline foam strip 2–3 biến thể
+5. Foam edge breakup	Flipbook bọt nhỏ tại mép bờ, chân đá, quanh cọc cầu tàu	Spawn mỗi 0.7–1.6s/điểm; lifetime 0.8–1.4s; alpha 0.35–0.65	Foam puff atlas / foam burst atlas
+6. Rock/pier splash accents	Particle/sprite burst cục bộ tại đá nhô và cọc cầu	4–10 điểm hoạt động; interval 1.2–2.5s; lifetime 0.5–1.0s; alpha 0.35–0.55	Small splash sprites
+7. Waterfall flow	Flipbook sprite loop + UV pan cho thân thác	8–12 fps; chu kỳ 0.8–1.2s; thân thác alpha gần full	Waterfall strip (body + white crest)
+8. Waterfall mist	Particle mềm ở chân thác	6–12 hạt/điểm; lifetime 1.2–2.2s; rise 8–18 px/s; alpha 0.12–0.28	Mist puffs mềm
+9. God rays toàn màn	Fullscreen overlay, 2 lớp chéo, blend Screen/Additive rất nhẹ	Góc 18–28°; drift 8–18 px/s; chu kỳ 10–18s; alpha 0.05–0.14	God ray texture lớn, mềm, 2 biến thể
+10. Dust / golden motes	Particle overlay world/screen space	25–60 hạt / màn; speed 4–14 px/s; lifetime 3–8s; alpha 0.10–0.35	Dust mote atlas (tròn nhỏ, hạt bokeh, speck)
+11. Soft bloom specks	Một số đốm sáng lớn hơn, chậm hơn dust, rất ít	3–8 đốm / màn; pulse 2–5s; alpha 0.06–0.18	Có thể chung atlas với dust, loại hạt lớn
+12. Bird shadows (single)	Sprite shadow màu xám mềm, world overlay, trượt qua màn	Mỗi 4–8s có 1 chim đơn; duration 2.2–3.6s; alpha 0.08–0.16	Bird shadow sprites 3–4 dáng
+13. Bird shadow flock	Nhóm 3–4 sprite shadow bay lệch pha	Mỗi 8–16s xuất hiện 1 đàn; duration 3–5s; offset 30–90 px; alpha 0.08–0.14	Bird shadow flock set
+14. Cloud shadow (optional)	Fullscreen very soft moving mask	Chu kỳ 18–30s; alpha 0.03–0.08; cực nhẹ	Large cloud shadow mask
+15. Palm tree sway	Rig đơn giản hoặc bone/vertex sway cho sprite rời	sway cơ bản ±3–5°; gust ±6–9°; chu kỳ 2.8–4.2s; gust mỗi 7–12s	Dùng sprite cây dừa hiện có + pivot đúng
+16. Bush / grass sway	Vertex sway hoặc frame offset cho sprite rời	±4–8°; chu kỳ 1.8–3.0s; gust sync với dừa nhưng lệch pha 20–40%	Dùng sprite bụi/cỏ hiện có
+17. Wind streaks on grass	Overlay streak rất mờ chạy qua các cụm cỏ	2–5 streak / khu cỏ / 5s; duration 0.6–1.2s; alpha 0.05–0.12	Wind streak sprites mềm, dài
+18. Falling leaves / sand wisps	Particle thưa, bay ngang chéo	4–10 hạt / màn; speed 18–42 px/s; lifetime 1.8–4s; alpha 0.10–0.22	Leaf/sand tiny atlas
+19. Ambient shell twinkle (rất nhẹ)	Một vài vỏ sò / sao biển phản sáng ngắn	2–6 điểm / màn; pulse 2–6s; alpha 0.08–0.20	Tiny twinkle reuse sparkle atlas
+20. Heat-haze / air shimmer (optional)	Distortion nhẹ trên cát trống nắng gắt	Chỉ 1–2 vùng; alpha/distortion thấp 0.01–0.02	Distortion noise rất mềm
+Thứ tự layer gợi ý
+Map nền tĩnh
+Water base drift
+Water highlight / sparkle
+Shore foam / splash / waterfall / mist
+Vegetation sprites rời
+Vegetation sway + wind streaks
+Bird shadows / cloud shadows
+Dust motes / bloom specks
+God rays fullscreen
+UI / gameplay layer
+Những gì clip cho thấy cần nhấn mạnh hơn
+1) Bóng chim
+Không phải chỉ 1 bóng chim lẻ.
+Nên có 2 mode:
+Single pass: 1 con lướt nhanh.
+Flock pass: 3–4 con bay theo đàn.
+Bóng phải đi qua cả cát lẫn nước, không giới hạn một vùng.
+Mép bóng mềm, hơi blur, không đen đặc.
+2) God rays
+Là lớp rất quan trọng để ra cảm giác “map sống”.
+Không phải spotlight cục bộ; nó là dải sáng chéo phủ cả màn.
+Dùng 2 lớp lệch pha sẽ đẹp hơn 1 lớp.
+3) Bụi vàng / đốm sáng
+Không phải “sparkle nước”; đây là lớp riêng trong không khí.
+Chuyển động chậm, nổi lơ lửng, giúp cảnh có chiều sâu.
+4) Vệt gió trên cỏ
+Cần rất mờ.
+Chỉ là cảm giác có luồng gió lướt qua mảng cỏ/bụi.
+Không làm mạnh như slash hay motion line.
+5) Nước biển
+Nước trong clip có:
+nhiều đốm sáng nhỏ
+vệt sáng loang
+bọt mép bờ mềm
+Tức là cần ít nhất 3 lớp riêng cho nước:
+chuyển động thân nước
+sparkle
+foam / wash bờ
+Texture nào cần vẽ thêm
+Có thể tận dụng / tái dùng
+
+Nếu dev đã có bộ trước đó, có thể tái dùng một phần:
+
+texture bọt nước / splash cơ bản
+bóng chim cơ bản
+một số hạt môi trường cơ bản
+Nhưng để khớp clip, cần vẽ thêm rõ ràng các texture sau
+A. Water / shoreline
+
+Seamless water surface tile ×2
+
+1 tile thân nước chính
+1 tile nhiễu highlight phụ
+
+Sparkle atlas trên nước
+
+chấm sáng nhỏ
+sparkle dấu cộng
+vệt sáng ngắn ngang
+glint elipse nhỏ
+
+Shoreline foam strip
+
+2–3 dải bọt trắng mềm khác nhau
+dùng cho bờ cong và bờ thẳng
+
+Foam puff / burst atlas
+
+bọt tan nhỏ ở bờ / đá / cọc gỗ
+
+Waterfall strip
+
+thân thác
+bọt chân thác
+splash chân thác
+
+Mist atlas
+
+sương mềm trắng-xanh rất nhạt
+B. Fullscreen ambience
+
+God ray textures ×2
+
+dải sáng dài, mép mềm
+nền trong suốt
+
+Dust / golden mote atlas
+
+hạt bụi nhỏ
+chấm bokeh
+hạt sáng dài nhỏ
+
+Cloud shadow mask (optional)
+
+mảng tối lớn rất mềm
+C. Nature motion
+Wind streak sprites for grass
+3–5 vệt gió mờ
+độ dài khác nhau
+màu trắng kem / xanh rất nhạt
+Tiny leaf / sand particle atlas
+mảnh lá nhỏ
+cát bụi mỏng
+hạt vụn bay
+D. Bird layer
+Bird shadow sprites
+3 dáng cánh khác nhau
+1 set single bird
+1 set flock 3–4 con
+Gói texture ưu tiên nên vẽ trước
+
+Nếu làm theo thứ tự hiệu quả nhất, mình chốt ưu tiên như sau:
+
+Ưu tiên 1 — bắt buộc
+Water sparkle atlas
+Shoreline foam strip
+God ray textures
+Dust/golden mote atlas
+Bird shadow set
+Ưu tiên 2 — rất nên có
+Wind streak sprites
+Waterfall strip + mist
+Foam burst atlas
+Ưu tiên 3 — tùy chọn
+Cloud shadow mask
+Tiny leaf/sand particle atlas
+Chốt art direction ngắn
+Mood: ấm, mơ màng, thư giãn, hơi “storybook”
+Nhịp chuyển động: chậm, mềm, lặp dịu, không ồn
+Mật độ hiệu ứng: nhiều lớp nhưng alpha thấp
+Trọng tâm sống động:
+nước + ánh sáng + bóng chim + cây sway
+
+Nếu bạn muốn, ở bước tiếp theo mình có thể vẽ luôn bộ texture bổ sung ưu tiên 1 gồm:
+
+god rays,
+water sparkle atlas,
+shoreline foam strip,
+dust/golden mote atlas,
+bird shadow set.

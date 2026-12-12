@@ -1,0 +1,252 @@
+
+ChatGPT đã nói:
+
+Tôi chọn phương án 3 — HYBRID (thiết kế mới + cách vẽ sprite cũ) làm hướng phát triển chính thức cho game.
+
+1. Chấm điểm cả 3 phương án
+
+Tiêu chí
+
+	
+
+Bộ hiện tại
+
+	
+
+Bộ mới
+
+	
+
+Bộ Hybrid
+
+
+
+
+Thiết kế nhân vật
+
+	
+
+8.3
+
+	
+
+9.6
+
+	
+
+9.5
+
+
+
+
+Bản sắc từng class
+
+	
+
+8.5
+
+	
+
+9.5
+
+	
+
+9.5
+
+
+
+
+Đồng bộ giữa 6 class
+
+	
+
+8.6
+
+	
+
+9.4
+
+	
+
+9.5
+
+
+
+
+Hợp map mềm Frost Hollow
+
+	
+
+7.5
+
+	
+
+8.8
+
+	
+
+9.0
+
+
+
+
+Độ rõ ở kích thước trong game
+
+	
+
+9.0
+
+	
+
+8.2
+
+	
+
+9.3
+
+
+
+
+Khả năng triển khai 8 hướng
+
+	
+
+9.5
+
+	
+
+7.5
+
+	
+
+9.2
+
+
+
+
+Khả năng triển khai animation
+
+	
+
+9.5
+
+	
+
+7.5
+
+	
+
+9.2
+
+Phương án 1 — Hiện tại
+
+8.6/10
+
+Phương án 2 — Thiết kế và nét mới
+
+8.8/10
+
+Phương án 3 — Hybrid
+
+9.3/10
+2. Tại sao chọn Hybrid?
+
+Bộ hiện tại: dễ đọc, animation tốt nhưng thiết kế trang phục và phụ kiện chưa thực sự đặc sắc.
+
+Bộ mới: rất đẹp khi nhìn ảnh concept lớn, nhưng nhiều chi tiết nhỏ, khó duy trì nét vẽ nhất quán qua hàng trăm frame animation.
+
+Bộ Hybrid: giữ được thiết kế hiện đại, cá tính, có bản sắc riêng, đồng thời giữ cách chia khối và đường nét phù hợp với sprite game chibi.
+
+Đặc biệt, Hybrid có sự cân bằng tốt giữa nét mềm của tóc, da, vải và nét sắc có kiểm soát của vũ khí, kim loại, mắt. Đây chính là hướng Soft Fantasy — Controlled Edge mà game đang cần.
+
+3. Chốt hướng triển khai
+
+Tôi đề xuất đặt tên chuẩn chính thức là Soft Fantasy Hybrid V1.0.
+
+Thành phần
+
+	
+
+Quyết định
+
+
+
+
+Thiết kế 6 class
+
+	
+
+Dùng bộ Hybrid
+
+
+
+
+Tỉ lệ nhân vật
+
+	
+
+Giữ chuẩn V6.2
+
+
+
+
+Nét vẽ
+
+	
+
+Viền màu vật liệu, sắc có kiểm soát
+
+
+
+
+Map
+
+	
+
+Giữ phong cách mềm hiện tại
+
+
+
+
+Màu sắc
+
+	
+
+Tuân thủ Color Bible
+
+
+
+
+Ánh sáng môi trường
+
+	
+
+Giữ Environment Harmony V2.1
+
+
+
+
+Quái và NPC
+
+	
+
+Dần đồng bộ theo chuẩn Hybrid
+
+4. Việc tiếp theo
+
+Chưa nên vẽ hàng loạt cả 6 class. Làm Warrior trước để kiểm chứng:
+
+Vẽ idle hướng xuống theo thiết kế Hybrid.
+
+Cài vào Frost Hollow, Clover Meadows, Gilded Dunes và Rootburrow.
+
+Nếu đạt, hoàn thiện 8 hướng idle.
+
+Làm walk, attack, hover, fly.
+
+Khóa Warrior làm mẫu chuẩn cho 5 class còn lại.
+
+Điểm 9.3/10 hiện là đánh giá tiềm năng thiết kế, chưa phải điểm nghiệm thu sprite trong game.
+
+Chốt: giữ map mềm + hero Hybrid. Đây là phương án tôi đánh giá có tiềm năng đem lại chất lượng hình ảnh tổng thể cao nhất, không chỉ vì tiết kiệm công sức triển khai.
+

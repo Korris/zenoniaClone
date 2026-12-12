@@ -1,0 +1,65 @@
+ChatGPT (tài khoản pham tan), chat "Tóm tắt checklist style" https://chatgpt.com/c/6b1d5e3f-7020-83ec-a0b1-1c4fc9885ceb, 12/12/2026.
+Đầu vào: vivid-chibi-style-pack-for-chatgpt.txt (toàn văn kế hoạch Vivid Chibi + tong-mau mục 4-6 + bóng đổ mục 5) + D:\tong-mau.png.
+Trả lời (checklist do ChatGPT tự tóm, đã xác nhận áp dụng cho mọi ảnh trong chat):
+
+Đã đọc toàn bộ Phần A, B, C trong tệp TXT và đối chiếu trực tiếp với tong-mau.png.
+Từ giờ, đây là chuẩn mỹ thuật chính thức của zenoniaClone, thay thế Soft Fantasy Hybrid V1.1.
+
+Vivid Chibi Fantasy — Hand-Painted Cel V1.0
+Ảnh chuẩn tuyệt đối: tong-mau.png
+Mục tiêu: Độ tương đồng phong cách ≥ 9/10, hướng tới 9,3/10.
+
+1. Checklist nét vẽ và đổ khối
+Tiêu chí | Map | Hero/NPC | Quái | Prop/Cây
+Viền ngoài tại 720p | 0,8–1,5 px | 1,2–1,8 px | 1,2–2,0 px | 1,2–2,0 px
+Tầng cel shading | 3 | 3–4 | 3 | 3
+Mật độ chi tiết | Thấp | Trung bình | Thấp | Thấp–TB
+Texture cọ tay | Có | Nhẹ | Nhẹ | Có
+Gradient | Hạn chế | Hạn chế | Hạn chế | Hạn chế
+- Viền sắc, đậm, biến thiên tự nhiên theo hình khối.
+- Viền trong mảnh hơn, sử dụng chọn lọc.
+- Viền ngoài dùng màu tối theo vật liệu.
+- Hình khối lớn, tròn, cường điệu, dễ nhận diện.
+- Highlight tập trung thành mảng, hạn chế những vệt sáng li ti.
+- Nền cát và cỏ nền không kẻ viền.
+Phân cấp độ sắc nét: đất / cát / cỏ nền 20–30 %; vách đá, kiến trúc 60–70 %; cây cối, prop 70–80 %; hero, NPC, quái 75–85 %; mắt, vũ khí, pha lê 90–100 %.
+
+2. Color Bible — Vivid Fantasy V1.0
+Màu tươi, rực rỡ, tương phản mạnh. Vùng sáng ấm, vùng tối sâu và có sắc màu.
+Cát, đất: #FFE9B5 #F8D38D #E8B16B #BD884D #93643F
+Thực vật: #D4ED59 #9DD43F #53AE3D #28763C #194C38
+Biển, nước: #D7FFF5 #6CE6EE #19C1E8 #098AC9 #185C91
+Đá, kiến trúc: #FFF0CB #E8C89D #B99479 #896879 #57404B
+Gỗ, da thuộc: #F7D18A #D99A52 #B7743B #865135 #50342C
+Da nhân vật: #FFF0D5 #FFDCB6 #EFB18B #CC806C #9C5B50
+Viền chung: #39272E #50332D #364D32 #293B50 #594052
+Màu nhận diện class: Warrior #3989D4, Archer #91BF32, Battlemage #A250C2, Assassin #CF4543, Mechanic #EEA333, Cleric #E77B9C.
+Các biome khác được đổi bảng màu theo môi trường, giữ nguyên ngôn ngữ hội họa và độ tương phản.
+
+3. Checklist nhân vật
+- Chiều cao 2,3–2,5 đầu; đầu 40–44 % tổng chiều cao; thân + chân 56–60 %; cao gameplay 1,6–1,8 tile.
+- Tóc chia cụm lớn, ít đường nhỏ. Mắt sắc nét, biểu cảm rõ, phản sáng đơn giản.
+- Tay, chân, giày khối lớn, dễ đọc chuyển động. Giảm 25–35 % chi tiết trang phục so với Hybrid.
+- Trắng ngà ấm, bóng nâu tím hoặc xanh tím. Giữ bản sắc 6 class, cho phép thiết kế lại.
+- Duy trì khả năng tách đầu, thân, vũ khí và animation 8 hướng.
+
+4. Checklist môi trường và quái
+- Góc nhìn top-down 3/4. Cát vàng ấm, mềm, thoáng, ít chi tiết vụn.
+- Cây xanh rực, lá lớn, viền xanh đen, vùng tối sâu. Đá kem vàng, bóng nâu tím, giảm độ bóng bẩy.
+- Nước cyan nhiệt đới, bọt sóng sáng. Cây chuyển động tách thành sprite riêng.
+- Quái tròn, đáng yêu, biểu cảm rõ, silhouette dễ nhận diện. Sandy Puffle là mẫu chuẩn nét vẽ quái Sunshore.
+
+5. Checklist bóng đổ và ánh sáng (Sunshore)
+Hướng nắng: từ trên trái; hướng bóng: xuống phải; màu bóng trên cát #947454.
+Bóng tiếp xúc: alpha 0,30–0,35, rộng 0,85–1,10 lần bề rộng chân, cao 0,22–0,30 lần chiều rộng bóng.
+Bóng định hướng: alpha 0,18–0,24, dài 0,35–0,50 H; mép mềm 1–2 px ở 720p.
+Ánh sáng môi trường #F2D7A6, phản chiếu biển #A8DCE5, nắng trực tiếp #FFF1D2.
+Hướng bóng đồng nhất giữa hero, quái, cây, prop; sprite nguồn giữ ánh sáng trung tính; Unity xử lý ám màu, ngày đêm, phản chiếu biển.
+
+6. Những điều cấm
+Pastel bạc màu, thiếu tương phản; anime illustration quá nhiều chi tiết; viền đen thuần đồng loạt; gradient quá mịn, chất liệu bóng như nhựa / kẹo; highlight vụn, tóc chia quá nhiều sợi; Gaussian Blur toàn sprite; giảm opacity nhân vật để tạo cảm giác mềm; Point Filter cho hero và quái; chỉ dùng bóng ellipse dưới chân trong cảnh gameplay; dùng shader hoặc grading toàn màn hình để che lệch phong cách; trộn lại phong cách Hybrid cũ.
+
+7. Xác nhận áp dụng
+Khi các phần có thông số khác nhau: Phần A cho chuẩn hội họa chính thức, Phần B cho phân tích và tinh chỉnh, Phần C cho ánh sáng và bóng đổ.
+Từ giờ mọi ảnh trong chat này tuân theo checklist trên, tong-mau.png là chuẩn thị giác cao nhất.
+Tiêu chí duyệt cuối: đặt hero, quái, cây, đá, địa hình cạnh nhau trong gameplay thì phải như cùng một họa sĩ, cùng một thế giới game.

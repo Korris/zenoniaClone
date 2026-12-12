@@ -1,0 +1,48 @@
+VIVID CHIBI FANTASY — HAND-PAINTED CEL V1.0 (kế hoạch của đạo diễn art ChatGPT, 12/12/2026; thay Soft Fantasy Hybrid V1.1)
+Người dùng: game phải Y CHANG style ảnh tham chiếu bãi biển (tong-mau.png); được phép thiết kế lại.
+
+1. Phong cách chính thức
+Nét vẽ: sắc, rõ, có độ dày và biến thiên tự nhiên
+Shading: hand-painted cel shading
+Màu sắc: tươi, rực rỡ, tương phản tốt
+Hình khối: lớn, tròn, cường điệu, dễ nhận diện
+Texture: có chất cọ vẽ tay, không quá mịn
+Ánh sáng: nắng ấm, vùng tối có màu
+Nhân vật: chibi fantasy, dễ thương, giàu cá tính
+Môi trường: nền mềm, vật thể sắc
+Không sử dụng: anime illustration quá chi tiết, pastel bạc màu, blur toàn sprite
+Điểm quan trọng nhất: ảnh tham chiếu có nét đậm và sắc hơn bộ Hybrid ở nhiều vật thể, nhưng đơn giản hơn về chi tiết.
+
+2. Color Bible — Vivid Fantasy V1.0 (màu định hướng)
+Cát và đất: #FFE9B5 #F8D38D #E8B16B #BD884D #93643F
+Cây nhiệt đới: #D4ED59 #9DD43F #53AE3D #28763C #194C38
+Biển và nước: #D7FFF5 #6CE6EE #19C1E8 #098AC9 #185C91
+Đá và kiến trúc: #FFF0CB #E8C89D #B99479 #896879 #57404B
+Gỗ và da thuộc: #F7D18A #D99A52 #B7743B #865135 #50342C
+Da nhân vật: #FFF0D5 #FFDCB6 #EFB18B #CC806C #9C5B50
+Màu viền chung: #39272E #50332D #364D32 #293B50 #594052
+Màu nhận diện 6 class: #3989D4 #91BF32 #A250C2 #CF4543 #EEA333 #E77B9C
+Biome khác có biến thể màu riêng nhưng giữ chung độ tương phản, cách đổ bóng, màu viền, cách dựng khối.
+
+3. Quy chuẩn từng loại asset (Map | Hero/NPC | Quái | Prop/cây)
+Viền ngoài ở 720p: 0.8–1.5 px (vật thể, vách, kiến trúc; không áp cho nền cát/cỏ) | 1.2–1.8 px | 1.2–2.0 px | 1.2–2.0 px
+Tầng sáng tối chính: 3 | 3–4 | 3 | 3
+Hình khối: lớn | chibi rõ khối | tròn, cường điệu | lớn, tự nhiên
+Mật độ chi tiết: thấp | trung bình | thấp | thấp–trung bình
+Cạnh sắc: chọn lọc | cao | cao | cao
+Texture cọ: có | nhẹ | nhẹ | có
+Gradient: hạn chế ở mọi loại
+Cạnh sắc: nền đất/cát/cỏ 20–30 %, vách đá/kiến trúc 60–70 %, cây/prop 70–80 %, hero/quái/NPC 75–85 %, vũ khí/mắt/pha lê 90–100 %. Viền ngoài màu tối theo vật liệu. Không blur toàn sprite.
+Tỉ lệ hero mới: đầu 40–44 % chiều cao, thân + chân 56–60 %, tổng ~2.3–2.5 đầu; tóc cụm lớn ít đường chia; mắt rõ biểu cảm, giảm phản sáng phức tạp; tay chân giày khối lớn; chi tiết trang phục giảm 25–35 % so với Hybrid; cao 1.6–1.8 tile trong game; giữ tính modular đầu / thân / vũ khí.
+
+4. Asset cần làm lại
+Map Sunshore (8.2/10): vẽ lại cả 4 chunk nếu bản thử đạt; giữ layout 4608x3072, collision, cầu, đường, portal, bãi quái; cây vẫn là sprite rời.
+6 hero Hybrid (7.9/10): thiết kế lại theo style mới, giữ bản sắc: Warrior tóc trắng + đại kiếm xanh + áo xanh, bớt phụ kiện; Archer tóc vàng + mũ lưỡi trai + cung xanh lá; Battlemage tóc tím + găng sao lớn, bớt chi tiết trang phục; Assassin tóc đen tím + khăn đỏ + song đao; Mechanic tóc xanh + kính cam + balô máy + súng; Cleric tóc hồng + mũ y tá fantasy + trượng phép.
+Quái: Sandy Puffle (9.1/10) giữ làm mẫu đối chiếu; Hermit Bouncer, Coral Hopper giữ concept, chuẩn hoá nét; 5 quái còn lại làm thẳng theo chuẩn mới.
+
+5. Thứ tự
+1) Art Style Master Test  2) Hero Master Sheet  3) Sunshore Map Pilot (chunk 1)  4) Monster Master Sheet  5) Production Rollout  6) World Art Cohesion.
+Shader / Environment Integration Pass không dùng để che khác biệt nét vẽ.
+
+6. Bước 1 — Art Style Master Test
+Một cảnh gameplay Sunshore hoàn chỉnh theo style đích: bãi biển vàng nắng, nước cyan, cụm cỏ xanh rực; cây dừa, hoa, đá, vỏ sò, prop viền màu đậm; cả 6 hero thiết kế lại; Sandy Puffle, Hermit Bouncer, Coral Hopper; góc top-down 3/4, tỉ lệ gameplay, bóng đổ thống nhất; không HUD, không chữ, khung 3:2. Mục tiêu ≥ 9/10 giống style ảnh tham chiếu mà vẫn giữ bản sắc game. Đây là ảnh chuẩn mỹ thuật, chưa phải texture map.
