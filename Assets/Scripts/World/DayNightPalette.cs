@@ -38,17 +38,16 @@ namespace ZenoniaProto
             public Key(float hour, string name, DayNightGrade grade) { Hour = hour; Name = name; Grade = grade; }
         }
 
+        // 09/12/2026 user: "khung giờ chỉ để sáng hoặc tối thôi, không có từng giờ nữa": only DAY (neutral, 06:30-17:30) and NIGHT (readable blue,
+        // 19:00-05:00), with a 1.5 h plain crossfade between them (no amber dawn / orange-violet dusk tints). Old 9-key palette in git (07/12).
+        static readonly DayNightGrade Night = new DayNightGrade(0.72f, 0.80f, 1.08f, 0.68f, 0.74f, 0.045f, 1.00f);
         public static readonly Key[] Keys =
         {
-            new Key(0f,    "midnight", new DayNightGrade(0.70f, 0.80f, 1.10f, 0.66f, 0.72f, 0.045f, 1.00f)),
-            new Key(4.5f,  "pre-dawn", new DayNightGrade(0.74f, 0.80f, 1.06f, 0.70f, 0.76f, 0.040f, 0.90f)),
-            new Key(6f,    "dawn",     new DayNightGrade(1.10f, 0.92f, 0.82f, 0.90f, 0.92f, 0.015f, 0.35f)),
-            new Key(8f,    "morning",  new DayNightGrade(1.03f, 1.00f, 0.95f, 1.00f, 1.00f, 0.000f, 0.00f)),
-            new Key(12f,   "noon",     DayNightGrade.Neutral),
-            new Key(16.5f, "afternoon",new DayNightGrade(1.04f, 0.99f, 0.92f, 1.00f, 1.02f, 0.000f, 0.00f)),
-            new Key(18.5f, "sunset",   new DayNightGrade(1.14f, 0.88f, 0.78f, 0.90f, 1.04f, 0.010f, 0.30f)),
-            new Key(19.75f,"dusk",     new DayNightGrade(0.86f, 0.78f, 1.00f, 0.76f, 0.84f, 0.030f, 0.75f)),
-            new Key(21f,   "night",    new DayNightGrade(0.72f, 0.80f, 1.08f, 0.68f, 0.74f, 0.045f, 1.00f)),
+            new Key(0f,    "night",    Night),
+            new Key(5f,    "night-end", Night),
+            new Key(6.5f,  "day",      DayNightGrade.Neutral),
+            new Key(17.5f, "day-end",  DayNightGrade.Neutral),
+            new Key(19f,   "nightfall", Night),
         };
 
         /// <summary>Grade at `hour` (any value, wrapped): smoothstep between the two keys around it.</summary>

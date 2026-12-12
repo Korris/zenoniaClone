@@ -26,6 +26,14 @@ namespace ZenoniaProto
 
         /// <summary>Weapon / offhand layers hidden (riding).</summary>
         public bool HideHeldGear { get; set; }
+        /// <summary>Only the weapon hidden (not the offhand, wings or hover) while a skill flies it (Blade Cyclone V2: the greatsword orbits the hero).</summary>
+        public bool SkillHidesWeapon { get; set; }
+        /// <summary>Art tier of the held weapon (class.json weapons[].item: greatsword t0-t9) for skill FX that draw the weapon itself.</summary>
+        public int WeaponArt { get { return weaponArt; } }
+        /// <summary>World units per pixel of the held weapon art (0 without a layered set): a skill flying the weapon draws it this size (Blade Cyclone).</summary>
+        public float WeaponWorldPerPixel { get { return layered != null ? layered.WeaponWorldPerPixel : 0f; } }
+        /// <summary>World centre of the held weapon as drawn this frame (null: none shown / no layered set).</summary>
+        public Vector3? WeaponCenter { get { return layered != null ? layered.WeaponCenter : null; } }
         /// <summary>&gt;= 0: the screen Dir8 row every layered / soft part draws, whatever the facing (riding: the mount's cardinal). -1 = normal.</summary>
         public int ForceScreenRow { get; set; } = -1;
 

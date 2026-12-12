@@ -21,7 +21,7 @@ namespace ZenoniaProto
             switch (id)
             {
                 case HeroClass.Warrior: return "Earth Break";
-                case HeroClass.Wizard: return "Astral Cataclysm";
+                case HeroClass.Wizard: return "Stellar Zero";
                 case HeroClass.Mechanic: return "Rocket Barrage";
                 case HeroClass.Assassin: return "Phantom Rush";
                 default: return "Divine Aegis";

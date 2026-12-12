@@ -20,6 +20,12 @@ Shader "ZenoniaProto/HeroRecolor"
         [PerRendererData] _HairLight ("Hair highlight", Color) = (0.9,0.9,0.9,1)
         [PerRendererData] _HairLine ("Hair outline", Color) = (0.15,0.15,0.15,1)
         _Color ("Tint", Color) = (1,1,1,1)
+        _HarmParams ("Harmony sat, contrast, tint", Vector) = (1,1,0,0)
+        _HarmTint ("Harmony tint", Color) = (1,1,1,1)
+        _HarmSel ("Harmony hue band", Vector) = (0,0,0,0)
+        _HarmSel2 ("Harmony band saturation threshold", Vector) = (0,0,0,0)
+        [PerRendererData] _LocalLight ("Local light colour, strength", Vector) = (0,0,0,0)
+        _HarmLocal ("Harmony local light response", Vector) = (1,0,0,0)
     }
     SubShader
     {
@@ -35,6 +41,7 @@ Shader "ZenoniaProto/HeroRecolor"
             #pragma vertex vert
             #pragma fragment frag
             #include "UnityCG.cginc"
+            #include "HarmonyGrade.cginc"
 
             sampler2D _MainTex;
             sampler2D _MaskTex;
@@ -109,7 +116,7 @@ Shader "ZenoniaProto/HeroRecolor"
             #if !defined(UNITY_COLORSPACE_GAMMA)
                 rgb = GammaToLinearSpace(rgb);
             #endif
-                fixed4 c = fixed4(rgb, src.a) * i.color;
+                fixed4 c = fixed4(HarmonyGrade(rgb), src.a) * i.color;
                 c.rgb *= c.a; // premultiplied alpha (matches Blend One OneMinusSrcAlpha)
                 return c;
             }

@@ -32,6 +32,8 @@ namespace ZenoniaProto
         public bool NoCrowdScale;
 
         public const string RoFantasyRoot = "Data/hero-layered/ro-fantasy/";
+        /// <summary>The Warrior's set: Data/classes/warrior/test-skins/greatsword/class (Tools/warrior_greatsword_build.py, Tools/build-warrior-greatsword-tiers.py).</summary>
+        public const string WarriorGreatswordSkin = "greatsword";
         static readonly System.Collections.Generic.Dictionary<string, bool> roFantasyHas = new System.Collections.Generic.Dictionary<string, bool>();
 
         /// <summary>
@@ -43,7 +45,12 @@ namespace ZenoniaProto
         {
             if (def == null || !LayeredStyleEnabled) return null;
             string cls = def.Name.ToLowerInvariant();
-            string testSkin = (def.Id == HeroClass.Warrior ? TestSkinSet(cls, DevStartConfig.WarriorTestSkin(), "warriorTestSkin") : null)
+            // Warrior = two-handed greatsword only (user 11/12/2026: old sword / shield weapons removed): the greatsword set is its look on every
+            // layered path, ahead of classTestSkin / RO Fantasy / the common body (their warrior sets held the old sword + shield). warriorTestSkin still wins.
+            if (def.Id == HeroClass.Warrior)
+                return TestSkinSet(cls, DevStartConfig.WarriorTestSkin(), "warriorTestSkin") ?? TestSkinSet(cls, WarriorGreatswordSkin, "Warrior greatsword") ?? "Data/hero-layered/" + cls + "/class";
+            string testSkin = (def.Id == HeroClass.Archer ? TestSkinSet(cls, DevStartConfig.ArcherTestSkin(), "archerTestSkin") : null)
+                              ?? (def.Id == HeroClass.Wizard ? TestSkinSet(cls, DevStartConfig.WizardTestSkin(), "wizardTestSkin") : null)
                               ?? TestSkinSet(cls, DevStartConfig.ClassTestSkin(), "classTestSkin");
             if (testSkin != null) return testSkin;
             if (RoFantasyStyleEnabled)
@@ -90,7 +97,8 @@ namespace ZenoniaProto
         {
             HeroLayeredSet set = classJson != null ? HeroLayeredSet.Load(classJson) : null;
             if (set == null || lean == null) return false;
-            if (layered == null) layered = new HeroLayeredView(set, lean);
+            if (layered == null) layered = new HeroLayeredView(set, lean, EntityHarmony.ClassKey(classJson));
+            idleDownOnlySet = classJson.Contains("/test-skins/greatsword-palette-test/"); // `--test-idle-down-only` applies to this skin only
             ApplyLookToLayers();
             return true;
         }
@@ -201,33 +209,44 @@ namespace ZenoniaProto
             return orig > n ? frame * n / orig : frame;
         }
 
+        /// <summary>The Warrior palette-test skin is drawn (UseLayered): with `--test-idle-down-only` it always shows its idle-down redraw.</summary>
+        bool idleDownOnlySet;
+
         void ShowLayered(string anim, int dir, int frame, int orderBase, float alpha)
         {
+            // TEST (12/12/2026): every anim / facing draws the idle-down frame (motion, combat and FX unchanged), so the redraw is always visible
+            bool idleDownOnly = idleDownOnlySet && anim != "death" && DevStartConfig.TestIdleDownOnly();
+            if (idleDownOnly) { anim = "idle"; frame = 0; }
             body.sprite = null;
             handOver.sprite = null;
             if (headLayer != null) headLayer.Hide();
             foreach (Part p in parts) { p.Sr.sprite = null; if (p.Fx != null) p.Fx.Hide(); }
             motion = anim == "idle" ? 0 : anim == "walk" ? 1 : 2;
             if (TryShowRig(anim, dir, frame, orderBase, alpha)) return; // `--hero-rig` TEST (HeroRenderer.Rig.cs)
-            string painted = LayeredAnim(anim);
+            TickWings(anim); // worn wings: hover height + flap (HeroRenderer.Wings.cs)
+            string painted = HoverAnim(LayeredAnim(anim), anim);
             int n = layered.Set.Frames(painted);
             float a = alpha;
             Vector2 shift = Vector2.zero;
             float tilt = 0f;
-            if (StandIn(anim, painted))
+            if (StandIn(anim, painted) && !HoverMoving(anim)) // gliding on wings without a painted "fly": no walk hop
             {
                 int f = anim == "walk" || anim == "dash" ? frame + Mathf.FloorToInt(crowdPhase * StandInFrames) : PoseFrame(anim, "attack-stand-in", frame, StandInFrames);
                 StandInPose(anim, SoftRow(dir), f, out shift, out tilt);
                 frame = 0;
             }
+            if (painted == "fly" || HoverMoving(anim)) tilt += FlyLeanDeg(SoftRow(dir)); // wings: lean into the flight (HeroRenderer.Wings.cs)
             if (anim == "death") { a *= 1f - Mathf.Clamp01((frame + 1f) / DeathFadeSteps); frame = 0; }
             else if (painted.StartsWith("attack", StringComparison.Ordinal)) frame = PoseFrame(anim, painted, frame, n);
+            else if (painted == "fly" && n > 1) frame = Mathf.FloorToInt((Time.time + breathPhase) * n / HoverFlyPeriod) % n; // 4 frames over 0.8 s (ChatGPT)
             else if (painted == "walk" && n > 1) frame = (frame + Mathf.FloorToInt(crowdPhase * n)) % n; // crowd: not every walker steps in time
             Color c = anim == "hurt" ? HurtTint : Color.white;
             shadow.sortingOrder = orderBase;
             shadow.color = new Color(1f, 1f, 1f, 0.3f * a);
+            HoverShadow(); // hovering on wings: smaller, lighter ground blob (HeroRenderer.Wings.cs)
             float sy = painted == "idle" && anim != "death" ? 1f + BreathAmp * Mathf.Sin((Time.time + breathPhase) * (2f * Mathf.PI / BreathPeriod)) : 1f;
-            layered.Show(painted, SoftRow(dir), frame, orderBase, new Color(c.r, c.g, c.b, a), sy, LayeredWeaponOn && !HideHeldGear, !offhandEmpty && !HideHeldGear, shift, tilt); // riding hides both (HeroRenderer.Mount.cs)
+            layered.Show(painted, idleDownOnly ? 0 : SoftRow(dir), frame, orderBase, new Color(c.r, c.g, c.b, a), sy, LayeredWeaponOn && !HideHeldGear && !SkillHidesWeapon, !offhandEmpty && !HideHeldGear, shift, tilt); // riding hides both (HeroRenderer.Mount.cs)
+            DrawLayeredEnhance(orderBase, a); // enhance glow + particles + swing trail on the held items (HeroRenderer.LayeredEnhance.cs)
         }
     }
 }

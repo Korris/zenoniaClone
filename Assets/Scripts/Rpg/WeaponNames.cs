@@ -13,7 +13,7 @@ namespace ZenoniaProto.Rpg
 
         public static readonly Dictionary<string, string[]> Weapons = new Dictionary<string, string[]>
         {
-            { "warrior", new[] { "Starbreaker Greatsword", "Ironoath Greatsword", "Crimson Greatsword", "Balrog Cleaver", "Frostbite Greatsword", "Thunderclap Greatsword", "Chaos Greatsword", "Reaper Greatsword", "Divine Greatsword", "Dragon Slayer" } }, // two-handed greatswords (08/12/2026), tier 0 = the Starbreaker design
+            { "warrior", new[] { "Starbreaker Greatsword", "Tyrant Cleaver", "Venom Talon", "Hellforge Executioner", "Glacial Ruin", "Stormbreaker", "Abyss Requiem", "Ancient Colossus", "Crimson Apocalypse", "Empyrean Dominion" } }, // two-handed greatswords: T0 = the in-game Starbreaker, T1-T9 = ChatGPT V3 board (10/12/2026, docs/reference/warrior-weapons/)
             { "wizard", new[] { "Apprentice Staff", "Woodland Crescent", "Crystal Lance Staff", "Moonlit Scepter", "Arcane Spire", "Inferno Staff", "Glacier Spire", "Verdant Bloom Staff", "Seraph Wing Staff", "Void Hex Staff" } },
             { "mechanic", new[] { "Scrap Repeater", "Brass Duelist", "Copper Hammerlock", "Plasma Revolver", "Ember Hellfire", "Frost Shardgun", "Volt Arc Pistol", "Gatling Sidearm", "Starfall Magnum", "Dragonfire Twin" } },
             { "assassin", new[] { "Nightfall Kunai", "Gilded Talons", "Amethyst Rapier", "Serpent's Tooth", "Glacier Twinblade", "Inferno Saber", "Stormring Blade", "Skull Sickle", "Crescent Moonblade", "Voidreaver Blade" } },

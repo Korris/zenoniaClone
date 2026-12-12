@@ -19,14 +19,15 @@ Shader "Hidden/ZenoniaProto/GroundShadowMask"
             #pragma vertex vert
             #pragma fragment frag
             #include "UnityCG.cginc"
-            struct appdata { float4 vertex : POSITION; float4 color : COLOR; float2 uv : TEXCOORD0; };
-            struct v2f { float4 pos : SV_POSITION; float4 color : COLOR; float2 uv : TEXCOORD0; };
+            struct appdata { float4 vertex : POSITION; float4 color : COLOR; float2 uv : TEXCOORD0; float3 tint : TEXCOORD1; };
+            struct v2f { float4 pos : SV_POSITION; float4 color : COLOR; float2 uv : TEXCOORD0; float3 tint : TEXCOORD1; };
             v2f vert(appdata v)
             {
                 v2f o;
                 o.pos = UnityObjectToClipPos(v.vertex);
                 o.color = v.color;
                 o.uv = v.uv;
+                o.tint = v.tint;
                 return o;
             }
             half4 frag(v2f i) : SV_Target
@@ -34,7 +35,9 @@ Shader "Hidden/ZenoniaProto/GroundShadowMask"
                 float d = length(i.uv);
                 float k = saturate((1.0 - d) / max(0.05, i.color.r));
                 float a = i.color.a * k * k * (3.0 - 2.0 * k);
-                return half4(a, a, a, a);
+                // r = strength; g, b, a = the surface tint (r, g, b order: g = tint.g, b = tint.b, a = tint.r) so a surface-aware map can colour the shadow per blob; 0 = use the map tint
+                float inside = step(d, 1.0);
+                return half4(a, i.tint.g * inside, i.tint.b * inside, i.tint.r * inside);
             }
             ENDCG
         }
@@ -58,7 +61,7 @@ Shader "Hidden/ZenoniaProto/GroundShadowMask"
             half4 frag(v2f i) : SV_Target
             {
                 float a = tex2D(_MainTex, i.uv).r;
-                return half4(a, a, a, a);
+                return half4(a, 0, 0, 0);
             }
             ENDCG
         }

@@ -78,7 +78,7 @@ namespace ZenoniaProto
             {
                 int cls = open.Value.HeroClass;
                 line.text = open.Value.Name + " wants to trade";
-                classLine.text = cls < HeroClassDef.All.Length ? HeroClassDef.All[cls].Name : "";
+                classLine.text = cls < HeroClassDef.All.Length ? HeroClassDef.All[cls].Title : "";
                 classIcon.sprite = PartyArt.ClassIcon(cls);
                 timer.text = Seconds(open.Value) + " s";
             }

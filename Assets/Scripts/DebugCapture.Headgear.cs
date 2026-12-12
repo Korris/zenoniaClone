@@ -43,6 +43,7 @@ namespace ZenoniaProto
         static void DebugHeadgearWindows()
         {
             if (Arg(Environment.GetCommandLineArgs(), "--shop-tab") == "hats") GearShopWindow.TestShowHats();
+            if (Arg(Environment.GetCommandLineArgs(), "--shop-tab") == "wings") GearShopWindow.TestShowWings();
         }
 
         static void DropHatLoot(HeroController hero, string type)

@@ -13,8 +13,9 @@ namespace ZenoniaProto
     public class DayNightCycle : MonoBehaviour
     {
         const int MaxLights = 8;
-        const float HeroLightRadius = 58f, HeroLightLift = 14f, PortalLightRadius = 44f;
-        static readonly Color PoolColor = new Color(1.04f, 0.98f, 0.88f, 1f); // warm lantern white
+        const float HeroLightRadius = 58f * 1.10f, HeroLightLift = 14f, PortalLightRadius = 44f;
+        static readonly Color PoolColor = new Color(1f, 0.886f, 0.741f, 1f); // #FFE2BD (Player Light V1.1, 12/12)
+        const float HeroLightBase = 0.65f, HeroLightNearMul = 0.45f;   // Player Light V1.1: x0.65 of the old strength, x0.45 more next to any local light source (campfire, fire bowls, lamps)
 
         static readonly int TintId = Shader.PropertyToID("_Tint"), LiftId = Shader.PropertyToID("_Lift"), SatId = Shader.PropertyToID("_Saturation"),
             LightAmountId = Shader.PropertyToID("_LightAmount"), WarmKeepId = Shader.PropertyToID("_WarmKeep"), AspectId = Shader.PropertyToID("_Aspect"),
@@ -28,7 +29,7 @@ namespace ZenoniaProto
         int lightCount;
         IGameMap portalsOf;
         readonly List<Vector2> portalSpots = new List<Vector2>();
-        float labelUntil;
+        float labelUntil, heroLightMul = 0.65f;
 
         /// <summary>Hour on screen now (captures and logs).</summary>
         public static double CurrentHour { get { return DayNightTime.Hour; } }
@@ -55,7 +56,7 @@ namespace ZenoniaProto
             HandleKeys();
             IGameMap map = MapRegistry.Current;
             string id = map != null ? map.Id : "";
-            grade = DayNightPalette.At(DayNightTime.Hour).Scaled(DayNightMapRules.Strength(id));
+            grade = MapAtmosphere.GradeFor(id, DayNightTime.Hour);
             warmKeep = DayNightMapRules.WarmGlowKeep(id);
             GatherLights(map);
         }
@@ -84,9 +85,16 @@ namespace ZenoniaProto
             lightCount = 0;
             if (grade.Lights <= 0.01f || cam == null) return;
             HeroController hero = LocalPlayer.Hero;
-            if (hero != null && !hero.IsDead) AddLight(View25D.Above(hero.transform.position.x, hero.transform.position.y, HeroLightLift), HeroLightRadius, 1f);
+            if (hero != null && !hero.IsDead && !MapAtmosphereDebug.NoPlayerLight)
+            {
+                float baseMul = HeroLightBase * MapAtmosphere.PlayerLightMul * EntityHarmony.PlayerLight;
+                float want = baseMul * Mathf.Lerp(1f, HeroLightNearMul, MapLocalLights.NearLightProximity(hero.transform.position));   // beside a local light the hero's own pool gives way
+                float range = baseMul * (1f - HeroLightNearMul);
+                heroLightMul = Mathf.MoveTowards(heroLightMul, want, range * Time.deltaTime / (want < heroLightMul ? 0.65f : 0.80f));   // 0.65 s in, 0.8 s out
+                AddLight(View25D.Above(hero.transform.position.x, hero.transform.position.y, HeroLightLift), HeroLightRadius, heroLightMul);
+            }
             if (map != portalsOf) CachePortals(map);
-            foreach (Vector2 p in portalSpots) AddLight(new Vector3(p.x, p.y, 0f), PortalLightRadius, 0.85f);
+            foreach (Vector2 p in portalSpots) AddLight(new Vector3(p.x, p.y, 0f), PortalLightRadius, 0.85f * (MapAtmosphere.Portal != null ? Mathf.Lerp(MapAtmosphere.Portal.poolDay, MapAtmosphere.Portal.poolNight, MapAtmosphere.Night) : Mathf.Lerp(1f, MapAtmosphere.PortalPoolMul, MapAtmosphere.Night)));
         }
 
         void AddLight(Vector3 world, float radius, float strength)

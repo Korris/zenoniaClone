@@ -16,9 +16,11 @@ namespace ZenoniaProto
     /// </summary>
     public static class WarriorSlashLightFx
     {
-        static readonly float[] StepWidth = { 1f, 1.1f, 1.25f, 1.6f }, StepSpark = { 1f, 1.1f, 1.25f, 1.5f };
         // Combo hit 4 finisher fire (08/12, user: as bold as unityorigin's big orange-red finisher crescent): mesh ribbon + particles, no sprite
         static readonly ClericLightLook.Pal Fire = new ClericLightLook.Pal("WarComboFire", 0xFF7A2E, 0xFFC060, 0xFFF4D0, 0xD8452A, new Color(0.55f, 0.2f, 0.08f));
+        static readonly ClericLightLook.Pal FireRim = new ClericLightLook.Pal("WarComboFireRim", 0xC8321E, 0xF0642A, 0xFF9A40, 0x8A1E12, new Color(0.3f, 0.06f, 0.02f));
+        static readonly ClericLightLook.Pal FireCore = new ClericLightLook.Pal("WarComboFireCore", 0xFFD070, 0xFFF0B0, 0xFFFFF0, 0xFF9A40, new Color(0.9f, 0.6f, 0.25f));
+        static readonly float[] FireWidth = { 2.2f, 2.5f, 2.9f, 3.6f }, FireReach = { 0.65f, 0.72f, 0.8f, 0.9f };
         static readonly int[] StepSparks = { 4, 5, 6, 9 };
         const float SweepMs = 70f, TailMs = 150f, Span = 62f, Squash = 0.62f, Width = 5.6f, ChestY = 10f; // grand pass 21/11: 0.28 H body (basic attack stays under every skill)
 
@@ -29,7 +31,7 @@ namespace ZenoniaProto
             float k = Mathf.Max(0.5f, figureScale);
             ClericLightLook.Pal p = WarriorLightLook.Blade;
             CleaveDef cleave = swing != null ? swing.Cleave : null;
-            float life = cleave != null ? Mathf.Max(SweepMs + TailMs, swing.ActiveMs + swing.RecoverMs * 0.5f) : SweepMs + TailMs;
+            float life = cleave != null ? Mathf.Max(SweepMs + TailMs, swing.ActiveMs + swing.RecoverMs * 0.5f, 520f) : SweepMs + TailMs; // combo: room for the fire tail (hit 4 ~ 420 ms)
             var fx = ClericLightFx.Create("WarSlash", feet, null, life + 60f, ClericLightFx.DimFor(owner, null));
             Vector2 chest = new Vector2(0f, ChestY * k);
             float span = cleave != null ? cleave.ArcDeg * 0.5f : Span;
@@ -44,38 +46,51 @@ namespace ZenoniaProto
             if (cleave != null && step == 2) { float s = a0; a0 = a1; a1 = s; } // combo hit 2: the backhand, the other way round
             bool up = Mathf.Sin(angleDeg * Mathf.Deg2Rad) > 0.35f;
             ArcRibbonFx.PathFn path = ArcRibbonFx.Arc(chest, rx, Squash, a0, a1);
-            // Per-hit weight (combo feel pass 08/12, unityorigin's combo grew its trail + sparks every step): ribbon width / spark size / spark count
-            // climb hit 1 -> 4, the finisher clearly the biggest. Timing unchanged (sweep from the Hit event, life from ComboConfigs).
-            int tier = cleave != null ? Mathf.Clamp(step, 1, 4) - 1 : 0;
-            float wMul = cleave != null ? StepWidth[tier] : 1f, sMul = cleave != null ? StepSpark[tier] : 1f;
-            WarriorLightSkills.Slash(fx, path, 0f, finisher ? SweepMs + 20f : SweepMs, TailMs, Width * k * wMul, p, 0.95f, up ? RibbonSort.Behind : RibbonSort.Over, 0, owner);
-            if (cleave != null)
+            RibbonSort rs = up ? RibbonSort.Behind : RibbonSort.Over;
+            if (cleave == null)
             {
-                // The ground fan on the real cleave area (radius in world units, from the hero; the rim is where the hits stop)
-                float outMs = swing.RecoverMs * 0.5f;
-                WarriorGrandFx.Sector(fx, 0f, finisher ? 70f : 55f, life, outMs, Vector2.zero, angleDeg, cleave.ArcDeg, cleave.Radius, p,
-                    finisher ? 0.24f : 0.15f, finisher ? 0.75f : 0.55f, step == 2, 0.12f, 1);
-                if (finisher)
-                {
-                    // big hot crescent around the gold one: wider, reaching the cleave rim, slightly longer tail
-                    float fr = Mathf.Min(cleave.Radius * 0.8f / Mathf.Max(0.3f, norm), 36f * k);
-                    ArcRibbonFx.PathFn fire = ArcRibbonFx.Arc(chest, fr, Squash, a0 + 10f * Mathf.Sign(a0 - a1), a1 - 10f * Mathf.Sign(a0 - a1));
-                    WarriorLightSkills.Slash(fx, fire, 0f, SweepMs + 30f, TailMs + 90f, Width * k * 2.6f, Fire, 1f, up ? RibbonSort.Behind : RibbonSort.Over, 0, owner);
-                    WarriorLightSkills.Slash(fx, fire, 0f, SweepMs + 30f, TailMs + 60f, Width * k * 1.6f, Fire, 1f, up ? RibbonSort.Behind : RibbonSort.Over, 1, owner); // 2nd pass: translucent layers stack so the crescent reads saturated on snow (first look 08/12 was pale)
-                    Vector2 dir = WarriorLightSkills.Dir(angleDeg);
-                    WarriorGrandFx.Impact(fx, 25f, chest + dir * cleave.Radius * 0.7f, WarriorLightLook.H * 1.4f, Fire, 16);
-                    WarriorGrandFx.Impact(fx, 20f, chest + dir * cleave.Radius * 0.6f, WarriorLightLook.H * 1.25f, p, 10);
-                    WarriorGrandFx.Shock(fx, 15f, 220f, Vector2.zero, cleave.Radius * 0.3f, cleave.Radius, p, 0.55f); // ground ring out to the cleave rim
-                    float spread = cleave.Radius / 0.3f; // sparkles reach the rim in their 0.3 s life
-                    fx.At(30f, f => { if (f.Own) f.Ring(true, f.Anchor, 8, spread, 1.4f, 2.4f, p.Light, 0.3f); });
-                }
+                // Plain lock slash (no combo table): the RO3 gold ribbon + sparks as before
+                WarriorLightSkills.Slash(fx, path, 0f, SweepMs, TailMs, Width * k, p, 0.95f, rs, 0, owner);
+                Vector3 hp = path(0.5f);
+                Vector2 hit = new Vector2(hp.x, hp.y + hp.z);
+                fx.Upright(WarriorLightLook.Spark(p), ClericLightFx.Band.Over, false, 35f, 180f, 6f * k, 13f * k, 6f * k, 13f * k, 0.95f, hit, 2).Floor(hp.z);
+                fx.At(40f, f => { if (f.Own) f.Ring(true, f.Anchor + hit, 3, 30f, 1.4f, 2.2f, p.Light, 0.22f); });
+                return;
             }
-            Vector3 hp = path(0.5f); // 2.5D / 3D maps: ground point (x, y) + height (z) of the arc's middle
-            Vector2 hit = new Vector2(hp.x, hp.y + hp.z);
-            fx.Upright(WarriorLightLook.Spark(p), ClericLightFx.Band.Over, false, 35f, 180f, 6f * k * sMul, 13f * k * sMul, 6f * k * sMul, 13f * k * sMul, 0.95f, hit, 2).Floor(hp.z);
-            int ring = cleave != null ? StepSparks[tier] : 3;
-            fx.At(40f, f => { if (f.Own) f.Ring(true, f.Anchor + hit, ring, 30f + 6f * tier, 1.4f, 2.2f, p.Light, 0.22f); });
-            if (cleave != null && tier == 2) WarriorGrandFx.Impact(fx, 30f, hit, WarriorLightLook.H * 0.6f, p, 4); // hit 3: a smaller star, builds to the finisher
+            // 4-hit combo (08/12, user: "only one red line"; like unityorigin's bold orange-red crescent EVERY hit): the pale gold ribbon / fan are
+            // gone, each hit is a wide fire crescent standing in the screen plane (ArcRibbonFx.Upright: lying flat on the ground the 2.5D camera
+            // squashed it into a thin line), growing hit 1 -> 4. Mesh ribbon + particles, no sprite. Timing: sweep from the Hit event, life from ComboConfigs.
+            int tier = Mathf.Clamp(step, 1, 4) - 1;
+            float fr = Mathf.Min(cleave.Radius * FireReach[tier] / Mathf.Max(0.3f, norm), 40f * k);
+            float ext = 12f * Mathf.Sign(a0 - a1);
+            ArcRibbonFx.PathFn fire = ArcRibbonFx.Arc(chest, fr, Squash, a0 + ext, a1 - ext);
+            float w = Width * k * FireWidth[tier], sweep = SweepMs + 20f + 10f * tier, tail = TailMs + 60f + 20f * tier;
+            FireSlash(fx, fire, sweep, tail, w, rs, owner);
+            Vector3 fp = fire(0.5f);
+            Vector2 fhit = new Vector2(fp.x, fp.y + fp.z);
+            WarriorGrandFx.Impact(fx, 25f, fhit, WarriorLightLook.H * (0.8f + 0.2f * tier), Fire, StepSparks[tier] + 2);
+            fx.At(40f, f => { if (f.Own) f.Ring(true, f.Anchor + fhit, StepSparks[tier], 34f + 8f * tier, 1.6f, 2.6f, Fire.Light, 0.25f); });
+            if (finisher)
+            {
+                Vector2 dir = WarriorLightSkills.Dir(angleDeg);
+                WarriorGrandFx.Impact(fx, 30f, chest + dir * cleave.Radius * 0.7f, WarriorLightLook.H * 1.5f, Fire, 16);
+                WarriorGrandFx.Shock(fx, 15f, 240f, Vector2.zero, cleave.Radius * 0.3f, cleave.Radius, Fire, 0.7f); // ground ring out to the cleave rim
+                float spread = cleave.Radius / 0.3f;
+                fx.At(30f, f => { if (f.Own) f.Ring(true, f.Anchor, 10, spread, 1.6f, 2.8f, Fire.Light, 0.3f); });
+            }
         }
+
+        /// <summary>Opaque-ish fire ribbon in 3 layers (dark-red rim veil, solid orange body, hot core edge), upright in the screen plane.</summary>
+        static void FireSlash(ClericLightFx fx, ArcRibbonFx.PathFn path, float sweepMs, float tailMs, float width, RibbonSort sort, HeroController owner)
+        {
+            Up(ArcRibbonFx.Add(fx, path, 0f, sweepMs, tailMs * 1.1f, width * 1.35f, FireRim, 0.9f, sort, -1, owner, 6f,
+                WarriorLightLook.TrailLayer("WarComboFire|rim", ClericLightLook.A(FireRim.Main, 0.8f), new Color(0.35f, 0.08f, 0.02f), 0f)));
+            Up(ArcRibbonFx.Add(fx, path, 0f, sweepMs, tailMs, width, Fire, 1f, sort, 0, owner, 6f,
+                WarriorLightLook.TrailLayer("WarComboFire|body", ClericLightLook.A(Fire.Main, 0.92f), new Color(0.6f, 0.25f, 0.06f), 0.3f)));
+            Up(ArcRibbonFx.Add(fx, path, 0f, sweepMs, tailMs * 0.8f, width * 0.35f, FireCore, 1f, sort, 1, owner, 6f,
+                WarriorLightLook.TrailLayer("WarComboFire|core", ClericLightLook.A(FireCore.Main, 0.95f), new Color(0.9f, 0.6f, 0.25f), 0.9f)));
+        }
+
+        static void Up(ArcRibbonFx r) { if (r != null) r.Upright(); }
     }
 }

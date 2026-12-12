@@ -90,7 +90,7 @@ namespace ZenoniaProto
             {
                 case BagFilter.WeaponGroup: return slot == Slots.Weapon || slot == Slots.Offhand;
                 case BagFilter.ArmorGroup: return slot == Slots.Armor || slot == Slots.Gloves || slot == Slots.Boots;
-                case BagFilter.Accessory: return slot == Slots.Helmet || slot == Slots.Headgear || slot == Slots.Pet;
+                case BagFilter.Accessory: return slot == Slots.Helmet || slot == Slots.Headgear || slot == Slots.Pet || slot == Slots.Wings;
                 default: return false;
             }
         }

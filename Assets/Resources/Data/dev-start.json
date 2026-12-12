@@ -4,16 +4,18 @@
     "gold": 100000,
     "hpPotions": 20,
     "mpPotions": 20,
-    "level": 1,
+    "level": 90,
     "skillPointBonus": 100,
     "allSkills": true,
-    "noCooldowns": false,
+    "noCooldowns": true,
     "noMpCost": true,
     "allWeapons": true,
     "allPets": true,
+    "allMounts": true,
     "cameraViewHeight": 0,
     "heroScale": 1.15,
     "startMap": "",
     "warriorTestSkin": "",
-    "classTestSkin": "trickster-baked"
+    "classTestSkin": "trickster-baked",
+    "wings": 3
 }

@@ -31,7 +31,7 @@ namespace ZenoniaProto
             }
         }
 
-        /// <summary>Settings switch: mutes (or unmutes) the pool at once, so a clip already playing stops being heard too.</summary>
+        /// <summary>Settings sound slider at 0: mutes (or unmutes) the pool at once, so a clip already playing stops being heard too.</summary>
         public static void ApplyMute(bool mute)
         {
             foreach (AudioSource s in Pool) if (s != null) s.mute = mute;
@@ -57,7 +57,7 @@ namespace ZenoniaProto
             AudioSource s = Pool[next];
             next = (next + 1) % Pool.Count;
             s.clip = clip;
-            s.volume = volume;
+            s.volume = volume * AudioPrefs.SfxVolume; // Settings sound slider
             s.pitch = 1f + Random.Range(-pitchJitter, pitchJitter);
             s.Play();
         }

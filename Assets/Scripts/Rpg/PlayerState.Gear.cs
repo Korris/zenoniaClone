@@ -28,5 +28,42 @@ namespace ZenoniaProto.Rpg
             Inventory.Add(HeadgearCatalog.CreateItem(hat, rand ?? RpgRandom.Default));
             return ActionResult.Success("Bought " + hat.Name);
         }
-    }
+    
+        /// <summary>
+        /// Buys a wings tier (WingsCatalog) into the bag. T2 / T3 are upgrades: the previous tier (worn first, else from the bag) is given up.
+        /// Seller and reach are the caller's check (GearShops.Refusal); class and gold are checked here (authority).
+        /// </summary>
+        public ActionResult BuyWings(int wingsId, Rand rand = null)
+        {
+            WingsDef w = WingsCatalog.Get(wingsId);
+            if (w == null) return ActionResult.Fail("Not sold here");
+            if (!w.Fits(ClassId)) return ActionResult.Fail("Wrong class");
+            if (Gold < w.Price) return ActionResult.Fail("Not enough gold");
+            if (UpgradeStone < w.Stones) return ActionResult.Fail("Needs " + w.Stones + " upgrade stones");
+            bool wornOld = false; Item bagOld = null;
+            if (w.UpgradeFrom != 0)
+            {
+                wornOld = WingsCatalog.IdOf(GetEquipped(Slots.Wings)) == w.UpgradeFrom;
+                if (!wornOld) bagOld = Inventory.Find(i => WingsCatalog.IdOf(i) == w.UpgradeFrom);
+                if (!wornOld && bagOld == null) return ActionResult.Fail("Needs " + WingsCatalog.Get(w.UpgradeFrom).Name);
+            }
+            if (!wornOld && bagOld == null && Inventory.Count >= InventorySize) return ActionResult.Fail("Inventory full");
+            Item item = WingsCatalog.CreateItem(w, rand ?? RpgRandom.Default);
+            if (wornOld && !MeetsLevel(item) && Inventory.Count >= InventorySize) return ActionResult.Fail("Inventory full");
+            Gold -= w.Price; UpgradeStone -= w.Stones;
+            if (wornOld)
+            {
+                // the worn pair turns into the new one in place when the hero can wear it, else the new pair goes to the bag
+                SetEquippedRaw(Slots.Wings, null);
+                if (MeetsLevel(item)) SetEquippedRaw(Slots.Wings, item); else Inventory.Add(item);
+                RecomputeStats();
+            }
+            else
+            {
+                if (bagOld != null) RemoveFromInventory(bagOld.uid);
+                Inventory.Add(item);
+            }
+            return ActionResult.Success("Bought " + item.name);
+        }
+}
 }

@@ -24,7 +24,7 @@ namespace ZenoniaProto
         public static readonly float[] Steps = { 0f, 1f, 0.85f, 0.7f };
         public static readonly string[] Labels = { "Auto", "100%", "85%", "70%" };
 
-        const string StepKey = "zenonia.gfx.renderScale.v2", DynKey = "zenonia.gfx.dynamicRes.v3"; // v3 (27/11): dynamic resolution on by default on desktop too, once // v2 (24/11 Sharpness V1.0): back to Auto = native and dynamic off once (old saved 70 % / dynamic on were the blur)
+        const string StepKey = "zenonia.gfx.renderScale.v2", DynKey = "zenonia.gfx.dynamicRes.v4"; // v4 (10/12): dynamic resolution OFF by default on PC again, once (on phones only); v3 (27/11): on by default on desktop too // v2 (24/11 Sharpness V1.0): back to Auto = native and dynamic off once (old saved 70 % / dynamic on were the blur)
         static bool loaded;
         static int step;
         static bool dynamicOn;
@@ -47,7 +47,9 @@ namespace ZenoniaProto
         /// <summary>Dynamic resolution when the player never chose.</summary>
         /// 27/11 (user: "máy ko có vga mà vẫn chơi được"): on everywhere. It only drops while the frame rate is under TargetFps, so a real graphics
         /// card stays at 100 % native; an integrated GPU on a 3440x1440 screen (57 fps native) keeps 60 instead of stuttering at the vsync cap.
-        static bool DefaultDynamic { get { return true; } }
+        /// 10/12 (user: "sao bản nào build ra cũng mờ"): OFF on PC (render scale 1 = native, the sharp picture); phones keep it on. A player with a
+        /// weak PC can still switch it on in Settings.
+        static bool DefaultDynamic { get { return Application.isMobilePlatform; } }
 
         public static int StepIndex { get { Load(); return step; } }
 

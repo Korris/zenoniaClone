@@ -13,7 +13,7 @@ namespace ZenoniaProto
     ///   Points where stars twinkle: the brightest spots of the art, well apart and biased away from the grip (sprite local units)
     /// Same pivot and world size as GearOverlays' sprite of the art, so both layers line up as children of it.
     /// </summary>
-    public static class HeldGlowBaker
+    public static partial class HeldGlowBaker
     {
         const int ShineScale = 2, HaloScale = 2;
         // Halo at half res, reaching 12 art px (~4-5 screen px at game zoom): a tight glow that hugs the weapon instead of a soft blob around it.
@@ -25,7 +25,7 @@ namespace ZenoniaProto
         static readonly Dictionary<string, Baked> Cache = new Dictionary<string, Baked>();
         static readonly Dictionary<Sprite, Baked> SpriteCache = new Dictionary<Sprite, Baked>();
 
-        public static void ResetState() { Cache.Clear(); SpriteCache.Clear(); }
+        public static void ResetState() { Cache.Clear(); SpriteCache.Clear(); PivotCache.Clear(); }
 
         /// <summary>Effect layers of the art the item draws with (enhanced art, or the base art when FeelConfig.EnhanceUsesBaseArt); Shine is null when the PNG is missing.</summary>
         public static Baked Get(string folder, OverlayEntry entry, bool enhancedArt = true)

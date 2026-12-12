@@ -30,7 +30,9 @@ namespace ZenoniaProto
     public sealed class HeroClassDef
     {
         public HeroClass Id;
-        public string Name, Tagline, ComboLabel;
+        public string Name, Tagline, ComboLabel; // Name doubles as the art / resource key (lower-cased): never rename it, set DisplayName instead
+        public string DisplayName;               // UI class name when it differs from Name (Wizard shows as Battlemage, 09/12/2026)
+        public string Title { get { return DisplayName ?? Name; } }
         public string SheetFolder, BareFolder, GearFile, FxFolder;
         public string HandFolder; // only the weapon fist, drawn above the weapon; null = none
         public string[] HandAnims; // anims with a sheet in HandFolder; a blank frame there draws nothing
@@ -69,13 +71,15 @@ namespace ZenoniaProto
             ComboAnims = new[] { "melee1lr", "melee2rl", "melee3up", "melee4" }, RisingStep = 3, // slash left -> right, slash right -> left, rising slash, jump cleave (Tools/build-warrior-combo-directions.py; old melee1-3 kept, Earth Break borrows melee1)
             ExtraAnims = new[] { InfernoCrashUltimate.PoseAnim, BerserkerAwakeningFx.PoseAnim, "melee1", "melee3" }, // melee1: Earth Break swing, melee3: Blade Cyclone spin (no longer combo hits)
             MaxHp = 100f, Atk = 12f, Def = 4f, Speed = 80f, Hits = ComboConfigs.WarriorHits, ChainMs = Rpg.CleaveRules.WarriorChainWindowMs, InputBufferMs = Rpg.CleaveRules.WarriorInputBufferMs, LockTargetMelee = true, WalkCycleMs = 640f, // walk cadence of branch unity (user 03/12: "walk ... giống branch unity"; 4 pose sheet there, 160 ms a pose = 80 ms a frame of the 8-frame V6.2 walk); was 600 for the Starward 8-frame walk
-            Parts = new[] { new GearPartSpec("shield", "classes/warrior/weapons/shield", 0.8f), new GearPartSpec("sword", "classes/warrior/weapons/sword", 2f, 0.85f, true) },
+            // the greatsword only (no shield, 11/12/2026): the part carries the item's tier / enhance band + manifest glow (held-gear.json) to the layered
+            // greatsword set; the old paper-doll sword / shield overlay art is gone, so the classic path draws the baked armed frames.
+            Parts = new[] { new GearPartSpec("sword", "classes/warrior/weapons/greatsword", 2f, 0.85f, true) },
             SkillName = "Earth Break", SkillMp = 29f, SkillCooldownMs = 8000f, SkillLockMs = Rpg.LegacySkillNumbers.EarthBreakSlamMs, SkillIcon = 4, DashIcon = 7, // bladeStorm, dashStrike
         };
 
         public static readonly HeroClassDef Wizard = new HeroClassDef
         {
-            Id = HeroClass.Wizard, Name = "Wizard", Tagline = "Spellcaster. Strikes from range with magic bolts.", ComboLabel = "3 magic bolts + arcane burst",
+            Id = HeroClass.Wizard, Name = "Wizard", DisplayName = "Battlemage", Tagline = "Gauntlet mage. Ice punches up close, frost blasts beyond.", ComboLabel = "3 ice punches + ground slam", // shown as Battlemage (09/12/2026), id stays wizard
             SheetFolder = "classes/wizard/body/armed", BareFolder = "classes/wizard/body/bare", HandFolder = "classes/wizard/body/hand", HandAnims = new[] { "idle", "walk", "hurt", "attack1", "attack2", "attack3", "attack4" }, GearFile = "classes/wizard/held-wizard", FxFolder = "classes/wizard/fx/combat", Palette = ClassPalette.Arcane,
             BareAnims = new[] { "idle", "walk", "attack1", "attack2", "attack3", "attack4", "dash", "hurt", "death" },
             // Board 2026-11-08 (docs/reference/wizard-basic-attack-board.png, Tools/build-wizard-attack-board-repaint.py): Arcane Thrust (staff),
@@ -85,7 +89,7 @@ namespace ZenoniaProto
             MirrorLeft = new HashSet<string>(),
             MaxHp = 80f, Atk = 13f, Def = 3f, Speed = 80f, Hits = ComboConfigs.WizardHits, ChainMs = 450f,
             Parts = new[] { new GearPartSpec("staff", "classes/wizard/weapons/staff", 1f, 0f, true), new GearPartSpec("book", "classes/wizard/weapons/book", 1f, 0f, false, true) }, // spellbook: offhand, anchored on idle facing down only (Tools/build-wizard-tier-staff-book.py)
-            SkillName = "Ice Storm", SkillMp = 20f, SkillCooldownMs = 7700f, SkillLockMs = 650f, SkillIcon = 9, DashIcon = 12, // blizzard, blink
+            SkillName = "Frost Barrage", SkillMp = 20f, SkillCooldownMs = 7700f, SkillLockMs = 650f, SkillIcon = 9, DashIcon = 12, // blizzard, blink
         };
 
         public static readonly HeroClassDef Mechanic = new HeroClassDef

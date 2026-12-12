@@ -26,7 +26,8 @@ namespace ZenoniaProto.Rpg
     /// <summary>
     /// Engine-free mount rules (05/12/2026, user: "pet thì chỉ cần đi 4 hướng thôi 8 hướng phức tạp quá"): the mount table, the speed while riding,
     /// what ends a ride, and the 4-direction view (an 8-way view direction snaps to the nearest of down / right / up / left).
-    /// Policy (chosen 05/12): attacking, casting a skill, dashing, getting hit, dying or changing map dismounts; after a forced dismount the
+    /// Policy (chosen 05/12, changed 10/12: getting hit no longer dismounts, user "khi cưỡi pet mà bị đánh thì sẽ ko bị xuống pet chừng nào hero
+    /// tự đánh mới xuống pet"): attacking, casting a skill, dashing, dying or changing map dismounts; after a forced dismount the
     /// hero cannot remount for RemountCooldownMs. Ownership is ACCOUNT data (AccountState.mounts, AccountMounts); the pick is per hero (SaveData.mountPick).
     /// </summary>
     public static class MountRules
@@ -107,10 +108,10 @@ namespace ZenoniaProto.Rpg
             }
         }
 
-        /// <summary>Anything in this list happening to a riding hero ends the ride.</summary>
-        public static bool BreaksRide(bool attacking, bool casting, bool dashing, bool hurt, bool dead)
+        /// <summary>Anything in this list happening to a riding hero ends the ride. Being hit is not in it (10/12): only the hero's own action ends it.</summary>
+        public static bool BreaksRide(bool attacking, bool casting, bool dashing, bool dead)
         {
-            return attacking || casting || dashing || hurt || dead;
+            return attacking || casting || dashing || dead;
         }
     }
 }

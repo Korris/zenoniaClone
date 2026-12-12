@@ -36,14 +36,15 @@ namespace ZenoniaProto
             new ChoreoShot { Cls = HeroClass.Cleric, Skill = "Guardian Spirit", Ahead = 0f, Spread = 40f, Count = 3, Hold = 2.4f },
             new ChoreoShot { Cls = HeroClass.Cleric, Skill = "Purification", Ahead = 0f, Spread = 34f, Count = 5, Hold = 1.8f },
             new ChoreoShot { Cls = HeroClass.Cleric, Skill = "Divine Ascension", Ahead = 0f, Spread = 50f, Count = 6, Hold = 2.6f },
-            new ChoreoShot { Cls = HeroClass.Wizard, Skill = "Ice Storm", Ahead = 26f, Spread = 34f, Count = 6, Hold = 3.2f },
-            new ChoreoShot { Cls = HeroClass.Wizard, Skill = "Arcane Bolt", Ahead = 76f, Spread = 8f, Count = 3, Hold = 2.0f },
-            new ChoreoShot { Cls = HeroClass.Wizard, Skill = "Fireball", Ahead = 84f, Spread = 16f, Count = 4, Hold = 2.2f },
-            new ChoreoShot { Cls = HeroClass.Wizard, Skill = "Arcane Lance", Ahead = 44f, Spread = 90f, Count = 4, Line = true, Hold = 2.2f },
-            new ChoreoShot { Cls = HeroClass.Wizard, Skill = "Mana Shield", Ahead = 0f, Spread = 40f, Count = 3, Hold = 3.2f, BreakAt = 2.0f },
-            new ChoreoShot { Cls = HeroClass.Wizard, Skill = "Frost Nova", Ahead = 0f, Spread = 40f, Count = 6, Hold = 2.6f },
-            new ChoreoShot { Cls = HeroClass.Wizard, Skill = "Elemental Burst", Ahead = 64f, Spread = 20f, Count = 5, Hold = 2.8f },
-            new ChoreoShot { Cls = HeroClass.Wizard, Skill = "Astral Cataclysm", Ahead = 80f, Spread = 46f, Count = 7, Hold = 4.0f },
+            // Battlemage (Wizard class, 09/12/2026): --record-choreo cryo-punch,meteor-knuckle,frost-barrage,glacier-breaker,astral-guard,absolute-frost,thermal-overdrive,stellar-zero
+            new ChoreoShot { Cls = HeroClass.Wizard, Skill = "Cryo Punch", Ahead = 56f, Spread = 10f, Count = 3, Hold = 1.4f },
+            new ChoreoShot { Cls = HeroClass.Wizard, Skill = "Meteor Knuckle", Ahead = 60f, Spread = 14f, Count = 4, Hold = 1.6f },
+            new ChoreoShot { Cls = HeroClass.Wizard, Skill = "Frost Barrage", Ahead = 60f, Spread = 22f, Count = 5, Hold = 3.4f },
+            new ChoreoShot { Cls = HeroClass.Wizard, Skill = "Glacier Breaker", Ahead = 30f, Spread = 70f, Count = 4, Line = true, Hold = 1.6f },
+            new ChoreoShot { Cls = HeroClass.Wizard, Skill = "Astral Guard", Ahead = 0f, Spread = 40f, Count = 3, Hold = 2.6f },
+            new ChoreoShot { Cls = HeroClass.Wizard, Skill = "Absolute Frost", Ahead = 0f, Spread = 34f, Count = 6, Hold = 2.2f },
+            new ChoreoShot { Cls = HeroClass.Wizard, Skill = "Thermal Overdrive", Ahead = 66f, Spread = 26f, Count = 5, Hold = 2.4f },
+            new ChoreoShot { Cls = HeroClass.Wizard, Skill = "Stellar Zero", Ahead = 72f, Spread = 40f, Count = 7, Hold = 3.6f },
             new ChoreoShot { Cls = HeroClass.Mechanic, Skill = "Rocket Barrage", Ahead = 55f, Spread = 28f, Count = 6, Hold = 3.6f },
             new ChoreoShot { Cls = HeroClass.Mechanic, Skill = "Power Shot", Ahead = 50f, Spread = 50f, Count = 4, Line = true, Hold = 1.6f },
             new ChoreoShot { Cls = HeroClass.Mechanic, Skill = "Plasma Barrage", Ahead = 48f, Spread = 30f, Count = 6, Hold = 1.6f },
@@ -85,10 +86,12 @@ namespace ZenoniaProto
                 foreach (Monster m in new List<Monster>(Monster.All)) Destroy(m.gameObject); // incl. the Frostfang King: it would walk into the shot
                 HideCanvases();
                 Vector2 spot = FindOpenSpot();
-                hero.Teleport(spot, 2);
+                hero.Teleport(spot, ChoreoFacing(faceArg));                               // --face down|up|right (10/12: Cryo Punch 4 directions), west by default
                 Debug.Log("[ZenoniaProto] choreo spot " + spot + " for " + s.Skill);
                 if (zoom > 0f) Camera.main.orthographicSize = zoom;
-                PlaceGroup(hero, s);
+                ChoreoShot placed = s;
+                if (System.Array.IndexOf(System.Environment.GetCommandLineArgs(), "--dummy-dist") >= 0) { placed.Ahead = dummyDist; placed.Line = true; placed.Spread = 32f; } // 10/12: same target distance in every --face (Cryo Punch speed check)
+                PlaceGroup(hero, placed, ChoreoFacing(faceArg));
                 yield return null;
                 int castAt = frame + 24, endAt = castAt + Mathf.RoundToInt(s.Hold * 60f), breakAt = s.BreakAt > 0f ? castAt + Mathf.RoundToInt(s.BreakAt * 60f) : -1;
                 for (; frame < endAt; frame++)
@@ -148,11 +151,14 @@ namespace ZenoniaProto
             return false;
         }
 
-        /// <summary>Monsters ahead of the (west-facing) hero: a ring around the point `Ahead` units away, or a row along the aim line.</summary>
-        static void PlaceGroup(HeroController hero, ChoreoShot s)
+        /// <summary>Hero facing of the choreography shots: --face down (0) / up (1) / right (3), else west (2).</summary>
+        static int ChoreoFacing(string face) { return face == "down" ? 0 : face == "up" ? 1 : face == "right" ? 3 : 2; }
+
+        /// <summary>Monsters ahead of the (west-facing unless --face) hero: a ring around the point `Ahead` units away, or a row along the aim line.</summary>
+        static void PlaceGroup(HeroController hero, ChoreoShot s, int f = 2)
         {
             Transform root = GameObject.Find("ZenoniaProto").transform;
-            Vector2 fwd = new Vector2(-1f, 0f), centre = hero.Position + fwd * s.Ahead;
+            Vector2 fwd = f == 0 ? new Vector2(0f, -1f) : f == 1 ? new Vector2(0f, 1f) : f == 3 ? new Vector2(1f, 0f) : new Vector2(-1f, 0f), centre = hero.Position + fwd * s.Ahead;
             for (int i = 0; i < s.Count; i++)
             {
                 Vector2 p;

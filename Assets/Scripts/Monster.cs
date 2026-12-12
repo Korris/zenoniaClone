@@ -28,6 +28,8 @@ namespace ZenoniaProto
         public static void ResetStatics() { Zone.ResetMain(); }
 
         MonsterDef def;
+        public bool IsEngaged { get { return state == State.Chase || state == State.Windup || state == State.Cooldown || state == State.Telegraph || state == State.Execute; } }
+        public bool IsBossUnit { get { return def != null && def.IsBoss; } }
         Vector2 home, wanderDir, knock;
         int zone;                                  // spawn zone index, -1 = boss (never respawns)
         /// <summary>Only fights back (Taurus C01, set by MonsterSpawner from Zone.Passive): ignores heroes until it is hit, calms down again at home. See Monster.Ai.cs.</summary>
@@ -117,7 +119,7 @@ namespace ZenoniaProto
             shadow.transform.localScale = new Vector3(sw, sw, 1f);
             body = ProceduralSprites.Child(transform, "Body", null);
             GroundShadowBlobs.Attach(shadow, big ? ShadowKind.Boss : ShadowKind.Monster, body.transform); // body y = Earth Break lift
-            body.sharedMaterial = FeelMaterials.SpriteFlash; // white-flash capable sprite shader
+            body.sharedMaterial = EntityHarmony.Monster(def.Sheet) ?? FeelMaterials.SpriteFlash; // white-flash capable sprite shader (+ Visual Harmony profile of this monster type, neutral by default)
             body.transform.localScale = new Vector3(def.RenderScale, def.RenderScale, 1f);
             barBack = ProceduralSprites.Child(transform, "BarBack", ProceduralSprites.White(true));
             barFill = ProceduralSprites.Child(transform, "BarFill", ProceduralSprites.White(true));

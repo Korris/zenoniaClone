@@ -43,7 +43,7 @@ Shader "ZenoniaProto/DayNightGrade"
                     float4 L = _Lights[k];
                     float2 d = (i.uv - L.xy) * float2(_Aspect, 1.0);
                     float r = max(L.z, 1e-4);
-                    float f = 1.0 - smoothstep(r * 0.25, r, length(d));
+                    float f = 1.0 - smoothstep(0.0, r, length(d));   // Player Light V1.1: no flat core, softer fall-off
                     pool = max(pool, f * f * L.w);
                 }
                 g = lerp(g, c * _LightColor.rgb, saturate(pool * _LightAmount));

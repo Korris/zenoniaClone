@@ -11,7 +11,7 @@ namespace ZenoniaProto
     [Serializable] public class HeldAnchor { public float x; public float y; public float angle; public float s = 1f; public float sx = 1f; public bool behind; public bool hidden; public bool fallback; public string art; public float artY; } // artY: optional artwork offset in frame pixels, y down; lets a lower hand grip further down the same staff
     [Serializable] public class AnchorSet { public string part; public string anim; public string dir; public HeldAnchor[] frames; }
     /// <summary>
-    /// JSON written by Tools/export-held-gear.mjs. Warrior: sword + shield. Wizard / mechanic: `weapon` (staff / gun);
+    /// JSON written by Tools/export-held-gear.mjs. Warrior: `sword` = greatsword tier glows only (hand-kept since 11/12/2026, no shield / anchors). Wizard / mechanic: `weapon` (staff / gun);
     /// assassin: one dagger manifest shared by its `main` / `off` parts. (The old `companion` / `companionFloat` keys of the robot / spirit
     /// companion, removed 16/11, are ignored if a file still has them.)
     /// </summary>
@@ -40,9 +40,9 @@ namespace ZenoniaProto
                 var data = new HeldGearData();
                 if (cls.Id == HeroClass.Warrior)
                 {
-                    if (file.sword == null || file.shield == null) { Debug.LogError("[ZenoniaProto] held-gear.json has no sword / shield"); return null; }
+                    // greatsword only (11/12/2026): the sword manifest = per-tier glow of the greatsword's enhance look, no shield, no paper-doll anchors
+                    if (file.sword == null) { Debug.LogError("[ZenoniaProto] held-gear.json has no sword manifest"); return null; }
                     data.manifests["sword"] = file.sword;
-                    data.manifests["shield"] = file.shield;
                 }
                 else
                 {

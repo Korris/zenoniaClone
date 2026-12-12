@@ -1,0 +1,41 @@
+{
+ "cellW": 798,
+ "cellH": 669,
+ "views": [
+  {
+   "px": 401.5,
+   "py": 405.0,
+   "behind": true,
+   "split": true,
+   "scale": 1.2736
+  },
+  {
+   "px": 410.0,
+   "py": 413.0,
+   "behind": true,
+   "split": true,
+   "scale": 1.2694
+  },
+  {
+   "px": 406.0,
+   "py": 402.0,
+   "behind": true,
+   "split": false,
+   "scale": 1.2792
+  },
+  {
+   "px": 394.5,
+   "py": 392.0,
+   "behind": false,
+   "split": true,
+   "scale": 1.2633
+  },
+  {
+   "px": 403.0,
+   "py": 407.0,
+   "behind": false,
+   "split": true,
+   "scale": 1.2613
+  }
+ ]
+}

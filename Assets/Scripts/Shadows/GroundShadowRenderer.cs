@@ -105,6 +105,7 @@ namespace ZenoniaProto
             int blobs = GroundShadowBlobs.Rebuild(true, view);
             float texelsPerUnit = c.pixelHeight * MaskResolution / (halfH * 2f); // as at the focus; the far edge is coarser, which soft shadows hide
             EnsureTarget(Mathf.CeilToInt(view.width * texelsPerUnit), Mathf.CeilToInt(view.height * texelsPerUnit));
+            Shader.SetGlobalFloat("_ShadowSurfaceOn", SurfaceShadows.Active ? 1f : 0f);
 
             cb.Clear();
             cb.SetRenderTarget(rt);
@@ -179,9 +180,10 @@ namespace ZenoniaProto
         void EnsureTarget(int w, int h)
         {
             w = Mathf.Clamp(w, 32, 2048); h = Mathf.Clamp(h, 32, 2048);
-            if (rt != null && Mathf.Abs(rt.width - w) <= 8 && Mathf.Abs(rt.height - h) <= 8) return;
+            bool colour = SurfaceShadows.Active;   // surface tint rides in g, b, a: needs a colour target
+            if (rt != null && Mathf.Abs(rt.width - w) <= 8 && Mathf.Abs(rt.height - h) <= 8 && (rt.format == RenderTextureFormat.ARGB32) == colour) return;
             if (rt != null) { rt.Release(); Destroy(rt); }
-            RenderTextureFormat f = SystemInfo.SupportsRenderTextureFormat(RenderTextureFormat.R8) ? RenderTextureFormat.R8 : RenderTextureFormat.ARGB32;
+            RenderTextureFormat f = !colour && SystemInfo.SupportsRenderTextureFormat(RenderTextureFormat.R8) ? RenderTextureFormat.R8 : RenderTextureFormat.ARGB32;
             rt = new RenderTexture(w, h, 0, f) { name = "GroundShadowMask", filterMode = FilterMode.Bilinear, wrapMode = TextureWrapMode.Clamp, hideFlags = HideFlags.DontSave };
             rt.Create();
         }

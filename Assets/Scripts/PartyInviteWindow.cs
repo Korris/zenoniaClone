@@ -57,7 +57,7 @@ namespace ZenoniaProto
             if (!show) return;
             int cls = open.Value.HeroClass;
             line.text = open.Value.Name + " invites you to a party";
-            classLine.text = cls < HeroClassDef.All.Length ? HeroClassDef.All[cls].Name : "";
+            classLine.text = cls < HeroClassDef.All.Length ? HeroClassDef.All[cls].Title : "";
             classIcon.sprite = PartyArt.ClassIcon(cls);
             timer.text = Mathf.Max(0, Mathf.CeilToInt((float)((open.Value.ExpiresAtMs - NetClient.ClientMs) / 1000.0))) + " s";
         }

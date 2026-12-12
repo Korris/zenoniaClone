@@ -7,7 +7,7 @@ namespace ZenoniaProto
     /// <summary>
     /// Mouse-wheel zoom of the gameplay camera on the PC build (Windows standalone and the editor): wheel up zooms in, wheel down out,
     /// 8 % per notch, eased over 0.15 s, 0.6x..1x of the default half-height (zoom in only; RO3 2.5D maps 0.86x..1.15x), remembered in PlayerPrefs (zenonia.zoom.v2).
-    /// Never on WebGL / mobile, and never in a capture / bot run (--zoom) or when dev-start.json sets cameraViewHeight: those own the size.
+    /// Never on WebGL / mobile, and never in a capture / bot run (CaptureRun, --zoom, batch mode) or when dev-start.json sets cameraViewHeight: those own the size.
     /// Ignored while a window owns the pointer / keyboard (chat typing, modal windows, inventory, hero change, account menu, pointer over UI).
     /// Writes the size in Update; CameraFollow adopts it as its base in LateUpdate (punch-in scales it, the map clamp reads it).
     /// </summary>
@@ -36,12 +36,18 @@ namespace ZenoniaProto
 
         static bool InteractiveTest(string[] args)
         {
-            if (Array.IndexOf(args, "--wheel-zoom") < 0) return false;
+            return Array.IndexOf(args, "--wheel-zoom") >= 0 && !CaptureRun(args);
+        }
+
+        /// <summary>A real capture / bot run (fixed camera for comparable pictures). `--class` alone is NOT one: a test exe started with
+        /// `--class wizard` by hand keeps the wheel zoom (user 10/12/2026: "phải thêm tham số mệt vậy").</summary>
+        static bool CaptureRun(string[] args)
+        {
             foreach (string arg in args)
                 if (arg == "--shots" || arg == "--bot" || arg == "--offscreen-capture" || arg == "--net-bot"
-                    || arg == "--run-seconds" || arg.StartsWith("--record-") || arg.EndsWith("-test") || arg == "--login-shots")
-                    return false;
-            return true;
+                    || arg == "--run-seconds" || arg.StartsWith("--record-") || arg.EndsWith("-test") || arg == "--login-shots" || arg == "--character-list-sizes")
+                    return true;
+            return false;
         }
 
         /// <summary>PC build only, and only when nothing else (capture --zoom, dev-start.json cameraViewHeight) owns the camera size.</summary>
@@ -52,7 +58,7 @@ namespace ZenoniaProto
             // WebGL is outside the #if; on phones there is no wheel, the 2.5D pinch (View25DCameraInput) drives ZoomByFactor through this component.
             string[] args = Environment.GetCommandLineArgs();
             if (InteractiveTest(args)) return true;
-            if (DebugCapture.Requested(args) || Array.IndexOf(args, "--zoom") >= 0) return false;
+            if (CaptureRun(args) || Array.IndexOf(args, "--zoom") >= 0 || Application.isBatchMode) return false;
             return !DevStartConfig.HasCameraViewHeight();
 #else
             return false;
@@ -104,14 +110,17 @@ namespace ZenoniaProto
             float notches = WindowOwnsPointer() ? 0f : InputAdapter.MouseScrollDelta();
             float pinched = pinch;
             pinch = 1f;
+            float defaultHalf = DevStartConfig.CameraViewHeight() * 0.5f;
+            // Flat maps stop at the map edge: step from the capped value, else a target saved past the edge (e.g. 2 on a big map) swallows the first
+            // wheel-up notches with no visible change (user 08/12: "lần đầu không được, lần thứ 2 mới được").
+            float cap = Map3D.Active || Ro3Map ? RangeMax(MaxFactor) : MaxFactorForMap(defaultHalf);
             if (notches != 0f || pinched != 1f)
             {
-                target = Mathf.Clamp(target * Mathf.Pow(1f - NotchStep, notches) * pinched, RangeMin(minimum), RangeMax(MaxFactor)); // wheel up = smaller view = closer
+                target = Mathf.Clamp(Mathf.Min(target, cap) * Mathf.Pow(1f - NotchStep, notches) * pinched, RangeMin(minimum), cap); // wheel up = smaller view = closer
                 if (savePreference)
                     try { PlayerPrefs.SetFloat(PrefKey, target); PlayerPrefs.Save(); } catch (Exception) { /* prefs are a convenience */ }
             }
-            float defaultHalf = DevStartConfig.CameraViewHeight() * 0.5f;
-            float want = Map3D.Active || Ro3Map ? Mathf.Clamp(target, RangeMin(minimum), RangeMax(MaxFactor)) : Mathf.Min(target, MaxFactorForMap(defaultHalf));
+            float want = Mathf.Clamp(target, RangeMin(minimum), cap);
             Current = Mathf.SmoothDamp(Current, want, ref velocity, EaseSeconds, Mathf.Infinity, Time.unscaledDeltaTime); // unscaled: hit-stop / pause
             if (Mathf.Abs(Current - want) < 0.0005f) { Current = want; velocity = 0f; }
             cam.orthographicSize = defaultHalf * Current;
@@ -122,7 +131,8 @@ namespace ZenoniaProto
         /// <summary>Zooming out stops where the view would exceed the map (CameraFollow.FitToMap): on a small map even the default is narrowed.</summary>
         float MaxFactorForMap(float defaultHalf)
         {
-            float fit = CameraFollow.FitToMap(defaultHalf, cam.aspect) / defaultHalf;
+            // Measure the fit from the widest allowed view: FitToMap(defaultHalf) never exceeds defaultHalf, which locked flat maps at 1x (no zoom out).
+            float fit = CameraFollow.FitToMap(defaultHalf * MaxFactor, cam.aspect) / defaultHalf;
             return Mathf.Max(minimum, Mathf.Min(MaxFactor, fit));
         }
     }

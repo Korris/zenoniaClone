@@ -1,0 +1,74 @@
+{
+ "heroes": [
+  {
+   "match": "warrior",
+   "sat": 0.94,
+   "con": 0.96,
+   "weaponSat": 0.87,
+   "weaponCon": 0.94,
+   "wingSat": 0.94
+  },
+  {
+   "match": "wizard",
+   "sat": 0.98,
+   "con": 0.98
+  },
+  {
+   "match": "*",
+   "sat": 0.98,
+   "con": 0.98
+  }
+ ],
+ "monsters": [
+  {
+   "match": "spectralWolf",
+   "sat": 0.97,
+   "con": 1.0,
+   "hi": 0.92,
+   "cyanSat": 0.8763,
+   "cyanLo": 175,
+   "cyanHi": 245,
+   "cyanFeather": 15,
+   "cyanSatLo": 0.25,
+   "cyanSatHi": 0.45
+  },
+  {
+   "match": "frostSlime",
+   "sat": 0.96,
+   "con": 1.0,
+   "tintMul": 0.0
+  },
+  {
+   "match": "*",
+   "sat": 0.98,
+   "con": 1.0,
+   "tintMul": 0.6
+  }
+ ],
+ "haloMul": 0.78,
+ "wingGlow": 0.85,
+ "ringIdleAlpha": 0.75,
+ "night": {
+  "tint": "#A1B5DC",
+  "tintAmt": [
+   0,
+   0.05,
+   0.08
+  ],
+  "heroFloor": [
+   1.0,
+   0.94,
+   0.88
+  ],
+  "glow": [
+   1.0,
+   0.95,
+   0.9
+  ],
+  "playerLight": [
+   1.0,
+   0.9,
+   0.8
+  ]
+ }
+}

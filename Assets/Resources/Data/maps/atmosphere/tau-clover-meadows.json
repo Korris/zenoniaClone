@@ -1,0 +1,882 @@
+{
+ "version": 1,
+ "texRoot": "Sprites/fx/atmosphere/galecrest/",
+ "windX": 0.95,
+ "windY": 0.31,
+ "windSpeed": 6,
+ "windVaryDeg": 12,
+ "grade": {
+  "saturation": 0.95,
+  "contrast": 0.98,
+  "pivot": 0.45,
+  "exposureEv": -0.02,
+  "highlightCompress": 0.04,
+  "yellowSat": 0.94,
+  "greenSat": 1.0
+ },
+ "sway": {
+  "degrees": 1.8,
+  "periodMin": 4.0,
+  "periodMax": 5.0,
+  "startFrac": 0.35
+ },
+ "swayMatch": "Tree",
+ "maskGain": 2.5,
+ "maskGamma": 0.9,
+ "canopyShadowGain": 1.0,
+ "contactShadowAlphaMul": 1.4,
+ "treeShadows": {
+  "match": "Tree",
+  "minSpacing": 36,
+  "sizeMul": 1.5,
+  "minSize": 36,
+  "strength": 0.24,
+  "textures": [
+   "GF_D_Shadow_CanopyRound",
+   "GF_D_Shadow_LeafDapple",
+   "GF_D_Shadow_CanopyBroken"
+  ]
+ },
+ "ambient": [
+  {
+   "hour": 0,
+   "tint": "#496FC8",
+   "brightness": 0.68,
+   "tintStrength": 0.72,
+   "saturation": 0.95
+  },
+  {
+   "hour": 4,
+   "tint": "#6080C6",
+   "brightness": 0.72,
+   "tintStrength": 0.65,
+   "saturation": 0.95
+  },
+  {
+   "hour": 6,
+   "tint": "#FFE0B0",
+   "brightness": 0.92,
+   "tintStrength": 0.25,
+   "saturation": 0.98
+  },
+  {
+   "hour": 9,
+   "tint": "#FFF4DE",
+   "brightness": 0.98,
+   "tintStrength": 0.08,
+   "saturation": 1.0
+  },
+  {
+   "hour": 12,
+   "tint": "#FFFFFF",
+   "brightness": 1.0,
+   "tintStrength": 0.06,
+   "saturation": 1.0
+  },
+  {
+   "hour": 15,
+   "tint": "#FFF0D0",
+   "brightness": 0.99,
+   "tintStrength": 0.1,
+   "saturation": 1.0
+  },
+  {
+   "hour": 17,
+   "tint": "#FFE2B6",
+   "brightness": 0.96,
+   "tintStrength": 0.28,
+   "saturation": 1.0
+  },
+  {
+   "hour": 18.5,
+   "tint": "#F4BF91",
+   "brightness": 0.85,
+   "tintStrength": 0.35,
+   "saturation": 0.98
+  },
+  {
+   "hour": 20,
+   "tint": "#597AC4",
+   "brightness": 0.72,
+   "tintStrength": 0.65,
+   "saturation": 0.95
+  },
+  {
+   "hour": 22,
+   "tint": "#496FC8",
+   "brightness": 0.68,
+   "tintStrength": 0.72,
+   "saturation": 0.95
+  }
+ ],
+ "shadowHours": [
+  {
+   "hour": 0,
+   "strength": 0.1,
+   "length": 1.0,
+   "warm": 0
+  },
+  {
+   "hour": 5,
+   "strength": 0.1,
+   "length": 1.0,
+   "warm": 0
+  },
+  {
+   "hour": 6,
+   "strength": 1.05,
+   "length": 1.3,
+   "warm": 0.6
+  },
+  {
+   "hour": 9,
+   "strength": 1.0,
+   "length": 1.0,
+   "warm": 0
+  },
+  {
+   "hour": 12,
+   "strength": 0.9,
+   "length": 0.8,
+   "warm": 0
+  },
+  {
+   "hour": 15,
+   "strength": 1.0,
+   "length": 1.0,
+   "warm": 0.3
+  },
+  {
+   "hour": 17,
+   "strength": 1.1,
+   "length": 1.4,
+   "warm": 1.0
+  },
+  {
+   "hour": 18.5,
+   "strength": 0.65,
+   "length": 1.3,
+   "warm": 1.0
+  },
+  {
+   "hour": 20,
+   "strength": 0.2,
+   "length": 1.0,
+   "warm": 0
+  },
+  {
+   "hour": 22,
+   "strength": 0.1,
+   "length": 1.0,
+   "warm": 0
+  }
+ ],
+ "shadowTint": "#647054",
+ "shadowTintWarm": "#716048",
+ "layers": [
+  {
+   "name": "leaf-back",
+   "textures": [
+    "GF_A_Leaf_Olive",
+    "GF_A_Leaf_LimeGold",
+    "GF_A_Leaf_Ochre"
+   ],
+   "count": 4,
+   "order": "back",
+   "space": "view",
+   "sizeMin": 4.8,
+   "sizeMax": 8.4,
+   "alphaMin": 0.65,
+   "alphaMax": 0.9,
+   "speedMin": 1.0,
+   "speedMax": 1.6,
+   "rise": -0.5,
+   "wobble": 3.5,
+   "wobbleHz": 0.3,
+   "spin": 45,
+   "tumble": 0.65,
+   "dayAmount": 0.65,
+   "gustSpeed": 0.65,
+   "gustWobble": 0.4,
+   "group": "air"
+  },
+  {
+   "name": "leaf-front",
+   "textures": [
+    "GF_A_Leaf_Olive",
+    "GF_A_Leaf_LimeGold",
+    "GF_A_Leaf_Ochre"
+   ],
+   "count": 3,
+   "order": "front",
+   "space": "view",
+   "sizeMin": 4.8,
+   "sizeMax": 8.4,
+   "alphaMin": 0.65,
+   "alphaMax": 0.9,
+   "speedMin": 1.0,
+   "speedMax": 1.6,
+   "rise": -0.5,
+   "wobble": 3.5,
+   "wobbleHz": 0.3,
+   "spin": 45,
+   "tumble": 0.65,
+   "dayAmount": 0.65,
+   "gustSpeed": 0.65,
+   "gustWobble": 0.4,
+   "group": "air"
+  },
+  {
+   "name": "seed-back",
+   "textures": [
+    "GF_A_Seed_Dandelion"
+   ],
+   "count": 3,
+   "order": "back",
+   "space": "view",
+   "sizeMin": 3.0,
+   "sizeMax": 4.8,
+   "alphaMin": 0.45,
+   "alphaMax": 0.75,
+   "speedMin": 0.5,
+   "speedMax": 1.0,
+   "wobble": 3,
+   "wobbleHz": 0.25,
+   "spin": 10,
+   "dayAmount": 0.8,
+   "gustSpeed": 0.35,
+   "group": "air"
+  },
+  {
+   "name": "seed-front",
+   "textures": [
+    "GF_A_Seed_Dandelion"
+   ],
+   "count": 1,
+   "order": "front",
+   "space": "view",
+   "sizeMin": 3.0,
+   "sizeMax": 4.8,
+   "alphaMin": 0.45,
+   "alphaMax": 0.75,
+   "speedMin": 0.5,
+   "speedMax": 1.0,
+   "wobble": 3,
+   "wobbleHz": 0.25,
+   "spin": 10,
+   "dayAmount": 0.8,
+   "gustSpeed": 0.35,
+   "group": "air"
+  },
+  {
+   "name": "pollen",
+   "textures": [
+    "GF_A_Pollen_Cluster"
+   ],
+   "count": 1,
+   "order": "back",
+   "space": "view",
+   "sizeMin": 5.3999999999999995,
+   "sizeMax": 7.800000000000001,
+   "alphaMin": 0.3,
+   "alphaMax": 0.5,
+   "speedMin": 0.3,
+   "speedMax": 0.6,
+   "wobble": 2,
+   "dayAmount": 1.0,
+   "group": "air"
+  },
+  {
+   "name": "grass-sliver",
+   "textures": [
+    "GF_A_Grass_Sliver"
+   ],
+   "count": 2,
+   "order": "front",
+   "space": "view",
+   "sizeMin": 3.5999999999999996,
+   "sizeMax": 5.3999999999999995,
+   "alphaMin": 0.5,
+   "alphaMax": 0.75,
+   "speedMin": 1.6,
+   "speedMax": 2.4,
+   "spin": 60,
+   "tumble": 0.5,
+   "gustOnly": true,
+   "gustSpeed": 0.3,
+   "group": "air"
+  },
+  {
+   "name": "mote-back",
+   "textures": [
+    "GF_B_Mote_SoftRound",
+    "GF_B_Mote_Elongated",
+    "GF_B_Mote_SoftTwinkle"
+   ],
+   "count": 10,
+   "order": "back",
+   "space": "view",
+   "additive": true,
+   "color": "#FFF1BC",
+   "sizeMin": 0.8999999999999999,
+   "sizeMax": 1.7999999999999998,
+   "alphaMin": 0.158,
+   "alphaMax": 0.308,
+   "speedMin": 0.2,
+   "speedMax": 0.5,
+   "twinkle": 0.5,
+   "twinkleHz": 0.3,
+   "dayAmount": 1.0,
+   "spawnNear": true,
+   "group": "specks"
+  },
+  {
+   "name": "mote-front",
+   "textures": [
+    "GF_B_Mote_SoftRound",
+    "GF_B_Mote_Elongated",
+    "GF_B_Mote_SoftTwinkle"
+   ],
+   "count": 3,
+   "order": "front",
+   "space": "view",
+   "additive": true,
+   "color": "#FFF1BC",
+   "sizeMin": 0.8999999999999999,
+   "sizeMax": 1.7999999999999998,
+   "alphaMin": 0.158,
+   "alphaMax": 0.308,
+   "speedMin": 0.2,
+   "speedMax": 0.5,
+   "twinkle": 0.5,
+   "twinkleHz": 0.3,
+   "dayAmount": 1.0,
+   "spawnNear": true,
+   "group": "specks"
+  },
+  {
+   "name": "dust-cluster",
+   "textures": [
+    "GF_B_Mote_DustCluster",
+    "GF_B_Mote_SparkPuff"
+   ],
+   "count": 1,
+   "order": "back",
+   "space": "view",
+   "additive": true,
+   "color": "#FFF1BC",
+   "sizeMin": 4.5,
+   "sizeMax": 7.5,
+   "alphaMin": 0.1,
+   "alphaMax": 0.18,
+   "speedMin": 0.1,
+   "speedMax": 0.25,
+   "dayAmount": 1.0,
+   "group": "specks"
+  },
+  {
+   "name": "firefly",
+   "textures": [
+    "GF_B_Mote_SoftTwinkle"
+   ],
+   "count": 4,
+   "order": "back",
+   "space": "view",
+   "additive": true,
+   "color": "#D8EFA6",
+   "sizeMin": 1.5,
+   "sizeMax": 2.6999999999999997,
+   "alphaMin": 0.25,
+   "alphaMax": 0.45,
+   "speedMin": 0.03,
+   "speedMax": 0.1,
+   "wobble": 5,
+   "wobbleHz": 0.15,
+   "twinkle": 0.9,
+   "twinkleHz": 0.3,
+   "dayAmount": 0.0,
+   "nightAmount": 1.0,
+   "spawnNear": true,
+   "group": "specks"
+  },
+  {
+   "space": "anchor",
+   "order": "ground",
+   "additive": true,
+   "maskGain": 1.5,
+   "rotation": 0,
+   "breath": 0.2,
+   "breathPeriod": 12,
+   "wobble": 1.2,
+   "wobbleHz": 0.03,
+   "dayAmount": 0,
+   "hourCurve": [
+    0,
+    0,
+    6,
+    0,
+    8.5,
+    0,
+    9.5,
+    0.7,
+    11,
+    0.9,
+    12,
+    0.8,
+    14,
+    0.9,
+    16,
+    1,
+    17,
+    1,
+    17.8,
+    0,
+    22,
+    0
+   ],
+   "count": 7,
+   "sizeInPx": true,
+   "pivotHead": true,
+   "tintHours": [
+    0,
+    12,
+    17,
+    22
+   ],
+   "tints": [
+    "#FFF2CD",
+    "#FFF2CD",
+    "#FFE0AC",
+    "#FFE0AC"
+   ],
+   "name": "sunshaft-c1",
+   "textures": [
+    "GF_C_V2_Parallel"
+   ],
+   "sizeMin": 238,
+   "sizeMax": 238,
+   "alphaMin": 0.09,
+   "alphaMax": 0.09,
+   "angleWobble": 1.5,
+   "anchorTx": [
+    43.8,
+    89.0,
+    8.0,
+    24.0,
+    86.0,
+    16.0,
+    87.0
+   ],
+   "anchorTy": [
+    54.6,
+    25.7,
+    13.7,
+    39.7,
+    51.7,
+    25.7,
+    5.7
+   ],
+   "group": "shaft"
+  },
+  {
+   "space": "anchor",
+   "order": "ground",
+   "additive": true,
+   "maskGain": 1.5,
+   "rotation": 0,
+   "breath": 0.2,
+   "breathPeriod": 12,
+   "wobble": 1.2,
+   "wobbleHz": 0.03,
+   "dayAmount": 0,
+   "hourCurve": [
+    0,
+    0,
+    6,
+    0,
+    8.5,
+    0,
+    9.5,
+    0.7,
+    11,
+    0.9,
+    12,
+    0.8,
+    14,
+    0.9,
+    16,
+    1,
+    17,
+    1,
+    17.8,
+    0,
+    22,
+    0
+   ],
+   "count": 2,
+   "sizeInPx": true,
+   "pivotHead": true,
+   "tintHours": [
+    0,
+    12,
+    17,
+    22
+   ],
+   "tints": [
+    "#FFF2CD",
+    "#FFF2CD",
+    "#FFE0AC",
+    "#FFE0AC"
+   ],
+   "name": "sunshaft-c2",
+   "textures": [
+    "GF_C_V2_Narrow"
+   ],
+   "sizeMin": 186,
+   "sizeMax": 186,
+   "alphaMin": 0.08,
+   "alphaMax": 0.08,
+   "angleWobble": 1.0,
+   "anchorTx": [
+    71.0,
+    10.0
+   ],
+   "anchorTy": [
+    50.7,
+    40.7
+   ],
+   "group": "shaft"
+  },
+  {
+   "space": "anchor",
+   "order": "ground",
+   "additive": true,
+   "maskGain": 1.5,
+   "rotation": 0,
+   "breath": 0.2,
+   "breathPeriod": 12,
+   "wobble": 1.2,
+   "wobbleHz": 0.03,
+   "dayAmount": 0,
+   "hourCurve": [
+    0,
+    0,
+    6,
+    0,
+    8.5,
+    0,
+    9.5,
+    0.7,
+    11,
+    0.9,
+    12,
+    0.8,
+    14,
+    0.9,
+    16,
+    1,
+    17,
+    1,
+    17.8,
+    0,
+    22,
+    0
+   ],
+   "count": 1,
+   "sizeInPx": true,
+   "pivotHead": true,
+   "tintHours": [
+    0,
+    12,
+    17,
+    22
+   ],
+   "tints": [
+    "#FFF2CD",
+    "#FFF2CD",
+    "#FFE0AC",
+    "#FFE0AC"
+   ],
+   "name": "sunshaft-c3",
+   "textures": [
+    "GF_C_V2_Broken"
+   ],
+   "sizeMin": 203,
+   "sizeMax": 203,
+   "alphaMin": 0.09,
+   "alphaMax": 0.09,
+   "angleWobble": 1.5,
+   "anchorTx": [
+    44.0
+   ],
+   "anchorTy": [
+    8.7
+   ],
+   "group": "shaft"
+  },
+  {
+   "space": "view",
+   "order": "back",
+   "haze": true,
+   "maskGain": 1.4,
+   "sizeInPx": true,
+   "distort": 0.02,
+   "distortHz": 0.4,
+   "lifeCurve": [
+    0,
+    0,
+    0.1,
+    0.5,
+    0.2,
+    1,
+    0.4,
+    1,
+    0.6,
+    0.7,
+    0.8,
+    0.3,
+    1,
+    0
+   ],
+   "lifeScaleCurve": [
+    0,
+    0.8,
+    0.1,
+    0.9,
+    0.2,
+    0.9,
+    0.4,
+    1,
+    0.6,
+    1.1,
+    0.8,
+    1.2,
+    1,
+    1.2
+   ],
+   "scaleYWobble": 0.08,
+   "wobble": 1.2,
+   "wobbleHz": 0.1,
+   "tintHours": [
+    0,
+    12,
+    17,
+    22
+   ],
+   "tints": [
+    "#A4B8BA",
+    "#F4F1CF",
+    "#F5DDB1",
+    "#A4B8BA"
+   ],
+   "dayAmount": 0,
+   "count": 1,
+   "avoidAnchors": true,
+   "name": "wind-e12",
+   "textures": [
+    "GF_E_V2_Ribbon",
+    "GF_E_V2_Ribbon",
+    "GF_E_V2_Ribbon",
+    "GF_E_V2_Ribbon",
+    "GF_E_V2_Ribbon",
+    "GF_E_V2_Ribbon",
+    "GF_E_V2_Ribbon",
+    "GF_E_V2_Curved",
+    "GF_E_V2_Curved",
+    "GF_E_V2_Curved"
+   ],
+   "texSizes": [
+    260,
+    260,
+    260,
+    260,
+    260,
+    260,
+    260,
+    240,
+    240,
+    240
+   ],
+   "texAlphas": [
+    0.45,
+    0.45,
+    0.45,
+    0.45,
+    0.45,
+    0.45,
+    0.45,
+    0.5,
+    0.5,
+    0.5
+   ],
+   "speedMin": 1.5,
+   "speedMax": 1.7,
+   "lifeMin": 6,
+   "lifeMax": 6,
+   "pulseMin": 14,
+   "pulseMax": 22,
+   "pulseNightMul": 2,
+   "hourCurve": [
+    0,
+    0.35,
+    5,
+    0.35,
+    7,
+    1,
+    18,
+    1,
+    21,
+    0.35
+   ],
+   "texScaleY": [
+    1.2,
+    1.2,
+    1.2,
+    1.2,
+    1.2,
+    1.2,
+    1.2,
+    1.15,
+    1.15,
+    1.15
+   ],
+   "maskGamma": 0.75,
+   "group": "wind"
+  },
+  {
+   "space": "view",
+   "order": "back",
+   "haze": true,
+   "maskGain": 1.4,
+   "sizeInPx": true,
+   "distort": 0.02,
+   "distortHz": 0.4,
+   "lifeCurve": [
+    0,
+    0,
+    0.1,
+    0.5,
+    0.2,
+    1,
+    0.4,
+    1,
+    0.6,
+    0.7,
+    0.8,
+    0.3,
+    1,
+    0
+   ],
+   "lifeScaleCurve": [
+    0,
+    0.8,
+    0.1,
+    0.9,
+    0.2,
+    0.9,
+    0.4,
+    1,
+    0.6,
+    1.1,
+    0.8,
+    1.2,
+    1,
+    1.2
+   ],
+   "scaleYWobble": 0.08,
+   "wobble": 1.2,
+   "wobbleHz": 0.1,
+   "tintHours": [
+    0,
+    12,
+    17,
+    22
+   ],
+   "tints": [
+    "#A4B8BA",
+    "#F4F1CF",
+    "#F5DDB1",
+    "#A4B8BA"
+   ],
+   "dayAmount": 0,
+   "count": 1,
+   "avoidAnchors": true,
+   "name": "wind-e3",
+   "textures": [
+    "GF_E_V2_Layered"
+   ],
+   "texSizes": [
+    320
+   ],
+   "texAlphas": [
+    0.4
+   ],
+   "speedMin": 2.6,
+   "speedMax": 2.6,
+   "lifeMin": 5,
+   "lifeMax": 5,
+   "gustTrigger": true,
+   "gustDelayMin": 0.4,
+   "gustDelayMax": 0.4,
+   "gustChance": 0.55,
+   "noNight": true,
+   "texScaleY": [
+    1.25
+   ],
+   "maskGamma": 0.75,
+   "group": "wind"
+  }
+ ],
+ "portalNightGroundMul": 0.87,
+ "portalBeamMul": 0.9,
+ "entityShade": {
+  "brightness": 0.91,
+  "tintStrength": 0.06,
+  "inSec": 0.32,
+  "outSec": 0.4,
+  "tint": "#85916B"
+ },
+ "harmony": {
+  "biome": {
+   "tint": "#B4CBA0",
+   "tintAmt": 0.09
+  }
+ },
+ "shadowSurfaces": {
+  "grid": "Data/maps/atmosphere/tau-clover-meadows-surfaces",
+  "tints": [
+   "#657B51",
+   "#82705A",
+   "#777A73",
+   "#6C5948"
+  ],
+  "alphas": [
+   0.32,
+   0.28,
+   0.29,
+   0.28
+  ],
+  "hoverAlpha": 0.8,
+  "hoverSize": 1.1,
+  "transitionSec": 0.15,
+  "alphaGain": 1.5,
+  "heightK": [
+   0,
+   0.33,
+   0.66,
+   1.0
+  ],
+  "heightSize": [
+   1.0,
+   1.1,
+   1.2,
+   1.3
+  ],
+  "heightAlpha": [
+   1.0,
+   0.8,
+   0.65,
+   0.45
+  ]
+ }
+}

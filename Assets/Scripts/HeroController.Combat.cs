@@ -122,7 +122,8 @@ namespace ZenoniaProto
             if (!NetMode.RendersFx) return;
             bool painted = VfxSprites.For(h.Bolt.Style) != null || (h.Bolt.Style == BoltStyle.Plasma && MechanicLightLook.Active); // the Mechanic's shader flash plays through the same cast path (2026-11-21)
             if (painted && castFxStep != combo.Step) PlayCastFx(h); // windup shorter than one frame: still show the cast
-            HeroFx.BoltLaunched(cls, h, finisher, pal, new Vector2(x, y), CastTip, v, angle, painted, this);
+            Vector2 tip = cls.Id == HeroClass.Wizard ? HeroFx.CastTipFor(cls, step, facing, new Vector2(x, y), CastTip, view != null ? view.FigureScale : 1f) : CastTip; // Battlemage: at the punching fist
+            HeroFx.BoltLaunched(cls, h, finisher, pal, new Vector2(x, y), tip, v, angle, painted, this);
         }
 
         /// <summary>Called by monsters when a strike connects. Green Slime takes its % off first; a hit fully soaked by a shield does not wake the pet (no real HP lost).</summary>

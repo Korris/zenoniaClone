@@ -41,7 +41,7 @@ namespace ZenoniaProto
             yield return Shot("02-offline-three-saves-migrated");
             yield return Press(CentreOf("HeroRow0"), false, "wizard card");
             yield return WaitSeconds(0.6f);
-            Cs(Pf(CharacterListScreen.TestSelectedName == "Wizard") + " a tap on a card picks it: " + CharacterListScreen.TestSelectedName);
+            Cs(Pf(CharacterListScreen.TestSelectedName == "Battlemage") + " a tap on a card picks it: " + CharacterListScreen.TestSelectedName);
             yield return Press(CentreOf("ListTurnRight"), false, "turn");
             yield return Press(CentreOf("ListTurnRight"), false, "turn");
             yield return Press(CentreOf("HeroRow4"), false, "mechanic card");
@@ -98,13 +98,13 @@ namespace ZenoniaProto
             yield return WaitSeconds(1f);
             int wizards = CharacterListScreen.TestHeroes.FindAll(c => c.classId == "wizard").Count;
             Cs(Pf(CharacterListScreen.IsShown && CharacterListScreen.TestHeroes.Count == 4 && wizards == 2 && CharacterListScreen.TestSelectedName == "Merlin") + " Change hero lists both wizards over the game, on the hero being played");
-            Cs(Pf(CharacterListScreen.TestSlotOf("Merlin") == 5 && CharacterListScreen.TestSlotOf("Wizard") == 0 && CharacterListScreen.TestSlotOf("Mechanic") == 4) + " every hero sits in its slot: Merlin " + CharacterListScreen.TestSlotOf("Merlin"));
+            Cs(Pf(CharacterListScreen.TestSlotOf("Merlin") == 5 && CharacterListScreen.TestSlotOf("Battlemage") == 0 && CharacterListScreen.TestSlotOf("Mechanic") == 4) + " every hero sits in its slot: Merlin " + CharacterListScreen.TestSlotOf("Merlin"));
             yield return Shot("07-two-wizards-merlin-playing");
             yield return Press(CentreOf("EnterGame"), false, "enter on the played hero");
             yield return Press(CentreOf("DeleteHero"), false, "delete on the played hero");
             yield return WaitSeconds(0.4f);
             Cs(Pf(GameSession.Hero == h && CharacterListScreen.IsShown && !CharacterListScreen.TestDeleteConfirmOpen) + " the played hero can neither be entered again nor deleted");
-            CharacterListScreen.TestSelect("Wizard");
+            CharacterListScreen.TestSelect("Battlemage");
             yield return WaitSeconds(0.5f);
             yield return Shot("07b-two-wizards-old-one-picked");
             yield return Press(CentreOf("EnterGame"), false, "enter the older wizard");

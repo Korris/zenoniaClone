@@ -23,7 +23,7 @@ namespace ZenoniaProto
 
         public static bool IsOpen { get { return instance != null && instance.open; } }
 
-        sealed class Row { public RectTransform Root; public int Tier, SlotIndex, Entry, HatId; public Image Icon, Button; public Text Name, Stats, ReqLv, Price; } // HatId > 0: a shop hat row (GearShopWindow.Hats.cs)
+        sealed class Row { public RectTransform Root; public int Tier, SlotIndex, Entry, HatId, WingsId; public Image Icon, Button; public Text Name, Stats, ReqLv, Price; } // HatId > 0: a shop hat row (GearShopWindow.Hats.cs)
 
         readonly Row[] rows = new Row[MaxRows];
         RectTransform root;
@@ -76,6 +76,7 @@ namespace ZenoniaProto
                 tabLabels[t] = tabs[t].GetComponentInChildren<Text>();
             }
             BuildHatTab(30f + MaxTiersShown * (TabW + 8f));
+            BuildWingsTab(30f + (MaxTiersShown + 1) * (TabW + 8f));
             for (int i = 0; i < MaxRows; i++) rows[i] = BuildRow(i);
             root.gameObject.SetActive(false);
         }
@@ -111,6 +112,7 @@ namespace ZenoniaProto
                 if (on) tabLabels[t].text = "Tier " + (minTier + t);
             }
             ((RectTransform)hatTab.transform).anchoredPosition = new Vector2(30f + (maxTier - minTier + 1) * (TabW + 8f), -102f); // right after the last tier tab
+            PlaceWingsTab(30f + (maxTier - minTier + 2) * (TabW + 8f));
             PlayerState p = RpgSession.Player;
             int level = p != null ? p.Level : 1;
             int best = minTier;                                                            // open on the best tier the hero can already wield
@@ -121,6 +123,7 @@ namespace ZenoniaProto
         void ShowTier(int tier)
         {
             StyleTab(hatTab, hatTabLabel, false);
+            StyleWingsTab(false);
             for (int t = 0; t < MaxTiersShown; t++) StyleTab(tabs[t], tabLabels[t], minTier + t == tier);
             PlayerState p = RpgSession.Player;
             string classId = p != null ? p.ClassId : RpgClasses.Default;
@@ -129,7 +132,7 @@ namespace ZenoniaProto
                 {
                     if (!GearCatalog.SoldTo(slotIndex, classId)) continue; // two-handed Warrior: no shield row
                     Row row = rows[n++];
-                    row.Tier = tier; row.SlotIndex = slotIndex; row.Entry = GearShops.Encode(tier, slotIndex); row.HatId = 0;
+                    row.Tier = tier; row.SlotIndex = slotIndex; row.Entry = GearShops.Encode(tier, slotIndex); row.HatId = 0; row.WingsId = 0;
                     Item preview = GearCatalog.Preview(tier, slotIndex, classId);
                     row.Icon.sprite = LootSprites.Icon(preview);
                     row.Icon.enabled = row.Icon.sprite != null;
@@ -152,7 +155,7 @@ namespace ZenoniaProto
             if (p == null) return;
             byte entry = (byte)row.Entry;
             if (NetMode.IsClient) { NetClient.SendInvAction(InvOp.GearBuy, seller, entry); return; } // the answer's RpgState and text come back
-            ActionResult r = row.HatId > 0 ? p.BuyHeadgear(row.HatId) : p.BuyGear(row.Tier, row.SlotIndex);
+            ActionResult r = row.WingsId > 0 ? p.BuyWings(row.WingsId) : row.HatId > 0 ? p.BuyHeadgear(row.HatId) : p.BuyGear(row.Tier, row.SlotIndex);
             RpgHud.Toast(r.Text, r.Ok ? new Color(0.7f, 1f, 0.7f) : new Color(1f, 0.7f, 0.5f));
             Refresh();
         }
@@ -167,7 +170,7 @@ namespace ZenoniaProto
             foreach (Row row in rows)
             {
                 if (!row.Root.gameObject.activeSelf) continue;
-                int price = row.HatId > 0 ? HeadgearCatalog.Get(row.HatId).Price : GearCatalog.Price(row.Tier, row.SlotIndex);
+                int price = row.WingsId > 0 ? WingsCatalog.Get(row.WingsId).Price : row.HatId > 0 ? HeadgearCatalog.Get(row.HatId).Price : GearCatalog.Price(row.Tier, row.SlotIndex);
                 row.Button.color = p.Gold >= price ? CanBuy : CannotBuy; // still tappable: the refusal says why
             }
         }

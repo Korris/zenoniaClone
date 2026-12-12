@@ -17,12 +17,14 @@ namespace ZenoniaProto
             public ShadowKind Kind;
             public Transform Lifted;   // part raised off the ground (hero lean, monster body); its local y = height
             public float BaseAlpha;    // the old sprite's full-strength alpha: its current alpha / this = fade
+            public Color Tint; public float Mul = 1f; public bool Init;   // surface-aware shadow: blended tint and strength (SurfaceShadows)
         }
 
         static readonly List<Entry> Entries = new List<Entry>();
         static readonly List<Vector3> Verts = new List<Vector3>();
         static readonly List<Vector2> Uvs = new List<Vector2>();
         static readonly List<Color> Cols = new List<Color>();
+        static readonly List<Vector3> Tints = new List<Vector3>();   // uv1: surface tint rgb per vertex (0 = none: the composite uses the map's FakeSun tint)
         static readonly List<int> Tris = new List<int>();
         static Mesh mesh;
 
@@ -46,7 +48,7 @@ namespace ZenoniaProto
         /// <summary>Rebuilds the mesh from every live entity inside `view` (world rect). Old sprites are hidden while `on`, shown again when off.</summary>
         public static int Rebuild(bool on, Rect view)
         {
-            Verts.Clear(); Uvs.Clear(); Cols.Clear(); Tris.Clear();
+            Verts.Clear(); Uvs.Clear(); Cols.Clear(); Tris.Clear(); Tints.Clear();
             // Character-screen previews film a HeroRenderer far outside the map with their own camera: those keep their old sprite shadow.
             Rect world = on && MapRegistry.Current != null ? new Rect(-64f, -64f, GameConfig.MapW + 128f, GameConfig.MapH + 128f) : new Rect();
             for (int i = Entries.Count - 1; i >= 0; i--)
@@ -64,6 +66,7 @@ namespace ZenoniaProto
             m.SetVertices(Verts);
             m.SetUVs(0, Uvs);
             m.SetColors(Cols);
+            m.SetUVs(1, Tints);
             m.SetTriangles(Tris, 0, false);
             m.bounds = new Bounds(new Vector3(view.center.x, view.center.y, 0f), new Vector3(view.width + 64f, view.height + 64f, 10f));
             return Verts.Count / 4;
@@ -80,19 +83,32 @@ namespace ZenoniaProto
             if (fade <= 0.01f) return;
             float height = Mathf.Max(0f, (e.Lifted != null ? e.Lifted.localPosition.y : 0f) - t.localPosition.y); // pets hover by pushing their shadow down
             float k = Mathf.Clamp01(height / FakeSun.LiftFull);
-            width *= rule.WidthMul * (1f + FakeSun.LiftGrow * k);
-            float alpha = rule.Alpha * fade * (1f - FakeSun.LiftFade * k);
+            if (e.Kind == ShadowKind.Hero && MapAtmosphereDebug.ForceHeight >= 0f) k = MapAtmosphereDebug.ForceHeight;
+            Vector3 tint = Vector3.zero; float alphaMul = MapAtmosphere.ContactAlphaNow, hAlpha = 1f - FakeSun.LiftFade * k, liftGrow = 1f + FakeSun.LiftGrow * k;
+            if (SurfaceShadows.Active)   // surface under the footprint (the ground point, not the raised sprite); tint + strength blend over the transition time
+            {
+                int si = SurfaceShadows.At(new Vector2(p.x, p.y));
+                if (si != SurfaceShadows.None)
+                {
+                    Color tc = SurfaceShadows.Tint(si); float tm = SurfaceShadows.AlphaMul(si);
+                    if (!e.Init) { e.Tint = tc; e.Mul = tm; e.Init = true; }
+                    else { float f = Mathf.Clamp01(Time.unscaledDeltaTime / SurfaceShadows.TransitionSec); e.Tint = Color.Lerp(e.Tint, tc, f); e.Mul = Mathf.Lerp(e.Mul, tm, f); }
+                    tint = new Vector3(e.Tint.r, e.Tint.g, e.Tint.b); alphaMul = e.Mul; SurfaceShadows.Height(k, out liftGrow, out hAlpha);
+                }
+            }
+            width *= rule.WidthMul * liftGrow;
+            float alpha = rule.Alpha * alphaMul * fade * hAlpha; // ContactAlphaMul: per-map atmosphere (1 elsewhere)
             Vector2 c = new Vector2(p.x, p.y) + FakeSun.Along(width * rule.OffsetShare);
-            AddQuad(c, width * 0.5f, width * 0.5f * FakeSun.BlobDepth, alpha);
+            AddQuad(c, width * 0.5f, width * 0.5f * FakeSun.BlobDepth, alpha, tint);
             if (e.Kind == ShadowKind.Boss) // a small darker contact patch under the belly (spec 2.4)
             {
                 float cw = width * FakeSun.BossContactShare;
-                AddQuad(new Vector2(p.x, p.y) + FakeSun.Along(cw * 0.1f), cw * 0.5f, cw * 0.5f * FakeSun.BlobDepth, FakeSun.BossContactAlpha * fade * (1f - FakeSun.LiftFade * k));
+                AddQuad(new Vector2(p.x, p.y) + FakeSun.Along(cw * 0.1f), cw * 0.5f, cw * 0.5f * FakeSun.BlobDepth, FakeSun.BossContactAlpha * fade * hAlpha, tint);
             }
         }
 
         /// <summary>One ellipse quad: uv -1..1 (the mask shader turns it into a feathered disc), colour a = alpha, r = feather.</summary>
-        static void AddQuad(Vector2 c, float rx, float ry, float alpha)
+        static void AddQuad(Vector2 c, float rx, float ry, float alpha, Vector3 tint)
         {
             int b = Verts.Count;
             Verts.Add(new Vector3(c.x - rx, c.y - ry, 0f)); Verts.Add(new Vector3(c.x - rx, c.y + ry, 0f));
@@ -100,6 +116,7 @@ namespace ZenoniaProto
             Uvs.Add(new Vector2(-1f, -1f)); Uvs.Add(new Vector2(-1f, 1f)); Uvs.Add(new Vector2(1f, 1f)); Uvs.Add(new Vector2(1f, -1f));
             var col = new Color(FakeSun.Feather, 0f, 0f, alpha);
             Cols.Add(col); Cols.Add(col); Cols.Add(col); Cols.Add(col);
+            Tints.Add(tint); Tints.Add(tint); Tints.Add(tint); Tints.Add(tint);
             Tris.Add(b); Tris.Add(b + 1); Tris.Add(b + 2); Tris.Add(b); Tris.Add(b + 2); Tris.Add(b + 3);
         }
     }

@@ -39,7 +39,8 @@ namespace ZenoniaProto
         {
             List<HeroController> to = Collect(ctx, e);
             float value = ctx.Def.BuffAt(e, ctx.Rank);
-            if (e.Buff.Kind == BuffKind.Shield) value = value / 100f * ctx.Body.SupportAtk; // shield = % of the CASTER's attack, stored as HP
+            if (e.Buff.Kind == BuffKind.Shield) // shield = % of the CASTER's attack (or max HP: Astral Guard), stored as HP
+                value = e.OfMaxHp && ctx.Body.Hero != null ? Mathf.Floor(value / 100f * ctx.Body.Hero.MaxHp) : value / 100f * ctx.Body.SupportAtk;
             for (int i = 0; i < to.Count; i++)
             {
                 if (ctx.Authority)

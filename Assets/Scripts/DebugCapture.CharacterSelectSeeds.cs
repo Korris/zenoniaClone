@@ -47,7 +47,7 @@ namespace ZenoniaProto
             Cs(Pf(gone && kept) + " old class saves are moved, the old files kept as " + SaveStore.MigratedSuffix);
             SaveData m = SaveStore.Load(4), w = SaveStore.Load(0);
             Cs(Pf(m != null && m.classId == "mechanic" && m.level == 23 && w != null && w.classId == "wizard" && w.level == 41) + " the mechanic keeps its remembered slot 4, the wizard takes the first free slot 0, levels kept");
-            Cs(Pf(CharacterListScreen.TestSlotOf("Mechanic") == 4 && CharacterListScreen.TestSlotOf("Wizard") == 0 && CharacterListScreen.TestSlotOf("Shade") == 2) + " the slot screen shows them in those slots, unnamed old heroes under their class name");
+            Cs(Pf(CharacterListScreen.TestSlotOf("Mechanic") == 4 && CharacterListScreen.TestSlotOf("Battlemage") == 0 && CharacterListScreen.TestSlotOf("Shade") == 2) + " the slot screen shows them in those slots, unnamed old heroes under their class name");
         }
 
         /// <summary>Holds the pointer down at a screen point for `seconds` (the hold-to-delete button). release = let go afterwards; false keeps it down for the next call.</summary>

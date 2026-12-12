@@ -1,0 +1,1644 @@
+{
+ "version": 1,
+ "texRoot": "Sprites/fx/atmosphere/gilded-dunes/",
+ "windX": 0.978,
+ "windY": 0.208,
+ "windSpeed": 7.7,
+ "windVaryDeg": 10,
+ "gustMin": 7,
+ "gustMax": 13,
+ "gustDurMin": 4,
+ "gustDurMax": 6,
+ "grade": {
+  "saturation": 0.94,
+  "contrast": 0.98,
+  "pivot": 0.45,
+  "exposureEv": -0.04,
+  "highlightCompress": 0.06,
+  "yellowSat": 0.91,
+  "greenSat": 1.0,
+  "orangeSat": 0.94,
+  "redSat": 0.98
+ },
+ "sway": {
+  "degrees": 0,
+  "periodMin": 4,
+  "periodMax": 5,
+  "startFrac": 0.35
+ },
+ "swayMatch": "",
+ "maskGain": 1.6,
+ "maskGamma": 0.95,
+ "canopyShadowGain": 1.0,
+ "contactShadowAlphaMul": 1.4,
+ "portalNightGroundMul": 0.87,
+ "portalBeamMul": 0.9,
+ "ambient": [
+  {
+   "hour": 0,
+   "tint": "#4965B0",
+   "brightness": 0.66,
+   "tintStrength": 0.74,
+   "saturation": 0.95
+  },
+  {
+   "hour": 4,
+   "tint": "#6079BD",
+   "brightness": 0.7,
+   "tintStrength": 0.65,
+   "saturation": 0.95
+  },
+  {
+   "hour": 6,
+   "tint": "#FFD4AC",
+   "brightness": 0.92,
+   "tintStrength": 0.3,
+   "saturation": 0.98
+  },
+  {
+   "hour": 9,
+   "tint": "#FFF0D5",
+   "brightness": 0.98,
+   "tintStrength": 0.15,
+   "saturation": 1.0
+  },
+  {
+   "hour": 12,
+   "tint": "#FFF9EA",
+   "brightness": 1.0,
+   "tintStrength": 0.1,
+   "saturation": 1.0
+  },
+  {
+   "hour": 15,
+   "tint": "#FFF0D3",
+   "brightness": 0.99,
+   "tintStrength": 0.18,
+   "saturation": 1.0
+  },
+  {
+   "hour": 17,
+   "tint": "#FFD7A5",
+   "brightness": 0.96,
+   "tintStrength": 0.32,
+   "saturation": 1.0
+  },
+  {
+   "hour": 18.5,
+   "tint": "#F1B38B",
+   "brightness": 0.84,
+   "tintStrength": 0.4,
+   "saturation": 0.98
+  },
+  {
+   "hour": 20,
+   "tint": "#5976BE",
+   "brightness": 0.71,
+   "tintStrength": 0.67,
+   "saturation": 0.95
+  },
+  {
+   "hour": 22,
+   "tint": "#4965B0",
+   "brightness": 0.66,
+   "tintStrength": 0.74,
+   "saturation": 0.95
+  }
+ ],
+ "shadowHours": [
+  {
+   "hour": 0,
+   "strength": 0.1,
+   "length": 1.0,
+   "warm": 0
+  },
+  {
+   "hour": 5,
+   "strength": 0.1,
+   "length": 1.0,
+   "warm": 0
+  },
+  {
+   "hour": 6,
+   "strength": 1.05,
+   "length": 1.45,
+   "warm": 0.6
+  },
+  {
+   "hour": 9,
+   "strength": 1.0,
+   "length": 1.15,
+   "warm": 0
+  },
+  {
+   "hour": 12,
+   "strength": 0.9,
+   "length": 0.8,
+   "warm": 0
+  },
+  {
+   "hour": 15,
+   "strength": 1.0,
+   "length": 1.1,
+   "warm": 0.3
+  },
+  {
+   "hour": 17,
+   "strength": 1.1,
+   "length": 1.35,
+   "warm": 1.0
+  },
+  {
+   "hour": 18.5,
+   "strength": 0.65,
+   "length": 1.45,
+   "warm": 1.0
+  },
+  {
+   "hour": 20,
+   "strength": 0.2,
+   "length": 1.0,
+   "warm": 0
+  },
+  {
+   "hour": 22,
+   "strength": 0.1,
+   "length": 1.0,
+   "warm": 0
+  }
+ ],
+ "shadowTint": "#80654F",
+ "shadowTintWarm": "#795B4D",
+ "canopyShadows": [
+  {
+   "tex": "GD_E_Shadow_PalmCluster",
+   "x": 401.4,
+   "y": 635.2,
+   "size": 95,
+   "rot": 0,
+   "strength": 0.26
+  },
+  {
+   "tex": "GD_E_Shadow_PalmFronds",
+   "x": 388.4,
+   "y": 549.5,
+   "size": 70,
+   "rot": 0,
+   "strength": 0.24
+  },
+  {
+   "tex": "GD_E_Shadow_PalmRound",
+   "x": 279.4,
+   "y": 614.9,
+   "size": 62,
+   "rot": 0,
+   "strength": 0.28
+  },
+  {
+   "tex": "GD_E_Shadow_PalmEdge",
+   "x": 297.4,
+   "y": 453.8,
+   "size": 45,
+   "rot": 0,
+   "strength": 0.22
+  },
+  {
+   "tex": "GD_E_Shadow_PalmCluster",
+   "x": 361.4,
+   "y": 367.2,
+   "size": 95,
+   "rot": 0,
+   "strength": 0.26
+  },
+  {
+   "tex": "GD_E_Shadow_PalmRound",
+   "x": 494.4,
+   "y": 336.9,
+   "size": 62,
+   "rot": 0,
+   "strength": 0.28
+  },
+  {
+   "tex": "GD_E_Shadow_PalmFronds",
+   "x": 148.4,
+   "y": 296.5,
+   "size": 70,
+   "rot": 0,
+   "strength": 0.24
+  },
+  {
+   "tex": "GD_E_Shadow_PalmRound",
+   "x": 184.4,
+   "y": 223.9,
+   "size": 62,
+   "rot": 0,
+   "strength": 0.28
+  },
+  {
+   "tex": "GD_E_Shadow_PalmRound",
+   "x": 749.4,
+   "y": 331.9,
+   "size": 62,
+   "rot": 0,
+   "strength": 0.28
+  },
+  {
+   "tex": "GD_E_Shadow_PalmFronds",
+   "x": 830.4,
+   "y": 300.5,
+   "size": 70,
+   "rot": 0,
+   "strength": 0.24
+  },
+  {
+   "tex": "GD_E_Shadow_PalmRound",
+   "x": 879.4,
+   "y": 160.9,
+   "size": 62,
+   "rot": 0,
+   "strength": 0.28
+  },
+  {
+   "tex": "GD_E_Shadow_PalmFronds",
+   "x": 1008.4,
+   "y": 164.5,
+   "size": 70,
+   "rot": 0,
+   "strength": 0.24
+  },
+  {
+   "tex": "GD_E_Shadow_PalmEdge",
+   "x": 1048.4,
+   "y": 180.8,
+   "size": 45,
+   "rot": 0,
+   "strength": 0.22
+  },
+  {
+   "tex": "GD_E_Shadow_PalmRound",
+   "x": 912.4,
+   "y": 742.9,
+   "size": 62,
+   "rot": 0,
+   "strength": 0.28
+  },
+  {
+   "tex": "GD_E_Shadow_PalmEdge",
+   "x": 761.4,
+   "y": 720.8,
+   "size": 45,
+   "rot": 0,
+   "strength": 0.22
+  },
+  {
+   "tex": "GD_E_Shadow_PalmFronds",
+   "x": 43.4,
+   "y": 407.5,
+   "size": 70,
+   "rot": 0,
+   "strength": 0.24
+  }
+ ],
+ "entityShade": {
+  "brightness": 0.9,
+  "tintStrength": 0.06,
+  "inSec": 0.32,
+  "outSec": 0.4,
+  "tint": "#9C856D",
+  "heroNightBoost": 0.0
+ },
+ "nearPoints": [
+  390,
+  128,
+  380,
+  215,
+  272,
+  150,
+  292,
+  312,
+  350,
+  396,
+  487,
+  428,
+  140,
+  468,
+  177,
+  541,
+  742,
+  433,
+  822,
+  464,
+  872,
+  604,
+  1000,
+  600,
+  1043,
+  585,
+  905,
+  22,
+  756,
+  45,
+  35,
+  357
+ ],
+ "layers": [
+  {
+   "name": "leaf-back",
+   "textures": [
+    "GD_A_DryLeaf_Curled",
+    "GD_A_DryLeaf_Torn"
+   ],
+   "count": 3,
+   "order": "back",
+   "space": "view",
+   "group": "air",
+   "spawnNear": true,
+   "sizeInPx": true,
+   "texSizes": [
+    16,
+    13
+   ],
+   "texAlphas": [
+    0.75,
+    0.7
+   ],
+   "speedMin": 0.8,
+   "speedMax": 1.3,
+   "wobble": 2.5,
+   "wobbleHz": 0.3,
+   "spin": 60,
+   "tumble": 0.65,
+   "dayAmount": 0.6,
+   "gustSpeed": 0.6,
+   "gustWobble": 0.4,
+   "hourCurve": [
+    0,
+    0.4,
+    5,
+    0.4,
+    6,
+    1,
+    16,
+    1,
+    17,
+    1.1,
+    19,
+    0.4
+   ]
+  },
+  {
+   "name": "leaf-front",
+   "textures": [
+    "GD_A_DryLeaf_Curled",
+    "GD_A_DryLeaf_Torn"
+   ],
+   "count": 1,
+   "order": "front",
+   "space": "view",
+   "group": "air",
+   "spawnNear": true,
+   "sizeInPx": true,
+   "texSizes": [
+    16,
+    13
+   ],
+   "texAlphas": [
+    0.75,
+    0.7
+   ],
+   "speedMin": 0.8,
+   "speedMax": 1.3,
+   "wobble": 2.5,
+   "wobbleHz": 0.3,
+   "spin": 60,
+   "tumble": 0.65,
+   "dayAmount": 0.6,
+   "gustSpeed": 0.6,
+   "gustWobble": 0.4,
+   "hourCurve": [
+    0,
+    0.4,
+    5,
+    0.4,
+    6,
+    1,
+    16,
+    1,
+    17,
+    1.1,
+    19,
+    0.4
+   ]
+  },
+  {
+   "name": "grass-sliver",
+   "textures": [
+    "GD_A_Grass_Slivers"
+   ],
+   "count": 2,
+   "order": "front",
+   "space": "view",
+   "group": "air",
+   "sizeInPx": true,
+   "texSizes": [
+    13
+   ],
+   "texAlphas": [
+    0.65
+   ],
+   "speedMin": 1.5,
+   "speedMax": 2.3,
+   "spin": 60,
+   "tumble": 0.5,
+   "gustOnly": true,
+   "gustSpeed": 0.3
+  },
+  {
+   "name": "dust-motes-back",
+   "textures": [
+    "GD_B_Dust_SoftMotes"
+   ],
+   "count": 3,
+   "order": "back",
+   "space": "view",
+   "sizeInPx": true,
+   "texSizes": [
+    80
+   ],
+   "texAlphas": [
+    0.32
+   ],
+   "maskGain": 1.4,
+   "speedMin": 0.35,
+   "speedMax": 0.7,
+   "gustSpeed": 0.3,
+   "wobble": 2,
+   "wobbleHz": 0.2,
+   "group": "dust",
+   "haze": true,
+   "maskGamma": 0.85,
+   "tintHours": [
+    0,
+    12,
+    17,
+    22
+   ],
+   "tints": [
+    "#A4A9B7",
+    "#F6DFB1",
+    "#EBC08A",
+    "#A4A9B7"
+   ],
+   "hourCurve": [
+    0,
+    0.45,
+    5,
+    0.45,
+    7,
+    1,
+    17,
+    1.05,
+    19,
+    0.45
+   ],
+   "dayAmount": 0
+  },
+  {
+   "name": "dust-motes-front",
+   "textures": [
+    "GD_B_Dust_SoftMotes"
+   ],
+   "count": 1,
+   "order": "front",
+   "space": "view",
+   "sizeInPx": true,
+   "texSizes": [
+    80
+   ],
+   "texAlphas": [
+    0.28
+   ],
+   "maskGain": 1.4,
+   "speedMin": 0.35,
+   "speedMax": 0.7,
+   "gustSpeed": 0.3,
+   "group": "dust",
+   "haze": true,
+   "maskGamma": 0.85,
+   "tintHours": [
+    0,
+    12,
+    17,
+    22
+   ],
+   "tints": [
+    "#A4A9B7",
+    "#F6DFB1",
+    "#EBC08A",
+    "#A4A9B7"
+   ],
+   "hourCurve": [
+    0,
+    0.45,
+    5,
+    0.45,
+    7,
+    1,
+    17,
+    1.05,
+    19,
+    0.45
+   ],
+   "dayAmount": 0
+  },
+  {
+   "name": "dust-streak",
+   "textures": [
+    "GD_B_Dust_DriftStreak"
+   ],
+   "count": 1,
+   "order": "back",
+   "space": "view",
+   "sizeInPx": true,
+   "texSizes": [
+    130
+   ],
+   "texAlphas": [
+    0.32
+   ],
+   "maskGain": 1.5,
+   "speedMin": 1.0,
+   "speedMax": 1.7,
+   "gustSpeed": 0.6,
+   "group": "dust",
+   "haze": true,
+   "maskGamma": 0.85,
+   "tintHours": [
+    0,
+    12,
+    17,
+    22
+   ],
+   "tints": [
+    "#A4A9B7",
+    "#F6DFB1",
+    "#EBC08A",
+    "#A4A9B7"
+   ],
+   "hourCurve": [
+    0,
+    0.45,
+    5,
+    0.45,
+    7,
+    1,
+    17,
+    1.05,
+    19,
+    0.45
+   ],
+   "dayAmount": 0
+  },
+  {
+   "name": "dust-grit-back",
+   "textures": [
+    "GD_B_Dust_FineGrit"
+   ],
+   "count": 4,
+   "order": "back",
+   "space": "view",
+   "sizeInPx": true,
+   "texSizes": [
+    100
+   ],
+   "texAlphas": [
+    0.5
+   ],
+   "maskGain": 1.5,
+   "speedMin": 0.8,
+   "speedMax": 1.4,
+   "gustSpeed": 0.7,
+   "group": "dust",
+   "haze": true,
+   "maskGamma": 0.85,
+   "tintHours": [
+    0,
+    12,
+    17,
+    22
+   ],
+   "tints": [
+    "#A4A9B7",
+    "#F6DFB1",
+    "#EBC08A",
+    "#A4A9B7"
+   ],
+   "hourCurve": [
+    0,
+    0.45,
+    5,
+    0.45,
+    7,
+    1,
+    17,
+    1.05,
+    19,
+    0.45
+   ],
+   "dayAmount": 0
+  },
+  {
+   "name": "dust-grit-front",
+   "textures": [
+    "GD_B_Dust_FineGrit"
+   ],
+   "count": 1,
+   "order": "front",
+   "space": "view",
+   "sizeInPx": true,
+   "texSizes": [
+    100
+   ],
+   "texAlphas": [
+    0.45
+   ],
+   "maskGain": 1.5,
+   "speedMin": 0.8,
+   "speedMax": 1.4,
+   "gustSpeed": 0.7,
+   "group": "dust",
+   "haze": true,
+   "maskGamma": 0.85,
+   "tintHours": [
+    0,
+    12,
+    17,
+    22
+   ],
+   "tints": [
+    "#A4A9B7",
+    "#F6DFB1",
+    "#EBC08A",
+    "#A4A9B7"
+   ],
+   "hourCurve": [
+    0,
+    0.45,
+    5,
+    0.45,
+    7,
+    1,
+    17,
+    1.05,
+    19,
+    0.45
+   ],
+   "dayAmount": 0
+  },
+  {
+   "name": "dust-haze",
+   "textures": [
+    "GD_B_Dust_SoftHaze"
+   ],
+   "count": 1,
+   "order": "back",
+   "space": "view",
+   "sizeInPx": true,
+   "texSizes": [
+    210
+   ],
+   "texAlphas": [
+    0.13
+   ],
+   "maskGain": 1.3,
+   "speedMin": 0.35,
+   "speedMax": 0.6,
+   "group": "dust",
+   "haze": true,
+   "maskGamma": 0.85,
+   "tintHours": [
+    0,
+    12,
+    17,
+    22
+   ],
+   "tints": [
+    "#9C9AA6",
+    "#D6B78D",
+    "#C9A27A",
+    "#9C9AA6"
+   ],
+   "hourCurve": [
+    0,
+    0.45,
+    5,
+    0.45,
+    7,
+    1,
+    17,
+    1.05,
+    19,
+    0.45
+   ],
+   "dayAmount": 0
+  },
+  {
+   "space": "anchor",
+   "order": "ground",
+   "additive": true,
+   "maskGain": 1.5,
+   "breath": 0.16,
+   "breathPeriod": 12,
+   "wobble": 1.2,
+   "wobbleHz": 0.03,
+   "dayAmount": 0,
+   "hourCurve": [
+    0,
+    0,
+    8.5,
+    0,
+    9.5,
+    0.7,
+    12,
+    0.9,
+    16,
+    1,
+    17.5,
+    1,
+    18,
+    0,
+    24,
+    0
+   ],
+   "count": 1,
+   "sizeInPx": true,
+   "pivotHead": true,
+   "group": "shaft",
+   "tintHours": [
+    0,
+    12,
+    17,
+    22
+   ],
+   "tints": [
+    "#FFF0CF",
+    "#FFF0CF",
+    "#FFD7A0",
+    "#FFD7A0"
+   ],
+   "name": "sunshaft-c1",
+   "textures": [
+    "Sprites/fx/atmosphere/galecrest/GF_C_V2_Parallel"
+   ],
+   "texSizes": [
+    250
+   ],
+   "texAlphas": [
+    0.07
+   ],
+   "angleWobble": 1.5,
+   "anchorTx": [
+    22.6
+   ],
+   "anchorTy": [
+    6.0
+   ]
+  },
+  {
+   "space": "view",
+   "order": "back",
+   "haze": true,
+   "sizeInPx": true,
+   "distort": 0.025,
+   "distortHz": 0.5,
+   "lifeCurve": [
+    0,
+    0,
+    0.1,
+    0.5,
+    0.2,
+    1,
+    0.4,
+    1,
+    0.6,
+    0.8,
+    0.8,
+    0.4,
+    1,
+    0
+   ],
+   "lifeScaleCurve": [
+    0,
+    0.8,
+    0.1,
+    0.9,
+    0.2,
+    1,
+    0.4,
+    1,
+    0.6,
+    1.1,
+    0.8,
+    1.2,
+    1,
+    1.3
+   ],
+   "scaleYWobble": 0.1,
+   "wobble": 1.2,
+   "wobbleHz": 0.1,
+   "tintHours": [
+    0,
+    7,
+    12,
+    17,
+    22
+   ],
+   "tints": [
+    "#9B9DAA",
+    "#F2D5A5",
+    "#EED4AD",
+    "#E5B77D",
+    "#9B9DAA"
+   ],
+   "dayAmount": 0,
+   "count": 1,
+   "zones": [
+    14,
+    36,
+    38,
+    6,
+    2,
+    35,
+    10,
+    8,
+    50,
+    39,
+    18,
+    5,
+    8,
+    21,
+    8,
+    5,
+    18,
+    34,
+    20,
+    5
+   ],
+   "pulseNightMul": 2.5,
+   "hourCurve": [
+    0,
+    0.35,
+    5,
+    0.35,
+    7,
+    0.9,
+    12,
+    1,
+    17,
+    1.1,
+    19,
+    0.35
+   ],
+   "gustSpeed": 0.25,
+   "name": "sand-c1",
+   "textures": [
+    "GD_C_SandDrift_LowRibbon"
+   ],
+   "texSizes": [
+    310
+   ],
+   "texAlphas": [
+    0.85
+   ],
+   "texScaleY": [
+    1.45
+   ],
+   "maskGain": 1.65,
+   "maskGamma": 0.65,
+   "speedMin": 2.0,
+   "speedMax": 2.0,
+   "lifeMin": 7,
+   "lifeMax": 7,
+   "pulseMin": 13,
+   "pulseMax": 23,
+   "group": "drift"
+  },
+  {
+   "space": "view",
+   "order": "back",
+   "haze": true,
+   "sizeInPx": true,
+   "distort": 0.025,
+   "distortHz": 0.5,
+   "lifeCurve": [
+    0,
+    0,
+    0.1,
+    0.5,
+    0.2,
+    1,
+    0.4,
+    1,
+    0.6,
+    0.8,
+    0.8,
+    0.4,
+    1,
+    0
+   ],
+   "lifeScaleCurve": [
+    0,
+    0.8,
+    0.1,
+    0.9,
+    0.2,
+    1,
+    0.4,
+    1,
+    0.6,
+    1.1,
+    0.8,
+    1.2,
+    1,
+    1.3
+   ],
+   "scaleYWobble": 0.1,
+   "wobble": 1.2,
+   "wobbleHz": 0.1,
+   "tintHours": [
+    0,
+    7,
+    12,
+    17,
+    22
+   ],
+   "tints": [
+    "#9B9DAA",
+    "#F2D5A5",
+    "#EED4AD",
+    "#E5B77D",
+    "#9B9DAA"
+   ],
+   "dayAmount": 0,
+   "count": 1,
+   "zones": [
+    14,
+    36,
+    38,
+    6,
+    2,
+    35,
+    10,
+    8,
+    50,
+    39,
+    18,
+    5,
+    8,
+    21,
+    8,
+    5,
+    18,
+    34,
+    20,
+    5
+   ],
+   "pulseNightMul": 2.5,
+   "hourCurve": [
+    0,
+    0.35,
+    5,
+    0.35,
+    7,
+    0.9,
+    12,
+    1,
+    17,
+    1.1,
+    19,
+    0.35
+   ],
+   "gustSpeed": 0.25,
+   "name": "sand-c2",
+   "textures": [
+    "GD_C_SandDrift_Curved"
+   ],
+   "texSizes": [
+    280
+   ],
+   "texAlphas": [
+    0.75
+   ],
+   "texScaleY": [
+    1.3
+   ],
+   "maskGain": 1.55,
+   "maskGamma": 0.7,
+   "speedMin": 1.87,
+   "speedMax": 1.87,
+   "lifeMin": 6,
+   "lifeMax": 6,
+   "pulseMin": 20,
+   "pulseMax": 35,
+   "group": "drift2"
+  },
+  {
+   "space": "view",
+   "order": "back",
+   "haze": true,
+   "maskGain": 1.4,
+   "maskGamma": 0.8,
+   "sizeInPx": true,
+   "distort": 0.025,
+   "distortHz": 0.5,
+   "lifeCurve": [
+    0,
+    0,
+    0.1,
+    0.5,
+    0.2,
+    1,
+    0.4,
+    1,
+    0.6,
+    0.8,
+    0.8,
+    0.4,
+    1,
+    0
+   ],
+   "lifeScaleCurve": [
+    0,
+    0.8,
+    0.1,
+    0.9,
+    0.2,
+    1,
+    0.4,
+    1,
+    0.6,
+    1.1,
+    0.8,
+    1.2,
+    1,
+    1.3
+   ],
+   "scaleYWobble": 0.1,
+   "wobble": 1.2,
+   "wobbleHz": 0.1,
+   "tintHours": [
+    0,
+    7,
+    12,
+    17,
+    22
+   ],
+   "tints": [
+    "#9B9DAA",
+    "#F2D5A5",
+    "#EED4AD",
+    "#E5B77D",
+    "#9B9DAA"
+   ],
+   "dayAmount": 0,
+   "count": 1,
+   "zones": [
+    14,
+    36,
+    38,
+    6,
+    2,
+    35,
+    10,
+    8,
+    50,
+    39,
+    18,
+    5,
+    8,
+    21,
+    8,
+    5,
+    18,
+    34,
+    20,
+    5
+   ],
+   "name": "sand-c3",
+   "group": "drift3",
+   "textures": [
+    "GD_C_SandDrift_Layered"
+   ],
+   "texSizes": [
+    380
+   ],
+   "texAlphas": [
+    0.62
+   ],
+   "speedMin": 2.9,
+   "speedMax": 2.9,
+   "lifeMin": 5.5,
+   "lifeMax": 5.5,
+   "gustTrigger": true,
+   "gustDelayMin": 0.3,
+   "gustDelayMax": 0.5,
+   "gustChance": 0.65,
+   "noNight": true,
+   "maxAlive": 2,
+   "hourCurve": [
+    0,
+    0.35,
+    5,
+    0.35,
+    7,
+    0.9,
+    12,
+    1,
+    17,
+    1.1,
+    19,
+    0.35
+   ],
+   "texScaleY": [
+    0.95
+   ]
+  },
+  {
+   "space": "anchor",
+   "order": "ground",
+   "additive": true,
+   "maskGain": 1.5,
+   "breath": 0.16,
+   "breathPeriod": 12,
+   "wobble": 1.2,
+   "wobbleHz": 0.03,
+   "dayAmount": 0,
+   "hourCurve": [
+    0,
+    0,
+    8.5,
+    0,
+    9.5,
+    0.7,
+    12,
+    0.9,
+    16,
+    1,
+    17.5,
+    1,
+    18,
+    0,
+    24,
+    0
+   ],
+   "count": 1,
+   "sizeInPx": true,
+   "pivotHead": true,
+   "group": "shaft",
+   "tintHours": [
+    0,
+    12,
+    17,
+    22
+   ],
+   "tints": [
+    "#FFF0CF",
+    "#FFF0CF",
+    "#FFD7A0",
+    "#FFD7A0"
+   ],
+   "name": "sunshaft-c2",
+   "textures": [
+    "Sprites/fx/atmosphere/galecrest/GF_C_V2_Narrow"
+   ],
+   "texSizes": [
+    200
+   ],
+   "texAlphas": [
+    0.07
+   ],
+   "angleWobble": 1.0,
+   "anchorTx": [
+    66.0
+   ],
+   "anchorTy": [
+    10.0
+   ]
+  }
+ ],
+ "heatAnchors": [
+  {
+   "tex": "GD_D_HeatHaze_MirageBand",
+   "wPx": 280,
+   "hPx": 110,
+   "gain": 1.4,
+   "gamma": 0.85,
+   "weight": 0.85,
+   "maxX": 1.5,
+   "maxY": 0.45,
+   "x": 600,
+   "y": 650
+  },
+  {
+   "tex": "GD_D_HeatHaze_MirageBand",
+   "wPx": 280,
+   "hPx": 110,
+   "gain": 1.4,
+   "gamma": 0.85,
+   "weight": 0.85,
+   "maxX": 1.5,
+   "maxY": 0.45,
+   "x": 960,
+   "y": 690
+  },
+  {
+   "tex": "GD_D_HeatHaze_MirageBand",
+   "wPx": 280,
+   "hPx": 110,
+   "gain": 1.4,
+   "gamma": 0.85,
+   "weight": 0.85,
+   "maxX": 1.5,
+   "maxY": 0.45,
+   "x": 120,
+   "y": 140
+  },
+  {
+   "tex": "GD_D_HeatHaze_MirageBand",
+   "wPx": 280,
+   "hPx": 110,
+   "gain": 1.4,
+   "gamma": 0.85,
+   "weight": 0.85,
+   "maxX": 1.5,
+   "maxY": 0.45,
+   "x": 250,
+   "y": 620
+  },
+  {
+   "tex": "GD_D_HeatHaze_MirageBand",
+   "wPx": 280,
+   "hPx": 110,
+   "gain": 1.4,
+   "gamma": 0.85,
+   "weight": 0.85,
+   "maxX": 1.5,
+   "maxY": 0.45,
+   "x": 840,
+   "y": 640
+  },
+  {
+   "tex": "GD_D_HeatHaze_GroundStrip",
+   "wPx": 220,
+   "hPx": 55,
+   "gain": 1.4,
+   "gamma": 0.85,
+   "weight": 0.75,
+   "maxX": 1.2,
+   "maxY": 0.3,
+   "x": 330,
+   "y": 655
+  },
+  {
+   "tex": "GD_D_HeatHaze_GroundStrip",
+   "wPx": 220,
+   "hPx": 55,
+   "gain": 1.4,
+   "gamma": 0.85,
+   "weight": 0.75,
+   "maxX": 1.2,
+   "maxY": 0.3,
+   "x": 700,
+   "y": 700
+  },
+  {
+   "tex": "GD_D_HeatHaze_GroundStrip",
+   "wPx": 220,
+   "hPx": 55,
+   "gain": 1.4,
+   "gamma": 0.85,
+   "weight": 0.75,
+   "maxX": 1.2,
+   "maxY": 0.3,
+   "x": 520,
+   "y": 690
+  },
+  {
+   "tex": "GD_D_HeatHaze_Vertical",
+   "wPx": 90,
+   "hPx": 160,
+   "gain": 1.3,
+   "gamma": 0.9,
+   "weight": 0.65,
+   "maxX": 1.1,
+   "maxY": 0.35,
+   "x": 1010,
+   "y": 470
+  },
+  {
+   "tex": "GD_D_HeatHaze_Vertical",
+   "wPx": 90,
+   "hPx": 160,
+   "gain": 1.3,
+   "gamma": 0.9,
+   "weight": 0.65,
+   "maxX": 1.1,
+   "maxY": 0.35,
+   "x": 80,
+   "y": 420
+  }
+ ],
+ "heatHours": [
+  6,
+  0,
+  8,
+  0.2,
+  10,
+  0.7,
+  12,
+  1,
+  14,
+  1,
+  16,
+  0.7,
+  17,
+  0.4,
+  18,
+  0.1,
+  19,
+  0
+ ],
+ "nightWindMul": 0.78,
+ "nightGustMul": 0.6,
+ "contactShadowTint": "#654B36",
+ "contactNightMul": 0.85,
+ "lights": [
+  {
+   "name": "torch-ground-a",
+   "x": 490,
+   "y": 548,
+   "wPx": 240,
+   "hPx": 144,
+   "tint": "#FFC078",
+   "featherPx": 16,
+   "polygon": [
+    462,
+    522,
+    505,
+    522,
+    540,
+    534,
+    552,
+    560,
+    540,
+    575,
+    470,
+    585,
+    448,
+    570,
+    452,
+    540
+   ],
+   "hours": [
+    0,
+    0.4,
+    4,
+    0.4,
+    6,
+    0.08,
+    12,
+    0.04,
+    17,
+    0.1,
+    19,
+    0.22,
+    20,
+    0.32,
+    22,
+    0.4,
+    24,
+    0.4
+   ],
+   "phase": 0.0,
+   "breathPeriod": 2.7,
+   "entityTint": true,
+   "entityStrength": 0.06,
+   "peak": 1.0
+  },
+  {
+   "name": "torch-ground-b",
+   "x": 625,
+   "y": 552,
+   "wPx": 240,
+   "hPx": 144,
+   "tint": "#FFC078",
+   "featherPx": 16,
+   "polygon": [
+    590,
+    534,
+    615,
+    520,
+    655,
+    522,
+    668,
+    545,
+    662,
+    575,
+    600,
+    585,
+    580,
+    565
+   ],
+   "hours": [
+    0,
+    0.4,
+    4,
+    0.4,
+    6,
+    0.08,
+    12,
+    0.04,
+    17,
+    0.1,
+    19,
+    0.22,
+    20,
+    0.32,
+    22,
+    0.4,
+    24,
+    0.4
+   ],
+   "phase": 2.3,
+   "breathPeriod": 3.1,
+   "entityTint": true,
+   "entityStrength": 0.06,
+   "peak": 1.0
+  },
+  {
+   "name": "torch-flame-a",
+   "x": 490,
+   "y": 506,
+   "wPx": 90,
+   "hPx": 105,
+   "tint": "#FFCF88",
+   "featherPx": 1,
+   "hours": [
+    0,
+    0.465,
+    5,
+    0.465,
+    6,
+    0.062,
+    12,
+    0.062,
+    17,
+    0.124,
+    19,
+    0.31,
+    20,
+    0.434,
+    22,
+    0.496,
+    24,
+    0.465
+   ],
+   "phase": 0.7,
+   "breathPeriod": 2.4,
+   "peak": 1.0
+  },
+  {
+   "name": "torch-flame-b",
+   "x": 622,
+   "y": 511,
+   "wPx": 90,
+   "hPx": 105,
+   "tint": "#FFCF88",
+   "featherPx": 1,
+   "hours": [
+    0,
+    0.465,
+    5,
+    0.465,
+    6,
+    0.062,
+    12,
+    0.062,
+    17,
+    0.124,
+    19,
+    0.31,
+    20,
+    0.434,
+    22,
+    0.496,
+    24,
+    0.465
+   ],
+   "phase": 3.1,
+   "breathPeriod": 2.9,
+   "peak": 1.0
+  }
+ ],
+ "heatFadeSec": 0.7,
+ "heatHysteresis": 0.2,
+ "heatClampX": 1.5,
+ "heatClampY": 0.45,
+ "lightGain": 0.7,
+ "harmony": {
+  "biome": {
+   "tint": "#E7CFA1",
+   "tintAmt": 0.1
+  },
+  "monsters": [
+   {
+    "match": "leoSunfangRavager",
+    "sat": 0.98,
+    "con": 1.0,
+    "tintAmt": 0.06,
+    "tint": "#E7CFA1"
+   },
+   {
+    "match": "leoDuneReaver",
+    "sat": 0.98,
+    "con": 1.0,
+    "tintAmt": 0.06,
+    "tint": "#E7CFA1"
+   },
+   {
+    "match": "leoObsidianPraetorian",
+    "sat": 1.0,
+    "con": 1.0,
+    "tintAmt": 0.05,
+    "tint": "#E7CFA1"
+   },
+   {
+    "match": "leoAzrakhan",
+    "sat": 1.0,
+    "con": 1.0,
+    "tintAmt": 0.04,
+    "tint": "#E7CFA1"
+   }
+  ],
+  "night": {
+   "tint": "#A6ACC9",
+   "tintAmt": [
+    0,
+    0.05,
+    0.08
+   ],
+   "heroFloor": [
+    1.0,
+    0.94,
+    0.88
+   ],
+   "glow": [
+    1.0,
+    0.95,
+    0.9
+   ],
+   "playerLight": [
+    1.0,
+    0.9,
+    0.8
+   ]
+  }
+ },
+ "shadowSurfaces": {
+  "grid": "Data/maps/atmosphere/gilded-dunes-surfaces",
+  "tints": [
+   "#96754F",
+   "#82684C",
+   "#8B7865",
+   "#81756C"
+  ],
+  "alphas": [
+   0.32,
+   0.3,
+   0.29,
+   0.29
+  ],
+  "hoverAlpha": 0.8,
+  "hoverSize": 1.1,
+  "transitionSec": 0.15,
+  "alphaGain": 1.5,
+  "heightK": [
+   0,
+   0.33,
+   0.66,
+   1.0
+  ],
+  "heightSize": [
+   1.0,
+   1.1,
+   1.2,
+   1.3
+  ],
+  "heightAlpha": [
+   1.0,
+   0.8,
+   0.65,
+   0.45
+  ]
+ }
+}

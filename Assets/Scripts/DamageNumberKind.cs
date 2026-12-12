@@ -21,6 +21,7 @@ namespace ZenoniaProto
             return new DamageNumberMotion { Style = style, LifeMs = life, FadeFromMs = fadeFrom, RisePx = rise, HeightPx = height, ScaleKeysMs = keysMs, ScaleKeys = keys, Alpha = 1f };
         }
 
+        const float DealtSizeMul = 0.6f; // damage-dealt numbers 30 -> 18 px (normal) at 720p (user 10/12/2026: "số dam nhỏ lại", then "nhỏ hơn nữa" on 0.75)
         static readonly DamageNumberMotion[] Table = BuildTable();
 
         static DamageNumberMotion[] BuildTable()
@@ -56,6 +57,10 @@ namespace ZenoniaProto
             // multi-hit TOTAL (22/11 RO spec, DamageNumber.Total.cs): bright yellow, thick black outline, 150 % of a normal hit, above the white
             // cluster (it follows the cluster, so almost no own rise); pops in after the last hit and bumps again when the chain grows.
             t[(int)DamageNumberKind.Total] = Make("total", 1100f, 760f, 0.01f, 45f, new[] { 0f, 80f, 170f }, new[] { 0.55f, 1.3f, 1f });
+            // 10/12 user "chỉnh số dam nhỏ lại": every damage-dealt number (hit, finisher, crit, pet, TOTAL) shrinks by DealtSizeMul;
+            // received damage / heal / exp keep their size. Stack spacing follows HeightPx, so the ladders tighten with it.
+            foreach (DamageNumberKind k in new[] { DamageNumberKind.Normal, DamageNumberKind.Finisher, DamageNumberKind.Crit, DamageNumberKind.Pet, DamageNumberKind.Total })
+                t[(int)k].HeightPx *= DealtSizeMul;
             return t;
         }
 

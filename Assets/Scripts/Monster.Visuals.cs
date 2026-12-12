@@ -8,6 +8,9 @@ namespace ZenoniaProto
     {
         const int WalkCell = 192, AttackCell = 256, SheetRows = 4; // rows: 0 down, 1 up, 2 left, 3 right (the facing code)
         const float IdleFrameMs = 260f; // 4-frame breathing loop of an optional idle sheet (1.04 s a cycle)
+
+        /// <summary>TEST `--test-idle-down-only` (DevStartConfig.TestIdleDownOnly): the two redrawn Frost Hollow monsters always show idle-down.</summary>
+        bool IdleDownOnlyTest { get { return (def.Sheet == "frostSlime" || def.Sheet == "spectralWolf") && DevStartConfig.TestIdleDownOnly(); } }
         const string SheetFolder = "Sprites/monsters/";
 
         /// <summary>
@@ -67,6 +70,34 @@ namespace ZenoniaProto
             FeelMaterials.SetFlash(body, fx ? Mathf.Clamp01(flash / (flashLen * 0.6f)) : 0f, flashCap);
             float jitter = fx && !def.IsBoss ? (Time.frameCount % 2 == 0 ? FeelConfig.HitJitterUnits : -FeelConfig.HitJitterUnits) : 0f; // a boss is too heavy to jitter (it is not shoved either)
             body.transform.localPosition = new Vector3(jitter + SwingShiftX(), AirLift(), 0f); // + swing coil / lunge / shudder (Monster.Swing.cs)
+            ApplyImpactSquash();
+        }
+
+        // Impact squash (Meteor Knuckle V4 "squash & stretch", client view only): flattened on contact, rebounds taller, settles.
+        // On the skill clock (GameClock.Dt) so a hit-stop holds the squash.
+        float squashAge = -1f, squashAmount;
+        const float SquashMs = 200f;
+
+        /// <summary>Squashes the sprite on a heavy hit: `amount` 0.2 = 20 % flatter at the contact (a boss gets half).</summary>
+        public void ImpactSquash(float amount)
+        {
+            if (headless || body == null) return;
+            squashAge = 0f;
+            squashAmount = def.IsBoss ? amount * 0.5f : amount;
+        }
+
+        void ApplyImpactSquash()
+        {
+            if (squashAge < 0f) return;
+            squashAge += GameClock.Dt * 1000f;
+            float t = squashAge, sy;
+            if (t < 35f) sy = 1f - squashAmount * Mathf.SmoothStep(0f, 1f, t / 35f);                        // flatten in 35 ms
+            else if (t < 70f) sy = 1f - squashAmount;                                                        // hold (reads through the hit-stop)
+            else if (t < 130f) sy = Mathf.Lerp(1f - squashAmount, 1f + 0.4f * squashAmount, Mathf.SmoothStep(0f, 1f, (t - 70f) / 60f));   // rebound taller
+            else if (t < SquashMs) sy = Mathf.Lerp(1f + 0.4f * squashAmount, 1f, Mathf.SmoothStep(0f, 1f, (t - 130f) / 70f));
+            else { sy = 1f; squashAge = -1f; }
+            float sx = 1f / Mathf.Sqrt(sy);                                                                // keep the volume
+            body.transform.localScale = new Vector3(def.RenderScale * sx, def.RenderScale * sy, 1f);
         }
 
         void Render()
@@ -97,6 +128,7 @@ namespace ZenoniaProto
                 if (idleRow != null && idleRow.Length > 0) s = idleRow[Mathf.FloorToInt(animTimer / IdleFrameMs) % idleRow.Length];
                 else s = walkRow[still ? 0 : Mathf.FloorToInt(animTimer / WalkFrameMs) % walkRow.Length];
             }
+            if (IdleDownOnlyTest && idle != null && idle.Length > 0 && idle[0] != null && idle[0].Length > 0) s = idle[0][0]; // TEST flag: always the idle-down redraw
             body.sprite = s;
             ApplyHitReaction(alpha);
             body.sortingOrder = order + 3;
@@ -154,6 +186,13 @@ namespace ZenoniaProto
         public static float LastHitByMeAt;
         float hitByMeAt = -99f; // Time.time of this monster's last hit by your own hero: MonsterLabelPrefs shows its label for a moment
 
+        static float skillFlashMs = -1f, skillFlashCap, skillFlashGapMs;
+        float skillFlashAt = -99f;
+
+        /// <summary>The white hit flash of the hits dealt until the next call: `ms` long, up to `cap`, at most once per `gapMs` per monster
+        /// (Blade Cyclone V2: 18 hits in 1.75 s kept the monsters white). `ms` &lt;= 0 = back to the normal flash. Set around one damage call.</summary>
+        public static void SetSkillFlash(float ms, float cap, float gapMs) { skillFlashMs = ms; skillFlashCap = cap; skillFlashGapMs = gapMs; }
+
         /// <summary>Hit presentation shared by the real hit (authority) and the replayed MonsterHit event (client): white flash, damage number, sparks.</summary>
         /// <summary>petKind: 0 = the hero's own hit, 1 = a pet's basic attack (teal #66D5D0, small), 2 = a pet's skill (pale gold #FFD77A); pet hits never shake, stop or mark the target (ChatGPT Lần 8).</summary>
         void HitFx(int dmg, Vector2 knockVel, bool crit, bool finisher, bool quietFx, bool otherPlayer = false, int petKind = 0)
@@ -164,9 +203,22 @@ namespace ZenoniaProto
             {
                 // Warrior player (lock-target slash, 22/11 V2): a short, whiter flash (65 ms, up to 0.7) reads as the impact without a white blob
                 bool sharp = fx && LocalPlayer.Hero != null && LocalPlayer.Hero.LocksTarget;
-                flashLen = sharp ? WarriorSlashFeel.FlashMs : FeelConfig.FlashMs;
-                flashCap = sharp ? WarriorSlashFeel.FlashCap : FeelConfig.FlashMaxAmount;
-                flash = fx ? flashLen : HitFlashMs;
+                if (skillFlashMs > 0f)
+                {
+                    // a skill's own soft flash (SetSkillFlash): skipped while this monster flashed for it less than the gap ago
+                    if (Time.time - skillFlashAt >= skillFlashGapMs / 1000f)
+                    {
+                        skillFlashAt = Time.time;
+                        flashLen = skillFlashMs; flashCap = skillFlashCap;
+                        flash = fx ? flashLen : HitFlashMs;
+                    }
+                }
+                else
+                {
+                    flashLen = sharp ? WarriorSlashFeel.FlashMs : FeelConfig.FlashMs;
+                    flashCap = sharp ? WarriorSlashFeel.FlashCap : FeelConfig.FlashMaxAmount;
+                    flash = fx ? flashLen : HitFlashMs;
+                }
             }
             float bodyH = def.BodyHeightUnits * def.RenderScale;
             // Numbers sit above a normal monster's head, but a big boss (Wanted: 4.5 hero bodies) would push them off the top of the screen:

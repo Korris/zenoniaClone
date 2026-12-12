@@ -44,16 +44,16 @@ namespace ZenoniaProto.Rpg
             { "warrior.earth-break", new HitSplit(1, 60, 0, 4) },
             { "warrior.flame-cleave", new HitSplit(4, 80) },
             { "warrior.charging-strike", new HitSplit(4, 75) },
-            { "warrior.blade-cyclone", new HitSplit(1, 60, 0, 5) },
+            { "warrior.blade-cyclone", new HitSplit(1, 60, 0, 1) },  // V2 (ChatGPT 11/12): the Cyclone Break shows ONE big number, not 5 small ones
             { "warrior.inferno-crash", new HitSplit(1, 60, 0, 6) },
             // Wizard
-            { "wizard.arcane-bolt", new HitSplit(3, 80) },
-            { "wizard.fireball", new HitSplit(4, 80) },
-            { "wizard.ice-storm", new HitSplit(3, 90) },           // 4 waves 400 ms apart
-            { "wizard.arcane-lance", new HitSplit(4, 70) },
-            { "wizard.frost-nova", new HitSplit(4, 80) },
-            { "wizard.elemental-burst", new HitSplit(5, 80) },
-            { "wizard.astral-cataclysm", new HitSplit(3, 60) },    // 8 drops 200 ms apart -> 24 numbers
+            { "wizard.cryo-punch", new HitSplit(3, 80) },           // Battlemage (09/12/2026)
+            { "wizard.meteor-knuckle", new HitSplit(4, 80) },
+            { "wizard.frost-barrage", new HitSplit(5, 60) },        // 6 real hits 400 ms apart, 5 numbers each (user 10/12: "dam phải nhảy số nhiều lên"); 5 x 60 ms fits inside the 400 ms gap
+            { "wizard.glacier-breaker", new HitSplit(4, 70) },
+            { "wizard.absolute-frost", new HitSplit(5, 60) },       // 2 real hits 300 ms apart, 5 numbers each in 240 ms (user 10/12: "số dam cũng nhảy nhiều") -> 10 numbers
+            { "wizard.thermal-overdrive", new HitSplit(3, 80) },    // ice + fire half -> 6 numbers
+            { "wizard.stellar-zero", new HitSplit(3, 70, 0, 8) },   // fists 1-2: 3 numbers each, the 3rd (Finisher) slam 8
             // Mechanic
             { "mechanic.power-shot", new HitSplit(3, 80) },
             { "mechanic.plasma-barrage", new HitSplit(2, 70) },    // 6 bolts at once

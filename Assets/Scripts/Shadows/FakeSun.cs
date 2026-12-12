@@ -91,6 +91,7 @@ namespace ZenoniaProto
             get
             {
                 if (Ro3) return View25D.Profile.ShadeColor; // RO3 2.5D map: one cool shade #596F61 for ground, canopy and units
+                if (MapAtmosphere.ContactTint.HasValue) return MapAtmosphere.ContactTint.Value; // per-map atmosphere shadow colour (desert #654B36)
                 string id = MapRegistry.Current != null ? MapRegistry.Current.Id : "";
                 if (id == FrostHollowLayout.MapId || id == FrostfangDenMap.MapId) return SnowTint;
                 if (id == AmberDunesMap.MapId || id == SunspireOasisMap.MapId || id == ScorpionGorgeMap.MapId) return DirtTint;

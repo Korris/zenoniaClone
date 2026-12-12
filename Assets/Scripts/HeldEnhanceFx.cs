@@ -28,7 +28,9 @@ namespace ZenoniaProto
 
         static int budgetFrame = -1, budgetUsed;
 
-        readonly Transform art, holderParent;
+        readonly Transform art, holderParent, space; // space: parent of the layers = the art, or a scaled child for art at another ppu (layered heroes, HeldEnhanceFx.Sparks.cs)
+        readonly bool pivoted;
+        readonly float spaceK = 1f;
         readonly SpriteRenderer artSr, halo, shine, rim, inner, flow, aura;
         readonly SpriteRenderer[] ghosts = new SpriteRenderer[GhostCount];
         readonly float[] ghostAge = new float[GhostCount];
@@ -49,10 +51,21 @@ namespace ZenoniaProto
         public static bool Enabled { get { return FeelConfig.FxOn && NetMode.RendersFx; } }
 
         /// <summary>share = fraction of the band's gems this item gets (0 = no gems; only share 1, the main weapon, gets the +15 crest);
-        /// sizeK scales them for small art; enhancedArt = the item draws its "-enhanced" art (companions), false = its base art (held gear).</summary>
-        public HeldEnhanceFx(SpriteRenderer artRenderer, Transform holderParent, float share, float sizeK, bool enhancedArt = true)
+        /// sizeK scales them for small art; enhancedArt = the item draws its "-enhanced" art (companions), false = its base art (held gear).
+        /// pivotPpu &gt; 0: the art is a whole-texture sprite pivoted at its grip at that ppu (layered hero weapons): the layers are baked from
+        /// the sprite's own pivot and drawn in a child scaled GearOverlays.Ppu / pivotPpu (mirror it with SetMirror when the renderer flips).</summary>
+        public HeldEnhanceFx(SpriteRenderer artRenderer, Transform holderParent, float share, float sizeK, bool enhancedArt = true, float pivotPpu = 0f)
         {
             art = artRenderer.transform;
+            space = art;
+            if (pivotPpu > 0f)
+            {
+                pivoted = true;
+                spaceK = GearOverlays.Ppu / pivotPpu;
+                space = new GameObject(art.name + "EnhSpace").transform;
+                space.SetParent(art, false);
+                space.localScale = new Vector3(spaceK, spaceK, 1f);
+            }
             artSr = artRenderer;
             this.holderParent = holderParent;
             this.share = share;
@@ -70,7 +83,7 @@ namespace ZenoniaProto
 
         SpriteRenderer Layer(string name, Material material)
         {
-            SpriteRenderer sr = ProceduralSprites.Child(art, art.name + name, null);
+            SpriteRenderer sr = ProceduralSprites.Child(space, art.name + name, null);
             sr.sharedMaterial = material;
             sr.enabled = false;
             return sr;
@@ -80,7 +93,7 @@ namespace ZenoniaProto
         /// motion = 0 idle, 1 walk, 2 any action (attack, skill, hurt).</summary>
         public void Draw(string folder, OverlayEntry entry, int band, int order, int topOrder, bool behind, float alpha, Sprite ownArt = null, int motion = 0)
         {
-            if (ownArt != null) { if (ownArt != bakedArt) { bakedArt = ownArt; bakedEntry = null; baked = HeldGlowBaker.Get(ownArt, entry.glow); } }
+            if (ownArt != null) { if (ownArt != bakedArt) { bakedArt = ownArt; bakedEntry = null; baked = pivoted ? HeldGlowBaker.GetPivoted(ownArt, entry.glow) : HeldGlowBaker.Get(ownArt, entry.glow); } }
             else if (entry != bakedEntry) { bakedEntry = entry; bakedArt = null; baked = HeldGlowBaker.Get(folder, entry, enhancedArt); } // bakes once per art; the string key is not rebuilt per frame
             if (baked.Shine == null) { Hide(); return; }
             float now = Time.time, dt = Mathf.Min(Time.deltaTime, MaxStep);
@@ -127,10 +140,11 @@ namespace ZenoniaProto
                 halo.color = new Color(glow.r, glow.g, glow.b, breath * motionK[KHalo] * alpha);
             }
 
-            float fit = Mathf.Min(1f, Mathf.Abs(art.lossyScale.y) / RefScale) * sizeK;
+            float fit = Mathf.Min(1f, Mathf.Abs(space.lossyScale.y) / RefScale) * sizeK;
             DrawGems(look, Mathf.CeilToInt(look.Gems * share), Color.Lerp(bright, Color.white, 0.25f), topOrder, behind, dt, alpha * motionK[KGems], fit);
             DrawCrest(look.Crest && share >= 1f && !behind, bright, second, topOrder, now, alpha, fit);
             DrawTip(look.Tip && share >= 1f && !behind, bright, Color.Lerp(second, Color.white, 0.5f), order, now, alpha, fit, motion);
+            DrawSparks(band, motion, order, alpha, glow, dt, now); // per-band particles + swing trail (HeldEnhanceFx.Sparks.cs)
         }
 
         /// <summary>One SpriteShine / SpriteRim layer: steady strength `lift`, plus a band centred at `head` (off the art at -2).</summary>
@@ -204,7 +218,7 @@ namespace ZenoniaProto
                 g.Sr.enabled = !behind && alpha > 0.01f && TakeBudget(); // a gem beside a blade the body hides would float over the body
                 if (!g.Sr.enabled) continue;
                 float k = g.Age / g.Life, env = Mathf.Sin(k * Mathf.PI), size = look.GemSize * fit * (0.75f + 0.25f * env);
-                Vector3 spot = art.TransformPoint(baked.Points[g.Point]), along = spot - art.position;
+                Vector3 spot = space.TransformPoint(baked.Points[g.Point]), along = spot - space.position;
                 float reach = Mathf.Max(0.001f, ((Vector2)along).magnitude);
                 Vector2 dir = (Vector2)along / reach;
                 float off = GemOffBlade * fit * g.Side; // sideways off the grip -> spot line, in world so a mirrored art still steps outward
@@ -222,7 +236,7 @@ namespace ZenoniaProto
         {
             if (!show) { if (crest != null) { crest.enabled = false; crestCore.enabled = false; } return; }
             if (crest == null) { crest = NewSprite(FxSprites.Gem()); crestCore = NewSprite(FxSprites.Gem()); }
-            Vector3 p = art.TransformPoint(baked.Crest);
+            Vector3 p = space.TransformPoint(baked.Crest);
             p.y += Mathf.Sin((now + phase) / CrestBobSec * Mathf.PI * 2f) * CrestBob * fit;
             Place(crest, p, CrestSize * fit, outer, 0.95f * alpha, order);
             Place(crestCore, p, CrestSize * CrestCore * fit, Color.Lerp(core, Color.white, 0.5f), alpha, order + 1);
@@ -283,21 +297,27 @@ namespace ZenoniaProto
         /// <summary>Alpha-blended world-space sprite under the holder (default sprite material: gems must read on snow, additive would vanish).</summary>
         SpriteRenderer NewSprite(Sprite sprite)
         {
+            SpriteRenderer sr = ProceduralSprites.Child(Holder(), "Gem", sprite);
+            sr.enabled = false;
+            return sr;
+        }
+
+        Transform Holder()
+        {
             if (holder == null)
             {
                 var go = new GameObject(art.name + "Sparks");
                 holder = go.transform;
                 holder.SetParent(holderParent, false);
             }
-            SpriteRenderer sr = ProceduralSprites.Child(holder, "Gem", sprite);
-            sr.enabled = false;
-            return sr;
+            return holder;
         }
 
         public void Hide()
         {
             if (!shown) return;
             shown = false;
+            HideSparks();
             halo.enabled = false;
             foreach (SpriteRenderer sr in new[] { shine, rim, inner, flow, aura, crest, crestCore, tipBlade, tipSpark }) if (sr != null) sr.enabled = false;
             foreach (SpriteRenderer g in ghosts) if (g != null) g.enabled = false;

@@ -166,7 +166,7 @@ namespace ZenoniaProto
             portrait.enabled = portrait.sprite != null;
             infoIcon.sprite = Art("class-" + s.Art);
             HeroClassDef c = HeroClassDef.All[s.ClassIndex];
-            infoName.text = c.Name;
+            infoName.text = c.Title;
             tagline.text = c.Tagline;
             for (int i = 0; i < StatCount; i++) ShowStat(c, i);
             skills.Clear();

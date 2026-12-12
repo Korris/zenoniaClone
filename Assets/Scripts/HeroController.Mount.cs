@@ -10,7 +10,7 @@ namespace ZenoniaProto
     /// <summary>
     /// Rideable mounts (05/12/2026, MountRules): C = mount / dismount the PICKED mount, Shift+C = next OWNED mount (PlayerState.Mounts, 06/12: the boar is free, Galebeak / Stag cost gold, the 4 premium ones Star Gem; ownership is
     /// account data, bought in the Mount Shop, MountShopWindow; the pick is saved with the character), on the local offline hero. While riding: seated rider (painted "ride" body) on the seat (HeroRenderer.Mount.cs), 4-direction view (the 8-way view snaps to the nearest cardinal),
-    /// +MountDef.SpeedBonus move speed. Attacking, casting, dashing, getting hit, dying or a portal ends the ride (MountRules.BreaksRide).
+    /// +MountDef.SpeedBonus move speed. Attacking, casting, dashing, dying or a portal ends the ride (getting hit does not, 10/12) (MountRules.BreaksRide).
     /// Online (protocol 41): C sets MountWanted, which InputSampler sends as InputBits.Mounted in every frame; the predicted hero and the server's hero both ride in StepMount
     /// (ownership checked against the account, same speed and break rules), and the server tells the others with NetAppearance.MountId (ProxyMount).
     /// </summary>
@@ -99,7 +99,7 @@ namespace ZenoniaProto
         /// </summary>
         void StepMount(bool want)
         {
-            if (riding != null && MountRules.BreaksRide(combo.IsAttacking, castLeft > 0f, dashLeft > 0f, hurt > 0f, dead)) Dismount(true);
+            if (riding != null && MountRules.BreaksRide(combo.IsAttacking, castLeft > 0f, dashLeft > 0f, dead)) Dismount(true);
             PlayerState p = rpg;
             MountDef pick = p != null && p.OwnsMount(p.MountPick) ? p.PickedMount : null;
             if (!want || pick == null) { if (riding != null) Dismount(false); return; }
@@ -114,7 +114,7 @@ namespace ZenoniaProto
         {
             remountMs = Mathf.Max(0f, remountMs - dtMs);
             if (proxy) return; // a replicated hero follows the server (ProxyMount)
-            if (riding != null && AiMounted == null && MountRules.BreaksRide(combo.IsAttacking, castLeft > 0f, dashLeft > 0f, hurt > 0f, dead)) Dismount(true);
+            if (riding != null && AiMounted == null && MountRules.BreaksRide(combo.IsAttacking, castLeft > 0f, dashLeft > 0f, dead)) Dismount(true);
             if (view == null || (AiPressed != null && !predicted) || this != Instance) return;
             if (!mountArgRead) { mountArgRead = true; int n = MountArg(); if (n >= 0 && NetMode.IsOffline) SetMount(n); } // capture runs: --mount N starts riding
             int key = MountKey();

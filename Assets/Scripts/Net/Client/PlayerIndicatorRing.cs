@@ -14,7 +14,14 @@ namespace ZenoniaProto
         public const float Width = 20f;
         static readonly Color Mint = new Color(0.45f, 1f, 0.62f, 1f);
 
-        SpriteRenderer ring;
+        SpriteRenderer ring; float nextCheck, ringK; bool combat;
+
+        static bool Combat(Vector2 at)
+        {
+            var all = Monster.All;
+            for (int i = 0; i < all.Count; i++) { Monster m = all[i]; if (m != null && m.isActiveAndEnabled && m.IsEngaged && ((Vector2)m.transform.position - at).sqrMagnitude < 150f * 150f) return true; }
+            return false;
+        }
 
         void Start()
         {
@@ -31,7 +38,10 @@ namespace ZenoniaProto
             Vector2 at = hero.Position;
             ring.transform.position = new Vector3(at.x, at.y, -0.1f); // ties with the shadow's order: the nearer z draws the ring over it
             ring.sortingOrder = GameConfig.OrderBase(at.y);
-            float breathe = 0.78f + 0.22f * Mathf.Sin(Time.time * 2.6f); // slow and soft: a buff ring flashes, this one only breathes
+            float idle = EntityHarmony.RingIdleAlpha;   // Harmony V2.1: x0.75 out of combat, full while a monster is engaged near you (and when targeted)
+            if (idle < 0.999f) { if (Time.unscaledTime >= nextCheck) { nextCheck = Time.unscaledTime + 0.25f; combat = Combat(at); } ringK = Mathf.MoveTowards(ringK, combat ? 1f : 0f, Time.unscaledDeltaTime / 0.4f); }
+            float ringA = idle < 0.999f ? Mathf.Lerp(idle, 1f, ringK) : 1f;
+            float breathe = (0.78f + 0.22f * Mathf.Sin(Time.time * 2.6f)) * ringA; // slow and soft: a buff ring flashes, this one only breathes
             ring.color = new Color(Mint.r, Mint.g, Mint.b, breathe);
         }
 

@@ -113,7 +113,7 @@ namespace ZenoniaProto
             {
                 bool on = heroClass == i;
                 GUI.color = on ? new Color(1f, 0.9f, 0.5f) : Color.white;
-                if (GUI.Button(new Rect(x + lw + 8f * s + i * cw, y, cw - 4f * s, rowH), HeroClassDef.All[i].Name, button)) heroClass = i;
+                if (GUI.Button(new Rect(x + lw + 8f * s + i * cw, y, cw - 4f * s, rowH), HeroClassDef.All[i].Title, button)) heroClass = i;
             }
             GUI.color = Color.white;
             button.fontSize = bigFont;

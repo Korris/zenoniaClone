@@ -21,11 +21,13 @@ namespace ZenoniaProto
         /// set yet: for an attack frame whose raised blade must pass in front of the hair) draws above the head.</summary>
         internal static class Ord
         {
-            public const int HairBack = 0, Behind = 1, Body = 2, WeaponFront = 3, OffhandFront = 4, Hand = 5, OverHand = 6,
-                HeadA = 7, HeadB = 8, HeadTop = 9, Collar = 10, WeaponOverHead = 11, OffhandOverHead = 12;
+            // WingsFront (08/12/2026): wings seen from the back cover the body but stay under the weapon, hand and head
+            public const int HairBack = 0, Behind = 1, Body = 2, WingsFront = 3, WeaponFront = 4, OffhandFront = 5, Hand = 6, OverHand = 7,
+                HeadA = 8, HeadB = 9, HeadTop = 10, Collar = 11, WeaponOverHead = 12, OffhandOverHead = 13;
         }
         static readonly int[] PaintedRow = { 0, 1, 2, 3, 4, 3, 2, 1 }; // Dir8 -> painted row (5-7 mirror 3-1)
         static Material material;
+        Material harmonyPlain;   // plain-layer material of this hero's class (wings share it)
         static MaterialPropertyBlock block;
         static int maskId, hairColorId, outfitColorId, hairAllId, hairRampId, hairDeepId, hairShadowId, hairLightId, hairLineId;
 
@@ -40,9 +42,23 @@ namespace ZenoniaProto
 
         public HeroLayeredSet Set { get { return set; } }
 
-        public HeroLayeredView(HeroLayeredSet layeredSet, Transform parent)
+        /// <summary>World units per art pixel of the held weapon as drawn now (set Ppu x every scale above it: figure / crowd scale, lean).</summary>
+        public float WeaponWorldPerPixel { get { return set.Ppu > 0f ? Mathf.Abs(weaponFront.transform.lossyScale.x) / set.Ppu : 0f; } }
+
+        /// <summary>World centre of the held weapon as drawn this frame (front or back layer), or null when neither shows a weapon.</summary>
+        public Vector3? WeaponCenter
         {
-            set = layeredSet;
+            get
+            {
+                if (weaponFront.enabled && weaponFront.sprite != null) return weaponFront.bounds.center;
+                if (weaponBack.enabled && weaponBack.sprite != null) return weaponBack.bounds.center;
+                return null;
+            }
+        }
+
+        public HeroLayeredView(HeroLayeredSet layeredSet, Transform parent, string classKey = "")
+        {
+            set = layeredSet; Material hairMat, bodyMat, faceMat, skinMat, weaponMat, plainMat;
             if (material == null)
             {
                 Shader sh = Resources.Load<Shader>("Shaders/HeroRecolor");
@@ -53,30 +69,32 @@ namespace ZenoniaProto
                 hairRampId = Shader.PropertyToID("_HairRamp"); hairDeepId = Shader.PropertyToID("_HairDeep"); hairShadowId = Shader.PropertyToID("_HairShadow");
                 hairLightId = Shader.PropertyToID("_HairLight"); hairLineId = Shader.PropertyToID("_HairLine");
             }
+            hairMat = EntityHarmony.Hero(classKey, "hair", material); bodyMat = EntityHarmony.Hero(classKey, "body", material); faceMat = EntityHarmony.Hero(classKey, "face", material);   // Environment Harmony V2 materials per layer role
+            skinMat = EntityHarmony.Hero(classKey, "skin", null); weaponMat = EntityHarmony.Hero(classKey, "weapon", null); plainMat = EntityHarmony.Hero(classKey, "plain", null); harmonyPlain = EntityHarmony.Hero(classKey, "wing", null);
             root = new GameObject("L_Root").transform; // pivots on the feet: the stand-in motion of a set without walk / attack art moves it
             root.SetParent(parent, false);
-            weaponBack = Child(root, "L_WeaponBack", 0f, false);
-            offBack = Child(root, "L_OffhandBack", 0f, false);
-            backBack = Child(root, "L_BackGearBack", 0f, false); // gear worn on the back (V6.2 Mechanic back cannon, 02/12): part "back"
-            hairBack = Child(root, "L_HairBack", 0f, true); // gender hair HairBack (long styles): behind the body, HeroRecolor like the hair
-            body = Child(root, "L_Body", 0f, true);
-            face = Child(root, "L_Face", HairZ * 0.5f, true); // brows + eyes + mouth of a blank-faced body (own sorting order between body and hair); HeroRecolor dyes the iris (entry mask)
-            mouth = Child(root, "L_FaceMouth", HairZ * 0.75f, false); // Paper Doll V3 FaceMouth: same order as the eyes, nearer z (ChatGPT order eyes 30 < mouth 32 < hair 40)
-            hair = Child(root, "L_Hair", HairZ, true);
-            hairAcc = Child(root, "L_HairAccessory", AccessoryZ, false);
-            headgear = Child(root, "L_Headgear", HeadgearZ, false);
-            weaponFront = Child(root, "L_WeaponFront", 0f, false);
-            offFront = Child(root, "L_OffhandFront", 0f, false);
-            backFront = Child(root, "L_BackGearFront", 0f, false);
-            hand = Child(root, "L_Hand", 0f, false);
-            collar = Child(root, "L_Collar", 0f, false);
+            weaponBack = Child(root, "L_WeaponBack", 0f, false, bodyMat, weaponMat);
+            offBack = Child(root, "L_OffhandBack", 0f, false, bodyMat, weaponMat);
+            backBack = Child(root, "L_BackGearBack", 0f, false, bodyMat, plainMat); // gear worn on the back (V6.2 Mechanic back cannon, 02/12): part "back"
+            hairBack = Child(root, "L_HairBack", 0f, true, hairMat, plainMat); // gender hair HairBack (long styles): behind the body, HeroRecolor like the hair
+            body = Child(root, "L_Body", 0f, true, bodyMat, plainMat);
+            face = Child(root, "L_Face", HairZ * 0.5f, true, faceMat, plainMat); // brows + eyes + mouth of a blank-faced body (own sorting order between body and hair); HeroRecolor dyes the iris (entry mask)
+            mouth = Child(root, "L_FaceMouth", HairZ * 0.75f, false, faceMat, skinMat); // Paper Doll V3 FaceMouth: same order as the eyes, nearer z (ChatGPT order eyes 30 < mouth 32 < hair 40)
+            hair = Child(root, "L_Hair", HairZ, true, hairMat, plainMat);
+            hairAcc = Child(root, "L_HairAccessory", AccessoryZ, false, bodyMat, plainMat);
+            headgear = Child(root, "L_Headgear", HeadgearZ, false, bodyMat, plainMat);
+            weaponFront = Child(root, "L_WeaponFront", 0f, false, bodyMat, weaponMat);
+            offFront = Child(root, "L_OffhandFront", 0f, false, bodyMat, weaponMat);
+            backFront = Child(root, "L_BackGearFront", 0f, false, bodyMat, plainMat);
+            hand = Child(root, "L_Hand", 0f, false, faceMat, skinMat);
+            collar = Child(root, "L_Collar", 0f, false, bodyMat, plainMat);
         }
 
-        static SpriteRenderer Child(Transform parent, string name, float z, bool recolor)
+        static SpriteRenderer Child(Transform parent, string name, float z, bool recolor, Material bodyMat, Material plainMat)
         {
             SpriteRenderer sr = ProceduralSprites.Child(parent, name, null);
             sr.transform.localPosition = new Vector3(0f, 0f, z);
-            if (recolor) sr.sharedMaterial = material;
+            if (recolor) sr.sharedMaterial = bodyMat != null ? bodyMat : material; else if (plainMat != null) sr.sharedMaterial = plainMat;
             return sr;
         }
 
@@ -111,7 +129,7 @@ namespace ZenoniaProto
         /// <summary>Iris colour of the face layer: 5 tones deep, shadow, base, light, line (HeroLayeredSet.EyeRamps / OwnEyeRamp); null = the iris as painted (grey).</summary>
         public void SetEyes(Color32[] ramp) { if (ramp != eyeRamp) eyesDirty = true; eyeRamp = ramp; }
 
-        public void Hide() { foreach (SpriteRenderer r in Renderers) r.sprite = null; }
+        public void Hide() { foreach (SpriteRenderer r in Renderers) r.sprite = null; HideWings(); }
 
         /// <summary>Multiplies `m` into the figure's colour (body, hand, hair, headgear; weapons untouched) after Show: the wanted boss
         /// poison / freeze tints (HeroRenderer.WantedFreeze.cs). Show resets every colour each frame, so this never accumulates.</summary>
@@ -188,6 +206,7 @@ namespace ZenoniaProto
             // gear worn on the back (V6.2 Mechanic back cannon, 02/12): drawn whenever the frame has a "back" grip (folded on idle, unfolding
             // and firing on the attack4 finisher), not tied to an equipment slot; behind the body, or in front of it (under the hand and head)
             PlaceWeapon("back", true, backBack, backFront, anim, dir8, frame, tint, orderBase + Ord.Behind, orderBase + Ord.OffhandFront, breathY, orderBase + Ord.OffhandOverHead);
+            PlaceWings(h, dir8, mirror, tint, orderBase, breathY); // worn wings on the frame's neck anchor (HeroLayeredView.Wings.cs)
         }
 
         static void Draw(SpriteRenderer r, Sprite s, bool flip, Color tint, int order)

@@ -176,7 +176,7 @@ namespace ZenoniaProto
         /// <summary>Raises the whole figure (body + gear) off the ground, or steps it sideways; the shadow stays down. `ground` = view-only slide on the ground (figure + shadow).</summary>
         public void Lift(float units, float sideways = 0f, Vector2 ground = default(Vector2))
         {
-            lean.localPosition = new Vector3(sideways + ground.x, units + ground.y, 0f);
+            lean.localPosition = new Vector3(sideways + ground.x + kickShift.x, units + HoverLift + ground.y + kickShift.y, 0f); // + worn wings hover (HeroRenderer.Wings.cs) + skill body kick (HeroRenderer.SkillBodyKick.cs)
             shadow.transform.localPosition = new Vector3(ground.x, ground.y, 0f); // a ground slide (Warrior lunge) takes the shadow along; the lift does not
         }
 
@@ -190,8 +190,9 @@ namespace ZenoniaProto
             float k = 1f - Mathf.Exp(-dt / (walking ? LeanInSeconds : LeanOutSeconds));
             leanAngle += (wantAngle - leanAngle) * k;
             leanDip += (wantDip - leanDip) * k;
-            lean.localRotation = Quaternion.Euler(0f, 0f, leanAngle);
-            lean.localScale = new Vector3(FigureK, FigureK * (1f - leanDip), 1f);
+            TickKick(dt);                                                         // skill body kick (HeroRenderer.SkillBodyKick.cs)
+            lean.localRotation = Quaternion.Euler(0f, 0f, leanAngle + kickDeg);
+            lean.localScale = new Vector3(FigureK * (1f + 0.5f * kickDip), FigureK * (1f - leanDip - kickDip), 1f);
         }
 
         float figureScale = 1f;
@@ -221,6 +222,8 @@ namespace ZenoniaProto
 
         /// <summary>True when this anim + facing has a sheet row to draw.</summary>
         public bool HasAnim(string anim, int dir) { return FrameCount(anim, dir) > 0; }
+        /// <summary>The layered set paints this exact anim (no attack2 / idle stand-in): e.g. the greatsword "cyclone" pose of Blade Cyclone.</summary>
+        public bool HasPaintedAnim(string anim) { return layered != null && layered.Set.HasAnim(anim); }
 
         int weaponArt, shieldArt;
         /// <summary>Shield art of a baked layered skin (class.json weapons[].item of the offhand), wrapping; local look only.</summary>

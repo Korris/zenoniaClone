@@ -4,7 +4,7 @@ namespace ZenoniaProto
 {
     /// <summary>Orthographic follow camera: smooth-damped, clamped to the map, with trauma-based screen shake (camera offset only).</summary>
     [RequireComponent(typeof(Camera))]
-    public class CameraFollow : MonoBehaviour
+    public partial class CameraFollow : MonoBehaviour
     {
         const float SmoothTime = 0.09f;
         /// <summary>RO3 2.5D maps follow a little softer (camera loop round 1, ChatGPT: SmoothDamp 0.12 s).</summary>
@@ -51,6 +51,7 @@ namespace ZenoniaProto
         public static void SkillZoomPulse(float zoomFraction, float ms) { if (FeelConfig.SkillCameraShake) ZoomPulse(zoomFraction, ms); }
 
         static float kickPx, kickLeft, kickTotal;
+        static bool kickDown; // KickDown: the picture jolts straight DOWN and eases back (ease-out cubic), no noise direction
 
         /// <summary>Short, exact screen kick: `px` screen pixels (at 720p) easing to 0 over `ms` (Warrior own slash 22/11: 1.8-2.2 px, 75-85 ms).
         /// Separate from the trauma model, whose small values were invisible. No-op when effects are off.</summary>
@@ -59,7 +60,20 @@ namespace ZenoniaProto
             if (!NetMode.RendersFx || !FeelConfig.FxOn || px <= 0f || ms <= 0f) return;
             kickPx = Mathf.Max(kickLeft > 0f ? kickPx * (kickLeft / kickTotal) : 0f, px);
             kickTotal = kickLeft = ms / 1000f;
+            kickDown = false;
         }
+
+        /// <summary>A slam kick (Frost Barrage v4, ChatGPT 10/12/2026): the picture jolts DOWN `px` 720p pixels on the impact frame and eases back
+        /// over `ms` (ease-out cubic), no sideways noise, nothing before the impact. Overlapping kicks keep the larger remaining one, capped at 7 px.</summary>
+        public static void KickDown(float px, float ms)
+        {
+            if (!NetMode.RendersFx || !FeelConfig.FxOn || px <= 0f || ms <= 0f) return;
+            float left = kickLeft > 0f ? kickPx * (kickDown ? Mathf.Pow(kickLeft / kickTotal, 3f) : kickLeft / kickTotal) : 0f;
+            kickPx = Mathf.Min(7f, Mathf.Max(left, px));
+            kickTotal = kickLeft = ms / 1000f;
+            kickDown = true;
+        }
+
 
         /// <summary>World units per 720p screen pixel at the follow target (ortho: view height; 2.5D perspective: at the target's distance).</summary>
         float UnitsPerPx()
@@ -69,7 +83,7 @@ namespace ZenoniaProto
             return 2f * d * Mathf.Tan(cam.fieldOfView * 0.5f * Mathf.Deg2Rad) / 720f;
         }
 
-        public static void ResetState() { trauma = 0f; punch = 0f; punchDecay = PunchDecayPerSecond; kickLeft = 0f; }
+        public static void ResetState() { trauma = 0f; punch = 0f; punchDecay = PunchDecayPerSecond; kickLeft = 0f; kickDown = false; dirLeft = 0f; rumbleLeft = 0f; }
 
         public void Configure()
         {
@@ -159,14 +173,30 @@ namespace ZenoniaProto
                 var noise = new Vector2(Mathf.PerlinNoise(t, 0.37f) * 2f - 1f, Mathf.PerlinNoise(7.91f, t) * 2f - 1f);
                 shown += noise * (trauma * trauma * FeelConfig.MaxShakeUnits);
             }
+            Vector2 impulse = Vector2.zero; // camera offset in 720p px (camera up = the picture jolts down)
             if (kickLeft > 0f)
             {
                 kickLeft = Mathf.Max(0f, kickLeft - dt);
                 float t = Time.unscaledTime * FeelConfig.ShakeFrequency * 1.6f, k = kickLeft / kickTotal;
                 var n = new Vector2(Mathf.PerlinNoise(t, 3.1f) * 2f - 1f, Mathf.PerlinNoise(5.3f, t) * 2f - 1f);
                 if (n.sqrMagnitude > 1e-4f) n.Normalize(); // full amplitude every frame, direction from the noise
-                shown += n * (kickPx * k * UnitsPerPx());
+                if (kickDown) impulse += new Vector2(0f, kickPx * k * k * k);
+                else impulse += n * (kickPx * k);
             }
+            float udt = Time.unscaledDeltaTime;
+            if (dirLeft > 0f)
+            {
+                dirLeft = Mathf.Max(0f, dirLeft - udt);
+                impulse -= dirKick * DirAmount();                      // camera moves against the wanted picture motion
+            }
+            if (rumbleLeft > 0f)
+            {
+                rumbleLeft = Mathf.Max(0f, rumbleLeft - udt);
+                float t = Time.unscaledTime * 24f;
+                var n = new Vector2(Mathf.PerlinNoise(t, 11.7f) * 2f - 1f, Mathf.PerlinNoise(13.9f, t) * 2f - 1f);
+                impulse += n * (rumblePx * Sq(rumbleLeft / rumbleTotal));
+            }
+            if (impulse.sqrMagnitude > 0f) shown += Vector2.ClampMagnitude(impulse, MaxImpulsePx) * UnitsPerPx();
             Apply(shown);
         }
     }

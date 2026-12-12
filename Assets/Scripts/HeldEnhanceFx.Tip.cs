@@ -22,8 +22,8 @@ namespace ZenoniaProto
                 return;
             }
             if (tipBlade == null) { tipBlade = NewSprite(FxSprites.TipBlade()); tipSpark = NewSprite(FxSprites.Flame()); }
-            Vector3 tip = art.TransformPoint(baked.Tip);
-            Vector2 dir = ((Vector2)art.TransformVector(baked.TipDir)).normalized; // world: follows the swing, flips and rotation
+            Vector3 tip = space.TransformPoint(baked.Tip);
+            Vector2 dir = ((Vector2)space.TransformVector(baked.TipDir)).normalized; // world: follows the swing, flips and rotation
             Quaternion rot = Quaternion.Euler(0f, 0f, Mathf.Atan2(dir.y, dir.x) * Mathf.Rad2Deg - 90f); // sprites point up (+Y)
             float breath = 0.875f + 0.125f * Mathf.Sin((now + phase) / TipBreathSec * Mathf.PI * 2f);
             float length = TipLength * fit * breath, a = alpha * (motion == 2 ? TipInAction : 1f);

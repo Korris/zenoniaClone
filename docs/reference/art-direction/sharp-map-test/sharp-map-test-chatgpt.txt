@@ -1,0 +1,22 @@
+
+Chỉnh sửa
+ChatGPT đã nói:
+
+Hướng giữ hero cũ và vẽ map sắc nét hoàn toàn đáng thử. Có khả năng tiết kiệm rất nhiều công sức so với việc vẽ lại toàn bộ sprite và animation của sáu class.
+
+Bản map thử nghiệm sử dụng phong cách Anime Cel-Shaded Environment:
+
+Viền đá, cầu gỗ và cầu thang rõ ràng hơn.
+
+Shading phân mảng sáng tối, tương đồng với hero gốc.
+
+Giảm chất hội họa mềm, tăng độ rõ của hình khối.
+
+Giữ bảng màu Frost Hollow.
+
+Dự kiến độ đồng bộ với hero và quái cũ sẽ tăng. Riêng cây hiện tại cần kiểm tra trong game, chưa nên quyết định vẽ lại.
+
+Đề xuất: cài thử riêng mảnh nền này, giữ nguyên hero, quái, cây, VFX và Environment Harmony. So sánh trực tiếp ở zoom thường trước khi chọn hướng hội họa chính thức.
+
+Lưu ý dev kiểm tra lại mép chunk, footprint vách đá và collision cầu thang vì bản vẽ mới giữ bố cục gần đúng nhưng không bảo đảm trùng từng pixel với nền gốc.
+

@@ -34,7 +34,7 @@ namespace ZenoniaProto
             go.transform.SetParent(ctx.Body.Hero.transform.parent, false); // not under the run / zone: those may end before the sound should
             AudioSource src = go.AddComponent<AudioSource>();
             src.clip = Resources.Load<AudioClip>("Audio/sfx/" + path);
-            src.loop = true; src.spatialBlend = 0f; src.volume = volume; src.playOnAwake = false;
+            src.loop = true; src.spatialBlend = 0f; src.volume = volume * AudioPrefs.SfxVolume; src.playOnAwake = false;
             src.Play();
             Object.Destroy(go, seconds);
         }

@@ -38,6 +38,7 @@ namespace ZenoniaProto
         bool following;
         Vector2 anchor;
         float age, endMs;
+        int overBase = int.MinValue;   // OverAt: Band.Over layers sort from this order instead of the FX band (y-sorted behind a hero)
         ParticleSystem motes, sparkles;
 
         /// <summary>The crowd dim given at creation: 1 = the local player's own cast (or one landing on them), 0.7 = party, lower = anyone else.</summary>
@@ -83,6 +84,10 @@ namespace ZenoniaProto
         }
 
         Layer Last { get { return layers[layers.Count - 1]; } }
+
+        /// <summary>Band.Over layers sort from `baseOrder` (+ their order) instead of the shared FX band: an impact standing BEHIND a hero
+        /// (Cryo Punch detonation up the screen, 10/12/2026) sorts just behind that hero instead of over everyone.</summary>
+        public ClericLightFx OverAt(int baseOrder) { overBase = baseOrder; return this; }
 
         /// <summary>The last added layer drifts up `dy` units over its life (same ease-out as its size): emblems, rings rising round the body.
         /// Vertical: up the standing picture on the 2.5D / 3D maps (ClericLightFxView25D), + y on the flat 2D view.</summary>
@@ -235,7 +240,7 @@ namespace ZenoniaProto
                 l.R.transform.localScale = new Vector3(w, h, 1f);
                 if (l.RevealMs > 0f) LightSkillAssets.SetReveal(l.R, local / l.RevealMs);
                 Turn(l, deep, tilt);
-                l.R.sortingOrder = l.Band == Band.Ground ? UltimateFx.GroundFxOrder + l.Order : l.Band == Band.Over ? FeelConfig.FxOrder - 20 + l.Order : l.Band == Band.Front ? front + l.Order : behind + l.Order;
+                l.R.sortingOrder = l.Band == Band.Ground ? UltimateFx.GroundFxOrder + l.Order : l.Band == Band.Over ? (overBase != int.MinValue ? overBase : FeelConfig.FxOrder - 20) + l.Order : l.Band == Band.Front ? front + l.Order : behind + l.Order;
                 LightSkillAssets.Set(l.R, l.Alpha * fadeIn * fadeOut * kind * PhaseGain(l, local), l.DissolveMs > 0f ? Mathf.Clamp01((local - (span - l.DissolveMs)) / l.DissolveMs) : l.Dissolve ? Mathf.SmoothStep(0f, 1f, Mathf.Clamp01((u - 0.35f) / 0.65f)) : -1f);
                 if (l.Arc)
                 {

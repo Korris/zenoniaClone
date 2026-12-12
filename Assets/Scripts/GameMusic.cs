@@ -6,13 +6,16 @@ namespace ZenoniaProto
     /// Looping background music from Resources/Audio/music (frost-hollow, oakhaven-village). Play() fades the new track in and the old one
     /// out (two sources), so a map change never cuts the music abruptly. Unscaled time: hit-stop and the paused inventory do not affect it.
     /// PlayJingle plays a short one-shot track (the Card Duel result music) on a third source: the background music ducks to silence while it plays and fades back in after it,
-    /// and the same Settings switch (AudioPrefs.MusicOn) mutes it.
+    /// and the same Settings slider (AudioPrefs.MusicVolume, 0 = off) scales / mutes it. The slider applies live, also mid-fade and while ducked.
     /// </summary>
     public class GameMusic : MonoBehaviour
     {
-        public const float Volume = 0.55f;
+        public const float Volume = 0.55f; // full slider; the player's level multiplies it (Level)
         const float FadeSeconds = 1.2f, DuckFadeSeconds = 0.25f;
         static GameMusic instance;
+
+        /// <summary>Source volume the music aims for now: Volume x the Settings music slider (0 when the slider is at 0).</summary>
+        static float Level { get { return Volume * AudioPrefs.MusicVolume; } }
         AudioSource current, previous, jingle;
         string playing;
 
@@ -35,7 +38,7 @@ namespace ZenoniaProto
             if (clip == null) { Debug.LogWarning("[ZenoniaProto] Missing jingle Resources/Audio/music/" + track); return; }
             instance.jingle.Stop();
             instance.jingle.clip = clip;
-            instance.jingle.volume = Volume;
+            instance.jingle.volume = Level;
             instance.jingle.Play();
         }
 
@@ -68,8 +71,9 @@ namespace ZenoniaProto
         {
             float step = Time.unscaledDeltaTime / FadeSeconds * Volume;
             bool ducked = jingle.isPlaying; // a jingle owns the speakers: the map music keeps its place but goes quiet, then fades back in
-            jingle.volume = AudioPrefs.MusicOn ? Volume : 0f;
-            current.volume = Mathf.MoveTowards(current.volume, AudioPrefs.MusicOn && !ducked ? Volume : 0f, ducked ? Time.unscaledDeltaTime / DuckFadeSeconds * Volume : step); // Settings switch: fades out / back in, the track keeps its place
+            float level = Level;
+            jingle.volume = level;
+            current.volume = Mathf.MoveTowards(current.volume, ducked ? 0f : level, ducked ? Time.unscaledDeltaTime / DuckFadeSeconds * Volume : step); // Settings slider: fades to the new level (to 0 = off), the track keeps its place
             previous.volume = Mathf.MoveTowards(previous.volume, 0f, step);
             if (previous.isPlaying && previous.volume <= 0f) previous.Stop();
         }

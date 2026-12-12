@@ -5,7 +5,8 @@ namespace ZenoniaProto
 {
     /// <summary>
     /// Ranged combo shot (web fireComboBolt + projectile-hit-system): wizard magic bolts / arcane orb and mechanic bullets / plasma
-    /// cannon. Hits the first monster it touches; a bolt with ExplodeRadius bursts and damages everything inside the radius.
+    /// cannon. Hits the first monster it touches; a bolt with ExplodeRadius bursts and damages everything inside the radius; a Pierce bolt
+    /// (Battlemage hit 4 ice wave, 10/12/2026) flies its whole range and hits every monster on its line once.
     /// Game feel: hit-stop, camera trauma, impact sparks + white flash (via Monster.TakeHit), additive glow copy, blast FX.
     /// </summary>
     public partial class ComboProjectile : MonoBehaviour
@@ -33,6 +34,7 @@ namespace ZenoniaProto
         VfxSet vfx;             // painted projectile sheet (null = procedural rig / sprite fallback)
         float animT;
         Zone homeZone;          // the pool is shared; a bolt flies in the zone that fired it
+        readonly List<Monster> pierced = new List<Monster>(); // Pierce: monsters this shot already hit (each once)
 
         public static void Init(Transform parent) { root = parent; Pool.Clear(); }
 
@@ -77,6 +79,7 @@ namespace ZenoniaProto
                 Pool.Add(p);
             }
             p.def = bolt; p.pos = pos; p.dir = dir; p.atk = atk; p.mult = mult; p.knockback = knockback; p.finisher = finisher; p.fxFolder = fxFolder; p.pal = palette; p.critBonus = critBonus; p.src = src; p.netId = boltId; p.predictedOwner = null;
+            p.pierced.Clear();
             p.reach = Mathf.Max(1f, bolt.Range - rangeCut);
             p.life = p.reach / bolt.Speed;
             p.homeZone = Zone.Main;
@@ -160,6 +163,9 @@ namespace ZenoniaProto
         /// <summary>Wizard bolt drawn by the light FX (WizardAttackLightFx, 2026-11-21) instead of the painted wizard-v4 frames / ArcaneBoltRig.</summary>
         bool IceLight { get { return def.Style == BoltStyle.Arcane && WizardAttackLightFx.Active; } }
 
+        /// <summary>Battlemage: the bolt is still within PunchReach of the fist (the direct punch landed, Strike's +20 %), for the impact picture.</summary>
+        bool FistLanded { get { return def.PunchReach > 0f && reach - life * def.Speed <= def.PunchReach; } }
+
         void Update()
         {
             Zone.Enter(homeZone);
@@ -171,6 +177,7 @@ namespace ZenoniaProto
                 for (int i = 0; i < steps; i++)
                 {
                     pos += dir * (dist / steps);
+                    if (def.Pierce) { if (NetMode.IsAuthority) PierceHits(); else PierceVisuals(); continue; } // flies its whole range, hits every monster once
                     if ((NetMode.IsAuthority ? HitSomething() : predictedOwner != null && PredictedImpact())) { gameObject.SetActive(false); return; } // a client bolt is only a picture: the server decides what it hits
                 }
                 life -= dt;
@@ -214,6 +221,53 @@ namespace ZenoniaProto
             return false;
         }
 
+        /// <summary>Pierce (Battlemage ice wave): every live monster the oriented wave box touches and this shot has not hit yet.</summary>
+        bool PierceTouches(Monster m)
+        {
+            if (m.IsDying || pierced.Contains(m)) return false;
+            Rect b = m.Box;
+            return Rpg.PierceWaveRules.Overlaps(pos.x, pos.y, dir.x, dir.y, def.W, def.H, b.xMin, b.yMin, b.xMax, b.yMax);
+        }
+
+        /// <summary>Authority: hit each newly touched monster once (2.2x, crit roll, push along the wave); the shot flies on.</summary>
+        void PierceHits()
+        {
+            IReadOnlyList<Monster> monsters = Monster.All;
+            for (int i = 0; i < monsters.Count; i++)
+            {
+                Monster m = monsters[i];
+                if (!PierceTouches(m)) continue;
+                bool first = pierced.Count == 0;
+                pierced.Add(m);
+                bool crit = Random.value < CritChance + critBonus;
+                int dmg = CombatMath.Damage(atk, mult * (crit ? 1.6f : 1f), m.Def);
+                m.TakeHit(dmg, dir * knockback, crit, finisher, true, src);
+                PierceHitFx(m);
+                if (first && Mine) { GameClock.HitStop(FeelConfig.BoltHitStopMs(true)); CameraFollow.AddTrauma(FeelConfig.TraumaBlast); } // once per wave, the shooter only
+            }
+        }
+
+        /// <summary>Client (predicted or another player's wave): the hit picture on each monster proxy it passes; the server deals the damage.</summary>
+        void PierceVisuals()
+        {
+            IReadOnlyList<Monster> monsters = Monster.All;
+            for (int i = 0; i < monsters.Count; i++)
+            {
+                Monster m = monsters[i];
+                if (!PierceTouches(m)) continue;
+                pierced.Add(m);
+                PierceHitFx(m);
+            }
+        }
+
+        void PierceHitFx(Monster m)
+        {
+            if (!NetMode.RendersFx) return;
+            if (def.Style == BoltStyle.Arcane) ClassSfx.BoltImpact(HeroClass.Wizard, false);
+            if (IceLight) WizardAttackLightFx.Impact(m.Feet, false, 0f, src, WizardAttackLightFx.Shot.Wave, false, dir);
+            else RuneFx.Impact(m.Feet + new Vector2(0f, VisualLift), pal);
+        }
+
         /// <summary>Impact visuals per style: wizard starburst + crystal shards, cleric gold pillar, mechanic starburst + sparks + dust.</summary>
         void HitFx(bool blast)
         {
@@ -229,7 +283,7 @@ namespace ZenoniaProto
             if (vfx != null) { PaintedHitFx(at, blast); return; }
             switch (def.Style)
             {
-                case BoltStyle.Arcane: if (IceLight) WizardAttackLightFx.Impact(pos, blast, def.ExplodeRadius, src); else if (blast) RuneFx.FinisherBurst(at, def.ExplodeRadius, pal); else RuneFx.Impact(at, pal); break;
+                case BoltStyle.Arcane: if (IceLight) WizardAttackLightFx.Impact(pos, blast, def.ExplodeRadius, src, WizardAttackLightFx.ShotFor(def), FistLanded, dir); else if (blast) RuneFx.FinisherBurst(at, def.ExplodeRadius, pal); else RuneFx.Impact(at, pal); break;
                 case BoltStyle.HolyArrow: if (ClericLightLook.Active) ClericAttackLightFx.Impact(pos, blast, def.ExplodeRadius, src); else HolySmite.Impact(pos, blast); break;
                 case BoltStyle.Plasma: if (TechLight) MechanicAttackLightFx.Impact(at, blast, def.ExplodeRadius, def.Scale > 1f && !blast, src); else MechanicFx.Impact(at, blast, pal); break;
                 case BoltStyle.Arrow: ArrowBoltRig.Impact(at, def.Scale > 1f, pal); break;
@@ -243,8 +297,14 @@ namespace ZenoniaProto
         void Strike(Monster m, Vector2 knock, bool blast)
         {
             bool crit = Random.value < CritChance + critBonus;
-            int dmg = CombatMath.Damage(atk, mult * (crit ? 1.6f : 1f), m.Def);
+            float m0 = mult;
+            if (!blast && def.PunchReach > 0f && reach - life * def.Speed <= def.PunchReach) { m0 *= def.PunchBonus; knock = dir * def.PunchStagger; } // Battlemage: the fist itself landed
+            int dmg = CombatMath.Damage(atk, m0 * (crit ? 1.6f : 1f), m.Def);
             m.TakeHit(dmg, knock, crit, blast, vfx != null || def.Style == BoltStyle.HolyArrow || def.Style == BoltStyle.Plasma || def.Style == BoltStyle.Arcane || def.Style == BoltStyle.Arrow, src); // a crit no longer doubles the push (2026-11-15)
+            // Battlemage combo v2 (10/12 capture): the bolt flies on the hero's feet line and touches the monster box at its near edge, so its burst
+            // floated beside / above a monster standing lower or higher; the picture end point (not the hit) moves to the monster: its feet line,
+            // halfway into its body. Server and client both send / draw this point.
+            if (!blast && def.PunchReach > 0f) pos = new Vector2(Mathf.Lerp(pos.x, m.Feet.x, 0.5f), m.Feet.y);
             if (!blast) { HitFx(false); NetEventBus.BoltEnd(netId, pos, false); }
             if (Mine) GameClock.HitStop(FeelConfig.BoltHitStopMs(blast));
             if (!blast && Mine) CameraFollow.AddTrauma(crit ? FeelConfig.TraumaCrit : FeelConfig.TraumaBolt); // a blast shakes once in Explode; only the shooter's screen

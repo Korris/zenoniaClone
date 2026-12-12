@@ -136,7 +136,7 @@ namespace ZenoniaProto
         {
             public Renderer[] Parts;
             public float Phase;
-            float near; // 0..1, eased
+            float near, baseColW = -1f, baseRate = -1f; Vector3[] baseSc; ParticleSystem motes; // 0..1, eased
             const float NearDim = 0.3f, NearX = 34f, NearY = 30f; // world units: about 2 tiles either side of the column, 2 tiles deep
             void Update()
             {
@@ -149,7 +149,33 @@ namespace ZenoniaProto
                 }
                 near = Mathf.MoveTowards(near, inside ? 1f : 0f, Time.deltaTime * 3f);
                 float k = MapPortalExits.Breath(Time.time, Phase) * (1f - NearDim * near);
-                for (int i = 0; i < Parts.Length; i++) LightSkillAssets.Set(Parts[i], k);
+                MapAtmosphereConfig.PortalProfile pf = MapAtmosphere.Portal;
+                if (pf != null)
+                {
+                    // Town portal V1.2: halo = ground glow, pool, column bands = outer glow (also narrower), core; each its own day / night multiplier
+                    float n = MapAtmosphere.Night;
+                    LightSkillAssets.Set(Parts[0], k * Mathf.Lerp(pf.groundDay, pf.groundNight, n));
+                    LightSkillAssets.Set(Parts[1], k * Mathf.Lerp(pf.poolDay, pf.poolNight, n));
+                    LightSkillAssets.Set(Parts[2], k * Mathf.Lerp(pf.outerDay, pf.outerNight, n));
+                    LightSkillAssets.Set(Parts[3], k * Mathf.Lerp(pf.coreDay, pf.coreNight, n));
+                    if (baseSc == null)   // Portal_Sanctuary extras (haloScale / heightScale / moteMul): remember the original sizes once; nothing here touches the collider or the teleport
+                    {
+                        baseSc = new Vector3[Parts.Length]; for (int i = 0; i < Parts.Length; i++) baseSc[i] = Parts[i].transform.localScale;
+                        Transform mt = transform.Find("Motes"); motes = mt != null ? mt.GetComponent<ParticleSystem>() : null; if (motes != null) baseRate = motes.emission.rateOverTime.constant;
+                        if (pf.haloScale != 1f || pf.heightScale != 1f)
+                        {
+                            for (int i = 0; i < 2; i++) { Vector3 b = baseSc[i]; Parts[i].transform.localScale = new Vector3(b.x * pf.haloScale, b.y * pf.haloScale, b.z); baseSc[i] = Parts[i].transform.localScale; }
+                            for (int i = 2; i < 4; i++) { Vector3 b = baseSc[i]; Parts[i].transform.localScale = new Vector3(b.x, b.y * pf.heightScale, b.z); baseSc[i] = Parts[i].transform.localScale; }
+                        }
+                        if (motes != null && pf.moteMul != 1f) { var em = motes.emission; em.rateOverTime = baseRate * pf.moteMul; }
+                    }
+                    if (baseColW < 0f) baseColW = baseSc[2].x;
+                    Vector3 sc = Parts[2].transform.localScale; sc.x = baseColW * Mathf.Lerp(pf.radiusDay, pf.radiusNight, n); Parts[2].transform.localScale = sc;
+                    return;
+                }
+                // atmosphere maps: ground light (parts 0-1) dimmer at night, column + core (2-3) a little dimmer all day (review 2, P2.2)
+                float ground = Mathf.Lerp(1f, MapAtmosphere.PortalNightGroundMul, MapAtmosphere.Night);
+                for (int i = 0; i < Parts.Length; i++) LightSkillAssets.Set(Parts[i], k * (i < 2 ? ground : MapAtmosphere.PortalBeamMul * Mathf.Lerp(1f, MapAtmosphere.PortalBeamNightMul, MapAtmosphere.Night)));
             }
         }
     }

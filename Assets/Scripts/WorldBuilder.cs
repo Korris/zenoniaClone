@@ -39,6 +39,7 @@ namespace ZenoniaProto
             NullstarAmbience.Build(mapRoot, map);   // Nullstar Wastes (06/12/2026): void ash, abyssal breath, dead-star crater pulse, cliff veins (no-op elsewhere)
             UnderwaterAmbience.Build(mapRoot, map); // underwater map (Lunar Reef Temple, 05/12/2026): caustics, light shafts, bubbles, plankton, kelp, pearl glow (no-op elsewhere)
             BuildSolidOverlay(map);
+            MapAtmosphere.Build(mapRoot, map); // per-map atmosphere (grade, canopy sway, air / ground layers) from Data/maps/atmosphere/<id>.json; no-op without it
         }
 
         /// <summary>Frees the backdrop textures (every chunk) and the minimap picture of a map that is no longer shown.</summary>

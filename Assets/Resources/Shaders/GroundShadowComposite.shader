@@ -20,6 +20,7 @@ Shader "Hidden/ZenoniaProto/GroundShadowComposite"
             #pragma fragment frag
             #include "UnityCG.cginc"
             sampler2D _GroundShadowMask;
+            float _ShadowSurfaceOn;     // 1 = the mask carries a per-blob surface tint in g, b, a (RGBA target); 0 = single map tint (R8 target)
             float4 _GroundShadowRect;   // xy = world min of the mask, zw = 1 / world size
             float4 _GroundShadowTint;   // rgb = shadow colour, a = alpha cap
             float4 _Dapple25D;          // x = strength (0 = off), y = 1 / spot size (world units), z = drift speed, w = warm boost inside a fleck
@@ -46,7 +47,8 @@ Shader "Hidden/ZenoniaProto/GroundShadowComposite"
             half4 frag(v2f i) : SV_Target
             {
                 float inside = step(0.0, i.uv.x) * step(i.uv.x, 1.0) * step(0.0, i.uv.y) * step(i.uv.y, 1.0);
-                float a = min(tex2D(_GroundShadowMask, i.uv).r, _GroundShadowTint.a) * inside;
+                float4 mk = tex2D(_GroundShadowMask, i.uv);
+                float a = min(mk.r, _GroundShadowTint.a) * inside;
                 clip(a - 0.002); // most of the screen has no shadow: skip the blend there (27/11 perf: a full-screen multiply at 3440x1440 on an iGPU)
                 float3 boost = float3(1, 1, 1);
                 if (_Dapple25D.x > 0.0)
@@ -60,7 +62,9 @@ Shader "Hidden/ZenoniaProto/GroundShadowComposite"
                     boost = lerp(float3(1, 1, 1), _Sun25D.rgb * (1.0 + _Dapple25D.w), fleck);
                 }
                 if (_Fog25D.z > 0.0) a *= 1.0 - saturate((distance(i.world, _WorldSpaceCameraPos) - _Fog25D.x) * _Fog25D.y) * _Fog25D.z;
-                return half4(lerp(float3(1, 1, 1), _GroundShadowTint.rgb, a) * boost, 1); // multiply: ground x (1 - a + a * tint)
+                float3 tc = _GroundShadowTint.rgb;
+                if (_ShadowSurfaceOn > 0.5 && mk.a > 0.02) tc = float3(mk.a, mk.g, mk.b);   // surface tint of the blob (static prop shadows have none: map tint)
+                return half4(lerp(float3(1, 1, 1), tc, a) * boost, 1); // multiply: ground x (1 - a + a * tint)
             }
             ENDCG
         }

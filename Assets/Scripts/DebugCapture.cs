@@ -22,6 +22,7 @@ namespace ZenoniaProto
     ///   --solids                          start with the collision tint on
     ///   --skill-at 1.5,9                  press the class skill (L) at those seconds after start
     ///   --dummies N                       spawn N frost slimes in front of the hero (skill / AoE targets)
+    ///   --dummy-line                      lay the dummies one behind another straight ahead, 16 units apart (piercing shots)
     ///   --dummy-grid                      lay the dummies out as a 10-wide grid round the hero, all on screen (FPS runs with 70 monsters in view)
     ///   --nobloom                         disable the bloom post effect (A/B for blown-out FX)
     ///   --run-seconds N                   quit after N seconds (no screenshots); with --perf logs every frame slower than 16 ms
@@ -42,7 +43,7 @@ namespace ZenoniaProto
     ///   --open-settings / --open-quests   the Settings window (gear button) / the quest list, after spawning
     ///   --hud web|mobile                  HUD layout (HudLayout): web = PC (default on desktop: RO3 hotbar + bottom-left chat), mobile = touch controls
     ///   --chat-demo / --open-chat / --close-chat / --chat-focus  four sample chat lines / chat panel open / collapsed / typing (as Enter), after spawning
-    ///   --settings-show on,off            draw the music / sound switches in these states (display only, PlayerPrefs untouched)
+    ///   --settings-show 0.4,1             draw the music / sound sliders at these levels 0..1 (on = 1, off = 0; display only, PlayerPrefs untouched)
     ///   --settings-press ChangeHero       click that button of the open Settings window (not the switches: they save to PlayerPrefs)
     ///   --skill-ui "1=open;2=learn:0;3=slot:2"  skill tree UI script, see DebugCapture.Skills.cs
     ///   --ui new|old / --ui-new bag,skill / --kit-sheet  Adventure Paper rebuild: screen switches and the kit gallery, see DebugCapture.UiRedesign.cs
@@ -59,7 +60,7 @@ namespace ZenoniaProto
     {
         GameSession session;
         string recordArg, classArg, faceArg, shotPath, botArg, petArg;
-        float[] shotTimes, skillTimes;
+        float[] shotTimes, skillTimes; int[] skillIdx;
         int dummies;
         string[] dummyTypes; // --dummy-types: MonsterDef.ByType ids cycled by the dummies (RO Soft monster redraw captures)
         float dummyDist = 30f;
@@ -113,6 +114,14 @@ namespace ZenoniaProto
             return i >= 0 && i + 1 < a.Length ? a[i + 1] : null;
         }
 
+        /// <summary>--settings-show level: "on" = 1, "off" = 0, else a number 0..1.</summary>
+        static float ShowLevel(string s)
+        {
+            if (s == "on") return 1f;
+            float v;
+            return float.TryParse(s, System.Globalization.NumberStyles.Float, System.Globalization.CultureInfo.InvariantCulture, out v) ? Mathf.Clamp01(v) : 0f;
+        }
+
         void Parse(string[] a)
         {
             classArg = Arg(a, "--class");
@@ -158,10 +167,12 @@ namespace ZenoniaProto
             if (dm != null) dummies = int.Parse(dm);
             dummyOnce = Array.IndexOf(a, "--dummy-once") >= 0;
             dummyGrid = Array.IndexOf(a, "--dummy-grid") >= 0;
+            dummyLine = Array.IndexOf(a, "--dummy-line") >= 0;
             string dt = Arg(a, "--dummy-types");
             if (dt != null) dummyTypes = dt.Split(',');
             shotTimes = Times(Arg(a, "--shots"));
             skillTimes = Times(Arg(a, "--skill-at"));
+            string si = Arg(a, "--skill-idx"); if (!string.IsNullOrEmpty(si)) { string[] sp = si.Split(','); skillIdx = new int[sp.Length]; for (int q = 0; q < sp.Length; q++) int.TryParse(sp[q], out skillIdx[q]); }   // --skill-idx 0,5: tree skill index per --skill-at time (0 Cryo Punch ... 5 Absolute Frost)
             skillUi = Arg(a, "--skill-ui");
             UiScreens.ApplyArgs(Arg(a, "--ui"), Arg(a, "--ui-new")); // old / rebuilt look per screen, before anything is built
         }
@@ -241,7 +252,7 @@ namespace ZenoniaProto
             if (bagUi != null) InventoryPanel.TestUi(bagUi);
             if (Array.IndexOf(Environment.GetCommandLineArgs(), "--open-settings") >= 0) SettingsWindow.Open(); // what the gear button calls
             string show = Arg(Environment.GetCommandLineArgs(), "--settings-show"); // e.g. on,off: switch art only, PlayerPrefs untouched
-            if (show != null) { string[] s = show.Split(','); SettingsWindow.TestShow(s[0] == "on", s.Length > 1 && s[1] == "on"); }
+            if (show != null) { string[] s = show.Split(','); SettingsWindow.TestShow(ShowLevel(s[0]), s.Length > 1 ? ShowLevel(s[1]) : 0f); }
             string press = Arg(Environment.GetCommandLineArgs(), "--settings-press"); // e.g. ChangeHero: clicks that button of the open Settings window
             if (press != null) { GameObject b = GameObject.Find("SettingsWindow/Window/" + press); if (b != null) b.GetComponent<UnityEngine.UI.Button>().onClick.Invoke(); }
             if (Array.IndexOf(Environment.GetCommandLineArgs(), "--open-quests") >= 0) QuestLogWindow.Open();  // a window on the same frame, to compare with
@@ -269,11 +280,12 @@ namespace ZenoniaProto
 
         IEnumerator CastSkills(float start)
         {
-            foreach (float at in skillTimes)
+            for (int n = 0; n < skillTimes.Length; n++)
             {
+                float at = skillTimes[n];
                 while (Time.realtimeSinceStartup - start < at) yield return null;
                 HeroController h = GameSession.Hero;
-                Debug.Log("[ZenoniaProto] skill cast at " + at + " => " + (h != null && h.TryCastSkill()));
+                Debug.Log("[ZenoniaProto] skill cast at " + at + " => " + (h != null && (skillIdx != null && n < skillIdx.Length ? h.TryCastSkill(skillIdx[n]) : h.TryCastSkill())));
                 lastCastTime = Time.realtimeSinceStartup;
             }
         }
@@ -286,6 +298,7 @@ namespace ZenoniaProto
             for (int i = 0; i < dummies; i++)
             {
                 Vector2 p = hero.Position + fwd * (dummyDist + (i % 3) * 9f) + side * ((i - dummies * 0.5f) * 9f);
+                if (dummyLine) p = hero.Position + fwd * (dummyDist + i * 16f) + side * (i % 2 == 0 ? 3f : -3f); // a line straight ahead, 16 apart
                 if (dummyGrid) p = hero.Position + new Vector2((i % 10 - 4.5f) * 26f, (i / 10 - 3f) * 18f + 6f); // 10 x 7: ~260 x 120 units round the hero
                 MonsterDef def = dummyTypes != null ? MonsterDef.ByType(dummyTypes[i % dummyTypes.Length]) : null;
                 Monster.Create(root, def ?? (i % 3 == 2 ? MonsterDef.IceGoblin : MonsterDef.FrostSlime), p, -1);
