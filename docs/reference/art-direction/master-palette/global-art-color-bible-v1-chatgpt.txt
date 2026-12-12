@@ -1,0 +1,1816 @@
+
+ChatGPT đã nói:
+GLOBAL ART COLOR BIBLE V1.0
+
+Frost Hollow Derived — Unified Soft Fantasy Art Direction
+
+Quyết định của Art Director: Frost Hollow là chuẩn màu và phong cách gốc cho toàn bộ game, nhưng không bắt buộc mọi biome sử dụng màu lạnh của Frost Hollow.
+
+Nếu chỉ sử dụng đúng các màu trong ảnh Master Palette, Clover Meadows sẽ mất màu xanh thiên nhiên, Gilded Dunes mất chất sa mạc, Rootburrow mất bản sắc pha lê tím. Game sẽ đồng màu nhưng không thực sự đồng bộ về mỹ thuật.
+
+Vì vậy, tôi chốt hệ thống Global Master Palette + Approved Biome Extensions. Tất cả asset trong game phải sử dụng màu thuộc hệ thống này, không được tự ý tạo thêm bảng màu riêng.
+
+Bản đặc tả dưới đây có thể lưu vào repo tại docs/art/GLOBAL_ART_COLOR_BIBLE.md và sử dụng làm luật chung cho dev, artist và AI tạo asset.
+
+1. Global Master Palette — 43 màu gốc
+
+Đây là toàn bộ 43 màu từ ảnh Frost Hollow Master Palette đã tạo. Giữ nguyên mã HEX trong ảnh để thống nhất tài liệu tham chiếu.
+
+1.1. Environment — Snow & Stone
+
+Snow Highlight
+
+Tuyết sáng, điểm bắt sáng
+
+#F8FBFF
+
+Snow Light
+
+Màu nền tuyết
+
+#EEF3FA
+
+Snow Shadow
+
+Bóng tuyết
+
+#DCE5F2
+
+Cliff Light
+
+Mặt đá nhận sáng
+
+#C0ADA3
+
+Cliff Mid
+
+Thân đá
+
+#A18D84
+
+Cliff Shadow
+
+Mặt đá khuất sáng
+
+#7D6B64
+
+1.2. Ice & Water
+
+Ice White
+
+Cạnh băng sáng
+
+#F7FFFF
+
+Ice Light
+
+Mặt băng sáng
+
+#D8F6FF
+
+Ice Cyan
+
+Thân băng
+
+#A0E8F7
+
+River Light
+
+Mặt nước nhận sáng
+
+#7ED8E7
+
+River Mid
+
+Màu nước cơ bản
+
+#4FB7CC
+
+River Deep
+
+Nước sâu
+
+#2E8EA6
+
+1.3. Pine & Nature
+
+Pine Snow
+
+Tuyết trên tán cây
+
+#E6EEF2
+
+Pine Light
+
+Lá thông nhận sáng
+
+#AFC8C4
+
+Pine Mid
+
+Thân màu tán thông
+
+#6F9096
+
+Pine Dark
+
+Tán thông khuất sáng
+
+#425C69
+
+Bark Brown
+
+Vỏ cây
+
+#7A604E
+
+Moss Accent
+
+Rêu lạnh, thực vật vùng tuyết
+
+#90B9C4
+
+1.4. Wood & Structure
+
+Wood Light
+
+Gỗ nhận sáng
+
+#D3B28B
+
+Wood Mid
+
+Gỗ cơ bản
+
+#AB8762
+
+Wood Dark
+
+Bóng gỗ
+
+#76553E
+
+Rope / Trim
+
+Dây thừng, nẹp, chi tiết
+
+#B89069
+
+1.5. Hero & Equipment Accents
+
+Gold Accent
+
+Kim loại vàng, trang bị
+
+#F3C45E
+
+Amber Accent
+
+Vàng cam, năng lượng
+
+#E69435
+
+Hero Red
+
+Giáp đỏ, vải đỏ
+
+#C94D44
+
+Crimson Shadow
+
+Bóng giáp đỏ
+
+#8D2F31
+
+Ivory Wing
+
+Lông cánh, ngà, vải trắng
+
+#FFF0D5
+
+Leather Brown
+
+Da, dây đai, phụ kiện
+
+#A86C4A
+
+1.6. Monster — Cold Accents
+
+Rime Frost
+
+Lông băng, mặt sáng
+
+#D8F6FF
+
+Slime Core
+
+Thân slime băng
+
+#8DE7F7
+
+Wolf Cyan
+
+Lông và tinh thể sói băng
+
+#72DAF2
+
+Wolf Deep Cyan
+
+Mặt tối màu xanh băng
+
+#2CA1CD
+
+Creature Outline
+
+Viền quái vật lạnh
+
+#597992
+
+Chuẩn hóa tên Rime Frost thay cho chữ Bime Frost bị sai trên ảnh; mã màu không đổi.
+
+1.7. VFX & Magic
+
+VFX Core White
+
+Lõi phép thuật sáng
+
+#FCFFFF
+
+VFX Bright Ice
+
+Mặt sáng hiệu ứng băng
+
+#B7F5FF
+
+VFX Cyan
+
+Năng lượng băng
+
+#63DCFF
+
+VFX Deep Blue
+
+Viền sâu, mặt tối phép băng
+
+#2697E0
+
+Freeze Shadow
+
+Bóng hiệu ứng đóng băng
+
+#7DA9D8
+
+1.8. UI Palette
+
+UI Frost Panel
+
+Nền panel
+
+#D9ECF7
+
+UI Frost Stroke
+
+Viền panel
+
+#6B8BA8
+
+UI Gold
+
+Phần thưởng, tiêu đề quan trọng
+
+#F1C76A
+
+UI Warning Coral
+
+Cảnh báo
+
+#F17863
+
+UI Success Mint
+
+Thành công, trạng thái bật
+
+#A9E2D7
+
+2. Global Extended Palette
+
+Bảng 43 màu gốc chưa đủ để sản xuất toàn bộ game. Thiếu màu da người, tóc tím, bóng sâu, kim loại tối, cây cỏ và các nguyên tố phép thuật khác.
+
+Tôi bổ sung chính thức 24 màu dùng chung. Đây là phần mở rộng do Art Director quy định, không phải màu trích từ ảnh gốc.
+
+Universal Shadow & Outline
+
+Deep Ink
+
+#30394C
+
+Soft Ink
+
+#49566B
+
+Neutral Shadow
+
+#697487
+
+Warm Shadow
+
+#65534E
+
+Skin & Hair
+
+Skin Highlight
+
+#FFE7CC
+
+Skin Base
+
+#F1C5A0
+
+Skin Shadow
+
+#CA9477
+
+Hair Gold
+
+#E4AA53
+
+Hair Brown
+
+#886049
+
+Hair Dark
+
+#45414E
+
+Nature & Healing
+
+Leaf Light
+
+#BCD88B
+
+Leaf Mid
+
+#86AD65
+
+Leaf Dark
+
+#527C56
+
+Forest Deep
+
+#355746
+
+Healing Mint
+
+#79D7B4
+
+Arcane & Dark Magic
+
+Arcane Light
+
+#DCC5F3
+
+Arcane Mid
+
+#AC8BD8
+
+Arcane Deep
+
+#7559A6
+
+Dark Violet
+
+#493B69
+
+Blood Ruby
+
+#B94B68
+
+Fire & Metal
+
+Flame Light
+
+#FFE0A0
+
+Flame Orange
+
+#F28B43
+
+Steel Light
+
+#B8C4D2
+
+Steel Dark
+
+#52637A
+
+Sau bổ sung, game có 67 màu gốc dùng chung, trước khi tính các biến thể biome.
+
+3. Approved Biome Extensions
+
+Đây là các nhóm màu bổ sung được phép sử dụng để giữ bản sắc từng khu vực. Mỗi biome vẫn phải chia sẻ màu trung tính, vật liệu và quy tắc ánh sáng của Global Master Palette.
+
+3.1. Frost Hollow — Soft Winter
+Trắng tuyết · đá xám ấm · gỗ nâu · thông xanh lạnh · nước cyan
+
+Không cần mở rộng. Sử dụng trực tiếp Master Palette.
+
+Đây là map chuẩn để đối chiếu độ mềm của màu, nét vẽ, độ tương phản và mức độ nổi bật của nhân vật.
+
+3.2. Clover Meadows — Living Meadow
+
+Grass Highlight
+
+#D5E5A5
+
+Grass Light
+
+#B5D18B
+
+Grass Base
+
+#91B66B
+
+Grass Shadow
+
+#6C955A
+
+Deep Foliage
+
+#456A49
+
+Earth Light
+
+#D8C19D
+
+Earth Mid
+
+#B89B77
+
+Flower Cream
+
+#F4E7BD
+
+Cỏ phải xanh mềm, hơi ngả vàng tự nhiên. Không dùng xanh lá điện hoặc xanh neon trên diện tích lớn. Đường đất, gỗ, đá vẫn dùng màu chung.
+
+3.3. Gilded Dunes — Golden Desert
+
+Sand Highlight
+
+#F5E5C4
+
+Sand Light
+
+#E7CFA1
+
+Sand Base
+
+#D8B67F
+
+Sand Shadow
+
+#B89465
+
+Sandstone
+
+#C4A184
+
+Sandstone Deep
+
+#8D6D55
+
+Desert Gold
+
+#D9AF57
+
+Oasis Teal
+
+#639E9C
+
+Sa mạc vàng kem, vàng đất, nâu ấm. Không biến toàn bộ map thành màu cam cháy. Vàng kim loại của trang bị phải nổi hơn vàng cát.
+
+3.4. Rootburrow — Crystal Cavern
+
+Cavern Highlight
+
+#B4A0C9
+
+Cavern Stone
+
+#8C7BA6
+
+Cavern Floor
+
+#716485
+
+Cavern Shadow
+
+#514764
+
+Cavern Depth
+
+#343047
+
+Amethyst
+
+#B58AE6
+
+Rose Crystal
+
+#E5A0CD
+
+Rune Cyan
+
+#70D9E6
+
+Cho phép màu tím. Đây là màu nhận diện của Rootburrow. Tuy nhiên, tím nền phải trầm hơn tím tinh thể; cyan phát quang dành cho rune, nấm và nguồn sáng, không phủ đều toàn hang.
+
+Giữ nguyên atmosphere D1–D3 đã duyệt.
+
+3.5. Thornheart — Golden Sanctuary
+
+Sanctuary Light
+
+#F1DBAF
+
+Golden Earth
+
+#DCC08D
+
+Golden Root
+
+#C6A267
+
+Root Shadow
+
+#967449
+
+Canopy Light
+
+#B9CA78
+
+Canopy Mid
+
+#8BA05A
+
+Canopy Dark
+
+#566D43
+
+Spirit Mint
+
+#A9E3BA
+
+Rừng vàng ấm, xanh lá ngả olive, ánh sáng tự nhiên. Không sử dụng grade tím lạnh của Rootburrow.
+
+Giữ atmosphere D4.1 và Portal Sanctuary đã duyệt.
+
+3.6. Aurelith Capital — Royal Fantasy
+
+Marble Light
+
+#F3E5DB
+
+Marble Base
+
+#DCC5B8
+
+Marble Shadow
+
+#B59D99
+
+Royal Roof Light
+
+#79B6DB
+
+Royal Roof Base
+
+#4889BD
+
+Royal Roof Shadow
+
+#365F8F
+
+Royal Violet
+
+#8C70C4
+
+Royal Gold
+
+#D8AF58
+
+Đá cẩm thạch hồng kem, mái xanh hoàng gia, viền vàng và cờ tím. Không đổi tím hoàng gia sang xanh băng chỉ để giống Frost Hollow.
+
+3.7. Frostfang Den — Frozen Abyss
+
+Frozen Stone Light
+
+#91ABB9
+
+Frozen Stone Base
+
+#657F93
+
+Frozen Stone Dark
+
+#425B70
+
+Abyss Shadow
+
+#2C4055
+
+Glacier Light
+
+#B9E7EF
+
+Glacier Mid
+
+#72B8D0
+
+Glacier Deep
+
+#407E9E
+
+Cold Mist
+
+#A5C2D5
+
+Xanh đá lạnh, sâu và tối hơn Frost Hollow. Tinh thể môi trường không được sáng bằng skill băng của Battlemage.
+
+3.8. Sunken Reliquary — Forgotten Waters
+
+Ruins Light
+
+#E8DDD0
+
+Ruins Stone
+
+#C9B9AB
+
+Ruins Shadow
+
+#938C82
+
+Water Highlight
+
+#91DFD6
+
+Water Base
+
+#4EB8B9
+
+Water Deep
+
+#287F8F
+
+Wet Moss
+
+#80965F
+
+Swamp Foliage
+
+#526D4E
+
+Nước ngọc lam, đá cổ bạc màu, rêu xanh tự nhiên. Giữ khoảng cách màu giữa nước, Hydra xanh lá và hiệu ứng băng cyan.
+
+4. Quy luật màu tổng thể
+Tỷ lệ màu tiêu chuẩn — Environment
+
+70%
+
+20%
+
+10%
+
+70% — Màu nền chủ đạo của biome
+
+20% — Vật liệu phụ, bóng và cấu trúc
+
+10% — Màu nhấn, landmark, nguồn sáng
+
+Đây là tỷ lệ định hướng thị giác, không phải bắt buộc đếm chính xác số pixel.
+
+4.1. Phân cấp saturation
+
+Các giá trị dưới đây là ngưỡng thiết kế tham khảo theo HSV, không phải bộ lọc shader áp cứng lên toàn bộ sprite.
+
+Thành phần
+
+	
+
+Saturation chủ đạo
+
+	
+
+Điểm nhấn tối đa
+
+
+
+
+Nền map
+
+	
+
+10–40%
+
+	
+
+55%
+
+
+
+
+Prop môi trường
+
+	
+
+20–50%
+
+	
+
+70%
+
+
+
+
+Quái thường
+
+	
+
+25–60%
+
+	
+
+80%
+
+
+
+
+Boss
+
+	
+
+30–65%
+
+	
+
+85%
+
+
+
+
+Hero
+
+	
+
+30–65%
+
+	
+
+85%
+
+
+
+
+Trang bị cấp cao
+
+	
+
+40–75%
+
+	
+
+90%
+
+
+
+
+VFX chiến đấu
+
+	
+
+40–85%
+
+	
+
+100%
+
+
+
+
+UI
+
+	
+
+15–50%
+
+	
+
+80%
+
+Nước, tinh thể và nguồn sáng được phép vượt ngưỡng nền thông thường trong phạm vi có kiểm soát.
+
+4.2. Phân cấp điểm nhìn
+
+Combat VFX
+
+Hero / Boss
+
+Monster
+
+Interactive Prop
+
+Environment Prop
+
+Ground / Background
+
+Thứ tự ưu tiên thị giác trong gameplay, không phải thông số luminance tuyệt đối.
+
+Không để map, quái, hero và hiệu ứng cùng tranh nhau độ nổi bật. Khi đứng yên, hero và boss phải được nhận ra trước. Khi chiến đấu, đòn đánh và telegraph phải được đọc rõ nhất.
+
+5. Quy tắc thiết kế MAP
+
+Thuộc tính
+
+	
+
+Luật thiết kế
+
+
+
+
+Bảng màu
+
+	
+
+Global Palette + extension của biome
+
+
+
+
+Vật liệu
+
+	
+
+3–5 cấp sáng tối cho mỗi vật liệu
+
+
+
+
+Nguồn sáng
+
+	
+
+Nhất quán hướng sáng trong asset cùng map
+
+
+
+
+Viền
+
+	
+
+Dùng màu tối cùng họ màu vật liệu
+
+
+
+
+Texture
+
+	
+
+Vẽ tay mềm, chi tiết vừa phải
+
+
+
+
+Mặt đất
+
+	
+
+Không tương phản quá mạnh
+
+
+
+
+Landmark
+
+	
+
+Nổi bật hơn prop thông thường
+
+
+
+
+Bóng
+
+	
+
+Mềm, có tint theo môi trường
+
+
+
+
+Phát sáng
+
+	
+
+Chỉ dành cho vật thể thực sự có năng lượng
+
+Map phải có cảm giác được vẽ trong cùng một thế giới, kể cả khi đổi từ đồng cỏ sang tuyết, sa mạc hoặc hang động.
+
+Không dùng viền đen dày kiểu comic cho cây cối, đá và kiến trúc. Không dùng texture ảnh chụp thật, noise sắc nét hoặc vật liệu PBR quá chân thực trên nền map vẽ tay.
+
+6. Quy tắc thiết kế MONSTER
+
+Mỗi quái vật thông thường sử dụng khoảng 6–12 màu chủ đạo, chia thành màu thân, màu bóng, màu sáng và một nhóm màu nhận diện.
+
+Sói băng
+
+Xanh băng, viền xanh xám
+
+Quái thực vật
+
+Lá xanh tự nhiên, thân gỗ
+
+Quái sa mạc
+
+Vàng cát, nâu ấm
+
+Quái ma thuật
+
+Tím ma thuật có phân cấp
+
+Quy định bắt buộc:
+
+Quái thường không phát sáng toàn thân.
+
+Màu phát quang chỉ chiếm khoảng 5–12% diện tích sprite quái thông thường, trừ sinh vật năng lượng đặc biệt.
+
+Boss được phép tăng diện tích màu nhấn lên 15–25%.
+
+Viền quái phải có màu, không dùng đen tuyệt đối.
+
+Không để màu quái trùng hoàn toàn với nền biome.
+
+Giữ độ tương phản silhouette khi đứng ở vùng sáng và vùng tối.
+
+Các frame walk, idle, attack và death phải sử dụng cùng color ramp.
+
+7. Quy tắc thiết kế HERO, EQUIPMENT & WINGS
+
+Hero có bảng màu nhận diện riêng theo class nhưng phải được lấy từ Global Palette.
+
+Warrior
+
+Đỏ, vàng kim, ngà
+
+Wizard / Battlemage
+
+Tím ma thuật, xanh băng
+
+Cleric
+
+Trắng ngà, vàng, mint
+
+Assassin
+
+Than xanh, tím tối, ruby
+
+Archer
+
+Xanh tự nhiên, da nâu, ngà
+
+Mechanic
+
+Thép, vàng kim, năng lượng lam
+
+Đây là các màu neo của class, không yêu cầu thay thế toàn bộ màu trang phục hiện có.
+
+Trang bị và cánh
+
+Thành phần
+
+	
+
+Quy tắc
+
+
+
+
+Màu chủ đạo
+
+	
+
+60–70%
+
+
+
+
+Màu vật liệu phụ
+
+	
+
+20–30%
+
+
+
+
+Gem, rune, năng lượng
+
+	
+
+5–10%
+
+
+
+
+Trang bị cấp cao
+
+	
+
+Tăng độ tinh xảo và màu nhấn
+
+
+
+
+Cánh
+
+	
+
+Giữ màu class, không phủ glow toàn bộ
+
+
+
+
+Highlight kim loại
+
+	
+
+Mảng sáng có hình khối rõ
+
+
+
+
+Enhance glow
+
+	
+
+Không làm mất màu vật liệu gốc
+
+Không dùng độ rực làm phương pháp duy nhất để thể hiện cấp trang bị. Trang bị mạnh hơn phải khác về hình khối, chi tiết hoặc chất liệu, tùy hệ thống tier.
+
+Harmony Shader vẫn được sử dụng để hòa nhân vật vào môi trường, nhưng không thay đổi màu nhận diện class.
+
+8. Quy tắc thiết kế VFX
+
+Mỗi nguyên tố có một color ramp gồm bóng sâu, màu thân, năng lượng, highlight và lõi sáng.
+
+Ice — Băng
+
+#2697E0
+
+#63DCFF
+
+#B7F5FF
+
+#FCFFFF
+
+Deep blue → Cyan → Bright ice → White
+
+Fire — Lửa
+
+#8D2F31
+
+#C94D44
+
+#F28B43
+
+#FFE0A0
+
+Crimson → Red → Orange → Warm core
+
+Holy — Thánh
+
+#B89069
+
+#F3C45E
+
+#FFE0A0
+
+#FFF0D5
+
+Gold shadow → Gold → Light → Ivory
+
+Nature — Thiên nhiên
+
+#527C56
+
+#86AD65
+
+#BCD88B
+
+#F4E7BD
+
+Forest → Leaf → Light green → Cream
+
+Arcane — Ma thuật
+
+#493B69
+
+#7559A6
+
+#AC8BD8
+
+#DCC5F3
+
+Deep violet → Purple → Arcane light
+
+Healing — Hồi máu
+
+#527C56
+
+#79D7B4
+
+#A9E2D7
+
+#FCFFFF
+
+Green shadow → Mint → Pale mint → White
+
+Dark / Blood — Hắc ám
+
+#30394C
+
+#493B69
+
+#B94B68
+
+#E5A0CD
+
+Ink → Violet → Ruby → Rose
+
+Lightning — Điện
+
+#365F8F
+
+#2697E0
+
+#63DCFF
+
+#FCFFFF
+
+Deep blue → Electric blue → Cyan → White
+Nguyên tắc VFX chiến đấu
+
+Hiệu ứng phải đọc được hình dáng trước khi người chơi cảm nhận ánh sáng.
+
+Ưu tiên sprite có hình khối vẽ tay, sau đó mới thêm shader glow và particle.
+
+Không sử dụng additive trên toàn bộ vật thể đặc.
+
+Lõi trắng thường chỉ chiếm 5–15% diện tích hiệu ứng tại thời điểm cực đại.
+
+Giữ mặt tối hoặc viền màu để đọc silhouette trên map sáng.
+
+Không để bloom làm mất hình dạng sprite.
+
+VFX môi trường luôn nhẹ hơn VFX chiến đấu.
+
+Telegraph không chịu color grade làm thay đổi ý nghĩa cảnh báo.
+
+Riêng Absolute Frost, Cryo Punch và các skill băng đã duyệt: giữ thiết kế hiện tại, chỉ tiếp tục Harmony Pass và điều chỉnh theo độ đọc trên nền sáng/tối. Không vẽ lại chỉ vì thay bảng màu.
+
+9. Quy tắc thiết kế UI
+
+UI phải thống nhất trên toàn bộ thế giới. Không đổi skin UI theo biome.
+
+Settings
+
+Music
+
+65%
+
+Sound effects
+
+85%
+
+Visual effects
+
+ON
+
+Confirm
+
+Minh họa cách phối màu UI chung, không yêu cầu thay layout hoặc asset Settings hiện tại.
+
+UI Token
+
+	
+
+HEX
+
+	
+
+Vai trò
+
+
+
+
+Panel
+
+	
+
+#D9ECF7
+
+	
+
+Nền cửa sổ
+
+
+
+
+Panel highlight
+
+	
+
+#F8FBFF
+
+	
+
+Mép sáng
+
+
+
+
+Border
+
+	
+
+#6B8BA8
+
+	
+
+Viền
+
+
+
+
+Text primary
+
+	
+
+#30394C
+
+	
+
+Chữ chính
+
+
+
+
+Text secondary
+
+	
+
+#49566B
+
+	
+
+Chữ phụ
+
+
+
+
+Disabled
+
+	
+
+#B8C4D2
+
+	
+
+Trạng thái tắt
+
+
+
+
+Primary gold
+
+	
+
+#F1C76A
+
+	
+
+Nút chính, reward
+
+
+
+
+Success
+
+	
+
+#79D7B4
+
+	
+
+Thành công, ON
+
+
+
+
+Warning
+
+	
+
+#E69435
+
+	
+
+Cảnh báo nhẹ
+
+
+
+
+Danger
+
+	
+
+#C94D44
+
+	
+
+Nguy hiểm, lỗi
+
+
+
+
+Danger light
+
+	
+
+#F17863
+
+	
+
+Highlight cảnh báo
+
+
+
+
+HP
+
+	
+
+#C94D44
+
+	
+
+Máu
+
+
+
+
+MP
+
+	
+
+#2697E0
+
+	
+
+Mana
+
+
+
+
+EXP
+
+	
+
+#79D7B4
+
+	
+
+Kinh nghiệm
+
+HUD không chịu ảnh hưởng của ánh sáng ngày đêm hoặc ambient dungeon. Item rarity, trạng thái combat và telegraph sử dụng semantic color thống nhất toàn game; không đổi tùy biome.
+
+10. Quy tắc ánh sáng và bóng đổ
+
+Màu nguồn của sprite không thay đổi tùy giờ. Sự khác biệt ngày, chiều, đêm hoặc dungeon được xử lý bởi atmosphere shader.
+
+Day Neutral
+
+Ánh sáng ban ngày
+
+#FFF4E5
+
+Sunset Warm
+
+Ánh chiều
+
+#E8C5A0
+
+Night Cool
+
+Ánh sáng đêm
+
+#5076BC
+
+Snow Bounce
+
+Ánh phản xạ tuyết
+
+#B7C6E0
+
+Desert Bounce
+
+Ánh phản xạ cát
+
+#E7CFA1
+
+Forest Bounce
+
+Ánh phản xạ cỏ lá
+
+#BCD88B
+
+Cavern Bounce
+
+Ánh phản xạ hang tím
+
+#8C7BA6
+
+Contact shadow theo bề mặt
+
+Bề mặt
+
+	
+
+Tint bóng
+
+	
+
+Alpha khởi điểm
+
+
+
+
+Tuyết
+
+	
+
+#777F9E
+
+	
+
+0.24
+
+
+
+
+Cầu gỗ
+
+	
+
+#6C5948
+
+	
+
+0.26
+
+
+
+
+Đường đá
+
+	
+
+#697487
+
+	
+
+0.24
+
+
+
+
+Đồng cỏ
+
+	
+
+#527C56
+
+	
+
+0.25
+
+
+
+
+Sa mạc
+
+	
+
+#967449
+
+	
+
+0.24
+
+
+
+
+Hang tím
+
+	
+
+#41394F
+
+	
+
+0.28
+
+
+
+
+Hang băng
+
+	
+
+#425B70
+
+	
+
+0.27
+
+
+
+
+Rừng vàng
+
+	
+
+#51452E
+
+	
+
+0.26
+
+Các giá trị là preset khởi điểm cho asset và shader mới. Những profile atmosphere đã review bằng A/B và duyệt trong game được ưu tiên giữ nguyên.
+
+11. Quy định về việc chỉ sử dụng bảng màu
+
+Đây là phần quan trọng nhất khi đưa vào quy trình sản xuất.
+
+Được phép
+
+Màu gốc của asset phải được xây dựng từ các màu đã duyệt trong tài liệu này. Artist được phép nội suy giữa các màu trong cùng color ramp để tạo gradient, khử răng cưa, chuyển sắc và ánh sáng mềm.
+
+Shader được phép tạo ra màu trung gian do ambient, blending, emission, alpha hoặc ánh sáng động.
+
+Không được phép
+
+Tự tạo một palette mới cho từng asset.
+
+Sử dụng màu neon ngẫu nhiên không có vai trò thiết kế.
+
+Dùng đen tuyệt đối #000000 làm viền hoặc bóng vật liệu thông thường.
+
+Dùng trắng tuyệt đối #FFFFFF trên diện tích lớn của môi trường.
+
+Thay đổi màu class giữa các animation.
+
+Thêm màu mới chỉ vì asset trông chưa đủ nổi bật.
+
+Ép tất cả pixel của sprite về các mã HEX cố định bằng palette quantization.
+
+Game đang theo phong cách Soft Fantasy vẽ tay, không phải indexed pixel art. Ép toàn bộ pixel vào một bảng màu hữu hạn sẽ làm mất chuyển sắc, chất liệu và độ mềm của Frost Hollow.
+
+Màu chroma key #00FF00 và #FF00FF vẫn được phép sử dụng khi sản xuất sprite sheet, nhưng không được xuất hiện trong asset sau khi xử lý nền.
+
+Mọi màu neo mới ngoài tài liệu này phải được duyệt và cập nhật version của Art Color Bible.
+
+12. Prompt chuẩn cho AI tạo asset
+
+Từ nay, khi tạo map, monster, hero, weapon, wings, VFX hoặc UI bằng AI, luôn thêm đoạn quy định sau vào prompt.
+
+Viết
+
+GLOBAL ART DIRECTION — FROST HOLLOW DERIVED SOFT FANTASY
+
+Follow GLOBAL_ART_COLOR_BIBLE_V1.0.
+
+Use Frost Hollow as the visual benchmark for color softness, material rendering, controlled saturation, hand-painted shading, colored outlines, and cohesive chibi fantasy proportions.
+
+Use only approved color anchors from the Global Master Palette, Global Extended Palette, and the designated biome or class palette. Intermediate shades, gradients, antialiasing, and lighting blends derived from these colors are allowed.
+
+Maintain clear separation between highlights, midtones, and shadows. Use soft colored shadows instead of pure black. Avoid uncontrolled neon colors, excessive bloom, photorealistic textures, harsh contrast, and random rainbow accents.
+
+Preserve the biome's identity. Do not force a winter palette onto grassland, desert, forest, royal cities, or magical caverns.
+
+Environment art must remain visually subordinate to heroes, monsters, interactive objects, and combat VFX.
+
+Preserve consistent material colors across all animation frames and viewing directions.
+
+The final asset must look like it belongs to the same professionally art-directed 2D chibi fantasy RPG as Frost Hollow.
+
+13. Quy trình áp dụng vào game hiện tại
+
+Không cần vẽ lại toàn bộ game. Tôi chốt triển khai theo thứ tự sau:
+
+Giai đoạn
+
+	
+
+Công việc
+
+	
+
+Ưu tiên
+
+
+
+
+1
+
+	
+
+Lưu Global Art Color Bible vào repo
+
+	
+
+P0
+
+
+
+
+2
+
+	
+
+Tạo palette registry dùng chung cho dev và AI
+
+	
+
+P0
+
+
+
+
+3
+
+	
+
+Hoàn thành Harmony Pass Frost Hollow vòng 2
+
+	
+
+P1
+
+
+
+
+4
+
+	
+
+Kiểm tra các class, weapon, wings theo palette
+
+	
+
+P1
+
+
+
+
+5
+
+	
+
+Review quái theo từng biome
+
+	
+
+P1
+
+
+
+
+6
+
+	
+
+Harmony Pass các map cũ bằng shader trước
+
+	
+
+P1
+
+
+
+
+7
+
+	
+
+Chỉ vẽ lại asset thực sự lệch phong cách
+
+	
+
+P2
+
+
+
+
+8
+
+	
+
+Chuẩn hóa UI và VFX còn lại
+
+	
+
+P2
+
+
+
+
+9
+
+	
+
+Bắt buộc mọi asset mới tuân thủ Color Bible
+
+	
+
+P0 liên tục
+
+Các map đã duyệt không bị mở khóa chỉ vì ban hành bảng màu mới. Chỉ chỉnh sửa khi A/B cho thấy vấn đề đồng bộ thực sự.
+
+14. Cấu trúc lưu trong repo
+Văn bản thuần túy
+docs/
+  art/
+    GLOBAL_ART_COLOR_BIBLE.md
+    palettes/
+      global_master.json
+      global_extended.json
+      biome_palettes.json
+      class_palettes.json
+      vfx_palettes.json
+      ui_tokens.json
+      surface_lighting.json
+    references/
+      FrostHollow_MasterPalette.png
+      FrostHollow_VisualBenchmark.png
+
+Metadata đề xuất:
+
+YAML
+version: 1.0.0
+status: approved
+art_style: Soft Fantasy Chibi
+visual_benchmark: Frost Hollow
+color_space: sRGB
+
+palette:
+  global_master: 43
+  global_extended: 24
+  biome_extensions: 56
+  total_entries: 123
+
+allow_interpolation: true
+allow_lighting_variations: true
+allow_shader_blending: true
+force_pixel_quantization: false
+allow_unapproved_color_anchors: false
+
+123 là số mục màu trong ba bảng chính, bao gồm các mã trùng nhau; không phải số mã HEX duy nhất. Các preset ánh sáng và token ngữ nghĩa được quản lý riêng.
+
+15. Quyết định cuối cùng của Art Director
+Global Art Color Bible V1.0
+Chốt thiết kế
+Màu gốc
+43
+Màu mở rộng
+24
+Biome extensions
+56
+
+ Frost Hollow là chuẩn mỹ thuật toàn game.
+
+ Mỗi biome giữ bản sắc màu riêng.
+
+ Hero, quái, VFX và UI dùng chung hệ màu.
+
+ Không bắt buộc vẽ lại asset cũ.
+
+ Mọi asset mới phải tuân thủ Color Bible.
+
+Các màu mở rộng trong V1.0 là quyết định thiết kế mới dựa trên bản sắc các map hiện có, chưa phải kết quả đo màu từng pixel hoặc kiểm nghiệm A/B toàn bộ biome.
+
+Mục tiêu cuối cùng không phải làm mọi map có màu giống Frost Hollow, mà là làm mọi map có cảm giác được vẽ bởi cùng một đội ngũ họa sĩ đã tạo ra Frost Hollow. Đó mới là sự đồng bộ cần thiết để game đạt chất lượng mỹ thuật thống nhất kiểu Piparune.
+

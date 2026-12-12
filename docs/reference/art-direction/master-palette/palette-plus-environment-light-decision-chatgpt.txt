@@ -1,0 +1,1421 @@
+
+ChatGPT đã nói:
+
+Nên kết hợp cả hai: bảng màu chuẩn khi vẽ asset + ánh sáng môi trường tác động lên nhân vật khi chạy game. Đây là hướng tôi chốt cho toàn bộ game, không riêng Frost Hollow.
+
+Nhận xét của người dùng về cảm giác nhân vật như sticker là đúng về mặt mỹ thuật. Một nhân vật được vẽ đẹp, đúng bảng màu nhưng không chịu ảnh hưởng của ánh sáng xung quanh vẫn có thể trông như được cắt từ một ảnh khác rồi dán vào map.
+
+Tuy nhiên, nếu chỉ dùng shader ám màu để chữa một sprite vốn lệch phong cách thì cũng không giải quyết được tận gốc vấn đề.
+
+1. Kiến trúc màu sắc toàn game
+
+LAYER 1 — Base Art Palette
+
+Bảng màu gốc, chất liệu, nét vẽ, shading
+
+LAYER 2 — Environment Harmony
+
+Ám màu, saturation, contrast theo biome
+
+LAYER 3 — Dynamic Lighting
+
+Ngày đêm, đèn, dung nham, tinh thể, ánh sáng skill
+
+LAYER 4 — Ground Integration
+
+Bóng tiếp xúc, độ cao, bề mặt, che khuất
+
+FINAL IN-GAME CHARACTER
+
+Giữ bản sắc nhân vật nhưng thuộc về môi trường đang đứng
+
+Hệ thống
+
+	
+
+Nhiệm vụ
+
+
+
+
+Base Art Palette
+
+	
+
+Đảm bảo mọi asset có chung ngôn ngữ mỹ thuật
+
+
+
+
+Environment Harmony
+
+	
+
+Làm nhân vật hòa vào tông màu từng vùng
+
+
+
+
+Dynamic Lighting
+
+	
+
+Làm nhân vật phản ứng với ánh sáng tại vị trí thực tế
+
+
+
+
+Ground Integration
+
+	
+
+Làm nhân vật có cảm giác tồn tại trên mặt đất
+
+Không hệ thống nào thay thế hoàn toàn được hệ thống còn lại.
+
+2. Bảng màu chuẩn riêng khi thiết kế hero
+
+Tôi bổ sung vào Color Bible một nhóm gọi là Hero Material Palette. Nhóm này dùng lại các màu đã duyệt, không tạo một palette độc lập mới.
+
+Da nhân vật
+
+Highlight
+
+#FFE7CC
+
+Base
+
+#F1C5A0
+
+Shadow
+
+#CA9477
+Da mềm, tự nhiên, không quá cam.
+
+Tóc vàng
+
+Highlight
+
+#FFE0A0
+
+Base
+
+#E4AA53
+
+Shadow
+
+#886049
+Vàng ấm, không vàng neon.
+
+Kim loại vàng
+
+Highlight
+
+#FFF0D5
+
+Base
+
+#F3C45E
+
+Mid
+
+#E69435
+
+Shadow
+
+#76553E
+Có khối sáng tối, không phát sáng toàn thân.
+
+Kim loại bạc / thép
+
+Highlight
+
+#EEF3FA
+
+Base
+
+#B8C4D2
+
+Mid
+
+#697487
+
+Shadow
+
+#52637A
+Trắng lạnh và bóng xanh xám.
+
+Giáp và vải đỏ
+
+Highlight
+
+#F17863
+
+Base
+
+#C94D44
+
+Shadow
+
+#8D2F31
+Đỏ ấm, giữ sắc đỏ đặc trưng Warrior.
+
+Vải trắng / lông cánh
+
+Highlight
+
+#F8FBFF
+
+Base
+
+#FFF0D5
+
+Shadow
+
+#DCE5F2
+Trắng ngà thay vì trắng cháy.
+
+Da thuộc
+
+Highlight
+
+#D3B28B
+
+Base
+
+#A86C4A
+
+Shadow
+
+#76553E
+Dây đai, túi, giày và chuôi vũ khí.
+
+Viền và bóng sâu
+
+Deep Ink
+
+#30394C
+
+Soft Ink
+
+#49566B
+
+Warm Shadow
+
+#65534E
+Dùng viền có màu, tránh đen tuyệt đối.
+Quy chuẩn khi vẽ hero mới
+
+Thuộc tính
+
+	
+
+Quy chuẩn
+
+
+
+
+Màu gốc
+
+	
+
+Ánh sáng trung tính
+
+
+
+
+Saturation thân chính
+
+	
+
+30–65%
+
+
+
+
+Saturation điểm nhấn
+
+	
+
+65–85%
+
+
+
+
+Diện tích màu rực
+
+	
+
+Khoảng 10–20% sprite
+
+
+
+
+Highlight kim loại
+
+	
+
+Khoảng 5–12% vùng kim loại
+
+
+
+
+Shading
+
+	
+
+3–5 cấp sáng tối mỗi vật liệu
+
+
+
+
+Outline
+
+	
+
+Có màu, mềm hơn viền đen comic
+
+
+
+
+Ánh sáng môi trường
+
+	
+
+Không bake vào sprite
+
+
+
+
+Bóng dưới chân
+
+	
+
+Không bake vào sprite
+
+Không vẽ riêng một Warrior cho map tuyết, một Warrior cho map rừng và một Warrior cho map dung nham. Chỉ cần một bộ sprite gốc, shader xử lý phần môi trường.
+
+3. Environment Harmony V2 — ám màu theo từng biome
+
+Đây là phần quan trọng nhất đối với yêu cầu mới của người dùng.
+
+Tôi muốn khi người chơi di chuyển giữa các vùng, nhân vật thay đổi sắc thái đủ để cảm nhận được môi trường, nhưng vẫn giữ nguyên màu tóc, da, trang phục và bản sắc class.
+
+Mô phỏng nguyên lý ám màu
+
+Màu gốc
+
+0% tint
+
+Frost Hollow
+
+10% tint
+
+Clover Meadows
+
+9% tint
+
+Gilded Dunes
+
+10% tint
+
+Rootburrow
+
+14% tint
+
+Embermaw Caldera
+
+18% tint
+
+Aurelith Capital
+
+5% tint
+Mức ám màu mô phỏng
+
+1.0x
+
+OFF
+Chuẩn
+2x
+Minh họa bằng các màu da, tóc, giáp, vàng kim, lông cánh và thép. Đây là mô phỏng trộn màu đơn giản, chưa bao gồm shader ánh sáng thực tế.
+3.1. Profile chính thức đề xuất
+
+Biome
+
+	
+
+Tint môi trường
+
+	
+
+Strength
+
+	
+
+Saturation
+
+	
+
+Contrast
+
+
+
+
+Frost Hollow
+
+	
+
+#B7C6E0
+
+	
+
+10%
+
+	
+
+0.94
+
+	
+
+0.96
+
+
+
+
+Clover Meadows
+
+	
+
+#B4CBA0
+
+	
+
+9%
+
+	
+
+0.97
+
+	
+
+0.97
+
+
+
+
+Gilded Dunes
+
+	
+
+#E7CFA1
+
+	
+
+10%
+
+	
+
+0.95
+
+	
+
+0.97
+
+
+
+
+Rootburrow
+
+	
+
+#B09BC9
+
+	
+
+14%
+
+	
+
+0.96
+
+	
+
+0.98
+
+
+
+
+Thornheart
+
+	
+
+#D9C891
+
+	
+
+9%
+
+	
+
+0.98
+
+	
+
+0.98
+
+
+
+
+Aurelith Capital
+
+	
+
+#E7D5C3
+
+	
+
+5%
+
+	
+
+0.98
+
+	
+
+0.99
+
+
+
+
+Frostfang Den
+
+	
+
+#91B8D1
+
+	
+
+15%
+
+	
+
+0.95
+
+	
+
+0.98
+
+
+
+
+Sunken Reliquary
+
+	
+
+#A2CFC2
+
+	
+
+10%
+
+	
+
+0.96
+
+	
+
+0.97
+
+
+
+
+Embermaw Caldera
+
+	
+
+#E9A079
+
+	
+
+18%
+
+	
+
+0.97
+
+	
+
+0.98
+
+
+
+
+Aetherhaven
+
+	
+
+#C1CDEB
+
+	
+
+8%
+
+	
+
+0.97
+
+	
+
+0.97
+
+Đây là các giá trị khởi điểm do tôi thiết kế cho V2, cần A/B trong game trước khi khóa từng profile. Không áp thẳng lên profile V1 rồi nhân đôi hiệu ứng.
+
+3.2. Không ám màu đều toàn bộ sprite
+
+Nếu trộn xanh lá 10% vào toàn bộ nhân vật, tóc, da và giáp đỏ đều bị bạc màu. Đó vẫn là một bộ lọc màu chứ chưa giống ánh sáng thật.
+
+Cần phân bố mức ảnh hưởng theo vùng sáng tối và vật liệu.
+
+Vùng sáng tối
+
+	
+
+Multiplier tint
+
+
+
+
+Bóng sâu
+
+	
+
+×1.15
+
+
+
+
+Midtone tối
+
+	
+
+×1.00
+
+
+
+
+Midtone sáng
+
+	
+
+×0.85
+
+
+
+
+Highlight
+
+	
+
+×0.60
+
+Vật liệu
+
+	
+
+Multiplier tint
+
+
+
+
+Da người
+
+	
+
+×0.55
+
+
+
+
+Tóc
+
+	
+
+×0.80
+
+
+
+
+Vải
+
+	
+
+×1.00
+
+
+
+
+Da thuộc
+
+	
+
+×0.90
+
+
+
+
+Kim loại
+
+	
+
+×1.20
+
+
+
+
+Lông cánh trắng
+
+	
+
+×1.10
+
+
+
+
+Gem không phát sáng
+
+	
+
+×0.65
+
+
+
+
+Gem phát sáng
+
+	
+
+×0.15
+
+
+
+
+Emission / lõi năng lượng
+
+	
+
+×0.00
+
+Ví dụ Warrior ở Embermaw Caldera với strength 18%: vùng da midtone tối chịu tint khoảng 9.9%, trong khi giáp kim loại ở cùng mức sáng chịu khoảng 21.6%. Như vậy giáp nhận ánh đỏ cam rõ hơn nhưng khuôn mặt không biến thành màu đỏ.
+
+Nếu sprite hiện tại chưa có material mask, giai đoạn đầu dùng luminance mask và tách theo các layer head, body, weapon, wings có sẵn. Chưa cần vẽ mask thủ công cho hàng nghìn frame.
+
+4. Dynamic Lighting — ánh sáng theo vị trí thực tế
+
+Environment Harmony chỉ là ánh sáng nền của biome. Nhân vật còn cần nhận ánh sáng cục bộ khi đi qua nguồn sáng.
+
+Ví dụ Warrior đứng xa dung nham và Warrior đứng sát dung nham không thể có cùng mức ám cam.
+
+Frost Hollow
+
+Ánh phản xạ tuyết · #DCE5F2
+Toàn vùng tuyết
+
+8%
+
+Peak strength
+
+Clover Meadows
+
+Ánh phản xạ cỏ và tán lá · #BCD88B
+Vùng cỏ, dưới cây
+
+7%
+
+Peak strength
+
+Gilded Dunes
+
+Ánh phản xạ cát · #E7CFA1
+Vùng cát
+
+9%
+
+Peak strength
+
+Rootburrow
+
+Ánh rune và tinh thể · #70D9E6
+1.5–3 ô
+
+16%
+
+Peak strength
+
+Embermaw Caldera
+
+Ánh dung nham · #F28B43
+2.5–4 ô
+
+24%
+
+Peak strength
+
+Aurelith Capital
+
+Ánh đèn vàng ban đêm · #FFBC65
+1.5–2.5 ô
+
+16%
+
+Peak strength
+
+Sunken Reliquary
+
+Ánh phản xạ mặt nước · #91DFD6
+0.5–1.5 ô từ mép nước
+
+10%
+
+Peak strength
+
+Các giá trị trên là mức tối đa tại vùng nhận sáng. Với tuyết, cỏ và cát, đây là thành phần bounce của ambient, không cộng thêm lần nữa nếu đã được tính trong Environment Harmony.
+
+Thông số runtime
+
+Tối đa 2 nguồn local light ảnh hưởng một nhân vật cùng lúc ở High, 1 ở Medium.
+
+Low vẫn giữ Environment Harmony và ánh sáng nguồn mạnh nhất nếu đủ ngân sách.
+
+Local light falloff: smoothstep theo khoảng cách.
+
+Blend khi tiến gần hoặc rời nguồn sáng: 180–300 ms.
+
+Chuyển profile giữa các biome: 350–600 ms hoặc đồng bộ với fade chuyển map.
+
+Tổng tint ở vật liệu thường: soft cap 30%, hard cap 38%.
+
+Tổng tint trên da: tối đa 18%.
+
+Không áp tint này lên HUD, telegraph hoặc lõi VFX.
+
+Ánh sáng từ skill chỉ chiếu nhẹ lên nhân vật trong 80–180 ms, không thay đổi màu gốc lâu dài.
+
+Tận dụng hệ local light và Entity Shade đã xây dựng trong Atmosphere, tránh tạo thêm hệ thống chiếu sáng trùng chức năng.
+
+5. Ánh sáng theo giờ ngày đêm
+
+Nhân vật cũng không nên giữ độ sáng giống nhau vào 12 giờ trưa và 12 giờ đêm.
+
+Thời điểm
+
+	
+
+Ambient tint
+
+	
+
+Mức tint theo giờ
+
+	
+
+Sàn sáng hero*
+
+
+
+
+06:00
+
+	
+
+#E8C5A0
+
+	
+
+6%
+
+	
+
+0.96
+
+
+
+
+12:00
+
+	
+
+#FFF4E5
+
+	
+
+0–3%
+
+	
+
+1.00
+
+
+
+
+17:30
+
+	
+
+#E8C5A0
+
+	
+
+10%
+
+	
+
+0.93
+
+
+
+
+19:00
+
+	
+
+#A1AFCF
+
+	
+
+12%
+
+	
+
+0.88
+
+
+
+
+22:00
+
+	
+
+#5076BC
+
+	
+
+16%
+
+	
+
+0.84
+
+
+
+
+00:00
+
+	
+
+#5076BC
+
+	
+
+18%
+
+	
+
+0.82
+
+Sàn sáng là giới hạn hệ số shading tối thiểu đề xuất, không phải luminance đo trực tiếp từ ảnh.
+
+Quái thường nên giữ luminance tối thiểu khoảng 85% baseline trung tính ở khu vực chiến đấu. Boss tối thiểu 90%, trừ cơ chế gameplay chủ động yêu cầu khác.
+
+Dungeon indoor sử dụng profile riêng và không chịu ánh sáng theo giờ.
+
+Không áp ambient hai lần. Đặc biệt cần tách HUD khỏi pass ngày đêm nếu pass cũ vẫn đang làm tối cả UI.
+
+6. Bóng tiếp xúc — yếu tố chống cảm giác sticker
+
+Tôi đánh giá bóng tiếp xúc quan trọng không kém việc chỉnh saturation hay tint.
+
+Nhìn các ảnh Frost Hollow trước đó, nhân vật có cánh đang lơ lửng, bên dưới có vòng xanh nhưng bóng tiếp xúc chưa đủ rõ để mắt liên kết nhân vật với mặt cầu gỗ.
+
+Contact Shadow V2
+
+Bề mặt
+
+	
+
+Màu bóng
+
+	
+
+Alpha
+
+
+
+
+Tuyết
+
+	
+
+#777F9E
+
+	
+
+0.24
+
+
+
+
+Cầu gỗ
+
+	
+
+#6C5948
+
+	
+
+0.28
+
+
+
+
+Đường đá
+
+	
+
+#697487
+
+	
+
+0.26
+
+
+
+
+Cỏ
+
+	
+
+#527C56
+
+	
+
+0.25
+
+
+
+
+Cát
+
+	
+
+#967449
+
+	
+
+0.25
+
+
+
+
+Hang tím
+
+	
+
+#41394F
+
+	
+
+0.28
+
+
+
+
+Hang băng
+
+	
+
+#425B70
+
+	
+
+0.27
+
+
+
+
+Đá núi lửa
+
+	
+
+#65483F
+
+	
+
+0.30
+
+Sơ đồ nguyên lý: nhân vật bay cao hơn thì bóng mềm, rộng và nhạt hơn, nhưng vẫn neo ở vị trí chân trên mặt đất.
+
+Trạng thái
+
+	
+
+Shadow size
+
+	
+
+Alpha multiplier
+
+
+
+
+Idle / Walk
+
+	
+
+1.00
+
+	
+
+1.00
+
+
+
+
+Hover
+
+	
+
+1.10
+
+	
+
+0.80
+
+
+
+
+Fly
+
+	
+
+1.20
+
+	
+
+0.65
+
+
+
+
+Jump cao
+
+	
+
+1.30
+
+	
+
+0.45
+
+Bóng phải nằm tại ground anchor, không di chuyển lên xuống cùng sprite khi bay.
+
+Surface tint có thể lấy từ surface ID hoặc vùng polygon đơn giản của map. Không cần sampling màu từng pixel của ground texture mỗi frame.
+
+7. Riêng Warrior và sói băng hiện tại
+
+Tôi không yêu cầu vẽ lại toàn bộ sprite. Tiếp tục Harmony Pass đã triển khai, nhưng mở rộng thành hệ thống chung.
+
+Layer
+
+	
+
+Frost Hollow V2 đề xuất
+
+
+
+
+Hero body
+
+	
+
+Saturation 0.94, contrast 0.96, tint 10%
+
+
+
+
+Da và mặt
+
+	
+
+Tint ×0.55
+
+
+
+
+Đại đao
+
+	
+
+Saturation 0.87, contrast 0.94, tint ×1.20
+
+
+
+
+Enhance glow đại đao
+
+	
+
+×0.75–0.80
+
+
+
+
+Cánh
+
+	
+
+Saturation 0.94, tint ×1.10
+
+
+
+
+Glow cánh
+
+	
+
+×0.85
+
+
+
+
+Sói băng vùng cyan
+
+	
+
+Saturation ×0.85
+
+
+
+
+Sói băng vùng lông thường
+
+	
+
+Saturation ×0.97
+
+
+
+
+Highlight trắng sói
+
+	
+
+Luminance ×0.92 nếu có mask phù hợp
+
+
+
+
+Slime băng
+
+	
+
+Saturation ×0.96, giữ độ trong
+
+
+
+
+Battlemage
+
+	
+
+Saturation 0.98, contrast 0.98
+
+
+
+
+Absolute Frost
+
+	
+
+Không chịu tint môi trường của hero
+
+Như vậy Warrior vẫn nổi bật với vàng đỏ, nhưng đại đao không quá gắt so với map. Sói băng vẫn có chất băng, không biến thành một khối xanh điện.
+
+Không cần giảm saturation mạnh toàn bộ game để chữa một số trang bị quá rực.
+
+8. Cập nhật Color Bible V1.1
+
+Bổ sung chính thức chương Environmental Color Integration Standard vào tài liệu V1.0.
+
+Viết
+GLOBAL ART COLOR BIBLE V1.1 — Environmental Color Integration
+1. Global art standard
+
+Frost Hollow is the global visual benchmark for the game's Soft Fantasy Chibi art direction.
+
+All maps, heroes, monsters, NPCs, equipment, wings, VFX, and UI must use approved color anchors from the Global Art Color Bible.
+
+Biome extensions are permitted only when approved and registered.
+
+2. Neutral source assets
+
+All character, monster, NPC, equipment, and wing sprites must be authored under neutral lighting.
+
+Do not bake snow-blue, forest-green, desert-yellow, lava-orange, or dungeon-purple environmental lighting into reusable source sprites.
+
+Material color ramps must remain consistent across animation frames and viewing directions.
+
+3. Runtime environmental integration
+
+Every world entity must support:
+
+Environment Harmony based on the current biome.
+
+Ambient lighting based on time of day or indoor profile.
+
+Local lighting from relevant environmental sources.
+
+Material-dependent lighting response.
+
+Surface-dependent contact shadows.
+
+Environment lighting must preserve class identity, skin tones, material readability, and combat visibility.
+
+4. Visual hierarchy
+
+Combat readability takes precedence over environmental realism.
+
+HUD, warning telegraphs, and VFX emission cores must not receive ordinary character harmony tint.
+
+Avoid excessive saturation, uniform color overlays, double ambient multiplication, and uncontrolled additive glow.
+
+5. Ground integration
+
+Contact shadows must follow the entity's ground anchor, use surface-appropriate colors, and respond to hover, flight, and jump height.
+
+6. Approval procedure
+
+Validate every new hero and monster against snow, grassland, desert, dark cavern, volcanic terrain, and nighttime environments.
+
+Use matched A/B captures at the actual gameplay resolution.
+
+Do not repaint existing approved assets unless runtime integration cannot resolve a demonstrated visual inconsistency.
+
+7. Color governance
+
+All source art colors and runtime lighting colors must be registered in the approved palette system.
+
+Derived gradients, antialiasing, lighting blends, and shader-generated colors are allowed.
+
+Palette quantization is prohibited for hand-painted Soft Fantasy assets.
+
+Bổ sung các mã tint mới trong bảng biome, dynamic lighting và contact shadow ở trên vào surface_lighting.json và biome_harmony.json. Những mã này là runtime lighting tokens, không mặc nhiên trở thành màu gốc để vẽ sprite.
+
+9. Thứ tự triển khai cho dev
+
+Ưu tiên
+
+	
+
+Công việc
+
+
+
+
+P0
+
+	
+
+Color Bible V1.1 + Hero Material Palette
+
+
+
+
+P1.1
+
+	
+
+Environment Harmony V2 theo biome
+
+
+
+
+P1.2
+
+	
+
+Weapon / Wings / Skin response riêng
+
+
+
+
+P1.3
+
+	
+
+Contact Shadow theo bề mặt
+
+
+
+
+P1.4
+
+	
+
+Kết nối Entity Shade với local light hiện có
+
+
+
+
+P1.5
+
+	
+
+Đồng bộ ngày đêm trên hero, quái, NPC và pet
+
+
+
+
+P2
+
+	
+
+Ánh sáng phản xạ ngắn từ skill
+
+
+
+
+P2
+
+	
+
+Material mask riêng cho asset thực sự cần
+
+
+
+
+P2
+
+	
+
+Vẽ lại những sprite không thể hòa hợp bằng shader
+
+Điều kiện nghiệm thu
+
+Dev chụp cùng một Warrior T9 và Battlemage trên 6 môi trường: tuyết, cỏ, cát, hang tím, dung nham và thủ đô ban đêm. Mỗi cảnh chụp Harmony OFF/ON cùng vị trí, cùng frame animation, cùng nguồn sáng.
+
+Mục tiêu GPU tăng thêm cho riêng Harmony V2: High ≤ 0.25 ms, Medium ≤ 0.15 ms, Low ≤ 0.10 ms trên cùng cấu hình benchmark. Đây là ngân sách đề xuất, chưa phải kết quả đo.
+
+Không cần thiết kế thêm texture mới ở giai đoạn này.
+
+10. Chốt của Art Director
+
+Nếu chỉ được chọn một trong hai, tôi sẽ chọn hệ thống ánh sáng môi trường runtime vì nó giải quyết trực tiếp sự liên kết giữa nhân vật và không gian. Nhưng để đạt chất lượng mỹ thuật cao lâu dài, bắt buộc kết hợp cả bảng màu khi vẽ và ánh sáng khi render.
+
+Bảng màu giúp nhân vật được sinh ra trong cùng một thế giới.
+
+Ánh sáng môi trường giúp nhân vật đang thực sự đứng trong thế giới đó.
+
+Bóng tiếp xúc giúp nhân vật có sự hiện diện vật lý trong thế giới đó.
+
+Tôi chốt Frost Hollow làm map mẫu cho Environment Harmony V2, sau đó kiểm tra thêm Clover Meadows và Embermaw Caldera để chứng minh cùng một hero có thể hòa hợp với ba môi trường lạnh, xanh tự nhiên và nóng đỏ mà không cần thay sprite.
+

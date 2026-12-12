@@ -1,0 +1,206 @@
+
+Chỉnh sửa
+ChatGPT đã nói:
+1. Review slime và sói băng
+
+Cả hai đã đi đúng hướng Soft Fantasy — Controlled Edge, nhưng chưa đạt mức có thể dùng làm mẫu chuẩn để sản xuất hàng loạt quái vật. Nhận xét của dev về đuôi sói, pha lê và viền slime là đúng.
+
+Frost Slime
+
+8.7/10
+Đúng hướng, cần chỉnh nhẹ
+
+Spectral Wolf
+
+8.2/10
+Cần chỉnh lại màu và nét
+
+Slime – bảng màu
+
+8.8
+
+Slime – độ mềm nét vẽ
+
+8.6
+
+Sói – bảng màu
+
+8.0
+
+Sói – độ mềm nét vẽ
+
+8.4
+
+Frost Slime
+
+Đúng: thân tròn mềm, màu xanh băng sáng, má hồng dễ thương, tỷ lệ phù hợp với map.
+
+Lệch: viền ngoài xanh navy còn hơi gắt; pha lê trên đầu sáng và sắc hơn thân; highlight thân hơi bóng kiểu đồ chơi nhựa.
+
+Sửa: dùng viền màu #597992, giảm tương phản viền khoảng 20%, giảm saturation pha lê 8–10%. Giữ mắt sắc và thân trong trẻo.
+
+Spectral Wolf
+
+Đúng: silhouette, hình dáng lông, tỷ lệ và thiết kế tổng thể.
+
+Lệch: đuôi cyan vẫn quá rực, cụm pha lê có nhiều cạnh tương phản mạnh, viền xanh đậm bao quanh các búi lông khiến sói vẫn hơi giống sprite anime sắc nét.
+
+Sửa: giảm saturation vùng cyan 15–20%, chuyển lông sang xanh xám dịu hơn, giảm tương phản viền 20–25%, gom các búi lông thành mảng lớn có shading mềm. Chỉ giữ cạnh sắc ở mắt, mũi và một số mặt pha lê.
+
+Bảng màu đề xuất cho bản sửa:
+
+Trắng băng
+
+#D8F6FF
+
+Xanh thân slime
+
+#8DE7F7
+
+Xanh pha lê sói
+
+#72DAF2
+
+Xanh điểm nhấn
+
+#2CA1CD
+
+Bóng lông lạnh
+
+#7DA9D8
+
+Viền quái vật
+
+#597992
+
+Đây là đánh giá màu bằng mắt từ ảnh trong game, chưa phải kiểm tra chính xác hex trên sprite nguồn trước khi qua shader.
+
+2. So sánh hai hướng đồ họa
+
+Tiêu chí
+
+	
+
+Map mềm + Hero mềm
+
+	
+
+Map sắc + Hero sắc
+
+
+
+
+Thẩm mỹ tổng thể
+
+	
+
+9.3
+
+	
+
+8.7
+
+
+
+
+Đồng bộ nét vẽ
+
+	
+
+9.0
+
+	
+
+8.6
+
+
+
+
+Chiều sâu môi trường
+
+	
+
+9.4
+
+	
+
+8.3
+
+
+
+
+Độ đọc nhân vật
+
+	
+
+8.9
+
+	
+
+9.2
+
+
+
+
+Độ tự nhiên của cây và địa hình
+
+	
+
+9.5
+
+	
+
+8.2
+
+
+
+
+Cảm giác game fantasy cao cấp
+
+	
+
+9.3
+
+	
+
+8.5
+
+
+
+
+Tổng thể
+
+	
+
+9.2/10
+
+	
+
+8.6/10
+
+Tôi chọn bản mềm. Không xét chi phí sản xuất, bản mềm đẹp hơn.
+
+Ở bản sắc, đường đá có viền quá đậm, vách núi nhiều mặt cứng, cầu gỗ tương phản cao. Mọi thứ đều tranh nhau nổi bật. Trong khi đó, bản mềm có phân cấp thị giác tốt hơn: môi trường làm nền, hero và quái là chủ thể, VFX là điểm nhấn khi chiến đấu.
+
+Warrior Soft Final lần này cũng đã đủ rõ ở zoom chơi thực tế, không còn quá nhạt như bản mềm đầu tiên. Tôi không đề xuất vẽ lại Warrior nữa.
+
+3. Vẽ lại hai quái theo chuẩn cuối
+
+Giữ nguyên thiết kế, tỷ lệ và tư thế idle down. Chỉ chỉnh ngôn ngữ nét vẽ, bảng màu và cách đổ bóng. Không dùng blur để giả lập nét mềm.
+
+Ảnh so sánh minh họa chỉ dùng để tham khảo định hướng, không thay thế ảnh chụp game thật.
+
+Trạng thái chốt:
+
+Map Frost Hollow mềm: giữ nguyên.
+
+Warrior Soft Final: khóa thiết kế.
+
+Slime: kiểm tra bản sửa trong game.
+
+Sói: vẫn cần bản sửa riêng, chưa khóa.
+
+Environment Harmony V2.1: giữ nguyên, không tăng tint hoặc thêm blur để bù cho nét vẽ.
+
+Chưa nên triển khai toàn bộ animation 8 hướng cho đến khi hai mẫu quái đạt chuẩn cuối.
+

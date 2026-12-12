@@ -1,0 +1,51 @@
+
+ChatGPT đã nói:
+
+Kết luận ngắn: mình chọn PHIÊN BẢN 2 để giữ lâu dài.
+
+Chấm nhanh
+Phiên bản 1 (map sắc + hero/quái gốc): 8.3/10
+Phiên bản 2 (map mềm + Warrior Soft Final + slime/sói v2): 8.8/10
+Vì sao bản 2 đẹp hơn
+
+Bản 2 thắng ở tổng thể.
+
+Map Frost Hollow vốn là kiểu mềm, sáng, lạnh, fantasy; Warrior Soft Final + slime/sói v2 đi vào đúng ngôn ngữ đó hơn.
+Khi nhìn toàn khung, mắt không bị “kẹt” vào hero/quái như bản 1; mọi thứ hòa cùng một thế giới hơn.
+Cảm giác vùng băng tuyết ở bản 2 dịu, sạch, có chiều không khí hơn, hợp Frost Hollow.
+Bản 1 mạnh ở đâu
+Punch / pop mạnh hơn ngay lập tức.
+Hero/quái gốc đọc silhouette nhanh, cảm giác “gamey” và nổi hơn.
+Nhưng vì sao mình vẫn không chọn bản 1
+Nó đẹp theo kiểu từng món mạnh, chứ chưa đẹp bằng tổng hòa cả scene.
+Map sắc + hero/quái sắc nhìn bắt mắt, nhưng hơi đi sang hướng anime cel rõ nét nhiều hơn, làm Frost Hollow bớt mềm và bớt thơ.
+Ở test hiện tại, bản 1 còn có cảm giác ghép phong cách: map được đẩy sắc, trong khi bản đồ gốc của game và phần còn lại vẫn thiên mềm.
+Lưu ý công bằng cho bản 2
+
+Bản 2 chưa ở trạng thái tối ưu mà vẫn thắng:
+
+mới test 1 frame idle down,
+sói v2 đang nhỏ hơn khoảng 15%,
+chưa rollout full 8 hướng / walk / attack.
+
+Tức là khi làm đủ chuẩn, bản 2 còn có thể đẹp hơn nữa.
+
+Nên giữ bản nào?
+
+Giữ bản 2 làm hướng chính thức.
+
+Việc tiếp theo
+Khóa style: Soft Fantasy — Controlled Edge cho Frost Hollow.
+Sửa sói v2: tăng scale khoảng 12–15% để về đúng presence cũ.
+Rollout theo thứ tự:
+Warrior: 7 hướng còn lại của idle
+rồi walk
+rồi attack / skill-facing frames
+Sau đó chuẩn hóa tiếp:
+slime băng full hướng nếu cần,
+sói băng full hướng / walk,
+quái còn lại trong Frost Hollow,
+cuối cùng cây/prop nào còn lệch nét thì chỉnh nhẹ theo cùng chuẩn.
+
+Nếu chốt theo vai trò đạo diễn một câu: Bản 2 đẹp hơn về art direction và nên giữ làm bản chính.
+

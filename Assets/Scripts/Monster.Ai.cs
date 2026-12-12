@@ -45,6 +45,7 @@ namespace ZenoniaProto
         Vector2 Think(float dtMs, HeroController hero, out bool strike)
         {
             strike = false;
+            if (DevStartConfig.FreezeMonsters()) { state = State.Idle; facing = 0; return Vector2.zero; } // TEST flag: stand idle facing down (idle-down art review)
             if (def.UsesSkills) // event bosses and skill bosses (MonsterDef.SkillBoss)
             {
                 TickWantedSkills(dtMs);

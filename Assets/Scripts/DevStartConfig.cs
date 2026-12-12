@@ -23,6 +23,8 @@ namespace ZenoniaProto
         public bool allSkills; // learn every skill as far as the SP allow (8 skills x rank 10 = 80 SP: Lv 60 + 20 bonus, or Lv 80+ alone since MaxLevel 90)
         public bool allWeapons; // every art tier of the class's weapon and offhand (epic, +0 so stones stay testable); the best ones are worn on the first grant
         public bool allPets; // every pet unlocked for the (offline) account
+        public bool testIdleDownOnly; // TEST (12/12): frostSlime / spectralWolf / Warrior palette-test skin always draw idle-down (DevStartConfig.TestIdleDownOnly); also `--test-idle-down-only`
+        public bool freezeMonsters; // TEST (12/12): monsters stand idle facing down (no wander / chase / attack); also `--freeze-monsters`. Art review of idle-down redraws
         public bool allGear; // an epic helmet / armor / gloves / boots of the hero's level, worn (with allWeapons = fully geared)
         public int gearPlus = -1; // -1 = keep; otherwise every worn piece is set to this enhance level
         public float cameraViewHeight; // TEST: world units the camera shows top to bottom (0 = GameConfig.ViewHeightUnits, 216); smaller = closer, bigger hero
@@ -85,6 +87,33 @@ namespace ZenoniaProto
         {
             DevStartConfig c = Visual();
             return c != null && !string.IsNullOrEmpty(c.startMap) && c.startMap.Trim().Length > 0 ? c.startMap.Trim() : null;
+        }
+
+        static int idleDownOnlyCached = -1;
+
+        /// <summary>TEST (12/12/2026, idle-down art review): `--test-idle-down-only` or dev-start.json testIdleDownOnly. frostSlime, spectralWolf
+        /// and the Warrior palette-test skin always draw their idle-DOWN frame (every state, direction and anim; AI / combat unchanged).
+        /// Never in a release build; default off.</summary>
+        public static bool TestIdleDownOnly()
+        {
+            if (idleDownOnlyCached >= 0) return idleDownOnlyCached == 1;
+            bool on = !ReleaseBuild.IsRelease && Array.IndexOf(Environment.GetCommandLineArgs(), "--test-idle-down-only") >= 0;
+            if (!on) { DevStartConfig c = Visual(); on = c != null && c.testIdleDownOnly; }
+            idleDownOnlyCached = on ? 1 : 0;
+            return on;
+        }
+
+        static int freezeMonstersCached = -1;
+
+        /// <summary>TEST (12/12/2026, idle-down art review): true = every locally simulated monster stands idle facing down (Monster.Think),
+        /// from `--freeze-monsters` or dev-start.json freezeMonsters; never in a release build. Default off = normal AI.</summary>
+        public static bool FreezeMonsters()
+        {
+            if (freezeMonstersCached >= 0) return freezeMonstersCached == 1;
+            bool on = !ReleaseBuild.IsRelease && Array.IndexOf(Environment.GetCommandLineArgs(), "--freeze-monsters") >= 0;
+            if (!on) { DevStartConfig c = Visual(); on = c != null && c.freezeMonsters; }
+            freezeMonstersCached = on ? 1 : 0;
+            return on;
         }
 
         /// <summary>Warrior test skin from dev-start.json warriorTestSkin ("trickster" / "pixel"), or null for the normal Warrior V3 look.</summary>

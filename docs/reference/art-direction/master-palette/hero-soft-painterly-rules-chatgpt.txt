@@ -1,0 +1,420 @@
+
+ChatGPT đã nói:
+1. Vì sao hero sắc nét hơn map?
+
+Nhận xét của người dùng là đúng. Vấn đề không chỉ nằm ở bảng màu mà còn nằm ở ngôn ngữ hội họa. Map Frost Hollow mang phong cách Soft Painterly Fantasy, trong khi hero cũ thiên về Anime Cel-shading.
+
+Tiêu chí
+
+	
+
+Hero cũ
+
+	
+
+Map Frost Hollow
+
+
+
+
+Viền
+
+	
+
+Đậm, sắc, tương phản cao
+
+	
+
+Mềm, viền theo màu vật liệu
+
+
+
+
+Shading
+
+	
+
+Mảng màu phân tầng khá cứng
+
+	
+
+Chuyển màu tự nhiên
+
+
+
+
+Highlight
+
+	
+
+Trắng sáng, sắc cạnh
+
+	
+
+Ánh sáng khuếch tán
+
+
+
+
+Chất liệu
+
+	
+
+Bóng, hơi giống nhựa
+
+	
+
+Mờ, có chất vẽ tay
+
+
+
+
+Chi tiết
+
+	
+
+Nhiều chi tiết nhỏ, sắc
+
+	
+
+Ưu tiên khối lớn
+
+
+
+
+Tương phản
+
+	
+
+Cao
+
+	
+
+Trung bình, dịu
+
+
+
+
+Cảm giác
+
+	
+
+Sprite anime
+
+	
+
+Tranh fantasy vẽ tay
+
+Việc thu nhỏ sprite trong Unity và phương pháp lọc texture cũng có thể làm chênh lệch này rõ hơn, nhưng nguyên nhân chính vẫn là cách vẽ asset gốc.
+
+2. Bản Warrior mềm mới đã thay đổi gì?
+
+Thay viền đen đậm bằng viền nâu, đỏ nâu và cam nâu theo vật liệu.
+
+Làm mềm ranh giới giữa vùng sáng và vùng tối.
+
+Tóc chuyển sang vàng mật ong dịu, có nét cọ nhẹ thay vì mảng vàng bóng cứng.
+
+Da chuyển sang kem đào tự nhiên.
+
+Áo đỏ giảm cảm giác đỏ điện, thiên về đỏ san hô ấm.
+
+Găng tay, quần và giày có shading dạng vẽ tay, giảm cảm giác nhựa bóng.
+
+Giữ mắt xanh rõ nét để bảo toàn biểu cảm và điểm tập trung trên khuôn mặt.
+
+Quan trọng nhất: làm mềm bằng cách vẽ, không phải làm mờ toàn bộ hình ảnh.
+
+3. Cập nhật Color Bible — Soft Painterly Art Standard V1.0
+
+Từ nay, bảng màu chỉ là một phần của quy chuẩn. Toàn bộ hero, quái, NPC, trang bị và map cần tuân theo cùng một tiêu chuẩn hội họa.
+
+Phong cách chính thức: Soft Painterly Chibi Fantasy.
+
+A. Quy chuẩn nét vẽ
+
+Thuộc tính
+
+	
+
+Tiêu chuẩn mới
+
+
+
+
+Viền ngoài
+
+	
+
+Giảm độ đậm khoảng 25–35% so với Warrior cũ
+
+
+
+
+Viền chi tiết bên trong
+
+	
+
+Giảm 35–50%
+
+
+
+
+Màu viền
+
+	
+
+Màu tối cùng họ với vật liệu
+
+
+
+
+Viền đen tuyệt đối
+
+	
+
+Không sử dụng, trừ chi tiết rất nhỏ như đồng tử
+
+
+
+
+Shading
+
+	
+
+3–5 cấp sáng tối, có chuyển tiếp mềm
+
+
+
+
+Highlight
+
+	
+
+Mềm, giới hạn diện tích sáng gắt
+
+
+
+
+Texture
+
+	
+
+Nét cọ nhẹ, không nhiễu hạt toàn thân
+
+
+
+
+Ánh sáng gốc
+
+	
+
+Trung tính, từ trên chếch trái
+
+
+
+
+Silhouette
+
+	
+
+Rõ ràng, không blur
+
+
+
+
+Chi tiết nhỏ
+
+	
+
+Chỉ giữ những chi tiết còn đọc được ở kích thước chơi thực tế
+
+Các tỷ lệ trên là mục tiêu art direction, không phải số đo đã xác minh từ ảnh mới.
+
+B. Bảng màu viền vật liệu
+
+Tóc vàng
+
+#B77B46
+
+Da
+
+#C68F78
+
+Vải đỏ
+
+#93443E
+
+Da thuộc
+
+#62483F
+
+Kim loại vàng
+
+#99713D
+
+Kim loại bạc
+
+#7B7E91
+
+Vải trắng / ngà
+
+#B6A99E
+
+Băng / tinh thể
+
+#597992
+
+Lá cây / quái rừng
+
+#526342
+
+Vật liệu tím
+
+#665477
+
+Đây là các màu neo để họa sĩ phát triển sắc độ, không bắt buộc mọi pixel phải trùng mã HEX.
+
+C. Phân cấp độ sắc nét
+Độ sắc nét thị giác tương đối — lấy map làm chuẩn 100
+
+Map / môi trường
+
+100
+
+NPC
+
+105
+
+Quái thường
+
+110
+
+Hero
+
+115
+
+Boss
+
+120
+
+VFX chiến đấu
+
+135
+
+Thang định hướng hội họa, không phải thông số shader.
+
+Hero vẫn cần sắc hơn map một chút để dễ nhận diện. Không nên làm tất cả mềm bằng nhau.
+
+4. Có cần shader xử lý sprite cũ không?
+
+Có, nhưng chỉ là giải pháp tương thích tạm thời cho asset cũ. Shader không thể biến hoàn toàn tranh cel-shading thành tranh painterly.
+
+Đề xuất thêm profile LegacySoftness tùy chọn:
+
+Thông số
+
+	
+
+Giá trị khởi điểm
+
+
+
+
+Saturation
+
+	
+
+x0.96
+
+
+
+
+Contrast
+
+	
+
+x0.92
+
+
+
+
+Highlight multiplier
+
+	
+
+x0.94
+
+
+
+
+Shadow lift
+
+	
+
+0.025
+
+
+
+
+Sharpen
+
+	
+
+0
+
+
+
+
+Blur mặc định
+
+	
+
+0 px
+
+
+
+
+Texture filtering
+
+	
+
+Bilinear
+
+
+
+
+Texture compression
+
+	
+
+Thử tắt để A/B
+
+Chỉ khi sprite cũ vẫn còn quá sắc sau khi thử các thông số trên mới thử lọc mềm nhẹ ở mức 0.25–0.35 pixel màn hình, tránh ảnh hưởng mắt và silhouette.
+
+Profile này phải được hiệu chỉnh cùng Material Harmony V2.1, không nhân chồng các hệ số giảm contrast và saturation một cách máy móc.
+
+Đối với sprite mới vẽ theo Soft Painterly, tắt LegacySoftness, chỉ giữ Environment Harmony để nhận ánh sáng và màu môi trường theo biome.
+
+5. Chốt hướng phát triển
+
+Tôi chọn kiến trúc ba lớp:
+
+Lớp 1 — Color Bible
+
+Đồng bộ bảng màu và vật liệu gốc
+
+Lớp 2 — Soft Painterly Art Standard
+
+Đồng bộ nét vẽ, shading, chất liệu, độ tương phản
+
+Lớp 3 — Environment Harmony
+
+Ám màu môi trường, ánh sáng, ngày đêm, bóng tiếp xúc
+
+Một thế giới game thống nhất
+
+Chưa nên vẽ lại toàn bộ sáu class hoặc hàng trăm quái vật. Hãy đưa Warrior mềm mới vào Frost Hollow, Clover Meadows, Gilded Dunes và Rootburrow để A/B ở kích thước chơi thực tế trước.
+
+Lấy Frost Hollow làm chuẩn hội họa, không chỉ làm chuẩn bảng màu. Đây mới là hướng giải quyết tận gốc cảm giác nhân vật như sticker dán lên map.
+

@@ -8,6 +8,10 @@ namespace ZenoniaProto
     {
         const int WalkCell = 192, AttackCell = 256, SheetRows = 4; // rows: 0 down, 1 up, 2 left, 3 right (the facing code)
         const float IdleFrameMs = 260f; // 4-frame breathing loop of an optional idle sheet (1.04 s a cycle)
+
+        /// <summary>TEST `--test-idle-down-only` (DevStartConfig.TestIdleDownOnly): the two redrawn Frost Hollow monsters always show idle-down.</summary>
+        bool IdleDownOnlyTest { get { return (def.Sheet == "frostSlime" || def.Sheet == "spectralWolf") && DevStartConfig.TestIdleDownOnly(); } }
+        const string SheetFolder = "Sprites/monsters/";
         const string SheetFolder = "Sprites/monsters/";
 
         /// <summary>
@@ -97,6 +101,7 @@ namespace ZenoniaProto
                 if (idleRow != null && idleRow.Length > 0) s = idleRow[Mathf.FloorToInt(animTimer / IdleFrameMs) % idleRow.Length];
                 else s = walkRow[still ? 0 : Mathf.FloorToInt(animTimer / WalkFrameMs) % walkRow.Length];
             }
+            if (IdleDownOnlyTest && idle != null && idle.Length > 0 && idle[0] != null && idle[0].Length > 0) s = idle[0][0]; // TEST flag: always the idle-down redraw
             body.sprite = s;
             ApplyHitReaction(alpha);
             body.sortingOrder = order + 3;

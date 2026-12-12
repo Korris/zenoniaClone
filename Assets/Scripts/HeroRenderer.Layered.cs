@@ -91,6 +91,7 @@ namespace ZenoniaProto
             HeroLayeredSet set = classJson != null ? HeroLayeredSet.Load(classJson) : null;
             if (set == null || lean == null) return false;
             if (layered == null) layered = new HeroLayeredView(set, lean);
+            idleDownOnlySet = classJson.Contains("/test-skins/greatsword-palette-test/"); // `--test-idle-down-only` applies to this skin only
             ApplyLookToLayers();
             return true;
         }
@@ -201,8 +202,14 @@ namespace ZenoniaProto
             return orig > n ? frame * n / orig : frame;
         }
 
+        /// <summary>The Warrior palette-test skin is drawn (UseLayered): with `--test-idle-down-only` it always shows its idle-down redraw.</summary>
+        bool idleDownOnlySet;
+
         void ShowLayered(string anim, int dir, int frame, int orderBase, float alpha)
         {
+            // TEST (12/12/2026): every anim / facing draws the idle-down frame (motion, combat and FX unchanged), so the redraw is always visible
+            bool idleDownOnly = idleDownOnlySet && anim != "death" && DevStartConfig.TestIdleDownOnly();
+            if (idleDownOnly) { anim = "idle"; frame = 0; }
             body.sprite = null;
             handOver.sprite = null;
             if (headLayer != null) headLayer.Hide();
@@ -227,7 +234,7 @@ namespace ZenoniaProto
             shadow.sortingOrder = orderBase;
             shadow.color = new Color(1f, 1f, 1f, 0.3f * a);
             float sy = painted == "idle" && anim != "death" ? 1f + BreathAmp * Mathf.Sin((Time.time + breathPhase) * (2f * Mathf.PI / BreathPeriod)) : 1f;
-            layered.Show(painted, SoftRow(dir), frame, orderBase, new Color(c.r, c.g, c.b, a), sy, LayeredWeaponOn && !HideHeldGear, !offhandEmpty && !HideHeldGear, shift, tilt); // riding hides both (HeroRenderer.Mount.cs)
+            layered.Show(painted, idleDownOnly ? 0 : SoftRow(dir), frame, orderBase, new Color(c.r, c.g, c.b, a), sy, LayeredWeaponOn && !HideHeldGear, !offhandEmpty && !HideHeldGear, shift, tilt); // riding hides both (HeroRenderer.Mount.cs)
         }
     }
 }

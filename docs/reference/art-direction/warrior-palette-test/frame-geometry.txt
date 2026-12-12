@@ -1,0 +1,5 @@
+idle dir0 (down) frames: 1 painted frame (breath = code)
+full look bbox (cell coords x0,y0,x1,y1): (np.int64(-145), np.int64(82), np.int64(314), np.int64(529))
+figure without sword bbox: (np.int64(93), np.int64(82), np.int64(314), np.int64(498))
+crop window in cell coords: x -170..430, y 40..560 (export size 600x520); cell origin in export = (170, -40)
+feet row 498 (body.json feetY), head/neck anchor (205.5, 266), sword grip (150.9, 356.7) angle 240 behind body, key #00FF00
