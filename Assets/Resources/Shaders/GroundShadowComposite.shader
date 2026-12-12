@@ -25,6 +25,7 @@ Shader "Hidden/ZenoniaProto/GroundShadowComposite"
             float4 _Dapple25D;          // x = strength (0 = off), y = 1 / spot size (world units), z = drift speed, w = warm boost inside a fleck
             float4 _Fog25D;             // x = fog start distance, y = 1 / (end - start), z = max fog, w = desaturation
             float4 _Sun25D;             // rgb = sun tint of lit things
+            float _ShadowDebug;         // 0 normal; test builds `--shadow-debug 1` paint the whole mask rect, 2 = the mask value as red
             struct appdata { float4 vertex : POSITION; };
             struct v2f { float4 pos : SV_POSITION; float2 uv : TEXCOORD0; float3 world : TEXCOORD1; };
             v2f vert(appdata v)
@@ -47,6 +48,8 @@ Shader "Hidden/ZenoniaProto/GroundShadowComposite"
             {
                 float inside = step(0.0, i.uv.x) * step(i.uv.x, 1.0) * step(0.0, i.uv.y) * step(i.uv.y, 1.0);
                 float a = min(tex2D(_GroundShadowMask, i.uv).r, _GroundShadowTint.a) * inside;
+                if (_ShadowDebug > 2.5) return half4(lerp(float3(1, 1, 1), _GroundShadowTint.rgb, max(a, 0.5)), 1); // 3: the tint itself at >= 50 %
+                if (_ShadowDebug > 0.5) return _ShadowDebug > 1.5 ? half4(1, 1 - a * 2.5, 1 - a * 2.5, 1) : half4(1, 0.55, 0.55, 1); // `--shadow-debug 1|2`: composite reach / mask content
                 clip(a - 0.002); // most of the screen has no shadow: skip the blend there (27/11 perf: a full-screen multiply at 3440x1440 on an iGPU)
                 float3 boost = float3(1, 1, 1);
                 if (_Dapple25D.x > 0.0)

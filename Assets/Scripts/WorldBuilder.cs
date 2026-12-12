@@ -37,6 +37,8 @@ namespace ZenoniaProto
             DungeonLights.Build(mapRoot, map); // dark 2.5D dungeon: point lights from the props + floor light pools (no-op elsewhere)
             View25DGroundApron.Build(mapRoot, map); // 2.5D map: render-only forest border past every edge (no visible end of the ground)
             NullstarAmbience.Build(mapRoot, map);   // Nullstar Wastes (06/12/2026): void ash, abyssal breath, dead-star crater pulse, cliff veins (no-op elsewhere)
+            SunshoreAmbience.Build(mapRoot, map);   // Sunshore Beach (12/12/2026): palm / bush sway, shore wash, sparkles, waterfalls, bird shadows, god rays (no-op elsewhere)
+            SunshoreHarmony.Apply(map);             // Sunshore unit colour grade globals (cleared on every other map)
             UnderwaterAmbience.Build(mapRoot, map); // underwater map (Lunar Reef Temple, 05/12/2026): caustics, light shafts, bubbles, plankton, kelp, pearl glow (no-op elsewhere)
             BuildSolidOverlay(map);
         }

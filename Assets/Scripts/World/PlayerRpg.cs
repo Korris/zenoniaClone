@@ -147,8 +147,8 @@ namespace ZenoniaProto
                     break;
                 case InvOp.GearBuy:
                     int gearTier, gearSlot;
-                    HeadgearDef hat;
-                    r = HeadgearCatalog.TryShopHat(slot, out hat) ? State.BuyHeadgear(hat.Id) : GearShops.Decode(slot, out gearTier, out gearSlot) ? State.BuyGear(gearTier, gearSlot) : ActionResult.Fail("Not sold here");
+                    HeadgearDef hat; WingsDef wings;
+                    r = WingsCatalog.TryShopWings(slot, out wings) ? State.BuyWings(wings.Id) : HeadgearCatalog.TryShopHat(slot, out hat) ? State.BuyHeadgear(hat.Id) : GearShops.Decode(slot, out gearTier, out gearSlot) ? State.BuyGear(gearTier, gearSlot) : ActionResult.Fail("Not sold here");
                     break;
                 case InvOp.Discard:
                     r = State.Discard(itemUid); // refused for an item that holds Soul Gems

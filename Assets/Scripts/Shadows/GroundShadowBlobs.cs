@@ -83,7 +83,14 @@ namespace ZenoniaProto
             width *= rule.WidthMul * (1f + FakeSun.LiftGrow * k);
             float alpha = rule.Alpha * fade * (1f - FakeSun.LiftFade * k);
             Vector2 c = new Vector2(p.x, p.y) + FakeSun.Along(width * rule.OffsetShare);
-            AddQuad(c, width * 0.5f, width * 0.5f * FakeSun.BlobDepth, alpha);
+            AddQuad(c, width * 0.5f, width * 0.5f * FakeSun.UnitBlobDepth, alpha, FakeSun.UnitFeather);
+            float cast = FakeSun.UnitCastAlpha; // Sunshore: directional sun shadow of a standing unit (heroes / monsters / NPCs; not loot)
+            if (cast > 0f && e.Kind != ShadowKind.Loot)
+            {
+                float len = FakeSun.UnitCastLength * width * 2.4f * (1f - 0.5f * k); // body height ~2.4 x the shadow width; shorter while airborne
+                Vector2 d = FakeSun.Direction;
+                AddAxisQuad(new Vector2(p.x, p.y) + d * (len * 0.55f), d * (len * 0.55f + width * 0.1f), new Vector2(-d.y, d.x) * (width * 0.36f), cast * fade * (1f - FakeSun.LiftFade * k), 0.35f);
+            }
             if (e.Kind == ShadowKind.Boss) // a small darker contact patch under the belly (spec 2.4)
             {
                 float cw = width * FakeSun.BossContactShare;
@@ -92,13 +99,22 @@ namespace ZenoniaProto
         }
 
         /// <summary>One ellipse quad: uv -1..1 (the mask shader turns it into a feathered disc), colour a = alpha, r = feather.</summary>
-        static void AddQuad(Vector2 c, float rx, float ry, float alpha)
+        static void AddQuad(Vector2 c, float rx, float ry, float alpha) { AddQuad(c, rx, ry, alpha, FakeSun.Feather); }
+
+        static void AddQuad(Vector2 c, float rx, float ry, float alpha, float feather)
+        {
+            AddAxisQuad(c, new Vector2(rx, 0f), new Vector2(0f, ry), alpha, feather);
+        }
+
+        /// <summary>Ellipse quad with arbitrary half axes `ax` (uv x) and `ay` (uv y): the sun-aligned cast of a unit.</summary>
+        static void AddAxisQuad(Vector2 c, Vector2 ax, Vector2 ay, float alpha, float feather)
         {
             int b = Verts.Count;
-            Verts.Add(new Vector3(c.x - rx, c.y - ry, 0f)); Verts.Add(new Vector3(c.x - rx, c.y + ry, 0f));
-            Verts.Add(new Vector3(c.x + rx, c.y + ry, 0f)); Verts.Add(new Vector3(c.x + rx, c.y - ry, 0f));
+            Vector2 p0 = c - ax - ay, p1 = c - ax + ay, p2 = c + ax + ay, p3 = c + ax - ay;
+            Verts.Add(new Vector3(p0.x, p0.y, 0f)); Verts.Add(new Vector3(p1.x, p1.y, 0f));
+            Verts.Add(new Vector3(p2.x, p2.y, 0f)); Verts.Add(new Vector3(p3.x, p3.y, 0f));
             Uvs.Add(new Vector2(-1f, -1f)); Uvs.Add(new Vector2(-1f, 1f)); Uvs.Add(new Vector2(1f, 1f)); Uvs.Add(new Vector2(1f, -1f));
-            var col = new Color(FakeSun.Feather, 0f, 0f, alpha);
+            var col = new Color(feather, 0f, 0f, alpha);
             Cols.Add(col); Cols.Add(col); Cols.Add(col); Cols.Add(col);
             Tris.Add(b); Tris.Add(b + 1); Tris.Add(b + 2); Tris.Add(b); Tris.Add(b + 2); Tris.Add(b + 3);
         }

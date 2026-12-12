@@ -17,6 +17,12 @@ namespace ZenoniaProto
             { "fhTent", PropShapeDef.Box(0f, 0.95f, 1.3f, 0.75f) },
             // campfire: the ring of stones
             { "fhCampfire", PropShapeDef.Ellipse(0f, 0.55f, 0.48f, 0.34f) },
+            // Sunshore Beach palms (12/12/2026): only the trunk foot blocks, the crown is walked behind; the rock palms block their rock middle
+            { "ssbPalmTallA", PropShapeDef.Ellipse(0f, 0.35f, 0.3f, 0.22f) }, { "ssbPalmTallB", PropShapeDef.Ellipse(0f, 0.35f, 0.3f, 0.22f) },
+            { "ssbPalmTallC", PropShapeDef.Ellipse(0f, 0.35f, 0.3f, 0.22f) }, { "ssbPalmLowA", PropShapeDef.Ellipse(0f, 0.35f, 0.26f, 0.2f) },
+            { "ssbPalmLowB", PropShapeDef.Ellipse(0f, 0.35f, 0.26f, 0.2f) }, { "ssbPalmLowC", PropShapeDef.Ellipse(0f, 0.35f, 0.26f, 0.2f) },
+            { "ssbPalmRockA", PropShapeDef.Ellipse(0f, 0.45f, 0.48f, 0.4f) }, { "ssbPalmRockB", PropShapeDef.Ellipse(0f, 0.45f, 0.48f, 0.4f) },
+            { "ssbPalmRockC", PropShapeDef.Ellipse(0f, 0.45f, 0.48f, 0.4f) },
         };
     }
 }

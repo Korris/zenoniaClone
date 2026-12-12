@@ -385,6 +385,15 @@ namespace ZenoniaProto
         public const string NamelessSanctuaryId = "namelessSanctuary"; // XIII Ophiuchus endgame town (06/12/2026): a safe town, no monsters, no boss
         public const string RuinsOfTheFirstWorldId = "ruinsOfTheFirstWorld";
         public const string NullstarWastesId = "nullstarWastes";
+        public const string SunshoreBeachId = "sunshoreBeach"; // beach map (12/12/2026): the Lv18-26 beach monsters have no game sprites yet
+
+        /// <summary>
+        /// Sunshore Beach camps, EMPTY until the beach monster set (docs/reference/art-direction/beach-tone/sunshore-beach/sunshore-monsters-final-chatgpt.png) has
+        /// game sprites. Planned open sand (tile rects, Tools/build-sunshore-beach-rows.py review): west beach x 8-22 y 12-22, south-west beach x 8-20 y 28-36,
+        /// south beach x 22-34 y 33-43, east beach x 40-56 y 12-22, south-east beach x 40-56 y 26-40, ruins plateau x 55-66 y 8-12 (highest level).
+        /// </summary>
+        public static readonly FrostHollowMap.Zone[] SunshoreBeach = NoZones;
+
         public const string GildedDunesId = "gildedDunes"; // Leo hunting map (07/12/2026, Lv72-78 + field boss Azrakhan)
 
         /// <summary>
@@ -473,6 +482,7 @@ namespace ZenoniaProto
                 case RuinsOfTheFirstWorldId: return RuinsOfTheFirstWorld;
                 case NullstarWastesId: return NullstarWastes;
                 case GildedDunesId: return GildedDunes;
+                case SunshoreBeachId: return SunshoreBeach; // empty for now (no beach monster sprites)
                 case EmbermawCalderaId: return EmbermawCaldera;
                 case ClockworkOutskirtsId: return ClockworkOutskirts;
                 case HallOfJudgementId: return HallOfJudgement;

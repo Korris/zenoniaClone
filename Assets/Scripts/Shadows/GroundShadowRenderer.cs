@@ -119,6 +119,30 @@ namespace ZenoniaProto
             Color t = FakeSun.Tint;
             Shader.SetGlobalVector(TintId, new Vector4(t.r, t.g, t.b, FakeSun.AlphaCap));
             if (!composite.activeSelf) composite.SetActive(true);
+            DebugTick(blobs, view);
+        }
+
+        // Test builds: `--shadow-debug 1` paints the whole mask rect through the composite (does the composite draw at all?), `2` shows the mask as red
+        // (is anything written into it?); once a second the blob count, mask size and composite state go to the log. 0 / release: nothing.
+        static int debugMode = -1;
+        float nextDebugLog;
+        void DebugTick(int blobs, Rect view)
+        {
+            if (debugMode < 0)
+            {
+                string[] a = System.Environment.GetCommandLineArgs();
+                int i = System.Array.IndexOf(a, "--shadow-debug");
+                debugMode = !ReleaseBuild.IsRelease && i >= 0 && i + 1 < a.Length ? int.Parse(a[i + 1]) : 0;
+                Shader.SetGlobalFloat("_ShadowDebug", debugMode);
+            }
+            if (debugMode == 0 || Time.unscaledTime < nextDebugLog) return;
+            nextDebugLog = Time.unscaledTime + 1f;
+            var mr = composite.GetComponent<MeshRenderer>();
+            Debug.Log("[ZenoniaProto] ShadowDebug blobs=" + blobs + " view=" + view + " rt=" + (rt != null ? rt.width + "x" + rt.height + " " + rt.format : "null")
+                + " composite active=" + composite.activeInHierarchy + " enabled=" + mr.enabled + " order=" + mr.sortingOrder + " layer=" + composite.layer
+                + " camMask=" + cam.cullingMask + " bounds=" + mr.bounds + " static=" + (propTex != null) + " cap=" + FakeSun.AlphaCap
+                + " tint=" + FakeSun.Tint + " ro3=" + FakeSun.Ro3 + " sunshore=" + FakeSun.Sunshore + " globalTint=" + Shader.GetGlobalVector(TintId)
+                + " fog=" + Shader.GetGlobalVector("_Fog25D") + " dapple=" + Shader.GetGlobalVector("_Dapple25D"));
         }
 
         /// <summary>Bakes the prop-shadow cache and sizes the map quads when the map (or FakeSun) changed.</summary>

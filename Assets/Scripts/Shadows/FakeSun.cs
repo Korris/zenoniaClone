@@ -39,7 +39,7 @@ namespace ZenoniaProto
         {
             get
             {
-                if (!Ro3) return Clover ? CloverLengthFactor : LengthFactor2D;
+                if (!Ro3) return Clover ? CloverLengthFactor : Sunshore ? SunshoreLengthFactor : LengthFactor2D;
                 View25DProfile p = View25D.Profile;
                 return p.CastShorten / Mathf.Tan(Mathf.Clamp(p.SunElevationDeg, 15f, 85f) * Mathf.Deg2Rad);
             }
@@ -53,6 +53,24 @@ namespace ZenoniaProto
         static bool Clover { get { return !Ro3 && MapRegistry.Current != null && MapRegistry.Current.Id == TauCloverMeadowsMap.MapId; } }
         public static readonly Color CloverTint = Hex(0x34, 0x4B, 0x32);
         const float CloverLengthFactor = 0.42f, CloverCrownAlpha = 0.27f;
+
+        /// <summary>Sunshore Beach integration pass (12/12/2026, ChatGPT verdict "heroes / monsters look like stickers",
+        /// docs/reference/art-direction/beach-tone/sunshore-beach/sunshore-sticker-verdict-chatgpt.txt section 5 P1): warm sand shade #947454, firm narrow
+        /// contact ellipse under units (alpha 0.32, depth 0.26 x width, 1-2 px rim) plus a directional cast toward the painted sun (down-right like the
+        /// rocks in the picture, 0.42 H long, alpha 0.21) for heroes, monsters, palms and props alike. `--beach-harmony off` = the shared 2D values (A/B).</summary>
+        public static bool Sunshore { get { Parse(); return !Ro3 && !beachOff && MapRegistry.Current != null && MapRegistry.Current.Id == SunshoreBeachMap.MapId; } }
+        public static readonly Color SunshoreTint = Hex(0x94, 0x74, 0x54);
+        // casts at the top of the verdict's range (0.50 H, alpha 0.24): at 0.42 / 0.21 the unit cast hid under the sprite (debug shots 12/12, `--shadow-debug 2`)
+        const float SunshoreLengthFactor = 0.42f, SunshoreCastAlpha = 0.24f;
+        /// <summary>The beach pass is not switched off on the command line (SunshoreHarmony reads it for the sprite grade too).</summary>
+        public static bool BeachHarmonyAllowed { get { Parse(); return !beachOff; } }
+
+        /// <summary>Unit blob shape: Sunshore = narrow firm contact (verdict: height 0.22-0.30 x width, soft rim 1-2 px at 720p), else the shared values.</summary>
+        public static float UnitBlobDepth { get { return Sunshore ? 0.26f : BlobDepth; } }
+        public static float UnitFeather { get { return Sunshore ? 0.16f : Feather; } }
+        /// <summary>Directional cast of a standing unit (alpha 0 = none, the shared 2D look): length as a share of the unit's height.</summary>
+        public static float UnitCastAlpha { get { return Sunshore ? SunshoreCastAlpha : 0f; } }
+        public const float UnitCastLength = 0.50f;
         /// <summary>Soft rim of every blob as a share of its radius (spec 25-35 %).</summary>
         public static float Feather = 0.32f;
         /// <summary>Ground ellipse depth / width of a unit blob (spec 0.35-0.50).</summary>
@@ -67,7 +85,7 @@ namespace ZenoniaProto
         /// <summary>Call after editing Direction / LengthFactor / tint rules at runtime: static prop shadows are rebuilt from the same rules.</summary>
         public static void Changed() { version++; }
 
-        static bool parsed, off;
+        static bool parsed, off, beachOff;
         static void Parse()
         {
             if (parsed) return;
@@ -75,6 +93,8 @@ namespace ZenoniaProto
             string[] a = Environment.GetCommandLineArgs();
             int i = Array.IndexOf(a, "--shadows");
             off = i >= 0 && i + 1 < a.Length && a[i + 1] == "off";
+            int b = Array.IndexOf(a, "--beach-harmony");
+            beachOff = b >= 0 && b + 1 < a.Length && a[b + 1] == "off";
         }
 
         /// <summary>Not switched off by `--shadows off`, and this window draws.</summary>
@@ -96,6 +116,7 @@ namespace ZenoniaProto
                 if (id == AmberDunesMap.MapId || id == SunspireOasisMap.MapId || id == ScorpionGorgeMap.MapId) return DirtTint;
                 if (id == WillowbrookMeadowsMap.MapId) return ForestTint; // 2.5D forest: cool dark olive (ChatGPT forest spec, 21/11/2026)
                 if (id == TauCloverMeadowsMap.MapId) return CloverTint;   // V3.4 Layered Meadow (ChatGPT shadow spec #344B32)
+                if (Sunshore) return SunshoreTint;                         // beach sand shade (integration pass 12/12)
                 return DefaultTint;
             }
         }
@@ -105,9 +126,9 @@ namespace ZenoniaProto
         {
             switch (k)
             {
-                case ShadowKind.Hero: return new BlobRule(1.0f, 0.28f, 0.10f);    // old width 12 units = ~0.85 of the body
+                case ShadowKind.Hero: return Sunshore ? new BlobRule(1.1f, 0.34f, 0.03f) : new BlobRule(1.0f, 0.28f, 0.10f);    // old width 12 units = ~0.85 of the body
                 case ShadowKind.Pet: return new BlobRule(1.0f, 0.22f, 0.10f);
-                case ShadowKind.Monster: return new BlobRule(1.0f, 0.28f, 0.10f); // old width HitW + 2 = ~0.95 of the body
+                case ShadowKind.Monster: return Sunshore ? new BlobRule(1.1f, 0.34f, 0.03f) : new BlobRule(1.0f, 0.28f, 0.10f); // old width HitW + 2 = ~0.95 of the body
                 case ShadowKind.Boss: return new BlobRule(1.0f, 0.35f, 0.08f);    // width from the foot core (Monster.ShadowWidth)
                 case ShadowKind.Loot: return new BlobRule(1.0f, 0.24f, 0.08f);
                 case ShadowKind.Npc: return new BlobRule(0.9f, 0.28f, 0.10f);
@@ -123,11 +144,11 @@ namespace ZenoniaProto
         // Static prop rules (spec 3): alphas; sizes live with the shapes in StaticPropShadows. RO3 map: firmer contact (25-30 %) and the silhouette
         // cast alphas (20-32 %, PropShadowSilhouettes) replace the soft crown / cast ellipses.
         public static float TreeRootAlpha { get { return Ro3 ? 0.30f : 0.34f; } }
-        public static float TreeCrownAlpha { get { return Ro3 ? 0.32f : Clover ? CloverCrownAlpha : 0.18f; } }
+        public static float TreeCrownAlpha { get { return Ro3 ? 0.32f : Clover ? CloverCrownAlpha : Sunshore ? SunshoreCastAlpha : 0.18f; } }
         public static float HouseFootAlpha { get { return 0.32f; } }
-        public static float HouseCastAlpha { get { return Ro3 ? 0.26f : 0.18f; } }
+        public static float HouseCastAlpha { get { return Ro3 ? 0.26f : Sunshore ? SunshoreCastAlpha : 0.18f; } }
         public static float RockContactAlpha { get { return Ro3 ? 0.28f : 0.26f; } }
-        public static float RockCastAlpha { get { return Ro3 ? 0.24f : 0.17f; } }
+        public static float RockCastAlpha { get { return Ro3 ? 0.24f : Sunshore ? SunshoreCastAlpha : 0.17f; } }
         public const float DecorContactAlpha = 0.18f, FenceAlpha = 0.16f;
 
         /// <summary>World offset of a shadow `distance` units along the sun.</summary>
