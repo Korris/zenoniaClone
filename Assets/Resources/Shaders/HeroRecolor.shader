@@ -34,7 +34,9 @@ Shader "ZenoniaProto/HeroRecolor"
             CGPROGRAM
             #pragma vertex vert
             #pragma fragment frag
+            #pragma target 3.0
             #include "UnityCG.cginc"
+            #include "UnitGrade.cginc"
 
             sampler2D _MainTex;
             sampler2D _MaskTex;
@@ -43,7 +45,7 @@ Shader "ZenoniaProto/HeroRecolor"
             fixed4 _HairDeep, _HairShadow, _HairLight, _HairLine;
 
             struct appdata { float4 vertex : POSITION; float4 color : COLOR; float2 uv : TEXCOORD0; };
-            struct v2f { float4 pos : SV_POSITION; fixed4 color : COLOR; float2 uv : TEXCOORD0; };
+            struct v2f { float4 pos : SV_POSITION; fixed4 color : COLOR; float2 uv : TEXCOORD0; float bounce : TEXCOORD1; };
 
             v2f vert(appdata v)
             {
@@ -51,6 +53,7 @@ Shader "ZenoniaProto/HeroRecolor"
                 o.pos = UnityObjectToClipPos(v.vertex);
                 o.uv = v.uv;
                 o.color = v.color * _Color;
+                o.bounce = UnitGradeBounceWeight(v.vertex); // map colour harmony (UnitGrade.cginc; 0 / off on every map but Sunshore)
                 return o;
             }
 
@@ -110,6 +113,7 @@ Shader "ZenoniaProto/HeroRecolor"
                 rgb = GammaToLinearSpace(rgb);
             #endif
                 fixed4 c = fixed4(rgb, src.a) * i.color;
+                c.rgb = UnitGradeApply(c.rgb, i.bounce);
                 c.rgb *= c.a; // premultiplied alpha (matches Blend One OneMinusSrcAlpha)
                 return c;
             }

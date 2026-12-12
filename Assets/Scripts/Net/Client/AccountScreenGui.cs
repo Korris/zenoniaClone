@@ -224,7 +224,7 @@ namespace ZenoniaProto
 
         static string HeroClassName(string classId)
         {
-            foreach (HeroClassDef d in HeroClassDef.All) if (RpgSession.ClassId(d.Id) == classId) return d.Name;
+            foreach (HeroClassDef d in HeroClassDef.All) if (RpgSession.ClassId(d.Id) == classId) return d.Title;
             return classId;
         }
     }

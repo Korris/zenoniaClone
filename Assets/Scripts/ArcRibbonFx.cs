@@ -38,7 +38,7 @@ namespace ZenoniaProto
         HeroController around;
         float t0, sweepMs, tailMs, width, alpha, splitY;
         int order;
-        bool linear;
+        bool linear, upright;
         Mesh front, back;
         MeshRenderer rFront, rBack;
 
@@ -99,6 +99,13 @@ namespace ZenoniaProto
 
         /// <summary>The head runs at a constant speed instead of easing out (a spin round the hero, a leap).</summary>
         public ArcRibbonFx Linear() { linear = true; return this; }
+        /// <summary>2.5D maps: the width stands in the screen plane (perpendicular to the camera) instead of lying flat on the ground, where the
+        /// camera tilt squashes a wide crescent into a thin line (Warrior combo fire, Sổ lỗi 08/12). No effect on the flat view (already screen-plane).</summary>
+        public ArcRibbonFx Upright() { upright = true; return this; }
+        /// <summary>Skinned with a PAINTED strip (HybridFxAssets.Sheet, uv x 0 tail .. 1 head): white vertex colour (the art keeps its own colours),
+        /// alpha only, and the painted shape gives the taper (width constant, not pointed at the tail). Blade Cyclone V2.</summary>
+        public ArcRibbonFx Painted() { painted = true; return this; }
+        bool painted;
 
         /// <summary>A straight ribbon from a to b.</summary>
         public static PathFn Line(Vector2 a, Vector2 b) { return u => Vector2.Lerp(a, b, u); }
@@ -138,7 +145,7 @@ namespace ZenoniaProto
             transform.position = new Vector3(anchor.x, anchor.y, 0f);
             transform.rotation = Quaternion.identity;
             float fade = t <= sweepMs ? 1f : Mathf.Clamp01(1f - (t - sweepMs) / tailMs) * 0.5f + 0.5f;
-            int n = Mathf.Clamp(Mathf.CeilToInt((head - tail) * 56f), 4, 56);
+            int n = painted ? 32 : Mathf.Clamp(Mathf.CeilToInt((head - tail) * 56f), 4, 56); // painted: a short tail of a long path still bends smoothly
             V.Clear(); C.Clear(); U.Clear(); T.Clear(); V2.Clear(); C2.Clear(); U2.Clear(); T2.Clear();
             Vector3 prevL = Vector3.zero, prevR = Vector3.zero; Color prevC = Color.clear; float prevS = 0f;
             bool deep = ClericLightFx.Deep;
@@ -149,12 +156,12 @@ namespace ZenoniaProto
                 float s = i / (float)n, u = Mathf.Lerp(tail, head, s);           // s: 0 tail .. 1 head
                 Vector3 raw = path(u);
                 Vector3 p = Local(raw, deep, up), d = Local(path(Mathf.Min(1f, u + 0.01f)), deep, up) - Local(path(Mathf.Max(0f, u - 0.01f)), deep, up);
-                Vector3 nrm = Vector3.Cross(d, worldUp); // the width lies flat: (-d.y, d.x) on the flat view, horizontal on the 2.5D maps
+                Vector3 nrm = Vector3.Cross(d, upright && deep ? Vector3.Cross(new Vector3(gr.x, gr.y, 0f), up) : worldUp); // the width lies flat: (-d.y, d.x) on the flat view, horizontal on the 2.5D maps
                 nrm = nrm.sqrMagnitude > 1e-6f ? nrm.normalized : new Vector3(gr.x, gr.y, 0f);
-                float w = width * Mathf.Pow(s, 0.7f) * (s > 0.9f ? Mathf.Lerp(1f, 0.6f, (s - 0.9f) / 0.1f) : 1f) * 0.5f;
+                float w = painted ? width * 0.5f : width * Mathf.Pow(s, 0.7f) * (s > 0.9f ? Mathf.Lerp(1f, 0.6f, (s - 0.9f) / 0.1f) : 1f) * 0.5f;
                 Vector3 l = p + nrm * w, r = p - nrm * w;
-                Color c = s > 0.85f ? Color.Lerp(pal.Light, pal.Core, (s - 0.85f) / 0.15f) : Color.Lerp(pal.Main, pal.Light, Mathf.Pow(s / 0.85f, 1.6f)); // body colour over most of the length, hot only at the head
-                c.a = alpha * fade * Mathf.SmoothStep(0f, 1f, s / 0.35f);
+                Color c = painted ? Color.white : s > 0.85f ? Color.Lerp(pal.Light, pal.Core, (s - 0.85f) / 0.15f) : Color.Lerp(pal.Main, pal.Light, Mathf.Pow(s / 0.85f, 1.6f)); // body colour over most of the length, hot only at the head
+                c.a = alpha * fade * (painted ? 1f : Mathf.SmoothStep(0f, 1f, s / 0.35f));
                 bool isBack = sort == RibbonSort.Split && (deep ? raw.x * fwd.x + raw.y * fwd.y > 0f : raw.y + raw.z > splitY); // 2.5D: the far half round the hero
                 if (i > 0) Quad(isBack, prevL, prevR, l, r, prevC, c, prevS, s);
                 prevL = l; prevR = r; prevC = c; prevS = s;

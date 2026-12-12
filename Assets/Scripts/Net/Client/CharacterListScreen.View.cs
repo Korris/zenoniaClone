@@ -7,7 +7,7 @@ namespace ZenoniaProto
     public sealed partial class CharacterListScreen
     {
         /// <summary>The English class name (Warrior, Wizard, Mechanic, Assassin, Cleric, Fighter), the raw id for a class this build does not know.</summary>
-        static string ClassName(CharacterSummary c) { HeroClass id; return KnownClass(c, out id) ? HeroClassDef.Get(id).Name : c.classId; }
+        static string ClassName(CharacterSummary c) { HeroClass id; return KnownClass(c, out id) ? HeroClassDef.Get(id).Title : c.classId; }
 
         /// <summary>Which hero or empty card is in each slot, the big hero and the info panel.</summary>
         void Redraw()

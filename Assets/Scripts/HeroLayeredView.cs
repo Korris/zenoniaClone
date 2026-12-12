@@ -21,8 +21,9 @@ namespace ZenoniaProto
         /// set yet: for an attack frame whose raised blade must pass in front of the hair) draws above the head.</summary>
         internal static class Ord
         {
-            public const int HairBack = 0, Behind = 1, Body = 2, WeaponFront = 3, OffhandFront = 4, Hand = 5, OverHand = 6,
-                HeadA = 7, HeadB = 8, HeadTop = 9, Collar = 10, WeaponOverHead = 11, OffhandOverHead = 12;
+            // WingsFront (08/12/2026): wings seen from the back cover the body but stay under the weapon, hand and head
+            public const int HairBack = 0, Behind = 1, Body = 2, WingsFront = 3, WeaponFront = 4, OffhandFront = 5, Hand = 6, OverHand = 7,
+                HeadA = 8, HeadB = 9, HeadTop = 10, Collar = 11, WeaponOverHead = 12, OffhandOverHead = 13;
         }
         static readonly int[] PaintedRow = { 0, 1, 2, 3, 4, 3, 2, 1 }; // Dir8 -> painted row (5-7 mirror 3-1)
         static Material material;
@@ -111,7 +112,7 @@ namespace ZenoniaProto
         /// <summary>Iris colour of the face layer: 5 tones deep, shadow, base, light, line (HeroLayeredSet.EyeRamps / OwnEyeRamp); null = the iris as painted (grey).</summary>
         public void SetEyes(Color32[] ramp) { if (ramp != eyeRamp) eyesDirty = true; eyeRamp = ramp; }
 
-        public void Hide() { foreach (SpriteRenderer r in Renderers) r.sprite = null; }
+        public void Hide() { foreach (SpriteRenderer r in Renderers) r.sprite = null; HideWings(); }
 
         /// <summary>Multiplies `m` into the figure's colour (body, hand, hair, headgear; weapons untouched) after Show: the wanted boss
         /// poison / freeze tints (HeroRenderer.WantedFreeze.cs). Show resets every colour each frame, so this never accumulates.</summary>
@@ -188,6 +189,7 @@ namespace ZenoniaProto
             // gear worn on the back (V6.2 Mechanic back cannon, 02/12): drawn whenever the frame has a "back" grip (folded on idle, unfolding
             // and firing on the attack4 finisher), not tied to an equipment slot; behind the body, or in front of it (under the hand and head)
             PlaceWeapon("back", true, backBack, backFront, anim, dir8, frame, tint, orderBase + Ord.Behind, orderBase + Ord.OffhandFront, breathY, orderBase + Ord.OffhandOverHead);
+            PlaceWings(h, dir8, mirror, tint, orderBase, breathY); // worn wings on the frame's neck anchor (HeroLayeredView.Wings.cs)
         }
 
         static void Draw(SpriteRenderer r, Sprite s, bool flip, Color tint, int order)

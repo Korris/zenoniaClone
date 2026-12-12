@@ -4,41 +4,61 @@ using ZenoniaProto.Rpg;
 namespace ZenoniaProto
 {
     /// <summary>
-    /// Every Wizard skill in RO3 Soft Fantasy V1 (2026-11-21, user: "làm lại hết skill của warrior, wizard, mechanic đổi qua kiểu mới"): Particle System
-    /// + mesh trail + shader quads on the Cleric light toolkit (ClericLightFx timeline, ElementLightLook palettes), no painted frames. Render only:
-    /// damage, statuses and shields stay in the skill data; every picture is timed on the SkillTable step it shows.
-    ///  - Arcane Bolt / Fireball / Arcane Lance: the real SkillBolt flight carries the picture (WizardBoltLightFx via SkillBoltArt);
-    ///  - Mana Shield: WizardManaShieldLightFx (cast bubble + maintained rings round the body); Frost Nova: WizardFrostNovaLightFx;
-    ///  - Elemental Burst: WizardElementalBurstLightFx; Astral Cataclysm: WizardAstralLightFx; Ice Storm (legacy timeline): IceStormLightFx;
-    ///  - basic attack: WizardAttackLightFx (ComboProjectile, HeroFx).
+    /// Every Battlemage skill (Wizard class, 09/12/2026; spec docs/reference/wizard-redesign/battlemage-skill-set-chatgpt.txt, rules at the top of
+    /// docs/sprite-rules.md: Particle System + mesh trail + shader quads, no painted frames). Render only: damage, statuses and shields stay in the
+    /// skill data; every picture is timed on the SkillTable step it shows (AtMs read from the effects, never typed in the FX).
+    ///  - Cryo Punch / Meteor Knuckle / Glacier Breaker: gauntlet charge here (WizardGauntletChargeFx), the real SkillBolt flight carries the
+    ///    picture (BattlemageBoltArt subclasses via SkillBoltArt -> Bolt);
+    ///  - Frost Barrage, Astral Guard, Absolute Frost, Thermal Overdrive, Stellar Zero: one Wizard*Fx file each;
+    ///  - basic attack (gauntlet combo): WizardAttackLightFx (ComboProjectile, HeroFx).
     /// Multi-hit numbers (SkillHitSplit, client only): each impact flashes once per number (Pulses), in step with them.
     /// </summary>
     public static class WizardLightSkills
     {
-        public const string ArcaneBoltId = "wizard.arcane-bolt", FireballId = "wizard.fireball", ArcaneLanceId = "wizard.arcane-lance", ManaShieldId = "wizard.mana-shield",
-            FrostNovaId = "wizard.frost-nova", ElementalBurstId = "wizard.elemental-burst", AstralId = "wizard.astral-cataclysm";
+        public const string CryoPunchId = "wizard.cryo-punch", MeteorKnuckleId = "wizard.meteor-knuckle", FrostBarrageId = "wizard.frost-barrage",
+            GlacierBreakerId = "wizard.glacier-breaker", AstralGuardId = "wizard.astral-guard", AbsoluteFrostId = "wizard.absolute-frost",
+            ThermalOverdriveId = "wizard.thermal-overdrive", StellarZeroId = "wizard.stellar-zero";
 
         /// <summary>True when this skill draws with the light FX (renders FX, shaders and masks ready).</summary>
         public static bool Handles(string skillId)
         {
             switch (skillId)
             {
-                case ArcaneBoltId: case FireballId: case ArcaneLanceId: case ManaShieldId: case FrostNovaId: case ElementalBurstId: case AstralId:
+                case CryoPunchId: case MeteorKnuckleId: case FrostBarrageId: case GlacierBreakerId: case AstralGuardId: case AbsoluteFrostId:
+                case ThermalOverdriveId: case StellarZeroId:
                     return ElementLightLook.Active;
                 default: return false;
             }
         }
 
-        /// <summary>Cast start (SkillExecutor, every rendering side). Bolts draw from SkillBolt; the rest start here.</summary>
+        /// <summary>Cast start (SkillExecutor, every rendering side). Bolts draw from SkillBolt; their charge and the rest start here.</summary>
         public static void Cast(SkillContext ctx)
         {
             if (!ctx.View || !Handles(ctx.Def.Id)) return;
             switch (ctx.Def.Id)
             {
-                case ManaShieldId: WizardManaShieldLightFx.Cast(ctx); break;
-                case FrostNovaId: WizardFrostNovaLightFx.Cast(ctx); break;
-                case ElementalBurstId: WizardElementalBurstLightFx.Cast(ctx); break;
-                case AstralId: WizardAstralLightFx.Cast(ctx); break;
+                case CryoPunchId: if (BattlemageHybridArt.Ready && WizardCryoPunchArt.Ready) WizardCryoPunchHybridFx.Cast(ctx); else WizardCryoPunchFx.Cast(ctx); break;
+                case MeteorKnuckleId: if (BattlemageHybridArt.Ready && WizardMeteorKnuckleArt.Ready) WizardMeteorKnuckleHybridFx.Cast(ctx); else WizardMeteorKnuckleFx.Cast(ctx); break;
+                case FrostBarrageId: if (WizardFrostBarrageHybridFx.Ready) WizardFrostBarrageHybridFx.Cast(ctx); else WizardFrostBarrageFx.Cast(ctx); break;
+                case GlacierBreakerId: WizardGlacierBreakerFx.Cast(ctx); break;
+                case AstralGuardId: WizardAstralGuardFx.Cast(ctx); break;
+                case AbsoluteFrostId: if (!WizardAbsoluteFrost3DFx.TryCast(ctx)) WizardAbsoluteFrostFx.Cast(ctx); break; // 3D painted-crystal look (user 10/12); RO3 fallback
+                case ThermalOverdriveId: WizardThermalOverdriveFx.Cast(ctx); break;
+                case StellarZeroId: WizardStellarZeroFx.Cast(ctx); break;
+            }
+        }
+
+        /// <summary>The flying picture of a Battlemage skill projectile (SkillBoltArt), null when this skill has none.</summary>
+        public static ISkillBoltArt Bolt(SkillContext ctx, SkillEffect e, Vector2 pos, Vector2 dir)
+        {
+            if (!ElementLightLook.Active) return null;
+            switch (ctx.Def.Id)
+            {
+                // hybrid sprite + trail + particle pilot (09/12/2026); the RO3 mask look stays as the fallback when the painted atlases are missing
+                case CryoPunchId: return BattlemageHybridArt.Ready && WizardCryoPunchArt.Ready ? (ISkillBoltArt)new WizardCryoPunchHybridFx(ctx, e, pos, dir) : new WizardCryoPunchFx(ctx, e, pos, dir);
+                case MeteorKnuckleId: return BattlemageHybridArt.Ready && WizardMeteorKnuckleArt.Ready ? (ISkillBoltArt)new WizardMeteorKnuckleHybridFx(ctx, e, pos, dir) : new WizardMeteorKnuckleFx(ctx, e, pos, dir);
+                case GlacierBreakerId: return new WizardGlacierBreakerFx(ctx, e, pos, dir);
+                default: return null;
             }
         }
 
@@ -53,10 +73,10 @@ namespace ZenoniaProto
         /// One flash per damage number of the skill's multi-hit split (SkillHitSplit.For): `flash` quads of `d0 -> d1` units at `lift` over `fx`'s anchor,
         /// starting `t0` ms into the FX, StartDelayMs + i x IntervalMs apart, shrinking a little each time. Another player's cast: one flash only (rule 12).
         /// </summary>
-        public static void Pulses(ClericLightFx fx, string skillId, float t0, Material flash, float d0, float d1, Vector2 lift, float alpha = 0.7f)
+        public static void Pulses(ClericLightFx fx, string skillId, float t0, Material flash, float d0, float d1, Vector2 lift, float alpha = 0.7f, bool finisher = false)
         {
             HitSplit s = SkillHitSplit.For(skillId);
-            int n = fx.Own ? Mathf.Clamp(s.Hits, 1, SkillHitSplit.MaxHits) : 1;
+            int n = fx.Own ? Mathf.Clamp(s.PartsFor(finisher), 1, SkillHitSplit.MaxHits) : 1; // finisher: the parts of a Finisher hit (Stellar Zero's 3rd fist)
             for (int i = 0; i < n; i++)
             {
                 float t = t0 + s.StartDelayMs + i * s.IntervalMs, k = 1f - 0.12f * i;

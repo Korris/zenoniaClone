@@ -12,7 +12,6 @@ namespace ZenoniaProto
         /// <summary>TEST `--test-idle-down-only` (DevStartConfig.TestIdleDownOnly): the two redrawn Frost Hollow monsters always show idle-down.</summary>
         bool IdleDownOnlyTest { get { return (def.Sheet == "frostSlime" || def.Sheet == "spectralWolf") && DevStartConfig.TestIdleDownOnly(); } }
         const string SheetFolder = "Sprites/monsters/";
-        const string SheetFolder = "Sprites/monsters/";
 
         /// <summary>
         /// Loads the walk and attack sheets. A missing sheet would not crash (Render draws nothing, SpriteSheet logs an error), but the monster would be
@@ -71,6 +70,34 @@ namespace ZenoniaProto
             FeelMaterials.SetFlash(body, fx ? Mathf.Clamp01(flash / (flashLen * 0.6f)) : 0f, flashCap);
             float jitter = fx && !def.IsBoss ? (Time.frameCount % 2 == 0 ? FeelConfig.HitJitterUnits : -FeelConfig.HitJitterUnits) : 0f; // a boss is too heavy to jitter (it is not shoved either)
             body.transform.localPosition = new Vector3(jitter + SwingShiftX(), AirLift(), 0f); // + swing coil / lunge / shudder (Monster.Swing.cs)
+            ApplyImpactSquash();
+        }
+
+        // Impact squash (Battlemage Meteor Knuckle V4 "squash & stretch", client view only): flattened on contact, rebounds taller, settles.
+        // On the skill clock (GameClock.Dt) so a hit-stop holds the squash.
+        float squashAge = -1f, squashAmount;
+        const float SquashMs = 200f;
+
+        /// <summary>Squashes the sprite on a heavy hit: `amount` 0.2 = 20 % flatter at the contact (a boss gets half).</summary>
+        public void ImpactSquash(float amount)
+        {
+            if (headless || body == null) return;
+            squashAge = 0f;
+            squashAmount = def.IsBoss ? amount * 0.5f : amount;
+        }
+
+        void ApplyImpactSquash()
+        {
+            if (squashAge < 0f) return;
+            squashAge += GameClock.Dt * 1000f;
+            float t = squashAge, sy;
+            if (t < 35f) sy = 1f - squashAmount * Mathf.SmoothStep(0f, 1f, t / 35f);                        // flatten in 35 ms
+            else if (t < 70f) sy = 1f - squashAmount;                                                        // hold (reads through the hit-stop)
+            else if (t < 130f) sy = Mathf.Lerp(1f - squashAmount, 1f + 0.4f * squashAmount, Mathf.SmoothStep(0f, 1f, (t - 70f) / 60f));   // rebound taller
+            else if (t < SquashMs) sy = Mathf.Lerp(1f + 0.4f * squashAmount, 1f, Mathf.SmoothStep(0f, 1f, (t - 130f) / 70f));
+            else { sy = 1f; squashAge = -1f; }
+            float sx = 1f / Mathf.Sqrt(sy);                                                                // keep the volume
+            body.transform.localScale = new Vector3(def.RenderScale * sx, def.RenderScale * sy, 1f);
         }
 
         void Render()

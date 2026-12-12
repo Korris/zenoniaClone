@@ -37,12 +37,13 @@ namespace ZenoniaProto
         {
             for (int t = 0; t < MaxTiersShown; t++) StyleTab(tabs[t], tabLabels[t], false);
             StyleTab(hatTab, hatTabLabel, true);
+            StyleWingsTab(false);
             int n = 0;
             foreach (HeadgearDef hat in HeadgearCatalog.BySource(HeadgearSource.Shop))
             {
                 if (n >= MaxRows) break;
                 Row row = rows[n++];
-                row.HatId = hat.Id; row.Entry = HeadgearCatalog.ShopEntry(hat.Id);
+                row.HatId = hat.Id; row.WingsId = 0; row.Entry = HeadgearCatalog.ShopEntry(hat.Id);
                 row.Icon.sprite = HeadgearArt.Icon(hat.Id);
                 row.Icon.enabled = row.Icon.sprite != null;
                 row.Name.text = hat.Name;

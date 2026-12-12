@@ -23,7 +23,7 @@ namespace ZenoniaProto
         public static ISkillBoltArt Begin(SkillContext ctx, SkillEffect e, Vector2 pos, Vector2 dir, Transform parent)
         {
             if (ctx == null || !ctx.View) return null;
-            if (WizardLightSkills.Handles(ctx.Def.Id)) return WizardBoltLightFx.Begin(ctx, e, pos, dir, parent);
+            if (WizardLightSkills.Handles(ctx.Def.Id)) return WizardLightSkills.Bolt(ctx, e, pos, dir);
             if (ctx.Def.Class == "archer") return new ArcherSkillArrowArt(ctx, e, pos, dir, parent);
             return null;
         }

@@ -27,26 +27,43 @@ namespace ZenoniaProto
             new ComboHit(180f, 135f, 285f, 2.45f, 12f, 32f, 26f, 4f, 1.5f, null, 1, new CleaveDef(160f, 32f, 0.75f, 6, 75f, 5f, 150f)),
         };
 
-        // Ranged bolt ranges were halved on 2026-11-05 (user: the ranged classes hit from too far); shared with the server, rebuild it.
-        // Wizard: caster stands still (stepPx 0); the 4th step is a slower, bigger bolt that bursts (AoE r26).
-        static readonly BoltDef MagicBolt = new BoltDef(230f, 60f, "magicBolt", 0.8f, 10f, 10f, 0f, null, null, BoltStyle.Arcane);
-        static readonly BoltDef ArcaneOrb = new BoltDef(180f, 55f, "magicBolt", 1.3f, 14f, 14f, 26f, "arcaneBurst", null, BoltStyle.Arcane);
-        // Board 2026-11-08: hit 2 (Frost Page) is the book's frost shard. Same numbers as MagicBolt (gameplay unchanged), only its picture differs
-        // (ComboProjectile.ArcaneRow plays the v3 set's shard row for this sprite name).
-        public const string FrostShardSprite = "frostShard";
-        static readonly BoltDef FrostShard = new BoltDef(230f, 60f, FrostShardSprite, 0.8f, 10f, 10f, 0f, null, null, BoltStyle.Arcane);
-        // Combo v2 (board 2026-11-10: Crystal Thrust, Frost Sweep, Glacier Slam, Blizzard Nova): hit 3's picture is a wave of ice spikes along the
-        // ground (the v4 set's spikes row, drawn upright: ComboProjectile.ArcaneRow), same numbers as the magic bolt.
-        public const string GlacierSpikesSprite = "glacierSpikes";
-        static readonly BoltDef GlacierSpikes = new BoltDef(230f, 60f, GlacierSpikesSprite, 0.8f, 10f, 10f, 0f, null, null, BoltStyle.Arcane);
-        // 2026-11-10 (user: the hits were too fast to read with the 6 / 8-frame v2 bodies): hits 1-3 350 ms (was 260), hit 4 640 ms (was 470);
-        // multipliers x1.35 so the combo's damage per second is unchanged. Shared with the server: rebuild it.
+        // Battlemage gauntlet combo (09/12/2026, user chose option D: docs/reference/wizard-redesign/attack-vfx-preview-D-gauntlets.png, ChatGPT's hybrid):
+        // every hit is a punch; a monster within 0.4 H (PunchReach 10 units of flight, the fist still at arm's length) takes the direct punch +20 %
+        // and a short stagger (push 10 -> ~2 units, cancels its windup); beyond, the punch launches an ice blast reaching 0.9 / 1.2 / 1.6 H
+        // (H ~ 26 units: flights 24 / 32 / 42 from the hand, the hand is 12 ahead of the body). Hit 4 "Băng Chấn" slams the ground: a circular ice
+        // shockwave round the hero (r 40), knockback 78 kept (finisher push ~18 units, ComboKnockbackTests). Timing / damage as the old staff combo.
+        // 09/12 user: "attack range của battlemage đang gần quá" -> blasts 5 / 5.4 / 5.75 m (80 / 86 / 92 units, was 24 / 32 / 42; hit 1 >= the 80-unit stand-off of AutoBattle / ClickMove for ranged classes), slam r 48 (was 40):
+        // a mid-range brawler, under the Mechanic (5.5-6 m) and the Archer (7-7.5 m). Shared with the server: rebuild it.
+        // 10/12 user: "đường đạn đang bay nhanh quá làm cho tui ko biết cái gì bay ra" -> ChatGPT combo v2 ("Astral Frost Combo",
+        // docs/reference/vfx-hybrid-recipe/battlemage-combo-v2/design-chatgpt.md): blasts slower and slower 260 / 260 / 280 -> 200 / 180 / 160 u/s
+        // (full reach in 400 / 478 / 575 ms, several shots in the air at once), reach unchanged. The hit lands later; step timing / DPS unchanged.
+        // Shared with the server: rebuild it.
+        // 10/12 user: "đồng nhất kích thước cú đấm ... kích thước của attack 2 cho mọi cú đấm trừ combo" -> hits 1-3 share hit 2's hit box (13) and scale
+        // (was 12 / 13 / 15); and "sửa lại đòn attack 4 combo nó ko đánh lan ra xung quanh nữa mà sẽ là 1 đợt sóng đi thẳng tới trước dính tới những con
+        // đằng sau" -> hit 4 is no longer the slam round the hero (r 48 burst centred on the feet, knockback away from him) but ChatGPT's "Glacial
+        // Breakwave" (same design chat, docs/reference/vfx-hybrid-recipe/battlemage-combo-v2/breakwave-design-chatgpt.md): ONE ice wave leaving the
+        // muzzle (12 ahead) straight along the aim, flying 84 units (reach 96 from the hero, ChatGPT; hit 3 ends at 104) at 210 u/s (400 ms; ChatGPT
+        // said 764 u/s to fit the 110 ms active window, overruled: the user rejected unreadably fast shots), PIERCING: every live monster its oriented
+        // box (10 deep along the flight x 30 wide, Rpg/PierceWaveRules) touches takes the hit once, 2.2x each, pushed along the wave (knockback 78 =
+        // ~18 units). Step timing (180 / 110 / 350 ms) and multiplier unchanged: one target takes what the slam dealt, a line takes it on each.
+        // Shared with the server: rebuild it.
+        public const string FrostShardSprite = "frostShard", GlacierSpikesSprite = "glacierSpikes"; // painted wizard-v4 rows (no-shader fallback only)
+        public const string PunchSprite1 = "bmPunch1", PunchSprite2 = "bmPunch2", PunchSprite3 = "bmPunch3", WaveSprite = "bmWave";
+        const float PunchReach = 10f, PunchBonus = 1.2f, PunchStagger = 10f;
+        // 10/12 r2 (user: "làn sóng cao cao lên, coi sóng gì nhỏ xíu vậy"; the wave is now drawn 2.7 H tall): ChatGPT widened the box to match the
+        // bigger picture, 10 x 30 -> 12 deep x 34 wide (never past 36: it would catch monsters off the lane). Shared with the server: rebuild it.
+        public const float WaveSpeed = 158f, WaveRange = 84f, WaveDepth = 12f, WaveWidth = 54f; // width 34 -> 54 (user 10/12: monsters right beside the wave path must be hit too)
+        // 10/12 user "chỉnh cả 4 attack chậm lại, đạn bay lẹ quá": then "giảm 1/4 so với nãy thôi": -25 % of the old speeds: punches 200/180/160 -> 150/135/120 u/s, wave 210 -> 158 u/s (reach unchanged)
+        static readonly BoltDef IcePunch1 = new BoltDef(150f, 80f, PunchSprite1, 0.9f, 13f, 13f, 0f, null, null, BoltStyle.Arcane, PunchReach, PunchBonus, PunchStagger);
+        static readonly BoltDef IcePunch2 = new BoltDef(135f, 86f, PunchSprite2, 0.9f, 13f, 13f, 0f, null, null, BoltStyle.Arcane, PunchReach, PunchBonus, PunchStagger);
+        static readonly BoltDef IcePunch3 = new BoltDef(120f, 92f, PunchSprite3, 0.9f, 13f, 13f, 0f, null, null, BoltStyle.Arcane, PunchReach, PunchBonus, PunchStagger);
+        static readonly BoltDef IceWave = new BoltDef(WaveSpeed, WaveRange, WaveSprite, 1.3f, WaveDepth, WaveWidth, 0f, null, null, BoltStyle.Arcane, 0f, 1f, 0f, true); // W = depth along the flight, H = width across (pierce)
         public static readonly ComboHit[] WizardHits =
         {
-            new ComboHit(100f, 80f, 170f, 1.2f, 0f, 0f, 0f, 0f, 1f, MagicBolt),
-            new ComboHit(100f, 80f, 170f, 1.35f, 0f, 0f, 0f, 0f, 1f, FrostShard),
-            new ComboHit(100f, 80f, 170f, 1.5f, 0f, 0f, 0f, 0f, 1f, GlacierSpikes),
-            new ComboHit(180f, 110f, 350f, 2.2f, 0f, 0f, 78f, 0f, 1f, ArcaneOrb),
+            new ComboHit(100f, 80f, 170f, 1.2f, 0f, 0f, 0f, 0f, 1f, IcePunch1),
+            new ComboHit(100f, 80f, 170f, 1.35f, 0f, 0f, 0f, 0f, 1f, IcePunch2),
+            new ComboHit(100f, 80f, 170f, 1.5f, 0f, 0f, 0f, 0f, 1f, IcePunch3),
+            new ComboHit(180f, 110f, 350f, 2.2f, 0f, 0f, 78f, 0f, 1f, IceWave),
         };
 
         // Mechanic: two fast bullets, one big bullet (hit 3, both pistols at once), then a plasma cannon blast (AoE r24) with a muzzle flash on every shot.

@@ -84,6 +84,7 @@ namespace ZenoniaProto.Rpg
             O("quiver", "Quiver", "atk", new ItemStats { atk = 2, maxMp = 4 }); // the archer's quiver (2026-11-26), appended like the glove
             foreach (PetDef p in PetConfig.All) if (p.TemplateId != null) G(Slots.Pet, p.TemplateId, p.Name, 1, new ItemStats()); // OLD durability pet items, kept readable so old saves can be migrated (AccountPets.Migrate)
             foreach (HeadgearDef h in HeadgearCatalog.All) G(Slots.Headgear, h.TemplateId, h.Name, 1, new ItemStats()); // cosmetic hats: no stats, never random gear (not in Slots.Generated)
+            foreach (WingsDef w in WingsCatalog.All) G(Slots.Wings, w.TemplateId, w.Name, w.ItemLevel, new ItemStats()); // wings: cosmetic, never random gear
         }
 
         static void Add(ItemTemplate t) { All.Add(t); ById[t.Id] = t; }

@@ -164,7 +164,7 @@ namespace ZenoniaProto
             Image icon = ArtRect(plate, "Icon", "class-" + art, 0f, 0f, 22f, 22f);
             var le = icon.gameObject.AddComponent<LayoutElement>();
             le.preferredWidth = le.minWidth = 20f; le.preferredHeight = le.minHeight = 24f;
-            s.Name = Txt(plate, "Name", 0f, 0f, 90f, PlateH, HeroClassDef.Get(id).Name, 17, TitleInk, TextAnchor.MiddleLeft, TitleFont);
+            s.Name = Txt(plate, "Name", 0f, 0f, 90f, PlateH, HeroClassDef.Get(id).Title, 17, TitleInk, TextAnchor.MiddleLeft, TitleFont);
             s.Name.alignByGeometry = true;
             var nle = s.Name.gameObject.AddComponent<LayoutElement>();
             nle.preferredHeight = PlateH;

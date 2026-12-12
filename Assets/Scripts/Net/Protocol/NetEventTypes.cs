@@ -18,8 +18,9 @@ namespace ZenoniaProto.Net
         public byte HairColor, OutfitColor, Headgear; // CharacterAppearanceData: palette indices (255 = not chosen: the client picks from the name hash), headgear id (0 = none)
         public byte MountId;                          // protocol 41: ridden mount = MountRules.All index + 1, 0 = on foot
         public byte FaceStyle, EyeColor;              // protocol 39: CharacterAppearanceData.faceStyle, eyeColorIndex (255 = the face's own iris colour)
-        public void Write(NetDataWriter w) { w.Put(WeaponTier); w.Put(OffTier); w.Put(EnhanceBand); w.Put(Flags); w.Put(PetId); w.Put(ArmorTier); w.Put(GlovesTier); w.Put(BootsTier); w.Put(HairStyle); w.Put(HairColor); w.Put(OutfitColor); w.Put(Headgear); w.Put(FaceStyle); w.Put(EyeColor); w.Put(MountId); }
-        public static NetAppearance Read(NetDataReader r) { return new NetAppearance { WeaponTier = r.GetByte(), OffTier = r.GetByte(), EnhanceBand = r.GetByte(), Flags = r.GetByte(), PetId = r.GetByte(), ArmorTier = r.GetByte(), GlovesTier = r.GetByte(), BootsTier = r.GetByte(), HairStyle = r.GetByte(), HairColor = r.GetByte(), OutfitColor = r.GetByte(), Headgear = r.GetByte(), FaceStyle = r.GetByte(), EyeColor = r.GetByte(), MountId = r.GetByte() }; }
+        public byte Wings;                            // protocol 42: worn wings = WingsCatalog id, 0 = none (cosmetic, the hero hovers)
+        public void Write(NetDataWriter w) { w.Put(WeaponTier); w.Put(OffTier); w.Put(EnhanceBand); w.Put(Flags); w.Put(PetId); w.Put(ArmorTier); w.Put(GlovesTier); w.Put(BootsTier); w.Put(HairStyle); w.Put(HairColor); w.Put(OutfitColor); w.Put(Headgear); w.Put(FaceStyle); w.Put(EyeColor); w.Put(MountId); w.Put(Wings); }
+        public static NetAppearance Read(NetDataReader r) { return new NetAppearance { WeaponTier = r.GetByte(), OffTier = r.GetByte(), EnhanceBand = r.GetByte(), Flags = r.GetByte(), PetId = r.GetByte(), ArmorTier = r.GetByte(), GlovesTier = r.GetByte(), BootsTier = r.GetByte(), HairStyle = r.GetByte(), HairColor = r.GetByte(), OutfitColor = r.GetByte(), Headgear = r.GetByte(), FaceStyle = r.GetByte(), EyeColor = r.GetByte(), MountId = r.GetByte(), Wings = r.GetByte() }; }
     }
 
     /// <summary>

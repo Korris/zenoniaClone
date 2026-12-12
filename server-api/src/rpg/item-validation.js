@@ -1,5 +1,5 @@
 import { z } from 'zod';
-import { ALBUM_MILESTONES, APPEARANCE_HAIR_COLORS, APPEARANCE_OUTFIT_COLORS, CARD_COUNT, CARD_DECK_MAX, CARD_IDS, CARD_MAX_STACK, CLASS_IDS, GEM_MAX_ROWS, GEM_SLOTS, HEADGEAR_COUNT, HEADGEAR_TEMPLATE_IDS, INVENTORY_SIZE, MAX_ENHANCE, MAX_INT, MAX_ITEM_SOCKETS, MAX_LEVEL, MAX_STONES, PET_IDS, PET_MAX_DURABILITY, PET_TEAM_SIZE, PET_TEMPLATE_IDS, RARITIES, SKILL_COUNT, SKILL_MAX_RANK, SLOTS } from './rpg-constants.js';
+import { ALBUM_MILESTONES, APPEARANCE_HAIR_COLORS, APPEARANCE_OUTFIT_COLORS, CARD_COUNT, CARD_DECK_MAX, CARD_IDS, CARD_MAX_STACK, CLASS_IDS, GEM_MAX_ROWS, GEM_SLOTS, HEADGEAR_COUNT, HEADGEAR_TEMPLATE_IDS, INVENTORY_SIZE, MAX_ENHANCE, MAX_INT, MAX_ITEM_SOCKETS, MAX_LEVEL, MAX_STONES, PET_IDS, PET_MAX_DURABILITY, PET_TEAM_SIZE, PET_TEMPLATE_IDS, RARITIES, SKILL_COUNT, SKILL_MAX_RANK, SLOTS, wingsClassOf } from './rpg-constants.js';
 import { ALL_MOUNT_IDS } from './mount-ids.js';
 
 // Field names match Assets/Scripts/Rpg/Item.cs (Item, ItemStats) and SaveSerializer.cs (SaveData) so Unity's JsonUtility reads them as-is.
@@ -120,6 +120,10 @@ export const stateSchema = z
       const isHatTemplate = HEADGEAR_TEMPLATE_IDS.includes(i.templateId);
       if ((i.slot === 'headgear') !== isHatTemplate) ctx.addIssue({ code: 'custom', path: ['inventory'], message: `item ${i.uid}: template ${i.templateId} does not fit slot ${i.slot}` });
       if (i.slot === 'headgear' && (i.enhance !== 0 || i.classId !== '' || Object.values(i.stats).some((v) => v !== 0))) ctx.addIssue({ code: 'custom', path: ['inventory'], message: `hat ${i.uid} carries no stats, class or enhance` });
+      // Wings (WingsCatalog): a known wings template in the wings slot only, cosmetic (no stats), tied to its set's class, never enhanced.
+      const wingsClass = wingsClassOf(i.templateId);
+      if ((i.slot === 'wings') !== (wingsClass !== null)) ctx.addIssue({ code: 'custom', path: ['inventory'], message: `item ${i.uid}: template ${i.templateId} does not fit slot ${i.slot}` });
+      if (i.slot === 'wings' && (i.enhance !== 0 || i.classId !== wingsClass || Object.values(i.stats).some((v) => v !== 0))) ctx.addIssue({ code: 'custom', path: ['inventory'], message: `wings ${i.uid} carry no stats or enhance and belong to their class` });
     }
     // 1 SP per level: spent points can never exceed the level (the zone server re-sanitizes prerequisites via SkillRanks.Sanitize).
     const spent = s.skillRanks.reduce((a, b) => a + b, 0);

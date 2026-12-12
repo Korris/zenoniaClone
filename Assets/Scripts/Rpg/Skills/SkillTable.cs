@@ -107,6 +107,12 @@ namespace ZenoniaProto.Rpg
             return new SkillEffect { Kind = EffectKind.Buff, Buff = new BuffSpec(kind, value, ms), Ally = ally, Shape = radius > 0f ? AreaShape.Circle : AreaShape.Single, Radius = radius };
         }
 
+        /// <summary>`e` starting `ms` into the cast (release / damage event of the spec), for builders without an atMs parameter.</summary>
+        static SkillEffect At(SkillEffect e, int ms) { e.AtMs = ms; return e; }
+
+        /// <summary>Self shield worth `pct` % of the caster's max HP (Battlemage Astral Guard), `ms` long.</summary>
+        static SkillEffect MaxHpShield(float pct, int ms) { SkillEffect e = BuffFx(BuffKind.Shield, pct, ms); e.OfMaxHp = true; return e; }
+
         static SkillEffect HealFx(float pct, float radius = 0f, float range = 0f, int atMs = 0)
         {
             return new SkillEffect { Kind = EffectKind.Heal, Ally = true, Pct = pct, Shape = radius > 0f ? AreaShape.Circle : AreaShape.Single, Radius = radius, Range = range, AtMs = atMs };

@@ -176,7 +176,8 @@ namespace ZenoniaProto.Rpg
         static bool SameArea(SkillEffect a, SkillEffect b)
         {
             return b.Kind == EffectKind.Strike && b.Pct > 0f && a.Shape == b.Shape && a.Radius == b.Radius && a.AngleDeg == b.AngleDeg
-                && a.Length == b.Length && a.Width == b.Width && a.Range == b.Range && b.Status.Kind == StatusKind.None;
+                && a.Length == b.Length && a.Width == b.Width && a.Range == b.Range
+                && (b.Status.Kind == StatusKind.None || a.Status.Kind == StatusKind.None); // a chain of plain hits may END on a status hit (Stellar Zero's freezing 3rd fist); its status is listed under the text
         }
 
         static string StrikeClause(SkillDef d, SkillEffect e, int rank)
@@ -228,7 +229,7 @@ namespace ZenoniaProto.Rpg
                     case BuffKind.AtkPct: parts.Add("+" + Num(v) + "% ATK"); break;
                     case BuffKind.AtkSpeedPct: parts.Add("+" + Num(v) + "% attack speed"); break;
                     case BuffKind.DefPct: parts.Add("+" + Num(v) + "% DEF"); break;
-                    case BuffKind.Shield: parts.Add("a shield worth " + Atk(v)); break;
+                    case BuffKind.Shield: parts.Add("a shield worth " + (fx[i].OfMaxHp ? Num(v) + "% of your max HP" : Atk(v))); break;
                     case BuffKind.NextHitsPct: parts.Add("+" + Num(v) + "% damage on the next hits"); break;
                 }
             }

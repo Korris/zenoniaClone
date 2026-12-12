@@ -21,6 +21,7 @@ namespace ZenoniaProto.Rpg
             if (item == null) return null;
             if (item.slot == Slots.Pet) { PetDef pet = PetConfig.Of(item); return pet != null ? "pet-" + pet.Id : null; }
             if (item.slot == Slots.Headgear) { HeadgearDef hat = HeadgearCatalog.ByTemplate(item.templateId); return hat != null ? "headgear-" + hat.Key : null; } // icons come later from ChatGPT art: HeadgearArt falls back
+            if (item.slot == Slots.Wings) { WingsDef w = WingsCatalog.Of(item); return w != null ? "wings-" + w.Key : null; }
             int tier = ArtTier(item);
             if (item.slot == Slots.Weapon || item.slot == Slots.Offhand)
                 return item.slot + "-" + RpgClasses.Get(item.classId).Id + "-" + tier;
@@ -54,6 +55,7 @@ namespace ZenoniaProto.Rpg
                 case Slots.Offhand: return "Offhand";
                 case Slots.Pet: return "Pet";
                 case Slots.Headgear: return "Hat";
+                case Slots.Wings: return "Wings";
                 default: return slot ?? "";
             }
         }

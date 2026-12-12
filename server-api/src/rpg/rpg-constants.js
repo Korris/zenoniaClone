@@ -2,7 +2,7 @@
 
 export const CLASS_IDS = ['warrior', 'wizard', 'mechanic', 'cleric', 'assassin', 'fighter', 'archer']; // fighter added 2026-11-04; several heroes of one class are allowed (2026-11-12); archer 2026-11-26
 export const DEFAULT_MAX_CHARACTERS = 6; // heroes one account may hold, any classes (AccountFlow.MaxCharacters on the client); MAX_CHARACTERS overrides it
-export const SLOTS = ['weapon', 'helmet', 'armor', 'gloves', 'boots', 'offhand', 'pet', 'headgear']; // headgear (19/11/2026): cosmetic hat, HeadgearCatalog
+export const SLOTS = ['weapon', 'helmet', 'armor', 'gloves', 'boots', 'offhand', 'pet', 'headgear', 'wings']; // headgear (19/11/2026): cosmetic hat, HeadgearCatalog; wings (08/12/2026): cosmetic back slot, WingsCatalog
 export const PET_MAX_DURABILITY = 1000; // PetConfig.MaxDurability
 /** HeadgearCatalog.All keys in id order (id = index + 1; 0 = bare head). Only append. Hat items: templateId 'hat-<key>', slot 'headgear', no stats, no class, never enhanced. */
 export const HEADGEAR_KEYS = [
@@ -11,6 +11,14 @@ export const HEADGEAR_KEYS = [
 ];
 export const HEADGEAR_COUNT = HEADGEAR_KEYS.length;
 export const HEADGEAR_TEMPLATE_IDS = HEADGEAR_KEYS.map((k) => `hat-${k}`);
+/** WingsCatalog (Rpg/WingsCatalog.cs): class sets in ClassOrder, 3 tiers each, key '<class>-t<tier>', id = index + 1 (0 = none). Only append.
+ * Wings items: templateId 'wings-<key>', slot 'wings', classId = the set's class, itemLevel 20 / 50 / 80 (EQUIP_LEVEL_BY_TIER), no stats, never enhanced. */
+export const WINGS_CLASS_ORDER = ['warrior', 'wizard', 'mechanic', 'cleric', 'assassin', 'archer'];
+export const WINGS_KEYS = WINGS_CLASS_ORDER.flatMap((c) => [1, 2, 3].map((t) => `${c}-t${t}`));
+export const WINGS_COUNT = WINGS_KEYS.length;
+export const WINGS_TEMPLATE_IDS = WINGS_KEYS.map((k) => `wings-${k}`);
+/** Class of a wings template ('wings-wizard-t2' -> 'wizard'), null for anything else. */
+export const wingsClassOf = (templateId) => (WINGS_TEMPLATE_IDS.includes(templateId) ? templateId.slice(6).replace(/-t\d$/, '') : null);
 export const PET_TEMPLATE_IDS = ['pet-spirit', 'pet-imp']; // PetConfig.All: the only things the pet slot holds. Their bonuses live in C#, these items carry no stats.
 export const RARITIES = ['common', 'uncommon', 'rare', 'epic'];
 export const ENHANCEABLE_SLOTS = ['weapon', 'offhand'];

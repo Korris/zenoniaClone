@@ -35,6 +35,9 @@ namespace ZenoniaProto
         MeshRenderer roNameMr;
         readonly MeshRenderer[] roOutlineMr = new MeshRenderer[8];
         bool roBuilt;
+        /// <summary>Time.time until which the name text is dimmed (DimRoName), and whether the dim is applied now.</summary>
+        float roNameDimUntil;
+        bool roNameDimmed;
 
         /// <summary>A RO Soft pill piece as a 9-sliced world sprite whose art height is `heightUnits` (caps = half the height, never squashed).</summary>
         static Sprite RoPill(string piece, float heightUnits, Vector2 pivot)
@@ -141,6 +144,7 @@ namespace ZenoniaProto
                 roOutlineMr[i].sortingOrder = o;
             }
             roNameMr.sortingOrder = o + 1;
+            ApplyRoNameDim(Time.time < roNameDimUntil);
             roTrack.sortingOrder = o + 2;
             roFill.sortingOrder = o + 3;
             MonsterFootLabelCrowd.Register(this); // crowd / HUD pass after every monster has placed its label
@@ -187,6 +191,27 @@ namespace ZenoniaProto
             if (!roBuilt) return;
             SetRoName(false);
             if (bar) { roTrack.enabled = false; roFill.enabled = false; }
+        }
+
+        /// <summary>
+        /// Dims the "Lv.N Name" text (not the HP bar) to 35 % until `until` (Time.time). Cryo Punch aimed up (ChatGPT r5 P1, 10/12/2026): with the
+        /// target right behind the caster's head its name cut across the giant fist's knuckles in the 33-50 ms flight frames; the fist refreshes
+        /// the dim every frame it overlaps the label, so the name comes back ~50 ms after the hit.
+        /// </summary>
+        public void DimRoName(float until)
+        {
+            if (until > roNameDimUntil) roNameDimUntil = until;
+        }
+
+        void ApplyRoNameDim(bool dim)
+        {
+            if (dim == roNameDimmed) return;
+            roNameDimmed = dim;
+            float a = dim ? 0.35f : 1f;
+            roName.text = (dim ? "<color=#FDC04E59>Lv." : "<color=#FDC04E>Lv.") + def.ItemLevel + "</color> " + def.Name;
+            roName.color = new Color(1f, 1f, 1f, a);
+            Color oc = RoTextOutline.Color; oc.a *= a;
+            foreach (MeshRenderer mr in roOutlineMr) { TextMesh t = mr.GetComponent<TextMesh>(); if (t != null) t.color = oc; }
         }
 
         void SetRoFootLabel(bool on)

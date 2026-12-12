@@ -52,8 +52,8 @@ public class SkillTableTests
     [Fact]
     public void KnownRowsMatchTheDesign()
     {
-        SkillDef ice = SkillTable.Get("wizard", 2);
-        Assert.Equal("Ice Storm", ice.Name); Assert.Equal(28, ice.Mp); Assert.Equal(12000, ice.BaseCooldownMs); Assert.Equal(LegacySkill.IceStorm, ice.Legacy);
+        SkillDef ice = SkillTable.Get("wizard", 2); // Battlemage Frost Barrage (09/12/2026) replaced the legacy Ice Storm
+        Assert.Equal("Frost Barrage", ice.Name); Assert.Equal(22, ice.Mp); Assert.Equal(9000, ice.BaseCooldownMs); Assert.Equal(6, ice.Effects[0].Hits);
         Assert.Equal(LegacySkill.EarthBreak, SkillTable.Get("warrior", 2).Legacy);
         SkillDef cyclone = SkillTable.Get("warrior", 5);
         Assert.Equal("warrior.blade-cyclone", cyclone.Id); Assert.Equal(40, cyclone.Mp); Assert.Equal(12000, cyclone.BaseCooldownMs); Assert.Equal(LegacySkill.BladeCyclone, cyclone.Legacy);
@@ -67,7 +67,7 @@ public class SkillTableTests
         SkillDef orbital = SkillTable.Get("mechanic", 7);
         Assert.Equal(50, orbital.UnlockLevel); Assert.Equal(80, orbital.Mp); Assert.Equal(45000, orbital.BaseCooldownMs);
         Assert.Equal(6, orbital.Effects[0].Count); Assert.Equal(140f, orbital.Effects[0].Pct); Assert.Equal(EffectKind.Rain, orbital.Effects[0].Kind);
-        Assert.Equal("wizard.fireball", SkillTable.Get("wizard", 1).Id);
+        Assert.Equal("wizard.meteor-knuckle", SkillTable.Get("wizard", 1).Id);
         SkillDef step = SkillTable.Get("assassin", 1);
         Assert.Equal(SkillTargeting.NearestEnemy, step.Targeting); Assert.Equal(30f, step.Effects[1].BehindBonusPct);
         Assert.Equal(220f, SkillTable.Get("cleric", 0).Effects[0].Pct);
@@ -99,13 +99,13 @@ public class SkillTableTests
     [Fact]
     public void TextShowsCurrentAndNextRank()
     {
-        SkillDef fireball = SkillTable.Get("wizard", 1);
-        Assert.Equal("MP 18 -> 19", SkillText.Mp(fireball, 1));
-        Assert.Contains("Damage 230% -> 258%", SkillText.RankLines(fireball, 1));
-        Assert.Equal("MP 18", SkillText.Mp(fireball, 0));
+        SkillDef fireball = SkillTable.Get("wizard", 1); // Battlemage Meteor Knuckle
+        Assert.Equal("MP 14 -> 15", SkillText.Mp(fireball, 1));
+        Assert.Contains("Damage 253% -> 283%", SkillText.RankLines(fireball, 1));
+        Assert.Equal("MP 14", SkillText.Mp(fireball, 0));
         Assert.Equal("MP " + fireball.MpAt(10), SkillText.Mp(fireball, 10));
-        Assert.Equal(6000, fireball.BaseCooldownMs);
-        Assert.Equal(SkillTable.CooldownScale > 0f ? "Cooldown 6s" : "No cooldown", SkillText.Cooldown(fireball));
+        Assert.Equal(5000, fireball.BaseCooldownMs);
+        Assert.Equal(SkillTable.CooldownScale > 0f ? "Cooldown 5s" : "No cooldown", SkillText.Cooldown(fireball));
     }
 
     [Fact]

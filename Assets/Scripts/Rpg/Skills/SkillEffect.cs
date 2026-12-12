@@ -30,6 +30,7 @@ namespace ZenoniaProto.Rpg
         public StatusSpec Status;                 // applied to every monster hit
         public bool Finisher;                     // Strike: the chain's closing hit (big number, ring + slash behind it)
         public BuffSpec Buff;
+        public bool OfMaxHp;                      // Buff Shield: Value is % of the caster's max HP instead of % ATK (Battlemage Astral Guard)
         public bool Attached;                     // Zone: follows the caster instead of staying on the ground
         public bool Ally;                         // Heal / Buff / Zone: affects heroes in the area instead of monsters
         public int Count = 1;                     // projectiles / rain drops; for a Strike with Pct 0 and a Status: max monsters affected

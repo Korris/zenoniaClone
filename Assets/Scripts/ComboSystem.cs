@@ -50,11 +50,18 @@ namespace ZenoniaProto
         public readonly float Speed, Range, Scale, W, H, ExplodeRadius;
         public readonly string Sprite, ExplodeFx, FlashFx;
         public readonly BoltStyle Style; // Arcane = wizard orb + ribbons, HolyArrow = cleric light arrow, Plasma = mechanic plasma bolt, Sprite = painted art
+        // Battlemage gauntlets (09/12/2026): a monster struck within PunchReach units of flight takes the direct punch (x PunchBonus, a short
+        // PunchStagger push that cancels its windup). Pierce (10/12/2026, Battlemage hit 4 ice wave): the shot does not stop at the first monster,
+        // it flies its whole range and hits every live monster its box touches, each once (ComboProjectile).
+        public readonly float PunchReach, PunchBonus, PunchStagger;
+        public readonly bool Pierce;
 
-        public BoltDef(float speed, float range, string sprite, float scale, float w, float h, float explodeRadius = 0f, string explodeFx = null, string flashFx = null, BoltStyle style = BoltStyle.Sprite)
+        public BoltDef(float speed, float range, string sprite, float scale, float w, float h, float explodeRadius = 0f, string explodeFx = null, string flashFx = null, BoltStyle style = BoltStyle.Sprite,
+            float punchReach = 0f, float punchBonus = 1f, float punchStagger = 0f, bool pierce = false)
         {
             Speed = speed; Range = range; Sprite = sprite; Scale = scale; W = w; H = h;
             ExplodeRadius = explodeRadius; ExplodeFx = explodeFx; FlashFx = flashFx; Style = style;
+            PunchReach = punchReach; PunchBonus = punchBonus; PunchStagger = punchStagger; Pierce = pierce;
         }
     }
 

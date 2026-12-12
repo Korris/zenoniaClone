@@ -68,6 +68,7 @@ namespace ZenoniaProto
         {
             view.SetOutfit(TierOf(p.GetEquipped(Rpg.Slots.Armor)));
             view.SetHeadgear(Rpg.HeadgearCatalog.IdOf(p.GetEquipped(Rpg.Slots.Headgear))); // the cosmetic hat (layered heroes draw it)
+            view.SetWings(Rpg.WingsCatalog.IdOf(p.GetEquipped(Rpg.Slots.Wings))); // cosmetic wings: hover + flapping wings (HeroRenderer.Wings.cs)
         }
 
         /// <summary>Forgets the probed folders (Bootstrap's ResetState pattern; SpriteSheet's caches are reset with it).</summary>

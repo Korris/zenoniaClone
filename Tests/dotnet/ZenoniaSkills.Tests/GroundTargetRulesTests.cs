@@ -10,9 +10,9 @@ public class GroundTargetRulesTests
     [Theory]
     [InlineData("warrior", "Earth Break", 3f)]
     [InlineData("warrior", "Inferno Crash", 4f)]
-    [InlineData("wizard", "Ice Storm", 5.5f)]
-    [InlineData("wizard", "Elemental Burst", 5.5f)]
-    [InlineData("wizard", "Astral Cataclysm", 6.5f)]
+    [InlineData("wizard", "Frost Barrage", 5.5f)]
+    [InlineData("wizard", "Thermal Overdrive", 6f)]
+    [InlineData("wizard", "Stellar Zero", 6.5f)]
     [InlineData("mechanic", "Deploy Turret", 4f)]
     [InlineData("mechanic", "Orbital Cannon", 7f)]
     [InlineData("cleric", "Divine Light", 5f)]
@@ -55,7 +55,7 @@ public class GroundTargetRulesTests
         SkillDef rain = SkillTable.ForClass("archer").Single(s => s.Name == "Arrow Rain");
         Assert.Equal(2.5f, GroundTargetRules.AreaRadiusTiles(rain));
         Assert.Equal(2.5f + 1.2f, GroundTargetRules.OuterRadiusTiles(rain), 3);
-        Assert.Equal(LegacySkillNumbers.IceStormRadius / U, GroundTargetRules.AreaRadiusTiles(SkillTable.ForClass("wizard").Single(s => s.Name == "Ice Storm")));
+        Assert.Equal(2.75f, GroundTargetRules.AreaRadiusTiles(SkillTable.ForClass("wizard").Single(s => s.Name == "Frost Barrage"))); // Battlemage (11/12/2026: radius 2 -> 2.75)
     }
 
     [Fact]
@@ -111,6 +111,6 @@ public class GroundTargetRulesTests
     {
         SkillDef d = SkillTable.ForClass("archer").Single(s => s.Name == "Arrow Rain");
         Assert.Contains("within 7 tiles", SkillDescribe.Description(d, 1));
-        Assert.Contains("on a spot within 5.5 tiles", SkillDescribe.Description(SkillTable.ForClass("wizard").Single(s => s.Name == "Ice Storm"), 1));
+        Assert.Contains("on a spot within 3 tiles", SkillDescribe.Description(SkillTable.ForClass("warrior").Single(s => s.Name == "Earth Break"), 1)); // a hand-made (legacy) ultimate; the Wizard's legacy Ice Storm became data-driven Frost Barrage
     }
 }

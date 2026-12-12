@@ -30,6 +30,7 @@ namespace ZenoniaProto
         {
             CharacterAppearanceData a = CharacterAppearanceData.FromWire(rpg != null ? rpg.ClassId : null, look.HairStyle, look.HairColor, look.OutfitColor, look.Headgear, look.FaceStyle, look.EyeColor);
             view.SetAppearance(a, LookSeed, false, true);
+            view.SetWings(look.Wings); // cosmetic wings (protocol 42)
         }
 
         /// <summary>

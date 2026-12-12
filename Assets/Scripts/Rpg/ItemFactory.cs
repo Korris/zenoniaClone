@@ -144,6 +144,11 @@ namespace ZenoniaProto.Rpg
                 HeadgearDef hat = HeadgearCatalog.ByTemplate(t.Id);
                 item.name = hat.Name; item.rarity = hat.Rarity; item.itemLevel = 1;
             }
+            if (t.Slot == Slots.Wings) // wings: the catalog decides name, rarity, level and class; no stats, no enhance
+            {
+                WingsDef w = WingsCatalog.ByTemplate(t.Id);
+                item.name = w.Name; item.rarity = w.Rarity; item.itemLevel = w.ItemLevel; item.classId = w.ClassIds[0]; item.stats = new ItemStats();
+            }
             if (t.Slot == Slots.Pet)
             {
                 if (raw.durability <= 0 && !oldFormat) return null;
