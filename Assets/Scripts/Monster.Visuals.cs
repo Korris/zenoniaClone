@@ -8,6 +8,8 @@ namespace ZenoniaProto
     {
         const int WalkCell = 192, AttackCell = 256, SheetRows = 4; // rows: 0 down, 1 up, 2 left, 3 right (the facing code)
         const float IdleFrameMs = 260f; // 4-frame breathing loop of an optional idle sheet (1.04 s a cycle)
+        const int BlinkEveryLoops = 2;  // an "-idle-blink" sheet closes the eyes once every 2nd idle loop...
+        const float BlinkMs = 520f;     // ...from the start of frame 2 for ~0.5 s (frames 2-3), then the open-eyed idle again (13/12 user: 170 ms "nhắm xong mở lại lẹ vậy")
 
         /// <summary>TEST `--test-idle-down-only` (DevStartConfig.TestIdleDownOnly): the two redrawn Frost Hollow monsters always show idle-down.</summary>
         bool IdleDownOnlyTest { get { return (def.Sheet == "frostSlime" || def.Sheet == "spectralWolf") && DevStartConfig.TestIdleDownOnly(); } }
@@ -28,6 +30,9 @@ namespace ZenoniaProto
             // Optional standing loop in the walk layout (Mire Hydra Queen v2, 2026-11-19): drawn while the monster stands, the walk sheet only while it moves.
             if (Resources.Load<Texture2D>(SheetFolder + sheet + "-idle") != null)
                 idle = SpriteSheet.Grid(SheetFolder + sheet + "-idle", walkCell, walkCell, GameConfig.FramePpu * walkCell / WalkCell, new Vector2(0.5f, 0f));
+            // Optional blink (Sunshore beach set, 13/12/2026: the user wants the idle to change the eyes, closed like Sandy Puffle's attack frame 2)
+            if (idle != null && Resources.Load<Texture2D>(SheetFolder + sheet + "-idle-blink") != null)
+                idleBlink = SpriteSheet.Grid(SheetFolder + sheet + "-idle-blink", walkCell, walkCell, GameConfig.FramePpu * walkCell / WalkCell, new Vector2(0.5f, 0f));
             if (hasFallback && Resources.Load<Texture2D>(SheetFolder + sheet + "-attack") == null) return;
             // Attack cells keep the feet 1/8 of the cell above the bottom (256 cell: 224 px down, 512 cell: 448 px down) => pivot 0.125.
             attack = SpriteSheet.Grid(SheetFolder + sheet + "-attack", attackCell, attackCell, GameConfig.FramePpu * attackCell / AttackCell, new Vector2(0.5f, 32f / AttackCell));
@@ -97,7 +102,7 @@ namespace ZenoniaProto
             else if (t < SquashMs) sy = Mathf.Lerp(1f + 0.4f * squashAmount, 1f, Mathf.SmoothStep(0f, 1f, (t - 130f) / 70f));
             else { sy = 1f; squashAge = -1f; }
             float sx = 1f / Mathf.Sqrt(sy);                                                                // keep the volume
-            body.transform.localScale = new Vector3(def.RenderScale * sx, def.RenderScale * sy, 1f);
+            body.transform.localScale = new Vector3(DrawScale * sx, DrawScale * sy, 1f);
         }
 
         void Render()
@@ -125,7 +130,17 @@ namespace ZenoniaProto
             {
                 bool still = state == State.Idle || state == State.Cooldown || state == State.Windup;
                 Sprite[] idleRow = still ? SpriteSheet.Row(idle, facing) : null;
-                if (idleRow != null && idleRow.Length > 0) s = idleRow[Mathf.FloorToInt(animTimer / IdleFrameMs) % idleRow.Length];
+                if (idleRow != null && idleRow.Length > 0)
+                {
+                    int k = Mathf.FloorToInt(animTimer / IdleFrameMs), f = k % idleRow.Length;
+                    s = idleRow[f];
+                    // blink: every BlinkEveryLoops-th loop shows the eyes-closed art for BlinkMs from the start of frame 2, then the
+                    // open idle again (~0.5 s closed in every ~2.1 s). The -idle-blink sheet is closed-eyed in every cell by design; only this beat uses it.
+                    Sprite[] blinkRow = idleBlink != null ? SpriteSheet.Row(idleBlink, facing) : null;
+                    float loopStart = (k / idleRow.Length) * idleRow.Length * IdleFrameMs, intoClosed = animTimer - loopStart - IdleFrameMs; // closed span starts at frame 2
+                    bool blinkBeat = (k / idleRow.Length) % BlinkEveryLoops == BlinkEveryLoops - 1 && intoClosed >= 0f && intoClosed < BlinkMs; // may span frames 2-3 (body keeps moving)
+                    if (blinkBeat && blinkRow != null && f < blinkRow.Length && blinkRow[f] != null) s = blinkRow[f];
+                }
                 else s = walkRow[still ? 0 : Mathf.FloorToInt(animTimer / WalkFrameMs) % walkRow.Length];
             }
             if (IdleDownOnlyTest && idle != null && idle.Length > 0 && idle[0] != null && idle[0].Length > 0) s = idle[0][0]; // TEST flag: always the idle-down redraw
@@ -149,13 +164,13 @@ namespace ZenoniaProto
             barBack.enabled = showBar; barFill.enabled = showBar;
             if (def.UsesSkills && state != State.Dying)
             {
-                float wantedTop = def.BodyHeightUnits * def.RenderScale + 2f + AirLift();
+                float wantedTop = def.BodyHeightUnits * DrawScale + 2f + AirLift();
                 RenderWantedCastBar(order, wantedTop);
                 RenderWantedEnragedIcon(order, wantedTop + 3f);
             }
             if (showBar)
             {
-                float top = def.BodyHeightUnits * def.RenderScale + 2f + AirLift();
+                float top = def.BodyHeightUnits * DrawScale + 2f + AirLift();
                 barBack.transform.localPosition = new Vector3(-7f, top, 0f);
                 barBack.transform.localScale = new Vector3(14f, 2f, 1f);
                 barFill.transform.localPosition = new Vector3(-7f, top, 0f);
@@ -166,7 +181,10 @@ namespace ZenoniaProto
         }
 
         /// <summary>Painted body height on screen, world units (RenderScale included): CameraFollow frames a Wanted Boss by it.</summary>
-        public float DrawnHeight { get { return def.BodyHeightUnits * def.RenderScale; } }
+        public float DrawnHeight { get { return def.BodyHeightUnits * DrawScale; } }
+
+        /// <summary>Picture scale: the def's RenderScale x the map's unit scale (Sunshore v2 draws units 1.5x, MapUnitScale). Foot collision keeps def.RenderScale.</summary>
+        float DrawScale { get { return def.RenderScale * MapUnitScale.Current; } }
 
         /// <summary>True when a hero standing at `feet` is drawn behind this monster's body (north of its feet, inside its drawn sprite): the 5x Wanted
         /// Boss hides the heroes on its far side, so NameTags leaves their names off instead of stacking them on the boss.</summary>
@@ -200,7 +218,7 @@ namespace ZenoniaProto
                 flashCap = sharp ? WarriorSlashFeel.FlashCap : FeelConfig.FlashMaxAmount;
                 flash = fx ? flashLen : HitFlashMs;
             }
-            float bodyH = def.BodyHeightUnits * def.RenderScale;
+            float bodyH = def.BodyHeightUnits * DrawScale;
             // Numbers sit above a normal monster's head, but a big boss (Wanted: 4.5 hero bodies) would push them off the top of the screen:
             // cap the lift at NumberLiftCap so they pop around its chest, near the hero hitting it (how ARPGs show damage on huge bosses).
             bodyH = Mathf.Min(bodyH, NumberLiftCap);

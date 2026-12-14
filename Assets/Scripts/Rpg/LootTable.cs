@@ -156,6 +156,16 @@ namespace ZenoniaProto.Rpg
             { "ariPyrewingMoth", new MonsterLootDef { Type = "ariPyrewingMoth", Exp = 2050, GoldMin = 102, GoldMax = 204, ItemLevel = 70, UpgradeStone = 0.08 } },
             { "ariCrucibleBrute", new MonsterLootDef { Type = "ariCrucibleBrute", Exp = 2550, GoldMin = 115, GoldMax = 230, ItemLevel = 71, UpgradeStone = 0.1 } },
             { "ariMagmahideRavager", new MonsterLootDef { Type = "ariMagmahideRavager", Exp = 9200, GoldMin = 620, GoldMax = 1240, ItemLevel = 70, IsBoss = true, HpPotion = 1, MpPotion = 1, UpgradeStone = 1, StoneCount = 3 } },
+            // Sunshore Beach (13/12/2026, Lv18-26, sunshore-monsters-final-chatgpt.png): the same line (EXP 14L, gold L..2L+1) x a role factor (elites x1.4-1.6),
+            // the boss Suncrest Colossus on the king's factor (x6.67) with his sure drops
+            { "sunSandyPuffle", new MonsterLootDef { Type = "sunSandyPuffle", Exp = 252, GoldMin = 18, GoldMax = 37, ItemLevel = 18 } },
+            { "sunHermitBouncer", new MonsterLootDef { Type = "sunHermitBouncer", Exp = 280, GoldMin = 19, GoldMax = 39, ItemLevel = 19 } },
+            { "sunCoralHopper", new MonsterLootDef { Type = "sunCoralHopper", Exp = 280, GoldMin = 20, GoldMax = 41, ItemLevel = 20 } },
+            { "sunTideJelly", new MonsterLootDef { Type = "sunTideJelly", Exp = 294, GoldMin = 21, GoldMax = 43, ItemLevel = 21 } },
+            { "sunMangoPuffer", new MonsterLootDef { Type = "sunMangoPuffer", Exp = 431, GoldMin = 31, GoldMax = 63, ItemLevel = 22, UpgradeStone = 0.06 } },
+            { "sunReefShaman", new MonsterLootDef { Type = "sunReefShaman", Exp = 451, GoldMin = 32, GoldMax = 66, ItemLevel = 23, UpgradeStone = 0.06 } },
+            { "sunCoconutBruiser", new MonsterLootDef { Type = "sunCoconutBruiser", Exp = 538, GoldMin = 38, GoldMax = 78, ItemLevel = 24, UpgradeStone = 0.08 } },
+            { "sunSuncrestColossus", new MonsterLootDef { Type = "sunSuncrestColossus", Exp = 2428, GoldMin = 173, GoldMax = 353, ItemLevel = 26, IsBoss = true, HpPotion = 1, MpPotion = 1, UpgradeStone = 1, StoneCount = 2 } },
         };
 
         public static MonsterLootDef For(string type) { MonsterLootDef d; return type != null && Table.TryGetValue(type, out d) ? d : null; }

@@ -7,6 +7,9 @@ namespace ZenoniaProto
     /// <summary>Monster brain (web updateMonsterAi): returns the velocity for this step and whether the strike lands now.</summary>
     public partial class Monster
     {
+        /// <summary>13/12/2026 (user: "quái đi 1 lần tìm người, ko có thì đứng lại idle xíu rồi đi tiếp"): one real search walk (1.8-3.2 s, was 0.5-1.4 s
+        /// twitches), then a clear idle rest (1.5-3 s, was 0.6-1.8 s) where the idle animation and blink show, then walk again. Aggro still interrupts both.</summary>
+        const float WanderMinMs = 1800f, WanderRandMs = 1400f, IdleMinMs = 1500f, IdleRandMs = 1500f;
         const float WanderSpeedFactor = 0.5f, ChaseSpeedFactor = 0.5f; // web: wander / chase at half speed, return at full speed
         /// <summary>Dormancy: a monster only thinks while a living hero is this close (a bit over the camera diagonal), so empty map parts cost nothing.</summary>
         public const float ActiveRadius = 320f;
@@ -69,12 +72,14 @@ namespace ZenoniaProto
                     float angle = Random.value * Mathf.PI * 2f;
                     wanderDir = new Vector2(Mathf.Cos(angle), Mathf.Sin(angle));
                     if (homeDist > 0.001f && MonsterLeashRules.WanderTowardHome(homeDist, def.LeashRange)) wanderDir = toHome / homeDist; // never drift past the leash (Rpg/MonsterLeashRules.cs)
-                    Enter(State.Wander, 500f + Random.value * 900f);
+                    Enter(State.Wander, WanderMinMs + Random.value * WanderRandMs);
                     break;
                 case State.Wander:
                     if (dist < AggroRange) { Enter(State.Chase, 0f); break; }
-                    if (timer <= 0f) { Enter(State.Idle, 600f + Random.value * 1200f); break; }
-                    dir = homeDist > 0.001f && MonsterLeashRules.WanderTowardHome(homeDist, def.LeashRange) ? toHome / homeDist : wanderDir; factor = WanderSpeedFactor;
+                    if (timer <= 0f) { Enter(State.Idle, IdleMinMs + Random.value * IdleRandMs); break; }
+                    // commit to the homeward heading once past the wander limit (it used to flip home <-> wanderDir every frame at that boundary)
+                    if (homeDist > 0.001f && MonsterLeashRules.WanderTowardHome(homeDist, def.LeashRange)) wanderDir = toHome / homeDist;
+                    dir = wanderDir; factor = WanderSpeedFactor;
                     break;
                 case State.Chase:
                     if (homeDist > def.LeashRange) { Enter(State.Return, 0f); break; }
@@ -92,7 +97,9 @@ namespace ZenoniaProto
                     break;
                 case State.Return:
                     if (homeDist < 6f) { provoked = false; if (def.ResetOnReturn) { hp = def.Hp; wantedClock.Reset(); } Enter(State.Idle, 800f); break; } // Taurus: back home = full HP (nobody farms by kiting to the leash edge)
-                    if (MonsterLeashRules.ReaggroOnReturn(def.ResetOnReturn, dist, AggroRange)) { Enter(State.Chase, 0f); break; } // Taurus: no turning back (it froze at the leash edge, hits dropped)
+                    // 13/12/2026 (user: "thỉnh thoảng 1 con quái quay mặt liên tục các hướng"): past the leash, Chase sent it to Return and Return
+                    // re-aggroed at once, flipping Chase <-> Return every frame (facing hero / home alternately). Re-aggro only once back inside the leash.
+                    if (homeDist <= def.LeashRange * 0.9f && MonsterLeashRules.ReaggroOnReturn(def.ResetOnReturn, dist, AggroRange)) { Enter(State.Chase, 0f); break; } // Taurus: no turning back (it froze at the leash edge, hits dropped)
                     dir = toHome / homeDist;
                     break;
                 // Wanted Boss skill (NORMAL/Chase above -> Telegraph -> Execute -> back to Chase; Monster.WantedSkills.cs): the boss stands still
@@ -111,7 +118,7 @@ namespace ZenoniaProto
             }
             if (dir == Vector2.zero) return Vector2.zero;
             FaceTowards(dir, false, 0f); // dir is a unit vector: the 4-unit "tiny offset" guard is for raw hero offsets and would freeze the facing while moving
-            return dir * (def.Speed * factor * SpeedScale);
+            return dir * (def.Speed * factor * SpeedScale * MapUnitScale.Current); // same scale as the hero's walk on 1.5x-drawn maps (HeroController)
         }
 
         void Enter(State next, float ms)

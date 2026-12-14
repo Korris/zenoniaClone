@@ -33,7 +33,7 @@ namespace ZenoniaProto
             RpgSession.SyncGear();
             HeroController hero = GameSession.Hero;
             if (hero != null) NetEventBus.Appearance(hero); // host: the other players see the pet change (offline: nothing listens)
-            InventoryPanel.RefreshIfOpen();
+            InventoryPanel.RefreshIfOpen(); StarJournal.RefreshIfOpen();
         }
     }
 }

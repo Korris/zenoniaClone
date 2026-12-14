@@ -39,6 +39,7 @@ namespace ZenoniaProto
         int facing;                                // 0 down, 1 up, 2 left, 3 right
         State state = State.Idle;
         Sprite[][] walk, attack, idle; // idle: optional "<sheet>-idle.png" (walk layout), the standing loop; null = the walk sheet's frame 0
+        Sprite[][] idleBlink; // optional "<sheet>-idle-blink.png" (idle layout, eyes closed): swapped in for one idle frame every few loops (Monster.Visuals)
         Color artTint = Color.white;               // only tinted while drawing a fallback sheet (Monster.Visuals.cs)
         SpriteRenderer body, shadow, barBack, barFill;
         bool headless;                             // dedicated server: simulation only, no sprites / renderers
@@ -67,7 +68,7 @@ namespace ZenoniaProto
         {
             get
             {
-                float hw = Rpg.LockTargetRules.BodyHalfWidth(def.HitW, def.BodyHeightUnits * def.RenderScale);
+                float hw = Rpg.LockTargetRules.BodyHalfWidth(def.HitW, def.BodyHeightUnits * DrawScale);
                 return new Rect(x - hw, y, hw * 2f, Mathf.Max(def.HitH, hw));
             }
         }
@@ -118,7 +119,7 @@ namespace ZenoniaProto
             body = ProceduralSprites.Child(transform, "Body", null);
             GroundShadowBlobs.Attach(shadow, big ? ShadowKind.Boss : ShadowKind.Monster, body.transform); // body y = Earth Break lift
             body.sharedMaterial = FeelMaterials.SpriteFlash; // white-flash capable sprite shader
-            body.transform.localScale = new Vector3(def.RenderScale, def.RenderScale, 1f);
+            body.transform.localScale = new Vector3(DrawScale, DrawScale, 1f);
             barBack = ProceduralSprites.Child(transform, "BarBack", ProceduralSprites.White(true));
             barFill = ProceduralSprites.Child(transform, "BarFill", ProceduralSprites.White(true));
             barBack.color = new Color(0f, 0f, 0f, 0.7f);

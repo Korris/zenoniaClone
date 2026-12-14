@@ -402,6 +402,31 @@ namespace ZenoniaProto
             attackRange: 40f, windupMs: 450f, cooldownMs: 1800f, hitW: 60f, hitH: 26f, bodyHeightPx: 140f)
             { SheetFile = AriSheets + "ariMagmahideRavager/ariMagmahideRavager", RenderScale = 3.18f, Stationary = true, IsBoss = true, SkillBoss = true, Swing = MonsterSwingStyle.MagmaHornHook, WalkCellPx = 384, AttackCellPx = 512, FallbackSheet = "frostfangKing", FallbackTint = new Color(0.4f, 0.25f, 0.2f) };
 
+        // Sunshore Beach (13/12/2026, Lv18-26, the user's final lineup docs/reference/art-direction/beach-tone/sunshore-beach/sunshore-monsters-final-chatgpt.png):
+        // same line (HP 14+22L / Atk 3+4L / Def 1+L) x a role factor; Normal = Puffle (x1), Hermit Bouncer (tanky shell: HP x1.1 Def x1.2), Coral Hopper (fast:
+        // HP x0.9 Atk x1.05 Def x0.7), Tide Jelly (floating, soft: HP x0.85 Def x0.6); Elite = Mango Puffer (floating pufferfish, belly bash; replaced the Azure Bladefin 13/12 at the user's request: HP x1.3 Atk x1.2), Reef Shaman (HP x1.2
+        // Atk x1.2; melee for now, no projectile of its own yet), Coconut Bruiser (slow tank: HP x1.6 Atk x1.25); boss Suncrest Colossus Lv26 on the Juggernaut
+        // recipe (line HP x7, Atk x1.5, Def x0.75), no skills yet. The ctor doubles HP (farm rule). Sheets: Tools/build-sunshore-monsters.py (walk + IDLE, cells 384,
+        // no attack sheet yet: the FallbackSheet only matters while the walk sheet is missing, attacks show the standing frame).
+        const string SunSheets = "sunshore/";
+        public static readonly MonsterDef SunSandyPuffle = new MonsterDef("Sandy Puffle", "sunSandyPuffle", 410f, 75f, 19f, 32f, 18, hitH: 8f, bodyHeightPx: 104f)
+            { SheetFile = SunSheets + "sunSandyPuffle/sunSandyPuffle", WalkCellPx = 384, AttackCellPx = 512, FallbackSheet = "frostSlime", FallbackTint = new Color(1f, 0.85f, 0.55f) };
+        public static readonly MonsterDef SunHermitBouncer = new MonsterDef("Hermit Bouncer", "sunHermitBouncer", 475f, 79f, 24f, 34f, 19, hitW: 14f, hitH: 9f, bodyHeightPx: 120f)
+            { SheetFile = SunSheets + "sunHermitBouncer/sunHermitBouncer", WalkCellPx = 384, AttackCellPx = 512, FallbackSheet = "frostSlime", FallbackTint = new Color(1f, 0.6f, 0.45f) };
+        public static readonly MonsterDef SunCoralHopper = new MonsterDef("Coral Hopper", "sunCoralHopper", 409f, 87f, 15f, 52f, 20, aggro: 90f, cooldownMs: 900f, hitW: 14f, hitH: 8f, bodyHeightPx: 112f)
+            { SheetFile = SunSheets + "sunCoralHopper/sunCoralHopper", RenderScale = 1.07f, WalkCellPx = 384, AttackCellPx = 512, FallbackSheet = "frostSlime", FallbackTint = new Color(0.9f, 0.75f, 1f) };
+        public static readonly MonsterDef SunTideJelly = new MonsterDef("Tide Jelly", "sunTideJelly", 405f, 87f, 13f, 30f, 21, hitH: 10f, bodyHeightPx: 140f)
+            { SheetFile = SunSheets + "sunTideJelly/sunTideJelly", WalkCellPx = 384, AttackCellPx = 512, FallbackSheet = "frostSlime", FallbackTint = new Color(0.6f, 0.85f, 1f) };
+        public static readonly MonsterDef SunMangoPuffer = new MonsterDef("Mango Puffer", "sunMangoPuffer", 647f, 109f, 18f, 40f, 22, aggro: 95f, attackRange: 18f, cooldownMs: 1100f, hitW: 18f, hitH: 10f, bodyHeightPx: 150f)
+            { SheetFile = SunSheets + "sunMangoPuffer/sunMangoPuffer", RenderScale = 1.10f, WalkCellPx = 384, AttackCellPx = 512, FallbackSheet = "frostSlime", FallbackTint = new Color(1f, 0.8f, 0.3f) };
+        public static readonly MonsterDef SunReefShaman = new MonsterDef("Reef Shaman", "sunReefShaman", 624f, 114f, 19f, 34f, 23, aggro: 90f, windupMs: 450f, cooldownMs: 1400f, hitW: 14f, hitH: 10f, bodyHeightPx: 164f)
+            { SheetFile = SunSheets + "sunReefShaman/sunReefShaman", WalkCellPx = 384, AttackCellPx = 512, FallbackSheet = "iceGoblin", FallbackTint = new Color(0.8f, 0.9f, 1f) };
+        public static readonly MonsterDef SunCoconutBruiser = new MonsterDef("Coconut Bruiser", "sunCoconutBruiser", 867f, 124f, 25f, 26f, 24, aggro: 80f, attackRange: 18f, windupMs: 600f, cooldownMs: 1600f, hitW: 20f, hitH: 12f, bodyHeightPx: 180f)
+            { SheetFile = SunSheets + "sunCoconutBruiser/sunCoconutBruiser", RenderScale = 1.15f, WalkCellPx = 384, AttackCellPx = 512, FallbackSheet = "iceGoblin", FallbackTint = new Color(0.8f, 0.6f, 0.4f) };
+        public static readonly MonsterDef SunSuncrestColossus = new MonsterDef("Suncrest Colossus", "sunSuncrestColossus", 4102f, 160f, 20f, 20f, 26, aggro: 90f, leash: 130f,
+            attackRange: 32f, windupMs: 800f, cooldownMs: 1800f, hitW: 44f, hitH: 20f, bodyHeightPx: 184f)
+            { SheetFile = SunSheets + "sunSuncrestColossus/sunSuncrestColossus", RenderScale = 2.49f, Stationary = true, IsBoss = true, WalkCellPx = 384, AttackCellPx = 512, FallbackSheet = "frostfangKing", FallbackTint = new Color(1f, 0.9f, 0.7f) };
+
         /// <summary>Awakening: once below 30 % HP (WantedSkillClock.EnrageHpFraction) the gaps and cooldowns of this skill boss shrink to this fraction (1 = unchanged, every other boss).</summary>
         public float EnrageRate = 1f;
 
@@ -418,7 +443,8 @@ namespace ZenoniaProto
             CanPearlGuardian, CanMoonEel, CanCoralbackLobster, CanMooncarapace, // Cancer Lunar Reef Temple (05/12/2026): append only
             OphForgottenSoldier, OphMemoryDevourer, OphEternalWatcher, OphNamelessBeast, OphChronicleGuardian, OphNullColossus, OphWorldbreaker, // XIII Ophiuchus (06/12/2026): append only
             LeoSunfangRavager, LeoDuneReaver, LeoObsidianPraetorian, LeoAzrakhan, // Leo Gilded Dunes (07/12/2026): append only
-            AriCindercoilPangolin, AriScorchmawSalamander, AriPyrewingMoth, AriCrucibleBrute, AriMagmahideRavager }; // Aries Embermaw Caldera (07/12/2026): append only
+            AriCindercoilPangolin, AriScorchmawSalamander, AriPyrewingMoth, AriCrucibleBrute, AriMagmahideRavager, // Aries Embermaw Caldera (07/12/2026): append only
+            SunSandyPuffle, SunHermitBouncer, SunCoralHopper, SunTideJelly, SunMangoPuffer, SunReefShaman, SunCoconutBruiser, SunSuncrestColossus }; // Sunshore Beach (13/12/2026): append only
         public static int IndexOf(MonsterDef d) { return System.Array.IndexOf(All, d); }
         public static MonsterDef ByIndex(int i) { return i >= 0 && i < All.Length ? All[i] : null; }
 
@@ -522,6 +548,14 @@ namespace ZenoniaProto
                 case "ariPyrewingMoth": return AriPyrewingMoth;
                 case "ariCrucibleBrute": return AriCrucibleBrute;
                 case "ariMagmahideRavager": return AriMagmahideRavager;
+                case "sunSandyPuffle": return SunSandyPuffle;
+                case "sunHermitBouncer": return SunHermitBouncer;
+                case "sunCoralHopper": return SunCoralHopper;
+                case "sunTideJelly": return SunTideJelly;
+                case "sunMangoPuffer": return SunMangoPuffer;
+                case "sunReefShaman": return SunReefShaman;
+                case "sunCoconutBruiser": return SunCoconutBruiser;
+                case "sunSuncrestColossus": return SunSuncrestColossus;
                 default: return null;
             }
         }
