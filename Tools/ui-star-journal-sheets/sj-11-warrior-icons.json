@@ -1,0 +1,12 @@
+{
+ "source": "Assets/ArtLibrary/ui/star-journal/src/sj-sheet11-warrior-icons-raw.png",
+ "key": "#FF00FF",
+ "key_mode": "edge",
+ "rim_from_body": 2,
+ "close": 2,
+ "solid_alpha": 120,
+ "rows": [
+  [{"name": "skill-warrior-0", "width": 256}, {"name": "skill-warrior-1", "width": 256}, {"name": "skill-warrior-2", "width": 256}, {"name": "skill-warrior-3", "width": 256}],
+  [{"name": "skill-warrior-4", "width": 256}, {"name": "skill-warrior-5", "width": 256}, {"name": "skill-warrior-6", "width": 256}, {"name": "skill-warrior-7", "width": 256}]
+ ]
+}

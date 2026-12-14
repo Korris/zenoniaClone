@@ -1,0 +1,12 @@
+{
+ "source": "Assets/ArtLibrary/ui/star-journal/src/sj-sheet08b-cards-raw.png",
+ "key": "#FF00FF",
+ "key_mode": "edge",
+ "rim_from_body": 2,
+ "close": 2,
+ "solid_alpha": 120,
+ "rows": [
+  [{"name": "card-compare", "border": [46, 46, 46, 46]}, {"name": "card-dropdown", "border": [34, 34, 34, 34]}, {"name": "card-stats", "border": [34, 34, 34, 34]}],
+  ["pin", "laurel-left", "laurel-right", "heading-star", "heading-underline", "rule-short"]
+ ]
+}

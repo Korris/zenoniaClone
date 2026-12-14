@@ -46,8 +46,14 @@ namespace ZenoniaProto
 
         static View NewView(UiScreen s) { return useNew[(int)s] ? views[(int)s] : null; }
 
+        /// <summary>Bag and Skill open the Asteria Star Journal (book menu) on that page while it is enabled (StarJournal.Enabled).</summary>
+        static bool Journal(UiScreen s) { return StarJournal.Enabled && (s == UiScreen.Bag || s == UiScreen.Skill); }
+
+        static JournalTab PageOf(UiScreen s) { return s == UiScreen.Skill ? JournalTab.Skills : JournalTab.Bag; }
+
         public static void Open(UiScreen s)
         {
+            if (Journal(s)) { StarJournal.Open(PageOf(s)); return; }
             View v = NewView(s);
             if (v != null) { v.Open(); return; }
             switch (s)
@@ -64,6 +70,7 @@ namespace ZenoniaProto
         /// <summary>Closes the screen whichever look is showing.</summary>
         public static void Close(UiScreen s)
         {
+            if (Journal(s) && StarJournal.IsOpenOn(PageOf(s))) StarJournal.Close(); // the book closes only from the page that was asked for
             View v = views[(int)s];
             if (v != null && v.IsOpen()) v.Close();
             switch (s)
@@ -79,6 +86,7 @@ namespace ZenoniaProto
 
         public static bool IsOpen(UiScreen s)
         {
+            if (Journal(s) && StarJournal.IsOpenOn(PageOf(s))) return true;
             View v = views[(int)s];
             if (v != null && v.IsOpen()) return true;
             switch (s)

@@ -1,0 +1,98 @@
+{
+ "star-journal/badge-rank": [
+  42,
+  40,
+  42,
+  40
+ ],
+ "star-journal/btn-danger": [
+  60,
+  56,
+  60,
+  56
+ ],
+ "star-journal/btn-primary": [
+  60,
+  56,
+  60,
+  56
+ ],
+ "star-journal/btn-primary-disabled": [
+  60,
+  56,
+  60,
+  56
+ ],
+ "star-journal/btn-sort": [
+  50,
+  46,
+  50,
+  46
+ ],
+ "star-journal/card-compare": [
+  46,
+  46,
+  46,
+  46
+ ],
+ "star-journal/card-dropdown": [
+  34,
+  34,
+  34,
+  34
+ ],
+ "star-journal/card-stats": [
+  34,
+  34,
+  34,
+  34
+ ],
+ "star-journal/chip": [
+  50,
+  46,
+  50,
+  46
+ ],
+ "star-journal/chip-selected": [
+  54,
+  50,
+  54,
+  50
+ ],
+ "star-journal/hotbar-tray": [
+  72,
+  44,
+  72,
+  44
+ ],
+ "star-journal/link-active": [
+  8,
+  0,
+  8,
+  0
+ ],
+ "star-journal/link-locked": [
+  8,
+  0,
+  8,
+  0
+ ],
+ "star-journal/pill-count": [
+  50,
+  46,
+  50,
+  46
+ ],
+ "star-journal/pill-currency": [
+  54,
+  50,
+  54,
+  50
+ ],
+ "star-journal/pill-rank": [
+  50,
+  46,
+  50,
+  46
+ ]
+}

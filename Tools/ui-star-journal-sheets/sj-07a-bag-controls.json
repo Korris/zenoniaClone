@@ -1,0 +1,118 @@
+{
+ "source": "Assets/ArtLibrary/ui/star-journal/src/sj-sheet07a-bag-controls-raw.png",
+ "key": "#FF00FF",
+ "key_mode": "edge",
+ "rim_from_body": 2,
+ "close": 2,
+ "solid_alpha": 120,
+ "rows": [
+  [
+   "slot-item",
+   "slot-item-selected",
+   "slot-item-empty",
+   "select-arrow",
+   "badge-qty"
+  ],
+  [
+   "slot-equip",
+   "slot-equip-selected",
+   "slot-equip-empty"
+  ],
+  [
+   {
+    "name": "chip",
+    "border": [
+     50,
+     46,
+     50,
+     46
+    ]
+   },
+   {
+    "name": "chip-selected",
+    "border": [
+     54,
+     50,
+     54,
+     50
+    ]
+   },
+   {
+    "name": "btn-sort",
+    "border": [
+     50,
+     46,
+     50,
+     46
+    ]
+   },
+   {
+    "name": "pill-count",
+    "border": [
+     50,
+     46,
+     50,
+     46
+    ]
+   },
+   {
+    "name": "pill-currency",
+    "border": [
+     54,
+     50,
+     54,
+     50
+    ]
+   }
+  ],
+  [
+   {
+    "name": "btn-primary",
+    "border": [
+     60,
+     56,
+     60,
+     56
+    ]
+   },
+   {
+    "name": "btn-primary-disabled",
+    "border": [
+     60,
+     56,
+     60,
+     56
+    ]
+   },
+   {
+    "name": "btn-danger",
+    "border": [
+     60,
+     56,
+     60,
+     56
+    ]
+   },
+   "btn-round",
+   "arrow-left",
+   "arrow-right"
+  ],
+  [
+   {
+    "name": "icon-sort",
+    "box": [
+     80,
+     840,
+     235,
+     970
+    ]
+   },
+   "icon-enhance",
+   "icon-discard",
+   "coin",
+   "star-gem",
+   "pet-shortcut"
+  ]
+ ],
+ "box_hides_blobs": true
+}

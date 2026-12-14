@@ -1,0 +1,14 @@
+{
+ "source": "Assets/ArtLibrary/ui/star-journal/src/sj-sheet10-skills-raw.png",
+ "key": "#FF00FF",
+ "key_mode": "edge",
+ "rim_from_body": 2,
+ "close": 2,
+ "solid_alpha": 120,
+ "rows": [
+  ["skill-frame", "skill-frame-selected", "skill-frame-locked", "skill-frame-detail", "skill-lock"],
+  [{"name": "badge-rank", "border": [42, 40, 42, 40]}, {"name": "pill-rank", "border": [50, 46, 50, 46]}, "rank-arrow", "max-crest", "link-star"],
+  [{"name": "link-active", "border": [8, 0, 8, 0]}, {"name": "link-locked", "border": [8, 0, 8, 0]}, {"name": "hotbar-tray", "border": [72, 44, 72, 44]}, "hotbar-slot", "hotbar-empty", "hotbar-target", "key-badge"],
+  ["stat-mp", "stat-cooldown", "stat-range", "stat-damage", "stat-final", "icon-keyboard"]
+ ]
+}

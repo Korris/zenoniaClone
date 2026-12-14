@@ -1,0 +1,52 @@
+{
+ "source": "Assets/ArtLibrary/ui/star-journal/src/sj-sheet05-tabs-raw.png",
+ "key": "#FF00FF",
+ "key_mode": "edge",
+ "rim_from_body": 2,
+ "rows": [
+  [
+   "tab-profile",
+   "tab-profile-on"
+  ],
+  [
+   "tab-bag",
+   "tab-bag-on"
+  ],
+  [
+   "tab-skills",
+   "tab-skills-on"
+  ],
+  [
+   "tab-pet",
+   "tab-pet-on"
+  ],
+  [
+   "tab-quests",
+   "tab-quests-on"
+  ],
+  [
+   "tab-settings",
+   "tab-settings-on"
+  ],
+  [
+   "tab-star",
+   "book-close"
+  ]
+ ],
+ "erase": [
+  [
+   810,
+   600,
+   1230,
+   605
+  ],
+  [
+   810,
+   738,
+   1230,
+   743
+  ]
+ ],
+ "close": 2,
+ "solid_alpha": 120
+}
