@@ -95,8 +95,8 @@ namespace ZenoniaProto
         void TickBirds(float t, float dt, Vector2 c, float halfW, float halfH)
         {
             nextSingle -= dt; nextFlock -= dt;
-            if (nextSingle <= 0f) { nextSingle = Random.Range(4f, 8f); LaunchBird(false, c, halfW, halfH); }
-            if (nextFlock <= 0f) { nextFlock = Random.Range(8f, 16f); LaunchBird(true, c, halfW, halfH); }
+            if (nextSingle <= 0f) { nextSingle = Random.Range(5f, 9f); LaunchBird(false, c, halfW, halfH); }     // a gull group (3-5 birds)
+            if (nextFlock <= 0f) { nextFlock = Random.Range(12f, 20f); LaunchBird(true, c, halfW, halfH); }
             for (int i = birds.Count - 1; i >= 0; i--)
             {
                 Bird b = birds[i];
@@ -125,14 +125,23 @@ namespace ZenoniaProto
             Vector2 dir = new Vector2(Mathf.Cos(ang), Mathf.Sin(ang));
             Vector2 mid = c + new Vector2(Random.Range(-halfW, halfW) * 0.5f, Random.Range(-halfH, halfH) * 0.6f);
             float reach = halfW + 4f * T;
-            var b = new Bird { From = mid - dir * reach, To = mid + dir * reach, Life = flock ? Random.Range(3f, 5f) : Random.Range(2.2f, 3.6f), Peak = flock ? Random.Range(0.08f, 0.14f) : Random.Range(0.08f, 0.16f), Flock = flock };
-            b.Sr = new SpriteRenderer[1]; b.Offset = new Vector2[1];
-            SpriteRenderer sr = Add("SS_Bird", art, FeelConfig.FxOrder - 75);                       // over the ground, the props and the units (a shadow falls on them too)
-            float w = (flock ? 7f : 2.2f) * T;
-            Fit(sr, w, w * art.bounds.size.y / art.bounds.size.x);
-            sr.flipX = dir.x < 0f;
-            sr.transform.rotation = Quaternion.Euler(0f, 0f, Mathf.Atan2(dir.y, Mathf.Abs(dir.x)) * Mathf.Rad2Deg * (dir.x < 0f ? -1f : 1f) * 0.5f);
-            b.Sr[0] = sr; b.Offset[0] = Vector2.zero;
+            // 13/12/2026 (user: "chim bay qua lại lẻ quá"): a lone gull darting across in ~3 s read as stray. Gulls now travel in loose groups of 3-5
+            // (V-ish formation, each bird its own wing phase) and glide slower (4.5-6.5 s); the big flock shadow keeps its own art.
+            var b = new Bird { From = mid - dir * reach, To = mid + dir * reach, Life = flock ? Random.Range(4f, 6f) : Random.Range(4.5f, 6.5f), Peak = flock ? Random.Range(0.08f, 0.14f) : Random.Range(0.09f, 0.15f), Flock = flock };
+            int n = flock ? 1 : Random.Range(3, 6);
+            b.Sr = new SpriteRenderer[n]; b.Offset = new Vector2[n];
+            Vector2 side = new Vector2(-dir.y, dir.x);
+            for (int k = 0; k < n; k++)
+            {
+                SpriteRenderer sr = Add("SS_Bird", art, FeelConfig.FxOrder - 75);                   // over the ground, the props and the units (a shadow falls on them too)
+                float w = (flock ? 7f : Random.Range(1.8f, 2.4f)) * T;
+                Fit(sr, w, w * art.bounds.size.y / art.bounds.size.x);
+                sr.flipX = dir.x < 0f;
+                sr.transform.rotation = Quaternion.Euler(0f, 0f, Mathf.Atan2(dir.y, Mathf.Abs(dir.x)) * Mathf.Rad2Deg * (dir.x < 0f ? -1f : 1f) * 0.5f);
+                int row = (k + 1) / 2, sgn = (k & 1) == 0 ? 1 : -1;                                  // leader, then pairs trailing on both wings
+                b.Sr[k] = sr;
+                b.Offset[k] = k == 0 ? Vector2.zero : (-dir * row * 1.8f + side * sgn * row * 1.5f + Random.insideUnitCircle * 0.5f) * T;
+            }
             birds.Add(b);
         }
     }

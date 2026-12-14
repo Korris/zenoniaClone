@@ -236,7 +236,7 @@ namespace ZenoniaProto
             }
             else
             {
-                vel = input * rpg.Speed * WantedSpeedFactor * MountSpeedFactor; // riding: +MountDef.SpeedBonus (HeroController.Mount.cs)
+                vel = input * rpg.Speed * WantedSpeedFactor * MountSpeedFactor * MapUnitScale.Current; // MapUnitScale (13/12 user: "map bãi biển đi chậm hơn"): units drawn 1.5x there, so the walk keeps the same body-lengths per second; riding: +MountDef.SpeedBonus (HeroController.Mount.cs)
             }
             moving = !combo.IsAttacking && vel != Vector2.zero;
             if (moving && !dashing) animTimer += dtMs;

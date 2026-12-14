@@ -37,10 +37,12 @@ namespace ZenoniaProto
             DungeonLights.Build(mapRoot, map); // dark 2.5D dungeon: point lights from the props + floor light pools (no-op elsewhere)
             View25DGroundApron.Build(mapRoot, map); // 2.5D map: render-only forest border past every edge (no visible end of the ground)
             NullstarAmbience.Build(mapRoot, map);   // Nullstar Wastes (06/12/2026): void ash, abyssal breath, dead-star crater pulse, cliff veins (no-op elsewhere)
+            SunshoreOutskirts.Build(mapRoot, map, Camera.main != null ? Camera.main.aspect : 16f / 9f); // Sunshore halves: render-only ground past the left / right edges (free zoom-out, 13/12)
             SunshoreAmbience.Build(mapRoot, map);   // Sunshore Beach (12/12/2026): palm / bush sway, shore wash, sparkles, waterfalls, bird shadows, god rays (no-op elsewhere)
             SunshoreHarmony.Apply(map);             // Sunshore unit colour grade globals (cleared on every other map)
             UnderwaterAmbience.Build(mapRoot, map); // underwater map (Lunar Reef Temple, 05/12/2026): caustics, light shafts, bubbles, plankton, kelp, pearl glow (no-op elsewhere)
             BuildSolidOverlay(map);
+            PerfToggles.Apply(mapRoot);             // test builds: --perf-off ... (measure layer costs)
         }
 
         /// <summary>Frees the backdrop textures (every chunk) and the minimap picture of a map that is no longer shown.</summary>
@@ -52,7 +54,9 @@ namespace ZenoniaProto
                     for (int c = 0; c < cols; c++) SpriteSheet.Unload(ChunkPath(map, r, c));
             else SpriteSheet.Unload(map.GroundTexture);
             SpriteSheet.Unload(map.GroundTexture + "-minimap");
+            GroundPatches.Unload(map);
             PaintedMapOccluders.Unload(map);
+            if (SunshoreBeachMap.Is(map)) SunshoreOutskirts.Unload(); // the neighbour chunks drawn past the edges
         }
 
         static string ChunkPath(IGameMap map, int row, int col) { return map.GroundTexture + "-r" + row + "c" + col; }
@@ -83,6 +87,7 @@ namespace ZenoniaProto
                     else
                         sr.transform.position = new Vector3(origin.x, origin.y, 0f);
                 }
+            GroundPatches.Build(mapRoot, map); // higher-resolution repaints over parts of the ground (Sunshore pilot 13/12/2026)
         }
 
         /// <summary>F9: show / hide the collision tint (kept across map changes).</summary>

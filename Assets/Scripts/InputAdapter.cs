@@ -194,7 +194,7 @@ namespace ZenoniaProto
         {
             if (CollisionEditor.BlocksKey(k)) return true; // Ctrl+F9 collision edit mode: only the move keys reach the hero
             if (k == GameKey.SkillTree) return UiWindows.ChatTyping || UiWindows.DialogueOpen; // T also closes the tree, but never while typing / in a dialogue
-            if (k == GameKey.Inventory && ArmoryWindow.IsOpen) return UiWindows.ChatTyping || UiWindows.DialogueOpen; // B also closes the rebuilt bag, which is a modal (the old bag is not)
+            if (k == GameKey.Inventory && (ArmoryWindow.IsOpen || StarJournal.IsOpen)) return UiWindows.ChatTyping || UiWindows.DialogueOpen; // B also closes the rebuilt bag, which is a modal (the old bag is not)
             return UiWindows.BlocksGameplay && k != GameKey.Close && k != GameKey.Interact && k != GameKey.Chat;
         }
 

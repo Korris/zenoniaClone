@@ -24,7 +24,7 @@ namespace ZenoniaProto
             Texture2D tex;
             if (Textures.TryGetValue(resourcePath, out tex) && tex != null) return tex;
             if (Missing.Contains(resourcePath)) return null;
-            tex = Resources.Load<Texture2D>(resourcePath);
+            tex = Resources.Load<Texture2D>(SoftCelDemo.Resolve(resourcePath)); // `--soft-cel` demo: Resources/SoftCel/<path> twin when present
             if (tex == null) { Missing.Add(resourcePath); return null; }
             tex.wrapMode = TextureWrapMode.Clamp;
             tex.filterMode = tex.mipmapCount > 1 ? FilterMode.Trilinear : FilterMode.Bilinear;

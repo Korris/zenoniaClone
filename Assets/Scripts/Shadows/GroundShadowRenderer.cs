@@ -19,11 +19,15 @@ namespace ZenoniaProto
     public class GroundShadowRenderer : MonoBehaviour
     {
         const float Margin = 24f;           // world units of mask beyond the screen edge (blobs half off screen)
-        const float MaskResolution = 0.5f;  // mask texels per screen pixel
+        const float MaskResolution2D = 0.5f;  // mask texels per screen pixel
+        /// <summary>Sunshore draws its static shadows straight into the mask (SunshoreShadowMeshes): full resolution for a 1-2 px edge (ChatGPT V2.1).</summary>
+        static float MaskResolution { get { float o = PerfToggles.MaskRes; return o > 0f ? o : (FakeSun.Sunshore ? 1f : MaskResolution2D); } }
         static readonly int MaskId = Shader.PropertyToID("_GroundShadowMask"), RectId = Shader.PropertyToID("_GroundShadowRect"), TintId = Shader.PropertyToID("_GroundShadowTint");
 
         Camera cam;
-        Material maskMat, staticMat, compositeMat;
+        Material maskMat, staticMat, compositeMat, sunCastMat;
+        bool sunMeshes; // Sunshore: static shadows are SunshoreShadowMeshes, drawn each frame
+        static readonly int ShadowSrcId = Shader.PropertyToID("_ShadowSrc");
         RenderTexture rt;
         CommandBuffer cb;
         Mesh staticQuad, compositeQuad;
@@ -55,6 +59,7 @@ namespace ZenoniaProto
             if (rt != null) { rt.Release(); Destroy(rt); }
             if (propTex != null) Destroy(propTex);
             ReleaseCast();
+            SunshoreShadowMeshes.Release();
             if (composite != null) Destroy(composite);
             if (staticQuad != null) Destroy(staticQuad);
             if (compositeQuad != null) Destroy(compositeQuad);
@@ -111,6 +116,16 @@ namespace ZenoniaProto
             cb.ClearRenderTarget(false, true, Color.clear);
             cb.SetViewProjectionMatrices(Matrix4x4.identity, Matrix4x4.Ortho(view.xMin, view.xMax, view.yMin, view.yMax, -100f, 100f));
             if ((propTex != null || propCast != null) && !(Map3D.Active && Map3DLighting.OwnShadows)) cb.DrawMesh(staticQuad, Matrix4x4.identity, staticMat, 0, 1); // 3D map: only at Low (no sun shadow of its own)
+            if (sunMeshes && !PerfToggles.Off("shadowcasts"))
+            {
+                if (SunshoreShadowMeshes.Contacts != null) cb.DrawMesh(SunshoreShadowMeshes.Contacts, Matrix4x4.identity, maskMat, 0, 0);
+                if (sunCastMat != null)
+                    foreach (SunshoreShadowMeshes.Group g in SunshoreShadowMeshes.Casts)
+                    {
+                        cb.SetGlobalTexture(ShadowSrcId, g.Tex);
+                        cb.DrawMesh(g.Mesh, Matrix4x4.identity, sunCastMat, 0, 3);
+                    }
+            }
             if (blobs > 0) cb.DrawMesh(GroundShadowBlobs.Mesh, Matrix4x4.identity, maskMat, 0, 0);
             Graphics.ExecuteCommandBuffer(cb);
 
@@ -155,14 +170,29 @@ namespace ZenoniaProto
             if (propTex != null) Destroy(propTex);
             ReleaseCast();
             float t0 = Time.realtimeSinceStartup;
-            bool ro3 = FakeSun.Ro3;
-            propTex = StaticPropShadows.Bake(map, ro3); // RO3: contact only, the cast is the silhouettes
+            SunshoreShadowMeshes.Release();
+            sunMeshes = false;
+            if (FakeSun.Sunshore)
+            {
+                // Sunshore V2.1: contacts + lying silhouettes as meshes drawn every frame into the screen-res mask (no 2048-texel bake blur)
+                if (sunCastMat == null)
+                {
+                    Shader bs = Resources.Load<Shader>("Shaders/PropShadowBake");
+                    if (bs != null && bs.isSupported) sunCastMat = new Material(bs) { name = "SunshoreCasts", hideFlags = HideFlags.DontSave };
+                }
+                SunshoreShadowMeshes.Build(map);
+                sunMeshes = true;
+                propTex = null;
+            }
+            bool ro3 = FakeSun.SilhouetteCasts && !sunMeshes; // RO3 2.5D maps
+            if (!sunMeshes) propTex = StaticPropShadows.Bake(map, ro3); // RO3: contact only, the cast is the silhouettes
             if (ro3)
             {
                 propCast = PropShadowSilhouettes.Bake(map, propTex);
                 if (propCast == null) { if (propTex != null) Destroy(propTex); propTex = StaticPropShadows.Bake(map); } // no bake shader: ellipse casts
             }
-            Debug.Log("[ZenoniaProto] Prop shadows " + map.Id + ": baked in " + Mathf.RoundToInt((Time.realtimeSinceStartup - t0) * 1000f) + " ms" + (propCast != null ? " (RO3 silhouettes)" : ""));
+            Debug.Log("[ZenoniaProto] Prop shadows " + map.Id + ": baked in " + Mathf.RoundToInt((Time.realtimeSinceStartup - t0) * 1000f) + " ms" + (propCast != null ? " (RO3 silhouettes)" : "")
+                + (sunMeshes ? " (Sunshore meshes: " + SunshoreShadowMeshes.Casts.Count + " cast groups)" : ""));
             staticMat.mainTexture = propCast != null ? (Texture)propCast : propTex;
             float w = GameConfig.MapW, h = GameConfig.MapH;
             staticQuad = Quad(staticQuad, w, h);

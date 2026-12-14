@@ -1,4 +1,9 @@
-"""Sunshore Beach Vivid (12/12/2026): ONE approved overview -> 4 overlapping detail windows painted by ChatGPT -> one seamless 3072x2048 picture.
+"""Sunshore Beach Vivid (12/12/2026): ONE approved overview -> overlapping detail windows painted by ChatGPT -> one seamless picture.
+
+v2 (13/12/2026, current settings below): 144 x 96 tiles at 40 px / tile = 5760 x 3840 canvas, 4 x 4 windows r{row}c{col} of 1740 x 1160 (ChatGPT
+paints 1536 x 1024, x1.13), overlap 400 px across / 267 px down, files in sunshore-map/v2/ (sunshore-v2-overview.png, window-*.png,
+chunk-*-chatgpt-*.png, approved.json, sunshore-v2-joined-5760.png, review/seam-*.jpg; aligned chunks cached in review/cache/).
+The text below describes the v1 run (2 x 2 windows of the 1536 x 1024 overview, 3072 x 2048) and still holds for the method.
 
 Why: the first Sunshore was 4 separately painted chunks with straight cuts and a repeated waterfall (docs/map-design-rules.md Sổ lỗi 12/12).
 Now ChatGPT paints the whole map once (overview 1536x1024, approved 9.1/10), then each quarter at full detail from the matching crop of the
@@ -27,16 +32,20 @@ import cv2
 from PIL import Image
 
 REPO = os.path.dirname(os.path.dirname(os.path.abspath(__file__)))
-DIR = os.path.join(REPO, 'docs/reference/art-direction/vivid-chibi/sunshore-map')
-OVERVIEW = os.path.join(DIR, 'sunshore-vivid-overview-v1.png')
+DIR = os.path.join(REPO, 'docs/reference/art-direction/vivid-chibi/sunshore-map/v2')
+OVERVIEW = os.path.join(DIR, 'sunshore-v2-overview.png')
 APPROVED = os.path.join(DIR, 'approved.json')
-JOINED = os.path.join(DIR, 'sunshore-vivid-joined-3072.png')
+JOINED = os.path.join(DIR, 'sunshore-v2-joined-5760.png')
 REVIEW = os.path.join(DIR, 'review')
-S = 2                                    # canvas px per overview px (overview 1536x1024 -> canvas 3072x2048)
-CW, CH = 3072, 2048
-ORDER = ['nw', 'ne', 'sw', 'se']
-# windows in overview px: quarter + 100 px (x) / 67 px (y) toward the interior -> 868 x 579 (3:2)
-WIN = {'nw': (0, 0, 868, 579), 'ne': (668, 0, 1536, 579), 'sw': (0, 445, 868, 1024), 'se': (668, 445, 1536, 1024)}
+# v2 (13/12/2026): the map is 144 x 96 tiles at 40 px / tile (canvas 5760 x 3840), 2x the world of v1 so props sit at hero scale.
+# 4 x 4 windows of 1740 x 1160 canvas px (3:2, ChatGPT paints 1536 x 1024 -> x1.13, no big upscale), overlapping 400 px across, 267 px down.
+CW, CH = 5760, 3840
+NC, NR = 4, 4
+WW, WH = 1740, 1160
+OVX, OVY = 400, 267
+ORDER = ['r%dc%d' % (r, c) for r in range(NR) for c in range(NC)]
+WIN = {'r%dc%d' % (r, c): (c * (WW - OVX), int(round(r * (CH - WH) / (NR - 1))), c * (WW - OVX) + WW, int(round(r * (CH - WH) / (NR - 1))) + WH)
+       for r in range(NR) for c in range(NC)}     # canvas px
 FEATHER = 6
 
 
@@ -54,8 +63,7 @@ def approved():
 
 
 def wbox(k):
-    x0, y0, x1, y1 = WIN[k]
-    return x0 * S, y0 * S, x1 * S, y1 * S
+    return WIN[k]
 
 
 def base_canvas():
@@ -115,14 +123,14 @@ def compose(chunks):
         h, w = pw.shape
         take = np.ones((h, w), bool)
         if pw[:, 0].any() and x0 > 0:                       # painted neighbour on the left: vertical seam in the left band
-            band = 400
+            band = OVX
             cost = seam_cost(new[:, :band], old[:, :band])
             cost += np.abs(np.linspace(-1, 1, band))[None, :] ** 4 * 60     # keep away from the band edges
             path = min_cut(cost, 0)
             take &= np.arange(w)[None, :] >= path[:, None]
             seams.append((k, 'v', (x0, y0), path))
         if pw[0, :].any() and y0 > 0:                       # painted neighbour above: horizontal seam in the top band
-            band = 268
+            band = OVY
             cost = seam_cost(new[:band], old[:band])
             cost += np.abs(np.linspace(-1, 1, band))[:, None] ** 4 * 60
             path = min_cut(cost, 1)
@@ -137,13 +145,20 @@ def compose(chunks):
 
 
 def load_chunks(upto=None):
+    """Aligned chunks in ORDER. The alignment of chunk k depends only on the chunks before it, so it is cached (review/cache/<k>-<file>)
+    and only a newly approved chunk is aligned (v2 has 16 chunks: re-aligning all of them each time took minutes)."""
     ap = approved(); out = {}
+    cache = os.path.join(REVIEW, 'cache'); os.makedirs(cache, exist_ok=True)
     for k in ORDER:
         if k == upto: break
         if k not in ap: continue
+        cp = os.path.join(cache, '%s-%s' % (k, ap[k]))
+        if os.path.exists(cp):
+            out[k] = np.asarray(Image.open(cp).convert('RGB'), np.float32); continue
         canvas, _, _ = compose(out)
         x0, y0, x1, y1 = wbox(k)
         out[k] = aligned_chunk(k, os.path.join(DIR, ap[k]), canvas[y0:y1, x0:x1])
+        save(out[k], cp)
     return out
 
 

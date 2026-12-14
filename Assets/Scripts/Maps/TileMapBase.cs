@@ -47,6 +47,8 @@ namespace ZenoniaProto
         /// <summary>Painted one-picture maps: Resources path (no extension) of the occluder list cut by Tools/painted_map_occluders.py (the height of
         /// lamps / trees / buildings drawn again over the hero, y-sorted at their base; PaintedMapOccluders). Null = none. Render only.</summary>
         public virtual string OccluderData { get { return null; } }
+        /// <summary>Resources path of a JSON list of higher-resolution ground repaints laid over the chunks (GroundPatches.cs); null = none.</summary>
+        public virtual string GroundPatchData { get { return null; } }
 
         public abstract string Id { get; }
         public abstract string Name { get; }

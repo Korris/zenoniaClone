@@ -200,7 +200,7 @@ namespace ZenoniaProto
         /// <summary>Draws the figure (body + gear + enhance effect) this much larger around the feet; the shadow and the hero's footprint stay. Test switch: DevStartConfig.HeroScale.</summary>
         public float FigureScale
         {
-            get { return figureScale; }
+            get { return figureScale * MapUnitScale.Current; } // dev-start heroScale x the map's unit scale (Sunshore v2 1.5, MapUnitScale)
             set { figureScale = value; if (lean != null) lean.localScale = new Vector3(FigureK, FigureK * (1f - leanDip), 1f); }
         }
 

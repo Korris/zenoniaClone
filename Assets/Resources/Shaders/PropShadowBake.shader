@@ -23,12 +23,14 @@ Shader "Hidden/ZenoniaProto/PropShadowBake"
             #include "UnityCG.cginc"
             sampler2D _ShadowSrc;
             float _ShadowAlpha;
+            float4 _ShadowUV; // atlas sub-rect (offset xy, size zw); (0,0,1,1) = whole texture (13/12: Sunshore ground cover atlas)
             struct appdata { float4 vertex : POSITION; float2 uv : TEXCOORD0; };
             struct v2f { float4 pos : SV_POSITION; float2 uv : TEXCOORD0; };
             v2f vert(appdata v) { v2f o; o.pos = UnityObjectToClipPos(v.vertex); o.uv = v.uv; return o; }
             half4 frag(v2f i) : SV_Target
             {
-                float a = smoothstep(0.3, 0.7, tex2D(_ShadowSrc, i.uv).a) * _ShadowAlpha;
+                float2 uv = _ShadowUV.z > 0 ? i.uv * _ShadowUV.zw + _ShadowUV.xy : i.uv;
+                float a = smoothstep(0.3, 0.7, tex2D(_ShadowSrc, uv).a) * _ShadowAlpha;
                 return half4(a, a, a, a);
             }
             ENDCG
@@ -72,5 +74,27 @@ Shader "Hidden/ZenoniaProto/PropShadowBake"
             }
             ENDCG
         }
-    }
+    
+        // pass 3 (Sunshore, SunshoreShadowMeshes, every frame into the screen mask): lying silhouettes baked into one mesh per texture,
+        // alpha per vertex (colour a), uv already in the atlas rect; BlendOp Max like pass 0. No blur: the screen-res mask keeps a 1-2 px edge.
+        Pass
+        {
+            BlendOp Max
+            Blend One One
+            CGPROGRAM
+            #pragma vertex vert
+            #pragma fragment frag
+            #include "UnityCG.cginc"
+            sampler2D _ShadowSrc;
+            struct appdata { float4 vertex : POSITION; float4 color : COLOR; float2 uv : TEXCOORD0; };
+            struct v2f { float4 pos : SV_POSITION; float4 color : COLOR; float2 uv : TEXCOORD0; };
+            v2f vert(appdata v) { v2f o; o.pos = UnityObjectToClipPos(v.vertex); o.uv = v.uv; o.color = v.color; return o; }
+            half4 frag(v2f i) : SV_Target
+            {
+                float a = smoothstep(0.3, 0.7, tex2D(_ShadowSrc, i.uv).a) * i.color.a;
+                return half4(a, a, a, a);
+            }
+            ENDCG
+        }
+}
 }

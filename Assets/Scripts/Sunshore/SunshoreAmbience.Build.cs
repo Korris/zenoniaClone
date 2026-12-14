@@ -62,15 +62,20 @@ namespace ZenoniaProto
                 if (!meshes.TryGetValue(size, out mesh)) { mesh = StripMesh(size.x, size.y); meshes[size] = mesh; }
                 var go = new GameObject("SS_Sway_" + sr.name);
                 go.transform.SetParent(transform, false);
-                go.transform.position = sr.transform.position;
+                Vector3 pos = sr.transform.position;
+                go.transform.position = new Vector3(pos.x, pos.y, pos.y * SunshoreGroundCover.DepthPerUnit); // equal orders: the lower plant draws in front
+                Vector3 sc = sr.transform.lossyScale;                                         // keep any scale / mirror of the source sprite
+                bool palm = sr.name.Contains("Palm"), rock = sr.name.Contains("PalmRock");
+                // ChatGPT V2.0 P1.1: palm size varies 0.94-1.06 (stable per position, foot fixed); shadows keep the base size (+-6 %, not visible)
+                float vary = palm ? 0.94f + 0.12f * Mathf.Repeat(Mathf.Sin(pos.x * 12.9898f + pos.y * 78.233f) * 43758.5453f, 1f) : 1f;
+                go.transform.localScale = new Vector3(sc.x * vary, sc.y * vary, 1f);
                 go.AddComponent<MeshFilter>().sharedMesh = mesh;
                 var mr = go.AddComponent<MeshRenderer>();
                 mr.sharedMaterial = m;
                 mr.sortingOrder = sr.sortingOrder;
-                bool palm = sr.name.Contains("Palm"), rock = sr.name.Contains("PalmRock");
                 float deg = palm ? 4f : 6f;                                                   // spec: palms +-3-5 deg, bushes +-4-8 deg
                 var mpb = new MaterialPropertyBlock();
-                mpb.SetFloat("_Amp", size.y * Mathf.Tan(deg * Mathf.Deg2Rad) * (rock ? 0.65f : 1f));
+                mpb.SetFloat("_Amp", size.y * Mathf.Tan(deg * Mathf.Deg2Rad) * (rock ? 0.65f : 1f) / Mathf.Sign(sc.x)); // object space: a mirrored plant still leans east in a gust
                 mpb.SetFloat("_Period", palm ? Random.Range(2.8f, 4.2f) : Random.Range(1.8f, 3.0f));
                 mpb.SetFloat("_Phase", Random.value);
                 mpb.SetFloat("_Pivot", rock ? 0.38f : palm ? 0.05f : 0f);
@@ -78,6 +83,18 @@ namespace ZenoniaProto
                 mr.SetPropertyBlock(mpb);
                 sr.enabled = false;
             }
+        }
+
+        /// <summary>Ambient light pass (ChatGPT depth verdict P2 "one ambient light over the ground and the sprites", 13/12): the beach decor sprites
+        /// (ssd* chairs, umbrellas, shells, starfish) move to SpriteFlash, which carries the same UnitGrade as heroes / monsters; the swaying plants
+        /// get it in the SunshoreSway shader. Off with the grade (`--beach-harmony off`).</summary>
+        void GradeDecor(Transform mapRoot)
+        {
+            if (!SunshoreHarmony.ActiveFor(map)) return;
+            Material flash = FeelMaterials.SpriteFlash;
+            if (flash == null) return;
+            foreach (SpriteRenderer sr in mapRoot.GetComponentsInChildren<SpriteRenderer>(true))
+                if (sr.name.StartsWith("ssd", System.StringComparison.Ordinal)) sr.sharedMaterial = flash;
         }
 
         /// <summary>Vertical strip `w` x `h` units, foot centred at the origin, 10 rows so the bend is smooth (uv.y 0 foot .. 1 top).</summary>
@@ -196,27 +213,46 @@ namespace ZenoniaProto
         {
             Material add = Additive();
             if (add == null) return;
-            rays = new SpriteRenderer[2];
-            for (int i = 0; i < 2; i++)
+            // 13/12/2026 (user: "ánh nắng di chuyển theo nhân vật ... giống cái đèn chiếu"): the rays were placed relative to the camera, so they slid
+            // with the hero. Now they sit on a fixed world grid (RayCellW x RayCellH): 3x3 cells around the camera, 2 rays per cell, world-sized.
+            rays = new SpriteRenderer[RayCells * RayCells * 2];
+            for (int i = 0; i < rays.Length; i++)
             {
-                Sprite sp = Load("ray" + i, new Vector2(0.5f, 0.5f));
+                Sprite sp = Load("ray" + (i & 1), new Vector2(0.5f, 0.5f));
                 if (sp == null) { rays = null; return; }
                 rays[i] = Add("SS_Ray" + i, sp, FeelConfig.FxOrder - 70, add);                      // above units, under combat FX / HP bars
             }
         }
 
+        const int RayCells = 3;
+        const float RayCellW = 560f, RayCellH = 720f, RayW = 380f, RayH = 760f;
+
+        /// <summary>Stable 0..1 hash of a world cell, so each cell keeps its own ray offsets and phase.</summary>
+        static float CellHash(int gx, int gy, int k)
+        {
+            uint h = (uint)(gx * 73856093) ^ (uint)(gy * 19349663) ^ (uint)(k * 83492791);
+            h ^= h >> 13; h *= 0x5bd1e995; h ^= h >> 15;
+            return (h & 0xFFFF) / 65535f;
+        }
+
         void TickRays(float t, Vector2 c, float halfW, float halfH)
         {
             if (rays == null) return;
-            for (int i = 0; i < rays.Length; i++)
-            {
-                float period = i == 0 ? 14f : 17f, u = t / period + i * 0.43f;
-                float drift = Mathf.Sin(u * Mathf.PI * 2f) * halfW * 0.25f;                          // slow sideways drift with the camera
-                rays[i].transform.position = new Vector3(c.x - halfW * (i == 0 ? 0.35f : -0.2f) + drift, c.y + halfH * 0.25f, 0f);
-                Fit(rays[i], halfW * (i == 0 ? 1.3f : 1.1f), halfH * 1.9f);
-                Color col = SunHighlight; col.a = 0.07f + 0.04f * Mathf.Sin(u * Mathf.PI * 2f + 1.1f);   // 0.03-0.11 breathing
-                rays[i].color = col;
-            }
+            int cx = Mathf.FloorToInt(c.x / RayCellW), cy = Mathf.FloorToInt(c.y / RayCellH), n = 0;
+            for (int gy = cy - 1; gy <= cy + 1; gy++)
+                for (int gx = cx - 1; gx <= cx + 1; gx++)
+                    for (int k = 0; k < 2; k++, n++)
+                    {
+                        SpriteRenderer sr = rays[n];
+                        float period = k == 0 ? 14f : 17f, u = t / period + CellHash(gx, gy, k + 4);
+                        float drift = Mathf.Sin(u * Mathf.PI * 2f) * 24f;                                 // small sway in place (world units), never follows the camera
+                        float x = (gx + 0.2f + 0.6f * CellHash(gx, gy, k)) * RayCellW + drift;
+                        float y = (gy + 0.3f + 0.4f * CellHash(gx, gy, k + 2)) * RayCellH;
+                        sr.transform.position = new Vector3(x, y, 0f);
+                        Fit(sr, RayW * (k == 0 ? 1.15f : 0.95f), RayH);
+                        Color col = SunHighlight; col.a = 0.07f + 0.04f * Mathf.Sin(u * Mathf.PI * 2f + 1.1f);   // 0.03-0.11 breathing
+                        sr.color = col;
+                    }
         }
     }
 }

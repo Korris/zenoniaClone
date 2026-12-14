@@ -89,7 +89,7 @@ namespace ZenoniaProto
             owner.CardDropped += (id, first) => { CardToast.Show(CardTable.Index(id), first); CardDef cd = CardTable.Get(id); if (cd != null && cd.Rarity >= CardRarity.SR) SaveNow(); };
             owner.CardOverflowed += (id, gold) => CardToast.Show(CardTable.Index(id), false, true, gold == 0);
             owner.AccountNews += (text, good) => RpgHud.Toast(text, good ? new Color(0.75f, 1f, 0.6f) : new Color(1f, 0.7f, 0.5f));
-            owner.AccountChanged += () => { SyncGear(); InventoryPanel.RefreshIfOpen(); SaveNow(); };
+            owner.AccountChanged += () => { SyncGear(); InventoryPanel.RefreshIfOpen(); StarJournal.RefreshIfOpen(); SaveNow(); };
             if (NetMode.IsAuthority) owner.AttachAccount(AccountLink.Local(NetMode.IsOffline)); // offline: zenonia-account.json, shared by every class save (pets, tickets, pity); host: RAM. A client mirrors the server's
             DevStartConfig.GrantPets(owner);
             return player;
@@ -130,7 +130,7 @@ namespace ZenoniaProto
             hero.Owner = owner;
             beganFrame = Time.frameCount;
             SyncGear();
-            InventoryPanel.RefreshIfOpen();
+            InventoryPanel.RefreshIfOpen(); StarJournal.RefreshIfOpen();
         }
 
         /// <summary>Online client: this hero's boss flags from the server's RpgState (what BossDefeatedOn answers; kept for reward / respawn checks now no portal depends on it).</summary>

@@ -43,7 +43,8 @@ namespace ZenoniaProto
         {
             if (def == null || !LayeredStyleEnabled) return null;
             string cls = def.Name.ToLowerInvariant();
-            string testSkin = (def.Id == HeroClass.Warrior ? TestSkinSet(cls, DevStartConfig.WarriorTestSkin(), "warriorTestSkin") : null)
+            string testSkin = (def.Id == HeroClass.Warrior && SoftCelDemo.Active ? TestSkinSet(cls, SoftCelDemo.WarriorSkin, "--soft-cel") : null) // DEMO 14/12: idle-down soft cel redraw
+                              ?? (def.Id == HeroClass.Warrior ? TestSkinSet(cls, DevStartConfig.WarriorTestSkin(), "warriorTestSkin") : null)
                               ?? (def.Id == HeroClass.Archer ? TestSkinSet(cls, DevStartConfig.ArcherTestSkin(), "archerTestSkin") : null)
                               ?? (def.Id == HeroClass.Wizard ? TestSkinSet(cls, DevStartConfig.WizardTestSkin(), "wizardTestSkin") : null)
                               ?? TestSkinSet(cls, DevStartConfig.ClassTestSkin(), "classTestSkin");
@@ -137,7 +138,7 @@ namespace ZenoniaProto
         }
 
         /// <summary>Figure scale with the crowd variation (layered heroes only: the other paths keep their exact size).</summary>
-        float FigureK { get { return figureScale * (layered != null ? crowdScale : 1f); } }
+        float FigureK { get { return FigureScale * (layered != null ? crowdScale : 1f); } }
 
         int LayeredFrameCount(string anim)
         {

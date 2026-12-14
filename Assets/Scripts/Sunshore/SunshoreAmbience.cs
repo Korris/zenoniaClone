@@ -11,8 +11,8 @@ namespace ZenoniaProto
     ///  2. shore wash: ChatGPT foam strips laid along every water edge next to sand, sliding in and out 2.4-3.2 s, low alpha;
     ///  3. water sparkles + golden motes: a small pool of additive glints re-spawned on water tiles / in the air around the camera;
     ///  4. waterfalls: the 8-frame ChatGPT flipbook over the painted fall (10 fps, half alpha so the painting shows through) + mist puffs;
-    ///  5. bird shadows: a single gull every 4-8 s, a flock every 8-16 s, gliding across the view (alpha 0.08-0.16, 3 wing poses);
-    ///  6. god rays: two soft diagonal light layers drifting with the camera (additive, alpha 0.05-0.12, sun highlight #FFF1D2).
+    ///  5. bird shadows: a group of 3-5 gulls every 5-9 s, a flock every 12-20 s (13/12/2026: lone gulls read as stray), gliding across the view (alpha 0.08-0.16, 3 wing poses);
+    ///  6. god rays: soft diagonal light layers fixed on a world grid (they no longer follow the camera, 13/12/2026) (additive, alpha 0.05-0.12, sun highlight #FFF1D2).
     /// Textures: Sprites/fx/sunshore/*.png (Tools/cut-sunshore-living-textures.py). Crowd LOD like UnderwaterAmbience (x1 / x0.5 / x0.25 at 8 / 20 heroes).
     /// Built by WorldBuilder; 2D only (like the other ambiences). Also drives SunshoreHarmony's hero-layer material pass.
     /// </summary>
@@ -23,19 +23,18 @@ namespace ZenoniaProto
         static readonly Color SunHighlight = new Color(1f, 0xF1 / 255f, 0xD2 / 255f, 1f);
         static readonly Color BirdShade = new Color(0.20f, 0.17f, 0.14f, 1f);   // warm dark brown on sand, reads as shade, never black
 
-        /// <summary>The painted waterfalls (tiles: x0, x1, top row, bottom row incl. the foam), read on the solids review crops.</summary>
-        static readonly Vector4[] Falls =
-        {
-            // Vivid repaint (12/12 night): ONE waterfall, the river's source in the north cliffs (the old map had 4, two of them a chunk-seam repeat)
-            new Vector4(21.4f, 23.9f, 0.5f, 7.6f),
-        };
+        /// <summary>The painted waterfalls (tiles: x0, x1, top row, bottom row incl. the foam), read on the solids review crops. Vivid repaint (12/12 night):
+        /// ONE waterfall, the river's source in the north cliffs; v2 (13/12, 144x96) read on the joined picture's tile grid. It is on Beach 1 since the 13/12 split.</summary>
+        static readonly Vector4[] Beach1Falls = { new Vector4(65.2f, 68.0f, 2.8f, 10.4f) };
+        static readonly Vector4[] NoFalls = { };
+        Vector4[] Falls { get { return map != null && map.Id == SunshoreBeach1Map.MapId ? Beach1Falls : NoFalls; } }
 
         IGameMap map;
         TileMapBase tiles;
         float gust, gustTimer = 8f, gustAge = -1f;
         static readonly int GustId = Shader.PropertyToID("_SunshoreGust");
 
-        public static bool AppliesTo(string mapId) { return mapId == SunshoreBeachMap.MapId; }
+        public static bool AppliesTo(string mapId) { return SunshoreBeachMap.Is(mapId); }   // both halves since the 13/12 split
 
         /// <summary>Adds the ambience under the map root on Sunshore Beach (WorldBuilder.Rebuild, after MapScenery built the props). 2D only.</summary>
         public static void Build(Transform mapRoot, IGameMap map)
@@ -46,7 +45,9 @@ namespace ZenoniaProto
             var a = go.AddComponent<SunshoreAmbience>();
             a.map = map;
             a.tiles = map as TileMapBase;
+            SunshoreGroundCover.Build(mapRoot);   // free-placed ground cover + grass-edge pieces (13/12 depth pass), static meshes
             a.BuildSway(mapRoot);
+            a.GradeDecor(mapRoot);
             a.BuildFoam();
             a.BuildFalls();
             a.BuildRays();

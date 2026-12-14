@@ -131,10 +131,17 @@ namespace ZenoniaProto
         /// Thornheart Chamber 24x16, or a narrow window): no empty void around the map.</summary>
         public static float FitToMap(float halfHeight, float aspect)
         {
-            if (View25D.Active && View25D.Profile.Ro3Look) return halfHeight; // the forest border fills any view past the edges
+            return Mathf.Min(halfHeight, MapFitHalf(aspect));
+        }
 
-            float fit = Mathf.Min(GameConfig.MapH * 0.5f, GameConfig.MapW * 0.5f / Mathf.Max(0.01f, aspect));
-            return Mathf.Min(halfHeight, fit);
+        /// <summary>Widest half-height that still stays inside the map (no cap at the default view; infinite on RO3 2.5D maps, the forest border fills it).</summary>
+        public static float MapFitHalf(float aspect)
+        {
+            if (View25D.Active && View25D.Profile.Ro3Look) return float.MaxValue;
+            // Sunshore Beach 1 / 2 (13/12/2026, user after the split: "sao không zoom được nữa"; Beach 2 is 54 tiles wide): zoom out to the normal maximum,
+            // the view is centred once wider than the map (Clamp) and SunshoreOutskirts draws the neighbour / mirrored ground past the left and right edges
+            if (SunshoreBeachMap.Is(MapRegistry.Current)) return float.MaxValue;
+            return Mathf.Min(GameConfig.MapH * 0.5f, GameConfig.MapW * 0.5f / Mathf.Max(0.01f, aspect));
         }
 
         Vector2 Clamp(Vector2 p)

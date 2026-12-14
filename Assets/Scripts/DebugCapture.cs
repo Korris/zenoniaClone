@@ -256,6 +256,7 @@ namespace ZenoniaProto
             DebugDuel(); // --duel-seed / --duel-open / --duel-bot (DebugCapture.Duel.cs)
             DebugUiRedesign(); // --kit-sheet and the capture hooks of the rebuilt screens (DebugCapture.UiRedesign.cs)
             DebugMountShop(hero, p); // --mount-gold / --mount-own / --open-mounts / --mount-shop-demo (DebugCapture.MountShop.cs)
+            DebugBook(); // --book / --book-bag / --book-skill / --book-flip: the Asteria Star Journal (DebugCapture.Book.cs)
         }
 
         /// <summary>--chat-demo: one line per channel, like the approved chat designs (screenshots of the chat layouts).</summary>

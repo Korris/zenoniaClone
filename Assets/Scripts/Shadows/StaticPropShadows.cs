@@ -15,7 +15,10 @@ namespace ZenoniaProto
     {
         public enum Shape { None, Tree, House, Rock, Decor, Fence }
 
-        const float Ppu = 1f;            // cache texels per world unit (shadows are soft: 1 is plenty)
+        // cache texels per world unit (shadows are soft: 1 is plenty). Maps wider / taller than 2048 units (Sunshore 144x96 = 2304 units) get less
+        // than 1 so the cache still covers the whole map: with a fixed 1 the 2048 texture was stretched over 2304 units and every shadow slid east
+        // (up to 18 tiles), the east edge had none (13/12/2026, Sunshore depth pass).
+        static float Ppu = 1f;
         const float FlatDecorMaxTiles = 3f; // same rule as MapScenery: walk-through and this low = ground decoration
 
         static float[] buf;
@@ -26,20 +29,19 @@ namespace ZenoniaProto
         public static Texture2D Bake(IGameMap map, bool contactOnly = false)
         {
             castToo = !contactOnly;
+            Ppu = Mathf.Min(1f, 2048f / Mathf.Max(1f, GameConfig.MapW), 2048f / Mathf.Max(1f, GameConfig.MapH));
             texW = Mathf.Clamp(Mathf.CeilToInt(GameConfig.MapW * Ppu), 1, 2048);
             texH = Mathf.Clamp(Mathf.CeilToInt(GameConfig.MapH * Ppu), 1, 2048);
             buf = new float[texW * texH];
             int stamped = 0;
-            foreach (MapProp p in map.Props)
+            foreach (Caster c in Casters(map))
             {
-                PropDef d;
-                if (!VillagePropDefs.TryGet(p.Type, out d)) continue;
-                Shape s = Classify(p.Type, d);
-                if (s == Shape.None) continue;
-                Vector2 basePt = new Vector2((p.Tx + d.FootW * 0.5f) * GameConfig.TileUnits, GameConfig.MapH - (p.Ty + 1) * GameConfig.TileUnits); // MapScenery's sprite pivot
-                StampProp(s, basePt, d.W * GameConfig.TileUnits, d.H * GameConfig.TileUnits, Hash(p.Tx, p.Ty));
+                if (c.HasSun) { StampSunshore(c); stamped++; continue; }
+                if (c.Shape == Shape.None) continue;
+                StampProp(c.Shape, c.Base, c.W, c.H, c.Hash);
                 stamped++;
             }
+            if (SunshoreGroundCover.AppliesTo(map)) stamped += SunshoreGroundCover.StampPatches(StampEllipse);
             if (stamped == 0) { buf = null; return null; }
             var px = new byte[texW * texH];
             for (int i = 0; i < px.Length; i++) px[i] = (byte)Mathf.RoundToInt(Mathf.Clamp01(buf[i]) * 255f);
@@ -50,10 +52,46 @@ namespace ZenoniaProto
             return tex;
         }
 
+        /// <summary>One object that throws a static shadow: shape rule, foot point (world units, sprite pivot), drawn size (world units), sprite path
+        /// (for the silhouette cast, drawn at 4 px per unit x Scale), mirror flag and a position hash.</summary>
+        public struct Caster
+        {
+            public Shape Shape; public Vector2 Base; public float W, H, Scale; public string Sprite; public bool Flip; public int Hash;
+            /// <summary>Atlas sub-rect of the sprite (uv offset xy, size zw); zero = the whole texture.</summary>
+            public Vector4 Uv;
+            /// <summary>Sunshore V2.0 row (SunshoreShadowProfile) when HasSun; Rot = sprite rotation in degrees (flat sand decals).</summary>
+            public SunshoreShadowProfile.Spec Sun; public bool HasSun; public float Rot;
+        }
+
+        /// <summary>Every static shadow caster of the map: its MapProps, plus on Sunshore Beach the free-placed ground-cover plants (SunshoreGroundCover,
+        /// sub-tile positions and scales, not in IGameMap.Props because the server does not need them).</summary>
+        public static System.Collections.Generic.List<Caster> Casters(IGameMap map)
+        {
+            var list = new System.Collections.Generic.List<Caster>();
+            bool sun = FakeSun.Sunshore;
+            foreach (MapProp p in map.Props)
+            {
+                PropDef d;
+                if (!VillagePropDefs.TryGet(p.Type, out d)) continue;
+                SunshoreShadowProfile.Spec spec = default(SunshoreShadowProfile.Spec);
+                bool has = sun && SunshoreShadowProfile.TryGet(p.Type, out spec);
+                list.Add(new Caster
+                {
+                    Sun = spec, HasSun = has,
+                    Shape = Classify(p.Type, d),
+                    Base = new Vector2((p.Tx + d.FootW * 0.5f) * GameConfig.TileUnits, GameConfig.MapH - (p.Ty + 1) * GameConfig.TileUnits), // MapScenery's sprite pivot
+                    W = d.W * GameConfig.TileUnits, H = d.H * GameConfig.TileUnits, Scale = 1f, Sprite = "Sprites/village/props/" + p.Type, Hash = Hash(p.Tx, p.Ty),
+                });
+            }
+            SunshoreGroundCover.AddCasters(map, list);
+            return list;
+        }
+
         /// <summary>Shadow rule of a prop type, from its name and size (every map's naming: wb*, wbx*, fh*, bw*, sb*, sg*, village props).</summary>
         public static Shape Classify(string type, PropDef d)
         {
             string t = type.ToLowerInvariant();
+            if ((t.StartsWith("ssb") && !t.Contains("palm")) || t.StartsWith("ssc") || (t.StartsWith("ssd") && Has(t, "shell", "star", "pebbles"))) return Shape.Decor; // Sunshore ground plants incl. flowers: contact (+ small cast) like the reference (13/12 depth pass)
             if (Has(t, "bridge", "plinth", "inlay", "palisade", "flower", "lupine", "grasstuft", "fern", "runeseal", "pebbles")) return Shape.None; // flat on the ground or a long diagonal fence painted as one image
             if (Has(t, "fence")) return Shape.Fence;
             if (Has(t, "fallen", "log")) return Shape.Rock;
@@ -71,7 +109,7 @@ namespace ZenoniaProto
 
         static void StampProp(Shape s, Vector2 b, float w, float h, int hash)
         {
-            float feather = FakeSun.Feather;
+            float feather = FakeSun.Sunshore ? FakeSun.SunshoreFeather : FakeSun.Feather; // beach: firm contact rim (ChatGPT 13/12: 1-2 px at 720p)
             switch (s)
             {
                 case Shape.Tree:
@@ -122,6 +160,40 @@ namespace ZenoniaProto
             }
         }
 
+        /// <summary>Public stamp for extra Sunshore patches (shared dark area under a ground-cover cluster): world centre, radii, alpha, feather.</summary>
+        public static void StampEllipse(Vector2 c, float rx, float ry, float alpha, float feather) { Ellipse(c, rx, ry, 0f, alpha, feather); }
+
+        /// <summary>Sunshore "Shadow &amp; Grounding V2.0" contact stamps (ChatGPT 13/12): palm = narrow firm contact 1.2 x trunk width + a faint dark area
+        /// under the crown (0.10, 0.78 x 0.26 crown width); umbrella = small pole contact; chair / bush / plants = contact 0.36 x width; flat sand decals =
+        /// a thin oval 75-90 % of the width, 12-20 % of the height, overlapping the sprite bottom (no gap: they read as dropped loot before).</summary>
+        static void StampSunshore(Caster c)
+        {
+            float a = c.Sun.Contact, w = c.W, h = c.H, f = 0.18f;
+            Vector2 b = c.Base;
+            if (c.Sun.Flat)
+            {
+                Ellipse(b + new Vector2(0f, h * 0.10f), w * 0.42f, Mathf.Max(1.2f, h * 0.09f), c.Rot * 0.3f, a, 0.12f);
+                return;
+            }
+            switch (c.Shape)
+            {
+                case Shape.Tree:
+                {
+                    float crown = w * 0.9f, trunk = w * 0.18f;
+                    Ellipse(b + FakeSun.Along(0.5f), trunk * 0.6f, Mathf.Max(1.5f, trunk * 0.14f), 0f, a, f);
+                    Ellipse(b + FakeSun.Along(crown * 0.08f), crown * 0.39f, crown * 0.13f, 0f, 0.10f, 0.45f);
+                    break;
+                }
+                default:
+                {
+                    bool pole = c.Sprite != null && c.Sprite.IndexOf("Umbrella", System.StringComparison.Ordinal) >= 0;
+                    float rx = w * (pole ? 0.12f : c.Shape == Shape.Decor ? 0.36f : 0.42f);
+                    Ellipse(b + new Vector2(0f, Mathf.Min(1f, h * 0.03f)), rx, Mathf.Max(1.8f, rx * 0.34f), 0f, a, f);
+                    break;
+                }
+            }
+        }
+
         /// <summary>Max-combines a feathered ellipse (radii in world units, rotation in degrees) into the cache buffer.</summary>
         static void Ellipse(Vector2 c, float rx, float ry, float rotDeg, float alpha, float feather)
         {
@@ -148,7 +220,7 @@ namespace ZenoniaProto
             }
         }
 
-        static int Hash(int x, int y) { unchecked { int h = x * 73856093 ^ y * 19349663; h ^= h >> 13; return h * 1274126177; } }
+        public static int Hash(int x, int y) { unchecked { int h = x * 73856093 ^ y * 19349663; h ^= h >> 13; return h * 1274126177; } }
         /// <summary>-1..1 from the prop's hash, channel n: picks one of many crown-shadow variants by position.</summary>
         static float Jitter(int hash, int n) { return ((hash >> (n * 8)) & 0xFF) / 127.5f - 1f; }
     }

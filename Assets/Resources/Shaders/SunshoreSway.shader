@@ -3,6 +3,8 @@
 // the foot stays put, the bend grows with height above _Pivot (0 = from the ground, 0.35 = a palm on a rock: the rock never moves).
 //   _Amp    top sideways swing in world units at rest;  _Period seconds per sway;  _Phase per renderer (MaterialPropertyBlock)
 //   _Gust   how much of the global _SunshoreGust (0..1, SunshoreAmbience: one gust every 7-12 s, blowing east) this plant takes
+// 13/12/2026 depth pass (ChatGPT P2 "one ambient light over ground and sprites"): the plants take the same UnitGrade as heroes / monsters
+// (beach ambient + sea bounce near the shore; all zero = off on --beach-harmony off).
 Shader "ZenoniaProto/SunshoreSway"
 {
     Properties
@@ -24,14 +26,16 @@ Shader "ZenoniaProto/SunshoreSway"
             CGPROGRAM
             #pragma vertex vert
             #pragma fragment frag
+            #pragma target 3.0
             #include "UnityCG.cginc"
+            #include "UnitGrade.cginc"
 
             sampler2D _MainTex;
             float _Amp, _Period, _Phase, _Pivot, _Gust;
             float _SunshoreGust;
 
             struct appdata { float4 vertex : POSITION; float2 uv : TEXCOORD0; };
-            struct v2f { float4 pos : SV_POSITION; float2 uv : TEXCOORD0; };
+            struct v2f { float4 pos : SV_POSITION; float2 uv : TEXCOORD0; float bounce : TEXCOORD1; };
 
             v2f vert(appdata v)
             {
@@ -46,12 +50,14 @@ Shader "ZenoniaProto/SunshoreSway"
                 p.y -= abs(bend) * _Amp * 0.10 * h;                                    // the top dips a little when it leans
                 o.pos = UnityObjectToClipPos(p);
                 o.uv = v.uv;
+                o.bounce = UnitGradeBounceWeight(v.vertex);
                 return o;
             }
 
             fixed4 frag(v2f i) : SV_Target
             {
                 fixed4 c = tex2D(_MainTex, i.uv);
+                c.rgb = UnitGradeApply(c.rgb, i.bounce);
                 c.rgb *= c.a;
                 return c;
             }

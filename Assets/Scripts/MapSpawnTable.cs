@@ -385,14 +385,53 @@ namespace ZenoniaProto
         public const string NamelessSanctuaryId = "namelessSanctuary"; // XIII Ophiuchus endgame town (06/12/2026): a safe town, no monsters, no boss
         public const string RuinsOfTheFirstWorldId = "ruinsOfTheFirstWorld";
         public const string NullstarWastesId = "nullstarWastes";
-        public const string SunshoreBeachId = "sunshoreBeach"; // beach map (12/12/2026): the Lv18-26 beach monsters have no game sprites yet
+        public const string SunshoreBeach1Id = "sunshoreBeach1"; // Sunshore Beach 1 — Shipwreck Coast (12/12/2026, split 13/12/2026: master x 0-89), Lv18-21
+        public const string SunshoreBeach2Id = "sunshoreBeach2"; // Sunshore Beach 2 — Suncrest Ruins (west extension x 0-53 + master x 90-143 at x - 36), Lv21-24 + field boss Lv26
 
         /// <summary>
-        /// Sunshore Beach camps, EMPTY until the beach monster set (docs/reference/art-direction/beach-tone/sunshore-beach/sunshore-monsters-final-chatgpt.png) has
-        /// game sprites. Planned open sand (tile rects, Tools/build-sunshore-beach-rows.py review): west beach x 8-22 y 12-22, south-west beach x 8-20 y 28-36,
-        /// south beach x 22-34 y 33-43, east beach x 40-56 y 12-22, south-east beach x 40-56 y 26-40, ruins plateau x 55-66 y 8-12 (highest level).
+        /// Sunshore Beach camps (beach set MonsterDef.Sun*, lineup docs/reference/art-direction/beach-tone/sunshore-beach/sunshore-monsters-final-chatgpt.png),
+        /// split 13/12/2026 into two maps joined by an edge portal (SunshoreBeachMap: Beach 1 right edge rows 73-77 = Beach 2 left edge). Beach 1 (ChatGPT in-game
+        /// review 13/12: start north of the wreck, the level climbs from the wreck down the west beach to the south shore and over the river): Sandy Puffles Lv18 in the
+        /// Shipwreck Cove and on the north beach, Hermit Bouncers Lv19 on the west beach, Coral Hoppers Lv20 on the south-west beach, Tide Jellies Lv21 by the
+        /// south-west shore, between the fords, on the east bank under the waterfall and on the west Pearl Beach before the exit. Rects read on the master rows: 2x the count in open
+        /// reachable tiles or more, 5+ tiles from the start and the arrival, 7+ from the boss post (SunshoreBeachMapTests).
         /// </summary>
-        public static readonly FrostHollowMap.Zone[] SunshoreBeach = NoZones;
+        public static readonly FrostHollowMap.Zone[] SunshoreBeach1 =
+        {
+            new FrostHollowMap.Zone("sunHermitBouncer", 5, 40, 36, 16, 9, 20000f),   // west beach (was Puffle Lv18, ChatGPT 13/12)
+            new FrostHollowMap.Zone("sunSandyPuffle", 5, 38, 22, 16, 8, 20000f),     // north beach under the cliffs
+            new FrostHollowMap.Zone("sunSandyPuffle", 4, 24, 17, 12, 6, 20000f),     // Shipwreck Cove (NW), south of the wreck and the start (was Hermit Lv19)
+            new FrostHollowMap.Zone("sunCoralHopper", 5, 40, 56, 14, 8, 20000f),     // south-west beach above the coral reef
+            new FrostHollowMap.Zone("sunTideJelly", 3, 66, 71, 14, 6, 20000f),       // south sand between the two fords, east of the river (Lv21, ChatGPT 13/12)
+            new FrostHollowMap.Zone("sunTideJelly", 4, 44, 66, 12, 7, 20000f),       // south-west beach, by the shore
+            new FrostHollowMap.Zone("sunTideJelly", 4, 74, 25, 15, 8, 20000f),       // east bank under the waterfall (west part of the old Reef Shaman sand)
+            new FrostHollowMap.Zone("sunTideJelly", 4, 79, 60, 10, 10, 20000f),      // Pearl Beach west, before the exit lane
+        };
+
+        /// <summary>
+        /// Sunshore Beach 2 camps, 108 x 96 since the 13/12 west extension (x 0-53 new land, x 54-107 = master x 90-143 at x - 36). ChatGPT's layout spec
+        /// (docs/reference/art-direction/vivid-chibi/sunshore-map/split/beach2-west-ext-spec-chatgpt.txt): from the entry (left edge, rows 73-77) Tide Jellies Lv21
+        /// on the west beach, Mango Puffers Lv22 south of the courtyard and on the old Pearl Beach / east sand, Reef Shamans Lv23 at the Ancient Courtyard, by
+        /// the Mirror Pool, on the old east sand and under the temple stairs, Coconut Bruisers Lv24 on the Sunstone Terrace and the temple plateau; the Suncrest
+        /// Colossus (field boss, BossFor) alone on the star ring of the ruins court.
+        /// </summary>
+        public static readonly FrostHollowMap.Zone[] SunshoreBeach2 =
+        {
+            new FrostHollowMap.Zone("sunTideJelly", 3, 10, 69, 13, 9, 25000f),      // west beach past the entry lane
+            new FrostHollowMap.Zone("sunTideJelly", 3, 4, 49, 12, 9, 25000f),       // west beach below the Mirror Pool
+            new FrostHollowMap.Zone("sunMangoPuffer", 4, 27, 68, 15, 10, 25000f),   // south sand under the rock band
+            new FrostHollowMap.Zone("sunMangoPuffer", 3, 58, 58, 12, 10, 25000f),   // Pearl Beach east (west of the pier)
+            new FrostHollowMap.Zone("sunMangoPuffer", 3, 58, 44, 11, 12, 25000f),   // east sand, west half
+            new FrostHollowMap.Zone("sunReefShaman", 4, 29, 44, 16, 10, 25000f),    // Ancient Courtyard
+            new FrostHollowMap.Zone("sunReefShaman", 3, 24, 28, 14, 10, 25000f),    // east of the Mirror Pool, under the terrace
+            new FrostHollowMap.Zone("sunReefShaman", 3, 69, 44, 11, 12, 25000f),    // east sand, east half
+            new FrostHollowMap.Zone("sunReefShaman", 3, 57, 26, 12, 9, 25000f),     // the sand under the temple stairs
+            new FrostHollowMap.Zone("sunCoconutBruiser", 4, 17, 8, 17, 8, 25000f),  // Sunstone Terrace
+            new FrostHollowMap.Zone("sunCoconutBruiser", 3, 60, 8, 16, 8, 25000f),  // temple plateau, west of the ruins court
+        };
+
+        /// <summary>Suncrest Colossus's post on Beach 2: the star ring in the ruins court on the temple plateau (master 126,12).</summary>
+        static readonly Vector2Int SuncrestColossusTile = new Vector2Int(90, 12);
 
         public const string GildedDunesId = "gildedDunes"; // Leo hunting map (07/12/2026, Lv72-78 + field boss Azrakhan)
 
@@ -482,7 +521,8 @@ namespace ZenoniaProto
                 case RuinsOfTheFirstWorldId: return RuinsOfTheFirstWorld;
                 case NullstarWastesId: return NullstarWastes;
                 case GildedDunesId: return GildedDunes;
-                case SunshoreBeachId: return SunshoreBeach; // empty for now (no beach monster sprites)
+                case SunshoreBeach1Id: return SunshoreBeach1;
+                case SunshoreBeach2Id: return SunshoreBeach2;
                 case EmbermawCalderaId: return EmbermawCaldera;
                 case ClockworkOutskirtsId: return ClockworkOutskirts;
                 case HallOfJudgementId: return HallOfJudgement;
@@ -522,6 +562,7 @@ namespace ZenoniaProto
                 case AetherhavenId: return null; // Aquarius cloud city: a safe town
                 case RuinsOfTheFirstWorldId: return null; // XIII field A: no field boss (the region's field boss is on Nullstar Wastes)
                 case NullstarWastesId: return MonsterDef.OphWorldbreaker; // XIII field boss (30 min respawn: BossRespawnMs default)
+                case SunshoreBeach2Id: return MonsterDef.SunSuncrestColossus; // beach field boss (30 min respawn: BossRespawnMs default)
                 case GildedDunesId: return MonsterDef.LeoAzrakhan; // Leo field boss (30 min respawn: BossRespawnMs default)
                 case EmbermawCalderaId: return MonsterDef.AriMagmahideRavager; // Aries field boss (30 min respawn: BossRespawnMs default)
                 case HallOfJudgementId: return MonsterDef.LibAegisArbiter; // Libra dungeon boss, back after DungeonBossRespawnMs
@@ -556,6 +597,7 @@ namespace ZenoniaProto
                 case CelestialArcheryGroundsId: return AsterionTile;
                 case LunarReefTempleId: return MooncarapaceTile;
                 case NullstarWastesId: return WorldbreakerTile;
+                case SunshoreBeach2Id: return SuncrestColossusTile;
                 case GildedDunesId: return AzrakhanTile;
                 case EmbermawCalderaId: return MagmahideRavagerTile;
                 case TauAncientRootShrineId: return TauElderRootGuardianTile;
@@ -570,7 +612,7 @@ namespace ZenoniaProto
         }
 
         /// <summary>True for a map with a boss of its own, whose kill is saved in SaveData.defeatedBossMaps; the king's kill stays in SaveData.bossDefeated.</summary>
-        public static bool HasOwnBoss(string mapId) { return mapId == FrostfangDenId || mapId == SunkenReliquaryId || mapId == BramblewoodForestId || mapId == ThornheartChamberId || mapId == SunbreakFoothillsId || mapId == ScorpionGorgeId || mapId == TauCloverMeadowsId || mapId == TauAncientRootShrineId || mapId == ClockworkOutskirtsId || mapId == HallOfJudgementId || mapId == GalecrestFrontierId || mapId == CelestialArcheryGroundsId || mapId == LunarReefTempleId || mapId == NullstarWastesId || mapId == GildedDunesId || mapId == EmbermawCalderaId; }
+        public static bool HasOwnBoss(string mapId) { return mapId == FrostfangDenId || mapId == SunkenReliquaryId || mapId == BramblewoodForestId || mapId == ThornheartChamberId || mapId == SunbreakFoothillsId || mapId == ScorpionGorgeId || mapId == TauCloverMeadowsId || mapId == TauAncientRootShrineId || mapId == ClockworkOutskirtsId || mapId == HallOfJudgementId || mapId == GalecrestFrontierId || mapId == CelestialArcheryGroundsId || mapId == LunarReefTempleId || mapId == NullstarWastesId || mapId == GildedDunesId || mapId == EmbermawCalderaId || mapId == SunshoreBeach2Id; }
 
         /// <summary>
         /// True when a spot of a table-driven map is too close to where heroes arrive (its portals, its start tile). Monsters are placed before the

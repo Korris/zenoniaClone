@@ -21,8 +21,13 @@ namespace ZenoniaProto
             { "ssbPalmTallA", PropShapeDef.Ellipse(0f, 0.35f, 0.3f, 0.22f) }, { "ssbPalmTallB", PropShapeDef.Ellipse(0f, 0.35f, 0.3f, 0.22f) },
             { "ssbPalmTallC", PropShapeDef.Ellipse(0f, 0.35f, 0.3f, 0.22f) }, { "ssbPalmLowA", PropShapeDef.Ellipse(0f, 0.35f, 0.26f, 0.2f) },
             { "ssbPalmLowB", PropShapeDef.Ellipse(0f, 0.35f, 0.26f, 0.2f) }, { "ssbPalmLowC", PropShapeDef.Ellipse(0f, 0.35f, 0.26f, 0.2f) },
-            { "ssbPalmRockA", PropShapeDef.Ellipse(0f, 0.45f, 0.48f, 0.4f) }, { "ssbPalmRockB", PropShapeDef.Ellipse(0f, 0.45f, 0.48f, 0.4f) },
-            { "ssbPalmRockC", PropShapeDef.Ellipse(0f, 0.45f, 0.48f, 0.4f) },
+            { "ssbPalmRockA", PropShapeDef.Ellipse(0f, 0.35f, 0.24f, 0.18f) }, { "ssbPalmRockB", PropShapeDef.Ellipse(0f, 0.35f, 0.24f, 0.18f) },
+            { "ssbPalmRockC", PropShapeDef.Ellipse(0f, 0.35f, 0.24f, 0.18f) },
+            // Sunshore v3 beach decor (13/12): deck chairs block a low oval at the seat, umbrellas only their pole (ChatGPT: chair ~0.85 x 0.55 tile, pole ~0.35 tile)
+            { "ssdChairRedA", PropShapeDef.Ellipse(0f, 0.3f, 0.42f, 0.27f) }, { "ssdChairRedB", PropShapeDef.Ellipse(0f, 0.3f, 0.42f, 0.27f) },
+            { "ssdChairBlueA", PropShapeDef.Ellipse(0f, 0.3f, 0.42f, 0.27f) }, { "ssdChairBlueB", PropShapeDef.Ellipse(0f, 0.3f, 0.42f, 0.27f) },
+            { "ssdUmbrellaBlueA", PropShapeDef.Ellipse(0f, 0.2f, 0.17f, 0.17f) }, { "ssdUmbrellaBlueB", PropShapeDef.Ellipse(0f, 0.2f, 0.17f, 0.17f) },
+            { "ssdUmbrellaYellowA", PropShapeDef.Ellipse(0f, 0.2f, 0.17f, 0.17f) }, { "ssdUmbrellaYellowB", PropShapeDef.Ellipse(0f, 0.2f, 0.17f, 0.17f) },
         };
     }
 }

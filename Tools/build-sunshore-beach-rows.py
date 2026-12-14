@@ -20,41 +20,40 @@ from PIL import Image, ImageDraw, ImageFont
 from scipy import ndimage
 
 REPO = os.path.dirname(os.path.dirname(os.path.abspath(__file__)))
-JOINED = os.path.join(REPO, 'Assets/ArtLibrary/maps/sunshore-beach/sunshore-beach-joined-3072.png')
-MAP_CS = os.path.join(REPO, 'Assets/Scripts/Maps/SunshoreBeachMap.cs')
-REVIEW = os.path.join(REPO, 'plans/261212-2120-sunshore-beach-map/review')
-W, H = 72, 48
-PX = 3072 / W
-START = (19, 29)              # SunshoreBeachMap.StartTx / StartTy (the open west beach)
+JOINED = os.path.join(REPO, 'Assets/ArtLibrary/maps/sunshore-beach/sunshore-beach-joined-5760-geometry.png')   # 13/12: the un-thinned picture (the game shows the outline-thinned one, Tools/thin-sunshore-ground-outlines.py); the outline pass needs the thick outlines
+MAP_CS = os.path.join(REPO, 'Tools/data/sunshore-beach-master/rows.txt')   # 13/12 split (Beach 1 / Beach 2): master data, Tools/split-sunshore-beach.py writes the two live maps
+REVIEW = os.path.join(REPO, 'plans/261213-0251-sunshore-v2-scale-repaint/review')
+W, H = 144, 96
+PX = 40.0                     # v2 (13/12): 144 x 96 tiles at 40 px / tile (5760 x 3840)
+START = (32, 50)              # SunshoreBeachMap.StartTx / StartTy (v3 13/12: the west beach by the new big sea)
 GROUND_MIN_AREA = int(os.environ.get('GROUND_MIN_AREA', '60000'))
 DARK_GROW = int(os.environ.get('DARK_GROW', '3'))
 CAP_FRAC = float(os.environ.get('CAP_FRAC', '0.35'))
 
 # (x0, y0, x1, y1) inclusive tile rects, applied in order after the colour pass (read on the zoomed review crops)
-FORCE_OPEN = [
-    (26, 24, 38, 25), (28, 23, 36, 23),   # river bridge deck (planks read as rock); row 22 back rail, row 26 front rail stay solid
-    (8, 17, 10, 21),                      # west mesa stairs (steps x 8-10; stone side walls x 7 / 11 solid)
-    (49, 9, 54, 16),                      # ruins stairs up to the temple plateau
-    (44, 3, 45, 4),                       # behind ruin pillar A (rule 11: top 2 rows open, the occluder piece covers the hero)
-    (49, 3, 50, 5),                       # under the arch, between its legs (the lintel is an occluder piece)
-    (57, 29, 61, 31), (63, 29, 68, 31),   # behind the pier stall roof / crane arm (occluder pieces)
-    (44, 8, 48, 8),                       # plateau top past the fallen column (low, only its row 7 blocks) -> west plateau
+FORCE_OPEN = [   # v2 (13/12/2026) 144 x 96, read on plans/261213-0251-sunshore-v2-scale-repaint/review/zoom-*.jpg
+    (87, 37, 88, 37),                     # 13/12 split: a lone pebble on open sand read as rock; it was the only way into Beach 1's north-east (east bank under the waterfall) without the Beach 2 columns
+    (64, 43, 73, 44),                     # river bridge deck (row 42 back rail / water, row 45 front rail stay solid; front rail = occluder)
+    (63, 65, 73, 65),                     # north ford: the three stepping stones across the river
+    (59, 74, 71, 74),                     # south ford: three stepping stones
+    (106, 18, 110, 23),                   # temple stairs up to the ruins plateau
+    (113, 6, 132, 14),                    # ruins court: every low stone / the star ring is walk-through, only the pillar feet below block (rule 11)
+    (111, 76, 128, 77), (114, 75, 116, 75), (115, 78, 127, 78), (118, 79, 127, 79), (121, 80, 126, 80),   # pier deck
+    (122, 71, 122, 73), (124, 71, 127, 73),   # sand under the crane arm / behind the hanging crate (occluder piece pierCrane)
+    (105, 74, 108, 75), (130, 74, 132, 75),   # behind the two big pearl shells (occluder pieces; only their bottom row blocks)
 ]
 FORCE_SOLID = [
-    (2, 15, 6, 15), (2, 17, 7, 19), (12, 17, 16, 19),   # west mesa cliff faces (pale faces leaked into the mesa top)
-    (7, 17, 7, 21), (11, 17, 11, 21),     # west mesa stair side walls
-    (12, 5, 16, 6),                       # behind the whale ribs (low object: nobody stands behind it)
-    (36, 9, 46, 10), (36, 7, 38, 8),      # temple plateau rim west of the stairs
-    (56, 10, 69, 13), (70, 3, 71, 13),    # temple plateau rim east of the stairs; east cliff over the sea
-    (46, 9, 48, 13), (55, 9, 57, 13), (46, 14, 47, 16), (56, 14, 57, 16),   # ruins stairs side walls
-    (44, 5, 45, 7),                       # pillar A foot (rows 5-7)
-    (47, 3, 48, 6), (51, 3, 52, 6),       # arch legs
-    (64, 4, 66, 9), (67, 6, 68, 9),       # the two plateau pillars east of the ring: whole body (the grass nook behind them and the ring has no way in,
-                                          # 25 px gap only: the flood fill closes it, so nobody stands behind them and no occluder is needed)
-    (57, 32, 61, 34),                     # pier stall counter / legs
-    (63, 32, 65, 36), (66, 32, 69, 34),   # crane post + base, hanging crate
+    (105, 18, 105, 23), (111, 18, 111, 23),   # temple stair side walls
+    (115, 11, 116, 11),                   # ruin pillar 1 foot (body rows 8-10 open: occluder)
+    (117, 10, 118, 10), (121, 9, 122, 9), # arch legs (feet); under / behind the arch open, lintel = occluder
+    (123, 9, 124, 9), (129, 9, 129, 9),   # pillars 3 and 4 feet
+    (131, 13, 132, 13),                   # pillar 5 foot
+    (113, 75, 113, 75), (116, 74, 116, 74),   # pier back posts (pier group repainted smaller 13/12: Tools/patch-sunshore-v2-joined.py)
+    (117, 72, 121, 75),                   # pier stall (legs, counter, canopy)
+    (121, 76, 122, 76), (123, 75, 124, 76), (124, 76, 125, 77),   # barrel, crane base, crate on the deck
+    (123, 71, 123, 74), (125, 74, 126, 74),   # crane post, floor under the hanging crate
+    (106, 76, 107, 76), (131, 76, 132, 76), (103, 80, 104, 80),   # pearl shells (x0.6 since 13/12): bottom row
 ]
-
 def classify():
     """Vivid Chibi repaint (12/12 night): every solid thing (rock, cliff face, ruin, wreck, bridge / pier timber, stairs) is drawn as
     small cel-shaded faces closed by a thick dark outline, while sand, grass and plateau tops are big open areas. So: water by colour,
@@ -74,7 +73,34 @@ def classify():
     ground = big[lab]
     ground = ndimage.binary_dilation(ground, iterations=DARK_GROW + 1) & ~water   # outlines of pebbles / grass edges inside the ground
     rock = ~ground & ~water & ~foam
+    if os.environ.get('TEXTURE_PASS', '1') == '1':
+        rock |= textured(a, water)
     return water, foam, rock
+
+
+TEX_STD = float(os.environ.get('TEX_STD', '0.075'))
+TEX_MIN_AREA = int(os.environ.get('TEX_MIN_AREA', '2400'))
+
+
+def textured(a, water):
+    """v2 (13/12): the pale, sunlit cliff faces of the temple plateau / west mesa are as light as the sand and their outline is broken
+    along the top edge, so the outline pass reads them as ground (the hero walked up the face in the first rows). Sand and grass are
+    flat (tile colour std 0.01-0.06), every painted face / timber / stone is busy (0.15-0.32). So: grass recoloured to sand (the grass
+    edge dither is not structure), local colour std over 13 px, closed (no hole fill: it filled whole beaches ringed by rocks), blobs < TEX_MIN_AREA px (pebbles, shells) dropped."""
+    r, g, b = a[..., 0], a[..., 1], a[..., 2]
+    grass = (g > r + 0.02) & (g > b + 0.15)
+    flat = a.copy()
+    flat[grass] = np.median(a[~grass & ~water].reshape(-1, 3), axis=0)
+    flat[water] = (0.1, 0.5, 0.8)
+    mean = ndimage.uniform_filter(flat, size=(13, 13, 1))
+    sq = ndimage.uniform_filter(flat * flat, size=(13, 13, 1))
+    std = np.sqrt(np.maximum(sq - mean * mean, 0)).mean(axis=2)
+    m = (std > TEX_STD) & ~ndimage.binary_dilation(water, iterations=4)
+    m = ndimage.binary_closing(m, iterations=4)
+    lab, n = ndimage.label(m)
+    sizes = ndimage.sum(m, lab, index=np.arange(1, n + 1))
+    keep = np.zeros(n + 1, bool); keep[1:] = sizes >= TEX_MIN_AREA
+    return keep[lab]
 
 def tile_frac(mask):
     h, w = mask.shape
@@ -157,9 +183,9 @@ def review(grid):
     for tx in range(W + 1): d.line([tx * PX, 0, tx * PX, img.height], fill=(0, 0, 0, 40))
     for ty in range(H + 1): d.line([0, ty * PX, img.width, ty * PX], fill=(0, 0, 0, 40))
     full = Image.alpha_composite(img.convert('RGBA'), ov).convert('RGB')
-    full.resize((1536, 1024), Image.LANCZOS).save(os.path.join(REVIEW, 'sunshore-solids-full.jpg'), quality=88)
-    for qy in range(2):
-        for qx in range(2):
+    full.resize((2304, 1536), Image.LANCZOS).save(os.path.join(REVIEW, 'sunshore-solids-full.jpg'), quality=88)
+    for qy in range(4):
+        for qx in range(4):
             zoom(full, qx * 36, qy * 24, qx * 36 + 36, qy * 24 + 24, 'sunshore-solids-q%d%d.jpg' % (qy, qx))
     if '--zoom' in sys.argv:
         x0, y0, x1, y1 = map(int, sys.argv[sys.argv.index('--zoom') + 1].split(','))

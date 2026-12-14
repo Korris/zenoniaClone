@@ -13,6 +13,8 @@ namespace ZenoniaProto.EditorTools
     public class ResourceTextureImportSettings : AssetPostprocessor
     {
         const string Root = "Assets/Resources/Sprites/";
+        /// <summary>`--soft-cel` demo twins (SoftCelDemo, 14/12/2026): same rules as the live sprite they replace.</summary>
+        internal const string SoftCelRoot = "Assets/Resources/SoftCel/Sprites/";
         /// <summary>3D map material swatches (terrain layers, leaf / bark / rock / wood atlases): Sharpness V1.0 preset B (ChatGPT 24/11/2026,
         /// docs/reference/ro3-compare/ro3-sharpness-analysis-chatgpt.txt): mipmaps + trilinear (seen at a slant), full size, high-quality compression
         /// (BC7 on PC instead of the default DXT that smeared the grass / paving detail), ASTC 6x6 on Android. Anisotropy is set at load (Map3DAssets.Tex).</summary>
@@ -23,7 +25,7 @@ namespace ZenoniaProto.EditorTools
             var importer = assetImporter as TextureImporter;
             if (importer == null) return;
             if (assetPath.StartsWith(Map3DRoot)) { ApplyMap3D(importer); return; }
-            if (!assetPath.StartsWith(Root)) return;
+            if (!assetPath.StartsWith(Root) && !assetPath.StartsWith(SoftCelRoot)) return;
             Apply(importer, assetPath);
             DropMipsForAndroidNpot(importer);
         }
@@ -44,7 +46,7 @@ namespace ZenoniaProto.EditorTools
             i.textureCompression = TextureImporterCompression.CompressedHQ;
             TextureImporterPlatformSettings a = i.GetPlatformTextureSettings(Android);
             a.overridden = true;
-            a.maxTextureSize = AndroidMaxSize;
+            a.maxTextureSize = AndroidMaxFor(i);
             a.format = AndroidFormat;
             a.textureCompression = TextureImporterCompression.Compressed;
             a.compressionQuality = 50;
@@ -104,7 +106,7 @@ namespace ZenoniaProto.EditorTools
             i.isReadable = false;
             TextureImporterPlatformSettings a = i.GetPlatformTextureSettings(Android);
             a.overridden = true;
-            a.maxTextureSize = AndroidMaxSize;
+            a.maxTextureSize = AndroidMaxFor(i);
             a.format = IsPixelArt(path) ? TextureImporterFormat.RGBA32 : AndroidFormat;
             a.textureCompression = TextureImporterCompression.Compressed; // with Uncompressed here Unity 6 ignores the ASTC format
             a.compressionQuality = 50;
@@ -122,7 +124,21 @@ namespace ZenoniaProto.EditorTools
         {
             TextureImporterPlatformSettings a = i.GetPlatformTextureSettings(Android);
             TextureImporterFormat want = path != null && IsPixelArt(path) ? TextureImporterFormat.RGBA32 : AndroidFormat;
-            return a.overridden && a.maxTextureSize == AndroidMaxSize && a.format == want && a.textureCompression == TextureImporterCompression.Compressed;
+            return a.overridden && a.maxTextureSize == AndroidMaxFor(i) && a.format == want && a.textureCompression == TextureImporterCompression.Compressed;
+        }
+
+        /// <summary>
+        /// 13/12/2026 (APK: hero invisible, Sunshore occluders threw): the code slices sheets by fixed pixel cells (SpriteSheet.Grid: 406 / 510 px hero cells,
+        /// 3990 px wing strips, occluder atlases), so a sheet over 2048 px that Android halved came out with the wrong grid and nothing drew.
+        /// Sources over 2048 px keep 4096 on Android (every ARM64 GPU supports 4096); everything else stays at 2048 for APK size.
+        /// </summary>
+        static int AndroidMaxFor(TextureImporter i)
+        {
+            int w = 0, h = 0;
+            var args = new object[] { w, h };
+            MethodInfo size = typeof(TextureImporter).GetMethod("GetWidthAndHeight", BindingFlags.Instance | BindingFlags.NonPublic);
+            if (size != null) { size.Invoke(i, args); w = (int)args[0]; h = (int)args[1]; }
+            return w > AndroidMaxSize || h > AndroidMaxSize ? 4096 : AndroidMaxSize;
         }
     }
 
@@ -138,7 +154,7 @@ namespace ZenoniaProto.EditorTools
         [MenuItem("Zenonia/Fix Texture Import Settings")]
         internal static void Run()
         {
-            string[] guids = AssetDatabase.FindAssets("t:Texture2D", new[] { "Assets/Resources/Sprites" });
+            string[] guids = AssetDatabase.FindAssets("t:Texture2D", System.IO.Directory.Exists("Assets/Resources/SoftCel/Sprites") ? new[] { "Assets/Resources/Sprites", "Assets/Resources/SoftCel/Sprites" } : new[] { "Assets/Resources/Sprites" });
             int fixedCount = 0;
             foreach (string guid in guids)
             {

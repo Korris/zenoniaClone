@@ -1,0 +1,30 @@
+using UnityEngine;
+
+namespace ZenoniaProto
+{
+    /// <summary>
+    /// Per-map drawing scale of the units (heroes, monsters) and default camera view height, for maps painted in the "Vivid Chibi Fantasy" style that must
+    /// look like D:\tong-mau.png on screen (13/12/2026). The Sunshore Beach v2 painting (144x96) has its props at the old hero scale (palm 2x hero, rocks
+    /// 1.2-1.5x hero), while tong-mau has palm 1.3x hero, rocks ~0.6x hero, monsters ~0.8x hero and the hero ~18 % of the screen height (12 % in game).
+    /// So on that map heroes and monsters are DRAWN 1.5x larger (hit boxes, reach, foot collision and every server number unchanged, like the
+    /// dev-start.json heroScale test switch) and the camera shows a little less (view height 216 -> 200 units, hero ~18 % of the screen).
+    /// Every other map is 1 / the shared ViewHeightUnits; a dev-start.json heroScale / cameraViewHeight still wins (it multiplies / replaces).
+    /// </summary>
+    public static class MapUnitScale
+    {
+        public const float SunshoreUnits = 1.5f;
+        public const float SunshoreViewHeight = 200f; // x1.08 closer (ChatGPT 13/12 08:00: x1.2 made the hero ~20 % of the screen, tong-mau 18 %)
+
+        /// <summary>Drawing scale of units on this map (1 = normal).</summary>
+        public static float For(string mapId) { return SunshoreBeachMap.Is(mapId) ? SunshoreUnits : 1f; }   // both Sunshore halves (13/12 split)
+
+        /// <summary>Drawing scale of units on the current map.</summary>
+        public static float Current { get { return MapRegistry.Current != null ? For(MapRegistry.Current.Id) : 1f; } }
+
+        /// <summary>Default camera view height (world units, top to bottom) on the current map.</summary>
+        public static float ViewHeight
+        {
+            get { return SunshoreBeachMap.Is(MapRegistry.Current) ? SunshoreViewHeight : GameConfig.ViewHeightUnits; }
+        }
+    }
+}

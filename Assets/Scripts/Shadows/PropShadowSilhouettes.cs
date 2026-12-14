@@ -15,7 +15,7 @@ namespace ZenoniaProto
     public static class PropShadowSilhouettes
     {
         const int PassSilhouette = 0, PassBlur = 1, PassMax = 2;
-        static readonly int SrcId = Shader.PropertyToID("_ShadowSrc"), AlphaId = Shader.PropertyToID("_ShadowAlpha"), BlurId = Shader.PropertyToID("_BlurDir");
+        static readonly int SrcId = Shader.PropertyToID("_ShadowSrc"), AlphaId = Shader.PropertyToID("_ShadowAlpha"), BlurId = Shader.PropertyToID("_BlurDir"), UvId = Shader.PropertyToID("_ShadowUV");
         static Material mat;
         static bool tried;
         static Mesh quad;
@@ -39,29 +39,43 @@ namespace ZenoniaProto
             float len = FakeSun.LengthFactor;
             Vector2 sun = FakeSun.Direction;
             int drawn = 0;
-            foreach (MapProp p in map.Props)
+            foreach (StaticPropShadows.Caster c in StaticPropShadows.Casters(map))
             {
-                PropDef d;
-                if (!VillagePropDefs.TryGet(p.Type, out d)) continue;
-                float alpha = CastAlpha(StaticPropShadows.Classify(p.Type, d));
+                float alpha = c.HasSun ? c.Sun.Cast : CastAlpha(c.Shape); // Sunshore V2.0 table (SunshoreShadowProfile)
                 if (alpha <= 0f) continue;
-                Texture2D tex = SpriteSheet.TryLoad("Sprites/village/props/" + p.Type);
+                Texture2D tex = SpriteSheet.TryLoad(c.Sprite);
                 if (tex == null) continue;
-                float sw = tex.width / 4f, sh = tex.height / 4f; // MapScenery: 4 px per world unit, pivot at the bottom centre
-                float bx = (p.Tx + d.FootW * 0.5f) * GameConfig.TileUnits, by = GameConfig.MapH - (p.Ty + 1) * GameConfig.TileUnits;
-                // quad (u, v) in 0..1 -> ground: x = bx + (u - 0.5) sw + sun.x len v sh, y = by + sun.y len v sh
+                bool sub = c.Uv.z > 0f;   // atlas sprite (Sunshore ground cover): drawn size given by the caster
+                float sw = sub ? c.W : tex.width / 4f * c.Scale, sh = sub ? c.H : tex.height / 4f * c.Scale; // MapScenery: 4 px per world unit, pivot at the bottom centre
+                float bx = c.Base.x, by = c.Base.y;
+                // quad (u, v) in 0..1 -> ground: x = bx + (u - 0.5) sw + sun.x len v sh, y = by + sun.y len v sh (a mirrored sprite: u runs right to left)
+                float fx = c.Flip ? -sw : sw;
                 var m = Matrix4x4.identity;
-                m.m00 = sw; m.m01 = sun.x * len * sh; m.m03 = bx - 0.5f * sw;
-                m.m10 = 0f; m.m11 = sun.y * len * sh; m.m13 = by;
+                if (c.HasSun && c.Sun.Flat)
+                {
+                    // a decal lying on the sand: its own footprint (rotated like the sprite about its centre), slid c.Sun.Length units down-sun
+                    Vector2 o = new Vector2(bx, by + sh * 0.5f) + sun * c.Sun.Length;
+                    float cs = Mathf.Cos(c.Rot * Mathf.Deg2Rad), sn = Mathf.Sin(c.Rot * Mathf.Deg2Rad);
+                    m.m00 = cs * fx; m.m01 = -sn * sh; m.m03 = o.x - 0.5f * (cs * fx) + 0.5f * sn * sh;
+                    m.m10 = sn * fx; m.m11 = cs * sh; m.m13 = o.y - 0.5f * (sn * fx) - 0.5f * cs * sh;
+                }
+                else
+                {
+                    float l = c.HasSun ? c.Sun.Length : len;
+                    m.m00 = fx; m.m01 = sun.x * l * sh; m.m03 = bx - 0.5f * fx;
+                    m.m10 = 0f; m.m11 = sun.y * l * sh; m.m13 = by;
+                }
                 cb.SetGlobalTexture(SrcId, tex);
                 cb.SetGlobalFloat(AlphaId, alpha);
+                cb.SetGlobalVector(UvId, sub ? c.Uv : new Vector4(0f, 0f, 1f, 1f));
                 cb.DrawMesh(Quad(), m, mat, 0, PassSilhouette);
                 drawn++;
             }
             // soft penumbra: blur tmp -> rt -> tmp, then the cast result into rt and the contact ellipses over it (max)
-            cb.SetGlobalVector(BlurId, new Vector4(1.5f, 0f, 0f, 0f));
+            float blur = FakeSun.Sunshore ? FakeSun.SunshoreBlur : 1.5f; // Sunshore: crisp leafy edge (1-2 px at 720p), RO3: soft penumbra
+            cb.SetGlobalVector(BlurId, new Vector4(blur, 0f, 0f, 0f));
             cb.Blit(tmp, rt, mat, PassBlur);
-            cb.SetGlobalVector(BlurId, new Vector4(0f, 1.5f, 0f, 0f));
+            cb.SetGlobalVector(BlurId, new Vector4(0f, blur, 0f, 0f));
             cb.Blit(rt, tmp, mat, PassBlur);
             cb.SetRenderTarget(rt);
             cb.ClearRenderTarget(false, true, Color.clear);
@@ -83,6 +97,7 @@ namespace ZenoniaProto
                 case StaticPropShadows.Shape.Tree: return FakeSun.TreeCrownAlpha;
                 case StaticPropShadows.Shape.House: return FakeSun.HouseCastAlpha;
                 case StaticPropShadows.Shape.Rock: return FakeSun.RockCastAlpha;
+                case StaticPropShadows.Shape.Decor: return FakeSun.Sunshore ? FakeSun.SunshoreDecorCastAlpha : 0f; // Sunshore ground plants: a short leafy cast (13/12)
                 default: return 0f;
             }
         }
@@ -91,7 +106,7 @@ namespace ZenoniaProto
         public static float Field(Vector2 world)
         {
             if (field == null) return 0f;
-            int x = Mathf.FloorToInt(world.x), y = Mathf.FloorToInt(world.y);
+            int x = Mathf.FloorToInt(world.x * fieldW / Mathf.Max(1f, GameConfig.MapW)), y = Mathf.FloorToInt(world.y * fieldH / Mathf.Max(1f, GameConfig.MapH)); // the bake covers the whole map (< 1 texel / unit past 2048 units)
             if (x < 0 || y < 0 || x >= fieldW || y >= fieldH) return 0f;
             return field[y * fieldW + x] / 255f;
         }

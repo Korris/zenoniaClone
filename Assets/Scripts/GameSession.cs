@@ -149,10 +149,19 @@ namespace ZenoniaProto
         static readonly GameKey[] ClassKeys = { GameKey.Class1, GameKey.Class2, GameKey.Class3, GameKey.Class4, GameKey.Class5, GameKey.Class6, GameKey.Class7 };
         static readonly GameKey[] SwitchKeys = { GameKey.Switch1, GameKey.Switch2, GameKey.Switch3, GameKey.Switch4, GameKey.Switch5, GameKey.Switch6, GameKey.Switch7 };
 
+        bool devStartClassDone;
+
         void Update()
         {
             if (hero == null)
             {
+                // TEST (13/12/2026, APK "vừa vô là thấy map này chơi warrior"): dev-start.json startClass spawns that class's save (or a new one) once
+                if (!devStartClassDone && NetMode.IsOffline && !ConnectScreenGui.Visible)
+                {
+                    devStartClassDone = true;
+                    HeroClass dc;
+                    if (DevStartConfig.StartClass(out dc)) { Spawn(dc); return; } // the character list hides itself once a hero exists (CharacterListScreen.Wanted)
+                }
                 if (ConnectScreenGui.Visible || HeroSelectScreen.Creating || CharacterListScreen.IsShown || CharacterCustomizeScreen.OfflineOpen || NetMode.IsClient) return; // typing a name / waiting for the server: the digit keys must not pick a class
                 for (int i = 0; i < HeroClassDef.All.Length && i < ClassKeys.Length; i++) if (InputAdapter.Pressed(ClassKeys[i])) { Spawn((HeroClass)i); return; }
                 return;

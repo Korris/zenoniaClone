@@ -26,7 +26,7 @@ namespace ZenoniaProto
         /// <summary>The grade runs on this map (Sunshore, flat 2D, drawing window, not switched off).</summary>
         public static bool ActiveFor(IGameMap map)
         {
-            return map != null && map.Id == SunshoreBeachMap.MapId && FakeSun.BeachHarmonyAllowed && !View25D.Active && !Map3D.Active && NetMode.RendersFx;
+            return SunshoreBeachMap.Is(map) && FakeSun.BeachHarmonyAllowed && !View25D.Active && !Map3D.Active && NetMode.RendersFx;
         }
 
         /// <summary>Sets or clears the globals for the map just built (WorldBuilder.Rebuild, every map).</summary>

@@ -104,7 +104,7 @@ namespace ZenoniaProto
             if (InputAdapter.Pressed(GameKey.SkillTree))
             {
                 if (HeroChangeScreen.IsOpen || TradeWindow.IsOpen) return;
-                if (!UiScreens.IsOpen(UiScreen.Skill)) UiScreens.Close(UiScreen.Bag);
+                if (!UiScreens.IsOpen(UiScreen.Skill) && !StarJournal.IsOpen) UiScreens.Close(UiScreen.Bag); // the open journal turns to Skills instead
                 UiScreens.Toggle(UiScreen.Skill);
                 return;
             }

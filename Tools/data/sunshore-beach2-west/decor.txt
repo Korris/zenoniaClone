@@ -1,0 +1,6 @@
+new MapProp("ssdChairBlueA", 45, 78),
+new MapProp("ssdChairBlueB", 46, 79),
+new MapProp("ssdUmbrellaBlueB", 45, 77),
+new MapProp("ssdChairRedA", 14, 64),
+new MapProp("ssdChairRedB", 16, 65),
+new MapProp("ssdUmbrellaYellowA", 15, 63),

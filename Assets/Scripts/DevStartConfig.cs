@@ -30,6 +30,7 @@ namespace ZenoniaProto
         public int gearPlus = -1; // -1 = keep; otherwise every worn piece is set to this enhance level
         public float cameraViewHeight; // TEST: world units the camera shows top to bottom (0 = GameConfig.ViewHeightUnits, 216); smaller = closer, bigger hero
         public float heroScale;        // TEST: heroes in the world drawn this much larger, body + gear + enhance effect (0 or 1 = normal); hitboxes unchanged
+        public string startClass;      // TEST (13/12): offline start straight into this class's save / a new hero ("warrior"), skipping the character list; "" = normal
         public string startMap;        // TEST (28/11): offline start map like `--map` (e.g. "frost-hollow"; pre-Taurus maps also turn on --legacy-maps); "" = normal start
         public string warriorTestSkin; // TEST (28/11): "" = Warrior V3; "trickster" / "pixel" = Trickster-style idle skins; "trickster-modular" = bald body + hair / sword / shield layers (Data/classes/warrior/test-skins/, Tools/build-warrior-trickster-test-skins.py, Tools/build-warrior-trickster-modular-skin.py)
         public int warriorTestHairStyle;     // TEST (28/11) "trickster-modular": hairstyle 0 = default blond, 1 = second style (H / Shift+H in game cycle style / colour)
@@ -65,7 +66,7 @@ namespace ZenoniaProto
         public static float CameraViewHeight()
         {
             DevStartConfig c = Visual();
-            return c != null && c.cameraViewHeight > 0f ? Mathf.Clamp(c.cameraViewHeight, 60f, 320f) : GameConfig.ViewHeightUnits;
+            return c != null && c.cameraViewHeight > 0f ? Mathf.Clamp(c.cameraViewHeight, 60f, 320f) : MapUnitScale.ViewHeight; // per-map default (Sunshore v2 closer: MapUnitScale)
         }
 
         /// <summary>True when dev-start.json sets cameraViewHeight: that test zoom owns the camera size (no mouse-wheel zoom).</summary>
@@ -91,6 +92,23 @@ namespace ZenoniaProto
         {
             DevStartConfig c = Visual();
             return c != null && !string.IsNullOrEmpty(c.startMap) && c.startMap.Trim().Length > 0 ? c.startMap.Trim() : null;
+        }
+
+        /// <summary>dev-start.json startClass ("warrior", "wizard", ... or the class name): offline start goes straight into that class (GameSession), no character list.</summary>
+        public static bool StartClass(out HeroClass id)
+        {
+            id = HeroClass.Warrior;
+            DevStartConfig c = Visual();
+            string s = c != null && c.startClass != null ? c.startClass.Trim() : "";
+            if (s.Length == 0) return false;
+            for (int i = 0; i < HeroClassDef.All.Length; i++)
+            {
+                HeroClassDef d = HeroClassDef.All[i];
+                if (string.Equals(d.Name, s, System.StringComparison.OrdinalIgnoreCase) || string.Equals(((HeroClass)i).ToString(), s, System.StringComparison.OrdinalIgnoreCase))
+                { id = (HeroClass)i; return true; }
+            }
+            Debug.LogWarning("[ZenoniaProto] dev-start startClass '" + s + "' is not a class");
+            return false;
         }
 
         static int idleDownOnlyCached = -1;
