@@ -70,7 +70,7 @@ def compose(res, skin, anim, d, f, style=0, weapon=True, offhand=True, pad=0):
         canvas.alpha_composite(Image.fromarray(hand), (pad, pad))
     hd = next(h for h in c["hair"] if h["style"] == style)
     he = next((h for h in b["head"] if h["anim"] == anim and h["dir"] == d and h["f"] == f), None)
-    if he is not None:
+    if he is not None and he.get("w", 1) != 0:  # w 0 = head painted into the body (HeroLayeredView scales the head to 0)
         ox, oy = int(round(he["x"] - hd["ax"])), int(round(he["y"] - hd["ay"]))
         row = [0, 1, 2, 3, 4, 3, 2, 1][d]
         strip = lambda rel: _png(res, rel)

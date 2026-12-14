@@ -35,7 +35,12 @@ SWORD_SHEET = "Sprites/classes/warrior/weapons/greatsword-palette-test/sword-idl
 # (A with sword, B without) per art set; fitted files are palette-test/fitted/{body-cell,sword,fit}-<set>.*
 SETS = {"sharp": ("warrior-palette-A-chatgpt.png", "warrior-palette-B-chatgpt.png"),
         "soft": ("warrior-palette-soft-A-chatgpt.png", "warrior-palette-soft-B-chatgpt.png"),
-        "softfinal": ("warrior-softfinal-A-chatgpt.png", "warrior-softfinal-B-chatgpt.png")}
+        "softfinal": ("warrior-softfinal-A-chatgpt.png", "warrior-softfinal-B-chatgpt.png"),
+        # 14/12 `--soft-cel` DEMO (Tools/build-soft-cel-demo.py, ChatGPT "Soft Cel V2.0" 40 %): edit of the in-game idle-down (silver hair), own skin
+        "softcel": ("warrior-softcel-A-chatgpt.png", "warrior-softcel-B-chatgpt.png")}
+# set -> (skin name, sword sheet) when it is not the palette test skin; the soft-cel skin keeps the idle/0/0 head anchor with w 0 (head
+# invisible, the wings still ride the neck anchor like every other frame)
+OWN_SKIN = {"softcel": ("greatsword-soft-cel", "Sprites/classes/warrior/weapons/greatsword-soft-cel/sword-idle-down")}
 V62 = [("hair top", 113), ("eye", 228), ("chin", 257), ("shoulder", 279), ("waist", 329), ("crotch", 382), ("knee", 430), ("shoe top", 437), ("sole", 497)]
 
 
@@ -96,7 +101,7 @@ def fit(res, kind):
     nameA, nameB = SETS[kind]
     B, rgbB = keyed(nameB)
     A, rgbA = keyed(nameA)
-    if B.shape != A.shape or kind == "soft":  # softfinal B measured aligned to A (phase corr. -0.26, +0.37 px): no warp
+    if B.shape != A.shape or kind in ("soft", "softcel"):  # softfinal B measured aligned to A (phase corr. -0.26, +0.37 px): no warp
         B = register(A, B)  # soft B: other canvas / framing / scale (Sổ lỗi 12/12)
         rgbB = B[..., :3].astype(int)
     t0, s0, c0, f0, _ = landmarks(old_cell(res), 300)
@@ -206,6 +211,9 @@ def _row0(path, cell=None):
 
 
 def write(res, kind):
+    global NEW, SWORD_SHEET
+    if kind in OWN_SKIN:
+        NEW, SWORD_SHEET = OWN_SKIN[kind]
     fdir = os.path.join(SRC, "fitted")
     fj = json.load(open(os.path.join(fdir, "fit-%s.json" % kind)))
     d_old, d_new = [os.path.join(res, "Data/classes/warrior/test-skins", s) for s in (OLD, NEW)]
@@ -222,7 +230,12 @@ def write(res, kind):
     b["note"] = ("PALETTE TEST (12/12/2026, Tools/build-warrior-palette-test-skin.py, set '%s'): idle dir 0 = ChatGPT master-palette redraw, "
                  "head painted in (no head anchor); everything else = greatsword." % kind)
     b["sheets"] = "Sprites/classes/warrior/body/%s/" % NEW
-    b["head"] = [h for h in b["head"] if not (h["anim"] == "idle" and h["dir"] == 0)]
+    if kind in OWN_SKIN:
+        for h in b["head"]:
+            if h["anim"] == "idle" and h["dir"] == 0:
+                h["w"] = 0  # head painted in: scale 0, anchor kept for the wings
+    else:
+        b["head"] = [h for h in b["head"] if not (h["anim"] == "idle" and h["dir"] == 0)]
     c = json.load(open(os.path.join(d_new, "class.json"), encoding="utf-8"))
     c["note"] = "Warrior palette test skin (dev-start warriorTestSkin \"%s\"): greatsword + idle-down redraw with its own sword (view %d)." % (NEW, SWORD_VIEW)
     c["body"] = "Data/classes/warrior/test-skins/%s/body" % NEW
@@ -232,6 +245,18 @@ def write(res, kind):
     for g in c["grips"]:
         if g["part"] == "weapon" and g["anim"] == "idle" and g["dir"] == 0:
             g.update(x=fj["grip"][0], y=fj["grip"][1], angle=0.0, behind=False, flip=False, view=SWORD_VIEW)
+    if kind in OWN_SKIN:
+        # wings worn (the demo build wears wings 3): standing still draws "hover", not "idle" (HeroRenderer.HoverAnim) => hover dir 0
+        # = the same redrawn idle-down cell, head anchor w 0 and the redraw's sword grip, so the redraw shows with or without wings
+        _row0(os.path.join(s_new, "hover.png"), Image.open(os.path.join(fdir, "body-cell-%s.png" % kind)))
+        _row0(os.path.join(s_new, "collar/hover.png")); _row0(os.path.join(s_new, "hand/hover.png"))
+        idle_h = next(h for h in b["head"] if h["anim"] == "idle" and h["dir"] == 0)
+        for h in b["head"]:
+            if h["anim"] == "hover" and h["dir"] == 0:
+                h.update(x=idle_h["x"], y=idle_h["y"], w=0, angle=0)
+        for g in c["grips"]:
+            if g["part"] == "weapon" and g["anim"] == "hover" and g["dir"] == 0:
+                g.update(x=fj["grip"][0], y=fj["grip"][1], angle=0.0, behind=False, flip=False, view=SWORD_VIEW)
     for p, o in ((os.path.join(d_new, "body.json"), b), (os.path.join(d_new, "class.json"), c)):
         with open(p, "w", encoding="utf-8") as fh:
             json.dump(o, fh, indent=1, ensure_ascii=False)
