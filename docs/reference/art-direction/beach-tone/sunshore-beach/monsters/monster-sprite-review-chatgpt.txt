@@ -1,0 +1,62 @@
+﻿ChatGPT (pham tan) chat https://chatgpt.com/c/6b1da708-5124-83ec-be98-12a7e178d49a (Agent B, 13/12/2026). Sprite idle + walk 8 quai Sunshore, nguon Assets/ArtLibrary/monsters/sunshore/<id>/.
+
+Sandy Puffle: IDLE V2 (idle-chatgpt-2) giong thiet ke 9,3, style 9,0; WALK V2 (walk-chatgpt-2) giong thiet ke 9,1, style 9,0, luan phien chan 9,1 -> DUYET. Loi nho ChatGPT neu: than hoi cao/tron hon mau, tinh the hoi bong, chan buoc F1/F3 hoi to.
+
+Hermit Bouncer: idle-chatgpt-1 + walk-chatgpt-1. ChatGPT cham anh WALK (no goi la 'IDLE V2'): giong thiet ke 9,2 (silhouette 9,1, vo 9,3, kinh 9,4, mat 9,3, cang 9,1, chan 8,9), style 9,0 -> DUYET. Loi P2: vo con chuyen sac nhe, cang / kinh hoi bong, chan hoi ngan. IDLE: than cua nho hon thiet ke chut (tool khop cung chieu cao voi walk).
+
+Coral Hopper: idle-chatgpt-1 giong thiet ke 9,2, style 9,0. walk-chatgpt-1 KHONG DAT (chuyen dong 3,0: F1 = F3, chi tho). walk-chatgpt-2 (bo 4 chan, chan luan phien): giong thiet ke 9,1, style 9,0, chuyen dong 9,3 -> DUYET. Loi P2: chan duoi F1/F3 hoi dai, duoi lung hoi to, san ho hoi bong.
+
+Tide Jelly (nen #FF00FF): idle-chatgpt-1 giong thiet ke 9,4; walk-chatgpt-1 giong thiet ke 9,1, chuyen dong boi 9,4; style 9,0 -> DUYET. Loi: F2 co chuong qua manh, chuong con gradient min.
+
+Azure Bladefin (nen #FF00FF): idle-chatgpt-1 giong thiet ke 9,3, style 9,1. walk-chatgpt-1 KHONG DAT (thiet ke 8,7: duoi 2 thuy kem doi xung, cong 90 do kieu ca heo). walk-chatgpt-2: thiet ke 9,2, style 9,2, chuyen dong 9,3 -> DUYET.
+
+Reef Shaman: idle-chatgpt-1 giong thiet ke 9,5; walk-chatgpt-1 giong thiet ke 9,1, luan phien chan 9,3; style 9,3 -> DUYET. Loi: giay hong F1/F3 hoi to, chan lo bang quan, vanh mu hoi deu. Hang trai = lat hang phai nen truong doi tay (giong cac quai khac cua pipeline).
+
+Coconut Bruiser (nen #FF00FF): idle-chatgpt-1 giong thiet ke 9,4; walk-chatgpt-1 giong thiet ke 9,1, style 9,3, bo luan phien 8,6 (xuong 9,6 / len 9,5 / PHAI 6,8: F1 = F3) -> ve lai hang phai.
+Coconut Bruiser walk-chatgpt-2 (hang phai ve lai): thiet ke 9,1, style 9,3, bo luan phien 9,2 (phai 6,8 -> 9,0), cang trong o 9,0 -> DUYET (cang F1 hang phai sat mep 8-10 px; tool can lai trong o 384).
+
+Suncrest Colossus (BOSS, nen #FF00FF, gui kem tong-mau): idle-chatgpt-1 giong thiet ke 9,4; walk-chatgpt-1 giong thiet ke 9,0, style 9,3, buoc luan phien 8,7 KHONG DAT (F2 = F4 cung chan truoc, chan nhac lo de nau kieu ung) -> ve lai walk.
+Suncrest Colossus walk-chatgpt-2: thiet ke 9,3, style 9,3, buoc luan phien 9,0 (xuong 9,6 / len 9,4 / phai 8,1: F2/F4 hang phai gan giong) -> DUYET sat nguong. RenderScale 2.49 (o 384, cao 2,4H).
+
+Co quai (13/12 sang, sau khi xem trong game map 144x96): Puffle 0,79H, Hermit 0,91H, Hopper 0,84H (RenderScale 1.07), Jelly 0,91H (+27 %, ChatGPT/Agent A: Puffle ~0,77 hero); MapUnitScale nhan x1,5 ca hero lan quai tren Sunshore nen ti le giu nguyen.
+
+=== ATTACK (13/12 sang, sheet <id>-attack.png o 512, chan 448; cot 1-2 lay da, 3 TRUNG, 4 thu ve) ===
+Sandy Puffle attack-chatgpt-1 (huc / lao than): giong thiet ke + co IDLE 9,1, style 9,2, chuyen dong 9,3 (xuong 9,4 / len 9,0 / phai 9,6) -> DUYET.
+Hermit Bouncer attack-chatgpt-1 (kep cang): thiet ke + co 9,1, style 9,3, chuyen dong 9,2 -> DUYET.
+Coral Hopper attack-chatgpt-1 (bat nhay vo): thiet ke + co 9,1, style 9,2, chuyen dong 9,5 -> DUYET.
+Tide Jelly attack-chatgpt-1 (quat xuc tu): thiet ke 8,8 KHONG DAT (F3 6-7 xuc tu thay vi 5, xuc tu tan cong qua day), style 9,2, chuyen dong 9,5 -> ve lai.
+Tide Jelly attack-chatgpt-2: thiet ke 8,9 (chi con F3 huong LEN 6 xuc tu), style 9,2, chuyen dong 9,4 -> ve rieng frame do roi ghep bang code.
+Tide Jelly attack-chatgpt-3 = ban 2 + frame F3 huong LEN ve rieng (attack-up-f3-fix-chatgpt.png, ghep bang code): thiet ke 9,2, style 9,2, chuyen dong 9,5 -> DUYET.
+
+=== MANGO PUFFER (thay Azure Bladefin, nguoi dung 13/12: 'bo con quai ca di, hoac la ve con ca khac de thuong nhu may con kia') ===
+ChatGPT tu thiet ke: Mango Puffer Lv22 Elite, ca noc vang xoai bay lo lung, vuong mien ngoc, vay quat xanh ngoc; don Belly Bash (phong bung, quay duoi, lao huc). Concept-chatgpt-1: de thuong 9,5, style 8,5, Elite 8,6, khac Sandy Puffle 9,4 -> ve lai V2. Bladefin cu: nguon + sheet cu o Assets/ArtLibrary/monsters/sunshore/sunAzureBladefin-old/.
+Mango Puffer concept-chatgpt-2: de thuong nhu 7 con 9,5, style 9,0, Elite 9,2, khac Sandy Puffle 9,6 -> CHOT.
+Mango Puffer idle-chatgpt-1: giong concept 9,5; walk-chatgpt-1: giong concept 9,3, style 9,1, boi 9,4, de thuong nhu 7 con 9,6 -> DUYET. id sunMangoPuffer, RenderScale 1.10, 1,0H.
+
+=== BLINK idle (nguoi dung: 'muon mat nhu Sandy Puffle, mat nham nhu frame thu 2 cua Sandy Puffle attack'; chat Tan Pham .../6b1dff6d...) -> <id>-idle-blink.png, Monster.Visuals thay frame 2 moi 2 vong idle ===
+Sandy Puffle blink-chatgpt-1: giu IDLE ngoai mat 9,2, mat giong attack F2 9,5, style 9,3 -> DUYET (strip chong 50 %: khong nhay).
+
+== 13/12 IDLE BLINK (mắt nhắm >< như Sandy Puffle attack F2), chat Tan Pham 6b1dff6d ==
+Nguồn: <id>-blink-chatgpt-1.png (ChatGPT sửa idle đã duyệt, chỉ đổi mắt); ghép bằng Tools/build-sunshore-monsters.py:
+  khung blink đăng ký 1 px lên idle; EYE_BOX (Hermit, Hopper, Mango, Bruiser) chỉ dán vùng mắt;
+  GLYPH_PATCH (Jelly side, Shaman, Colossus) xoá mắt idle rồi đặt nét >< ChatGPT vẽ lên tâm mắt.
+Chấm (a giữ idle / b mắt giống mẫu / c style), ảnh sunshore-8-monsters-blink-review.png:
+  Sandy Puffle 9.5 / 9.8 / 9.5
+  Hermit Bouncer 9.1 / 9.3 / 9.4
+  Coral Hopper 9.2 / 9.6 / 9.5
+  Mango Puffer 9.1 / 9.5 / 9.5
+  Coconut Bruiser 9.5 / 9.4 / 9.5
+  Tide Jelly 9.0 / 8.0 lần 1 (hướng phải thừa mắt) -> sửa: 9.7 / 9.5 / 9.6
+  Reef Shaman 8.6 / 8.5 lần 1 (mảng mặt tối đổi, thừa mắt) -> sửa: 9.6 / 9.2 / 9.5
+  Suncrest Colossus 8.5 lần 1 (mặt/đá quanh mắt đổi; bản vẽ lại v2 còn tệ hơn) -> glyph: 9.5 / 9.1 / 9.4
+  (ảnh sửa: sunshore-blink-review-fix-jelly-shaman-colossus.png)
+Reef Shaman attack-chatgpt-1 (niem phep, 4 hang, trai ve rieng): thiet ke + co 8,6 (trai/phai thap hon idle), style 9,5, chuyen dong 8,3 (F1-F4 qua giong nhau, chi doc nho VFX) -> KHONG DAT, ve lai theo gop y (F2 nghieng 5-8 do keo gay, F3 day gay 0,12-0,18 than, ao bung).
+Reef Shaman attack-chatgpt-2 (ve lai theo gop y): thiet ke + co 9,1, style 9,5, chuyen dong 9,0 (tong 9,2) -> DUYET. P2: huong phai F2-F3 co the vung gay them 5-8 do.
+13/12 10:10: nguoi dung tam dung art idle/blink: chi giu sunSandyPuffle-idle-blink.png trong Resources, 7 blink con lai cat vao ArtLibrary/<id>/blink-parked/ (tool: BLINK_ACTIVE).
+Coconut Bruiser attack-chatgpt-1 (dap cang nang): thiet ke + co 9,2, style 9,5, chuyen dong 8,7 (F2 lay da chua ro, huong LEN F3 vung cao) -> ve lai theo gop y.
+Coconut Bruiser attack-chatgpt-2: thiet ke + co 9,3, style 9,5, chuyen dong 9,2 -> DUYET. P2: huong LEN F3 co the ha vet quet.
+Suncrest Colossus attack-chatgpt-1: thiet ke + co 9,3, style 9,5, chuyen dong 8,5 (xuong/len khong thong nhat, LEN F3 nhu an mung, phai F3 dam ngang) -> ve lai: Titan Ground Slam ca 3 huong.
+Suncrest Colossus attack-chatgpt-2 (Titan Ground Slam): thiet ke + co 9,3, style 9,5, chuyen dong 9,1 -> DUYET. P2: huong LEN F3 nam dam / VFX trong nhu phia sau boss.
+Mango Puffer attack-chatgpt-1 (phun bong bong): thiet ke + co 9,2, style 9,5, chuyen dong 8,7 (F2 chua phong than, bong bong khac co, huong LEN phun tu dinh dau) -> ve lai theo gop y.
+Mango Puffer attack-chatgpt-2: xuong 9,6/9,5/9,3, trai+phai 9,5/9,5/9,2, LEN 9,3/9,4/8,8 (F2 quay lung phong than chua du) -> ve rieng F2 huong LEN (anh 2 con: F1 tham chieu + F2 moi) roi ghep bang code (patch-frame-with-reference.py).
+Mango Puffer attack-chatgpt-3 = v2 + F2 huong LEN ve rieng (attack-up-f2-fix-chatgpt.png, anh 2 con, scale theo con tham chieu): xuong 9,6/9,5/9,3, LEN 9,5/9,5/9,4, trai/phai 9,5/9,5/9,2, tong 9,4 -> DUYET.

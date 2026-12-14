@@ -1,0 +1,327 @@
+ART REVIEW R1 — Soft Cel V2.0
+
+Phán quyết: Bản BẬT đẹp hơn bản TẮT. Hướng mỹ thuật mới đã chứng minh được hiệu quả, nhưng chưa đạt mức của ảnh AI tham chiếu.
+
+Tôi duyệt tiếp tục Soft Cel V2.0. Chưa duyệt khóa preset cuối cùng.
+
+Điều đáng mừng là phần lớn khoảng cách còn lại có thể xử lý bằng màu sắc, ánh sáng và bóng đổ. Chưa cần vẽ lại hàng loạt asset.
+
+1. Bảng điểm chính thức
+Hạng mục	V1 hiện tại	V2.0 R1	Design unchanged	Kết luận
+Cát	8.0	8.8	10	Cần chỉnh nhẹ
+Cỏ nền và mép cỏ	7.7	8.3	9.9	Cần chỉnh
+Đá	7.9	8.8	9.6	Gần đạt
+Cây dừa	8.1	9.1	9.6	Đạt
+Bụi cây, cỏ, hoa	8.0	8.7	9.6	Gần đạt
+Vỏ sò, sao biển, sỏi	8.0	8.8	9.8	Gần đạt
+Shadow & Grounding	7.5	8.4	9.7	Cần chỉnh
+Hermit Bouncer	8.3	9.2	9.6	Đạt
+Warrior	—	—	—	Chờ build sau
+
+Điểm V1 và V2 trong bảng là mức độ khớp với mục tiêu Soft Cel. Điểm giữ thiết kế được đánh giá bằng mắt trên screenshot, chưa xác minh pixel, collider và animation.
+
+Tổng hợp theo tiêu chuẩn mục 9
+Hạng mục	Soft Cel V2.0 match	Design unchanged	Duyệt
+Nền khu demo	8.6	9.8	❌
+Prop nhìn thấy	8.9	9.6	❌
+Quái – Hermit Bouncer	9.2	9.6	✅
+Tổng thể screenshot	8.7	9.7	❌
+
+Ba quái Sandy Puffle, Coral Hopper, Tide Jelly và bộ ghế + dù chưa xuất hiện đủ rõ trong screenshot này để chấm ingame chính thức.
+
+Nếu chấm độ đẹp tổng thể
+Ảnh 2 – V1 hiện tại: 8.4/10.
+Ảnh 1 – Soft Cel V2.0 R1: 8.9/10.
+Ảnh AI tham chiếu của người dùng: 9.3/10.
+
+R1 đã tiến bộ rõ rệt.
+
+2. Những điểm R1 làm tốt hơn V1
+A. Cát đã dịu mắt hơn rất nhiều
+
+Chuyển qua lại hai ảnh có thể thấy ngay:
+
+V1 thiên vàng cam, độ bão hòa cao.
+V2 thiên kem đào, dễ chịu hơn.
+V2 giúp màu đỏ của quái và trang bị nổi bật hơn.
+Khu vực trống giữa map có cảm giác rộng và thoáng hơn.
+
+Đây là thay đổi đúng hướng.
+
+B. Cây dừa đã đạt
+
+Nhìn cây dừa phía bên phải, ngay dưới minimap.
+
+Thân dừa V1 có cảm giác từng đốt riêng biệt, khá bóng và cứng. V2 đã có độ cong, thể tích và ánh sáng tự nhiên hơn.
+
+Tán lá cũng giảm vàng neon đáng kể.
+
+Tôi duyệt chất vẽ cây dừa hiện tại. Không cần repaint lần nữa.
+
+C. Hermit Bouncer rất thành công
+
+Ba con cua trong ảnh 1 trông tròn trịa, dễ thương, có thể tích tốt.
+
+Vỏ ốc có chiều sâu.
+Càng đỏ mềm hơn.
+Kính xanh vẫn nổi.
+Viền rõ ở kích thước chơi thật.
+Nhận diện quái tốt trên nền mới.
+
+Đây chính xác là lý do tôi chọn mức 65% cho quái.
+
+Chốt Hermit Bouncer làm chuẩn render quái Soft Cel V2.0.
+
+Không tăng lên 85–100%, vì sẽ mất độ nổi khi chiến đấu.
+
+3. Vì sao R1 vẫn chưa đẹp bằng ảnh AI?
+
+Tôi nhìn thấy bốn khác biệt chính.
+
+① Cát hơi hồng và thiếu ánh nắng
+
+Ảnh AI có cảm giác ánh nắng vàng kem phủ trên mặt cát. R1 hiện tại thiên về màu đào pha cam hồng, đặc biệt ở khoảng trống quanh Warrior.
+
+Cát R1 đã mềm, nhưng cảm giác nắng nhiệt đới giảm hơi nhiều so với V1.
+
+② Cỏ nền vẫn còn cảm giác một lớp màu đặt trên cát
+
+Nhìn hai khu vực:
+
+Cụm cây bên trái, khoảng x0–350, y320–520.
+Cụm cây phía trên giữa, khoảng x590–820, y130–225.
+
+Cỏ nền có biên tương đối rõ, màu ở giữa mảng khá đồng đều. Bụi cây, hoa và cỏ cao vẫn hơi tách khỏi nền.
+
+Ảnh AI có lớp chuyển tiếp tự nhiên hơn từ cát → cỏ thấp → bụi cây → tán cây.
+
+Đây là điểm yếu lớn nhất của môi trường R1.
+
+③ Bóng đổ mềm hơn nhưng chưa tạo được chiều sâu như ảnh AI
+
+Quan sát hai con cua phía dưới.
+
+Bóng hiện tại hơi giống một mảng oval nâu đậm đặt dưới sprite. Cảm giác tiếp đất đã tốt, nhưng phần bóng khuếch tán ra phía xa chưa tự nhiên.
+
+Ở cây và bụi cỏ, bóng lại chưa thể hiện rõ khối tán lá phủ xuống mặt đất.
+
+④ Đá đã mềm hơn nhưng viền vẫn khá nặng
+
+Cụm đá phía trên bên trái và mép phải đã đẹp hơn V1.
+
+Tuy nhiên:
+
+Viền nâu tím vẫn tương đối đậm.
+Các viên đá nhỏ có độ tương phản hơi lớn so với ảnh AI.
+Phần tiếp xúc chân đá và cỏ có thể hòa thêm một chút.
+
+Chưa cần vẽ lại đá lần nữa.
+
+4. Danh sách sửa R2 theo thứ tự ưu tiên
+
+Các thông số dưới đây là thông số thử nghiệm dựa trên screenshot R1, chưa phải kết quả màu đã đo trong Unity.
+
+P0.1 — Chỉnh cát về Sunny Peach Cream
+
+Ưu tiên cao nhất vì cát chiếm phần lớn diện tích màn hình.
+
+Điều chỉnh nhẹ trên preset R1.
+
+Thông số	R1	R2 đề xuất
+Hue so với nguồn gốc	−3°	−1°
+Saturation	×0.80	×0.80
+Value	×1.015	×1.035
+Contrast	×0.92	×0.94
+Texture contrast	×0.88	×0.92
+Bảng màu mục tiêu R2
+Vùng	Mã màu
+Highlight	#FFF0D0
+Cát sáng	#FFE4B8
+Cát chính	#FFD69F
+Cát trung gian	#F8C58E
+Cát tối	#EAAF79
+
+Mục tiêu:
+
+Giảm cảm giác hồng cam.
+Tăng cảm giác nắng vàng kem.
+Khôi phục một phần chất liệu cát hiện tại.
+Giữ sự dịu mắt của V2.
+
+Nếu chỉnh trực tiếp trên bản R1 thì thử Hue +2°, Value ×1.02, Contrast ×1.02. Không áp lại toàn bộ preset từ đầu lên ảnh đã grade.
+
+Không cần repaint mặt cát.
+
+P0.2 — Grass Blending V2
+
+Đây là phần tôi kỳ vọng cải thiện nhiều nhất sau khi sửa cát.
+
+A. Cỏ nền
+
+Cỏ R1 ở một số vị trí hơi thiên xanh olive xỉn, thiếu sự phân lớp giữa vùng đón nắng và vùng khuất.
+
+Điều chỉnh riêng cỏ nền và atlas phủ cỏ, tính trên R1:
+
+Thành phần	Điều chỉnh
+Saturation	×1.04
+Value vùng sáng	×1.04
+Value vùng trung gian	×1.01
+Value vùng tối	×0.96
+Contrast	×1.04
+B. Màu mục tiêu
+Vùng	Màu
+Cỏ đón nắng	#C4D96B
+Cỏ sáng	#A8C952
+Cỏ chính	#8DB547
+Cỏ khuất	#69933D
+Gốc bụi	#476F39
+C. Mép cỏ
+
+Nếu atlas và shader hiện tại cho phép:
+
+Tạo dải chuyển tiếp rộng khoảng 0.20–0.35 ô, tương đương 16–28 px texture nguồn.
+Pha màu cát vào phần ngoài cùng của cỏ khoảng 15–25%.
+Phân bố theo hình dạng ngẫu nhiên sẵn có của mép cỏ.
+Giảm opacity riêng các đốm cỏ ngoài cùng khoảng 10–15%.
+Giữ hình dạng răng cưa tự nhiên của lá cỏ.
+Giữ nguyên vùng chân cây và mặt nạ địa hình.
+
+Không blur nguyên mép cỏ. Làm mềm bằng chuyển tiếp màu và mật độ.
+
+D. Bóng dưới bụi cây
+
+Bổ sung bóng tiếp xúc cục bộ nếu lớp hiện tại chưa đủ:
+
+Màu #435F36.
+Alpha 16–22%.
+Bề rộng khoảng 75–90% bề rộng bụi.
+Chiều cao 18–25% chiều cao bụi.
+Mép mềm 4–7 px texture nguồn.
+
+Đây là cách giúp các bụi cây bên trái hòa vào cỏ nền hơn.
+
+P0.3 — Shadow & Grounding V3.1
+
+Tôi điều chỉnh lại một phần thông số Shadow V3.0 sau khi thấy kết quả trong game.
+
+Quái và nhân vật
+Thông số	R2
+Cast shadow color	#795361
+Cast shadow alpha quái	26–29%
+Cast shadow alpha Warrior	27–30%
+Contact shadow alpha	30–36%
+L/H quái	0.35–0.40
+L/H Warrior đứng	0.38–0.43
+Tổng alpha tối đa	0.45–0.48
+
+Giảm độ đậm của phần bóng khuếch tán dưới Hermit khoảng 20% so với R1.
+
+Giữ vùng chân tối tương đối rõ, mở rộng vùng chuyển tiếp mềm ở phía xa thêm 20–30%.
+
+Với Warrior hover, giữ khoảng cách lơ lửng hợp lý giữa bàn chân và mặt đất. Giảm bóng tiếp xúc theo độ cao bay.
+
+Cây và prop
+Đối tượng	Alpha bóng đổ	L/H
+Dừa	30–34%	0.48–0.55
+Bụi cây	22–26%	0.25–0.30
+Cỏ, hoa	14–18%	0.15–0.20
+Ghế	27–30%	0.30–0.35
+Dù	24–28%	0.35–0.40
+Đá	24–28%	0.20–0.25
+
+Giữ hướng nắng hiện tại.
+
+Đặc biệt kiểm tra bóng tán dừa bên phải. Trong screenshot R1, tác dụng của tán dừa lên vùng cỏ bên dưới còn khá yếu.
+
+P1.1 — Đá
+
+Áp dụng cho đá nền và các cụm sỏi lớn, tính từ R1:
+
+Giảm contrast viền thêm 10–12%.
+Nâng sáng riêng viền khoảng 6%.
+Pha viền về #795550 khoảng 20%.
+Giảm saturation vùng bóng tím 5%.
+Tăng nhẹ ánh kem trên đỉnh đá khoảng 3%.
+
+Chỉ xử lý vùng đá bằng mask.
+
+Không repaint thêm. Nếu R2 đạt thì khóa luôn bộ đá hiện tại.
+
+P1.2 — Cây, bụi và hoa
+
+Giữ nguyên toàn bộ sprite đã repaint.
+
+Tôi chỉ đề xuất điều chỉnh nhẹ:
+
+Bụi cây tăng sáng vùng đón nắng 2–3%.
+Hoa đỏ và trắng giữ nguyên.
+Cỏ cao giảm tương phản viền trong khoảng 5–8%.
+Tán dừa giữ nguyên màu hiện tại.
+Thân dừa giữ nguyên.
+
+Phần quan trọng nằm ở cách ghép chúng với cỏ nền và bóng tiếp xúc.
+
+P1.3 — Vỏ sò, sao biển, sỏi
+
+Trong ảnh 1, một số vỏ ốc xoắn vẫn có đường viền tương đối nổi, nhất là những con nằm trên vùng cát trống.
+
+Đề xuất:
+
+Viền giảm tương phản 8–10%.
+Giữ saturation hiện tại.
+Bóng tiếp xúc nhỏ alpha 15–20%, nếu chưa có.
+Không thay đổi kích cỡ hay mật độ phân bố.
+
+Tôi muốn các vật này đủ đẹp khi nhìn gần, đồng thời nhường sự chú ý cho quái và nhân vật.
+
+5. Những gì tuyệt đối chưa cần sửa
+
+Để giữ đúng phạm vi demo và tiết kiệm công:
+
+Không vẽ lại 21 sprite thực vật.
+Không vẽ lại Hermit Bouncer.
+Không vẽ lại toàn bộ nền Beach 1.
+Không repaint cát.
+Không thay đổi layout hay collision.
+Không giảm độ sắc nét toàn màn hình.
+Không thêm bloom hoặc filter vàng phủ camera.
+Không chỉnh HUD theo màu môi trường.
+Không giảm saturation toàn bộ V2 thêm nữa.
+
+R1 đã đủ mềm. Phần còn thiếu là ánh sáng tự nhiên và sự hòa hợp giữa các lớp.
+
+6. Đề nghị screenshot build R2
+
+Để chấm đủ các hạng mục trong một lần build tiếp theo, tôi muốn kiểm tra các cảnh sau ở 1280 × 720.
+
+Cảnh	Nội dung cần thấy
+01	Chính xác vị trí R1, Warrior tóc bạc + cánh + Hermit
+02	Bờ biển, ghế, dù, cây dừa và mặt nước, gần bố cục ảnh AI nhất
+03	Cận khu cụm đá lớn đã repaint và đảo cỏ
+04	Warrior cùng Sandy Puffle, Coral Hopper, Tide Jelly, Hermit đứng idle hướng xuống
+
+Nếu có thể, cố định vị trí quái và frame animation khi chụp ON/OFF. Như vậy sẽ đánh giá được chênh lệch shading chính xác hơn.
+
+7. Kỳ vọng sau R2
+Hạng mục	R1	Mục tiêu R2
+Cát	8.8	9.3
+Cỏ nền	8.3	9.1
+Đá	8.8	9.2
+Dừa	9.1	9.2
+Bụi cây	8.7	9.2
+Bóng đổ	8.4	9.1
+Hermit	9.2	9.2
+Tổng thể Soft Cel match	8.7	9.2–9.4
+
+Đây là mục tiêu, cần xác nhận lại bằng screenshot thực tế.
+
+Kết luận của Art Director
+
+Nếu buộc phải chọn ngay giữa hai bản hiện tại, tôi chọn ảnh 1 – Soft Cel V2.0 R1 để tiếp tục phát triển.
+
+V1 có màu sắc bắt mắt hơn ở cái nhìn đầu tiên, nhưng V2 đã có chất liệu đẹp hơn, chiều sâu tốt hơn và cảm giác dễ chịu hơn khi nhìn lâu.
+
+Sau khi xem bản Unity thực tế, tôi càng tin rằng quyết định chuyển hướng Soft Cel là đúng.
+
+Chốt R2 chỉ cần tập trung ba việc lớn: cát sáng kem hơn, cỏ hòa vào địa hình hơn, bóng đổ tự nhiên hơn. Chưa cần vẽ thêm asset nào.
+

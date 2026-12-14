@@ -1,0 +1,94 @@
+
+ChatGPT said:
+1. Chấm bố cục Beach 2 mở rộng
+Tiêu chí	Điểm
+Style / đồng nhất art cũ	9,5
+Bố cục gameplay	9,2
+Nối mép trái với Beach 1	9,2
+Nối mép phải với Beach 2 cũ	9,3
+Cảm giác khám phá	9,4
+Tổng	9,32/10
+
+DUYỆT bố cục. Không cần vẽ lại tổng thể.
+
+Thềm mặt trời và sân đá cổ tạo bản sắc riêng cho vùng mở rộng.
+Mirror Pool có cầu nối hai bờ hợp lý.
+Lối vào phía tây thoáng, đủ chỗ đặt portal.
+Khi vẽ từng mảnh cần khóa mép theo art gốc, đặc biệt vùng vách phía bắc và đường bờ biển phía nam. Điểm nối trên là đánh giá trực quan.
+2. Thông số map chính thức
+Tên: Sunshore Beach — Suncrest Ruins.
+Kích thước: 108×96 ô.
+Đất mới: X0–53, gồm 24 mảnh.
+Đất cũ: X54–107.
+Portal: X0, Y73–77.
+Arrival / START: (3,75), nhìn phải.
+Boss: (90,12).
+HUD: chặn Y93–95.
+3. Bố trí bãi quái
+
+Tọa độ (x,y,w,h) theo map Beach 2 mới. Số lượng là số quái tồn tại đồng thời đề xuất.
+
+#	Quái	Lv	Số con	Vùng spawn
+1	Tide Jelly	21	3	(10,69,13,9)
+2	Tide Jelly	21	3	(4,49,12,9)
+3	Mango Puffer	22	4	(27,68,15,10)
+4	Mango Puffer	22	3	(58,58,12,10)
+5	Mango Puffer	22	3	(58,44,11,12)
+6	Reef Shaman	23	4	(29,44,16,10)
+7	Reef Shaman	23	3	(24,28,14,10)
+8	Reef Shaman	23	3	(69,44,11,12)
+9	Reef Shaman	23	3	(57,26,12,9)
+10	Coconut Bruiser	24	4	(17,8,17,8)
+11	Coconut Bruiser	24	3	(60,8,16,8)
+12	Suncrest Colossus	26	1	(90,12)
+
+Tổng: 11 bãi, 36 quái thường + 1 boss.
+
+Giữ nguyên 5 bãi cũ đã duyệt sau khi cộng X54. Sáu bãi mới phân bổ theo tuyến khám phá phía tây. Chỉ spawn trên ô đi được, loại trừ vật cản và lối giao thông.
+
+4. Collision đặc biệt
+
+Các tọa độ dưới đây là vùng định hướng, khi dựng mask bám sát đường viền art thực tế.
+
+Khu vực	Tọa độ khoảng	Quy tắc
+Hành lang portal	X0–9, Y73–77	Mở hoàn toàn
+Cầu thang tây	X9–16, Y18–24	Mở xuyên vách
+Cầu thang giữa	X37–44, Y18–24	Mở xuyên vách
+Cầu thang đền cũ	X69–75, Y17–24	Giữ mask cũ
+Mirror Pool	X6–25, Y28–44	Chặn mặt nước và đá
+Cầu đá Mirror Pool	(10,38) → (18,34)	Mở chéo, rộng 3–4 ô, nối hai đầu cầu
+Sân đá cổ	X27–51, Y41–55	Mở mặt sân, chỉ chặn chân cột
+Thềm mặt trời	X10–48, Y6–17	Mở toàn bộ mặt nền và hoa văn
+Dải đá giữa	X40–53, Y32–39	Chặn theo đá
+Dải đá phía nam	X10–42, Y58–67	Chặn theo đá, giữ đường vòng hai đầu
+
+Đặc biệt: kiểm tra chỗ tiếp giáp hai cao nguyên quanh X48–54, Y10–18. Nếu có chênh cao phải chặn đúng vách, bảo đảm không đi xuyên đá để tới boss.
+
+5. Tiêu chí duyệt sau khi build
+100% vùng đất gameplay liên thông từ START.
+Không spawn quái trong bán kính 6 ô quanh arrival.
+Không spawn trên cầu, cầu thang hoặc chân cột.
+Kiểm tra đường ngắn nhất tới boss, mục tiêu khoảng 110–120 ô trở lên.
+Các bãi không chồng địa hình sau khi áp collision.
+
+Chốt triển khai 24 mảnh mới, giữ nguyên Beach 1 và toàn bộ art Beach 2 cũ.
+
+Latest response
+
+
+
+
+6.3 Astra Light
+Outputs
+Chibi beach oasis with magical doorway
+Image
+Sunstone Terrace and Mirror Pool
+Image
+Sources
+beach1-outpaint-canvas.png
+review-beach1-map.jpg
+review-beach2-map.jpg
+b1-start_1.png
+b1-exit-lane_1.png
+b2-arrival_1.png
+Show 9 more

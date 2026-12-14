@@ -1,0 +1,16 @@
+﻿r0c0-1: ChatGPT tự chấm giống ảnh mẫu 9,2/10. Lệch: phản sáng biển hơi đều, vài mặt vách nhiều chi tiết nhỏ.
+r0c1-1: ChatGPT 9,2/10; lệch: viền bờ sông hơi đậm, vài mặt đá chi tiết nhỏ
+r0c2-1: ChatGPT 9,2/10; lệch: vài mặt đá nhiều chi tiết
+r0c3-1: ChatGPT 9,2/10; lệch: đá hơi cam, tương phản mạnh
+r1c0-1: ChatGPT 9,2/10; lệch: cỏ cao nguyên hơi dày, bậc hơi lớn
+r1c1-1: ChatGPT 9,2/10; lệch: sỏi ven sông hơi dày, phản sáng nước hơi sắc
+r1c2-1: ChatGPT 9,2/10; lệch: cát hơi đậm
+r1c3-1: ChatGPT 9,3/10; lệch: phản sáng nước hơi lớn
+r2c0-1: ChatGPT 9,2/10; lệch: texture cát hơi dày
+r2c1-1: ChatGPT 9,2/10; lệch: bọt ven sông hơi dày, 3 phiến đá hơi đều
+r2c2-1: ChatGPT 9,2/10; lệch: đường cát hơi sáng
+r2c3-1: ChatGPT 9,2/10
+r3c0-1: ChatGPT 9,2/10; lệch: san hô hơi nổi trên mặt nước
+r3c1-1: ChatGPT 9,3/10
+r3c2-1: ChatGPT 9,4/10
+r3c3-1: ChatGPT 9,4/10

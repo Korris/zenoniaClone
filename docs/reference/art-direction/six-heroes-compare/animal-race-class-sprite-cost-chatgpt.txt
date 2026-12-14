@@ -1,0 +1,571 @@
+Same chat https://chatgpt.com/c/6b1f4575-85a8-83ec-9130-8dea9cdbc058 (pham tan). User: if many animal races can pick any class, will sprites explode? Given real pipeline numbers (8 painted dirs, body frames per dir: Warrior 53 = 424 frames, Battlemage 24 = 192, Archer 19-20 = 152-160, Mechanic 20 = 160, Assassin/Cleric 12 = 96; head layer 8 cells per hairstyle on a per-frame head anchor; wings 5 views + code flap on neck anchor; weapons on per-frame grips).
+
+ChatGPT said:
+1. Trả lời thẳng: Có phải vẽ rất nhiều sprite không?
+
+Nếu cho phép mọi loài thú chơi mọi class nhưng vẫn dùng chung cơ thể, số lượng sprite cần vẽ thêm không quá lớn. Tuy nhiên, khối lượng công việc để ghép các lớp sprite chính xác sẽ tăng đáng kể.
+
+Sau khi biết pipeline thực tế của bạn, mình có thể tính cụ thể hơn và cũng cần điều chỉnh nhận định trước đó. Mình đã đánh giá hơi thấp chi phí xử lý đuôi, điểm neo và kiểm tra tương thích giữa các animation.
+
+Điểm thuận lợi nhất là bạn đã có sẵn:
+
+Thân không đầu.
+Đầu dùng chung giữa các class tương thích.
+Shader nhuộm tóc.
+Điểm neo đầu theo từng frame.
+Cánh chuyển động bằng code.
+Vũ khí tách riêng.
+
+Kiến trúc này rất phù hợp để phát triển nhân vật Animal.
+
+2. Trước tiên, tính tổng tài sản hiện tại
+Class	Frame mỗi hướng	8 hướng
+Warrior	53	424
+Battlemage	24	192
+Archer	19–20	152–160
+Mechanic	20	160
+Assassin	12	96
+Cleric	12	96
+Tổng	140–141	1.120–1.128
+
+Hiện tại bạn đã có khoảng 1.120–1.128 frame thân, chưa tính đầu, vũ khí, cánh và VFX.
+
+Bốn kiểu tóc nam hiện tại tương ứng:
+
+4 kiểu × 8 hướng = 32 sprite đầu.
+
+Chính việc 32 sprite đầu có thể phục vụ rất nhiều frame thân là cơ sở để chúng ta áp dụng cách tương tự cho tai và đuôi.
+
+3. Ba phương án sản xuất Animal
+
+Để so sánh công bằng, mình sử dụng cùng một cấu hình giả định:
+
+6 class.
+6 loài thú.
+8 hướng vẽ riêng, không lật.
+8 kiểu tóc dùng chung nếu tương thích.
+Mỗi loài một kiểu tai.
+Mỗi loài một kiểu đuôi.
+Đuôi có 4 frame chuyển động mỗi hướng.
+Màu tóc và màu lông xử lý bằng shader.
+Chưa thay đổi thiết kế trang phục hiện tại.
+Bảng tổng quan
+Hạng mục	A. Loài cố định	B. Loài tự chọn, thân chung	C. Loài tự chọn, thân riêng
+Số tổ hợp class × loài	6	36	36
+Bộ animation thân	6	6	36
+Frame thân	1.120–1.128	1.120–1.128	6.720–6.768
+8 kiểu đầu và tóc	64	64	64*
+Sprite tai	48	48	48*
+Sprite đuôi độc lập	192	192	192*
+Tổng sprite cơ bản	1.424–1.432	1.424–1.432	7.024–7.072
+Bộ phối hợp class–loài cần kiểm tra	6	36	36
+Độ khó kỹ thuật	Trung bình	Khá cao	Rất cao
+Khả năng mở rộng	Trung bình	Rất tốt	Tốn kém
+
+* Phương án C đang được tính theo trường hợp vẫn tái sử dụng được đầu, tai và đuôi. Nếu thay đổi cả tỷ lệ đầu, hình dạng cơ thể và cách gắn phụ kiện, chi phí còn cao hơn.
+
+Ở đây mình đang tính tổng tài sản, bao gồm cả những sprite thân bạn đã có. Các con số chưa bao gồm những biến thể bắt buộc phải sửa khi ghép lớp.
+
+Điểm rất đáng chú ý là phương án A và B có thể có số sprite gốc bằng nhau.
+
+Khác biệt lớn nằm ở công đoạn tích hợp và kiểm tra.
+
+4. Phương án A — Mỗi class một loài cố định
+
+Ví dụ giữ nguyên bộ X.
+
+Class	Loài cố định
+Warrior	Sư tử
+Archer	Cáo
+Battlemage	Mèo
+Assassin	Mèo đen hoặc sói
+Mechanic	Gấu mèo
+Cleric	Thỏ
+
+Bạn chỉ cần bảo đảm đuôi sư tử tương thích với Warrior, đuôi cáo tương thích với Archer, đuôi thỏ tương thích với Cleric…
+
+Chi phí vẽ thêm phần động vật
+Thành phần	Phép tính	Sprite
+Tai	6 × 8	48
+Đuôi	6 × 8 × 4	192
+Tổng		240
+
+Nếu tận dụng bốn kiểu đầu hiện tại và bổ sung bốn kiểu nữa thì thêm 32 sprite đầu.
+
+Tổng cộng 272 sprite thành phần mới, với điều kiện đầu hiện tại phù hợp và không cần sửa.
+
+Ưu điểm lớn nhất
+
+Bạn có thể chủ động thiết kế từng loài phù hợp riêng với class.
+
+Ví dụ:
+
+Đuôi sư tử mảnh để tránh áo choàng Warrior.
+Đuôi cáo xù được bố trí tránh túi tên Archer.
+Đuôi thỏ nhỏ để tránh váy Cleric.
+Đuôi gấu mèo đi lệch sang bên để tránh ba lô Mechanic.
+
+Bạn chỉ phải giải quyết một loại đuôi trên mỗi class.
+
+Nhược điểm
+
+Khi thêm một loài mới, bạn không có sẵn vị trí cho loài đó trong hệ thống sáu class cố định, trừ khi:
+
+Thêm class mới.
+Thay loài hiện tại.
+Cho phép một class có thêm biến thể loài.
+
+Lựa chọn cuối cùng sẽ khiến thiết kế dần chuyển sang phương án B.
+
+5. Phương án B — Mọi loài chơi được mọi class
+
+Đây là phương án mình đã đề xuất trước đó.
+
+Giả sử bạn có một Warrior với 424 frame thân.
+
+Khi chuyển Warrior từ sư tử sang cáo:
+
+Thành phần	Có phải vẽ lại không?
+424 frame thân	Không, nếu dùng chung cơ thể
+8 hướng đi bộ	Không
+4 nhát combo	Không
+Blade Cyclone	Không
+Animation bay	Không
+Animation cưỡi thú	Không
+Vũ khí	Không
+Cánh	Không
+Tóc	Không, nếu tương thích
+Tai	Dùng bộ tai cáo
+Đuôi	Dùng bộ đuôi cáo
+Điểm neo đuôi	Dùng chung theo frame thân, có thể cần hiệu chỉnh
+
+Về nguyên tắc, hệ thống hoạt động tương tự cách bạn đang thay đổi kiểu tóc.
+
+Warrior cáo và Warrior sư tử đều sử dụng cùng một sheet thân.
+
+Vậy tại sao phương án B vẫn tốn công hơn A?
+
+Bởi vì bây giờ đuôi cáo phải hoạt động được với:
+
+Áo choàng Warrior.
+Túi tên Archer.
+Tóc dài Battlemage.
+Khăn và trang phục Assassin.
+Ba lô Mechanic.
+Váy Cleric.
+Cánh của cả sáu class.
+Tư thế cưỡi thú.
+Những kỹ năng sẽ bổ sung trong tương lai.
+
+Đây mới là chi phí thực tế mà bảng đếm sprite đơn thuần chưa thể hiện.
+
+6. Phương án C — Mỗi loài có cơ thể hoặc animation riêng
+
+Giả sử bạn muốn:
+
+Sư tử có thân hình lực lưỡng.
+Thỏ có chân dài và chạy nhảy.
+Cáo có thân người nhỏ.
+Sói có tư thế hơi khom.
+Gấu mèo có thân tròn.
+Mèo có dáng chạy linh hoạt.
+
+Khi đó, khả năng sử dụng chung animation thân sẽ giảm mạnh.
+
+Nếu tất cả sáu loài đều cần bộ animation thân riêng:
+
+Class	Một loài	Sáu loài
+Warrior	424	2.544
+Battlemage	192	1.152
+Archer	152–160	912–960
+Mechanic	160	960
+Assassin	96	576
+Cleric	96	576
+Tổng	1.120–1.128	6.720–6.768
+
+Bạn sẽ cần thêm 5.600–5.640 frame thân nếu tận dụng được toàn bộ sprite hiện tại cho một loài.
+
+Đây mới chỉ là animation hiện có.
+
+Sau này, khi bạn bổ sung animation bị đánh, chết, sử dụng kỹ năng, nhặt đồ, biểu cảm và trang phục mới, vấn đề còn lớn hơn.
+
+Ví dụ thêm một skill có 8 frame mỗi hướng cho Warrior:
+
+Phương án	Frame thân cần vẽ
+A	64
+B	64
+C	384
+
+Nếu chỉ thay đổi một số animation theo loài thì chi phí nằm giữa B và C. Chẳng hạn, chỉ vẽ riêng walk 8 frame cho sáu loài trên cả sáu class cũng đã phát sinh thêm 1.920 frame thân so với dùng chung.
+
+Mình loại phương án C đối với quy mô sản xuất hiện tại của bạn.
+
+7. Khi thêm một LOÀI mới thì phải làm những gì?
+
+Giả sử sau này bạn muốn thêm tộc Gấu Bắc Cực.
+
+So sánh chi phí
+Công việc	A. Loài cố định	B. Thân chung	C. Thân riêng
+Tai 8 hướng	8	8	8
+Đuôi 4 frame × 8 hướng	32	32	32
+Frame thân mới	0 nếu thay loài hoặc thêm biến thể	0	1.120–1.128
+Tóc mới	0	0	0 nếu tương thích
+Vũ khí mới	0	0	Có thể cần sửa
+Cánh mới	0	0	Có thể cần sửa
+Class cần kiểm tra	1	6	6
+Sprite mới tối thiểu theo giả định	40	40	1.160–1.168
+
+Phương án A ở đây chỉ tính trường hợp thay loài hoặc thêm biến thể trong một class có sẵn. Nếu tuân thủ tuyệt đối nguyên tắc mỗi class một loài và muốn giữ toàn bộ loài cũ, bạn phải tạo thêm class.
+
+Với phương án B
+
+Bạn vẽ:
+
+8 sprite tai.
+32 sprite đuôi.
+Bảng màu lông.
+Dữ liệu độ lệch điểm neo nếu cần.
+Quy tắc che khuất đặc biệt.
+
+Sau đó kiểm tra tương thích với sáu class.
+
+40 sprite gốc có thể mở khóa một loài mới cho toàn bộ game. Đó là lợi thế rất lớn của phương án B, miễn là bộ sprite mới đáp ứng tiêu chuẩn dùng chung.
+
+8. Khi thêm một CLASS mới thì phải làm những gì?
+
+Giả sử bạn thêm class Paladin có 30 frame thân mỗi hướng.
+
+30 × 8 = 240 frame thân.
+
+Công việc	A. Loài cố định	B. Thân chung	C. Thân riêng
+Frame thân mới	240	240	1.440
+Tai và đuôi mới	40 nếu thêm loài riêng	0	0 nếu tái sử dụng
+Điểm neo đầu	240	240	Tối đa 1.440 bộ dữ liệu theo frame
+Điểm neo đuôi	240	240	Tối đa 1.440 bộ dữ liệu theo frame
+Kiểm tra tương thích với loài	1	6	6
+Sprite mới cơ bản	240–280	240	1.440
+
+Chưa tính vũ khí, VFX và phụ kiện đặc trưng của class mới.
+
+Một lần nữa, phương án B không yêu cầu bạn phải vẽ sáu lần animation cho class mới.
+
+9. Chi phí ẩn lớn nhất — Đuôi
+
+Nếu hỏi mình phần nào đáng lo nhất trong hệ thống Animal, mình sẽ trả lời ngay là đuôi.
+
+Tai tương đối dễ vì bạn đã có hệ thống đầu riêng. Đuôi phức tạp hơn vì phải tương tác với chuyển động của cơ thể và nhiều lớp trang bị.
+
+9.1. Điểm neo đuôi cho từng frame thân
+
+Hiện tại bạn đã có điểm neo đầu gồm:
+
+X.
+Y.
+Góc xoay.
+
+Mình sẽ bổ sung một điểm neo hông cho đuôi.
+
+Class	Số frame cần có dữ liệu neo đuôi
+Warrior	424
+Battlemage	192
+Archer	152–160
+Mechanic	160
+Assassin	96
+Cleric	96
+Tổng	1.120–1.128
+
+Đúng, bạn sẽ phải xử lý thêm khoảng 1.120–1.128 điểm neo đuôi cho các frame hiện tại.
+
+Nhưng không nhất thiết đặt thủ công từng điểm từ đầu.
+
+Bạn có thể:
+
+Sao chép điểm neo giữa các frame gần giống.
+Dùng điểm neo mặc định theo hướng.
+Nội suy giữa những frame quan trọng.
+Chỉnh thủ công những frame có thay đổi tư thế lớn.
+Lưu hiệu chỉnh riêng khi một loại đuôi cần ngoại lệ.
+
+Đặc biệt, dữ liệu neo hông cơ bản phải thuộc về frame thân, để sáu loài có thể dùng chung.
+
+Nếu mỗi loài đều phải đặt điểm neo riêng cho toàn bộ frame, bạn sẽ có tới 6.720–6.768 trường hợp dữ liệu cần quản lý. Mình sẽ tránh thiết kế đó.
+
+9.2. Có phải vẽ đuôi theo từng frame thân không?
+
+Mình khuyến nghị tuyệt đối tránh cách này.
+
+Nếu đuôi được vẽ riêng theo từng frame thân của từng loài:
+
+Cách làm	Sprite đuôi
+1 frame × 8 hướng × 6 loài	48
+2 frame × 8 hướng × 6 loài	96
+4 frame × 8 hướng × 6 loài	192
+8 frame × 8 hướng × 6 loài	384
+Theo toàn bộ frame thân × 6 loài	6.720–6.768
+
+Mình chọn giải pháp đuôi có animation độc lập, tương tự triết lý bạn đang sử dụng cho cánh.
+
+Chuyển động đề xuất
+Hành động	Cách xử lý đuôi
+Idle	Vẫy nhẹ, lặp chậm
+Walk	Dao động theo nhịp bước chân
+Attack	Đi theo hông, có độ trễ nhẹ
+Combo	Xoay theo chuyển động thân
+Hover	Đung đưa nhẹ
+Fly	Hướng ra sau theo dáng bay
+Cưỡi thú	Thu gọn hoặc ẩn khi bị che hoàn toàn
+Cyclone	Điều khiển riêng theo hướng xoay, có thể cần pose bổ sung
+
+Mình sẽ kết hợp frame vẽ tay và điều khiển vị trí, góc bằng code. Những chiếc đuôi xù lớn cần frame biến dạng thật để tránh cảm giác một khối cứng bị xoay qua lại.
+
+10. Không phải loài nào cũng cần bốn frame đuôi
+
+Sau khi cân nhắc chi phí thực tế, mình sẽ tối ưu thêm.
+
+Loài	Frame mỗi hướng	Tổng sprite	Lý do
+Lion	4	32	Đuôi dài, chóp lông chuyển động
+Fox	4	32	Đuôi xù lớn, cần chuyển động tự nhiên
+Rabbit	1	8	Đuôi tròn nhỏ
+Cat	4	32	Đuôi dài cong
+Wolf	2	16	Đuôi dày, chuyển động vừa phải
+Raccoon	2	16	Đuôi sọc, tương đối lớn
+Tổng		136	
+
+Như vậy:
+
+Tai: 48 sprite.
+Đuôi: 136 sprite.
+Tổng phần Animal: 184 sprite.
+
+So với 240 sprite ban đầu thì tiết kiệm 56 sprite.
+
+Nếu cần làm phiên bản thử nghiệm nhanh, bạn thậm chí có thể bắt đầu với 48 tai và 48 đuôi tĩnh, tổng cộng 96 sprite, để kiểm tra toàn bộ vấn đề ghép lớp trước khi vẽ chuyển động đuôi.
+
+11. Những vấn đề xuyên lớp chắc chắn phải xử lý
+A. Tai xuyên tóc và mũ
+
+Bạn hiện đang vẽ đầu và tóc liền nhau. Điều này khác với giả định tách tóc trước và tóc sau trong câu trả lời trước của mình.
+
+Mình sẽ giữ cấu trúc đầu + tóc liền hiện tại, chưa cần tách lại toàn bộ.
+
+Tai được gắn theo điểm neo cục bộ của từng kiểu đầu, sau đó kế thừa chuyển động của đầu.
+
+Với tám kiểu đầu:
+
+8 kiểu đầu × 8 hướng = 64 bộ dữ liệu vị trí tai.
+
+Nếu sáu loài có độ lệch khác nhau thì có thể thêm offset theo loài.
+
+Tuy nhiên, bạn vẫn phải kiểm tra:
+
+8 kiểu tóc × 6 loài × 8 hướng = 384 tổ hợp hiển thị.
+
+Trường hợp	Cách xử lý
+Tóc ngắn	Tai nằm sau đầu
+Tóc bồng	Cho phần gốc tai chìm vào tóc
+Tóc búi	Điều chỉnh vị trí tai hoặc mask
+Tóc đuôi ngựa	Kiểm tra tai ở hướng nghiêng
+Kính bảo hộ	Ưu tiên kính nằm trước tai
+Mũ pháp sư	Mask, khe tai hoặc biến thể mũ
+Mũ trùm đầu	Có thể che một phần hoặc toàn bộ tai
+
+Một số góc cần tách tai gần và tai xa để thứ tự che khuất tự nhiên. Khi đó số sprite tai thực tế có thể tăng.
+
+B. Đuôi xuyên áo choàng
+
+Warrior trong bộ X có áo choàng khá lớn.
+
+Khi nhìn từ phía sau:
+
+Nếu đuôi luôn nằm dưới áo choàng, đuôi có thể biến mất.
+Nếu đuôi luôn nằm trên áo choàng, đuôi có thể trông như mọc từ giữa áo.
+Khi xoay người, phần gốc đuôi có thể lộ ra ngoài thân.
+
+Giải pháp là thiết kế sẵn vùng thoát đuôi ở trang phục, kết hợp thứ tự lớp và mask khi cần.
+
+C. Đuôi xuyên ba lô Mechanic
+
+Ba lô nằm phía trên hông, một số loại đuôi cong ngược lên sẽ va vào ba lô.
+
+Nên giới hạn vùng chuyển động của đuôi theo từng class. Đuôi lớn có thể được đặt lệch nhẹ sang bên, với phần gốc vẫn bám đúng hông.
+
+D. Đuôi xuyên cánh
+
+Đây là vấn đề đặc biệt đáng chú ý với game bạn.
+
+Bộ cánh Comet T3 đang có sải rất lớn. Nếu kết hợp cùng đuôi cáo xù, Warrior đeo áo choàng và vũ khí lớn, phía sau nhân vật dễ trở nên quá nhiều chi tiết.
+
+Mình đề xuất:
+
+Cánh bám lưng trên theo điểm neo cổ hiện tại.
+Đuôi bám hông dưới.
+Cánh mở chủ yếu sang hai bên.
+Đuôi ưu tiên vùng dưới và sát hông.
+Có quy tắc hạn chế chuyển động đuôi khi đeo cánh lớn.
+Cho phép đuôi bị che tự nhiên khi cần.
+E. Hướng nhìn sau
+
+Đây là hướng tốn công kiểm tra nhất.
+
+Hướng	Độ khó ghép đuôi
+Down	Thấp
+Down-left / Down-right	Trung bình
+Left / Right	Trung bình–cao
+Up-left / Up-right	Cao
+Up	Rất cao
+
+Ở hướng Up, đuôi, tóc dài, áo choàng, ba lô và cánh có thể cùng xuất hiện trong một vùng nhỏ.
+
+Bạn cần quy tắc thứ tự lớp theo hướng, thậm chí theo từng pose đặc biệt. Một thứ tự layer cố định duy nhất khó đáp ứng được tất cả.
+
+12. Chi phí kiểm tra thực tế của A và B
+
+Đây là bảng mà mình cho rằng bạn nên quan tâm nhất.
+
+Class	A — Một loài	B — Sáu loài
+Warrior	424	2.544
+Battlemage	192	1.152
+Archer	152–160	912–960
+Mechanic	160	960
+Assassin	96	576
+Cleric	96	576
+Tổng trường hợp frame thân × loài	1.120–1.128	6.720–6.768
+
+Đây là số trường hợp ghép lớp cơ bản cần kiểm tra, không phải số sprite phải vẽ.
+
+Nếu kiểm tra cả trạng thái có cánh và không cánh thì số trường hợp lý thuyết tiếp tục tăng lên 13.440–13.536, trước khi xét kiểu tóc và các pha chuyển động đuôi.
+
+Bạn không nên kiểm tra thủ công bằng cách mở lần lượt từng nhân vật trong Unity.
+
+Mình sẽ làm một công cụ preview nội bộ:
+
+Hàng là sáu loài thú.
+Cột là các frame animation.
+Chọn class, hướng và animation.
+Bật/tắt cánh.
+Đổi đuôi, tóc và màu lông.
+Hiển thị điểm neo hông.
+Xuất contact sheet để phát hiện lỗi.
+Cho phép sửa điểm neo ngay trong preview.
+
+Ví dụ khi kiểm tra walk Warrior, công cụ hiển thị đồng thời sáu loài với tám frame bước chân, tổng cộng 48 nhân vật trên một bảng.
+
+Cách này giúp bạn phát hiện nhanh loại đuôi nào đang xuyên chân hoặc áo choàng.
+
+13. Chi phí bộ nhớ với ô sprite 406 × 510 px
+
+Một ô sprite RGBA32 không nén có dung lượng xấp xỉ:
+
+406 × 510 × 4 = 828.240 byte ≈ 0,79 MiB.
+
+Nếu lưu tất cả thành ô nguyên kích thước, chưa tính mipmap, atlas padding và nén texture:
+
+Tài sản	Dung lượng RGBA32 ước tính
+48 sprite tai	37,9 MiB
+136 sprite đuôi	107,4 MiB
+184 sprite Animal	145,3 MiB
+1.120–1.128 frame thân hiện tại	885–891 MiB
+6.720–6.768 frame thân phương án C	5,18–5,22 GiB
+
+Đây là dung lượng lý thuyết nếu tất cả texture đều được giải nén ở định dạng RGBA32 và cùng nằm trong bộ nhớ, không phải dung lượng thực tế sau khi đóng gói Unity.
+
+Mình sẽ không lưu tai và đuôi dưới dạng ô 406 × 510 đầy khoảng trống
+
+Bạn vẫn có thể vẽ trên canvas 406 × 510 để bảo đảm đúng tỷ lệ và vị trí, sau đó xuất sprite cắt sát vùng có nội dung, lưu kèm pivot và offset.
+
+Ví dụ giả định:
+
+Tai trung bình 160 × 100 px.
+Đuôi trung bình 180 × 180 px.
+
+Với 48 tai và 136 đuôi, dung lượng RGBA32 lý thuyết chỉ còn khoảng 19,7 MiB trước padding và nén.
+
+Ngoài bộ nhớ, việc thêm nhiều lớp SpriteRenderer cũng có thể tăng chi phí hiển thị khi đông người. Nên dùng atlas, material dùng chung và đo hiệu năng với cảnh boss đông người trên thiết bị mục tiêu.
+
+14. Có một chi phí khác lớn hơn mà bạn cần phân biệt
+
+Bạn đang cân nhắc chuyển từ thiết kế nhân vật Y sang X.
+
+Điều này có hai khoản chi phí hoàn toàn khác nhau.
+
+Công việc	Có thể tận dụng animation thân cũ không?
+Thêm tai và đuôi Animal	Có
+Thêm lựa chọn loài	Có
+Thêm màu tóc	Có
+Thêm kiểu đầu tương thích	Có
+Thay áo hoodie thành áo choàng fantasy	Phải sửa hoặc vẽ lại phần thân liên quan
+Thay sneaker thành giày giáp	Phải sửa các frame có giày
+Thêm váy dài và áo choàng chuyển động	Có thể phải sửa rất nhiều frame
+Thay đổi hình thể từng loài	Có thể phải vẽ lại toàn bộ
+
+Khoản tốn kém nhất khi chuyển từ Y sang X có thể chính là thay đổi thiết kế trang phục của 1.120–1.128 frame thân hiện tại.
+
+Chi phí này tồn tại ở cả phương án A và B.
+
+Việc chọn loài tự do không tự động khiến bạn phải vẽ lại thân. Việc đổi thiết kế cơ thể và trang phục mới là nguyên nhân chính.
+
+15. Khuyến nghị thực tế của mình cho Asteria
+
+Sau khi biết chính xác pipeline của bạn, mình vẫn chọn phương án B, nhưng sẽ triển khai thận trọng hơn đề xuất trước.
+
+Giai đoạn 1 — Thử nghiệm kỹ thuật
+
+Chỉ dùng Warrior, vì đây là class có nhiều frame và nhiều trường hợp khó nhất.
+
+Chọn ba loại đuôi đại diện:
+
+Fox — đuôi xù lớn.
+Lion — đuôi dài mảnh.
+Rabbit — đuôi tròn nhỏ.
+Hạng mục	Sprite mới
+3 bộ tai × 8 hướng	24
+3 bộ đuôi tĩnh × 8 hướng	24
+Tổng	48
+
+Dùng bốn kiểu đầu hiện có nếu tương thích.
+
+Thử nghiệm trên toàn bộ 424 frame Warrior, đặc biệt là combo, Cyclone, bay, cưỡi thú và đeo cánh.
+
+Chưa cần thay đổi trang phục fantasy ở giai đoạn kiểm tra kỹ thuật này.
+
+Giai đoạn 2 — Mở rộng sang sáu class
+
+Dùng chính ba bộ tai và đuôi trên để kiểm tra Battlemage, Archer, Mechanic, Assassin và Cleric.
+
+Xác định những class nào cần quy tắc che khuất riêng.
+
+Giai đoạn 3 — Hoàn thiện sáu loài
+Tài sản	Tổng sprite mục tiêu
+6 bộ tai	48
+6 bộ đuôi chuyển động tối ưu	136
+8 kiểu đầu	64
+Tổng	248
+Trừ 32 sprite đầu đã có nếu dùng lại được	216 sprite mới
+
+Con số 216 là mục tiêu cơ sở, chưa bao gồm mask và các sprite ngoại lệ. Phần việc đặt điểm neo và kiểm tra tương thích vẫn phải tính riêng.
+
+16. Phán quyết cuối cùng
+Tiêu chí	A. Cố định	B. Tự chọn thân chung	C. Thân riêng
+Tiết kiệm công vẽ	9.5	9.5	2.0
+Tiết kiệm công tích hợp	9.0	7.0	3.0
+Dễ kiểm tra lỗi	9.0	7.0	4.0
+Chống bản sao	8.5	9.7	9.8
+Tự do tạo nhân vật	7.5	9.8	9.8
+Khả năng mở rộng	8.0	9.7	3.0
+Phù hợp pipeline hiện tại	9.2	9.5	3.0
+Đánh giá tổng thể của mình	8.7/10	9.2/10	4.5/10
+
+Nếu bạn hỏi mình có đáng cho phép mọi loài chơi mọi class hay không, mình trả lời là có, với điều kiện giữ chung cơ thể và chuẩn hóa hệ thống gắn đuôi.
+
+Bạn đã có kiến trúc tách đầu, shader nhuộm tóc và điểm neo theo từng frame. Đây chính là những phần nền tảng giúp phương án B trở nên khả thi.
+
+Điều cần nhớ nhất là:
+
+6 class × 6 loài = 36 tổ hợp nhân vật.
+Chỉ cần 6 bộ animation thân nếu giữ chung hình thể.
+Khoảng 184 sprite tai và đuôi theo cấu hình tối ưu đề xuất.
+Khoảng 1.120–1.128 điểm neo hông cơ bản cần quản lý.
+Khoảng 6.720–6.768 trường hợp ghép thân và loài cần kiểm tra.
+
+Bạn sẽ tốn thêm công lập trình, thiết lập điểm neo và kiểm tra mỹ thuật, nhưng không phải nhân sáu khối lượng vẽ animation thân. Đó là lý do mình vẫn chọn B cho Asteria.
+

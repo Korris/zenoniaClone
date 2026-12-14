@@ -1,0 +1,406 @@
+ChatGPT (pham tan) https://chatgpt.com/c/6b1e527f-7c90-83ec-a156-9b2fd0811346, round 2, 13/12/2026 ~16:00, shots v2/ingame-depth-pass2/
+
+ART REVIEW VÒNG 2 — SUNSHORE BEACH
+Bản đầu 7,8 → Vòng 1 8,6 → Vòng 2 8,95/10.
+Sau khi xem kỹ cả 8 ảnh, mình đánh giá Sunshore Beach đã tiến rất gần chất lượng mỹ thuật mục tiêu. Nền repaint 80 px/ô là một bước tiến lớn, đặc biệt ở vách đá, xương, cầu tàu và sự chuyển tiếp giữa các lớp địa hình.
+Ảnh 8 đã đạt mức mình có thể duyệt về mặt môi trường. Ảnh 6 có chất lượng minh họa rất tốt.
+Tuy nhiên, có một vấn đề mà mình phải điều chỉnh lại quyết định ở vòng trước: bóng runtime hiện tại vẫn chưa tạo được cảm giác chiếu sáng thống nhất với nền repaint, dù thông số đã được triển khai.
+Vòng này mình sẽ tập trung vào những điểm còn thiếu để vượt 9,0, tránh chỉnh quá tay làm mất những gì đã đạt.
+1. Chấm điểm tổng thể
+Lấy ảnh tham khảo cũ làm chuẩn về chiều sâu và tong-mau làm chuẩn về phong cách Vivid Chibi Fantasy — Hand-Painted Cel V1.0.
+Tiêu chí	Bản đầu	Vòng 1	Vòng 2	Tham khảo
+Chiều sâu không gian	8,2	8,8	9,2	9,2
+Vật thể gắn kết mặt đất	7,0	8,1	8,7	9,2
+Bóng đổ và ánh sáng	6,8	7,9	8,4	9,0
+Đồng nhất nét vẽ	7,8	8,3	9,0	9,3
+Độ sắc nét	9,0	9,1	9,3	8,5
+Màu sắc	9,0	9,1	9,3	8,6
+Mật độ và bố trí thực vật	6,5	9,0	9,2	9,4
+Cảm giác thế giới tự nhiên	7,2	8,6	8,9	9,3
+TỔNG THỂ	7,8	8,6	8,95	9,1
+Điểm tổng là đánh giá thị giác tổng hợp có trọng số, ưu tiên chiều sâu, ánh sáng và độ gắn kết môi trường.
+So sánh với ảnh tham khảo
+Hiện tại game mình đã vượt ảnh tham khảo ở ba khía cạnh:
+Độ sắc nét của hình khối.
+Độ tươi và phân tách màu.
+Khả năng nhận diện nhân vật, quái, vật thể khi chơi.
+Còn thua chủ yếu ở ba khía cạnh:
+Cảm giác vật thể có trọng lượng.
+Sự thống nhất giữa bóng vẽ sẵn và bóng runtime.
+Sự ngẫu nhiên tự nhiên của những vật thể nhỏ.
+Khoảng cách đã thu hẹp rất nhiều.
+2. Chấm riêng từng khu vực
+Ảnh	Khu vực	Điểm	Đánh giá
+1	Bãi tây 900p	9,0	Cân bằng, màu đẹp, bóng dừa và ghế còn yếu
+2	Bãi tây 720p	8,9	Đọc hình tốt, chi tiết cực nhỏ hơi chìm
+3	Bãi tây 1080p	9,1	Sắc nét, thấy rõ chất lượng asset và lỗi tiếp xúc
+4	Điểm xuất phát	8,6	Biển đẹp, cát thoáng, một cụm đá có độ trong suốt bất thường
+5	Chân cầu thang đền	8,8	Khoảng trống hợp gameplay, bóng quái còn khá tròn
+6	Cầu tàu	9,3	Chất liệu gỗ, ánh sáng và bóng vẽ sẵn rất tốt
+7	Trại quái bờ tây	9,1	Bố cục biển, đá, thực vật rất thuyết phục
+8	Bãi cỏ chân vách tây	9,4	Khu vực hoàn thiện nhất, gần phong cách mục tiêu nhất
+Ảnh 8 — Chuẩn chất lượng cho các map tiếp theo
+Đây là khu vực mình thích nhất.
+Có đủ các lớp:
+Cát và hạt cát nhỏ.
+Sỏi, vỏ sò và xương.
+Đá thấp phía trước.
+Cỏ và hoa thấp.
+Cây lá dài và bụi cây.
+Cây dừa.
+Vách đá phía sau.
+Các lớp chồng lên nhau hợp lý, có sự thay đổi chiều cao, mật độ và màu sắc.
+Đặc biệt, mặt đá repaint đã có mảng sáng kem, trung gian cam đào, bóng tím mận và viền nâu đậm. Chất liệu gần tong-mau hơn bản cũ rất nhiều.
+Chốt lấy ảnh 8 làm benchmark môi trường của dự án.
+Có một điểm nhỏ cần lưu ý. Viền một số tảng đá lớn và xương vẫn hơi dày so với nét thực vật. Mình chưa yêu cầu repaint thêm vì mức chênh lệch hiện tại chấp nhận được ở camera gameplay.
+3. Cây dừa đã hòa vào nền chưa?
+Vòng trước 8,3 → Vòng này 8,9/10
+Thành phần	Vòng trước	Vòng này
+Thiết kế cây dừa	9,3	9,3
+Màu sắc	9,2	9,3
+Tỉ lệ	9,1	9,3
+Hòa hợp với thực vật	8,9	9,4
+Tiếp xúc gốc với đất	7,9	8,9
+Bóng đổ	7,1	8,0
+Hòa vào môi trường	8,3	8,9
+Cảm giác sticker còn không?
+Còn rất nhẹ, khoảng 10–15% theo cảm nhận thị giác.
+Cây dừa ở ảnh 5 đã hòa nền rất tốt. Cụm lá phía trước gốc che đúng phần tiếp xúc giữa thân và đất.
+Hai cây ở ảnh 7 cũng tự nhiên hơn rõ rệt nhờ thực vật xung quanh và đá phía sau.
+Cây dừa ở đảo cỏ nhỏ phía dưới ảnh 8 vẫn còn cảm giác đứng trên một mảng xanh tương đối sáng.
+Điểm còn thiếu
+Hãy nhìn cây dừa phía trên nhân vật trong ảnh 3.
+Cây cao gần 300 px ở khung 1080p, tán rộng hơn 200 px. Tuy nhiên, vùng bóng trên mặt đất chưa thể hiện được đầy đủ khối lượng của tán cây.
+Mình thấy vùng tối quanh gốc và một số vùng tối mềm trên cỏ, nhưng chưa đọc rõ được hình chiếu tán lá giống tong-mau.
+Đây là nguyên nhân chính khiến cây chưa đạt 9,3.
+Quyết định
+Duyệt toàn bộ sprite cây dừa.
+Giữ scale 0,94–1,06.
+Giữ 56 cây đã có cỏ che gốc.
+Giữ quy tắc cây chỉ mọc trên cỏ.
+Không tăng mật độ cây dừa.
+Chỉ sửa phần bóng chiếu.
+Không cần vẽ lại cây dừa.
+4. Vỏ sò, sỏi và sao biển
+Vòng trước 7,5 → Vòng này 8,6/10
+Tiêu chí	Vòng trước	Vòng này
+Chất lượng sprite	9,1	9,1
+Màu sắc	9,0	9,1
+Kích thước	8,0	9,0
+Đa dạng scale	7,1	8,9
+Phân bố	7,2	8,6
+Tiếp xúc mặt cát	6,4	8,3
+Tính tự nhiên	7,3	8,6
+Chấm từng loại
+Loại	Vòng trước	Vòng này
+Vỏ sò hồng	7,4	8,7
+Vỏ sò trắng	7,7	8,8
+Vỏ ốc xoắn	7,8	8,6
+Sao biển	7,6	8,2
+Sỏi đôi	7,1	8,7
+Sỏi cụm	7,5	8,5
+Hạt cát nhỏ	—	9,1
+Những gì đã làm tốt
+A. Kích thước đã hợp lý
+Vỏ sò nhỏ hơn giúp phân biệt rõ vật thể môi trường với vật phẩm rơi.
+Đặc biệt ảnh 4 và 7, mình thấy tỉ lệ giữa nhân vật, vỏ sò và chiều rộng bãi biển đã hợp lý.
+B. Xoay sprite có hiệu quả
+Cảm giác lặp lại giảm rõ rệt so với vòng trước. Những viên sỏi đôi đã tạo được nhiều hướng khác nhau.
+C. 2.480 cụm hạt cát rất hiệu quả
+Đây là một thay đổi nhỏ nhưng đóng góp lớn.
+Nhìn ảnh 3 và 5, các hạt nhỏ làm cho cát có chất liệu và có thước đo kích thước. Khoảng trống lớn vẫn sạch, không bị nhiễu.
+Duyệt số lượng 2.480 cụm. Không tăng thêm.
+Ba vấn đề còn lại
+P1 — Một số cụm đang dính nhau quá chặt
+Ví dụ:
+Ảnh 1–3, cụm sỏi phía trên bên phải đảo cỏ.
+Ảnh 5, cụm vỏ ốc phía trên bên trái nhân vật.
+Ảnh 7, cụm vỏ sò và sỏi phía trên nhân vật.
+Ảnh 8, hai vỏ sò hồng và cụm hai sao biển gần phía dưới.
+Một số cụm tạo cảm giác nhiều sprite bị gom vào cùng một điểm spawn.
+Đặc biệt cụm sỏi ở ảnh 3 trông hơi giống một chuỗi hạt.
+P1 — Sao biển vẫn hơi nổi
+Sao biển phía trên bên phải cây dừa ở ảnh 3 là ví dụ rõ nhất.
+Bên dưới sao biển vẫn có một vệt tối kéo xuống khá xa so với độ dày thực tế của vật thể. Có thể một phần đến từ bóng có sẵn trong asset hoặc lớp bóng khác. Chỉ qua ảnh chụp chưa xác định được chính xác lớp nào.
+P2 — Một số vật thể nhỏ thiếu sự tương tác với cát
+Trong tong-mau, một phần đá vụn hoặc vỏ sò có cảm giác chìm nhẹ vào cát.
+Ở build hiện tại, phần lớn đường viền dưới của sprite vẫn hiện đầy đủ.
+Sand Scatter V2.1 — Chốt sửa
+Giữ nguyên 453 vật và 2.480 cụm hạt cát.
+Thông số	Chốt V2.1
+Vật đứng riêng	40%
+Vật thuộc cụm 2–3	45%
+Vật thuộc cụm 4–5	15%
+Bán kính cụm nhỏ	0,38–0,65 ô
+Bán kính cụm lớn	0,65–1,00 ô
+Số vật chính tối đa trong cụm	2
+Khoảng hở giữa hai sprite thông thường	3–9 px ở 720p
+Tỉ lệ cặp được phép chồng nhẹ	15%
+Mức chồng tối đa	10% chiều rộng vật nhỏ hơn
+Xác suất hai sprite giống nhau trong cụm	≤20%
+Xác suất hai sao biển trong cùng cụm	≤8%
+Tính khoảng hở theo phần pixel nhìn thấy của sprite, có xét scale và góc xoay.
+Với các sprite sỏi đã chứa sẵn 2–3 viên, cần tính theo số viên nhìn thấy. Một cụm sử dụng ba sprite sỏi đôi thực tế đã có sáu viên.
+Giới hạn khoảng 5 viên sỏi nhìn thấy trong một cụm thông thường.
+Bóng vật thể nhỏ
+Loại	Contact α	Cast α	Độ dài tối đa ở 720p
+Sao biển	0,30	0,08	0,8 px
+Vỏ sò	0,35	0,12	1,2 px
+Vỏ ốc	0,40	0,18	2,0 px
+Sỏi	0,38	0,15	1,5 px
+Softness 0,45–0,65 px ở 720p.
+Bóng phải bám theo phần đáy sprite sau khi xoay.
+Bóng tiếp xúc chồng vào vật thể 1 px.
+Kiểm tra và loại bỏ bóng kép từ asset.
+Với khoảng 30% vỏ sò và sỏi, che nhẹ 1–2 px đáy bằng màu cát địa phương.
+Không cần bổ sung hiệu ứng phát sáng hay hạt lấp lánh trực tiếp vào vỏ sò.
+Mục tiêu Sand Scatter sau chỉnh 9,0–9,2.
+5. Hướng bóng nền repaint và bóng runtime có cùng nhau không?
+Kết luận: Chưa hoàn toàn đồng nhất
+Đây là phần quan trọng nhất của vòng review này.
+Sau khi nền repaint hoàn thành, mình có đủ ví dụ để đối chiếu giữa các vật thể tĩnh và động.
+Vật thể	Ảnh	Hướng bóng nhìn thấy
+Xương lớn	8	Sang phải, hơi chếch lên
+Đá nhỏ cạnh xương	8	Sang phải, gần ngang
+Đá trên bãi cát	7	Sang phải, hơi xuống
+Vỏ ngọc trai lớn	6	Sang phải, hơi lên
+Thùng gỗ	6	Sang phải, hơi xuống
+Quầy hàng	6	Sang phải và xuống, có vùng tối dưới mái
+Chân vách đá	8	Chủ yếu là vùng tối sát chân
+Ghế nghỉ	1–3	Bóng nhìn thấy chủ yếu phía dưới
+Dừa	1–3, 7–8	Hình chiếu chưa đủ rõ để xác nhận góc
+Quái pháp sư	5	Phải, hơi lên, dạng oval
+Sứa bay	7	Phía dưới, lệch phải nhẹ
+Các hướng trên là ước lượng thị giác từ screenshot. Những bóng ngắn hoặc vùng tối tiếp xúc không đủ cơ sở để đo chính xác góc chiếu.
+Nền repaint có xu hướng chung là chiếu sang phải, gần ngang, với một số ngoại lệ nhỏ.
+Thông số runtime đã đặt phải-lên 15° nhưng kết quả hiển thị của một số vật thể vẫn tạo cảm giác bóng nằm phía dưới. Vì vậy cần kiểm tra cả cách dựng silhouette và điểm neo.
+Quyết định của mình
+Chọn hướng bóng thống nhất sang phải, chếch lên 8°.
+Thông số	Vòng 2	Vòng 3
+Góc chiếu	Phải-lên 15°	Phải-lên 8°
+Vector màn hình, Y xuống	(0,966; −0,259)	(0,990; −0,139)
+Vector Unity, Y lên	(0,966; 0,259)	(0,990; 0,139)
+Sai số chấp nhận cho bóng nền	—	±12°
+Lý do mình thay đổi quyết định là nền repaint hiện đã hoàn chỉnh và có nhiều bóng vẽ sẵn gần phương ngang hơn dự kiến ban đầu. Góc 8° là điểm cân bằng giữa tong-mau và nền thực tế.
+Không repaint lại toàn bộ bóng nền. Chấp nhận những khác biệt nhỏ do phong cách hand-painted.
+Những vùng tối ngay dưới quầy hàng, thân đá, chân vách và gầm cầu thuộc loại che khuất ánh sáng cục bộ, không bắt buộc kéo theo hướng bóng mặt trời.
+6. Vấn đề thực sự của hệ thống bóng hiện tại
+Shadow V2.0 — 8,4/10
+Thông số màu mới đã cải thiện tốt.
+Màu Multiply #684B58 phù hợp nền cát vàng cam. Những vùng tối có sắc nâu mận nhẹ, hòa hợp với viền vật thể hơn trước.
+Tuy nhiên, hình dạng của bóng runtime còn thiếu chất cel-shading.
+So sánh trực tiếp trong ảnh 8
+Hãy nhìn:
+Bóng bộ xương bên trái.
+Bóng cụm đá dưới chân nhân vật.
+Bóng cây dừa ở đảo cỏ phía dưới bên phải.
+Bóng xương và đá có hình rõ, cạnh tương đối sắc, tiếp xúc chặt.
+Bóng cây dừa khá khó đọc, nhất là phần tán.
+So sánh trong ảnh 1
+Hai ghế nghỉ có vùng bóng dưới chân, nhưng bóng vẫn mang cảm giác một mảng oval mềm. Chưa thấy rõ hình dáng tựa ghế và khung ghế được chiếu lên mặt cát.
+So sánh trong ảnh 5
+Bóng quái pháp sư có độ đậm hợp lý nhưng vẫn khá giống một hình ellipse.
+Trong tong-mau, bóng quái và ghế mô phỏng tương đối rõ đường bao vật thể.
+Đây là điểm phân biệt lớn nhất còn lại giữa build và tong-mau.
+7. Shadow & Grounding V2.1 — Thông số chốt
+7.1. Những gì giữ nguyên
+Thông số	Quyết định
+Màu Multiply	Giữ #684B58
+Trần alpha	Giữ 0,60
+Grade môi trường	Giữ nguyên
+Độ sáng cát	Giữ nguyên
+Màu nước	Giữ nguyên
+Mảng tối dưới cụm cỏ	Giữ nguyên
+Contact shadow	Giữ phần lớn thông số hiện tại
+Không tăng độ đậm bóng toàn map. Việc cần làm là kiểm soát hình dạng và độ sắc của từng lớp bóng.
+7.2. Chỉnh riêng từng vật thể
+H là chiều cao hiển thị của sprite. Độ dài bóng tính từ gốc đến điểm chiếu của đỉnh vật thể, softness tính ở 720p.
+Vật thể	Contact α	Cast α	L/H	Softness
+Cây dừa	0,52	0,46	0,55	0,85 px
+Ô dù	0,48	0,43	0,50	0,85 px
+Ghế nghỉ	0,48	0,41	0,40	0,75 px
+Bụi cây	0,42	0,32	0,28	0,75 px
+Cỏ lá dài	0,34	0,27	0,32	0,65 px
+Cỏ lá tròn	0,32	0,24	0,23	0,65 px
+Hoa	0,32	0,25	0,27	0,65 px
+Quái đứng	0,45	0,39	0,42	0,85 px
+Nhân vật đứng	0,46	0,39	0,42	0,85 px
+Nhân vật bay	0,22	0,32	0,38	1,40 px
+Quái bay	0,20	0,30	0,35	1,50 px
+Đây là các giá trị đề xuất cho build tiếp theo, cần kiểm chứng bằng hình ảnh render cuối cùng.
+7.3. Cách dựng bóng silhouette
+Đây là yêu cầu quan trọng hơn điều chỉnh alpha.
+Bóng cây dừa cần có ba phần đọc được:
+Phần gốc tiếp xúc với đất.
+Phần thân cong kéo dài từ gốc.
+Phần tán xòe thành các thùy lá.
+Đối với sprite tĩnh, mình ưu tiên dùng bóng silhouette vẽ hoặc dựng sẵn riêng cho từng loại cây, ghế và ô dù.
+Thành phần bóng dừa	Giá trị
+Chiều dài chiếu	0,55 H
+Chiều rộng tán bóng	0,65–0,80 chiều rộng tán thật
+Chiều dày tán bóng theo Y	0,20–0,26 H
+Chiều rộng thân bóng	0,65–0,80 chiều rộng thân thật
+Alpha thân	0,46
+Alpha tán	0,40–0,43
+Alpha tối dưới tán	0,10
+Số thùy lá chính nhìn thấy	4–6
+Ví dụ cây dừa cao 240 px trong ảnh 900p, điểm chiếu đỉnh cây sẽ cách gốc khoảng 132 px, tương ứng khoảng 131 px sang phải và 18 px lên trên.
+Bóng phải nối từ gốc đến tán, có thể kéo từ cỏ sang cát.
+Luật cây chỉ mọc trên cỏ vẫn giữ nguyên. Bóng cây được phép đổ lên cát.
+Điểm cần kiểm tra trong code
+Trước khi thay bảng alpha, hãy tạm hiển thị riêng lớp cast với màu đen và alpha 1,0 trong chế độ debug.
+Kiểm tra lần lượt:
+Bóng có thực sự lấy silhouette của sprite không.
+Điểm neo có nằm ở đáy phần pixel đục không.
+Có phải bóng đang bị nén thành một ellipse quá mỏng không.
+Bóng có bị giới hạn bởi mask của đảo cỏ không.
+Có lớp nền hoặc thực vật nào đang che gần hết bóng chiếu không.
+Điểm cuối bóng có thực sự nằm ở khoảng cách L/H đã đặt không.
+Hướng và vị trí bóng có thay đổi sai khi sprite bị flip hoặc xoay không.
+Từ screenshot, mình chưa thể khẳng định nguyên nhân kỹ thuật nào trong danh sách này đang xảy ra. Nhưng kết quả hình ảnh hiện chưa thể hiện đủ độ dài và đường bao mà bảng thông số hướng tới.
+8. Có một chi tiết bất thường ở ảnh 4
+Phía bên phải nhân vật, gần cụm vỏ sò trắng, có một cụm đá lớn màu nhạt, gần như trong suốt.
+Trong cùng khung hình, các tảng đá phía xa bên phải lại hoàn toàn đục.
+Đây là điểm mình muốn kiểm tra trước khi duyệt production.
+Nếu đó là hiệu ứng làm mờ vật cản khi nhân vật đi phía sau thì có khả năng vùng kích hoạt đang quá rộng. Cụm đá này nằm khá xa nhân vật trên màn hình.
+Nếu là hiệu ứng đá chìm trong cát có chủ đích, cần làm rõ hình khối hơn.
+Quyết định
+Vật thể địa hình thông thường có alpha 1,0.
+Chỉ kích hoạt fade nếu phần hình nhìn thấy của vật thể thực sự che nhân vật.
+Alpha khi che nhân vật 0,40–0,50.
+Thời gian fade vào 100–130 ms.
+Thời gian trở lại 150–180 ms.
+Các viên đá thấp không che nhân vật giữ alpha 1,0.
+Nếu phần này được vẽ trực tiếp vào nền thì chỉ cần kiểm tra và sửa cục bộ cụm đá đó.
+9. So sánh 720p / 900p / 1080p
+Việc chụp cùng một góc ở ba độ phân giải rất hữu ích. Có thể thấy camera giữ bố cục và tỉ lệ thế giới khá ổn định.
+Tiêu chí	720p	900p	1080p
+Độ sắc nét	8,9	9,3	9,5
+Nhận diện nhân vật	9,1	9,4	9,5
+Chi tiết thực vật	8,8	9,3	9,5
+Chi tiết cát	8,5	9,1	9,3
+Độ gắn kết vật thể	8,9	8,8	8,7
+Khả năng đọc HUD	8,8	9,2	9,4
+Tổng thể khu vực	8,9	9,0	9,1
+FPS tại thời điểm chụp	60	50	50
+720p
+Ưu điểm:
+Các mảng màu hòa vào nhau tốt.
+Cây dừa, ghế, quái và nhân vật vẫn dễ nhận diện.
+Viền sprite đủ mạnh để chơi.
+Một số sai lệch nhỏ ở bóng khó nhận ra hơn.
+Hạn chế:
+Chi tiết lá bò nhỏ bắt đầu chìm.
+Hạt cát cực nhỏ có thể khó thấy.
+Một số nét hoa và đầu lá gần ngưỡng một pixel.
+Duyệt chất lượng 720p cho mobile.
+900p
+Đây là độ phân giải cân bằng nhất để làm chuẩn art review.
+Có đủ độ phân giải để nhìn rõ mặt đá, đường viền và bóng. Đồng thời vẫn phản ánh đúng cảm giác chơi ở camera thông thường.
+Chọn 900p làm chuẩn review mỹ thuật chính.
+1080p
+Đây là bản đẹp nhất về độ sắc nét.
+Mặt lá, thân dừa, shading nhân vật và các lớp hoa có chất lượng tốt. Nền 80 px/ô đáp ứng tốt góc camera này.
+Tuy nhiên, độ phân giải cao cũng làm lộ rõ hơn:
+Bóng sao biển.
+Các cụm sỏi dính nhau.
+Đáy thân dừa.
+Chênh lệch độ mềm giữa bóng nền và bóng runtime.
+Chọn 1080p làm chuẩn kiểm tra lỗi asset và grounding.
+Thông số scale theo độ phân giải
+Dùng hệ số screenHeight / 720 cho thông số bóng quy định theo pixel màn hình trong cùng mức zoom.
+Thông số	720p	900p	1080p
+Hệ số	1,00	1,25	1,50
+Softness bóng dừa	0,85 px	1,06 px	1,28 px
+Softness bóng ghế	0,75 px	0,94 px	1,13 px
+Softness bóng sò	0,50 px	0,63 px	0,75 px
+Độ dài bóng sao biển tối đa	0,8 px	1,0 px	1,2 px
+Giữ nguyên alpha, mật độ môi trường, scale thế giới và tỉ lệ L/H giữa các độ phân giải.
+10. Ground Cover và Grass Edge có cần chỉnh tiếp không?
+Ground Cover V1.1 — 9,3/10
+Chốt production.
+Mật độ hiện tại rất tốt. Ảnh 8 cho thấy sự phân bổ giữa lá dài, lá tròn, hoa dại và bụi cây đã đạt yêu cầu.
+Giữ nguyên:
+1.482 cây.
+Cụm 3–7 cây.
+Khoảng trống 25–35%.
+Scale và biến thiên màu hiện tại.
+Mảng tối chung dưới các cụm.
+Cỏ che gốc dừa.
+Grass Edge V1.1 — 9,0/10
+Chốt production, giữ luật cây chỉ mọc trên cỏ.
+Việc không triển khai 15% cây bò ra cát vẫn cho kết quả tốt. Nhìn ảnh 7 và 8, ranh giới địa hình rõ ràng, sạch và dễ đọc.
+Một vài đoạn mép cỏ vẫn còn các chấm xanh tròn tương đối lớn, nhưng đây là đặc điểm của nền. Mức độ hiện tại chưa đáng để mở thêm một vòng repaint.
+Không cần tăng số lượng 5.439 mảnh.
+11. Hiệu năng cần được chú ý
+Có một thay đổi đáng quan tâm so với vòng trước.
+Khu vực	FPS trên ảnh	Frame time
+Bãi tây 720p	60	16,7 ms
+Bãi tây 900p	50	20,0 ms
+Bãi tây 1080p	50	20,0 ms
+Điểm xuất phát	48	20,9 ms
+Chân cầu thang	58	17,3 ms
+Cầu tàu	50	19,9 ms
+Trại quái	60	16,7 ms
+Bãi cỏ chân vách	48	20,7 ms
+Đây là số đo tức thời trên screenshot, chưa đủ để kết luận nguyên nhân giảm FPS thuộc về bóng, repaint hay hệ thống khác.
+Tuy nhiên, trước khi bổ sung thêm chi phí render, mình sẽ đặt mục tiêu:
+720p duy trì 60 FPS.
+900p hướng tới 60 FPS.
+1080p hướng tới 60 FPS trên thiết bị mục tiêu.
+Tổng frame time mục tiêu ≤16,67 ms.
+Quyết định tối ưu
+Bake bóng dừa, ghế, ô dù tĩnh theo chunk.
+Batch các cụm hạt cát và vật trang trí nhỏ.
+Bóng dưới thực vật tĩnh có thể gộp vào texture hoặc mask của chunk.
+Giữ bóng nhân vật và quái ở runtime.
+Không tạo một render pass riêng cho từng vật nhỏ.
+Đo lại bằng đoạn chơi 30–60 giây ở cả khu vực trống và khu vực dày cây.
+Không giảm mật độ thực vật để đổi lấy hiệu năng trước khi có kết quả profiling.
+12. Checklist cuối cùng để vượt 9,0
+Ưu tiên	Công việc	Quyết định
+P0	Kiểm tra silhouette và điểm neo bóng runtime	Bắt buộc
+P0	Kiểm tra cụm đá trong suốt ở ảnh 4	Bắt buộc
+P1	Hướng bóng phải-lên 8°	Chốt
+P1	Làm rõ bóng tán dừa, ô dù và ghế	Chốt
+P1	Giảm softness bóng vật thể đứng	Chốt
+P1	Giảm bóng sao biển và vỏ sò	Chốt
+P1	Giãn các cụm sỏi, tránh sprite chồng nhau	Chốt
+P1	Đo và tối ưu frame time	Chốt
+P2	Che nhẹ đáy một số vật trang trí bằng cát	Nên làm
+—	Repaint nền lần nữa	Không cần
+—	Tăng mật độ cây và hoa	Không cần
+—	Vẽ lại cây dừa	Không cần
+—	Chỉnh grade màu toàn map	Không cần
+—	Tăng hạt cát	Không cần
+Điểm kỳ vọng sau V2.1
+Tiêu chí	Vòng 2	Mục tiêu V2.1
+Chiều sâu	9,2	9,4
+Vật thể gắn kết mặt đất	8,7	9,2
+Bóng đổ và ánh sáng	8,4	9,1
+Đồng nhất nét vẽ	9,0	9,1
+Độ sắc nét	9,3	9,3
+Màu sắc	9,3	9,3
+Mật độ thực vật	9,2	9,2
+Thế giới tự nhiên	8,9	9,2
+TỔNG	8,95	9,2–9,3
+Kết luận của Art Director
+Sunshore Beach hiện đã đạt khoảng 95% ý đồ mỹ thuật của mình.
+Nếu chỉ xét chất lượng hình ảnh của ảnh 6, 7 và 8, mình đã có thể duyệt để đưa vào game.
+Nền repaint 80 px/ô thành công. Ground Cover thành công. Grass Edge thành công. Sand Scatter đã đúng hướng. Bảng màu hiện tại cũng nên được khóa lại.
+Phần còn lại tập trung vào bóng và tiếp xúc mặt đất.
+Điểm mình muốn dev nhớ nhất ở vòng tiếp theo là bóng trong tong-mau cũng là một phần của nét vẽ Hand-Painted Cel. Bóng cần có hình khối, đường bao và hướng chiếu đủ rõ. Một vùng tối mềm dưới chân vật thể chỉ giải quyết được tiếp xúc, chưa thể hiện đầy đủ chiều cao và thể tích.
+Mình chốt vòng tiếp theo làm Shadow & Grounding V2.1 + Sand Scatter V2.1, sau đó review lần cuối ở đúng các góc ảnh 1, 4, 5, 7 và 8.
+Không mở thêm vòng t
+Latest response
+6.3 Astra Light
+Outputs
+Create an output
+Sources
+ingame-west-beach-900p.jpg
+depth-reference.jpg
+tong-mau.jpg
+west-beach-900p_1.jpg
+west-grass-900p_1.jpg
+temple-foot-900p_1.jpg
+Show 9 more

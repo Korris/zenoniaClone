@@ -1,0 +1,62 @@
+Sunshore line weight (13/12/2026 ~11:45), ChatGPT Tan Pham (pham tan out of usage until 12:58), chat https://chatgpt.com/c/6b1e1ee8-d9e0-83ec-ad49-ac35448ae6e2
+User (verbatim): "đá đang vẽ viền quá dày, trong khi cây dừa và nhân vật viền mỏng"
+Sent: tong-mau, Color Bible, in-game noon temple-stairs shot, measurement sheet (rock ink p75 6-9 screen px vs palm 2-3, hero ~3, monster 1-2), option B prototype.
+Verdict: B+ (code thinning on the joined picture, per line class; no repaint of the 16 chunks, keep layout / collision / seams).
+  screen px at 1600x900 default camera     target      colour
+  rock / cliff outer outline               2.0-2.8     #57404B
+  small rock outer outline                 1.8-2.5     #57404B
+  block gaps between rock blocks           1.2-1.8     #705047
+  cracks inside rocks                      0.8-1.2     #89604F
+  stair (wood) outer outline               2.0-2.5     #50332D
+  stair inner lines                        1.0-1.5     #865135
+  P0 outer p75 2.2-2.8, p90 <= 3.2 (~1.2-1.55 px on the source texture). P1 drop near-black brown on rock -> warm purple-brown; keep cracks / gaps; no jaggies / broken lines / colour bleeding.
+Prototype B (uniform ~2.2 src px) scored: consistent line weight 8.5, matches tong-mau 8.0 (also: tong-mau has more natural grass, denser plants, softer rock contrast, clearer shadow direction).
+
+Round 2 (~11:55, same chat): full-map B+ v1 (outer 6.1 -> 4.4 screen px mean incl. soft edge, gaps 6.9 -> 2.8, cracks 3.1 -> 1.8, wood outer 4.6 -> 4.2, wood inner 4.5 -> 2.7;
+sprites same metric: palm 3.2-3.8, bush 2.6, hero 2.7, monsters 1.6-1.9). Scores: consistent line weight 8.7, matches tong-mau 8.3.
+Round 3 asks: rock outer 3.2-3.6, wood outer 3.0-3.5, wood inner 1.8-2.2 (gaps / cracks keep); stair lines continuous (no blotches); leftover black
+pockets in deep crevices read as shadow not ink; ruins / wreck / bridge: sharp core, 25-30 % narrower transition. For tong-mau 9: grass sat -12-18 %,
+value -5-8 %, lime -> natural green #9DD43F / #53AE3D; +30-40 % plant clumps on grass (not on paths); rock light/dark contrast -10-15 %.
+
+Round 3 (~12:05, same chat) ACCEPTED: rock outer 3.4, wood outer 3.2, wood inner 2.1, gaps 2.8, cracks 1.8 screen px (mean incl. soft edge); stair gaps one
+continuous line (STAIR_INK_V); deep-crevice pockets recoloured to rock shadow #5A4250; grass hue +9, sat x0.85, value x0.935; rock / timber contrast -12 %,
+sat x0.93; bushes 110 -> 150, grass / flowers 230 -> 285 (palms unchanged). Scores: consistent line weight 9.4, matches tong-mau 9.1 ("đạt mốc 9";
+offline frames without runtime light / shadows). Optional micro polish for ~9.3-9.5: 5-8 % more pebbles / shells / lone grass on the big empty central
+sand; break the rhythm of 10-15 % of the longest north-edge rock rows; pier wood sat -3-5 %.
+Images: plans/261213-1120-sunshore-rock-line-weight/review/r3-1-temple-before-after.png, r3-2-views-after.png, r3-3-overview-after.jpg
+
+Round 4 (~12:20, same chat, REAL in-game shots of build E:\zbuilds\sunshore-vivid3 12:15 = round-2 ground). User: "nét vẽ bên trong đá đang bị mềm, có thể do vẽ lại viền
+hoặc do map bị zoom to, tui không chắc. Giờ map trông lệch lệch". In-game score of that build: "đá sắc, rõ khối như sprite" 6.6, "giống tong-mau" 7.2.
+Cause (ChatGPT confirms my diagnosis): P0 the ink test (max channel < 0.42) also took the dark purple SHADOW FACES of the rocks, which were then thinned /
+filled / recoloured = flat, soft rock interiors; P1 the redrawn line was too thin, too light, blurred and broken in places (ground 40 px / tile is magnified
+x1.8, x2.16 at 1080p, sprites only x1.1-1.35); the centreline redraw also bent the hand-drawn curves -> "lệch" vs the crisp sprites. Rock contrast -12 % a
+minor factor; grass tone not a cause.
+Decision "D+": keep the painted line, only shave it evenly (no centreline redraw, no blur), only near-black ink; screen px incl. soft edge: rock outer
+3.8-4.4 (core 2.4-3.0), gaps 2.4-2.8, cracks 1.6-2.0; outer #4F3B42..#57404B, inner #6A5257; rock contrast -4..-6 % (or 0). Expected in game 8.8-9.1 / 8.9-9.2.
+Applied: INK_V 0.27, variant dplus (default), inpaint fill, contrast -5 %. NOT YET SCORED IN GAME: needs a PC build, then re-capture + ChatGPT.
+Images: plans/261213-1120-sunshore-rock-line-weight/review/r4-1-ingame-before-after-temple.png, r4-2-ingame-after-falls.png, ingame-zoom-cliffL.png, r4-options-4.png
+
+Round 5 (13/12 ~12:45, same chat, in-game: user window shot + temple + falls of build 12:37 = D+). User: "đá đang bị răng cưa quá".
+Scores: rock sharpness / form 7.2, line quality 5.5, map-sprite unity 6.8, colour 8.5, matches tong-mau 7.0. D+ REJECTED ("đổi lỗi mềm nét thành lỗi răng cưa").
+Flags: jaggies on stair rails, rock tops, river stones; some double lines, small holes, broken lines; ground 40 px/tile x1.8 vs sprites 64 px/tile x1.125
+magnifies ground defects; rock shading still less crisp than palm leaves / monsters; grass still a flat colour carpet.
+DECISION: stop all automatic outline thinning (no D++). Ground rolled back to the original (before B). Keep round-3 grass colour, keep +35 % plants,
+drop rock contrast -12 %, drop the shave. Next: pilot "High Resolution Repaint V1" on the temple stairs area only: REPAINT (not interpolated upscale) at
+2x = 80 px/tile (full map would be 11520x7680, 16 chunks, layout / collision 100 % kept); outer rock line 3.0-3.8 screen px at 900p, gaps 2.0-2.5,
+inner 1.2-1.8, outer colour #39272E-#50333D, 3-tone shading, hard colour edges, no blur; Unity bilinear, no compression, render scale 100 %; check in game
+at 720p / 900p / 1080p; extend to the 16 chunks only when the pilot scores >= 9. ChatGPT withdraws its round-3 approval (offline frames hid the problem).
+
+Pilot V1 in game (13/12 ~13:05, build with rollback + grass-only plants + hi-res temple patch; shots v2/ingame-hires-pilot/ 720p / 900p / 1080p):
+rock sharp / form 8.8, line quality 7.9, map-sprite unity 8.2, colour / shading 8.6, matches tong-mau 8.4. HR direction right (pilot clearly beats the 40 px/tile
+ground), do not roll back, do not roll out yet. V2 of the same area: outer rock line -10..15 % width and -8..12 % darkness (same hue family), natural line
+weight (main outline > main gaps > inner lines, not all equal), rock light tops less clean / "render-like", break light / dark planes more naturally, stair wood
+gaps -10 % contrast, wood grain detail -15..20 %, stone rails less bright and more like the cliff stone. If V2 ok: pilot 2 at the waterfall (diagonals,
+small round rocks, water edge). Full-map rollout gate: rock sharp >= 9.0, line quality >= 8.8, matches tong-mau >= 9.0.
+
+Pilot V2 in game (13/12 ~13:20; v2/ingame-hires-pilot-v2/ 720p / 900p / 1080p): rock sharp 8.6, line quality 8.8, unity 8.5, colour / shading 8.3, matches tong-mau 8.6;
+jaggies 9.5 (none left in the pilot). Still wrong: too many small colour patches inside each rock face (oil-paint, V1 read the forms better), rock too orange-red
+(tong-mau = cream yellow, warm brown, lighter purple shadow), outline a bit light / red vs palms and monsters; stairs fine (keep); grass lacks depth / leaves / shadow.
+DECISION Pilot V3 "Final Cel Refinement" = the art rule for all repaints: 80 px/tile; outline thickness as V2 (no more thinning); rock outline colour #50333D;
+small detail on rock faces -40..50 %; 3 main tones + highlights; rock orange-red saturation -10..15 %; rock top faces cream yellow #FFF0CB; rock shadow faces
+purple-brown #896879; stairs / rails as V2; sand, grass, layout unchanged; never blur or thin lines by code. "Đá đơn giản hơn nhưng không mềm hơn": sharp,
+deliberate light / dark edges like the palm leaves. Then the waterfall pilot. (13/12 the user approved the full-map repaint without waiting for the gate.)

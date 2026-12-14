@@ -1,0 +1,259 @@
+ART DIRECTOR REVIEW — ASTERIA STAR JOURNAL R2
+
+R2 tiến bộ rất rõ. Đặc biệt, Sheet 11 đã thay đổi hẳn chất lượng màn Skills. Hiệu ứng lật trang cũng đã giải quyết được lỗi hình học nghiêm trọng nhất của R1.
+
+Mình không trừ điểm dòng FPS debug, dữ liệu thật, sáu bộ lọc và các điều chỉnh gameplay đã thống nhất.
+
+1. Tổng điểm
+Hạng mục	R1	R2	Kết luận
+Khung sách và tab	9,5	9,6	✅ Chốt
+Bag / Equipment	8,4	9,0	✅ Đạt
+Skills	7,9	9,2	✅ Đạt
+Lật trang tại 180 ms	4,8	8,3	⚠️ Cần R3
+
+Lật trang là hạng mục cuối cùng chưa đạt ngưỡng. Điểm animation chỉ đánh giá hình ảnh tại 180 ms, chưa tính độ mượt và âm thanh.
+
+2. BAG / EQUIPMENT — 9,0/10
+Tiêu chí	Điểm
+Giống bố cục mockup	9,5
+Ô và icon vật phẩm	9,0
+Nhân vật và trang bị	9,0
+Typography	8,6
+Thẻ thông tin	8,4
+Khả năng đọc	9,1
+Đã đạt
+Kích thước icon vật phẩm cải thiện đáng kể.
+Warrior có tỷ lệ đẹp hơn R1.
+Zodiac, sao trang trí và bóng chân đã có tác dụng.
+Hai hàng filter và phân trang rất hợp lý.
+Màu sắc và chất liệu tổng thể đồng bộ.
+Những điểm còn lệch
+
+B01 — Thẻ thông tin vật phẩm, P1
+
+Ở R2-02, dòng cuối the quick button. gần như chạm đường viền dưới thẻ. Nội dung cũng đang lặp ý.
+
+Mình đề nghị rút gọn thành:
+
+Small HP Potion
+Consumable • ×20
+Restores 30% HP.
+Assigned to quick slot nếu đúng trạng thái.
+
+Giữ tối thiểu 10–12 px khoảng trống phía dưới nội dung.
+
+Ở Tyrant Cleaver, dòng Compared with Starbreaker Greatsword cũng đang quá sát nút Equip. Giới hạn chiều rộng hoặc xuống dòng có kiểm soát.
+
+B02 — Cánh và vũ khí preview, P2
+
+Hai đầu cánh vẫn hơi sát các ô mặc. Phần mũi đại đao phía trái còn lộ dưới ô Boots.
+
+Giảm sải cánh riêng trong preview thêm 5–7%.
+Dịch nhân vật sang phải khoảng 3–5 px.
+Điều chỉnh vị trí vũ khí trong preview để tránh ló ra ngoài cột trang bị.
+
+B03 — Màu tên Legendary, P2
+
+Tyrant Cleaver vẫn có màu tím tương đối nhạt. Đổi sang #A34C0D nếu Legendary, tăng font tên món khoảng 2 px.
+
+B04 — Icon mũ, P2
+
+Mũ xanh hình chóp hiện tại đơn giản hơn hẳn các icon trang bị còn lại. Nên đưa vào danh sách repaint icon vật phẩm sau này.
+
+Kết luận: Chốt Bag. Các lỗi trên sửa trong đợt polish chung, không cần làm lại bố cục.
+
+3. SKILLS — 9,2/10
+Tiêu chí	Điểm
+Giống bố cục mockup	9,5
+Nhận diện tám icon	9,7
+Chòm sao và đường nối	8,9
+Skill Details	8,8
+Rank và trạng thái	9,3
+Hotbar	9,4
+Typography	8,6
+
+Đây là màn mình hài lòng nhất ở R2.
+
+Tám chiêu bây giờ có thể nhận ra ngay ở cả cây skill lẫn hotbar. Whirlwind và Blade Cyclone tạo nhịp màu rất tốt giữa các chiêu hệ lửa.
+
+R2-04 cũng thể hiện trạng thái khóa khá rõ ràng.
+
+Những điểm còn lệch
+
+S01 — Mô tả Power Slash, P1
+
+Hiện chữ bị xuống dòng thành một dòng dài và một dòng chỉ có times.. Khoảng cách với icon phía trên cũng quá sát.
+
+Đề nghị dùng:
+
+Strike 8 times in a 160° arc.
+
+Range đã có dòng riêng trong bảng. Font 17–18 px Bold, căn giữa.
+
+S02 — Đường nối chòm sao, P2
+
+Đường nối vẫn hơi nâu và mảnh so với mockup.
+
+Tăng độ sáng vàng khoảng 20%.
+Tăng kích thước LinkStar khoảng 20%.
+Giảm độ nổi đường đã khóa khoảng 10%.
+Tránh để đường nối và nét Zodiac cắt qua tên skill.
+
+Giữ nguyên quan hệ prerequisite theo dữ liệu thật.
+
+S03 — Trạng thái locked, P1
+
+R2-04 đang thể hiện khá tốt Needs Power Slash rank 5.
+
+Tuy nhiên, với chiêu bị khóa bởi level, nhớ đổi badge 0/10 thành Lv N như đặc tả. Với khóa bởi prerequisite, giữ 0/10 và giải thích ở bảng phải là hợp lý.
+
+S04 — Dòng GATHER, P2
+
+Chữ xanh vẫn hơi nhỏ. Tăng khoảng 2 px, giảm độ nghiêng và rút gọn câu nếu dữ liệu cho phép.
+
+S05 — Icon bảng chi tiết, P2
+
+Icon Power Slash bên phải có cảm giác bị viền kép hơi dày so với mockup. Tăng phần artwork bên trong khoảng 5–7%, giảm khoảng navy giữa hai lớp viền.
+
+Kết luận: Chốt Skills. Giữ nguyên Sheet 11, vị trí tám node và hotbar.
+
+4. LẬT TRANG — 8,3/10
+Tiêu chí quan sát được	R1	R2
+Độ cong tự nhiên	5,0	8,4
+Hai mặt giấy và vị trí nội dung	6,0	9,3
+Bóng đổ	3,0	7,1
+Tư thế tại 180 ms	5,0	8,5
+Những lỗi lớn đã sửa thành công
+✅ Tờ giấy xoay quanh đúng gáy.
+✅ Gáy không còn xuyên qua icon.
+✅ Nội dung mặt sau đọc đúng chiều.
+✅ Có độ hõm ở giữa mép giấy.
+✅ Trang đích đã lộ đúng phía.
+✅ Lật ngược từ Skills về Bag hoạt động đúng hướng.
+✅ Chữ, icon và khung cùng biến dạng theo giấy.
+
+Chốt tiếp tục sử dụng BaseMeshEffect. Kết quả R2 đã chứng minh phương án này phù hợp về mặt hình ảnh.
+
+F01 — Bóng đổ còn quá nhẹ
+
+P0 — ưu tiên cao nhất R3.
+
+So sánh R2-05 với mockup, điểm khác biệt rõ nhất là nhân vật Warrior và trang Equipment bên dưới vẫn quá sáng.
+
+Ở mockup, vùng bị giấy che có bóng nâu đậm chạy dọc từ tiêu đề xuống tận thẻ vật phẩm, tạo khoảng cách thị giác rất rõ giữa hai tờ giấy.
+
+R2 đã có bóng, nhưng phần tối tập trung nhiều trên chính tờ giấy cong. Bóng tiếp xúc trên trang bên dưới còn yếu.
+
+Thông số đề xuất
+Thuộc tính	R3
+Màu	#39272E
+Alpha thực tế sát mép	40–48%
+Chiều rộng giữa trang	80–105 px
+Chiều rộng gần hai góc	50–75 px
+Khoảng cách bắt đầu bóng	0–3 px từ mép
+Đỉnh cường độ	145–205 ms
+
+Bóng phải bám theo đường cong của mép ngoài.
+
+Bag → Skills, bóng trải sang trái trên Equipment.
+Skills → Bag, bóng trải sang phải trên Skill Details.
+
+R2-06 đã thấy bóng rõ hơn chiều thuận một chút. Cần kiểm tra tính đối xứng hai hướng.
+
+F02 — Mép dưới chưa có cảm giác cuộn giấy
+
+P0
+
+Mockup có một chi tiết rất quan trọng ở góc dưới của trang đang lật. Tờ giấy cuộn lên, để lộ phần mặt khuất màu vàng nâu và viền sáng.
+
+Trong R2, cạnh dưới vẫn khá thẳng, hai góc nhọn, cảm giác giống một tấm giấy cứng đang bị uốn.
+
+Điều chỉnh
+Áp dụng biến dạng bổ sung ở 12–16% cuối chiều cao trang.
+Nâng góc dưới ngoài thêm 18–28 px tại 180 ms.
+Tạo cung cong mềm và vùng mặt khuất cao khoảng 12–20 px.
+Viền sáng kem #FFF3D5 dày 1,5–2,5 px.
+Giảm dần về 0 khi trang tiếp đất.
+
+Đây là chi tiết sẽ giúp hiệu ứng tiến gần mockup nhất sau khi sửa bóng.
+
+F03 — Góc trên quá nhọn, độ cong hơi cơ học
+
+P1
+
+R2-05 có góc trên ngoài khá nhọn và phần trên sát gáy hơi phẳng.
+
+Mockup có góc trên cong mềm giống tờ giấy vừa được kéo lên.
+
+Đề nghị:
+
+Tăng độ cong vùng 10–15% trên cùng.
+Bo mềm silhouette của góc tự do.
+Giữ nguyên độ hõm giữa hiện tại.
+Giảm nhẹ độ nghiêng bất đối xứng giữa góc trên và dưới.
+
+Không cần sửa lại toàn bộ công thức xoay.
+
+F04 — Kiểm tra hiệu năng lúc lật
+
+Mình thấy overlay ở hai ảnh lật trang hiển thị khoảng 40–41 FPS, 24,7–24,9 ms, trong khi các trang tĩnh đạt 60 FPS.
+
+Một khung hình chưa đủ để kết luận animation giật, nhưng đây là dấu hiệu cần kiểm tra bằng Profiler.
+
+Ưu tiên:
+
+Tránh cấp phát bộ nhớ trong mỗi lần cập nhật mesh.
+Chỉ cập nhật Graphic thuộc tờ giấy đang chuyển động.
+Cache mesh gốc và kết quả subdivision.
+Không rebuild layout và TMP mỗi frame nếu nội dung không thay đổi.
+Chỉ chia nhỏ mạnh vùng thực sự cần uốn.
+
+Giữ nguyên tổng thời gian 320 ms.
+
+5. FONT TIÊU ĐỀ — QUYẾT ĐỊNH CHÍNH THỨC
+
+Baloo 2 ExtraBold nghiêng hiện tại đủ đẹp để tiếp tục triển khai.
+
+Nó tròn, đậm, vui và đồng bộ với nhân vật chibi hơn font R1. Dù chưa có nét viết tay đặc trưng của mockup, mình không yêu cầu Claude tải thêm font trong vòng này.
+
+Chỉnh nhẹ:
+
+Giảm độ nghiêng khoảng 2–3° nếu có thể.
+Giảm weight một mức nếu chữ bị quá đặc.
+Giữ màu navy hiện tại.
+Giữ kích thước gần như R2.
+
+Sau này có thể thử A/B với Lobster khi chủ game cho phép.
+
+6. CHECKLIST R3 CUỐI CÙNG
+Ưu tiên	Công việc
+P0	Tăng bóng đổ của trang cong lên trang bên dưới
+P0	Tạo phần cuộn giấy ở mép dưới
+P1	Làm mềm góc trên trang cong
+P1	Sửa text sát viền thẻ Potion và Cleaver
+P1	Sửa mô tả Power Slash xuống dòng xấu
+P1	Kiểm tra hiệu năng animation
+P2	Tinh chỉnh cánh, màu tên item, đường nối và GATHER
+Phán quyết
+Hạng mục	Trạng thái
+Khung sách	CHỐT
+Bag / Equipment	CHỐT
+Skills	CHỐT
+Sheet 11	CHỐT
+Font hiện tại	Duyệt sử dụng
+Page Flip	R3 cuối
+
+Vòng tiếp theo chỉ cần tập trung gửi ảnh lật hai chiều tại 180 ms và video ngắn nếu có thể.
+
+Không cần thay đổi thiết kế tổng thể nữa. Asteria Star Journal hiện đã có bản sắc riêng rất rõ, và phần còn thiếu chủ yếu là cảm giác trọng lượng, độ mềm của tờ giấy khi chuyển trang.
+
+ChatGPT can make mistakes. Check important info.
+Latest response
+
+
+
+
+Instant
+journal_01_master.png
+Open
+Share

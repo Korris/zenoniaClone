@@ -1,0 +1,19 @@
+Sunshore V5 "Crisp Ink Restoration" (13/12/2026 ~12:30), ChatGPT Tan Pham, NEW neutral chat https://chatgpt.com/c/6b1e2e1c-58d0-83ec-aac6-fc60ab7db88d
+Sent only: tong-mau.png, in-game BEFORE/AFTER (temple stairs, pier; build 12:15 = round-2 thinned ground), in-game AFTER falls, the user's words as-is
+("nét vẽ bên trong đá đang bị mềm, có thể do vẽ lại viền hoặc do map bị zoom to, tui không chắc. Giờ map trông lệch lệch"). No diagnosis / no options from the dev.
+Scores vs tong-mau: BEFORE 7.4, AFTER 5.9 (sharpness 8.0 / 5.5, rock form 8.2 / 5.8, line quality 6.5 / 5.5, shading 8.0 / 6.5, map-hero unity 6.8 / 5.5, colour 8.0 / 7.8).
+Verdict: AFTER rejected, stop the current thinning algorithm. Likely cause: the code treats dark pixels as outline, so it also touched inner division lines,
+purple/brown shadow faces and shading boundaries. Camera zoom may contribute but is not the main suspect; do not change the camera.
+P0.1 roll the rock / cliff / stair / timber textures back to BEFORE; keep independent changes.
+P0.2 "Selective Contour Refinement": thin ONLY the outer silhouette outline with its own mask: outer -20..30 % (V5 test: -25 %), inner lines 0 %, shadow faces 0 %,
+     saturation 0 %, line-core opacity 0 %, no gaussian blur, mask feather 0-0.5 display px, 1 erosion pass; removed pixels take the colour of the adjacent face
+     or ground (no averaging of both sides). Screen-px targets: big cliff outer 2.5-3.5, small rock outer 1.8-2.5, block gaps 1.5-2.5, inner detail 0.8-1.5,
+     architecture / bridge 2.0-3.0, wood grain 0.7-1.2. If code cannot separate the outline, hand mask or repaint the area.
+P0.3 check the Unity texture pipeline (max size >= chunk, no compression / crunch, bilinear, mips off for test, aniso 1, render scale 1, no dynamic res,
+     no post sharpening, FXAA/TAA off for A/B); aim >= 1 source texel per display pixel at the default camera, ideally 1.25-1.5 if budget allows.
+This round: no grass / colour / light / camera change (isolate the cause). A/B/C at the same camera / time / resolution: A original, B current AFTER, C V5.
+Approve the temple stairs first, then pier and falls. Acceptance V5: inner rock lines at least as sharp as BEFORE, shadow / light faces unchanged, outer line no
+longer heavy vs the palms, no broken / jagged / halo lines, posts / crates / stairs read clearly; P0 target >= 8.5, after P1 >= 9.
+P1 later (for 9): grass sat -10-15 % + neutral green, +30-40 % plant clumps, intentional cracks / sub-faces on big rock faces, small crisp details on the soft
+sand, crisper object shadows with one light direction, more mid / small detail (no camera zoom).
+"Thà viền hơi dày nhưng hình khối sắc nét còn hơn viền mỏng mà toàn bộ map trông mờ."

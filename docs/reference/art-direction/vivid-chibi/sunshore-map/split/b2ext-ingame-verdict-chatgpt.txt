@@ -1,0 +1,57 @@
+
+ChatGPT said:
+1. Beach 2 — Suncrest Ruins mở rộng
+Tiêu chí	Điểm
+Style / độ hoàn thiện	9,5
+Nối liền đất mới – cũ	8,5
+Bố cục bãi quái	9,2
+Khám phá / độ dài	9,6
+Tổng	9,2/10
+
+Duyệt gameplay và bố cục. Cần sửa cục bộ mối nối art.
+
+Mirror Pool, cầu đá và sân phế tích rất đẹp, đúng tinh thần Vivid Chibi Fantasy.
+Hiệu ứng che hero sau cột hoạt động hợp lý.
+5.890 ô đi được tương đương khoảng 2.618 ô ở tốc độ thường, lớn hơn Frost Hollow khoảng 18%. Đủ quy mô, không cần mở rộng thêm.
+Những việc cần sửa
+Ưu tiên	Tọa độ Beach 2	Nội dung	Loại
+P1	X52–56, Y33–40	Dải đá bị cắt thẳng đứng tại X54 rất rõ trên ảnh 3. Vẽ hoàn chỉnh đầu cụm đá, khép viền và bóng chân.	Vẽ lại art cục bộ
+P1	X52–56, Y39–55	Cỏ bị cắt và màu cát chuyển sắc theo đường ghép. Làm mềm đường chuyển bằng mảng cát tự nhiên.	Vẽ lại art cục bộ
+P2	X17–34, Y8–16	Bruiser đứng chồng nhau trên biểu tượng mặt trời. Tăng khoảng cách giữa quái.	Code AI
+P2	X29–45, Y44–54	Shaman tập trung sát nhau tại sân đá.	Code AI
+
+Không thấy lỗi P0 qua ảnh. Chưa cần thay đổi collision, vị trí portal hoặc số lượng bãi quái.
+
+2. Beach 1 — Shipwreck Coast
+
+9,3/10 — Giữ nguyên, DUYỆT.
+
+Vẫn đẹp và đồng nhất với Beach 2. Việc Beach 2 lớn hơn hợp lý vì đây là map cấp cao hơn, có nhiều công trình và boss.
+
+3. Vùng ngoài mép khi zoom tối đa
+Khu vực	Điểm	Nhận xét
+Mép trái – biển	9,2	Chuyển màu tự nhiên, khó nhận ra soi gương ở kích thước này
+Mép phải – Beach 2	9,3	Địa hình nối tiếp hợp lý
+Tổng thể ultrawide	9,3	Duyệt
+Phán quyết cuối
+Beach 1: Chốt.
+Beach 2: Chốt gameplay, sửa hai mục P1 trước khi khóa art.
+Zoom ngoài map: Chốt.
+Không cần vẽ lại toàn bộ mảnh hoặc mở rộng thêm đất.
+Latest response
+
+
+
+
+6.3 Astra Light
+Outputs
+Sunstone Terrace and Mirror Pool
+Image
+Sources
+review-beach1-map.jpg
+review-beach2-map.jpg
+b1-start_1.png
+b1-exit-lane_1.png
+b2-arrival_1.png
+b2-boss-court_1.png
+Show 12 more

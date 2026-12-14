@@ -1,0 +1,461 @@
+CHỐT DEMO — Vivid Chibi Fantasy: Soft Cel V2.0
+
+Tôi chọn phương án B cải tiến. Chỉnh màu offline cho toàn bộ Beach 1, kết hợp vẽ lại có chọn lọc những asset quyết định chất lượng hình ảnh và cải thiện hệ thống bóng đổ.
+
+Sau khi xem ảnh 3 (nền chưa ghép prop), tôi nhận thấy một điều rất quan trọng: nền hiện tại đã có chất liệu hand-painted khá tốt. Phần khiến game trông cứng chủ yếu nằm ở cách render cây cối, đá, độ tương phản đường viền và bóng đổ.
+
+Vì vậy, chưa cần vẽ lại toàn bộ 26 mảnh nền để chứng minh hướng mỹ thuật mới.
+
+1. Phạm vi công việc
+Hạng mục	Phương án	Mức Soft Cel
+26 mảnh nền có đất	Chỉnh màu offline	100%
+4 mảnh nền khu demo	Chỉnh màu + repaint chọn lọc	100%
+Mặt biển, sóng biển	Chỉnh màu nhẹ	30%
+Đá trong nền khu demo	Vẽ lại trực tiếp	90%
+Dừa	Vẽ lại	95%
+Bụi cây	Vẽ lại	90%
+Cỏ, hoa	Vẽ lại	90%
+Atlas cỏ phủ, mép cỏ	Chỉnh màu offline	85%
+Ghế, dù	Vẽ lại	85%
+Vỏ sò, sao biển, sỏi nhỏ	Chỉnh màu offline	75%
+Bóng đổ	Điều chỉnh trong Unity	100%
+Warrior	Repaint 1 sprite	40%
+4 quái	Repaint 16 frame	65%
+HUD, VFX	Giữ nguyên	0%
+
+Các tỷ lệ trên thể hiện mức độ áp dụng ngôn ngữ Soft Cel của ảnh AI tham chiếu, không phải opacity trộn hai ảnh.
+
+2. Những gì tôi sẽ trực tiếp vẽ lại
+A. Map — 4 mảnh nền khu demo
+
+Theo tên file ảnh 3:
+
+Mảnh	Nội dung
+r2c1	Bờ biển, cát, mép cỏ
+r2c2	Cụm đá lớn phía trên phải, cỏ, đá nhỏ
+r3c1	Bờ biển, cát, mép đảo cỏ
+r3c2	Cát, cụm đá phía dưới phải
+
+Quyết định quan trọng: Không regenerate toàn bộ 4 mảnh từ đầu. Dùng chính nền đã chỉnh màu offline làm ảnh gốc để edit.
+
+Phần cần repaint tập trung vào:
+
+Cụm đá lớn phía trên phải.
+Cụm đá giữa đảo cỏ.
+Các cụm đá nhỏ rải rác.
+Chuyển tiếp giữa cỏ, đá và cát.
+Chất liệu cát tại những vị trí còn quá gắt sau chỉnh màu.
+
+Phần biển hiện tại đẹp, giữ nguyên hình sóng.
+
+Quy tắc khóa bố cục
+Giữ 1440 × 960 px mỗi mảnh.
+Giữ 80 px/ô.
+Khóa đường bờ biển, chân đá, biên cỏ và hình dạng địa hình.
+Không thêm hoặc bớt vật cản.
+Không thay đổi diện tích đi được.
+Không vẽ thêm prop vốn thuộc lớp riêng.
+Khóa dải mép ngoài 64 px bằng nền đã chỉnh màu.
+Nếu đá nằm xuyên đường nối, repaint cụm đá trên vùng ghép chung rồi cắt lại.
+
+Ưu tiên dùng mask để ghép phần repaint vào nền. Những khu vực không cần thay đổi lấy nguyên pixel từ bản chỉnh màu offline.
+
+Nếu nền sau chỉnh màu đạt ≥9/10, bỏ luôn bước repaint cát.
+
+B. Prop — hạng mục quan trọng nhất
+
+Tôi sẽ repaint đủ 21 sprite thực vật hiện tại, chia thành các nhóm theo atlas nguồn.
+
+Sheet P1 — Coconut Trees
+
+Toàn bộ biến thể dừa.
+
+Giữ độ cong thân, số lượng lá, hướng lá và vị trí quả.
+Lá có thể tích cong mềm.
+Ánh sáng vàng kem trên mặt lá.
+Vùng khuất xanh rêu pha lạnh.
+Thân dừa tròn, chuyển sáng mềm.
+Giảm cảm giác từng đốt thân bị chia bằng viền đen.
+Tăng chiều sâu ở tâm tán lá.
+
+Đây là asset tôi muốn thực hiện đầu tiên để khóa phong cách.
+
+Sheet P2 — Bushes & Large Plants
+
+Toàn bộ bụi cây và cây lá lớn.
+
+Gom ánh sáng theo khối bụi.
+Lá phía trước sáng, lá phía sau tối hơn.
+Giảm các điểm sáng trắng nhỏ.
+Viền màu xanh rêu đậm theo vật liệu.
+Giữ hình dáng và mật độ lá gốc.
+Sheet P3 — Grass & Flowers
+
+Toàn bộ cỏ và hoa còn lại trong 21 sprite.
+
+Cỏ mềm hơn ở đầu lá.
+Gốc lá có bóng tiếp xúc.
+Hoa vẫn giữ màu đỏ, hồng, trắng, vàng tươi.
+Giảm tương phản giữa từng cánh hoa.
+Không làm hoa bị ngả vàng đồng loạt.
+Sheet P4 — Beach Furniture
+
+Toàn bộ biến thể ghế và dù đang sử dụng.
+
+Giữ sọc xanh trắng, đỏ trắng, vàng trắng.
+Vải có độ cong mềm.
+Gỗ có màu mật ong ấm.
+Viền nâu đỏ thay cho viền quá tối.
+Không vẽ bóng đổ xuống nền trong sprite.
+Không cần vẽ lại ở vòng demo
+Atlas cỏ phủ.
+Atlas mép cỏ.
+Vỏ sò.
+Sao biển nhỏ.
+Sỏi trang trí.
+Hạt cát.
+Hiệu ứng lấp lánh.
+
+Các asset này xử lý offline trước.
+
+3. Thông số chỉnh màu offline
+
+Đây là preset khởi điểm V2.0-R1 để triển khai thử. Các mã màu là màu mục tiêu mỹ thuật, cần kiểm tra lại trên screenshot Unity thực tế.
+
+3.1. Cát — Peach Cream Sand
+
+Mục tiêu là cát kem đào có nắng, vẫn đủ tươi sáng để giữ không khí biển nhiệt đới.
+
+Thành phần	Màu mục tiêu
+Điểm sáng nhất	#FFF0CF
+Cát sáng	#FFE4B6
+Cát chủ đạo	#FFD49D
+Cát trung gian	#F7BE85
+Cát tối	#E7A574
+Cát ẩm sát biển	#D99568
+
+Thông số HSV:
+
+Hue −3°.
+Saturation ×0.80.
+Value ×1.015.
+Contrast ×0.92.
+Texture contrast ×0.88.
+
+Giữ nguyên các vệt cọ và biến thiên tự nhiên trên cát. Không thêm noise hoặc blur toàn nền.
+
+3.2. Cỏ và thực vật — Tropical Olive Green
+Thành phần	Màu mục tiêu
+Highlight	#E2ED83
+Lá đón nắng	#BDD957
+Lá chính	#91BD46
+Lá trung gian	#65983E
+Lá khuất	#407343
+Bóng sâu	#315638
+Viền	#354B31
+
+Thông số:
+
+Hue +5° đối với nhóm xanh vàng.
+Saturation ×0.82.
+Value vùng sáng ×0.96.
+Value vùng tối ×1.08.
+Contrast ×0.90.
+
+Áp dụng đồng nhất cho nền cỏ, atlas cỏ phủ và atlas mép cỏ để tránh lệch màu giữa các lớp.
+
+3.3. Đá — Warm Sandstone
+Thành phần	Màu mục tiêu
+Highlight	#FFF0CE
+Mặt đón sáng	#F7D39F
+Thân đá	#E8B184
+Mặt khuất	#BE8875
+Bóng sâu	#936877
+Viền	#67464B
+
+Thông số:
+
+Saturation ×0.85.
+Contrast ×0.87.
+Nâng sáng vùng tối khoảng 8–12%.
+Giảm độ tương phản viền khoảng 25%.
+
+Đá V2.0 vẫn giữ các mặt khối rõ ràng, nhưng ranh giới sáng tối mềm hơn Rock Paint V3 hiện tại.
+
+3.4. Biển
+
+Biển hiện tại đã đẹp. Chỉnh rất ít.
+
+Saturation ×0.93.
+Value ×1.01.
+Contrast ×0.96.
+Giữ nguyên hue.
+Giữ nguyên bọt sóng trắng.
+3.5. Vỏ sò, sao biển và vật trang trí nhỏ
+Saturation ×0.90.
+Contrast ×0.89.
+Nâng sáng vùng tối 8%.
+Giảm tương phản đường viền 20%.
+Màu viền thiên về #78483F.
+
+Giữ lại sự đa dạng màu sắc của từng vật thể.
+
+Quy tắc xử lý chung
+Xử lý theo mask vật liệu riêng.
+Dùng cùng một preset cho mọi mảnh, không tự cân bằng màu từng mảnh.
+Giữ nguyên alpha, kích thước, pivot và vị trí sprite.
+Tính HSV trên RGB sRGB chuẩn hóa, giữ alpha độc lập.
+Các hệ số contrast lấy mốc trung tính 0.5.
+Không áp preset offline lần hai lên asset đã được repaint theo bảng màu mới.
+Không dùng LUT phủ toàn màn hình vì sẽ ảnh hưởng Warrior, quái, HUD và VFX.
+4. Shadow & Grounding V3.0
+
+Tôi đánh giá đây là hạng mục có hiệu quả thị giác rất cao so với công sức thực hiện.
+
+Giữ nguyên hướng nắng và hướng bóng hiện tại để công tắc A/B chỉ thay đổi chất lượng render.
+
+Thông số đề xuất
+Đối tượng	L/H bóng	Alpha tối đa	Độ mềm mép*
+Dừa	0.45	34%	8–12 px
+Bụi cây	0.28	30%	4–6 px
+Cỏ, hoa	0.18	22%	2–3 px
+Đá	0.25	32%	4–6 px
+Ghế	0.32	35%	5–7 px
+Dù	0.38	30%	7–10 px
+Warrior	0.43	38%	4–6 px
+Quái	0.43	36%	4–6 px
+
+Độ mềm tính theo texture thế giới 80 px/ô, là bề rộng vùng chuyển tiếp mép bóng.
+
+Màu bóng
+Cast shadow #795361.
+Contact shadow #603F49.
+Bóng tiếp xúc alpha 35–45%.
+Mép bóng tiếp xúc mềm 2–3 px.
+Tổng alpha bóng chồng nhau giới hạn 0.55.
+Nguyên tắc
+Sát chân vật thể tối và rõ.
+Càng xa chân càng mềm và nhạt.
+Không làm bóng thành một mảng đen.
+Không blur bản thân sprite.
+Không tạo bóng kép tại những vị trí đã có bóng vẽ sẵn.
+
+Đặc biệt cần sửa bóng của dù và ghế trong ảnh ingame hiện tại. Hai loại này đang bộc lộ khá rõ cảm giác bóng được chiếu từ sprite phẳng.
+
+5. Warrior — Soft Cel 40%
+
+Ảnh Warrior tóc bạc bạn vừa gửi là chuẩn thiết kế tuyệt đối cho demo này.
+
+Tôi sẽ repaint duy nhất tư thế IDLE DOWN.
+
+Giữ nguyên 100%
+Tóc bạc và từng cụm tóc.
+Mắt xanh.
+Khuôn mặt, biểu cảm.
+Tỉ lệ đầu, thân, chân.
+Áo đỏ trắng và ngôi sao vàng.
+Găng tay, quần, giày.
+Đại đao đỏ vàng, viên ngọc xanh.
+Vị trí hai tay cầm đao.
+Kích thước và góc nghiêng đại đao.
+Vị trí bàn chân và pivot.
+Những phần thay đổi
+Bộ phận	Mức Soft Cel
+Tóc	50%
+Da	45%
+Áo	45%
+Quần	40%
+Giày	35%
+Kim loại	25%
+Đại đao	20%
+Mắt	0%
+Silhouette	0%
+
+Tóc bạc chuyển sáng mềm hơn giữa các lọn. Vải áo có độ căng và thể tích tốt hơn. Da nhận ánh sáng ấm nhẹ từ môi trường.
+
+Giữ nguyên độ sắc của mắt, ngôi sao và chi tiết nhận diện trang bị.
+
+Warrior phải là đối tượng nổi bật nhất khi đứng trên map mới.
+
+6. Quái Beach 1 — Soft Cel 65%
+
+Tổng cộng 4 sheet × 4 frame = 16 frame IDLE DOWN.
+
+Dùng sprite nguồn độ phân giải gốc khi thực hiện. Ảnh JPG tổng hợp hiện tại dùng để đối chiếu thiết kế.
+
+M1. Sandy Puffle
+Khối cát tròn mềm hơn.
+Ánh sáng kem trên đỉnh đầu.
+Vùng bụng có phản sáng màu đào.
+Pha lê vẫn sắc cạnh.
+Giữ nguyên mắt nhăn, miệng, má hồng, sao và hai chân.
+M2. Hermit Bouncer
+
+Đây là quái chuẩn để khóa phong cách render V2.0, vì có thể so sánh trực tiếp với ảnh AI của người dùng.
+
+Vỏ ốc tròn, có chiều sâu.
+Càng đỏ chuyển sáng theo thể tích.
+Giảm highlight trắng quá gắt.
+Kính bơi xanh vẫn trong và sáng.
+Giữ dây thừng, sọc vỏ, sao vàng và toàn bộ chân.
+M3. Coral Hopper
+Da kem mềm, sáng nhẹ.
+Đốm tím và bàn chân giữ màu.
+San hô hồng tím có bóng phân lớp.
+Giữ nguyên số nhánh, hình dạng san hô, biểu cảm và bốn chân.
+M4. Tide Jelly
+Chuông sứa xanh ngọc có cảm giác mềm và căng.
+Phản sáng dịu hơn.
+Giữ viền trắng xanh và tím ở xúc tu.
+Giữ mũ sò hồng, chuỗi hạt vàng và ngôi sao.
+Tô đặc như sprite gốc, không tự thêm alpha trong thân.
+Quy tắc bắt buộc cho animation
+F1 đối chiếu F1 gốc, F2 đối chiếu F2 gốc, tương tự F3–F4.
+Giữ đúng độ co giãn từng frame.
+Không thay đổi nhịp thở.
+Không tự thêm chuyển động.
+Không thay đổi ánh mắt.
+Không thay đổi điểm tiếp đất.
+Không để highlight nhảy vị trí vô lý giữa các frame.
+
+Nếu repaint làm thay đổi hình dáng, giữ lại alpha và đường nét gốc rồi ghép phần shading mới vào bên trong.
+
+7. Thứ tự triển khai chính thức
+Vòng 1 — Khóa phong cách, ít tốn công nhất
+
+Phía kỹ thuật thực hiện:
+
+Tạo công tắc V1 / Soft Cel V2.0.
+Chỉnh màu offline 4 mảnh nền khu demo.
+Chỉnh màu atlas cỏ phủ và prop hiện tại.
+Áp dụng Shadow V3.0.
+
+Tôi thực hiện vẽ lần lượt:
+
+Một cây dừa đại diện.
+Một bụi cây lớn đại diện.
+Một cụm đá lớn ở góc trên phải ảnh 3.
+Hermit Bouncer IDLE DOWN — 4 frame.
+Warrior IDLE DOWN — 1 sprite.
+
+Sau đó ghép vào Unity tại đúng khu vực ảnh chụp ban đầu.
+
+Đây là vòng quyết định chất lượng mỹ thuật. Chỉ cần lượng asset này là đủ kiểm chứng phần lớn khác biệt.
+
+Vòng 2 — Hoàn thiện khu demo
+
+Sau khi vòng 1 đạt:
+
+Repaint các sprite thực vật còn lại trong bộ 21 sprite.
+Repaint ghế và dù.
+Hoàn thiện các cụm đá và chuyển tiếp địa hình trong 4 mảnh nền.
+Repaint Sandy Puffle.
+Repaint Coral Hopper.
+Repaint Tide Jelly.
+Kiểm tra animation và bóng đổ thực tế.
+Vòng 3 — Phủ toàn Beach 1
+Áp preset đã duyệt cho khoảng 22 mảnh nền có đất còn lại.
+Thay bộ prop V2.0 dùng chung toàn map.
+Áp atlas cỏ V2.0.
+Kiểm tra đường nối giữa khu repaint và khu chỉnh màu.
+Kiểm tra màu tại khu rừng dừa, xác tàu, bờ biển và khu đá.
+
+Các khu vực ngoài 4 mảnh demo chỉ cần đạt độ đồng nhất màu sắc và cảm giác chung. Chưa cần repaint chi tiết toàn map.
+
+8. Công tắc so sánh trong Unity
+
+Đề xuất đặt tên:
+
+F8 — Art Style Comparison
+
+OFF	ON
+Vivid Fantasy V1.0	Soft Cel V2.0 Demo
+Nền gốc	Nền V2
+Prop gốc	Prop V2
+Atlas gốc	Atlas V2
+Shadow V2.1	Shadow V3.0
+Warrior gốc	Warrior V2 khi idle down
+Quái gốc	Quái V2 khi idle down
+
+Yêu cầu:
+
+Không ghi đè asset gốc.
+Không reload map khi chuyển nếu có thể.
+Giữ nguyên camera, zoom, vị trí nhân vật, vị trí quái.
+Giữ nguyên collider, sorting layer, pivot, PPU và animation timing.
+Các hướng và trạng thái chưa repaint tiếp tục sử dụng sprite gốc.
+HUD, VFX giữ nguyên.
+Có chế độ đảo qua lại tại cùng một frame để so sánh chính xác.
+
+Việc chuyển từ idle xuống sang đi hoặc đánh có thể tạo khác biệt shading trong demo. Chấp nhận giới hạn này, chưa mở rộng phạm vi animation.
+
+9. Tiêu chí chấm duyệt
+A. Soft Cel V2.0 Match — 10 điểm
+
+Lấy ảnh AI Soft Cel người dùng gửi ban đầu làm chuẩn ánh sáng và chất liệu môi trường.
+
+Tiêu chí	Điểm tối đa
+Ánh sáng mềm, có không khí nhiệt đới	2.0
+Khối và thể tích vật thể	1.5
+Màu sắc kem đào, xanh tự nhiên	1.5
+Chất liệu hand-painted soft cel	1.5
+Bóng đổ và tiếp đất	1.5
+Đồng nhất giữa các lớp asset	1.0
+Khả năng nhận diện khi chơi	1.0
+Tổng	10.0
+
+Đối với Warrior và quái, chấm theo mức Soft Cel mục tiêu riêng 40% và 65%.
+
+Những lỗi sẽ bị trừ điểm
+Ám vàng hoặc nâu toàn cảnh.
+Mất độ tươi của game chibi.
+Lá cây vẫn xanh neon.
+Đá vẫn có cảm giác cắt mặt quá cứng.
+Nhân vật chìm vào nền.
+Sprite có cảm giác bị phủ sương.
+Bóng đổ trông như vết mực.
+Chuyển sang phong cách tranh minh họa quá nhiều.
+B. Design Unchanged — 10 điểm
+Tiêu chí	Điểm tối đa
+Silhouette và hình khối gốc	2.5
+Tỉ lệ, kích thước, vị trí	2.0
+Chi tiết nhận diện thiết kế	2.0
+Màu sắc nhận diện	1.0
+Tư thế và chuyển động gốc	1.5
+Pivot, điểm tiếp đất, khớp game	1.0
+Tổng	10.0
+Điều kiện kỹ thuật bắt buộc
+
+Dù điểm mỹ thuật cao vẫn không duyệt nếu gặp một trong các lỗi sau:
+
+Thay đổi collision hoặc đường đi.
+Lệch đường nối mảnh nền nhìn thấy được.
+Thay đổi kích thước canvas, pivot hoặc vị trí chân.
+Warrior đổi kiểu tóc, gương mặt, trang phục hoặc hình dáng đại đao.
+Quái mất phụ kiện, sai số chân, sai nhánh san hô.
+Animation rung, nhảy hình hoặc đổi nhịp thở.
+Công tắc OFF không khôi phục đúng art hiện tại.
+C. Mốc duyệt cuối cùng
+Hạng mục	Soft Cel Match	Design Unchanged
+Nền khu demo	≥9.0	≥9.5
+Prop	≥9.0	≥9.0
+Warrior	≥9.0	≥9.5
+Từng loại quái	≥9.0	≥9.5
+Tổng thể screenshot Unity	≥9.0	≥9.0
+
+Hai tiêu chí phải đạt độc lập. Không lấy trung bình để bù điểm.
+
+Chấm trên screenshot 1280 × 720 ở kích thước chơi thực tế, sau đó zoom 200% để kiểm tra lỗi vẽ và animation.
+
+10. Quyết định cuối cùng của Art Director
+
+Tôi muốn demo này trả lời được một câu hỏi duy nhất: Khi giữ nguyên toàn bộ thiết kế game hiện tại, Soft Cel V2.0 có thực sự khiến người chơi cảm thấy thế giới Asteria đẹp hơn hay không?
+
+Vì vậy, tôi sẽ ưu tiên công sức theo thứ tự:
+
+Dừa → Bụi cây → Đá → Bóng đổ → Hermit Bouncer → Warrior → Các asset còn lại.
+
+Chưa cần vẽ lại 26 mảnh nền. Chưa cần làm thêm hướng nhân vật. Chưa cần sửa HUD.
+
+Asset đầu tiên tôi chọn vẽ là cây dừa đại diện đang xuất hiện bên trái ảnh ingame, cạnh hai ghế sọc xanh trắng. Đây sẽ là mẫu chuẩn để khóa toàn bộ chất vẽ môi trường Soft Cel V2.0.
+

@@ -1,0 +1,240 @@
+Same chat https://chatgpt.com/c/6b1f4575-85a8-83ec-9130-8dea9cdbc058 (pham tan). User: if the heroes are animal-folk but there is a pet-riding system, is that too weird? Given: pets (Horn Rabbit, Thorn Boar, Frost Slime, Ice Goblin, Spectral Wolf, Frostfang King, Crystal Golem, Imp, Marsh Stalker, Spirit...) and mounts (Brambleback Boar, Galebeak Runner, Moonblossom Stag, Imperius Leon, Frostfang Sovereign, Stormwing Drake, Voidfang Kirin).
+
+ChatGPT said:
+Không kỳ lạ. Mình vẫn giữ nguyên cả Animal, Pet và Thú cưỡi.
+
+Thậm chí sau khi đọc danh sách Pet và Thú cưỡi hiện tại của Asteria, mình thấy chúng rất phù hợp với thế giới nhân vật tai thú mà bạn đang định xây dựng.
+
+Tuy nhiên, có hai trường hợp cần xử lý khéo léo là nhân vật sư tử cưỡi sư tử và nhân vật sói cưỡi sói.
+
+1. Có game thực tế nào làm như vậy không?
+
+Có, kể cả những MMORPG rất lớn.
+
+Final Fantasy XIV
+
+Đây là ví dụ khá gần với thiết kế X của bạn.
+
+Game có những chủng tộc như:
+
+Miqo'te — người có tai và đuôi mèo.
+Viera — người có đôi tai thỏ dài.
+
+Các nhân vật này có thể sử dụng thú cưỡi. Đặc biệt, Chocobo vừa có thể làm thú cưỡi, vừa có thể trở thành đồng hành chiến đấu cùng người chơi. 
+na.finalfantasyxiv.com
++3
+
+World of Warcraft
+
+Game này còn có những nhân vật mang hình dáng động vật rõ rệt hơn cả bộ X.
+
+Chủng tộc	Ngoại hình	Thú cưỡi đặc trưng
+Pandaren	Gấu trúc hình người	Dragon Turtle — rùa rồng
+Tauren	Bò hình người	Kodo — thú bốn chân khổng lồ
+
+Blizzard thậm chí còn xây dựng văn hóa lựa chọn thú cưỡi riêng cho từng chủng tộc. Pandaren yêu thích Dragon Turtle vì sự kiên nhẫn, sức mạnh và khả năng đồng hành trên những chuyến đi dài. 
+worldofwarcraft.blizzard.com
++1
+
+Những ví dụ này cho thấy việc nhân vật dạng thú sở hữu sinh vật đồng hành và sử dụng thú cưỡi hoàn toàn có thể trở thành một phần tự nhiên của thế giới fantasy.
+
+2. Điều gì thực sự khiến người chơi cảm thấy kỳ lạ?
+
+Hãy xét những trường hợp cụ thể trong Asteria.
+
+Nhân vật	Thú cưỡi	Cảm nhận của mình
+Archer cáo	Moonblossom Stag	Rất đẹp, rất fantasy
+Cleric thỏ	Moonblossom Stag	Cực kỳ dễ thương
+Warrior sư tử	Stormwing Drake	Hoành tráng
+Assassin mèo	Frostfang Sovereign	Rất ngầu
+Battlemage mèo	Voidfang Kirin	Rất hợp phép thuật
+Mechanic gấu mèo	Brambleback Boar	Vui nhộn, có cá tính
+Warrior sư tử	Imperius Leon	Cần phân biệt tạo hình
+Assassin sói	Frostfang Sovereign	Cần phân biệt tạo hình
+
+Sáu trường hợp đầu mình hoàn toàn không cảm thấy kỳ lạ.
+
+Hai trường hợp cuối có thể khiến người chơi liên tưởng đến việc một con vật đang cưỡi đồng loại của mình, đặc biệt nếu cả nhân vật lẫn thú cưỡi có gương mặt, tỷ lệ và cách biểu cảm quá giống nhau.
+
+Nhưng vấn đề này giải quyết được bằng thiết kế mỹ thuật và cốt truyện.
+
+3. Giải pháp mình đề xuất cho thế giới Asteria
+
+Mình sẽ chia các sinh vật trong Asteria thành ba nhóm rõ ràng.
+
+Đặc điểm	Nhân vật Animal	Pet	Thú cưỡi
+Tên gọi đề xuất	Tinh Tộc	Linh Thú Đồng Hành	Linh Thú Cưỡi
+Tên tiếng Anh	Astral Kin	Companion	Mount
+Hình thể	Hình người, tai và đuôi thú	Đa dạng, thường nhỏ	Thường to lớn, có khả năng chuyên chở
+Văn minh	Có làng, nghề nghiệp, công hội	Tùy từng sinh vật	Có tập tính và nguồn gốc riêng
+Vai trò	Nhà thám hiểm	Bạn đồng hành	Bạn đồng hành trong hành trình
+Trang bị	Quần áo, giáp, vũ khí	Phụ kiện nhỏ	Yên, dây cương, giáp thú
+Nguồn gốc đề xuất	Mang dấu ấn tinh tú	Hệ sinh thái các Tinh Vực	Những sinh vật thích nghi với việc chuyên chở
+
+Đây là phần lore mới mình đề xuất bổ sung vào tài liệu thế giới hiện tại.
+
+Điểm quan trọng nhất là nhân vật tai cáo không phải một con cáo thông thường tiến hóa thành người; họ là một dân tộc mang đặc điểm của cáo do ảnh hưởng của tinh tú.
+
+Nhờ đó, sự tồn tại của những loài cáo, sói, thỏ và sư tử hoang dã trong cùng thế giới trở nên dễ giải thích hơn.
+
+4. Cốt truyện nguồn gốc mình đề xuất
+Tinh Tộc — Astral Kin
+
+Từ thuở những chòm sao đầu tiên soi sáng Asteria, một phần sức mạnh của tinh tú đã hòa vào sự sống trên mặt đất.
+
+Qua nhiều thế hệ, những cư dân đầu tiên của Asteria mang trên mình dấu ấn của các linh thú. Có người sở hữu đôi tai dài nhạy bén, có người mang chiếc đuôi của loài cáo, có người thừa hưởng bờm tóc và sức mạnh của sư tử.
+
+Họ được gọi chung là Tinh Tộc.
+
+Cùng chung sống với họ là vô số sinh vật được nuôi dưỡng bởi dòng chảy tinh lực của thế giới. Một số trở thành bạn đồng hành, một số cùng họ vượt qua những miền đất xa xôi, số khác vẫn bảo vệ lãnh địa hoang dã của mình.
+
+Với nguồn gốc này, toàn bộ nhân vật có thể mang hình dáng tai thú mà không cần đưa Human vào game.
+
+Mình cũng sẽ không gắn sáu tộc thú cố định với sáu chòm sao. Một người tộc cáo vẫn có thể sinh ra ở Taurus, lớn lên ở Cancer và trở thành pháp sư tại Libra.
+
+Điều đó giữ được sự đa dạng văn hóa giữa 12 Tinh Vực và cho phép bạn bổ sung tộc mới sau này.
+
+5. Làm sao để sư tử cưỡi sư tử trông tự nhiên?
+
+Đây là trường hợp mình muốn xử lý kỹ nhất.
+
+Warrior tộc sư tử
+Gương mặt người chibi.
+Tai sư tử nhỏ.
+Tóc xanh hoặc màu người chơi lựa chọn.
+Đuôi dài có chóp lông.
+Mặc giáp, áo choàng.
+Đứng bằng hai chân.
+Có biểu cảm và hành vi của một nhà thám hiểm.
+Imperius Leon
+Sư tử chiến bốn chân khổng lồ.
+Bờm vàng rực như ánh Mặt Trời.
+Gương mặt sư tử rõ ràng.
+Giáp hoàng gia.
+Tinh Thạch trên trán.
+Yên cưỡi và dây cương.
+Dáng đi uy nghiêm.
+Có nguồn gốc từ Tinh Vực Leo.
+
+Hai nhân vật này có thể cùng mang biểu tượng sư tử nhưng hình thể, vai trò và nguồn gốc được phân biệt rất rõ.
+
+Thậm chí bạn có thể biến sự kết hợp này thành một hình tượng đặc biệt của Asteria.
+
+Truyền thuyết đề xuất cho Imperius Leon
+
+Những con sư tử hoàng gia từng canh giữ các thánh điện Mặt Trời tại Leo. Chúng chỉ cho phép những chiến binh được chúng công nhận bước lên lưng mình. Được Imperius Leon lựa chọn là một trong những vinh dự lớn nhất của các hiệp sĩ Asteria.
+
+Khi đó, một Warrior tai sư tử cưỡi Imperius Leon có thể trở thành hình ảnh rất oai phong, thậm chí phù hợp để làm artwork quảng bá game.
+
+Mình sẽ áp dụng cách tương tự cho Frostfang Sovereign.
+
+6. Hệ thống Pet hiện tại có cần thay đổi không?
+
+Mình sẽ giữ gần như toàn bộ.
+
+Pet	Mức độ phù hợp với Animal	Nhận xét
+Horn Rabbit	9.5/10	Rất dễ thương, kể cả đi cùng Cleric thỏ
+Thorn Boar	9.5/10	Hợp thế giới đồng cỏ
+Frost Slime	10/10	Gần như không có xung đột tạo hình
+Ice Goblin	8.5/10	Nên có tính cách và lý do đồng hành
+Spectral Wolf	9.5/10	Dạng linh hồn giúp phân biệt rõ
+Frostfang King	9.0/10	Cần phân biệt với thú cưỡi cùng họ
+Crystal Golem	10/10	Rất hợp thế giới Tinh Thạch
+Imp	9.0/10	Có thể tạo nhiều tình huống vui nhộn
+Marsh Stalker	9.0/10	Hợp hệ sinh thái Scorpio
+Spirit	10/10	Rất hợp chủ đề ký ức và linh hồn
+
+Có một trường hợp mình còn thấy đặc biệt dễ thương.
+
+Cleric tai thỏ dẫn theo một Horn Rabbit con.
+
+Một cô bé pháp sư tai thỏ đang chăm sóc một chú thỏ sừng nhỏ có thể trở thành hình ảnh rất đáng nhớ trong game.
+
+Riêng các sinh vật có trí tuệ cao như Goblin và Imp, nếu cốt truyện xác lập chúng có khả năng giao tiếp và tư duy độc lập, mình sẽ gọi chúng là bạn đồng hành và cho chúng tự nguyện gia nhập đội.
+
+7. Chấm toàn bộ danh sách thú cưỡi hiện tại
+Thú cưỡi	Mức độ phù hợp	Hướng xây dựng đề xuất
+Brambleback Boar	9.7/10	Thú chuyên chở quen thuộc tại Willowbrook
+Galebeak Runner	9.8/10	Chim chạy đường dài của các thương đoàn
+Moonblossom Stag	10/10	Linh thú của những khu rừng thiêng
+Imperius Leon	9.4/10	Sư tử hoàng gia từ Leo
+Frostfang Sovereign	9.5/10	Chúa sói băng vùng Capricorn
+Stormwing Drake	9.8/10	Long thú đồng hành cùng các chiến binh
+Voidfang Kirin	10/10	Linh thú huyền thoại liên quan đến bí mật tinh tú
+
+Mình sẽ không loại bỏ bất kỳ thú cưỡi nào trong danh sách này.
+
+Đặc biệt, việc chọn Brambleback Boar làm thú cưỡi miễn phí đầu tiên rất hợp với Willowbrook, một ngôi làng nông nghiệp nằm giữa đồng cỏ Taurus.
+
+8. Làm sao để người chơi cảm thấy tự nhiên ngay từ đầu game?
+
+Mình sẽ thêm một nhiệm vụ ngắn tại Willowbrook để giới thiệu hệ thống thú cưỡi.
+
+Nhiệm vụ — Người Bạn Đầu Tiên Trên Đường Xa
+
+Một bác nông dân hoặc người chăm sóc linh thú nhờ người chơi tìm lại một con Brambleback Boar bỏ chạy sau khi những sinh vật trong đồng cỏ bắt đầu trở nên hung dữ.
+
+Người chơi thực hiện:
+
+Tìm dấu chân của Brambleback Boar.
+Thu thập thức ăn yêu thích của nó.
+Giúp nó thoát khỏi nguy hiểm.
+Đưa nó trở về trang trại.
+Nhận được sự tin tưởng của nó.
+
+NPC có thể nói:
+
+“Có vẻ nó thích cháu rồi đấy. Brambleback chẳng bao giờ chịu chở một người mà nó không tin tưởng đâu. Từ hôm nay, hai đứa có thể cùng nhau khám phá những miền đất ngoài kia.”
+
+Sau đó mở khóa thú cưỡi miễn phí đầu tiên.
+
+Bạn vẫn giữ nguyên Mount Shop. Phần cốt truyện chỉ cần giải thích nơi này là nơi các nhà thám hiểm tìm kiếm linh thú đồng hành, huấn luyện và trang bị yên cưỡi.
+
+Những thú cưỡi cao cấp có thể bán dưới hình thức khế ước đồng hành, tùy cách bạn muốn xây dựng thế giới.
+
+9. Một số quy tắc mỹ thuật mình sẽ áp dụng
+Thành phần	Quy tắc đề xuất
+Hero	Chibi hình người, tai và đuôi động vật
+Pet	Nhỏ, biểu cảm phong phú, hình thể đặc trưng từng loài
+Mount	Hình thể động vật rõ ràng, đủ lớn để chuyên chở
+Mắt Hero	Mắt anime, chân mày và biểu cảm người
+Mắt Pet	Đơn giản, tròn, giàu cảm xúc
+Mắt Mount	Thể hiện tính cách, sức mạnh và sự điềm tĩnh
+Trang bị Mount	Yên, dây cương, giáp chuyên dụng
+Chuyển động Mount	Dáng chạy, chuyển trọng tâm và nhịp chân riêng
+
+Khi nhân vật cưỡi thú, mình cũng sẽ cho đuôi Hero nằm lệch sang một bên yên hoặc bị che khuất một phần tùy góc nhìn, tránh cảm giác nhân vật có hai chiếc đuôi mọc cùng một vị trí.
+
+10. Thậm chí Animal có thể liên kết với bí mật lớn nhất của Asteria
+
+Bạn đang có một cốt truyện rất thú vị về việc 12 Tinh Vệ đã xóa ký ức của thế giới.
+
+Mình nghĩ có thể tận dụng điều này để tạo thêm chiều sâu cho hệ thống Pet và thú cưỡi.
+
+Ví dụ một ý tưởng mở rộng:
+
+Tại Gemini, một Pet nhận ra con đường mà chủ nhân chưa từng đi qua.
+Tại Cancer, một linh thú phản ứng với hải đồ của vùng biển không tồn tại.
+Tại Virgo, Cây Thế Giới tiết lộ một số sinh vật vẫn giữ được những ký ức rất cổ xưa.
+Tại Pisces, người chơi phát hiện linh thú đồng hành đang mang một phần ký ức từ chu kỳ thế giới trước.
+
+Điều này còn phù hợp với chi tiết hiện có của bạn về những sinh vật nhớ các sự kiện chưa từng xảy ra.
+
+Pet và thú cưỡi có thể trở thành một phần trong hành trình khám phá bí mật của thế giới, tạo sự gắn bó cảm xúc lâu dài với người chơi.
+
+Phán quyết cuối cùng
+Phương án	Điểm phù hợp với Asteria
+Human + Pet + Mount	9.0/10
+Animal + Pet + Mount, chưa có giải thích thế giới	8.5/10
+Animal + Pet + Mount, phân biệt rõ Tinh Tộc và linh thú	9.7/10
+
+Mình sẽ giữ nguyên:
+
+100% nhân vật Animal.
+Sáu tộc thú tự do lựa chọn sáu class.
+Toàn bộ hệ thống Pet hiện tại.
+Toàn bộ bảy loại thú cưỡi.
+Cho phép mọi tộc sử dụng mọi thú cưỡi, kể cả sư tử cưỡi sư tử và sói cưỡi sói.
+
+Mình không xem hệ thống cưỡi thú là lý do để từ bỏ thiết kế Animal. Nếu xây dựng tốt, hình ảnh một nhà thám hiểm tai cáo cưỡi hươu ánh trăng, phía sau có một chú Slime nhỏ chạy theo giữa đồng cỏ Willowbrook, hoàn toàn có thể trở thành một trong những hình ảnh đặc trưng đẹp nhất của Asteria.
+

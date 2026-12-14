@@ -1,0 +1,245 @@
+SUNSHORE V3 — Chốt thiết kế
+
+Tôi quyết định làm lại toàn bộ bờ Tây, giữ phần trung tâm và phía Đông, bổ sung hệ thống đồ trang trí bãi biển và vẽ lại sheet thực vật.
+
+Lấy beach.png làm chuẩn về bố cục, không khí và mật độ chi tiết. Lấy tong-mau.png làm chuẩn về màu sắc, nét vẽ và cel shading. Không áp lớp màu vàng mờ của beach.png lên toàn map.
+
+Hiện tại map V2 nhìn giống một vùng đất cát có biển bao quanh hơn là một bãi biển nghỉ dưỡng nhiệt đới. Đây là vấn đề cần giải quyết từ bố cục.
+
+1. Vùng biển lớn bên trái — P0
+Diện tích và đường bờ
+
+Chốt biển phía Tây rộng trung bình 32 ô, chiếm 22% chiều ngang map. Đoạn rộng nhất khoảng 44 ô trước khi nối vào biển phía Nam.
+
+Đường bờ chạy chéo từ trên trái xuống dưới phải như beach.png, có các đoạn cong tự nhiên.
+
+Quy ước tọa độ (0,0) là góc trên trái.
+
+Y	X mép biển	Thiết kế
+0	15	Vách đá phía Bắc
+10	18	Vịnh xác tàu
+20	22	Bãi cát có xương cổ
+30	26	Bờ cát thoải
+40	25	Mũi đá nhỏ
+50	30	Bãi biển xuất phát
+60	37	Bờ chéo dài
+70	40	Bãi nghỉ dưỡng
+78	44	Bãi san hô
+83	49	Nối vào bờ Nam
+88–96	—	Biển phía Nam hiện tại
+
+Nối các điểm bằng đường cong mềm, dao động tự nhiên ±1–2 ô.
+
+Đặc biệt đoạn Y=40–65 phải có một đường bờ cát dài, liên tục, ít đá, để khi hero đứng sát biển sẽ thấy cảnh tương tự beach.png.
+
+Xử lý từng landmark
+Landmark hiện tại	Quyết định V3
+Xác tàu Tây Bắc	Giữ, dời đến (26,12)
+Xương sinh vật cổ	Giữ, dời đến (32,16)
+Cao nguyên nhỏ phía Tây	Bỏ hoàn toàn, mở thành bãi biển
+Cầu thang cao nguyên nhỏ	Bỏ theo cao nguyên
+San hô Tây Nam	Giữ, trải rộng vùng (14–36,70–86) dưới nước
+Điểm xuất phát (30,50)	Dời đến (34,50)
+Bãi quái Tây Bắc	Dời tâm đến (40,26)
+Bãi quái Tây giữa	Dời tâm đến (46,44)
+Bãi quái Tây Nam	Dời tâm đến (47,63)
+Sông, thác, cầu gỗ	Giữ nguyên
+Hai bãi đá bước qua sông	Giữ nguyên tuyệt đối
+Đền, phế tích, hồ phía Đông	Giữ nguyên
+Cầu tàu và bãi ngọc trai	Giữ bản đã sửa tỉ lệ
+
+Các tọa độ là mốc thiết kế theo ảnh tổng thể, cần đối chiếu collision thực tế khi đặt vào Unity.
+
+Điểm xuất phát cách nước khoảng 4 ô, đủ gần để người chơi vừa vào map đã nhìn thấy biển rộng. Giữ bán kính an toàn 6 ô quanh điểm xuất phát.
+
+Chunk cần vẽ lại
+Hàng	c0	c1	c2	c3
+r0	🔴 Vẽ lại	🟡 Sửa mép Tây	🟢 Giữ	🟢 Giữ
+r1	🔴 Vẽ lại	🟡 Sửa mép Tây	🟢 Giữ	🟢 Giữ
+r2	🔴 Vẽ lại	🔴 Vẽ lại	🟢 Giữ	🟢 Giữ
+r3	🔴 Vẽ lại	🔴 Vẽ lại phần Tây	🟢 Giữ	🟢 Giữ
+
+Tổng cộng 6 chunk vẽ lại toàn bộ hoặc phần lớn, 2 chunk sửa cục bộ, 8 chunk giữ nguyên.
+
+Riêng r2c1 và r3c1 khóa vùng sông, cầu, đá bước và cửa sông. Chỉ thay địa hình phía Tây.
+
+Cách vẽ biển
+
+Đây là phần quan trọng nhất để đạt cảm giác beach.png.
+
+Lớp	Độ rộng	Màu
+Cát khô	—	#FFE9B5, #F8D38D
+Cát ướt	0,6–1,0 ô	#E8B16B
+Bọt sóng sát bờ	0,15–0,30 ô	#FFFFFF
+Nước cực nông	0,7–1,2 ô	#D7FFF5
+Nước nông	2–3 ô	#6CE6EE
+Biển gần	4–7 ô	#19C1E8
+Biển sâu	Phần còn lại	#098AC9, #185C91
+Bọt biển 2–3 lớp, đứt đoạn tự nhiên.
+Giảm 60% mật độ đường lưới trắng trên mặt biển sâu so với V2.
+Thêm ánh lấp lánh nhỏ bằng VFX, khoảng 12–20 điểm đang sáng trong một màn hình có nhiều nước.
+Cho sóng tràn lên cát khoảng 0,2–0,35 ô, chu kỳ 3–4 giây.
+Giữ khoảng 75–80% đường bờ Tây là cát thoải, chỉ 20–25% là đá.
+
+Biển phải có khoảng xanh rộng để mắt được nghỉ.
+
+2. Đồ trang trí bãi biển — P0
+
+Hero = 2,4 ô = 96 px ở bản map 40 px/ô.
+
+Bộ asset cần vẽ
+Vật	Biến thể	Số lượng toàn map	Cỡ so với hero	Cỡ px
+Ghế sọc đỏ trắng	3	12	0,73H	70
+Ghế sọc xanh trắng	2	6	0,73H	70
+Dù xanh trắng	2	7	0,95H	91
+Dù vàng trắng	2	3	0,95H	91
+Vỏ sò hồng	4	90	0,13–0,18H	12–17
+Vỏ sò kem	3	65	0,12–0,17H	12–16
+Vỏ ốc xoắn cam	3	35	0,18–0,23H	17–22
+Sao biển đỏ cam	4	55	0,19–0,24H	18–23
+Sao biển hồng	2	25	0,16–0,21H	15–20
+Cụm sỏi nhỏ	6	140	0,10–0,22H	10–21
+
+Cỡ ghế và dù tính theo chiều cao. Vật nhỏ tính theo cạnh dài nhất.
+
+Tổng cộng 18 ghế, 10 dù và 410 decal nhỏ. Đây là ngân sách trang trí ban đầu, có thể điều chỉnh ±15% sau khi xem trong game.
+
+Vị trí ghế và dù
+
+Chia thành 10 cụm, mỗi cụm 1–2 ghế, 1 dù. Các cụm quay về phía biển, lệch hướng nhau khoảng 10–20°.
+
+Khu vực	Tâm cụm dự kiến	Ghế	Dù
+Tây Bắc	(28,22)	1	1
+Bờ Tây trên	(30,32)	2	1
+Bờ Tây gần spawn	(31,45)	2	1
+Bờ Tây dưới spawn	(38,55)	2	1
+Tây Nam	(43,62)	1	1
+Tây Nam dưới	(46,72)	2	1
+Bờ Nam	(53,78)	2	1
+Bãi ngọc trai	(99,76)	2	1
+Gần cầu tàu	(112,73)	2	1
+Vịnh phía Đông	(126,48)	2	1
+
+Cho phép dịch từng cụm 2–4 ô để tránh địa hình và bãi quái. Nếu không còn chỗ an toàn thì chuyển cụm sang bãi cát trống gần nhất.
+
+Quy tắc collision:
+
+Ghế chặn phần chân, collider khoảng 0,85 × 0,55 ô.
+Dù chặn phần trụ, collider khoảng 0,35 × 0,35 ô.
+Cách đường chính ít nhất 2 ô.
+Cách biên bãi quái ít nhất 3 ô.
+Không đặt trước cầu, cầu thang, cổng đền hoặc lối lên cầu tàu.
+Sò, sao biển, sỏi đi xuyên hoàn toàn.
+Mật độ decal
+55% rải dọc bờ biển, cách mép nước 0,5–5 ô.
+25% rải trên bãi cát rộng phía trong.
+15% quanh chân đá, mép cỏ, ghế và dù.
+5% quanh xác tàu và khu cầu tàu.
+
+Rải theo cụm bất đối xứng 2–5 vật, xen khoảng trống. Tránh rải đều như lưới.
+
+Mục tiêu ở camera gameplay hiện tại, trong một màn hình bãi biển điển hình nhìn thấy:
+
+4–8 vỏ sò.
+2–3 sao biển.
+3–6 cụm sỏi.
+0–2 cụm ghế/dù tùy khu vực.
+
+Riêng màn hình xuất phát phải thấy ít nhất một cụm ghế/dù cùng mặt biển, sò và sao biển.
+
+3. Sửa cây dừa và bụi cây bị giống sticker — P0
+
+Quan sát ảnh 4, tôi thấy 5 nguyên nhân chính:
+
+Lá dừa hiện tại quá nhiều lá kim nhỏ, nét mảnh và thiên về tả thực.
+Màu xanh lá có chuyển sắc lạnh, trong khi cỏ nền thiên vàng ấm.
+Sprite cây sắc nét hơn hẳn texture địa hình.
+Gốc cây có cụm đá và cỏ riêng với đường cắt ngang khá rõ.
+Bóng tiếp xúc chưa đủ để nối cây với nền.
+
+Chốt vẽ lại toàn bộ sheet thực vật. Chỉ chỉnh saturation bằng shader sẽ không giải quyết được hình khối và nét vẽ.
+
+A. Bảng màu bắt buộc
+Thành phần	Sáng	Trung	Tối
+Lá dừa	#D4ED59	#9DD43F	#53AE3D
+Lá khuất nắng	#9DD43F	#53AE3D	#28763C
+Kẽ lá sâu	—	#28763C	#194C38
+Thân dừa	#F7D18A	#D99A52	#B7743B
+Dừa trái	#F7D18A	#B7743B	#865135
+Bụi thấp	#D4ED59	#9DD43F	#53AE3D
+
+Quy tắc phân bổ màu lá:
+
+25% vàng xanh sáng.
+45% xanh lá trung.
+22% xanh lá đậm.
+8% xanh khuất sâu.
+
+Giảm saturation trung bình 10–15% so với sprite hiện tại ở những vùng xanh quá gắt. Giữ màu chủ đạo nằm trong Color Bible, ưu tiên khớp màu cỏ ngay bên dưới.
+
+B. Nét viền và hình khối
+Thuộc tính	Chốt
+Viền lá	#364D32
+Viền thân dừa	#50332D
+Viền ngoài cây	1,5–2 px
+Viền trong	0,7–1 px
+Viền phía hứng sáng	Giảm độ đậm 20–25%
+Viền bụi sát đất	Mềm và ngắt quãng
+Cel shading	3 tầng màu + điểm sáng
+Số tàu lá dừa	6–8 tàu lớn
+Số khía mỗi tàu lá	3–5 khía
+
+Thông số nét tính ở bản map 40 px/ô.
+
+Dừa phải có tán lá rộng, mập, đầu lá cong, hình khối chibi như tong-mau. Loại bỏ các sợi lá nhỏ và đường gân dày đặc của sprite hiện tại.
+
+C. Ánh sáng và bóng
+
+Thống nhất nguồn nắng từ trên trái, hướng 10 giờ, bóng đổ xuống phải.
+
+Loại bóng	Màu	Alpha	Kích thước
+Tiếp xúc trên cát	#947454	0,32–0,35	Rộng 0,35H cây
+Đổ trên cát	#947454	0,18–0,24	Dài 0,40H cây
+Tiếp xúc trên cỏ	#364D32	0,30–0,35	Rộng 0,35H cây
+Đổ trên cỏ	#364D32	0,18–0,22	Dài 0,40H cây
+Mềm mép bóng tiếp xúc 1–2 px.
+Mềm mép bóng tán lá 3–5 px.
+Hình bóng phải gợi được tán lá dừa, tránh dùng một ellipse duy nhất.
+Ánh phản chiếu từ cát lên mặt dưới thân cây dùng vàng kem, cường độ 8–12%.
+Tách bóng thành sprite riêng để Unity điều chỉnh theo nền cát/cỏ và thời gian trong ngày.
+Không vẽ sẵn nền cỏ hoặc đế đá liền khối dưới mỗi cây.
+Chôn gốc vào nền khoảng 2–4 px, thêm vài lá thấp và sỏi rời tùy vị trí.
+D. Sheet thực vật mới
+Asset	Biến thể	Chiều cao
+Dừa trưởng thành	4	1,25–1,40H
+Dừa non	2	0,85–1,00H
+Bụi lá lớn	4	0,38–0,48H
+Bụi lá thấp	4	0,22–0,32H
+Cụm cỏ	6	0,15–0,27H
+Hoa nhiệt đới	4	0,20–0,32H
+
+Tổng cộng 24 biến thể.
+
+Thêm các cụm cỏ nhỏ quanh dừa giống tong-mau. Hiện tại nhiều cây và bụi đứng đơn độc trên một mảng cỏ phẳng nên càng dễ tạo cảm giác bị dán lên.
+
+4. Thứ tự triển khai
+Bước	Công việc	Ưu tiên
+1	Khóa bản tổng thể V3, đường bờ, spawn, bãi quái và collision	P0
+2	Vẽ thử một cảnh bờ Tây tại spawn, đủ biển, cát ướt, ghế, dù, dừa, sò, sao biển	P0
+3	Duyệt cảnh thử ở đúng camera gameplay và hero hiện tại	P0
+4	Vẽ lại 6 chunk và sửa 2 chunk phía Tây	P0
+5	Vẽ sheet dừa, bụi, cỏ, hoa và bóng mới	P0
+6	Vẽ sheet ghế, dù và decal bãi biển	P0
+7	Đặt vật trang trí, cập nhật collision và vùng sinh quái	P1
+8	Thêm sóng động, cát ướt và ánh lấp lánh mặt biển	P1
+9	Kiểm tra ghép chunk, minimap, gameplay và màu theo giờ	P1
+Tiêu chuẩn duyệt cuối
+Cảm giác bãi biển giống beach.png ≥ 9/10.
+Nét vẽ và màu sắc giống tong-mau.png ≥ 9/10.
+Cây hòa hợp với nền ≥ 9/10.
+Khi hero đứng sát bờ Tây, biển chiếm khoảng 35–50% màn hình.
+Không còn vật trang trí che đường di chuyển hoặc khu vực chiến đấu.
+Giữ nguyên hệ số hero ×1,5 và camera ×1,2 hiện tại trong suốt quá trình sửa map.
+
+Quyết định quan trọng nhất của tôi là làm cảnh thử tại điểm xuất phát trước khi vẽ lại hàng loạt chunk. Đây sẽ là ảnh chuẩn mới của Sunshore V3 để khóa đồng thời biển, cây, đồ trang trí, ánh sáng và tỉ lệ gameplay.
+

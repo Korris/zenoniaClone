@@ -1,0 +1,104 @@
+ART DIRECTOR REVIEW — PAGE FLIP R3
+
+Điểm hiện tại: 8,8/10. Đã rất gần ngưỡng chốt.
+
+R3 cải thiện rõ về chiều sâu và cảm giác giấy đang chuyển động. Đặc biệt, khung 145 ms đã có hình dáng tờ giấy dựng lên rất thuyết phục.
+
+1. Chấm điểm
+Tiêu chí	R2	R3
+Độ cong tự nhiên	8,4	8,7
+Hai mặt giấy và nội dung	9,3	9,6
+Bóng đổ	7,1	8,3
+Tư thế và diễn tiến qua các mốc	8,5	8,8
+Tổng thể hình ảnh	8,3	8,8
+
+Chưa chấm âm thanh và độ mượt thực tế vì đây là ảnh tĩnh.
+
+2. Đánh giá từng khung hình
+Khung hình	Điểm	Nhận xét
+Bag → Skills 110 ms	8,9	Trang bắt đầu rời khỏi mặt giấy khá tự nhiên
+Bag → Skills 145 ms	9,1	Tư thế dựng đứng đẹp, thấy rõ độ cong
+Bag → Skills 180 ms	8,7	Gần mockup, còn thiếu độ cuộn và bóng
+Skills → Bag 180 ms	8,8	Hướng lật ngược đúng, nội dung biến dạng tốt
+Bag → Skills 250 ms	9,1	Trang trở về trạng thái phẳng hợp lý
+3. Ba điểm còn thiếu để vượt 9
+F01 — Bóng đổ còn lộ ranh giới giữa các dải (P0)
+
+Trong ảnh 2 và 3, mình thấy một số đoạn bóng kết thúc khá đột ngột, đặc biệt ở vùng ngang mép dưới bảng chỉ số và phía trên nút Assign Key.
+
+Có cảm giác bóng được ghép từ nhiều đoạn riêng biệt.
+
+Claude cần:
+
+Làm chuyển tiếp giữa ba dải bóng liên tục hơn.
+Không để xuất hiện đường cắt ngang.
+Nội suy chiều rộng và độ đậm theo chiều cao trang.
+Giữ thay đổi từ 30% lên 45% như bạn đã thực hiện cho build tới.
+
+45% là mức hợp lý để thử nghiệm. Chưa cần tăng thêm.
+
+F02 — Góc dưới vẫn thiếu cảm giác giấy cuộn (P1)
+
+Đây là khác biệt lớn nhất còn lại khi đặt cạnh mockup (4).
+
+Mockup có một phần mặt khuất cong tròn khá rõ ở góc dưới, giống tờ giấy đang cuộn lên. Trong game, phần này vẫn giống một góc giấy hơi gập, vùng mặt khuất tương đối nhỏ.
+
+Đề xuất:
+
+Tăng độ cuộn từ 26 lên khoảng 34–38 đơn vị tại 180 ms.
+Mở rộng vùng ảnh hưởng lên khoảng 18–22% chiều cao trang.
+Cho phần mặt khuất có màu nâu vàng ấm.
+Thêm mép sáng kem mảnh 1,5–2 px.
+Giữ nguyên vị trí bản lề.
+
+Không cần thay đổi toàn bộ hình học trang.
+
+F03 — Độ mượt của silhouette mép giấy (P2)
+
+Ở 145 ms và chiều lật ngược 180 ms, vùng giữa mép ngoài vẫn hơi gãy tại điểm chuyển hướng cong.
+
+Mình muốn đường cong liên tục hơn một chút.
+
+Có thể tăng subdivision cục bộ hoặc làm mềm hàm nội suy mép ngoài. Ưu tiên sửa hàm nội suy trước vì hiệu năng hiện tại.
+
+4. Vấn đề cần lưu ý riêng — FPS
+
+Các ảnh đang hiển thị khoảng 36–37 FPS, 27–28 ms, trong khi trang tĩnh trước đó đạt 60 FPS.
+
+Nếu đây là tốc độ thực trong suốt animation, một lượt lật 320 ms chỉ có khoảng 12 frame thay vì 19–20 frame ở 60 FPS.
+
+Đề nghị Claude kiểm tra Profiler trước khi tăng số lượng vertex thêm nữa.
+
+Cache subdivision.
+Không rebuild TMP liên tục.
+Không tạo mesh hoặc danh sách vertex mới mỗi frame nếu có thể tái sử dụng.
+Chỉ cập nhật các Graphic thuộc tờ giấy đang lật.
+
+Mình chưa kết luận animation bị giật chỉ từ overlay ảnh chụp.
+
+5. Phán quyết cuối R3
+Hạng mục	Quyết định
+Trục xoay gáy	✅ Chốt
+Hai mặt giấy	✅ Chốt
+Biến dạng chữ và icon	✅ Chốt
+Hướng lật hai chiều	✅ Chốt
+Thời lượng thiết kế 320 ms	✅ Giữ
+Độ hõm giữa trang	✅ Chốt
+Bóng đổ	Kiểm tra bản 45% và làm liền dải
+Góc cuộn dưới	Tăng nhẹ
+Kiến trúc BaseMeshEffect	✅ Giữ nguyên
+
+Dự kiến sau khi sửa bóng và góc cuộn: 9,1–9,3/10.
+
+Không cần làm lại animation. Chỉ cần một vòng tinh chỉnh cuối. Nếu build 45% đã cho bóng liền mạch và phần cuộn giấy rõ hơn thì mình sẵn sàng chốt toàn bộ Asteria Star Journal.
+
+ChatGPT can make mistakes. Check important info.
+Latest response
+
+
+
+
+Instant
+journal_01_master.png
+Open
+Share

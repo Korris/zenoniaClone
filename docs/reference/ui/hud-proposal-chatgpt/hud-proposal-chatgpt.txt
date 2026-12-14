@@ -1,0 +1,41 @@
+HUD proposal by ChatGPT (art director), 13/12/2026 ~21:10
+Account: pham tan (Plus). Chat: https://chatgpt.com/c/6b1ea6cd-8354-83ec-a97b-375b18624d3d ("Đề xuất HUD game")
+Sent: 6 frames from YouTube ZiLa0TGl8NQ (docs/reference/ui/hud-reference-youtube-ZiLa0TGl8NQ/ 01,05,06,07,10,13), our current HUD / Bag / Skill
+(our-current-hud/), D:\tong-mau.png, color-bible-vivid-fantasy-v1.png. User's words relayed as-is: HUDs (incl. item + skill) quite nice, don't copy 100 %.
+Mockup: hud-proposal-gameplay-mockup-chatgpt-1.png (1672x941, 16:9).
+
+--- ChatGPT reply (verbatim, Vietnamese) ---
+
+Mình chọn hướng La bàn Asteria. Điểm đáng giữ từ ảnh 1–6 là khoảng trống quanh nhân vật, cảm giác đồ vật được vẽ tay và cách đặt thông tin chi tiết sát thứ người chơi đang xem. Với Asteria, mình sẽ dùng huy hiệu sao bốn cánh, men xanh biển và giấy kem để tạo dấu ấn riêng.
+
+1. HUD lúc chơi
+- Trên trái đặt chân dung Warrior trong huy hiệu tròn, cấp ở chân huy hiệu. Bên cạnh là tên, HP đỏ san hô, MP xanh biển và một vạch EXP mảnh. Bấm chân dung để mở chỉ số.
+- Trên giữa chỉ giữ hai ô nhỏ Gold và Star Gem. Khi đánh boss, thanh máu boss chiếm vị trí này, tiền tạm ẩn.
+- Trên phải là minimap tròn như la bàn, có tên khu vực, trạng thái kết nối và phím M. Wanted thu thành một thẻ nhỏ ngay dưới bản đồ.
+- Dưới giữa chia thanh thao tác thành ba cụm rõ ràng. Q/E dùng bình, 1–8 dùng kỹ năng, Space đánh thường cùng V/K cho hai thao tác phụ hiện có. Ô vuông bo góc giúp hình chiêu rộng hơn. Phím nằm ở góc trên, số lượng ở góc dưới, hồi chiêu hiện bằng lớp tối quét tròn và số giây ở giữa.
+- Hai góc dưới dành cho chat thu gọn bên trái và Bag, Skills, Pet, Quest, More bên phải. Chuyển cụm menu xuống đây sẽ giải phóng phần cảnh phía trên đầu nhân vật.
+
+2. Túi đồ và item
+Mình chọn bảng trang bị có thẻ vật phẩm ghim bên cạnh. Bên trái là nhân vật và các ô đang mặc, giữa là lưới túi 7 cột có bộ lọc, bên phải là thẻ món đang chọn. Khi chưa chọn món, phần này hiện chỉ số tổng hợp.
+Rê chuột để xem nhanh. Bấm để ghim và so với món đang mặc, các dòng thay đổi có dấu + hoặc −. Với bình máu, đặt hiệu quả hồi phục ngay dưới tên, kế đó là Dùng và Gán Q/E. Cách này xử lý khoảng trắng lớn giữa tên bình và công dụng ở ảnh 7.
+
+3. Kỹ năng
+Giữ cây 8 chiêu Warrior, vẽ đường nối như chòm sao và chỉ nối các chiêu thực sự có điều kiện mở khóa. Bên phải hiện cấp hiện tại → cấp kế, MP, hồi chiêu, phạm vi và phần sát thương tăng thêm. Khi đạt tối đa, ưu tiên nút Gán phím. Dưới cùng dùng lại đúng dãy ô chiến đấu để người chơi kéo thả trực tiếp.
+Điểm mình muốn sửa nhất ở ảnh 7 là tám chiêu đều đỏ cam, rất khó tìm nhanh. Mỗi chiêu sẽ có một hình chính riêng như lưỡi chém chéo, vòng xoáy, cột đá hoặc đầu sư tử. Màu lửa vẫn giữ chất Warrior.
+
+4. Chất vẽ
+Dùng nền kem #FFF0CB, viền mận #39272E, men lam #185C91 và điểm vàng #F7D18A. Khung có ba mảng sáng–trung–tối như vật thể trong ảnh 8–9. Chỉ chân dung, la bàn và nút đánh thường có điểm nhấn vàng lớn để các ô nhỏ dễ đọc.
+
+Mình sẽ vẽ riêng màn chơi 16:9 trên Sunshore Beach, giữ Warrior tóc vàng và nhãn tiếng Anh như bản hiện tại.
+
+--- end ---
+
+STATUS 13/12 ~21:20: item UI + skill UI mockups NOT drawn yet. pham tan out of usage (chat + image gen) until 00:42 14/12.
+Follow-up chat (Instant, all refs + verbatim section 2 re-sent): https://chatgpt.com/c/6b1ea851-7ba0-83ec-b803-a2309ecb6671
+ChatGPT replied there: not enough usage to create images until 12:42 AM. Retry in that chat, then ask the skill mockup (section 3).
+13/12 ~21:35: Tan Pham (Chrome fb721ac8) also out of image gens until 09:15 14/12. Chat with full proposal + refs: https://chatgpt.com/c/6b1ea93c-ce24-83ec-bf6e-d1c1ceade4fc
+
+14/12 ~00:50 (pham tan, quota back, follow-up chat https://chatgpt.com/c/6b1ea851-7ba0-83ec-b803-a2309ecb6671):
+- hud-proposal-item-ui-mockup-chatgpt-1.png: first item mockup. ChatGPT self-critique: the worn necklace slot showed Tide Star while the card compares with Amber Charm.
+- hud-proposal-item-ui-mockup-chatgpt-2.png: FINAL item mockup (worn necklace = Amber Charm). Equipment (left: hero + 8 worn slots + ATK/DEF/HP/MP), Bag 7 columns w/ All/Gear/Potions/Materials, 24/35, Sort, "Hover to preview • Click to pin"; Item Details pinned card (Tide Star Rare Necklace Lv.75, "Compared with Amber Charm" ATK +12 / DEF -4 / Crit +2 %), Equip + lock.
+- hud-proposal-skill-ui-mockup-chatgpt-1.png: skill mockup. ChatGPT: "Đủ 8 chiêu, mỗi chiêu có hình dáng và màu sắc riêng. Cây kỹ năng dạng chòm sao. Power Slash đạt MAX nên ưu tiên nút Assign Key. Hotbar bên dưới hỗ trợ bố cục kéo thả trực tiếp. Các đường nối đang bám theo UI cũ, cần đối chiếu với điều kiện mở khóa thực tế khi triển khai Unity."

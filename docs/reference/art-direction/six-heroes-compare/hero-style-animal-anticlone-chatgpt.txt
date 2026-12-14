@@ -1,0 +1,487 @@
+Same blind chat https://chatgpt.com/c/6b1f4575-85a8-83ec-9130-8dea9cdbc058 (pham tan). X = animal-eared set, Y = current human set. User question: how to tell animal characters apart in a crowd without clones; asked for a concrete customisation system for 2D 8-dir layered sprites + comparison with humans.
+
+ChatGPT said:
+Animal có giải quyết được vấn đề nhân vật giống bản sao không?
+
+Có, và mình cho rằng Animal còn có tiềm năng tùy biến ngoại hình cao hơn nhân vật con người. Tuy nhiên, nếu làm đúng như bộ X hiện tại, mỗi class chỉ có một loài, một kiểu tóc, một màu lông cố định, thì bạn sẽ gặp lại vấn đề của game cũ.
+
+Ví dụ khi đánh boss có 10 Archer, cả 10 đều là cáo vàng, tóc tết, tai vàng, đuôi vàng, mặc cùng một bộ trang phục. Nhìn từ xa vẫn là 10 bản sao.
+
+Thậm chí trong trường hợp này, đôi tai và chiếc đuôi đặc trưng còn khiến sự giống nhau dễ nhận thấy hơn.
+
+Vì vậy, mình sẽ thay đổi một nguyên tắc ngay từ đầu.
+
+Class quyết định cách chiến đấu. Chủng tộc và ngoại hình do người chơi tự lựa chọn.
+
+1. Hệ thống Animal mình đề xuất cho Asteria
+Bước 1 — Chọn class
+
+Giữ nguyên 6 class hiện tại.
+
+Warrior
+Archer
+Battlemage
+Assassin
+Mechanic
+Cleric
+Bước 2 — Chọn chủng tộc
+
+Cả 6 class đều được phép chọn bất kỳ chủng tộc nào.
+
+Chủng tộc	Đặc điểm tai	Đặc điểm đuôi	Cá tính thị giác
+🐱 Cat	Tam giác nhỏ	Dài, cong	Tinh nghịch
+🦊 Fox	Tam giác lớn, cao	To, xù, chóp trắng	Thông minh
+🐰 Rabbit	Dài dựng đứng	Tròn nhỏ	Đáng yêu
+🐺 Wolf	Nhọn, hơi nghiêng	Dài, lông dày	Mạnh mẽ
+🐻 Bear	Tròn, ngắn	Tròn nhỏ	Hiền lành
+🐿️ Squirrel	Nhỏ, có chùm lông	To, cong ngược lên	Năng động
+
+Mình sẽ thiết kế theo dạng người chibi có tai và đuôi động vật giống X, vẫn giữ gương mặt người, tóc người, bàn tay và bàn chân bình thường.
+
+Điểm này cực kỳ quan trọng đối với chi phí sản xuất.
+
+Bạn không cần vẽ lại toàn bộ animation cơ thể cho từng loài. Sáu chủng tộc có thể dùng chung hệ thống thân của từng class.
+
+Ví dụ, cùng là Warrior nhưng người chơi có thể tạo:
+
+Warrior sói xám tóc bạc.
+Warrior thỏ trắng tóc hồng.
+Warrior mèo đen tóc đỏ.
+Warrior cáo tuyết tóc xanh.
+Warrior gấu nâu tóc vàng.
+Warrior sóc đỏ tóc cam.
+
+Chỉ riêng sự thay đổi hình dáng tai và đuôi đã giúp phân biệt nhân vật từ khoảng cách khá xa.
+
+2. Hệ thống tùy biến ngoại hình cụ thể
+
+Đây là cấu hình mình muốn Asteria có khi phát hành chính thức.
+
+Hạng mục	Số lựa chọn	Hiệu quả phân biệt	Chi phí sản xuất
+Chủng tộc	6	Rất cao	Trung bình
+Kiểu tóc	12	Rất cao	Trung bình–cao
+Màu tóc	16	Rất cao	Thấp
+Màu lông tai và đuôi	10	Cao	Thấp
+Kiểu mắt	6	Trung bình	Thấp
+Màu mắt	12	Thấp khi chơi	Rất thấp
+Biểu cảm mặt mặc định	4	Trung bình	Thấp
+Họa tiết lông	3 mỗi loài	Trung bình	Thấp–trung bình
+Phụ kiện đầu	12	Cao	Trung bình
+Màu trang phục chính	8	Rất cao	Thấp nếu chuẩn bị mask
+Màu trang phục phụ	6	Cao	Thấp nếu chuẩn bị mask
+Trang phục thời trang	Mở rộng dần	Rất cao	Cao
+Cánh và phụ kiện lưng	Mở rộng dần	Rất cao	Trung bình–cao
+
+Bạn không cần làm tất cả ngay từ đầu. Quan trọng là thiết kế cấu trúc sprite để sau này bổ sung được.
+
+3. Kiểu tóc — Hạng mục quan trọng nhất
+
+Dù chọn Animal, mình vẫn khẳng định không nên bỏ hệ thống chọn kiểu tóc.
+
+Trong game chibi của bạn, phần đầu chiếm khoảng 43–45% chiều cao nhân vật. Khi người chơi mặc cùng trang bị hoặc đứng chen nhau, phần đầu thường là nơi dễ nhìn thấy nhất.
+
+12 kiểu tóc cơ bản
+STT	Kiểu tóc	Đặc điểm nhận diện
+1	Spiky	Tóc ngắn dựng nhọn, kiểu Warrior
+2	Messy	Tóc ngắn rối tự nhiên
+3	Side Sweep	Tóc mái lệch dài
+4	Fluffy	Tóc bồng tròn
+5	Short Bob	Tóc bob ngang cằm
+6	Long Straight	Tóc dài thẳng
+7	Long Wavy	Tóc dài gợn sóng
+8	High Ponytail	Đuôi ngựa cao
+9	Twin Tails	Hai đuôi tóc
+10	Side Braid	Tóc tết một bên
+11	Double Bun	Hai búi tóc
+12	Half Up	Buộc nửa đầu
+
+Mình sẽ cho tất cả class sử dụng chung 12 kiểu tóc này, với điều kiện các lớp đầu dùng chung kích thước, góc nhìn và điểm neo.
+
+Đặc biệt, những kiểu tóc này phải khác nhau về hình dáng tổng thể, kể cả khi nhìn từ phía sau.
+
+Đừng làm 12 kiểu tóc chỉ khác nhau vài lọn mái phía trước. Khi đánh boss và mọi người cùng quay lưng về camera, chúng sẽ lại giống nhau.
+
+4. Màu tóc và màu lông — Giá trị lớn, chi phí thấp
+16 màu tóc cơ bản
+Nhóm	Màu
+Tự nhiên	Đen, nâu đậm, nâu hạt dẻ, vàng mật ong
+Sáng	Trắng tuyết, bạc, vàng kem, vàng kim
+Nóng	Đỏ rượu, đỏ cam, hồng đào, hồng pastel
+Lạnh	Xanh biển, xanh mint, tím lavender, tím mận
+10 màu lông tai và đuôi
+Trắng tuyết.
+Đen than.
+Xám bạc.
+Nâu chocolate.
+Nâu kem.
+Cam cáo.
+Vàng mật ong.
+Hồng nhạt.
+Xanh xám.
+Tím nhạt.
+
+Cho phép người chơi chọn màu tóc và màu lông độc lập, đồng thời có nút đồng bộ màu nếu thích.
+
+Ví dụ cùng một nhân vật Fox:
+
+Người chơi	Tóc	Lông tai và đuôi
+A	Trắng bạc	Cam cáo
+B	Đen	Trắng tuyết
+C	Hồng đào	Nâu kem
+D	Xanh biển	Xám bạc
+E	Tím mận	Đen than
+F	Vàng kim	Vàng mật ong
+
+Sáu nhân vật này dù cùng class, cùng chủng tộc và cùng trang phục vẫn có thể phân biệt khá tốt.
+
+Cách triển khai tiết kiệm trong Unity
+
+Bạn chỉ cần vẽ một bộ sprite gốc cho mỗi kiểu tóc, sau đó sử dụng palette swap hoặc shader kết hợp color mask.
+
+Mỗi bảng màu cần giữ được:
+
+Màu viền.
+Màu bóng tối.
+Màu bóng trung gian.
+Màu chính.
+Màu sáng.
+Highlight.
+
+Không nên chỉ nhân toàn bộ sprite với một màu bằng SpriteRenderer.color, vì tóc trắng chuyển sang đen hay tóc vàng chuyển sang tím rất dễ làm hỏng tương phản và chất cel shading.
+
+Với palette được thiết kế sẵn, 16 màu tóc không đòi hỏi bạn phải vẽ lại 16 lần.
+
+5. Tai và đuôi chính là lợi thế lớn nhất của Animal
+
+Đây là phần nhân vật con người khó cạnh tranh nếu cả hai cùng có số lượng kiểu tóc và trang phục tương đương.
+
+Hệ thống tai
+
+Mỗi loài có một kiểu tai đặc trưng lúc phát hành. Sau đó có thể mở rộng thành ba biến thể.
+
+Loài	Kiểu 1	Kiểu 2	Kiểu 3
+Cat	Tai dựng	Tai cụp	Tai có chùm lông
+Fox	Tai lớn	Tai thanh dài	Tai xù
+Rabbit	Tai dựng	Một tai cụp	Hai tai rủ
+Wolf	Tai nhọn	Tai nghiêng	Tai khuyết
+Bear	Tai tròn	Tai nhỏ	Tai xù
+Squirrel	Tai nhỏ	Tai chùm dài	Tai tròn xù
+
+Giai đoạn đầu chỉ cần 6 bộ tai. Khi game có người chơi rồi mới mở rộng lên 18 bộ.
+
+Hệ thống đuôi
+
+Đuôi đặc biệt hữu ích khi người chơi quay lưng về camera.
+
+Trong game của bạn, lúc nhiều người cùng đứng phía dưới đánh boss ở phía trên màn hình, người chơi thường nhìn thấy lưng nhân vật.
+
+Khi đó:
+
+Kiểu mắt gần như vô tác dụng.
+Màu mắt hoàn toàn không thấy.
+Biểu cảm mặt không thấy.
+Kiểu tóc phía sau vẫn thấy.
+Tai vẫn thấy.
+Đuôi vẫn thấy.
+Màu trang phục vẫn thấy.
+
+Đây là lý do mình đánh giá tai và đuôi có giá trị thực tế cao trong MMORPG 2D.
+
+Tuy nhiên, cần kiểm soát kích thước đuôi để tránh che nhân vật khác, vũ khí và hiệu ứng kỹ năng.
+
+6. Ví dụ thực tế — 12 Warrior cùng đánh một con boss
+
+Giả sử cả 12 người đều chơi Warrior, mặc cùng một bộ giáp cấp 50 và sử dụng cùng một loại đại đao.
+
+Người chơi	Loài	Kiểu tóc	Màu tóc	Màu lông	Màu giáp
+01	Wolf	Spiky	Bạc	Xám	Đỏ
+02	Fox	Ponytail	Cam	Trắng	Xanh
+03	Rabbit	Twin Tails	Hồng	Trắng	Kem
+04	Cat	Messy	Đen	Đen	Tím
+05	Bear	Fluffy	Nâu	Nâu	Vàng
+06	Squirrel	Bob	Mint	Cam	Xanh lá
+07	Wolf	Long Straight	Đen	Trắng	Xanh biển
+08	Fox	Side Braid	Vàng	Cam	Đỏ
+09	Cat	Double Bun	Tím	Xám	Hồng
+10	Rabbit	Short Bob	Bạc	Đen	Tím
+11	Bear	Spiky	Đỏ	Kem	Đen
+12	Squirrel	Long Wavy	Xanh	Nâu	Trắng
+
+Mặc dù cả 12 người cùng class và cùng trang bị, họ đã có những đặc điểm nhận diện khác nhau ở nhiều khu vực trên cơ thể.
+
+Người chơi có thể nhớ đồng đội bằng ngoại hình:
+
+Con thỏ tóc hồng.
+Con sói tóc bạc giáp đỏ.
+Con mèo tóc tím hai búi.
+Con cáo tóc vàng đuôi cam.
+
+Đây là điều mình muốn đạt được trong Asteria. Người chơi có thể nhận ra nhau ngay cả khi chưa đọc tên nhân vật.
+
+7. Thực tế có bao nhiêu tổ hợp ngoại hình?
+
+Chỉ tính những yếu tố dễ nhìn nhất trong gameplay.
+
+Thành phần	Số lựa chọn
+Chủng tộc	6
+Kiểu tóc	12
+Màu tóc	16
+Màu lông	10
+Màu trang phục	8
+
+Tổng số tổ hợp cho một class:
+
+6 × 12 × 16 × 10 × 8 = 92.160 ngoại hình.
+
+Chưa tính mắt, phụ kiện, họa tiết, trang phục và cánh.
+
+Nếu tính thêm 6 kiểu mắt, 12 màu mắt và 12 phụ kiện đầu:
+
+79.626.240 tổ hợp cho một class.
+
+Dĩ nhiên, số tổ hợp toán học không đồng nghĩa với số ngoại hình mà mắt người thực sự phân biệt được. Người chơi cũng thường có xu hướng chọn những kiểu tóc và màu sắc phổ biến giống nhau.
+
+Vì vậy, mình quan tâm nhất đến sự khác biệt về hình dáng và các mảng màu lớn.
+
+8. Chi phí thực tế với hệ thống sprite 2D của bạn
+
+Đây là phần quan trọng nhất xét về khả năng sản xuất.
+
+Bạn đang có lợi thế rất lớn vì đã tách đầu và thân thành các lớp sprite riêng biệt.
+
+Mình sẽ mở rộng cấu trúc hiện tại theo thứ tự sau.
+
+Thứ tự lớp	Sprite	Dùng chung
+1	Cánh phía sau	Các class tương thích
+2	Đuôi phía sau	Tất cả class
+3	Tóc sau	Tất cả class
+4	Thân + trang phục	Riêng từng class
+5	Đầu cơ bản, da mặt	Tất cả class
+6	Mắt, chân mày, miệng	Tất cả class
+7	Tai động vật	Tất cả class
+8	Tóc trước	Tất cả class
+9	Phụ kiện đầu	Tất cả class
+10	Vũ khí, tay phía trước	Riêng từng class
+11	Hiệu ứng	Theo kỹ năng
+
+Thứ tự này là cấu trúc tham khảo. Cần thay đổi thứ tự hiển thị theo từng hướng và động tác, đặc biệt với đuôi, tóc dài, tai và vũ khí.
+
+Ước tính số sprite cần sản xuất
+
+Giả sử vẽ đủ 8 hướng, đầu dùng lại giữa các animation và chưa tính biến thể chuyển động riêng.
+
+Hạng mục	Phép tính	Số sprite
+Đầu cơ bản	1 × 8	8
+12 kiểu tóc trước	12 × 8	96
+12 lớp tóc sau	12 × 8	96
+6 bộ tai	6 × 8	48
+6 bộ đuôi, 4 frame	6 × 8 × 4	192
+6 kiểu mắt	6 × 8	48
+12 phụ kiện đầu	12 × 8	96
+Tổng		584 sprite
+
+Đây là ước tính cho bộ ngoại hình cơ bản, chưa gồm mask, biểu cảm động, chỉnh sửa tương thích và animation tóc riêng.
+
+Thực tế có thể giảm thêm vì:
+
+Hướng sau không cần vẽ mắt.
+Một số kiểu tóc ngắn không cần lớp tóc sau.
+Một số tài sản đối xứng có thể dùng 5 hướng gốc rồi lật sang 8 hướng.
+Một số loại đuôi nhỏ chỉ cần 1–2 frame.
+
+Nếu toàn bộ hạng mục trong bảng đều đủ điều kiện dùng 5 hướng gốc thì số sprite tương ứng là 365. Tuy nhiên, tóc bất đối xứng, phụ kiện lệch bên và hướng ánh sáng cần được kiểm tra trước khi áp dụng cách này.
+
+Điều quan trọng nhất
+
+Bạn không cần nhân số sprite trên với:
+
+6 class.
+Số animation đi bộ.
+Số animation đánh thường.
+Số kỹ năng.
+16 màu tóc.
+10 màu lông.
+
+Điều kiện là các lớp được thiết kế dùng chung ngay từ đầu và gắn vào điểm neo phù hợp theo từng frame animation.
+
+9. Những thứ dễ khiến chi phí sản xuất bùng nổ
+
+Có vài hạng mục mình khuyên bạn tránh ở giai đoạn đầu.
+
+Tính năng	Lý do
+Mỗi loài có một cơ thể riêng	Có thể nhân khối lượng animation thân lên 6 lần.
+Mỗi loài có chiều cao khác nhau	Phải kiểm tra lại trang bị, vũ khí, điểm neo và hiệu ứng.
+Từng loài có dáng chạy riêng	Tốn rất nhiều frame animation.
+Tóc dài có animation riêng cho mọi skill	Khối lượng sprite tăng cực nhanh.
+Đuôi được vẽ trực tiếp vào thân	Phải vẽ lại đuôi cho từng animation và từng loài.
+Trang phục thay đổi từng bộ phận tự do	Rất tốn công xử lý che khuất khi đánh 8 hướng.
+Mũ riêng cho từng loài	Tạo ra số lượng biến thể phụ kiện lớn.
+Vẽ thủ công từng màu tóc	Lãng phí thời gian sản xuất.
+Riêng vấn đề tai và tóc
+
+Đây là một rủi ro khá lớn của Animal.
+
+Nếu bạn có 12 kiểu tóc và 6 bộ tai, bạn sẽ có 72 cặp tóc–tai cần kiểm tra, tương đương 576 trường hợp khi tính đủ 8 hướng.
+
+Nếu mỗi cặp phải vẽ riêng thì lợi thế tách lớp sẽ giảm đáng kể.
+
+Giải pháp của mình là:
+
+Quy định một khu vực gắn tai chung trên đầu.
+Mọi kiểu tóc phải chừa vùng gốc tai phù hợp.
+Cho phép tách tai thành phần trước và sau tóc khi cần.
+Dùng mask để xử lý phần tai bị tóc hoặc mũ che.
+Mỗi phụ kiện có quy tắc hiện tai, che tai hoặc thay đổi điểm neo tai.
+
+Đây là việc cần chuẩn hóa trước khi sản xuất hàng loạt.
+
+10. So sánh trực tiếp Animal và Human
+
+Giả sử cả hai đều được đầu tư hệ thống tùy biến tương đương, không lấy phiên bản Human không có chọn tóc của game cũ để so sánh.
+
+Tiêu chí	Human	Animal
+Khả năng phân biệt bằng kiểu tóc	9.5	9.5
+Khả năng phân biệt bằng màu tóc	9.5	9.5
+Khả năng phân biệt bằng hình dáng đầu	8.0	9.8
+Khả năng phân biệt khi nhìn từ sau	8.5	9.7
+Khả năng phân biệt khi mặc cùng đồ	8.5	9.6
+Khả năng phân biệt khi đánh boss đông người	8.7	9.5
+Độ phong phú ngoại hình	9.0	9.8
+Độ dễ sản xuất sprite	9.5	8.0
+Độ tương thích với mũ	9.5	7.5
+Độ tương thích với cánh và ba lô	9.5	8.0
+Độ dễ bảo trì animation	9.5	8.3
+Tiềm năng bán vật phẩm thời trang	9.2	9.7
+Phù hợp với thế giới Asteria	8.8	9.7
+Human có giải quyết được vấn đề bản sao không?
+
+Hoàn toàn có.
+
+Vấn đề của game trước theo mô tả của bạn nằm ở việc mỗi class bị khóa ngoại hình, đặc biệt là kiểu tóc.
+
+Nếu Human có:
+
+12 kiểu tóc.
+16 màu tóc.
+8 màu trang phục.
+12 phụ kiện đầu.
+
+Thì đã có 18.432 tổ hợp cho mỗi class.
+
+Human vẫn là lựa chọn tốt và tiết kiệm hơn nếu ưu tiên chi phí sản xuất.
+
+Animal có thêm những phương tiện phân biệt bằng tai, đuôi, loài và màu lông, đổi lại là khối lượng công việc về tương thích giữa các lớp sprite.
+
+11. Xếp hạng những tính năng đáng đầu tư nhất
+
+Nếu ngân sách có giới hạn, mình sẽ ưu tiên theo thứ tự sau.
+
+Ưu tiên	Tính năng	Giá trị chống bản sao
+1	Màu tóc	10/10
+2	Kiểu tóc khác biệt rõ hình dáng	10/10
+3	Tai động vật	9.8/10
+4	Màu trang phục	9.7/10
+5	Đuôi động vật	9.4/10
+6	Màu lông	9.2/10
+7	Phụ kiện đầu	9.0/10
+8	Họa tiết lông	7.0/10
+9	Kiểu mắt	6.5/10
+10	Biểu cảm mặc định	5.5/10
+11	Màu mắt	4.0/10
+
+Màu mắt rất có giá trị khi người chơi tạo nhân vật, xem chân dung hoặc mở bảng trang bị. Nhưng nếu mục tiêu chính là phân biệt khi đánh boss, nó nên được xếp sau những yếu tố còn lại.
+
+12. Cấu hình mình thực sự khuyên bạn làm trước
+
+Với quy mô game hiện tại, mình sẽ không triển khai toàn bộ hệ thống lớn ngay lập tức.
+
+Phiên bản V1 — Đủ để phát hành thử nghiệm
+Hạng mục	Số lượng
+Class	6
+Chủng tộc	4 — Cat, Fox, Rabbit, Wolf
+Kiểu tóc	8
+Màu tóc	12
+Màu lông	8
+Kiểu mắt	4
+Màu mắt	8
+Màu trang phục	6
+Kiểu tai	1 mỗi loài
+Kiểu đuôi	1 mỗi loài
+Phụ kiện đầu	6
+
+Chỉ tính chủng tộc, tóc, màu tóc, màu lông và màu trang phục đã có:
+
+4 × 8 × 12 × 8 × 6 = 18.432 tổ hợp ngoại hình cho mỗi class.
+
+Bộ V1 này cần khoảng 376 sprite ngoại hình theo cách tính 8 hướng ở trên, hoặc 235 sprite nếu tất cả đều dùng được 5 hướng gốc. Chưa tính mask và các trường hợp cần chỉnh riêng.
+
+Phiên bản V2 — Sau khi game ổn định
+Bổ sung Bear và Squirrel.
+Nâng lên 12–16 kiểu tóc.
+Mở rộng màu sắc.
+Thêm tai cụp, tai dựng, tai bất đối xứng.
+Thêm họa tiết và biến thể đuôi.
+Bổ sung thời trang theo từng Tinh Vực.
+Phiên bản V3 — Phát triển lâu dài
+Thời trang hoàng gia Leo.
+Trang phục du mục Sagittarius.
+Trang phục mùa đông Capricorn.
+Trang phục công nghệ Tinh Thạch Libra.
+Trang phục biển mộng Pisces.
+Tai và đuôi mang hiệu ứng thiên thể.
+Salon thay đổi ngoại hình tại các thành phố.
+13. Có một phương án nữa mình đặc biệt thích cho Asteria
+
+Cho phép người chơi lựa chọn cả Human lẫn Animal trong cùng một hệ thống.
+
+Chủng tộc	Tai	Đuôi
+Human	Tai người	Không
+Cat	Tai mèo	Đuôi mèo
+Fox	Tai cáo	Đuôi cáo
+Rabbit	Tai thỏ	Đuôi thỏ
+Wolf	Tai sói	Đuôi sói
+
+Nếu dùng chung cơ thể và khuôn mặt, Human có thể được triển khai bằng việc sử dụng lớp tai người và tắt lớp đuôi động vật.
+
+Chi phí bổ sung tương đối thấp nếu tóc và phụ kiện đã được thiết kế tương thích từ đầu.
+
+Điều này cũng giúp những người thích nhân vật con người vẫn có thể chơi Asteria, trong khi những người thích nhân vật tai thú có thêm nhiều lựa chọn.
+
+Mình sẽ để chủng tộc thuần túy là lựa chọn ngoại hình, không cộng chỉ số chiến đấu. Như vậy người chơi không bị ép chọn cùng một loài vì lợi thế sức mạnh.
+
+14. Đừng quên kiểm tra trong trận đánh boss thật
+
+Dù hệ thống có hàng triệu tổ hợp, vẫn cần kiểm tra khả năng phân biệt ở kích thước gameplay thực tế.
+
+Mình sẽ đặt tiêu chuẩn nghiệm thu như sau:
+
+Cho 20 nhân vật cùng class đứng đánh một boss.
+Tất cả mặc cùng trang bị.
+Thử cả hướng nhìn trước lẫn hướng nhìn sau.
+Thử khi có cánh và khi không có cánh.
+Thử khi bật toàn bộ hiệu ứng kỹ năng.
+Tạm ẩn tên nhân vật.
+Kiểm tra ở độ phân giải 1280×720.
+
+Mục tiêu là người chơi có thể tìm lại nhân vật của mình trong khoảng một giây.
+
+Ngoài ngoại hình, nên bổ sung vòng sáng dưới chân nhân vật chính, tùy chọn giảm hiệu ứng người khác và giảm độ nổi bật của cánh đồng đội. Khi hàng chục nhân vật chồng lên nhau, chỉ riêng hệ thống tùy biến sẽ không giải quyết hết vấn đề.
+
+Kết luận của mình
+
+Nếu chấm riêng khả năng giải quyết hiện tượng bản sao khi đánh boss:
+
+Phương án	Điểm
+Human cố định như game cũ	3.0/10
+Animal cố định như bộ X	4.0/10
+Human có chọn tóc và màu tóc	8.3/10
+Human có tùy biến đầy đủ	9.0/10
+Animal có tùy biến đầy đủ	9.6/10
+Human + Animal dùng chung hệ thống tùy biến	9.8/10
+
+Nếu là mình làm Asteria, mình sẽ chọn Human + Animal, thiết kế trang phục fantasy theo X, màu sắc và cel shading theo Y, dùng chung khung cơ thể và hệ thống animation 8 hướng.
+
+Từ góc độ kỹ thuật, lợi thế lớn nhất của bạn là đã tách đầu và thân từ trước. Hãy tận dụng kiến trúc đó để biến sáu nhân vật cố định thành sáu nghề nghiệp mà người chơi có thể tự tạo ra nhân vật của riêng mình.
+
+Đó cũng là điểm khác biệt rất quan trọng giữa việc chọn một hero có sẵn và tạo ra chính mình trong một thế giới MMORPG.
+

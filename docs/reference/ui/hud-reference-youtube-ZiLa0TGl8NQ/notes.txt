@@ -1,0 +1,21 @@
+HUD reference: YouTube ZiLa0TGl8NQ "Adventure Journal" (channel Piparune Online), 17 s clip, 1280x720.
+PRIVATE REFERENCE ONLY - do not publish. Captured 13/12/2026 from the video element (canvas, full 720p frames).
+User: finds these HUDs quite nice (incl. item + skill UI) but does NOT want a 100 % copy.
+raw/ = every 0.75 s (t00.30 .. t16.80).
+
+01-gameplay-hud-full.png        Gameplay HUD. Top-left: compact cream card w/ copper/orange stitched border: square portrait + "Lv.32" tag, name, class "Spider", HP bar (pink/red) + MP bar (blue) w/ numbers, Base 2% / Job 25 86% thin EXP rows, paw icon; small coloured tab stubs on the right edge. Top-right: rectangular minimap, same cream/copper frame, "N" marker, map name tag bottom-left, globe button. Bottom-centre: one hotbar (slots 1-9) mixing a consumable (x1197) and skill icons w/ "Lv10" badges, coloured number tags per slot, empty dashed slots, pink up/down page arrow. Bottom-right: 6 bare icon buttons (passport/profile, bag, heart/status, skill book, settings wrench, fullscreen). Under hero: HP/MP bar + name. Painted pixel-ish meadow.
+02-gameplay-hud-nameplate-pets.png  Same HUD, hero + pet birds moving.
+03-journal-profile-passport.png  Menus = one open "adventure journal" book (cream pages, copper stitched cover, pink ribbon bookmark, washi-tape decorations, coloured side tabs on right edge = sections). Profile page = passport w/ stamp, compass seal, ID photo.
+04-journal-page-flip-status.png  Page-turn animation between sections.
+05-journal-status-battle-details.png  Left page: stat allocation list (ATK/IMPACT/MATK/FLOW/SPD/FOCUS/VITAL/GUARD, coloured gem icons, mini bars, +/- , cost, Apply/Reset). Right page: Battle Details (HP/MP bars, B.EXP/J.EXP/WT/RNG pills, Offense / Speed & Precision / Defense groups, Affinity Bonus 4 coloured cards). Hover tab tooltip "Status".
+06-journal-outfit-equip-bag.png  ITEM UI. Left page "My Outfit" (Equip/Fashion toggle): character preview centre, 10 equip slots around (Top, Cape, Weapon, Hair, Armor, Off-hand, Gloves, Accessory x2, Pet, Shoes) with icon + label, stat summary + "GEAR ATK +26". Right page bag: category icon tabs, "All 28", sections Consumable / Equipment / Material with pastel washi headers, square item cells w/ count, weight 576/inf, gold 1,896,033.
+07-bag-item-tooltip-frog-grenade.png  Item tooltip card on hover (icon, name, flavour text, stats, required job/level, weight).
+08-bag-item-tooltip-dynamite.png     Second tooltip example.
+09-journal-skills-list.png       SKILL UI. Left page: Skills, SP 40, Unique 6 / Global 9 tabs, "Spider - Class Skills" grid of round-cornered skill icons w/ level x/10 under each + arrows. Right page: detail of selected skill.
+10-journal-skill-detail-hidden-nova.png  Skill detail: icon, name, Lv.0/10, tags (Unique, Physical Attack), element / cast 1.5 s / MP / CD 3 s, consume item, description, per-level table (Lv, Effect, MP). Apply / Reset.
+11-journal-settings-graphics.png  Settings section (Graphics/Sound/Controls/General list left, options right, Change Char / Logout).
+12-zoom3x-player-status-panel.png  3x crop of the top-left status card.
+13-zoom2x-skill-item-hotbar-and-menu-buttons.png  2x crop of the hotbar + bottom-right menu icons.
+14-zoom3x-minimap.png             3x crop of the minimap frame.
+
+No combat/cooldown state, quest tracker, chat or popup notifications are shown in this clip (it is a menu tour while idle).

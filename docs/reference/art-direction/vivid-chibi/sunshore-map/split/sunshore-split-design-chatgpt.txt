@@ -1,0 +1,205 @@
+Đặc tả chia map Beach
+You said:
+CHỈ TRẢ LỜI BẰNG CHỮ, KHÔNG VẼ ẢNH lượt này. Bạn là art director + level designer của game RPG 2D Zenonia-like (style chuẩn = ảnh tong-mau.png đính kèm, Vivid Chibi Fantasy — Hand-Painted Cel V1.0, Color Bible Vivid Fantasy V1.0 đính kèm). Tôi là dev. Map "Sunshore Beach" (ảnh 1 = tổng thể có lưới ô, khung đỏ = bãi quái, START, BOSS; ảnh 2 = mặt nạ va chạm: cát = đi được, nâu = đá/vách, xanh = nước). NGƯỜI DÙNG QUYẾT: chia map này thành HAI map "Beach 1" và "Beach 2", nối bằng một cổng (portal). Lý do nguyên văn: "cảm giác như vậy sẽ thám hiểm hơn". Lo ngại nguyên văn: "nếu chia xong thì người chơi đi có tí hết map thì có kì không". SỐ LIỆU: map 144x96 ô (3 hàng dưới cùng nằm dưới HUD, chặn). ~5380 ô đi được; map cỡ thường Frost Hollow ~2220 ô. Trên map này hero đi nhanh x1,5 (nhân vật vẽ to x1,5) nên cả map hiện chơi như cỡ Frost Hollow; chia đôi thì mỗi nửa chỉ còn ~nửa Frost Hollow. Tây sông có ~1810 ô đi được, đông sông ~3570. Một phần ba phía tây là biển. Sông bắc-nam ở giữa (cầu gỗ ~ô 70,45; 2 lối lội đá ~ô 68,67 và ~ô 65,74), thác ~ô 70,8. START (32,50) bãi tây. Cao nguyên đền NE có cầu thang ~ô 108,17; BOSS Suncrest Colossus Lv26 trên vòng sao phế tích (126,12). Cầu tàu + sạp SE (~ô 120,74), hồ nước đông (~ô 122,36), xác tàu + xương cá NW (~ô 22,12), rạn san hô SW trong biển. Bãi quái (x,y,w,h ô): Sandy Puffle Lv18 (40,36,16,9) và (38,22,16,8); Hermit Bouncer Lv19 (24,17,12,6) và (66,71,14,6); Coral Hopper Lv20 (40,56,14,8); Tide Jelly Lv21 (44,66,12,7) và (81,61,12,10); Mango Puffer Lv22 (93,61,12,10) và (94,44,11,12); Reef Shaman Lv23 (81,25,26,10); Coconut Bruiser Lv24 (105,44,11,12) và (96,8,16,8). RÀNG BUỘC KỸ THUẬT: nền vẽ 80 px/ô, cắt mảnh 1440x960 px = 18x12 ô (lưới mảnh: cột 0/18/36/54/72/90/108/126, hàng 0/12/24/.../84). Cắt map theo đường mảnh thì dùng lại nguyên art đang có; vùng đất MỚI thì ChatGPT vẽ thêm các mảnh 1440x960 (cũng 80 px/ô, liền mạch với art cũ). Mỗi map tối đa 144x100 ô. Mọi vùng vẽ ra phải đi tới và đứng được (không vẽ khu cô lập chỉ để đẹp). Cấp quái tăng dần theo khoảng cách từ cổng vào. Xin BẠN TỰ QUYẾT (không cần hỏi lại) và trả về một bản đặc tả rõ ràng có toạ độ ô: (1) cắt ở đâu (đường cắt, mỗi map lấy vùng ô nào của map cũ, có phần chồng nhau không); (2) mỗi nửa có cần thêm vùng đất vẽ mới để không bị "đi có tí hết map" không — nếu có: thêm ở cạnh nào, rộng bao nhiêu ô / bao nhiêu mảnh 1440x960, trong đó có gì (địa hình, điểm nhấn, đường đi), mục tiêu số ô đi được mỗi map; (3) bãi quái nào và boss ở map nào, có thêm/dời bãi không; (4) cổng nối: trông như thế nào (mô tả art để vẽ, cỡ theo hero ~1,8 ô cao), đặt ở ô nào trên mỗi map, điểm đến (arrival) ở ô nào, START mỗi map; (5) tên hiển thị 2 map (tiếng Anh) và id gợi ý; (6) thứ tự ưu tiên vẽ và tiêu chí duyệt. Viết ngắn gọn, dạng mục, tiếng Việt.
+Show more
+ChatGPT said:
+Chốt phương án chia Sunshore Beach
+
+Tôi chọn cắt tại X = 90, mở rộng cả hai map và giữ nguyên tốc độ hero ×1,5. Mỗi map có một chủ đề khám phá riêng, diện tích chơi gần bằng Frost Hollow.
+
+Nếu chỉ chia đôi mà không mở rộng thì đúng là người chơi sẽ có cảm giác vừa vào đã hết map.
+
+1. Đường cắt và kích thước
+
+Quy ước tọa độ bắt đầu từ (0,0), X tăng sang phải, Y tăng xuống dưới. Các tọa độ từ mục 2 trở đi sử dụng tọa độ local của map mới.
+
+Thông số	Beach 1	Beach 2
+Vùng lấy từ map cũ	X 0–89	X 90–143
+Y giữ nguyên	0–95	0–95
+Mở rộng	Đông 36 ô	Tây 54 ô
+Kích thước cuối	126×96	108×96
+Mảnh art cũ	40	24
+Mảnh art mới	16	24
+Mục tiêu ô đi được	4.700–5.000	4.700–5.000
+Tương đương Frost Hollow	94–100%	94–100%
+Không chồng vùng giữa hai map.
+Beach 1 giữ nguyên tọa độ cũ.
+Beach 2 chuyển đổi X mới = X cũ − 36, Y giữ nguyên.
+Cả hai chặn Y 93–95 dưới HUD.
+Tổng cộng 64 mảnh cũ + 40 mảnh mới, mỗi mảnh 1440×960 px.
+
+Lý do chọn X = 90: giữ trọn con sông, thác, cầu gỗ và hai lối lội đá trong Beach 1. Con sông trở thành địa hình gameplay thực sự. Beach 2 giữ nguyên cụm đền, hồ nước, cầu tàu và boss.
+
+2. Thiết kế vùng đất mới
+Beach 1 — Shipwreck Coast
+
+Mở rộng phía đông X 90–125, Y 0–95, gồm 2 cột × 8 hàng mảnh.
+
+Chủ đề khám phá là bờ biển hoang, xác tàu, vượt sông và tìm đường đến hang thủy triều.
+
+Khu vực mới	Tọa độ tâm	Thiết kế
+Palm Oasis	(105,18)	Ốc đảo dừa, hoa nhiệt đới, giếng đá nhỏ
+Coral Canyon	(106,38)	Hai cụm vách đá cam tạo đường đi vòng
+Shell Lagoon	(99,57)	Đầm nước nông nhỏ, đường cát ôm hai bên
+Tidewatch Camp	(111,70)	Trại ngư dân bỏ hoang, lưới, thùng gỗ, cột buồm
+Tidal Passage	(116,79)	Hang đá ven biển chứa portal
+
+Bố trí địa hình
+
+Y 0–7 tiếp nối vách đá phía bắc.
+Y 8–83 chủ yếu là đất đi được.
+X 121–125 khép biên bằng vách đá và biển.
+Y 84–95 chuyển dần xuống biển.
+Vùng mới phấn đấu đạt khoảng 65–70% diện tích đi được.
+
+Tuyến khám phá đề xuất
+
+START → bãi Puffle → xác tàu → thác → cầu gỗ → ốc đảo → hẻm đá → trại ngư dân → portal.
+
+Hai lối lội đá phía nam là đường khám phá phụ. Bố trí vách đá quanh X 86–103, Y 64–75 để người chơi không chạy thẳng từ START tới portal bằng lối tắt quá ngắn.
+
+Beach 2 — Suncrest Ruins
+
+Mở rộng phía tây X 0–53, Y 0–95, gồm 3 cột × 8 hàng mảnh.
+
+Chủ đề chuyển từ bãi biển tự nhiên sang khám phá nền văn minh mặt trời bị bỏ hoang.
+
+Khu vực mới	Tọa độ tâm	Thiết kế
+Tidecaller Cave	(11,76)	Cửa hang đến từ Beach 1
+Coconut Grove	(29,70)	Rừng dừa thưa, lối cát uốn cong
+Ancient Courtyard	(34,47)	Sân đá cổ bị cát vùi, cột gãy
+Mirror Pool	(17,33)	Hồ nhỏ hình lưỡi liềm, cầu đá ngắn
+Sunstone Terrace	(34,16)	Thềm đá có biểu tượng mặt trời, đường lên xuống hai phía
+
+Bố trí địa hình
+
+X 0–5 là biển và vách đá khép biên.
+Y 0–6 tiếp nối địa hình núi phía bắc.
+Y 84–95 là biển.
+Dành phần lớn vùng giữa cho đất chiến đấu, mục tiêu 60–65% diện tích mới đi được.
+Tạo dải đá thấp quanh X 36–53, Y 37–42, buộc tuyến chính vòng qua sân cổ rồi tiến về phía đông.
+Giữ cầu thang lên đền là lối tiếp cận boss chính.
+
+Tuyến khám phá đề xuất
+
+Hang → rừng dừa → cầu tàu và sạp hàng → sân cổ → hồ → thềm mặt trời → chân đền → boss.
+
+Mỗi vùng đều có đường vào và đường ra. Không tạo đảo cát, cao nguyên hoặc sân đá chỉ để trang trí mà người chơi không thể đặt chân lên.
+
+3. Phân bổ bãi quái
+
+Tôi giữ đủ 7 loài hiện tại. Bổ sung bãi để vùng mở rộng có gameplay tương xứng.
+
+Tọa độ dưới đây theo (x,y,w,h), là khung spawn đề xuất, chỉ spawn trên ô hợp lệ của collision mask.
+
+Beach 1 — Lv18–21
+Quái	Bãi	Xử lý
+Sandy Puffle 18	(40,36,16,9)	Giữ
+Sandy Puffle 18	(38,22,16,8)	Giữ
+Hermit Bouncer 19	(24,17,12,6)	Giữ
+Hermit Bouncer 19	(40,56,14,8)	Đổi bãi Coral cũ
+Coral Hopper 20	(44,66,12,7)	Đổi bãi Jelly cũ
+Coral Hopper 20	(75,36,13,8)	Thêm
+Coral Hopper 20	(95,13,16,10)	Thêm
+Tide Jelly 21	(81,61,12,10)	Giữ, kéo sang đất mới
+Tide Jelly 21	(98,32,16,11)	Thêm
+Tide Jelly 21	(104,60,13,9)	Thêm
+
+Tổng 10 bãi. Bỏ bãi Hermit Lv19 tại (66,71) vì nằm quá sâu trên tuyến phía nam. Không đặt boss tại Beach 1.
+
+Beach 2 — Lv21–26
+Quái	Bãi	Xử lý
+Tide Jelly 21	(18,64,13,9)	Thêm, chuyển tiếp cấp
+Mango Puffer 22	(35,59,14,10)	Thêm
+Mango Puffer 22	(57,61,12,10)	Giữ
+Mango Puffer 22	(58,44,11,12)	Giữ
+Reef Shaman 23	(23,44,14,10)	Thêm
+Reef Shaman 23	(10,23,14,9)	Thêm
+Reef Shaman 23	(45,25,26,10)	Khôi phục bãi bị cắt
+Coconut Bruiser 24	(69,44,11,12)	Giữ
+Coconut Bruiser 24	(28,10,15,10)	Thêm
+Coconut Bruiser 24	(60,8,16,8)	Giữ
+Suncrest Colossus 26	(90,12)	Giữ nguyên sân boss
+
+Tổng 10 bãi + 1 boss. Không cần thêm quái Lv25 ở giai đoạn này.
+
+Khi có mask mới, kiểm tra cấp theo khoảng cách đường đi thực tế từ START bằng BFS/Dijkstra. Điều chỉnh bãi nếu đường tắt khiến người chơi gặp Lv24 trước Lv22–23.
+
+4. Portal nối hai map
+Thiết kế — Twin Tidegate
+
+Cặp cửa hang cổ thông nhau xuyên qua mũi đá ven biển.
+
+Kích thước tổng thể rộng 5 ô × cao 4,5 ô tương đương 400×360 px trên nền gốc.
+Lòng cửa rộng 2,6 ô, cao 2,8 ô, đủ thoáng so với hero cao 1,8 ô.
+Vòm đá sandstone màu kem vàng, chân đá có san hô đỏ và rong xanh.
+Đỉnh vòm gắn phù điêu mặt trời vàng, tâm ngọc cyan.
+Lòng hang xanh biển đậm, có vòng nước cyan chuyển động nhẹ.
+Hai phiến đá lát dẫn vào cửa, bóng tiếp xúc rõ.
+Beach 1 thiên về đá tự nhiên, dây thừng và vỏ sò.
+Beach 2 thiên về đá được đẽo, hoa văn mặt trời và cột đền gãy.
+
+Hai cửa cùng ngôn ngữ thiết kế để người chơi nhận ra chúng nối với nhau.
+
+Điểm	Beach 1	Beach 2
+START	(32,50)	(11,81)
+Portal, tâm chân cửa	(116,79)	(11,76)
+Arrival khi sang map	(116,84)	(11,81)
+Hướng hero sau khi đến	Down	Down
+Beach 1 → Beach 2 đến (11,81).
+Beach 2 → Beach 1 đến (116,84).
+Trigger 2×1,5 ô trước cửa, có nút tương tác.
+Giữ khu vực arrival bằng phẳng, bán kính 6 ô an toàn, không spawn/aggro.
+Vẽ riêng phần bệ cát tới Y 87 quanh hai cửa để arrival không rơi xuống biển.
+5. Tên hiển thị và ID
+Map	Display name	ID
+Beach 1	Sunshore Beach — Shipwreck Coast	sunshore_beach_01
+Beach 2	Sunshore Beach — Suncrest Ruins	sunshore_beach_02
+
+Tên ngắn trên minimap dùng Shipwreck Coast và Suncrest Ruins.
+
+6. Thứ tự sản xuất và tiêu chí duyệt
+Thứ tự ưu tiên
+P0 — Graybox và collision mask cả hai map. Ghép art cũ, dựng đất mới bằng màu phẳng, chạy thử với hero ×1,5.
+P0 — Chốt tuyến đường. Đo diện tích, khoảng cách, đường tắt, khả năng tiếp cận mọi khu vực.
+P1 — Vẽ 16 mảnh Beach 1. Bắt đầu cột X 90, sau đó X 108.
+P1 — Vẽ 24 mảnh Beach 2. Bắt đầu cột X 36 tiếp giáp art cũ, sau đó X 18 và X 0.
+P1 — Vẽ cặp portal và ghép thử với hero.
+P2 — Bổ sung scatter, bóng đổ, chi tiết khám phá và cân chỉnh spawn.
+Tiêu chí nghiệm thu
+Hạng mục	Yêu cầu
+Diện tích	Mục tiêu 4.700–5.000 ô đi được/map
+Đường ngắn nhất Beach 1	START → portal ≥110 ô
+Đường ngắn nhất Beach 2	Arrival → boss ≥120 ô
+Thời gian chạy	Đạt ít nhất 90% thời gian tuyến chính Frost Hollow ở tốc độ thực tế
+Đường chính	Rộng 6–10 ô
+Đường phụ	Rộng 3–5 ô
+Khả năng tiếp cận	100% vùng đất gameplay liên thông
+Mép ghép	Không lộ đường nối màu, địa hình, bóng và texture
+Phong cách	Đạt ≥9/10 so với tong-mau
+Gameplay	Không có đường tắt phá tiến trình cấp quái
+
+Chuẩn art bắt buộc: cát #F8D38D, sáng #FFE9B5, nước #19C1E8, đá sáng #FFF0CB, bóng đá #896879, viền đá #594052, bóng trên cát #947454. Cel shading 3 tầng, hình khối đặc, viền rõ, ánh sáng từ trên trái, bóng xuống phải. Giữ mật độ chi tiết thấp trong lòng bãi chiến đấu.
+
+Các con số diện tích và chiều dài tuyến trên là mục tiêu thiết kế cần xác nhận bằng graybox, chưa phải kết quả đo mask mới.
+
+Kết luận
+
+Tôi chốt đầu tư 40 mảnh art mới cho phương án này. Với tốc độ ×1,5, một map cần khoảng 2.220 × 1,5² = 4.995 ô đi được để có quy mô tương đương Frost Hollow.
+
+Beach 1 tạo cảm giác khám phá thiên nhiên, vượt sông và tìm cửa hang. Beach 2 tạo cảm giác đi sâu vào vùng di tích để tìm boss. Như vậy việc qua portal có ý nghĩa về cả không gian, hình ảnh lẫn tiến trình chơi.
+
+Do you like this personality?
+Latest response
+
+
+
+
+6.3 Astra Light
+Outputs
+Create an output
+Sources
+overview-annotated.jpg
+rows-mask.png
+tong-mau(20261213-102546).png
+color-bible-vivid-fantasy-v1(20261213-102545).png

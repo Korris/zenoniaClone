@@ -1,0 +1,6 @@
+HANDLED 13/12/2026 ~15:20 (depth agent): asked in the in-game depth review (pham tan, https://chatgpt.com/c/6b1e527f-7c90-83ec-a156-9b2fd0811346): palms blend 8.3 (keep sprite; contact / crown dark area / foot clumps / scale 0.94-1.06 done), shell scatter 7.5 -> Sand Scatter V2.0 done. See depth-plants/sunshore-depth-ingame-review-v2-chatgpt.txt.
+
+In-game v3 review (13/12 ~09:20): NOT DONE - pham tan out of usage until 14:58. Prompt + 4 files (tong-mau, beach.png, ingame-v3/west-beach_1.png, west-camp_1.png) typed in the map chat, not sent. Offline score before shadows: palms blend 8.3 (old 5.5), expected ~9 with shadows.
+
+Draft that was in the composer (saved 13/12 ~11:40 by the line-weight agent before clearing it; images were not attached):
+DUYỆT V3 TRONG GAME (ảnh trưa, bản build thật: biển Tây mới, dừa / bụi sheet mới + bóng của game, ghế, dù, vỏ sò, sao biển, sỏi). Ảnh 1 = tong-mau.png, ảnh 2 = beach.png, ảnh 3 = bãi Tây có cụm ghế / dù + dừa, ảnh 4 = bãi Tây có quái + dừa. KHÔNG vẽ ảnh, trả lời chữ ngắn có số: (1) chấm "dừa / bụi hoà hợp với nền, không như dán sticker" thang 10; (2) "cảm giác bãi biển như beach.png" và "giống tong-mau" thang 10; (3) nếu dưới 9: chỉnh gì cụ thể (màu / độ sáng / viền / bóng của sprite cây, cỡ, mật độ) — cho số.

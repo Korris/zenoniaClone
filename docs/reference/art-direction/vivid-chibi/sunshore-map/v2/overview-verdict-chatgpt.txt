@@ -1,0 +1,7 @@
+﻿Sunshore v2 overview (13/12/2026 ~03:00), ChatGPT pham tan, chat https://chatgpt.com/c/6b1d6ee5-c6c8-83ec-b745-8eb496345fb3
+Input: tong-mau.png + color-bible-vivid-fantasy-v1.png + v1 overview + scale-problem-sheet.jpg; map 144x96 tiles, 1 tile = 10.7 px, hero 17 px.
+File: overview-chatgpt-1.png (= sunshore-v2-overview.png)
+ChatGPT self-score: giống style ảnh 1 (tong-mau) 9,0/10; Color Bible 9,2; cảm giác thế giới rộng 9,4; tỉ lệ vật so với hero 8,6; bố trí gameplay 9,2. Tổng 9,0.
+Lệch tự nêu: P1 một số vách và cột đền vẫn hơi to so với thước; P1 mặt cầu hơi hẹp; P2 mặt biển nam nhiều phản sáng dạng lưới.
+Landmark (ô X,Y ước tính): xác tàu 13,12; xương cá voi 23,15; thác 66,7; cao nguyên tây 19,36 + cầu thang 20,40; phế tích đền 121,10; vòng đá sao 128,12; cầu thang đền 109,21; cầu gỗ 69,44; vũng thủy triều 130,38; đá bước qua sông 68,65; san hô 16,81; bãi ngọc trai 106,77; cầu tàu 119,77; thuyền 115,82; cửa sông 63,84.
+Claude measure on the overview: bridge ~90 px (8.4 tiles, v1 14), temple stairs ~70 px wide (6.5 tiles, v1 8.6), ruin pillar ~20 px (1.9 tiles, v1 ~5), rocks 15-25 px (1.4-2.3 tiles).

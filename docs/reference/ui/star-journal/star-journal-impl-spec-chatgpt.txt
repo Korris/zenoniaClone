@@ -1,0 +1,1689 @@
+ASTERIA STAR JOURNAL — ĐẶC TẢ TRIỂN KHAI UNITY 6
+
+Art Direction & UI Production Specification — V1.0
+
+Mình chốt toàn bộ hệ thống menu theo 4 mockup đã được chủ game duyệt. Claude có thể dùng tài liệu này làm đặc tả triển khai chính thức.
+
+0. Những nguyên tắc bắt buộc
+
+Mục tiêu hình ảnh là giống mockup 95–100% ở độ phân giải 1280×720. Phần thay đổi chỉ dành cho dữ liệu thực tế và khả năng tương tác.
+
+Hạng mục	Quyết định
+Phong cách	Vivid Chibi Fantasy — Hand-Painted Cel V1.0
+Tên hệ thống	Asteria Star Journal
+Mockup chuẩn hình dáng sổ	Mockup (1)
+Mockup chuẩn Bag	Mockup (2)
+Mockup chuẩn Skills	Mockup (3)
+Mockup chuẩn chuyển động	Mockup (4)
+Canvas	1280×720
+Asset	PNG RGBA, nền trong suốt
+Texture tối đa	2048×2048
+Chữ và số	TextMeshPro, sử dụng font game
+Thời gian lật	320 ms
+Hệ màu	sRGB
+Khung, nút, icon, hoa văn	100% từ asset vẽ tay
+Code	Điều khiển dữ liệu, bố cục, trạng thái và biến dạng animation
+Luật quan trọng nhất dành cho dev
+
+Claude không tự vẽ lại UI bằng Unity.
+
+Cụ thể, không dùng:
+
+Rectangle màu để giả trang giấy.
+Rounded rectangle để giả nút.
+Gradient shader để giả chất liệu da hoặc kim loại.
+Outline component để thay thế viền vẽ tay của vật thể.
+LineRenderer để vẽ đường nối kỹ năng.
+Hình tròn procedural để làm vòng sao.
+Emoji hoặc icon mặc định của thư viện UI.
+Một PNG trắng rồi tint thành sáu màu tab.
+
+Được phép dùng RectTransform, Image, SpriteSwap, Mask, CanvasGroup, TMP, animation, RenderTexture và mesh biến dạng trên texture đã vẽ.
+
+9-slice được phép, vì nguyên liệu vẫn là PNG do art cung cấp.
+
+1. DANH SÁCH ASSET CẦN VẼ
+1.1. Nên vẽ nguyên cuốn sách hay tách lớp?
+
+Mình quyết định sử dụng phương án kết hợp.
+
+Vẽ nguyên cuốn sổ mở trống làm chuẩn hình ảnh trước, sau đó sản xuất các lớp rời dựa trên chính cuốn sổ đó.
+
+Không yêu cầu AI vẽ riêng từng góc đồng, từng mảnh bìa ngay từ đầu. Làm vậy rất dễ khiến góc nhìn, ánh sáng và độ dày các cạnh không khớp nhau.
+
+Các lớp của cuốn sổ
+Thứ tự	Layer	Chức năng
+00	BookShadow	Bóng toàn bộ cuốn sổ
+01	LeatherCover	Bìa da xanh, đường chỉ và góc đồng
+02	PageStack	Độ dày của tập giấy bên dưới
+03	Tabs	Sáu tai đánh dấu
+04	PaperLeft	Trang giấy trái trống
+05	PaperRight	Trang giấy phải trống
+06	PageContent	Nội dung động
+07	PageTurnShadow	Bóng giấy khi lật
+08	TurningPage	Tờ giấy đang chuyển động
+09	Spine	Đường gáy và vòng đóng sách
+10	Compass	La bàn vàng trên đỉnh
+11	Bookmark	Ruy băng và ngôi sao dưới gáy
+12	CloseButton	Nút X
+13	Overlay	Tooltip, vật phẩm đang kéo, popup
+
+Bìa, chồng giấy và góc đồng là phần cố định. Khi đã hoàn thiện có thể gộp chúng thành một PNG để giảm draw call.
+
+Hai trang giấy chính phải tách được, phục vụ hiệu ứng lật.
+
+La bàn, ruy băng và tab cần tách để có thể chuyển động độc lập.
+
+1.2. Quy ước sản xuất asset
+
+Tất cả thông số sheet dưới đây là kích thước vẽ gốc, chưa phải kích thước hiển thị trong Canvas.
+
+Asset nhỏ ưu tiên vẽ ở khoảng 2 lần kích thước hiển thị.
+Asset cuốn sách lớn sử dụng khoảng 1,5 lần.
+Chừa khoảng cách tối thiểu 16 px giữa các mảnh.
+Không để bộ phận trang trí chạm ranh giới ô.
+Không vẽ bất cứ chữ, số, tên vật phẩm, cấp độ hoặc hotkey nào lên asset.
+Mọi nền key chỉ gồm một màu phẳng tuyệt đối.
+Sau khi tách key phải làm sạch viền nhiễm màu và xuất PNG RGBA.
+Không cắt mất khoảng trong suốt nếu khoảng đó được dùng để căn pivot.
+
+Quy ước tọa độ sheet là (x, y, width, height), gốc trên trái.
+
+Border 9-slice ghi theo thứ tự Left / Bottom / Right / Top, tính bằng pixel của sprite nguồn.
+
+Các kích thước và border dưới đây là đặc tả nhắm tới khi vẽ. Sau khi có PNG thật, cần rà lại vị trí viền theo pixel thực tế trước khi import.
+
+SHEET 01 — JOURNAL MASTER
+
+Tên: journal_01_master.png
+Canvas: 1792×1024
+Key: #FF00FF
+
+Mảnh	Vùng
+BookOpenBlank	(32, 16, 1728, 992)
+
+Vẽ đúng cuốn sổ của mockup (1), nhưng xóa toàn bộ nội dung.
+
+Giữ:
+
+Bìa xanh navy.
+Chỉ khâu vàng.
+Góc đồng.
+Tập giấy dày.
+Hai trang kem.
+Đường viền trang trí sát mép trang.
+Gáy sách.
+La bàn.
+Ruy băng.
+Độ cong giấy.
+
+Bỏ:
+
+Chân dung Warrior.
+Tên sách.
+Bản đồ.
+Toàn bộ chữ và số trang.
+Tab.
+Nút đóng.
+Mọi nội dung tương tác.
+
+Không 9-slice.
+
+Đây là ảnh chuẩn để kiểm tra tất cả layer khi ghép trở lại.
+
+SHEET 02 — BOOK STRUCTURE
+
+Tên: journal_02_structure.png
+Canvas: 1792×2048
+Key: #FF00FF
+
+Mảnh	Vùng	9-slice
+CoverAndPageStack	(32, 16, 1728, 992)	Không
+BookShadow	(32, 1040, 1728, 992)	Không
+CoverAndPageStack
+
+Bao gồm bìa da xanh, đường chỉ, góc đồng và các lớp giấy dưới cùng.
+
+Không có hai mặt giấy nội dung phía trên, la bàn, gáy kim loại, tab hoặc ribbon.
+
+BookShadow
+
+Bóng silhouette riêng của toàn bộ cuốn sổ.
+
+Màu bóng cơ sở #39272E.
+
+Opacity khi ghép khoảng 35–45%.
+
+Bóng cần được làm sạch thành alpha mềm trong bản xuất cuối. Không sử dụng màu key bán trong suốt còn sót.
+
+SHEET 03 — PAPER
+
+Tên: journal_03_paper.png
+Canvas: 2048×2048
+Key: #FF00FF
+
+Mảnh	Vùng
+PaperLeft	(16, 16, 992, 992)
+PaperRight	(1040, 16, 992, 992)
+PaperBackLeft	(16, 1040, 992, 992)
+PaperBackRight	(1040, 1040, 992, 992)
+
+Không 9-slice.
+
+Mỗi trang nằm trong một ô 992×992, giữ đúng tỉ lệ trang thực bằng khoảng đệm trong suốt.
+
+PaperLeft / PaperRight
+Màu giấy kem sáng.
+Texture giấy cực nhẹ.
+Góc trang trí vàng.
+Mép giấy hơi cong.
+Vùng sát gáy tối hơn.
+Không có chữ.
+PaperBackLeft / PaperBackRight
+
+Là chất liệu mặt giấy khi lật.
+
+Giảm tương phản hoa văn khoảng 20–30%, thêm sắc vàng nhẹ ở mép cong.
+
+Lưu ý: Khi animation chạy, mặt sau tờ giấy có nội dung của trang kế tiếp. Không để cả mặt sau trắng trơn trong suốt quá trình lật.
+
+SHEET 04 — BOOK ORNAMENTS
+
+Tên: journal_04_ornaments.png
+Canvas: 1536×1536
+Key: #FF00FF
+
+Mảnh	Vùng
+SpineComplete	(16, 16, 128, 1248)
+CompassFrame	(176, 16, 320, 288)
+CompassNeedle	(528, 16, 224, 224)
+BookmarkRibbon	(784, 16, 192, 352)
+BookmarkStar	(1008, 16, 160, 160)
+CloseNormal	(1200, 16, 176, 176)
+ClosePressed	(1200, 224, 176, 176)
+CornerTL	(176, 432, 208, 208)
+CornerTR	(416, 432, 208, 208)
+CornerBL	(656, 432, 208, 208)
+CornerBR	(896, 432, 208, 208)
+SpineRing	(1136, 432, 128, 96)
+GoldStarSmall	(176, 688, 96, 96)
+GoldStarLarge	(304, 688, 160, 160)
+FoldedPageCornerL	(496, 688, 192, 160)
+FoldedPageCornerR	(720, 688, 192, 160)
+PageEdgeHighlight	(944, 688, 128, 800)
+PageCurlShadow	(1104, 688, 384, 800)
+
+Các mảnh không 9-slice.
+
+Góc đồng rời là asset dự phòng để xử lý layer khi cần. Không ghép chồng thêm lên góc đồng đã có sẵn trong CoverAndPageStack.
+
+PageCurlShadow là mask bóng được vẽ sẵn để biến dạng cùng mép trang.
+
+SHEET 05 — CHAPTER TABS
+
+Tên: journal_05_tabs.png
+Canvas: 1536×1536
+Key: #00FF00
+
+Mỗi tai tab vẽ nguyên cả nền da, đường chỉ, icon và độ dày cạnh dưới.
+
+Không chữ. Không gắn ngôi sao active trực tiếp.
+
+Tab	Normal	Selected
+Profile	(16, 16, 416, 176)	(464, 16, 448, 176)
+Bag	(16, 224, 416, 176)	(464, 224, 448, 176)
+Skills	(16, 432, 416, 176)	(464, 432, 448, 176)
+Pet	(16, 640, 416, 176)	(464, 640, 448, 176)
+Quests	(16, 848, 416, 176)	(464, 848, 448, 176)
+Settings	(16, 1056, 416, 176)	(464, 1056, 448, 176)
+ActiveStar	(960, 16, 128, 128)	—
+NotificationDot	(1120, 16, 80, 80)	—
+NotificationBadge	(1232, 16, 144, 96)	—
+
+Không 9-slice tab.
+
+Màu và icon bắt buộc
+Tab	Màu chính	Icon
+Profile	#55BFF5	Chân dung Warrior
+Bag	#FFB34F	Ba lô da
+Skills	#F65B60	Hai thanh kiếm chéo
+Pet	#FF91B6	Dấu chân
+Quests	#77D991	Cuộn giấy
+Settings	#B99AEF	Bánh răng bạc
+
+Tab Quests dùng xanh mint, tránh tuyệt đối màu key #00FF00.
+
+Nếu Profile cần đổi chân dung theo class, sản xuất thêm phiên bản Profile không icon và đặt portrait PNG riêng lên trên.
+
+SHEET 06 — BUTTONS & PILLS
+
+Tên: journal_06_controls.png
+Canvas: 2048×1536
+Key: #FF00FF
+
+Mảnh	Vùng	Border
+PrimaryNormal	(16, 16, 480, 128)	60/44/60/44
+PrimaryPressed	(528, 16, 480, 128)	60/44/60/44
+PrimaryDisabled	(1040, 16, 480, 128)	60/44/60/44
+PrimaryHover	(1552, 16, 480, 128)	60/44/60/44
+SecondaryNormal	(16, 176, 480, 112)	48/38/48/38
+SecondaryPressed	(528, 176, 480, 112)	48/38/48/38
+DangerNormal	(1040, 176, 480, 112)	48/38/48/38
+DangerConfirm	(1552, 176, 480, 112)	48/38/48/38
+FilterNormal	(16, 320, 320, 96)	44/32/44/32
+FilterSelected	(368, 320, 320, 96)	44/32/44/32
+FilterDisabled	(720, 320, 320, 96)	44/32/44/32
+SortButton	(1072, 320, 288, 104)	46/36/46/36
+CountPill	(1392, 320, 288, 104)	46/36/46/36
+RankPillBlue	(16, 456, 320, 96)	42/32/42/32
+CurrencyPill	(368, 456, 416, 104)	46/36/46/36
+StatusPill	(816, 456, 320, 96)	42/32/42/32
+RankBadge	(1168, 456, 176, 80)	34/28/34/28
+LockedLevelBadge	(1376, 456, 208, 80)	34/28/34/28
+MaxCrest	(1616, 456, 336, 144)	Không
+ArrowLeft	(16, 640, 112, 112)	Không
+ArrowRight	(160, 640, 112, 112)	Không
+SortIcon	(304, 640, 96, 96)	Không
+KeyboardIcon	(432, 640, 112, 96)	Không
+EquipIcon	(576, 640, 96, 96)	Không
+EnhanceIcon	(704, 640, 96, 96)	Không
+DiscardIcon	(832, 640, 96, 96)	Không
+UseIcon	(960, 640, 96, 96)	Không
+LockIcon	(1088, 640, 96, 96)	Không
+CoinIcon	(1216, 640, 112, 112)	Không
+StarGemIcon	(1360, 640, 112, 112)	Không
+CheckIcon	(1504, 640, 96, 96)	Không
+ConfirmIcon	(1632, 640, 96, 96)	Không
+UnequipIcon	(1760, 640, 96, 96)	Không
+PageIndicatorOn	(16, 800, 64, 64)	Không
+PageIndicatorOff	(112, 800, 64, 64)	Không
+
+Nút Equip, Use, Learn, Rank up, Assign Key đều dùng chung chất liệu Primary.
+
+Hai điều cần nhớ:
+
+PrimaryDisabled phải được vẽ riêng bằng men lam xám, vẫn có độ nổi.
+MaxCrest chỉ chứa nền vàng và lá nguyệt quế. Chữ MAX render bằng TMP.
+SHEET 07 — INVENTORY SLOTS
+
+Tên: journal_07_inventory.png
+Canvas: 1536×1536
+Key: #FF00FF
+
+Hàng 1 — Ô túi
+
+Mỗi ô 160×160, bước ngang 192 px, bắt đầu tại (16,16).
+
+Cột	Asset
+0	ItemSlotEmpty
+1	ItemSlotNormal
+2	ItemSlotSelected
+3	ItemSlotHover
+4	ItemSlotDisabled
+5	ItemSlotLocked
+6	ItemSlotPressed
+Hàng 2 — Ô trang bị
+
+Mỗi ô 192×192, bước ngang 224 px, bắt đầu tại (16,208).
+
+Cột	Asset
+0	EquipmentEmpty
+1	EquipmentNormal
+2	EquipmentSelected
+3	EquipmentHover
+4	EquipmentLocked
+5	EquipmentDisabled
+Hàng 3–4 — Icon chìm của ô trống
+
+Mỗi icon 128×128, bước ngang 160 px.
+
+Hàng	Y	Thứ tự từ trái sang phải
+3	432	Hat, Armor, Gloves, Boots, Weapon
+4	592	Offhand, Necklace, Wings, Pet, Empty
+
+Gốc X = 16.
+
+Hàng 5 — Các lớp bổ sung
+
+Mỗi mảnh 160×160, bước ngang 192 px, bắt đầu tại (16,752).
+
+Cột	Asset
+0	RarityCommon
+1	RarityRare
+2	RarityEpic
+3	RarityLegendary
+4	SelectionArrow
+5	EquippedMark
+6	NewItemSpark
+Hàng 6
+Mảnh	Vùng	Border
+QuantityBadge	(16, 944, 144, 80)	28/24/28/24
+ItemLock	(192, 944, 96, 96)	Không
+ItemFavorite	(320, 944, 96, 96)	Không
+SlotPlus	(448, 944, 96, 96)	Không
+DragTargetGlow	(576, 944, 192, 192)	Không
+
+Ô item và ô equipment sử dụng Image Simple.
+
+Giữ đúng chất liệu ô kem lõm, đường viền nâu vàng đôi như mockup (2).
+
+Không biến toàn bộ lưới thành một bảng ô viền tím. Màu rarity chỉ sử dụng như điểm nhấn nhỏ để giữ sạch hình ảnh.
+
+SHEET 08 — CARDS & DECORATION
+
+Tên: journal_08_cards.png
+Canvas: 2048×2048
+Key: #FF00FF
+
+Mảnh	Vùng	Border
+ComparisonCard	(16, 16, 960, 368)	54/54/54/54
+StatTableFrame	(1008, 16, 992, 368)	42/42/42/42
+TooltipCard	(16, 416, 720, 544)	52/52/52/52
+DropdownCard	(768, 416, 544, 544)	40/40/40/40
+ConfirmationCard	(1344, 416, 672, 432)	56/56/56/56
+GoldPin	(16, 992, 128, 128)	Không
+LaurelLeft	(176, 992, 192, 144)	Không
+LaurelRight	(400, 992, 192, 144)	Không
+HeadingStar	(624, 992, 96, 96)	Không
+HeadingUnderline	(752, 992, 704, 80)	100/0/100/0
+DividerGold	(16, 1168, 768, 48)	32/0/32/0
+DividerThin	(816, 1168, 768, 24)	12/0/12/0
+FooterFlourishL	(16, 1248, 192, 96)	Không
+FooterFlourishR	(240, 1248, 192, 96)	Không
+HeaderRibbon	(464, 1248, 640, 160)	128/44/128/44
+IncreaseArrow	(1136, 1248, 96, 96)	Không
+DecreaseArrow	(1264, 1248, 96, 96)	Không
+RankTransitionArrow	(1392, 1248, 112, 96)	Không
+DropdownRowActive	(16, 1440, 544, 96)	36/28/36/28
+DropdownRowHover	(592, 1440, 544, 96)	36/28/36/28
+
+Thẻ so sánh phải có nền giấy kem sáng hơn trang chính một chút, viền vàng mảnh và ghim riêng ở góc trên trái.
+
+Không bake ghim vào card vì 9-slice sẽ làm biến dạng ghim.
+
+SHEET 09 — ZODIAC & AURA
+
+Tên: journal_09_zodiac.png
+Canvas: 2048×2048
+Key: #FF00FF
+
+Mảnh	Vùng
+CharacterZodiac	(16, 16, 960, 960)
+SkillZodiac	(1040, 16, 960, 960)
+ProfileZodiac	(16, 1040, 960, 960)
+CharacterGroundShadow	(1040, 1040, 768, 256)
+CharacterStarA	(1040, 1328, 160, 160)
+CharacterStarB	(1232, 1328, 160, 160)
+CharacterStarC	(1424, 1328, 160, 160)
+
+Vòng Zodiac là nét xanh cyan nhạt, có đường tròn, ngôi sao bốn cánh và các vạch trang trí.
+
+Không chữ, không ký hiệu số.
+
+Nên vẽ đường nét đặc trước, rồi tạo alpha sạch bằng bước hậu kỳ. Độ mờ lúc hiển thị sẽ điều khiển bằng Image alpha.
+
+SHEET 10 — SKILL COMPONENTS
+
+Tên: journal_10_skills.png
+Canvas: 2048×1536
+Key: #FF00FF
+
+Mảnh	Vùng	Border
+SkillNormal	(16, 16, 224, 224)	Không
+SkillSelected	(272, 16, 224, 224)	Không
+SkillLocked	(528, 16, 224, 224)	Không
+SkillAvailable	(784, 16, 224, 224)	Không
+SkillMax	(1040, 16, 224, 224)	Không
+SkillPressed	(1296, 16, 224, 224)	Không
+SkillDetailFrame	(1552, 16, 288, 288)	Không
+SelectionGlow	(16, 320, 288, 288)	Không
+SelectionArrow	(336, 320, 144, 96)	Không
+SkillLockIcon	(512, 320, 144, 160)	Không
+SkillLearnMark	(688, 320, 128, 128)	Không
+SkillRankBadge	(848, 320, 192, 96)	36/30/36/30
+SkillLevelBadge	(1072, 320, 224, 96)	36/30/36/30
+SkillMaxBadge	(1328, 320, 288, 112)	Không
+SkillPointStar	(1648, 320, 128, 128)	Không
+LinkActive	(16, 640, 640, 48)	16/0/16/0
+LinkLocked	(688, 640, 640, 48)	16/0/16/0
+LinkAvailable	(1360, 640, 640, 48)	16/0/16/0
+LinkStarActive	(16, 720, 96, 96)	Không
+LinkStarLocked	(144, 720, 96, 96)	Không
+LinkStarAvailable	(272, 720, 96, 96)	Không
+LinkElbow	(400, 720, 96, 96)	Không
+HotbarTray	(16, 864, 1024, 160)	72/48/72/48
+HotbarSlot	(1072, 864, 128, 128)	Không
+HotbarSelected	(1232, 864, 128, 128)	Không
+HotbarEmpty	(1392, 864, 128, 128)	Không
+HotbarTarget	(1552, 864, 128, 128)	Không
+KeyBadge	(1712, 864, 80, 80)	Không
+HotbarGoldTipL	(16, 1056, 96, 128)	Không
+HotbarGoldTipR	(144, 1056, 96, 128)	Không
+Đường nối kỹ năng
+
+Claude được phép xoay và kéo dài sprite LinkActive bằng RectTransform.
+
+Mỗi đoạn nối sử dụng:
+
+Một PNG đường vàng.
+Một PNG ngôi sao đặt tại điểm giữa phù hợp.
+PNG LinkElbow nếu cần nối gấp khúc.
+
+Đường nối không được tự phát sáng quá mức. Độ dày hiển thị khoảng 2–3 px ở Canvas 720p.
+
+SHEET 11 — WARRIOR SKILL ICONS
+
+Tên: journal_11_warrior_icons.png
+Canvas: 1536×768
+Key: #00FF00
+
+Lưới 4 cột × 2 hàng. Mỗi ô nguồn 384×384.
+
+Icon thực nằm trong vùng 320×320, lề 32 px.
+
+STT	Chiêu	Tọa độ vùng thực
+1	Power Slash	(32, 32, 320, 320)
+2	Whirlwind	(416, 32, 320, 320)
+3	Earth Break	(800, 32, 320, 320)
+4	Flame Cleave	(1184, 32, 320, 320)
+5	Charging Strike	(32, 416, 320, 320)
+6	Blade Cyclone	(416, 416, 320, 320)
+7	Inferno Crash	(800, 416, 320, 320)
+8	Berserker Awakening	(1184, 416, 320, 320)
+
+Phải vẽ đúng nhận diện mockup (3).
+
+Chiêu	Hình chính	Màu nhận diện
+Power Slash	Vệt chém chéo trắng	Đỏ
+Whirlwind	Kiếm trong vòng gió	Cyan
+Earth Break	Cột đá nhô lên	Vàng đất
+Flame Cleave	Lưỡi lửa cong	Cam đỏ
+Charging Strike	Kiếm lao ngang	Vàng cam
+Blade Cyclone	Lốc xoáy nhiều lưỡi kiếm	Lam
+Inferno Crash	Cột lửa va chạm	Đỏ dung nham
+Berserker Awakening	Đầu sư tử gầm	Vàng rực
+
+Icon không có cấp độ, không có ổ khóa, không có dấu chọn, không có số hotkey.
+
+Dùng chung một bộ icon cho cây skill, bảng chi tiết và hotbar.
+
+SHEET 12 — STAT ICONS
+
+Tên: journal_12_stats.png
+Canvas: 1024×768
+Key: #00FF00
+
+Lưới 8 cột × 6 hàng, mỗi ô 128×128. Vùng vẽ thực 104×104, padding 12 px.
+
+Hàng	Các icon từ trái sang phải
+0	HP, MP, Cooldown, Range, Damage, FinalHit, ATK, DEF
+1	CritRate, CritDamage, Accuracy, Dodge, Speed, AttackSpeed, EXP, Level
+2	SP, Gold, StarGem, EnhanceStone, Weight, Bag, Equipment, Skill
+3	Weapon, Offhand, Armor, Hat, Necklace, Gloves, Boots, Wings
+4	Pet, Consumable, Material, Quest, Settings, Sort, Lock, Unlock
+5	Plus, Minus, ArrowUp, ArrowDown, Check, Warning, Info, Favorite
+
+Công thức tọa độ từng icon:
+
+x = column × 128 + 12
+
+y = row × 128 + 12
+
+Năm icon chuẩn của bảng skill phải giống mockup (3):
+
+MP — giọt nước xanh.
+Cooldown — đồng hồ vàng.
+Range — tâm ngắm đỏ.
+Damage — ngôi sao nổ.
+Final Hit — đường chém.
+SHEET 13 — ITEM ICONS BỔ SUNG
+
+Tên: journal_13_items_01.png
+Canvas: 2048×2048
+Key: #FF00FF
+
+8×8 ô. Mỗi ô 256×256, lề 16 px, hình thực tối đa 224×224.
+
+Dành cho các icon vật phẩm của game chưa đạt chất lượng mockup.
+
+Ưu tiên:
+
+Bình HP, MP.
+Đá cường hóa.
+Vũ khí, mũ, giáp, găng, giày.
+Dây chuyền.
+Cánh.
+Vật phẩm nhiệm vụ.
+Nguyên liệu bãi biển.
+
+Tận dụng icon đã duyệt nếu đúng phong cách. Không cần vẽ lại toàn bộ kho đồ chỉ để đổi UI.
+
+SHEET 14 — PAGE TURN FX
+
+Tên: journal_14_page_fx.png
+Canvas: 2048×1536
+Key: #00FF00
+
+Mảnh	Vùng
+TurnShadowWide	(16, 16, 448, 1248)
+TurnShadowNarrow	(496, 16, 320, 1248)
+CurlHighlight	(848, 16, 160, 1248)
+CurlDarkEdge	(1040, 16, 192, 1248)
+PaperThickness	(1264, 16, 96, 1248)
+CurlCornerHighlight	(1392, 16, 544, 288)
+CurlCornerShadow	(1392, 336, 544, 288)
+
+Đây là texture hỗ trợ animation, cần alpha sạch.
+
+Không vẽ sẵn chữ bị cong vào những texture này.
+
+2. CÓ ĐƯỢC CẮT THẲNG TỪ MOCKUP KHÔNG?
+
+Có. Và nên tận dụng tối đa những mảnh có thể cắt sạch.
+
+Tuy nhiên không dùng nguyên screenshot làm texture menu. Sau khi dữ liệu thay đổi sẽ không còn đồng bộ.
+
+2.1. Những mảnh có thể cắt trực tiếp
+Mảnh	Nguồn tốt nhất	Quyết định
+Góc đồng	Mockup 1	Cắt và làm sạch alpha
+La bàn	Mockup 1	Cắt, tách kim nếu cần
+Ruy băng	Mockup 1	Cắt
+Nút X	Mockup 1	Cắt
+Vòng gáy	Mockup 2	Cắt
+Sao active	Mockup 2 hoặc 3	Cắt
+Icon tab	Mockup 1	Cắt nếu đủ độ phân giải
+Đồng vàng	Mockup 2	Cắt
+Star Gem	Mockup 2	Cắt
+Ghim thẻ	Mockup 2	Cắt
+Ô trống	Mockup 2, hàng cuối	Cắt một ô sạch
+Icon chỉ số	Mockup 3	Cắt thử, có thể phải vẽ lớn lại
+Hoa văn tiêu đề	Mockup 2–3	Cắt từng bên
+Icon Power Slash	Mockup 3, bảng phải	Có thể cắt bản lớn
+
+Chỉ dùng trực tiếp nếu kiểm tra ở 100% kích thước hiển thị mà không bị nhòe.
+
+2.2. Những mảnh bắt buộc vẽ sạch hoặc phục hồi nền
+Mảnh	Lý do
+Cuốn sổ mở trống	Bị nội dung che toàn bộ mặt giấy
+Hai trang paper	Cần nền giấy liên tục khi lật
+Tab không chữ	Chữ đã dính vào chất liệu
+Tab selected	Cần trạng thái chuyển đổi độc lập
+Nút Equip, Assign Key	Chữ đã dính vào nút
+Chip lọc	Phải thay nội dung và kích thước
+Thẻ so sánh	Nhiều chữ, icon và số liệu
+Khung skill trống	Bị icon và badge che
+Badge cấp	Có số
+Thanh hotbar	Có icon và hotkey
+Vòng Zodiac	Bị nhân vật và skill che
+Mặt giấy cong	Phải phục vụ dữ liệu động
+Đường nối	Điều kiện mở khóa game thật khác mockup
+2.3. Quy tắc tránh lệch style
+
+Khi yêu cầu mình vẽ asset tiếp theo, luôn đưa kèm tối thiểu:
+
+Mockup chuẩn của màn tương ứng.
+Ảnh crop phóng lớn của chi tiết cần vẽ.
+Sheet template quy định kích thước và vị trí nếu đã có.
+
+Ưu tiên edit trực tiếp từ ảnh chuẩn để tránh AI tự thay đổi thiết kế.
+
+3. BỐ CỤC CHÍNH XÁC TRÊN CANVAS 1280×720
+
+Các tọa độ dưới đây là mốc triển khai quy đổi từ tỷ lệ mockup đã duyệt, có điều chỉnh nhẹ để phù hợp với dữ liệu thật. Chưa phải kết quả đo pixel tự động từ file gốc.
+
+3.1. Canvas
+Thuộc tính	Giá trị
+Render Mode	Screen Space – Camera
+UI Scale Mode	Scale With Screen Size
+Reference Resolution	1280×720
+Screen Match Mode	Match Width Or Height
+Match	0.5
+Reference Pixels Per Unit	100
+Pixel Perfect	Off trong animation
+Root Pivot	0.5, 0.5
+
+CanvasScaler hỗ trợ chọn tỷ lệ cân bằng giữa chiều rộng và chiều cao màn hình theo cách này. 
+docs.unity3d.com
+
+Đối với màn 19.5:9, 20:9 hoặc tablet, đặt toàn bộ sách trong một JournalSafeArea, scale đồng nhất để vừa vùng an toàn.
+
+Không kéo dãn chiều ngang cuốn sổ theo aspect ratio.
+
+Quy ước tọa độ
+Gốc (0,0) nằm trên trái Canvas.
+X tăng sang phải.
+Y tăng xuống dưới.
+Các bảng ghi X, Y của góc trên trái.
+Với RectTransform anchor/pivot trên trái, anchoredPosition = (x, -y).
+3.2. Khung sách cố định
+Thành phần	X	Y	W	H
+BookRoot, gồm tab	68	4	1200	712
+CoverAndPageStack	95	39	1015	646
+BookShadow	91	47	1034	651
+PaperLeft	116	55	477	585
+PaperRight	593	55	468	585
+Spine	567	86	40	547
+Compass	548	4	116	106
+Bookmark	546	629	80	87
+CloseButton	1036	28	60	60
+Left content safe area	151	82	405	530
+Right content safe area	619	82	411	530
+Số trang trái	145	589	36	24
+Số trang phải	1017	589	36	24
+
+Tâm gáy thực hiện animation lấy khoảng X = 593.
+
+Vì mockup có phối cảnh nhẹ, lúc ghép lần đầu có thể cần chỉnh lệch từng mảnh vài pixel. Sau khi duyệt khung sổ thì khóa tọa độ cho toàn bộ menu.
+
+3.3. Sáu tab
+Tab	X	Y	W	H
+Profile	1067	108	185	70
+Bag	1067	187	185	70
+Skills	1067	266	185	70
+Pet	1067	345	185	70
+Quests	1067	424	185	70
+Settings	1067	503	185	70
+Trạng thái
+Normal — W 185.
+Hover — đầu ngoài nhích ra 4 px.
+Pressed — thu nhẹ 2%.
+Selected — đầu ngoài nhích ra 12 px, thêm ngôi sao.
+Notification — chấm đỏ ở góc trên ngoài, không che tên tab.
+
+Icon rộng khoảng 47–51 px.
+
+Text bắt đầu khoảng X 1138, căn giữa theo chiều dọc tab.
+
+Ngôi sao active khoảng 36×36 px.
+
+Không dùng VerticalLayoutGroup làm các tab còn lại dịch chuyển khi một tab được chọn.
+
+3.4. BAG / EQUIPMENT
+A. Trang trái — Equipment
+
+Giữ bố cục của mockup (2), gồm nhân vật ở giữa và hai cột ô đang mặc.
+
+Xử lý 9 loại ô thực tế
+
+Mình quyết định giữ 8 ô chính, Pet chuyển về tab Pet và có một nút chân dung nhỏ cạnh tên nhân vật trong Equipment.
+
+Hàng	Cột trái	Cột phải
+1	Hat	Weapon
+2	Armor	Necklace
+3	Gloves	Offhand
+4	Boots	Wings
+
+Như vậy game thật có đủ thiết bị mà không phá bố cục mockup.
+
+Nếu class không sử dụng Offhand, ô vẫn tồn tại nhưng hiển thị trạng thái disabled phù hợp, không cho Equip.
+
+Tọa độ
+Thành phần	X	Y	W	H
+Equipment heading	198	82	340	58
+CharacterZodiac	234	146	250	250
+Character preview	245	157	232	257
+Character shadow	265	396	185	25
+Character name & level	255	421	195	31
+Pet shortcut	448	416	36	36
+ComparisonCard	160	462	395	148
+
+Ô mặc 72×72 px.
+
+Hàng	X trái	X phải	Y
+1	185	485	151
+2	185	485	227
+3	185	485	303
+4	185	485	379
+
+Icon vật phẩm nằm trong khoảng 58–64 px.
+
+Character preview
+
+Sử dụng nhân vật thật của game đã ghép trang bị.
+
+Có thể dùng sprite layer trực tiếp hoặc camera riêng render Raider/Warrior vào RenderTexture trong suốt.
+
+Giữ chân tại Y khoảng 414.
+Hiển thị đủ tóc, cánh, vũ khí.
+Nhân vật cao khoảng 230–250 px.
+Idle rất nhẹ.
+Không để nhân vật lấn lên thẻ so sánh.
+
+Không bake Warrior từ mockup vào toàn bộ trang Equipment.
+
+B. Thẻ thông tin vật phẩm
+
+Đây là phần cần điều chỉnh nhiều nhất so với mockup (2).
+
+Trạng thái chưa chọn
+
+Hiện chỉ số tổng nhân vật.
+
+Cột trái	Cột phải
+ATK	DEF
+HP	MP
+Crit Rate	Attack Speed
+Trạng thái chọn trang bị trong túi
+
+Hiện:
+
+Icon.
+Tên món.
+Rarity, loại, cấp yêu cầu.
+Món đang mặc để so sánh.
+Ba dòng chỉ số quan trọng nhất.
+Các hành động.
+Bố cục đề xuất
+Thành phần	X	Y	W	H
+Pin	165	455	29	29
+Item icon	177	486	70	70
+Item name	255	471	285	25
+Rarity / Level	255	496	285	18
+Compared with	255	515	285	18
+Stats	255	534	175	67
+Primary action	438	536	106	39
+Enhance	438	577	50	30
+Discard	494	577	50	30
+
+Hai nút phụ dùng icon PNG, có tooltip tiếng Anh.
+
+Ưu tiên giữ hành động chính lớn và xanh giống mockup.
+
+Mapping hành động
+Loại món	Nút chính	Nút phụ
+Trang bị trong túi	Equip	Enhance, Discard
+Đang mặc	Unequip	Enhance
+Bình máu/MP	Use	Assign Q/E, Discard
+Đá cường hóa	Enhance nếu phù hợp	Discard
+Nguyên liệu	Theo chức năng thực tế	Discard
+Quest item	Theo dữ liệu game	Khóa Discard nếu không cho phép
+
+Thông tin dài hơn ba dòng được mở trong TooltipCard riêng khi bấm icon hoặc giữ vật phẩm.
+
+Không thu nhỏ toàn bộ chữ chỉ để ép đủ 10 dòng chỉ số.
+
+Discard
+
+Lần 1:
+
+Nút rác đổi sang đỏ.
+Hiện Discard this item?.
+Hiện hành động Confirm.
+
+Lần 2 trong 2,5 giây mới gửi lệnh.
+
+Đổi món, đổi tab hoặc đóng sổ sẽ hủy trạng thái xác nhận.
+
+Với vật phẩm có stack, xác nhận phải thể hiện đúng số lượng sẽ bỏ.
+
+C. Trang phải — Bag
+Quyết định cho 50 ô + Consumable
+
+Mình chọn phân trang 7×5, không dùng ScrollRect cho toàn bộ túi.
+
+Lý do:
+
+Giữ nguyên kích thước icon trong mockup.
+Bố cục ổn định khi chuyển vật phẩm.
+Dễ kéo thả.
+Không tạo cảm giác một trang giấy dài vô hạn.
+Cách tính
+Loại	Số vị trí tối đa
+Túi chính	50
+Consumable riêng	8
+Tổng	58
+Mỗi trang	35
+Tổng số trang	2
+
+Khi chọn All, hiển thị các ô consumable riêng trước, tiếp đến các ô túi chính theo thứ tự dữ liệu thật.
+
+Trang hai hiển thị tối đa 23 vị trí hợp lệ. 12 vị trí còn lại không nhận tương tác, dùng hình giấy trống hoặc slot disabled rất nhạt.
+
+Counter vẫn tính theo sức chứa thật của túi chính, ví dụ 34 / 50. Có tooltip bổ sung Consumables 5 / 8.
+
+Không cho người chơi hiểu nhầm túi chính có 58 hoặc 70 ô.
+
+Bố cục
+Thành phần	X	Y	W	H
+Bag heading	643	79	158	57
+Capacity	818	98	96	36
+Sort	924	95	95	41
+Filter row 1	621	150	411	34
+Filter row 2	621	189	411	34
+Inventory grid	619	232	416	296
+Pagination	735	534	190	33
+Gold	670	570	154	34
+Star Gem	838	570	154	34
+Lưới ô
+Cột 7.
+Hàng 5.
+Cell 56×56.
+Khe ngang 4 px.
+Khe dọc 4 px.
+Bước 60 px.
+
+Công thức:
+
+X = 619 + column × 60
+
+Y = 232 + row × 60
+
+Icon khoảng 46–50 px.
+
+Badge số lượng nằm góc dưới phải, chữ 13–15 px đậm.
+
+Sáu bộ lọc
+
+Mình chọn 2 hàng × 3 chip.
+
+Hàng 1	Hàng 1	Hàng 1
+All	Weapon	Armor
+Accessory	Consumable	Material
+
+Mỗi chip rộng 133 px, cao 34 px, cách nhau 6 px.
+
+Giữ đúng chất liệu chip xanh và kem ở mockup (2).
+
+Không ép 6 tên vào một hàng vì chữ Consumable và Accessory sẽ quá nhỏ.
+
+Phân trang túi
+
+Hai nút mũi tên và pill 1 / 2 ở giữa.
+
+Chuyển trang túi chỉ dùng animation ngắn khoảng 100–120 ms với alpha và trượt nhẹ nội dung lưới.
+
+Không lật cả cuốn sách mỗi khi đổi trang túi.
+
+Sort
+
+Bấm Sort mở một thẻ giấy nổi dưới nút.
+
+Mục tiếng Anh	Chức năng
+Bag Order	Thứ tự thật
+Rarity	Độ hiếm
+Level	Cấp
+Type	Loại
+Tidy Bag	Sắp xếp túi thật
+
+Khung gợi ý (808, 142, 216, 218).
+
+Bốn mục đầu thay đổi cách hiển thị. Tidy Bag là hành động tác động thứ tự lưu thật nếu game đã hỗ trợ.
+
+3.5. SKILLS
+A. Trang trái — Warrior Skills
+
+Cấu trúc giữ đúng mockup (3).
+
+Thành phần	X	Y	W	H
+Title	180	80	375	59
+Level pill	224	151	104	36
+Skill Points pill	343	151	178	36
+Zodiac background	196	189	337	337
+Skill tree	165	239	403	315
+Respec button	258	574	233	41
+Tám node kỹ năng
+
+Kích thước icon frame 81×81.
+
+ID	Skill	X	Y	Tâm
+1	Power Slash	171	251	211.5, 291.5
+2	Whirlwind	273	251	313.5, 291.5
+3	Earth Break	375	251	415.5, 291.5
+4	Flame Cleave	477	251	517.5, 291.5
+5	Charging Strike	171	419	211.5, 459.5
+6	Blade Cyclone	273	419	313.5, 459.5
+7	Inferno Crash	375	419	415.5, 459.5
+8	Berserker Awakening	477	419	517.5, 459.5
+
+Tên chiêu có vùng rộng 100 px, tối đa hai dòng.
+
+Badge rank bám vào giữa cạnh dưới icon, kích thước khoảng 54×23.
+
+Selection glow 102×102.
+
+Selection arrow 28×18, phía trên icon.
+
+Quy tắc xuống dòng
+Chiêu	Hiển thị
+Power Slash	Power / Slash
+Whirlwind	Whirlwind
+Earth Break	Earth / Break
+Flame Cleave	Flame / Cleave
+Charging Strike	Charging / Strike
+Blade Cyclone	Blade / Cyclone
+Inferno Crash	Inferno / Crash
+Berserker Awakening	Berserker / Awakening
+
+Berserker Awakening có thể giảm xuống 16 px nếu font thực tế cần thêm khoảng trống.
+
+B. Điều kiện mở khóa và đường nối
+
+Không hardcode đường nối theo mockup (3). Mockup chỉ duyệt về art direction.
+
+Nguồn dữ liệu phải sử dụng dependency thật của từng skill.
+
+Mỗi skill nên cung cấp tối thiểu:
+
+Skill ID.
+Current rank.
+Max rank.
+Required character level.
+Required skill IDs.
+Required rank của từng skill tiên quyết.
+Skill point cost.
+MP cost.
+Cooldown.
+Range.
+Damage.
+Next rank values.
+
+Với mỗi prerequisite thật, tạo một đường nối từ tâm node nguồn đến node đích.
+
+Điểm đầu và cuối nằm dưới khung icon hoặc sát mép icon để không đè hình chính.
+
+Nếu đường đi qua tên kỹ năng, sử dụng 2–3 đoạn PNG và LinkElbow để đi vòng.
+
+Trạng thái điều kiện	Màu đường
+Đã đáp ứng	Vàng #F5B638
+Chưa đáp ứng	Nâu xám #B59A7F
+Đã đáp ứng và có thể học	Cyan vàng sáng
+Không có quan hệ	Không vẽ
+
+Không thêm đường trang trí giữa các skill không liên quan.
+
+Trạng thái node
+State	Hiển thị
+Locked	Icon tối, ổ khóa, Lv N
+Available	Icon đầy màu, 0/10, dấu cộng nhỏ
+Learned	Icon đầy màu, N/10
+Max	Viền vàng, 10/10
+Selected	Quầng vàng và mũi tên
+Missing SP	Giữ màu node, nút nâng cấp disabled
+
+Nếu khóa bởi skill tiên quyết dù đủ level, bảng chi tiết cần giải thích rõ, ví dụ Requires Whirlwind Rank 3.
+
+Không để người chơi tưởng chỉ cần lên cấp là mở được.
+
+C. Trang phải — Skill Details
+Thành phần	X	Y	W	H
+Heading	663	78	330	58
+Selected skill icon	644	159	112	96
+Skill name	772	154	257	37
+Type	772	191	257	25
+Rank pill	773	215	119	29
+Rank arrow	895	217	31	24
+Next rank / MAX	930	212	97	34
+Description	643	256	382	36
+Stat table	633	293	402	119
+Extra effect	636	413	396	34
+Action row	658	451	355	47
+Hotbar hint	664	503	341	24
+Hotbar tray	608	532	428	69
+Khi Rank 0
+
+Hiển thị:
+
+Rank 0/10 → 1/10.
+Thông số khi học.
+Điều kiện mở khóa.
+Nút Learn · 1 SP.
+Khi Rank 1–9
+
+Ví dụ cách trình bày, các con số dưới đây chỉ minh họa bố cục:
+
+Stat	Current	Next
+MP Cost	14	15
+Cooldown	3.2s	3.0s
+Range	3 tiles	3 tiles
+Damage	820%	915%
+Final Hit	240%	269%
+
+Nên làm nổi bật phần tăng thêm ở dòng Damage, chẳng hạn +95% ATK.
+
+Nút hành động:
+
+Rank Up · 1 SP — xanh lớn.
+Assign Key — nút phụ nhỏ hơn bên cạnh.
+Khi Rank 10
+
+Giữ đúng mockup (3).
+
+Huy hiệu MAX.
+Một cột giá trị hiện tại.
+Dòng mô tả hiệu ứng bổ sung.
+Nút Assign Key chiếm toàn bộ chiều ngang hàng hành động.
+Khi chưa đủ điều kiện
+
+Nút PrimaryDisabled.
+
+Dòng Extra effect thay bằng nguyên nhân:
+
+Requires Lv. 24
+Requires Power Slash Rank 5
+Not enough Skill Points
+
+Màu cảnh báo #B84938.
+
+D. Hotbar
+
+Chỉ hiển thị 8 ô skill. Dash vẫn ở ngoài hệ thống này như game hiện tại.
+
+Thuộc tính	Giá trị
+Tray	428×69
+Slot	45×45
+Khe	5
+Slot đầu X	625
+Slot Y	548
+Key badge	20×20
+
+Công thức X:
+
+625 + index × 50
+
+Gán bằng nút
+Chọn skill.
+Bấm Assign Key.
+Tám ô chuyển sang trạng thái nhận skill.
+Chạm ô đích.
+Thực hiện gán.
+Ô đích sáng nhẹ trong 180 ms.
+Gán bằng kéo thả
+Icon kéo nổi trên tất cả layer.
+Kích thước 52×52.
+Bóng đặt lệch xuống 3 px.
+Ô nhận hiển thị viền cyan vàng.
+Thả ra ngoài thì icon quay lại node trong 120 ms.
+
+Nếu skill chưa học hoặc đang khóa, không cho kéo gán.
+
+Respec
+
+Nút đầu tiên hiển thị Respec 4,000 G hoặc giá thực.
+
+Lần bấm đầu mở xác nhận Reset all skills?.
+
+Lần bấm thứ hai mới gửi yêu cầu.
+
+Render số vàng bằng dữ liệu thật và CoinIcon riêng.
+
+3.6. FONT VÀ MÀU
+
+Đây là phần rất quan trọng. Nếu asset đúng nhưng font sai thì tổng thể vẫn có thể lệch 20–30% cảm giác so với mockup.
+
+Font đề xuất
+Loại chữ	Font gợi ý	Size tại 720p
+Tiêu đề sách	Lobster hoặc Berkshire Swash	48–55
+Equipment / Skills heading	Lobster	43–48
+Tên tab	Nunito ExtraBold	22–24
+Tên skill lớn	Nunito Black	26–30
+Tên item	Nunito ExtraBold	21–24
+Nút chính	Nunito Black	20–23
+Nút phụ	Nunito ExtraBold	16–18
+Chip lọc	Nunito ExtraBold	16–18
+Stat label	Nunito Bold	16–18
+Stat value	Nunito ExtraBold	17–19
+Tên node skill	Nunito ExtraBold	16–18
+Badge rank	Nunito Black	14–16
+Quantity	Nunito Black	13–15
+Mô tả	Nunito Bold	15–17
+Footer hint	Nunito Bold	15–17
+Số trang	Nunito ExtraBold	17–19
+
+Nếu game đã có font tương đồng thì ưu tiên dùng font đó, sau đó chỉnh weight, tracking và line spacing.
+
+Các font trên là gợi ý gần chất hình mẫu. Cần kiểm tra bộ ký tự và quyền sử dụng trước khi đóng gói, đặc biệt nếu có tiếng Việt.
+
+Bảng màu khóa
+Token	Hex
+Paper Main	#FFF0CB
+Paper Highlight	#FFF9E9
+Paper Middle	#F8DCA4
+Paper Shadow	#D8A268
+Leather Navy	#123F67
+Leather Blue	#185C91
+Leather Highlight	#318FD0
+Main Outline	#39272E
+Gold Light	#FFF2A7
+Gold Main	#F7D18A
+Gold Dark	#A96027
+Heading Ink	#20234E
+Primary Text	#39272E
+Secondary Text	#674739
+Rare Item	#185C91
+Positive	#197638
+Negative	#CB352B
+Extra Effect	#087D79
+Disabled Text	#8B7C75
+Button Text	#FFF9EC
+Button Text Outline	#19365A
+
+Chữ trên giấy không nên có stroke đen dày.
+
+Chữ trắng trên nút xanh có thể dùng TMP outline tương đương 1–1,5 px ở 720p.
+
+4. KỸ THUẬT LẬT TRANG TRONG UNITY
+4.1. Chọn phương án nào?
+Phương án	Độ giống	Chi phí	Quyết định
+Scale X + bóng	5/10	Thấp	Không chọn
+Sprite cong vẽ sẵn	7/10	Trung bình	Chỉ dùng dự phòng
+RenderTexture + mesh uốn cong	9.5/10	Trung bình	Chọn
+Mô phỏng vật lý giấy hoàn chỉnh	9/10	Cao	Không cần thiết
+
+Mình chốt RenderTexture hai mặt + mesh biến dạng hình trụ có độ xoắn nhẹ.
+
+Đây là cách tái hiện được điều quan trọng nhất trong mockup (4): toàn bộ chữ, icon, đường viền và hoa văn cùng cong theo bề mặt giấy.
+
+Vẽ sprite giấy trống rồi cho nội dung biến mất giữa animation sẽ làm mất cảm giác cuốn sách thật.
+
+4.2. Kiến trúc prefab
+GameObject	Vai trò
+JournalRoot	Quản lý đóng, mở và scale
+JournalStructure	Bìa, tập giấy, bóng
+JournalTabs	Sáu tab
+LeftPageHost	Nội dung trang trái
+RightPageHost	Nội dung trang phải
+PageCaptureCanvas	Canvas dùng để render trang đích
+PageCaptureCamera	Camera riêng chụp nội dung
+TurnShadowRoot	Bóng giấy
+PageCurlRenderer	Hiển thị mesh giấy đang cong
+JournalOrnaments	Gáy, la bàn, bookmark
+OverlayRoot	Tooltip, drag preview, confirmation
+JournalController	Điều phối toàn bộ trạng thái
+PageTurnController	Animation 320 ms
+JournalAudio	Âm thanh
+
+Các menu nên là prefab riêng.
+
+ProfileSpread
+BagSpread
+SkillsSpread
+PetSpread
+QuestsSpread
+SettingsSpread
+
+Mỗi prefab cung cấp hai content root trái và phải.
+
+Không tạo sáu cuốn sách riêng.
+
+4.3. Cách capture trang
+
+Ví dụ từ Bag sang Skills:
+
+Vị trí	Nội dung
+OldLeft	Equipment
+OldRight	Bag
+NewLeft	Warrior Skills
+NewRight	Skill Details
+
+Chỉ cần hai mặt động:
+
+Front texture = OldRight.
+Back texture = NewLeft.
+
+Còn lại:
+
+OldLeft nằm tĩnh bên dưới phía trái.
+NewRight nằm tĩnh bên dưới phía phải.
+
+Trong lúc lật, mặt trước là Bag, mặt sau là Warrior Skills.
+
+Kết thúc thì NewLeft trở thành UI thật có thể tương tác.
+
+RenderTexture đề xuất
+Thuộc tính	Giá trị
+Resolution	768×960 mỗi trang
+Format	RGBA8
+Depth	Không cần nếu pipeline capture không dùng stencil
+MSAA	1× mặc định
+Filter	Bilinear
+Wrap	Clamp
+Mipmap	Off
+
+Nếu dùng uGUI Mask cần stencil, cấp depth-stencil phù hợp cho camera capture. RectMask2D có thể giảm nhu cầu này ở các vùng chữ nhật.
+
+768×960 đủ sắc nét cho một trang hiển thị khoảng 470×585.
+
+Hai RT RGBA8 chiếm khoảng 5,63 MiB, chưa tính depth, MSAA và bộ đệm phụ.
+
+Có thể dùng 1024×1280 trên thiết bị mạnh hơn nếu chữ lúc lật còn mờ.
+
+Không dùng ảnh chụp toàn màn hình 2048×2048 cho từng trang.
+
+Chỉ capture khi chuyển tab. Không đọc ảnh về CPU mỗi frame. RenderTexture nằm trên GPU và cần quản lý vòng đời, giải phóng khi không dùng. 
+docs.unity.com
+
+Lưu ý triển khai
+Update dữ liệu trang đích trước khi capture.
+Force update layout và TMP.
+Capture bằng camera chuyên dụng tương thích render pipeline đang dùng.
+Camera chỉ nhìn thấy layer PageCapture.
+Không capture tab, khung bìa, la bàn hoặc overlay.
+Không được nhìn thấy chính mesh đang dùng RT đó.
+Kiểm tra alpha và hướng UV trên Android.
+4.4. Quy luật vật lý của tờ giấy
+
+Tờ giấy có kích thước logic khoảng 468×585.
+
+Mesh đề xuất:
+
+32 segments ngang.
+12 segments dọc.
+429 vertices cho một lưới 33×13.
+768 triangles cho một mặt.
+
+Mức này đủ mềm cho hiệu ứng ngắn 320 ms và là điểm bắt đầu hợp lý để profile trên Android.
+
+Các đặc tính chuyển động
+Gáy đứng yên.
+Phần gần gáy cong ít.
+Mép ngoài cong mạnh hơn.
+Góc trên bắt đầu trước góc dưới 20–25 ms.
+Biên độ cong mạnh nhất khi qua giữa.
+Phần mép giấy tạo một đường cong mềm, không dựng thẳng giống tấm bìa cứng.
+
+Về nguyên lý, dùng tham số khoảng cách từ gáy để ánh xạ dải giấy lên một cung trụ, sau đó xoay cung quanh gáy.
+
+Độ cong phụ thuộc tiến trình animation.
+
+curlStrength = sin(π × progress)
+
+Bán kính cong ở thời điểm mạnh nhất nên bắt đầu thử nghiệm trong khoảng 65–85 đơn vị Canvas.
+
+Dùng độ cong thay đổi theo chiều dọc để hình dáng mép ngoài hơi uốn như mockup (4).
+
+Không co giãn tùy ý chữ theo hai trục. Khoảng cách trên bề mặt tờ giấy cần được bảo toàn tương đối khi uốn.
+
+Hai mặt giấy
+
+Có thể dùng:
+
+Hai mesh có hướng mặt ngược nhau.
+Hoặc shader hai mặt với UV riêng cho mặt trước và mặt sau.
+
+Phải kiểm tra chữ mặt sau đọc đúng chiều.
+
+Tuyệt đối tránh hiện chữ ngược như soi gương sau mốc 90°.
+
+4.5. Timeline chính xác 320 ms
+Thời gian	Góc lật mục tiêu	Hiệu ứng
+0 ms	0°	Bấm tab Skills
+25 ms	2°	Tab nhích ra, sao active xuất hiện
+50 ms	9°	Mép giấy bắt đầu nhấc
+80 ms	28°	Trang mới phía dưới bắt đầu lộ
+110 ms	55°	Giấy cong rõ, bóng tăng
+145 ms	84°	Tờ giấy gần dựng đứng
+160 ms	96°	Bắt đầu thấy mặt sau
+180 ms	115°	Tư thế tương ứng mockup (4)
+210 ms	140°	Mặt Skills rõ dần
+250 ms	164°	Mép giấy chuẩn bị chạm trang trái
+285 ms	177°	Bóng thu lại
+300 ms	180°	Giấy nằm xuống
+320 ms	180°	Mép giấy hết nảy, UI hoạt động
+
+Sử dụng AnimationCurve để điều khiển progression.
+
+Không dùng tốc độ góc tuyến tính từ đầu đến cuối.
+
+Tại 60 fps, animation dài khoảng 19–20 frame. Tại 30 fps còn khoảng 10 frame.
+
+Dùng thời gian thực không chịu ảnh hưởng bởi Time.timeScale để menu vẫn hoạt động khi game tạm dừng.
+
+4.6. Bóng đổ và chất liệu khi lật
+
+Mình muốn nhìn thấy ba lớp ánh sáng sau:
+
+A. Bóng tờ giấy lên trang nằm dưới
+
+Dùng PNG TurnShadowWide và TurnShadowNarrow.
+
+Tại thời điểm cong mạnh nhất:
+
+Độ rộng bóng khoảng 35–80 px.
+Màu mận nâu.
+Opacity 25–45%.
+Phần sát mép đậm hơn.
+Phần xa mép mờ dần.
+
+Bóng phải bám theo mép thật của trang cong.
+
+B. Tối bên trong đường cong
+
+Dùng CurlDarkEdge phủ lên khu vực đang cuộn.
+
+Opacity khoảng 12–22%.
+
+C. Viền sáng mép giấy
+
+Dùng CurlHighlight và PaperThickness.
+
+Viền sáng khoảng 1,5–3 px ở 720p.
+
+Màu #FFF3D5.
+
+Chỉ tăng sáng đúng vùng bắt ánh sáng. Không phủ trắng toàn bộ trang khi chuyển động.
+
+Có thể dùng shader để điều khiển UV, opacity và biến dạng các PNG nói trên. Hình ảnh vật liệu vẫn do art cung cấp.
+
+4.7. Âm thanh
+
+Mình chọn chất âm của một cuốn sổ phiêu lưu bìa da, giấy dày vừa phải.
+
+Clip	Thời điểm	Đặc điểm
+Journal_Open	Khi mở	Bìa da mở nhẹ
+Tab_Tick	0–25 ms	Tiếng tách nhỏ, khô
+Page_Lift	30–80 ms	Mép giấy tách khỏi tập
+Page_Swish	65–245 ms	Tiếng soạt, đỉnh âm ở 145–165 ms
+Page_Land	260–310 ms	Giấy chạm xuống
+Compass_Tink	290–340 ms	Kim loại rung rất khẽ
+Journal_Close	Khi đóng	Bìa khép mềm
+
+Nên có 3 biến thể Page_Swish để tránh lặp.
+
+Pitch variation khoảng ±3%.
+Volume variation khoảng ±5%.
+Compass_Tink nhỏ hơn Page_Swish rõ rệt.
+
+Không cần tiếng phép thuật “ting” lớn mỗi lần đổi tab. Người chơi sẽ mở túi và skill hàng trăm lần.
+
+4.8. Khi người chơi bấm liên tục
+
+Quy tắc điều hướng:
+
+Từ tab trên xuống tab dưới, lật phải sang trái.
+Từ tab dưới lên tab trên, lật trái sang phải.
+Nhảy từ Profile sang Settings vẫn lật một lần.
+Bấm tab đang mở thì giữ nguyên.
+Bấm thêm tab trong lúc đang lật thì lưu tab đích cuối cùng.
+Có thể tăng tốc phần còn lại của lượt hiện tại, sau đó thực hiện lượt chuyển kế tiếp.
+Không xếp hàng năm animation liên tục.
+Đóng sổ phải xóa trạng thái pending, drag và confirm.
+
+Trong thời gian lật, khóa thao tác trên nội dung trang nhưng vẫn cho phép thao tác tab và nút đóng.
+
+Phím tắt mở Bag hoặc Skills từ gameplay phải dẫn thẳng tới trang được yêu cầu.
+
+5. IMPORT ASSET VÀ TỐI ƯU ANDROID
+5.1. Import settings
+Thuộc tính	Giá trị
+Texture Type	Sprite (2D and UI)
+Sprite Mode	Multiple cho sheet
+Pixels Per Unit	200 cho sheet 2×
+Reference PPU	100
+Mesh Type	Full Rect
+Filter Mode	Bilinear
+Wrap Mode	Clamp
+Generate Mip Maps	Off
+Read/Write	Off, trừ trường hợp có lý do cụ thể
+sRGB	On cho artwork
+Alpha Is Transparency	On cho sprite màu
+Max Size	2048
+Compression	ASTC 4×4 cho UI quan trọng nếu máy hỗ trợ
+Fallback	ETC2 RGBA8 hoặc RGBA32 cho asset cần giữ tuyệt đối
+
+Asset Full Rect đặc biệt quan trọng với các khung cần căn chuẩn và 9-slice.
+
+uGUI Image.Type.Sliced hỗ trợ hiển thị sprite theo 9 vùng. 
+docs.unity3d.com
+
+Lưu ý PPU
+
+Với sprite có PPU 200 và Canvas Reference PPU 100, border nguồn 40 px tương đương khoảng 20 đơn vị Canvas khi pixelsPerUnitMultiplier = 1.
+
+Nếu nút hiển thị nhỏ hơn tổng border, phải tạo phiên bản Compact hoặc giảm border phù hợp. Không ép nén đến mức góc nút méo.
+
+5.2. Sprite Atlas
+
+Không nhất thiết mỗi sheet vẽ là một atlas runtime.
+
+Đề xuất chia theo phạm vi sử dụng:
+
+Atlas	Nội dung
+Journal_Frame	Bìa, góc, gáy, la bàn
+Journal_Paper	Hai trang và texture giấy
+Journal_Common	Tab, nút, chip, icon chung
+Journal_Bag	Ô item, thẻ, icon trang bị
+Journal_Skills	Khung skill, link, hotbar
+Journal_Warrior	Tám icon Warrior
+Journal_Turn	Bóng, highlight và mặt giấy
+Journal_Items	Vật phẩm thực tế
+
+Mỗi atlas tối đa 2048.
+
+Padding ít nhất 4 px, ưu tiên 8 px khi cần chống bleed.
+Tắt rotation cho sprite có xử lý UV đặc biệt.
+Tắt tight packing nếu làm sai ranh giới vùng lấy mẫu.
+Không atlas texture page shader chung với sprite khác nếu shader chưa hỗ trợ UV atlas.
+
+Master và các sheet nguồn key không đưa vào build sau khi đã xuất sprite sạch.
+
+Một texture RGBA32 2048×2048 chưa nén chiếm 16 MiB. Không giữ toàn bộ 14 sheet nguồn ở chế độ không nén trong runtime.
+
+6. THỨ TỰ LÀM VIỆC
+
+Mình muốn Claude triển khai theo đúng thứ tự bên dưới để tránh mất thời gian chỉnh đi chỉnh lại.
+
+Phase 1 — Chốt cuốn sách trống
+
+Mình vẽ:
+
+Journal Master.
+Book Structure.
+Paper.
+Ornaments.
+
+Claude ghép vào Unity.
+
+Chưa làm Bag, Skills, chưa lập trình lật trang phức tạp.
+
+Gửi lại một screenshot 1280×720 cuốn sách mở trống trên map Beach.
+
+Chỉ tiếp tục khi hình dáng cuốn sách đạt.
+
+Phase 2 — Sáu tab và typography
+
+Mình vẽ:
+
+Sheet 05.
+Sheet 06.
+Các hoa văn tiêu đề cần dùng trong Sheet 08.
+
+Claude triển khai:
+
+Sáu tab.
+Active state.
+Close.
+Font.
+Hai tiêu đề Equipment và Bag.
+Số trang.
+
+Gửi screenshot kiểm tra tỷ lệ và màu.
+
+Phase 3 — Bag / Equipment
+
+Mình vẽ:
+
+Sheet 07.
+Phần còn lại của Sheet 08.
+Sheet 09.
+Các icon vật phẩm cần bổ sung.
+
+Claude triển khai:
+
+Nhân vật thật.
+Tám ô mặc.
+Pet shortcut.
+50 ô túi và nhóm consumable.
+Lọc, Sort, phân trang.
+Thẻ so sánh.
+Equip, Use, Enhance, Discard.
+
+Bản đầu nên tạo dữ liệu test giống mockup (2) nhất có thể để đối chiếu.
+
+Phase 4 — Skills
+
+Mình vẽ:
+
+Sheet 10.
+Sheet 11.
+Sheet 12.
+
+Claude triển khai:
+
+Tám skill.
+Đường nối theo dữ liệu thật.
+Rank và Learn.
+Skill Details.
+Assign Key.
+Hotbar.
+Respec.
+
+Đầu tiên test với Warrior Lv.80, cả tám chiêu 10/10 để so với mockup (3).
+
+Sau đó test thêm nhân vật cấp thấp và skill đang khóa.
+
+Phase 5 — Lật trang
+
+Mình vẽ:
+
+Sheet 14.
+Các phần bổ sung của mặt giấy nếu cần.
+
+Claude triển khai:
+
+Capture hai mặt.
+Mesh curl.
+Shadow.
+Timing.
+Audio.
+Queue input.
+
+Gửi video 60 fps và các frame đứng tại:
+
+0 / 50 / 110 / 160 / 180 / 250 / 320 ms
+
+Phase 6 — Các tab còn lại
+
+Tiếp tục với:
+
+Profile.
+Pet.
+Quests.
+Settings.
+
+Tất cả dùng chung cuốn sổ đã chốt, không tự tạo thêm một style UI khác.
+
+7. TIÊU CHÍ ART DIRECTOR KHI CHẤM SCREENSHOT
+7.1. Cuốn sách
+Tiêu chí	Trọng số
+Hình dáng và tỷ lệ	20%
+Bìa xanh, chỉ khâu, góc đồng	15%
+Chất giấy và độ dày tập giấy	20%
+La bàn, gáy, ruy băng	15%
+Sáu tab	15%
+Bóng đổ và hòa hợp với map	10%
+Độ sắc nét	5%
+
+Mục tiêu ≥9,5/10.
+
+7.2. Bag / Equipment
+Tiêu chí	Trọng số
+Giống mockup (2)	25%
+Chất lượng ô và icon	20%
+Nhân vật và trang bị	15%
+Typography	10%
+Thẻ so sánh	15%
+Khả năng đọc và thao tác	15%
+
+Mục tiêu ≥9,3/10.
+
+7.3. Skills
+Tiêu chí	Trọng số
+Giống mockup (3)	20%
+Tám icon nhận diện rõ	20%
+Chòm sao và đường nối	15%
+Skill Details	15%
+Rank và các trạng thái	10%
+Hotbar	10%
+Typography	10%
+
+Mục tiêu ≥9,3/10.
+
+7.4. Animation
+Tiêu chí	Trọng số
+Độ cong tự nhiên	25%
+Hai mặt giấy đúng nội dung	20%
+Bóng chạy theo giấy	20%
+Timing	15%
+Không giật, không hở nền	10%
+Âm thanh và phản hồi	10%
+
+Mục tiêu ≥9/10.
+
+Các lỗi mình sẽ yêu cầu sửa ngay
+Cuốn sách biến dạng giữa Bag và Skills.
+Tab thay đổi vị trí theo nội dung.
+Bìa xanh chuyển sang nâu.
+Mất độ dày tập giấy.
+Chữ AI còn dính trong PNG.
+Viền xanh lá hoặc tím sau tách nền.
+Ô vật phẩm bị làm phẳng như UI mặc định.
+Icon skill không đồng nhất giữa cây và hotbar.
+Đường nối skill sai điều kiện thật.
+Mặt sau giấy bị ngược chữ.
+Trang cũ biến mất trước khi giấy che hết.
+Dùng scale X thay cho độ cong thực.
+Nhân vật và trang bị bị kéo sai tỷ lệ.
+Sai số hình học mục tiêu
+
+Sau khi chốt asset gốc:
+
+Khung sách và tab: ±3 px.
+Gáy, la bàn, bookmark: ±3 px.
+Ô item, skill: ±2 px.
+Khoảng cách grid: ±1 px.
+Cỡ chữ: ±1–2 px tùy font.
+Không thay đổi tỷ lệ ngang dọc của artwork.
+
+Đây là sai số mục tiêu tại Canvas 1280×720.
+
+8. CHỐT CHỈ ĐẠO CHO CLAUDE
+
+Việc đầu tiên cần làm bây giờ là dựng cuốn sổ trống.
+
+Claude chuẩn bị trước:
+
+Canvas và SafeArea.
+JournalRoot.
+Layer hierarchy.
+RectTransform theo tọa độ trên.
+JournalController.
+Hệ thống chuyển tab cơ bản.
+Data binding cho Bag và Skills.
+
+Chưa cần tạo bất cứ hình UI tạm nào bằng code để thay thế art.
+
+Mình sẽ chịu trách nhiệm art theo từng sheet, bắt đầu bằng Sheet 01 — Journal Master. Sau khi duyệt cuốn sổ trống mới tiếp tục tách lớp, vẽ tab và sản xuất các component còn lại.
+
+Điểm quan trọng nhất mình muốn giữ cho Asteria là khi mở menu, người chơi có cảm giác đang mở chính cuốn nhật ký phiêu lưu của nhân vật. Từ Profile đến Settings, cuốn sách đó luôn có cùng hình dáng, cùng chất liệu, cùng vị trí và cùng cách lật trang.
+
+ChatGPT can make mistakes. Check important info.
+Latest response
+Turn an idea into a website
+Build a site for a project, portfolio, or idea.
+Explore Sites
+
+
+
+
+Instant
+Outputs
+Asteria’s Sunshore Adventure Journal
+Image
+Pastel Fantasy Bag & Equipment Interface
+Image
+Warrior Equipment and Bag Inventory
+Image
+Asteria Star Journal: Warrior Skill Pages
+Image
+Curled page turn to Warrior Skills
+Image

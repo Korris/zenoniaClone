@@ -1,0 +1,49 @@
+Book / journal menu proposal by ChatGPT (art director), 14/12/2026 ~01:00
+Account: pham tan (Plus). Chat: https://chatgpt.com/c/6b1ea851-7ba0-83ec-b803-a2309ecb6671 (same chat as the item/skill mockups)
+Trigger (user correction, relayed as-is): ChatGPT missed the point; what the user wants to learn from the reference is ONE BOOK,
+and switching to skill / item / setting plays a tab-change effect that FLIPS THE BOOK PAGE, which is really fun.
+Sent: reference frames 03, 04, 05, 06, 09, 11 + raw t06.30 / t11.55 (mid page-flip) from docs/reference/ui/hud-reference-youtube-ZiLa0TGl8NQ/.
+Mockups (this folder):
+  book-menu-1-open-journal-tabs-chatgpt.png   open journal, Profile spread, 6 tabs
+  book-menu-2-bag-equipment-spread-chatgpt.png
+  book-menu-3-skills-spread-chatgpt.png
+  book-menu-4-page-flip-mid-transition-chatgpt.png
+(A stray extra image in the chat, "Pastel Fantasy Bag & Equipment Interface", came from an accidental image-edit send of a reference frame;
+ChatGPT itself said it does not match mockup (1) - ignore it, not saved.)
+
+--- ChatGPT proposal (verbatim, Vietnamese) ---
+
+Hai bản trước mình đã bỏ sót phần chủ game thích nhất là cảm giác tự tay lật sổ. Mình chọn vẽ mockup (1) ở trạng thái mở để thấy rõ gáy, lớp giấy và cách các tab bám vào bìa.
+
+Đề xuất — Asteria Star Journal
+
+Mình chọn một cuốn nhật ký hành trình có la bàn gắn ở gáy. Bìa da xanh biển đậm, chỉ khâu vàng, góc bọc đồng và giấy kem dày. Khi mở sổ, người chơi vẫn thấy map quanh mép bìa. Mình bỏ thanh tiêu đề xanh chạy ngang hai trang để chừa chỗ cho nếp gấp và bóng giấy.
+
+Sáu tai đánh dấu nhô ra từ mép bìa phải, theo thứ tự từ trên xuống. Mỗi tai có màu, biểu tượng và tên tiếng Anh. Tai đang chọn nhô thêm 12 px ở độ phân giải 720p, để lộ một ngôi sao vàng. Các tai giữ nguyên vị trí khi giấy lật, nên người chơi có thể bấm tiếp ngay.
+
+Tab | Dấu nhận biết | Trang trái | Trang phải
+Profile | Lam · chân dung | Thẻ nhân vật | Bản đồ hành trình và dấu khám phá
+Bag | Cam · ba lô | Trang bị, nhân vật và thẻ so sánh | Túi 7 cột và bộ lọc
+Skills | Đỏ · song kiếm | Chòm sao 8 chiêu | Chi tiết, nâng cấp và gán phím
+Pet | Hồng · dấu chân | Thú đồng hành | Kỹ năng và chăm sóc
+Quests | Lục · cuộn giấy | Danh sách nhiệm vụ | Mục tiêu, vị trí và phần thưởng
+Settings | Tím · bánh răng | Nhóm thiết lập | Tuỳ chọn đang chỉnh
+
+Nhịp lật trang đề xuất là 320 ms. Chọn mục ở dưới thì giấy lật từ phải sang trái, chọn mục ở trên thì lật ngược lại. Nhảy qua nhiều mục vẫn chỉ lật một lần.
+
+0–50 ms — Tai được chọn nhích ra, góc giấy gần tai đó bật lên cùng tiếng tách nhỏ.
+50–250 ms — Gáy đứng yên. Mép ngoài cuộn thành cung có bán kính khoảng 15% chiều rộng một trang. Góc trên và dưới lệch nhau 25 ms để tờ giấy có độ mềm. Bóng chạy theo mép cong, để lộ dần trang mới bên dưới. Tiếng soạt rõ nhất khi giấy qua gáy.
+250–320 ms — Giấy đáp xuống, mép nảy nhẹ 2–3 px rồi nằm phẳng. Kim la bàn rung một nhịp, kèm tiếng chạm giấy khẽ.
+
+Nếu bấm liên tiếp, sổ nhận đích mới nhất và kết thúc nhanh lượt đang chạy. Phím tắt Bag hoặc Skills từ HUD mở thẳng đúng trang. Riêng ở Skills, thanh chiến đấu nằm ngoài mép dưới cuốn sổ để người chơi kéo chiêu xuống mà không vướng gáy.
+
+Mockup (1) — Profile. Mình chọn trang mở đầu là chân dung Warrior bên trái và bản đồ Sunshore có dấu hành trình bên phải. Đây là nơi cuốn sổ bắt đầu mang dấu ấn riêng của nhân vật.
+
+[After mockup 1] Mình chọn hướng cuốn nhật ký phiêu lưu của riêng mỗi người chơi. Bìa da xanh biển, góc bọc vàng, la bàn ở gáy sách. Sáu tab màu cố định, tab đang chọn có ngôi sao vàng. Trang trái lưu thông tin nhân vật, trang phải ghi lại hành trình khám phá. Mỗi vùng đất có một con dấu lưu niệm riêng để người chơi sưu tập. Điểm mình thích nhất là cuốn sổ này có thể trở thành một phần bản sắc của Asteria, đặc biệt khi kết hợp hiệu ứng lật giấy và âm thanh đã đề xuất.
+
+[Mockup 2] Đã giữ đúng phong cách Asteria Star Journal của mockup (1). Trang trái: Warrior, 8 ô trang bị và thẻ so sánh vật phẩm. Trang phải: Túi đồ 7 × 5 ô, bộ lọc, sắp xếp và tiền tệ. Tab Bag: Ngôi sao vàng đánh dấu mục đang mở. Tide Star: So sánh trực tiếp với Amber Charm đang đeo, chỉ số tăng xanh, giảm đỏ.
+
+[Mockup 3] Trang 05: Cây 8 chiêu Warrior dạng chòm sao, mỗi chiêu có biểu tượng riêng. Trang 06: Chi tiết Power Slash, thông số chiến đấu, nút Assign Key và hotbar 1–8. Tab Skills: Được đánh dấu bằng ngôi sao vàng. Giữ đồng bộ cuốn sách, nền Sunshore, góc nhìn và vị trí các tab với hai mockup trước. Các đường nối kỹ năng vẫn cần đối chiếu với điều kiện mở khóa thực tế.
+
+[Mockup 4] Mình sẽ chọn khoảng 180 ms trong nhịp lật 320 ms, khi tờ giấy vừa qua gáy. Lúc này vẫn thấy một phần Equipment bên trái, mặt sau tờ giấy hiện cây kỹ năng, còn Skill Details đã lộ ra bên phải. -- Mockup (4) — Lật trang Bag → Skills. Khung hình tại khoảng 180/320 ms của hiệu ứng lật trang. Trang Equipment cũ vẫn còn nhìn thấy bên trái. Tờ giấy cong qua gáy, đổ bóng lên trang cũ. Trang Skill Details mới lộ ra bên phải. Tab Skills nhô ra với ngôi sao vàng. Bìa sách, la bàn và nền Sunshore giữ nguyên vị trí. Đã hoàn thành bộ 4 mockup Asteria Star Journal. Đây là khung hình minh họa tĩnh để làm chuẩn cho animation trong Unity.
+--- end ---

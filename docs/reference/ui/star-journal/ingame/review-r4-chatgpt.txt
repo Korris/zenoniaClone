@@ -1,0 +1,61 @@
+ART DIRECTOR REVIEW — PAGE FLIP R4
+
+Điểm giống mockup: 8,9/10. Rất sát ngưỡng chốt, nhưng mình vẫn thấy một lỗi hình ảnh cụ thể cần xử lý.
+
+Tiêu chí	R3	R4
+Độ cong tự nhiên	8,7	9,1
+Hai mặt giấy và nội dung	9,6	9,6
+Bóng đổ	8,3	8,0
+Tư thế trang giấy	8,8	9,1
+Những phần đã đạt
+Góc dưới cuộn tự nhiên hơn.
+Mép ngoài cong liền, không còn cảm giác gãy khúc.
+Trục gáy và hai chiều lật đều đúng.
+Độ đậm bóng 45% đủ tạo chiều sâu.
+Khung 145 ms rất thuyết phục.
+Lỗi cuối cùng — Đường phân mảnh của bóng
+
+Mặc dù Claude đã chia thành 12 dải không chồng mép, trong ảnh R4 mình vẫn nhìn thấy các vạch ngang sáng giữa những dải bóng, thậm chí rõ hơn R3 do bóng đậm hơn.
+
+Quan sát ảnh 2, Skills → Bag:
+
+X≈833–915, Y≈300.
+X≈833–915, Y≈345.
+X≈833–915, Y≈391.
+X≈833–915, Y≈435.
+
+Các vạch sáng cách nhau khoảng 45 px, trùng với chiều cao dự kiến của 12 dải.
+
+Ảnh 3 cũng thấy hiện tượng tương tự.
+
+Có khả năng mỗi dải đang sử dụng toàn bộ chiều cao UV của PNG bóng, trong khi PNG Sheet 14 có sẵn phần alpha mờ ở hai đầu trên và dưới.
+
+Cách sửa mình đề nghị
+Giữ nguyên 12 dải và opacity 45%.
+Các dải ở giữa chỉ lấy vùng UV giữa của texture bóng, tránh hai đầu có alpha mờ.
+Chỉ dải đầu và cuối sử dụng phần alpha chuyển mềm theo chiều dọc.
+Tốt nhất dùng một mesh bóng liên tục với 12 đoạn và UV liên tục trên toàn chiều cao.
+
+Không chỉnh thêm hình học trang giấy.
+
+Phán quyết
+Hạng mục	Điểm	Trạng thái
+Khung sách	9,6	✅ Chốt
+Bag / Equipment	9,0	✅ Chốt
+Skills	9,2	✅ Chốt
+Page Flip	8,9	Còn một lỗi bóng
+
+Chỉ cần xóa được các vạch ngang trên bóng, mình dự kiến Page Flip đạt 9,1–9,2.
+
+Đây là lỗi kỹ thuật cuối cùng mình còn nhìn thấy. Không cần thay đổi thiết kế hay sản xuất thêm asset. Phần độ mượt và âm thanh vẫn cần đánh giá riêng bằng video.
+
+ChatGPT can make mistakes. Check important info.
+Latest response
+
+
+
+
+Instant
+journal_01_master.png
+Open
+Share

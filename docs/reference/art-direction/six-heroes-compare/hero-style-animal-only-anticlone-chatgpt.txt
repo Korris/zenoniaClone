@@ -1,0 +1,470 @@
+Same blind chat https://chatgpt.com/c/6b1f4575-85a8-83ec-9130-8dea9cdbc058 (pham tan). User pushback: why mix humans with animal-folk, what game does that; asked (1) honest answer with real examples, (2) anti-clone within an animal-only design.
+
+ChatGPT said:
+1. Có game nào cho chọn cả Human và Animal không?
+
+Có thật. Nhưng mình đồng ý rằng Asteria không nhất thiết phải làm như vậy.
+
+Ví dụ cụ thể là Final Fantasy XIV, một MMORPG cho phép người chơi lựa chọn nhiều chủng tộc cùng tồn tại trong thế giới:
+
+Hyur: Nhân vật có ngoại hình con người.
+Miqo'te: Nhân vật có tai mèo và đuôi mèo.
+Viera: Nhân vật có đôi tai thỏ dài.
+
+Đây đều là những chủng tộc có thể chơi được trong cùng một game. 
+na.finalfantasyxiv.com
++2
+
+Tuy nhiên, việc một game khác làm được không có nghĩa Asteria nên làm theo.
+
+Ở câu trả lời trước, mình đã ưu tiên sự đa dạng lựa chọn quá mức và chưa cân nhắc đủ tính nhất quán trong thiết kế thế giới. Việc mình chấm phương án Human + Animal tới 9.8/10 cũng thiếu cơ sở.
+
+Nếu bạn muốn xây dựng Asteria thành một thế giới mà toàn bộ nhân vật đều mang đặc điểm động vật, mình hoàn toàn ủng hộ hướng đó.
+
+Nó có những lợi thế riêng:
+
+Bản sắc thương hiệu rõ ràng.
+Cư dân trong thế giới có ngôn ngữ tạo hình thống nhất.
+Dễ liên kết với thần thoại 12 chòm sao và các linh vật hộ mệnh.
+Tạo cảm giác cổ tích đặc trưng.
+Có thể xây dựng văn hóa, lịch sử và truyền thuyết riêng cho các tộc thú.
+
+Từ đây mình sẽ chỉ xét phương án 100% Animal giống bộ X, không có Human.
+
+2. Vấn đề bản sao thực sự nằm ở đâu?
+
+Giả sử bạn làm đúng sáu nhân vật X hiện tại.
+
+Class	Loài	Ngoại hình mặc định
+Warrior	Sư tử	Tóc xanh, áo choàng xanh
+Archer	Cáo	Tóc vàng, tóc tết
+Battlemage	Mèo trắng	Tóc bạc, mũ pháp sư
+Assassin	Mèo đen	Tóc tím, khăn che mặt
+Mechanic	Gấu mèo	Tóc vàng, kính bảo hộ
+Cleric	Thỏ	Tóc hồng, tai dài
+
+Khi sáu class đứng cạnh nhau, bộ X cực kỳ đẹp và dễ phân biệt.
+
+Nhưng khi 15 Warrior cùng xuất hiện thì sao?
+
+Bạn sẽ có 15 con sư tử tóc xanh, tai giống nhau, đuôi giống nhau, mặc cùng trang bị.
+
+Vấn đề của game cũ sẽ tái diễn gần như nguyên vẹn.
+
+Animal chỉ bổ sung thêm những yếu tố có thể tùy biến. Bạn vẫn phải xây dựng hệ thống tùy biến cho chúng.
+
+3. Có hai hướng thiết kế Animal đáng cân nhắc
+Phương án A — Mỗi class gắn với một loài cố định
+
+Giống bộ X hiện tại.
+
+Warrior luôn là sư tử.
+Archer luôn là cáo.
+Cleric luôn là thỏ.
+Battlemage luôn là mèo.
+Assassin luôn là mèo đen.
+Mechanic luôn là gấu mèo.
+
+Người chơi được đổi tóc, màu tóc, kiểu tai, màu lông, đuôi, khuôn mặt và trang phục trong phạm vi loài đó.
+
+Ưu điểm
+Nhận diện class rất nhanh.
+Mỗi class có hình tượng đại diện mạnh.
+Dễ xây dựng cốt truyện riêng cho từng class.
+Dễ kiểm soát độ tương thích của phụ kiện.
+Giữ được gần như nguyên vẹn thiết kế X.
+Nhược điểm
+Người thích thỏ nhưng muốn chơi Warrior sẽ bị hạn chế.
+Những người cùng class vẫn có hình dáng tai và đuôi tương đối giống nhau.
+Khó mở rộng thêm chủng tộc mà không liên quan đến class.
+Phương án B — Sáu class và sáu tộc thú độc lập
+
+Người chơi chọn nghề nghiệp và tộc thú riêng biệt.
+
+Tộc thú	Warrior	Archer	Battlemage	Assassin	Mechanic	Cleric
+Sư tử	✓	✓	✓	✓	✓	✓
+Cáo	✓	✓	✓	✓	✓	✓
+Thỏ	✓	✓	✓	✓	✓	✓
+Mèo	✓	✓	✓	✓	✓	✓
+Sói	✓	✓	✓	✓	✓	✓
+Gấu mèo	✓	✓	✓	✓	✓	✓
+
+Tất cả đều là Animal.
+
+Bạn có thể gặp một Warrior thỏ, một Cleric sói, một Assassin cáo hoặc một Battlemage sư tử.
+
+Sáu nhân vật trong bộ X vẫn được giữ làm ngoại hình mặc định và nhân vật đại diện cho các class.
+
+So sánh hai phương án
+Tiêu chí	A – Loài cố định	B – Loài tự chọn
+Chống hiện tượng bản sao	8.5	9.7
+Nhận diện class	9.8	8.8
+Tự do tạo nhân vật	7.5	9.8
+Giữ thiết kế X ban đầu	9.8	9.2
+Chi phí kiểm tra tương thích	9.0	8.0
+Tiềm năng thời trang	8.8	9.6
+Khả năng mở rộng lâu dài	8.5	9.6
+Phù hợp MMORPG đông người	8.7	9.7
+
+Mình chọn phương án B cho Asteria.
+
+Với phương án này, class vẫn được nhận diện thông qua trang phục, tư thế, vũ khí và kỹ năng. Tộc thú quyết định đặc điểm sinh học của nhân vật.
+
+4. Hệ thống tạo nhân vật mình đề xuất cho Asteria
+
+Mình sẽ thiết kế màn hình tạo nhân vật gồm 5 bước.
+
+Bước 1 — Chọn class
+
+Giữ sáu class của bạn.
+
+Bước 2 — Chọn một trong sáu tộc thú
+Tộc	Tai	Đuôi	Đặc điểm nhận diện
+Lion	Tròn nhỏ	Dài, chóp lông	Oai phong
+Fox	Nhọn lớn	To, xù	Thanh thoát
+Rabbit	Dài dựng đứng	Tròn nhỏ	Đáng yêu
+Cat	Tam giác nhỏ	Dài cong	Tinh nghịch
+Wolf	Nhọn nghiêng	Dày, hơi rủ	Mạnh mẽ
+Raccoon	Tròn dựng	Xù, sọc ngang	Lanh lợi
+
+Mỗi loài có hình dáng tai và đuôi riêng, nhưng dùng chung tỷ lệ đầu, thân, chiều cao và điểm neo animation.
+
+Bước 3 — Tùy biến tóc
+Hạng mục	Số lựa chọn
+Kiểu tóc	12
+Màu tóc	16
+Màu highlight riêng	Chưa cần
+Tóc hai màu	Để cập nhật sau
+12 kiểu tóc
+Nhóm	Kiểu tóc
+Ngắn	Dựng nhọn, rối, mái lệch, bồng tròn
+Trung bình	Bob, ngang vai, xoăn nhẹ, buộc nửa đầu
+Dài	Thẳng dài, đuôi ngựa, hai đuôi, tết lệch
+
+Cả sáu class dùng chung thư viện tóc.
+
+Điều mình đặc biệt yêu cầu là mỗi kiểu tóc phải có hình dáng khác biệt khi nhìn từ cả phía trước lẫn phía sau.
+
+Bước 4 — Tùy biến đặc điểm động vật
+
+Đây là phần quan trọng nhất tạo nên sự khác biệt của Animal.
+
+Hạng mục	Số lựa chọn
+Kiểu tai	2 mỗi loài
+Màu lông	10
+Họa tiết lông	3 mỗi loài
+Kiểu đuôi	1 mỗi loài ở V1
+Màu đuôi	Đồng bộ với màu lông
+Màu bên trong tai	Theo bảng màu lông
+Ví dụ hai kiểu tai của mỗi loài
+Tộc	Kiểu A	Kiểu B
+Lion	Tai tròn	Tai tròn có chùm lông
+Fox	Tai dựng cao	Tai hơi xòe ngang
+Rabbit	Hai tai dựng	Một tai cụp
+Cat	Tai dựng	Tai cụp
+Wolf	Tai nhọn thẳng	Tai nghiêng ra sau
+Raccoon	Tai tròn nhỏ	Tai tròn xù
+Ba họa tiết lông
+Lông đồng màu.
+Chóp tai và chóp đuôi sáng màu.
+Chóp tai và chóp đuôi tối màu.
+
+Riêng gấu mèo vẫn giữ sọc đuôi đặc trưng.
+
+Tóc và lông được chọn màu độc lập.
+
+Bước 5 — Khuôn mặt và trang phục
+Hạng mục	Số lựa chọn
+Kiểu mắt	4
+Màu mắt	8
+Kiểu chân mày	3
+Biểu cảm mặc định	3
+Màu trang phục chính	8
+Phụ kiện đầu ban đầu	6, có thể tháo
+
+Mình sẽ dành nhiều công sức hơn cho tóc, tai và màu trang phục. Mắt và chân mày có giá trị lớn ở màn hình tạo nhân vật, nhưng ít tác dụng hơn khi đánh boss.
+
+5. Giả sử có 10 người cùng chơi Archer và cùng thích tộc cáo thì sao?
+
+Đây mới là trường hợp chúng ta cần giải quyết triệt để.
+
+Nếu chỉ dựa vào việc có nhiều tộc thú, người chơi vẫn có thể tập trung vào một vài loài phổ biến.
+
+Hãy giả sử cả 10 người cùng là Archer, cùng tộc cáo, cùng mặc một bộ trang bị cấp 50.
+
+Người chơi	Kiểu tóc	Màu tóc	Màu lông	Tai	Màu áo
+01	Tết lệch	Vàng	Cam	Dựng	Xanh lá
+02	Bob	Trắng	Đen	Xòe	Đỏ
+03	Đuôi ngựa	Đen	Trắng	Dựng	Xanh biển
+04	Hai đuôi	Hồng	Kem	Xòe	Tím
+05	Ngắn rối	Đỏ	Nâu	Dựng	Đen
+06	Dài thẳng	Bạc	Xám	Xòe	Trắng
+07	Dựng nhọn	Xanh	Cam	Dựng	Vàng
+08	Buộc nửa	Tím	Đen	Xòe	Đỏ
+09	Xoăn nhẹ	Nâu	Trắng	Dựng	Xanh lá
+10	Bồng tròn	Mint	Kem	Xòe	Xanh biển
+
+Dù cùng class và cùng loài, họ vẫn khác nhau về hình dáng đầu, màu tóc, màu lông và mảng màu thân.
+
+Đây là tiêu chuẩn mình muốn hệ thống đạt được.
+
+Ngay cả khi 100% người chơi chọn cùng một loài, game vẫn phải có đủ công cụ để họ tạo ra ngoại hình riêng.
+
+6. Animal có lợi thế đặc biệt khi nhìn từ phía sau
+
+Trong game 2D tám hướng của bạn, đây là yếu tố rất đáng đầu tư.
+
+Giả sử boss đứng phía trên, toàn bộ người chơi đứng phía dưới và quay lên đánh.
+
+Đặc điểm nhận diện	Nhìn trước	Nhìn sau
+Màu mắt	Có	Không
+Kiểu mắt	Có	Không
+Biểu cảm	Có	Không
+Kiểu tóc	Có	Có
+Màu tóc	Có	Có
+Hình dáng tai	Có	Có
+Màu tai	Có	Có
+Hình dáng đuôi	Một phần	Có
+Màu đuôi	Một phần	Có
+Màu trang phục	Có	Có
+
+Animal có thêm ba vùng nhận diện rất hữu ích gồm tai trái, tai phải và đuôi.
+
+Tuy nhiên, trong ảnh gameplay hiện tại của bạn, Warrior đang đeo một đôi cánh rất lớn. Đôi cánh đó có thể che gần hết đuôi và một phần tóc phía sau.
+
+Vì vậy, mình sẽ đặt thứ tự ưu tiên là:
+
+Hình dáng tóc.
+Màu tóc.
+Hình dáng tai.
+Màu tai.
+Màu trang phục.
+Đuôi.
+Khuôn mặt.
+
+Đừng phụ thuộc quá nhiều vào đuôi để chống bản sao.
+
+7. Làm thế nào để chi phí vẽ tay không quá lớn?
+
+Bạn đang có sẵn một lợi thế rất quan trọng là đầu và thân đã được tách riêng.
+
+Mình sẽ tiếp tục tận dụng kiến trúc này.
+
+Cấu trúc sprite
+Layer	Nội dung	Phạm vi sử dụng
+01	Cánh	Dùng chung nếu tương thích
+02	Đuôi	Theo tộc thú
+03	Tóc sau	Dùng chung 6 class
+04	Thân và trang phục	Theo class
+05	Đầu cơ bản	Dùng chung
+06	Mắt và biểu cảm	Dùng chung
+07	Tai thú	Theo tộc thú
+08	Tóc trước	Dùng chung 6 class
+09	Phụ kiện đầu	Dùng chung nếu tương thích
+10	Tay và vũ khí phía trước	Theo class
+
+Thứ tự hiển thị cần thay đổi tùy hướng và hành động.
+
+Nguyên tắc bắt buộc nếu muốn tiết kiệm chi phí
+Sáu loài có cùng hình dáng thân.
+Sáu loài có cùng kích thước khuôn mặt.
+Sáu loài có cùng vị trí cổ.
+Tai có vùng gắn tiêu chuẩn.
+Đuôi có điểm neo ở hông.
+Không vẽ tai trực tiếp vào tóc.
+Không vẽ đuôi trực tiếp vào thân.
+Không vẽ lại đầu cho từng animation chiến đấu.
+
+Ví dụ khi Warrior thực hiện một combo, thân nhân vật chuyển động theo từng frame. Đầu, tóc và tai đi theo điểm neo đầu của frame đó. Đuôi đi theo điểm neo hông.
+
+Nhờ vậy, khi bạn thêm tộc cáo, bạn không phải vẽ lại toàn bộ combo Warrior cho tộc cáo.
+
+8. Tính cụ thể khối lượng sprite cần vẽ
+
+Mình sẽ chia thành hai phiên bản để bạn cân nhắc ngân sách.
+
+Phiên bản tiết kiệm — V1
+
+Giữ đầy đủ sáu loài để tạo bản sắc Animal ngay từ đầu.
+
+Hạng mục	Cách tính	Sprite
+Đầu cơ bản	1 × 8 hướng	8
+8 kiểu tóc trước	8 × 8	64
+4 kiểu có tóc sau dài	4 × 8	32
+6 bộ tai	6 × 8	48
+6 đuôi, 2 frame	6 × 8 × 2	96
+4 kiểu mắt	4 × 5 hướng nhìn thấy mặt	20
+4 phụ kiện đầu	4 × 8	32
+Tổng		300 sprite
+Phiên bản đầy đủ hơn — V2
+Hạng mục	Cách tính	Sprite
+Đầu cơ bản	1 × 8	8
+12 kiểu tóc trước	12 × 8	96
+8 lớp tóc sau	8 × 8	64
+12 bộ tai	12 × 8	96
+6 đuôi, 4 frame	6 × 8 × 4	192
+4 kiểu mắt	4 × 5	20
+6 phụ kiện đầu	6 × 8	48
+Tổng		524 sprite
+
+Hai bảng tính các lớp chính, chưa gồm mask màu, chân mày, biểu cảm, chớp mắt, các biến thể che khuất và công chỉnh sửa tương thích.
+
+Đây cũng là số sprite thành phần, không phải 300–524 hình nhân vật hoàn chỉnh. Một đôi tai hay một lớp mắt có khối lượng vẽ nhỏ hơn nhiều so với một frame toàn thân.
+
+Nếu tận dụng lật ngang cho các bộ phận đối xứng thì còn có thể giảm thêm khối lượng vẽ gốc.
+
+Mình khuyên bạn bắt đầu với V1.
+
+9. Những tính năng có chi phí thấp nhưng hiệu quả cực cao
+A. Đổi màu tóc
+
+Vẽ một kiểu tóc đủ tám hướng, sau đó sử dụng palette swap trong Unity.
+
+Một bộ tóc có thể tạo ra 16 màu mà không phải vẽ lại 128 sprite.
+
+Đối với phong cách Vivid Fantasy của bạn, mỗi màu tóc nên có bảng màu riêng gồm:
+
+Màu viền.
+Bóng sâu.
+Bóng trung gian.
+Màu chính.
+Màu sáng.
+Highlight.
+
+Như vậy vẫn giữ được chất cel shading hiện tại.
+
+B. Đổi màu lông
+
+Sử dụng cùng phương pháp với tóc.
+
+Một bộ tai cáo có thể tạo ra cáo trắng, cáo đen, cáo cam, cáo bạc, cáo nâu mà vẫn giữ nguyên hình dáng.
+
+C. Nhuộm trang phục
+
+Đây là tính năng mình cực kỳ khuyến khích cho Asteria.
+
+Ví dụ bộ giáp Warrior có ba vùng:
+
+Vùng	Có thể nhuộm
+Áo choàng	Có
+Vải trang phục	Có
+Kim loại, khóa vàng	Giữ nguyên
+
+V1 có thể gộp hai vùng vải thành một bảng màu chung, cho tám lựa chọn.
+
+Bạn sẽ cần chuẩn bị mask cho từng frame trang phục hoặc tổ chức bảng màu sprite ngay từ lúc vẽ. Nếu animation hiện tại đã hoàn thành và chưa có mask, việc bổ sung hồi tố sẽ tốn công đáng kể.
+
+Dù vậy, đây là khoản đầu tư rất đáng giá vì hệ thống nhuộm có thể tiếp tục sử dụng cho các trang phục sau này.
+
+10. Những tính năng mình sẽ hoãn để tiết kiệm chi phí
+Tính năng	Quyết định
+Mỗi loài có chiều cao riêng	Không làm
+Mỗi loài có thân hình riêng	Không làm
+Mỗi loài có animation chạy riêng	Không làm
+Mỗi loài có bàn chân riêng	Không làm
+Mỗi class có thư viện tóc riêng	Không làm
+5–10 kiểu đuôi mỗi loài	Để sau
+Tai chuyển động theo mọi kỹ năng	Để sau
+Tóc dài vẽ riêng cho từng frame tấn công	Để sau
+Tùy chỉnh độ dài tai tự do	Để sau
+Tóc gradient hai màu	Để sau
+Mũ riêng cho từng loài	Hạn chế tối đa
+
+Một điểm cần chú ý là bộ X có nhiều phụ kiện đầu như mũ pháp sư, kính bảo hộ, băng đô và mũ trùm Assassin.
+
+Mình sẽ ưu tiên thiết kế phụ kiện chừa tai, chẳng hạn kính đặt trên trán, băng đô, kẹp tóc, vòng hoa, vương miện nhỏ. Mũ lớn che đầu cần có quy tắc xử lý tai riêng.
+
+Nếu mũ che hết cả tai lẫn tóc thì hệ thống tùy biến vừa xây dựng sẽ mất đi phần lớn tác dụng.
+
+11. Cấu hình V1 mình chốt cho Asteria
+
+Đây là cấu hình mình đánh giá cân bằng nhất giữa chi phí sản xuất và trải nghiệm người chơi.
+
+Hạng mục	Số lượng V1
+Class	6
+Tộc thú	6
+Human	0
+Kiểu tóc dùng chung	8
+Màu tóc	12
+Kiểu tai mỗi loài	1
+Màu lông	8
+Kiểu đuôi mỗi loài	1
+Frame đuôi	2
+Kiểu mắt	4
+Màu mắt	8
+Màu trang phục	6
+Phụ kiện đầu	4
+Sprite thành phần chính ước tính	300
+Số tổ hợp ngoại hình dễ nhận diện
+
+Chỉ tính tộc thú, kiểu tóc, màu tóc, màu lông và màu trang phục.
+
+6 × 8 × 12 × 8 × 6 = 27.648 tổ hợp cho mỗi class.
+
+Ngay cả khi tất cả đều chọn cùng class và cùng một loài, vẫn còn:
+
+8 × 12 × 8 × 6 = 4.608 tổ hợp.
+
+Chưa tính mắt và phụ kiện.
+
+Nếu người chơi mặc cùng đồ và không có hệ thống nhuộm, riêng kiểu tóc, màu tóc và màu lông vẫn tạo ra 768 tổ hợp trong cùng một loài.
+
+Đó là mức mình thấy đủ tốt để bắt đầu thử nghiệm thực tế.
+
+12. Một chi tiết nhỏ nhưng rất quan trọng khi tạo nhân vật
+
+Đừng để tất cả người chơi mới xuất hiện với cùng một ngoại hình mặc định.
+
+Dù có hàng nghìn tổ hợp, rất nhiều người vẫn có thể bấm tạo nhân vật ngay mà không tùy chỉnh gì.
+
+Mình đề xuất mỗi class có 6 ngoại hình phối sẵn đẹp, tương ứng với 6 tộc thú.
+
+Khi người chơi chọn Warrior, hệ thống có thể giới thiệu:
+
+Sư tử xanh hoàng gia.
+Sói bạc phương Bắc.
+Cáo đỏ phiêu lưu.
+Thỏ trắng hiệp sĩ.
+Mèo đen chiến binh.
+Gấu mèo lính đánh thuê.
+
+Cho phép chuyển nhanh giữa các mẫu, có nút ngẫu nhiên và tùy chỉnh chi tiết.
+
+Các mẫu này chỉ là tổ hợp của những sprite có sẵn, gần như không cần vẽ thêm.
+
+Đây là cách chi phí thấp để hạn chế tình trạng cả server cùng sử dụng một ngoại hình mặc định.
+
+13. So với Human thì Animal có thực sự đáng làm hơn không?
+Tiêu chí	Human tùy biến	Animal tùy biến
+Phân biệt bằng tóc	9.5	9.5
+Phân biệt bằng hình dáng đầu	8.0	9.7
+Phân biệt khi nhìn từ sau	8.5	9.6
+Phân biệt khi mặc cùng trang bị	8.6	9.5
+Chi phí sản xuất	9.5	8.1
+Dễ xử lý mũ và phụ kiện	9.5	7.8
+Dễ xử lý cánh	9.5	8.2
+Độ đáng yêu	9.0	9.7
+Bản sắc thế giới Asteria	8.5	9.7
+Tiềm năng mở rộng chủng tộc	7.5	9.8
+
+Animal sẽ tốn công hơn Human. Phần phát sinh chủ yếu nằm ở tai, đuôi, mask và kiểm tra tương thích với tóc, trang phục, cánh.
+
+Nhưng nếu giữ chung hình thể và animation như đề xuất, khối lượng phát sinh sẽ dễ kiểm soát hơn rất nhiều so với việc vẽ sáu chủng tộc có cấu trúc cơ thể hoàn toàn khác nhau.
+
+Kết luận
+
+Nếu mình trực tiếp làm Art Director cho Asteria, mình sẽ chốt:
+
+100% nhân vật Animal.
+6 class và 6 tộc thú độc lập.
+Giữ sáu thiết kế X làm hình tượng đại diện mặc định.
+Cho phép tất cả class dùng chung thư viện tóc.
+Tách tai, đuôi, tóc và khuôn mặt thành các lớp độc lập.
+Đổi màu tóc, lông và trang phục bằng bảng màu.
+Giữ nguyên kiến trúc thân animation tám hướng hiện tại trong phạm vi tương thích.
+Sử dụng phong cách fantasy của X với màu sắc và độ rõ hình khối theo ảnh mẫu mỹ thuật của game.
+
+Và nếu ngân sách chỉ cho phép đầu tư ba tính năng tùy biến đầu tiên, mình sẽ chọn kiểu tóc, màu tóc và màu lông.
+
+Bởi vì ngay cả khi cùng là một con cáo, cùng nghề Archer, cùng mặc một bộ đồ, người chơi vẫn phải có khả năng tạo ra một con cáo mang dấu ấn riêng của mình.
+

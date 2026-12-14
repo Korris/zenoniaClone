@@ -1,0 +1,7 @@
+﻿v3 r2c0-1: tong-mau 9,0 / beach.png 9,2 (biển sâu hơi nhiều vân, bờ xê dịch nhẹ)
+v3 r1c0-1: tong-mau 9,1 / beach.png 9,2
+v3 r0c0-1: tong-mau 9,2 / beach.png 9,1
+v3 r3c0-1: tong-mau 9,2 / beach.png 9,0 (san hô hơi nổi)
+v3 r3c1-1: tong-mau 9,1 / beach.png 9,0
+v3 plants sheet 1: tong-mau 9,3 / hoà hợp nền (dự kiến) 9,0
+v3 beach decor sheet 1: giống ảnh mẫu 9/10

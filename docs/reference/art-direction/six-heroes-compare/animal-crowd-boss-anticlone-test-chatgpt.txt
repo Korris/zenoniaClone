@@ -1,0 +1,70 @@
+Same chat https://chatgpt.com/c/6b1f4575-85a8-83ec-9130-8dea9cdbc058 (pham tan). User: draw many animal characters fighting one boss, to see if they look like clones. Image: animal-crowd-boss-anticlone-test-chatgpt-1.png
+
+ChatGPT said:
+Tự đánh giá sau khi nhìn cảnh đánh boss
+
+Mình khá bất ngờ, ba Archer cáo phía dưới mặc cùng một bộ trang bị nhưng vẫn phân biệt rất tốt.
+
+1. Những nhân vật có nguy cơ giống bản sao
+Nhóm nhân vật	Mức độ giống nhau	Nhận xét
+3 Archer cáo phía dưới	35%	Cùng trang phục, cùng cung, cùng loài nhưng tóc và đuôi khác biệt rõ.
+Warrior sói và Assassin tóc bạc	45%	Đây là hai nhân vật dễ nhầm nhất vì cùng tóc bạc dựng và khăn choàng đỏ.
+Archer cáo tóc đen và Assassin mèo	35%	Kiểu tóc gần giống nhau, nhưng màu tai và đuôi giúp phân biệt.
+Hai Cleric hai bên	20%	Tai thỏ, tai mèo, màu tóc và cánh tạo khác biệt rõ.
+Archer thỏ và Archer cáo tóc vàng	30%	Cùng tóc tết nhưng tai, đuôi và màu trang phục khác nhau.
+
+Các tỷ lệ trên là cảm nhận thị giác của mình, không phải kết quả đo bằng phần mềm.
+
+2. Nhóm đáng chú ý nhất — Ba Archer phía dưới
+
+Đây chính là bài kiểm tra quan trọng nhất.
+
+Bên trái: Tóc vàng tết dài, tai cam, đuôi cáo cam.
+Ở giữa: Tóc bob đen, tai trắng, đuôi trắng.
+Bên phải: Tóc hồng đuôi ngựa, tai đen, đuôi đen.
+
+Cả ba đều mặc áo xanh giống nhau, cùng sử dụng cung và túi tên, cùng quay lưng về camera.
+
+Mình nhận ra ngay họ cùng một class, đồng thời vẫn phân biệt được từng người.
+
+Đây chính là kết quả mình mong muốn ở một MMORPG.
+
+3. Chấm điểm khả năng chống bản sao
+Tiêu chí	Điểm
+Phân biệt giữa các class	9.5/10
+Phân biệt khi cùng class	9.2/10
+Phân biệt khi cùng class và cùng loài	9.0/10
+Phân biệt khi quay lưng	9.5/10
+Hiệu quả của kiểu tóc	9.6/10
+Hiệu quả của màu lông	9.4/10
+Hiệu quả của đuôi	9.5/10
+Đồng bộ với thế giới Asteria	9.6/10
+Tổng thể cảnh này	9.3/10
+4. Nhưng ảnh này vẫn có những hạn chế
+
+Mình chưa thể kết luận hệ thống đã giải quyết hoàn toàn vấn đề bản sao vì:
+
+Các nhân vật đang đứng khá thoáng, chưa chen chúc lên nhau.
+Cánh trong ảnh nhỏ hơn bộ cánh Warrior hiện tại của bạn.
+Hiệu ứng kỹ năng còn tương đối ít.
+Các màu tóc được chủ động phối khác nhau.
+Ảnh tạo sinh mô phỏng hệ thống sprite, chưa phải kết quả ghép từ chính những layer V1 trong Unity.
+
+Trường hợp khó nhất vẫn là nhiều người cùng chọn tóc bạc, cùng tộc cáo, cùng trang bị và cùng đeo một loại cánh lớn.
+
+5. Kết luận của mình
+
+Sau khi nhìn cảnh này, mình càng nghiêng về 100% Animal với hệ thống tùy biến V1.
+
+Đặc biệt, mình đánh giá cao giá trị của chiếc đuôi hơn trước. Khi nhân vật quay lưng, chiếc đuôi trở thành một mảng màu nhận diện lớn, rất hữu ích trong game 2D chibi.
+
+Nếu giữ thiết kế này, mình sẽ ưu tiên đầu tư theo thứ tự:
+
+Kiểu tóc.
+Màu tóc.
+Hình dáng tai.
+Màu lông và đuôi.
+Màu trang phục.
+
+Riêng ba Archer phía dưới đã cho thấy bạn có thể tạo ra ba nhân vật trông khác nhau rất rõ mà không cần thay đổi bộ trang bị hay animation cơ thể.
+

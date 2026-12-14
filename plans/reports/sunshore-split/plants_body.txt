@@ -1,0 +1,33 @@
+    import re, tempfile
+    NL = '\n'
+    tmp = tempfile.mkdtemp(prefix='b2west-')
+    rows_txt = open(os.path.join(DATA, 'rows.txt'), encoding='utf-8').read().splitlines()[1:H + 1]
+    fake_rows = os.path.join(tmp, 'rows.txt')
+    open(fake_rows, 'w', encoding='utf-8').write('// BEGIN PAINTED ROWS' + NL + '{' + NL + NL.join('"%s",' % r for r in rows_txt) + NL + '}' + NL + '// END PAINTED ROWS' + NL)
+    spec = importlib.util.spec_from_file_location('ssprops', os.path.join(REPO, 'Tools/cut-sunshore-beach-props.py'))
+    pt = importlib.util.module_from_spec(spec); spec.loader.exec_module(pt)
+    pt.JOINED, pt.MW, pt.MH, pt.PX, pt.START, pt.MAP_CS = os.path.join(DATA, 'final-40.png'), W, H, 40.0, (3, 75), fake_rows
+    pt.KEEP_CLEAR, pt.PALM_FREE = EXT_KEEP_CLEAR, [(10, 6, 48, 16)]   # no palm crowns over the sun mosaic terrace
+    pt.COVER_SRC, pt.COVER_ATLAS = os.path.join(tmp, 'cover'), os.path.join(tmp, 'atlas.png')
+    pt.PROPS_CS = os.path.join(tmp, 'props.cs')
+    props, _ = pt.place({})
+    cov_sizes, _ = pt.cut_cover()
+    cover_plants, patches, foot, grains = pt.place_cover(props, cov_sizes)
+    prop_lines = ''.join('new MapProp("%s", %d, %d),%s' % (n, x, y, NL) for n, x, y, _, _ in props)
+    open(os.path.join(DATA, 'props.txt'), 'w', encoding='utf-8', newline=NL).write(prop_lines)
+    open(pt.PROPS_CS, 'w', encoding='utf-8').write(prop_lines)
+    lines = [pt.data_line('C', c) for c in cover_plants] + [pt.data_line('M', c) for c in grains] + [pt.data_line('F', c) for c in foot]
+    lines += ['P %.2f %.2f %.2f %.2f' % q for q in patches]
+    open(os.path.join(DATA, 'cover.txt'), 'w', encoding='utf-8', newline=NL).write(NL.join(lines) + NL)
+    spec = importlib.util.spec_from_file_location('ssdecor', os.path.join(REPO, 'Tools/cut-sunshore-beach-decor.py'))
+    dm = importlib.util.module_from_spec(spec); spec.loader.exec_module(dm)
+    dm.W, dm.H, dm.START, dm.CLUSTERS = W, H, (3, 75), EXT_CLUSTERS
+    dm.PROPS, dm.DECAL_SRC = os.path.join(tmp, 'props'), os.path.join(tmp, 'decals'); os.makedirs(dm.PROPS); os.makedirs(dm.DECAL_SRC)
+    spawn = open(os.path.join(REPO, 'Assets/Scripts/MapSpawnTable.cs'), encoding='utf-8').read()
+    a = spawn.index('Zone[] SunshoreBeach2 ='); b = spawn.index('};', a)
+    dm.camps = lambda: [tuple(map(int, m.groups())) for m in re.finditer(r'Zone\("\w+", \d+, (\d+), (\d+), (\d+), (\d+),', spawn[a:b]) if int(m.group(1)) < W]
+    sizes = dm.cut(pt)
+    dprops, solid_n, scatter = dm.place(pt, sizes)
+    open(os.path.join(DATA, 'decor.txt'), 'w', encoding='utf-8', newline=NL).write(''.join('new MapProp("%s", %d, %d),%s' % (p + (NL,)) for p in dprops))
+    open(os.path.join(DATA, 'scatter.txt'), 'w', encoding='utf-8', newline=NL).write(
+        ''.join('D %s %.2f %.2f %.2f %d %.1f 1.000 0.000 %.1f%s' % (n, x, y, k, 1 if f else 0, r, sk, NL) for n, x, y, k, f, r, sk in scatter))
