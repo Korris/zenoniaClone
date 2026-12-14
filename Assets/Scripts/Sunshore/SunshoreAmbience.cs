@@ -31,8 +31,6 @@ namespace ZenoniaProto
 
         IGameMap map;
         TileMapBase tiles;
-        float gust, gustTimer = 8f, gustAge = -1f;
-        static readonly int GustId = Shader.PropertyToID("_SunshoreGust");
 
         public static bool AppliesTo(string mapId) { return SunshoreBeachMap.Is(mapId); }   // both halves since the 13/12 split
 
@@ -89,22 +87,8 @@ namespace ZenoniaProto
             TickBirds(t, dt, c, halfW, halfH);
         }
 
-        /// <summary>One gust every 7-12 s: 1 s up, 1.5 s hold, 2 s down (spec layer 15). Shared by every plant through a global shader value.</summary>
-        void TickGust(float dt)
-        {
-            if (gustAge < 0f)
-            {
-                gustTimer -= dt;
-                if (gustTimer <= 0f) { gustAge = 0f; gustTimer = Random.Range(7f, 12f); }
-            }
-            else
-            {
-                gustAge += dt;
-                gust = gustAge < 1f ? Mathf.SmoothStep(0f, 1f, gustAge) : gustAge < 2.5f ? 1f : Mathf.SmoothStep(1f, 0f, (gustAge - 2.5f) / 2f);
-                if (gustAge > 4.5f) { gustAge = -1f; gust = 0f; }
-            }
-            Shader.SetGlobalFloat(GustId, gust);
-        }
+        /// <summary>One gust every 7-12 s shared by every plant (SharedWindGust, also used by Sweet Citadel).</summary>
+        static void TickGust(float dt) { SharedWindGust.Tick(dt); }
 
         readonly List<Renderer> all = new List<Renderer>();
         bool visible = true;

@@ -1,0 +1,134 @@
+https://chatgpt.com/c/6b1fdd7b-9f40-83ec-aad6-810fdd2f1e0c
+
+thì ghi DUYỆT.
+ChatGPT đã nói:
+Art Director Review – Royal Cake Golem (Lv24)
+
+Đánh giá nghiêm khắc ở đúng tỉ lệ trong game 2.3H, đối chiếu Monster Sheet V1.1 và chuẩn hero Astral Kin.
+
+Tiêu chí
+
+	
+
+Điểm
+
+	
+
+Nhận xét
+
+
+
+
+1. Khớp thiết kế V1.1
+
+	
+
+9.5
+
+	
+
+Giữ tốt silhouette, vương miện, kem, pha lê và chất liệu bánh.
+
+
+
+
+2. Đồng nhất giữa các frame
+
+	
+
+8.6
+
+	
+
+ATTACK F4 lớn hơn IDLE, chuyển về idle sẽ bị giật cỡ.
+
+
+
+
+3. Không giống sticker
+
+	
+
+9.3
+
+	
+
+Viền màu mềm, khối có chiều sâu, chất liệu tương đối lì.
+
+
+
+
+4. Hợp style hero Astral Kin
+
+	
+
+9.2
+
+	
+
+Soft cel và soft line art đồng bộ, màu sắc đúng Vivid Cozy.
+
+
+
+
+5. WALK nặng nề
+
+	
+
+7.0
+
+	
+
+Có động tác nhấc chân nhưng không luân phiên chân đúng.
+
+
+
+
+6. ATTACK có lực, đọc rõ
+
+	
+
+9.3
+
+	
+
+Lấy đà, nâng tay, đập và hồi phục phân biệt rõ.
+
+8.82/10
+CHƯA DUYỆT
+Điểm tổng trung bình 6 tiêu chí. Tiêu chí không-sticker đã đạt yêu cầu.
+Các lỗi cần sửa
+
+P1 — WALK: sai chu kỳ luân phiên chân ở cả 4 hướng.
+
+Hàng 1 (xuống): F1 và F3 cùng chân tiến trước; F2 và F4 cùng chân nhấc lên.
+
+Hàng 2 (lên): F1/F3 và F2/F4 cũng lặp cùng chân.
+
+Hàng 3–4 (trái/phải): chân gần và chân xa không đổi vai trò giữa F1 và F3.
+
+Cách sửa: giữ F1 và F2, vẽ lại F3 và F4 với chân và tay đối diện. Riêng hướng ngang phải đổi đúng chân gần/xa, giữ chân xa tối hơn một tông. Không cần vẽ lại toàn sheet.
+
+P1 — ATTACK: nhảy kích thước khi kết thúc.
+
+Cả 4 hàng, F4 (cột 12 ảnh 1, cột 5 ảnh 2): thân lớn và cao hơn IDLE F1 khoảng 10–15% theo quan sát.
+
+Cách sửa rẻ nhất: thay trực tiếp ATTACK F4 bằng IDLE F1 tương ứng từng hướng.
+
+Kiểm tra thêm kích thước thân F1–F3, không tính phần chiều cao tăng do giơ tay.
+
+Chốt sản xuất
+
+IDLE đạt chuẩn. ATTACK có thiết kế động tác tốt, không cần vẽ lại đòn đập. WALK là điểm yếu chính, vì khi chạy animation sẽ có cảm giác bước một chân lặp lại thay vì một golem nặng nề đang di chuyển.
+
+Giữ nguyên màu, nét, thiết kế và tỉ lệ 2.3H. Chỉ sửa hai P1 trên.
+
+Điểm dự kiến sau sửa: 9.3–9.4/10. Cần kiểm tra loop thực tế trong Unity để xác nhận độ nặng của chuyển động, vì ảnh tĩnh chưa thể hiện được timing animation.
+
+ChatGPT có thể mắc lỗi. Hãy kiểm tra thông tin quan trọng.
+Phản hồi mới nhất
+
+
+
+
+Vừa

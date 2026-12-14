@@ -1,0 +1,1547 @@
+{
+ "note": "Astral Kin Warrior walk layers (Tools/build-astral-kin-walk.py). Pixel units = cell px, y down. Draw order: tail (unless front), body, head, tail if front. Head: put the head pivot (its chin / neck point) on the frame neck (+ race dx). Tail: put its pivot on the frame hip; sway by code around the pivot.",
+ "cellW": 420,
+ "cellH": 470,
+ "feetX": 210.0,
+ "soleRow": 460,
+ "ppu": 12.901788617886181,
+ "frameMs": 80,
+ "bodyScaleVsIdle": 0.6962,
+ "dirs": {
+  "down": {
+   "body": "Sprites/astral-kin/walk/body/warrior-walk-down",
+   "bodyScaleVsIdle": 0.7125,
+   "frames": [
+    {
+     "f": 0,
+     "neck": [
+      220.02,
+      224.95
+     ],
+     "hip": [
+      210.45,
+      311.91
+     ],
+     "bob": 0,
+     "markerPx": 0,
+     "sole": 466.6
+    },
+    {
+     "f": 1,
+     "neck": [
+      220.02,
+      226.95
+     ],
+     "hip": [
+      210.45,
+      313.91
+     ],
+     "bob": 2,
+     "markerPx": 0,
+     "sole": 462.5
+    },
+    {
+     "f": 2,
+     "neck": [
+      219.51,
+      222.95
+     ],
+     "hip": [
+      209.94,
+      309.91
+     ],
+     "bob": -2,
+     "markerPx": 0,
+     "sole": 458.5
+    },
+    {
+     "f": 3,
+     "neck": [
+      220.02,
+      223.95
+     ],
+     "hip": [
+      210.45,
+      310.91
+     ],
+     "bob": -1,
+     "markerPx": 0,
+     "sole": 465.6
+    },
+    {
+     "f": 4,
+     "neck": [
+      219.53,
+      224.95
+     ],
+     "hip": [
+      209.96,
+      311.91
+     ],
+     "bob": 0,
+     "markerPx": 0,
+     "sole": 465.6
+    },
+    {
+     "f": 5,
+     "neck": [
+      219.51,
+      226.95
+     ],
+     "hip": [
+      209.94,
+      313.91
+     ],
+     "bob": 2,
+     "markerPx": 0,
+     "sole": 461.5
+    },
+    {
+     "f": 6,
+     "neck": [
+      220.02,
+      222.95
+     ],
+     "hip": [
+      210.45,
+      309.91
+     ],
+     "bob": -2,
+     "markerPx": 0,
+     "sole": 457.5
+    },
+    {
+     "f": 7,
+     "neck": [
+      220.02,
+      223.95
+     ],
+     "hip": [
+      210.45,
+      310.91
+     ],
+     "bob": -1,
+     "markerPx": 0,
+     "sole": 464.6
+    }
+   ],
+   "races": {
+    "lion": {
+     "head": {
+      "sprite": "Sprites/astral-kin/walk/heads/warrior-lion-down",
+      "pivot": [
+       148.98,
+       165.54
+      ],
+      "w": 236,
+      "h": 195,
+      "dx": 0.0
+     },
+     "tail": {
+      "sprite": "Sprites/astral-kin/walk/tails/warrior-lion-down",
+      "pivot": [
+       187.39,
+       95.49
+      ],
+      "w": 106,
+      "h": 157,
+      "front": false
+     }
+    },
+    "rabbit": {
+     "head": {
+      "sprite": "Sprites/astral-kin/walk/heads/warrior-rabbit-down",
+      "pivot": [
+       98.42,
+       223.54
+      ],
+      "w": 210,
+      "h": 252,
+      "dx": 0.0
+     },
+     "tail": {
+      "sprite": "Sprites/astral-kin/walk/tails/warrior-rabbit-down",
+      "pivot": [
+       -19.16,
+       -29.51
+      ],
+      "w": 76,
+      "h": 74,
+      "front": false
+     }
+    },
+    "fox": {
+     "head": {
+      "sprite": "Sprites/astral-kin/walk/heads/warrior-fox-down",
+      "pivot": [
+       102.66,
+       184.54
+      ],
+      "w": 213,
+      "h": 259,
+      "dx": 0.0
+     },
+     "tail": {
+      "sprite": "Sprites/astral-kin/walk/tails/warrior-fox-down",
+      "pivot": [
+       -43.9,
+       81.49
+      ],
+      "w": 157,
+      "h": 181,
+      "front": false
+     }
+    }
+   }
+  },
+  "right": {
+   "body": "Sprites/astral-kin/walk/body/warrior-walk-right",
+   "bodyScaleGamePxPerSrcPx": [
+    1.043,
+    1.0293,
+    1.0293,
+    1.0523,
+    1.0384,
+    1.0416,
+    1.043,
+    1.0476
+   ],
+   "frames": [
+    {
+     "f": 0,
+     "neck": [
+      218.79,
+      224.82
+     ],
+     "collarX": 218.79,
+     "hip": [
+      196.79,
+      312.82
+     ],
+     "bob": 0,
+     "scale": 1.043,
+     "sole": 460
+    },
+    {
+     "f": 1,
+     "neck": [
+      218.08,
+      226.39
+     ],
+     "collarX": 218.08,
+     "hip": [
+      196.08,
+      314.39
+     ],
+     "bob": 2,
+     "scale": 1.0293,
+     "sole": 462
+    },
+    {
+     "f": 2,
+     "neck": [
+      218.52,
+      222.39
+     ],
+     "collarX": 218.52,
+     "hip": [
+      196.52,
+      310.39
+     ],
+     "bob": -2,
+     "scale": 1.0293,
+     "sole": 458
+    },
+    {
+     "f": 3,
+     "neck": [
+      218.2,
+      223.47
+     ],
+     "collarX": 218.2,
+     "hip": [
+      196.2,
+      311.47
+     ],
+     "bob": -1,
+     "scale": 1.0523,
+     "sole": 459
+    },
+    {
+     "f": 4,
+     "neck": [
+      217.81,
+      224.0
+     ],
+     "collarX": 217.81,
+     "hip": [
+      195.81,
+      312.0
+     ],
+     "bob": 0,
+     "scale": 1.0384,
+     "sole": 460
+    },
+    {
+     "f": 5,
+     "neck": [
+      218.07,
+      226.26
+     ],
+     "collarX": 218.07,
+     "hip": [
+      196.07,
+      314.26
+     ],
+     "bob": 2,
+     "scale": 1.0416,
+     "sole": 462
+    },
+    {
+     "f": 6,
+     "neck": [
+      218.6,
+      222.82
+     ],
+     "collarX": 218.6,
+     "hip": [
+      196.6,
+      310.82
+     ],
+     "bob": -2,
+     "scale": 1.043,
+     "sole": 458
+    },
+    {
+     "f": 7,
+     "neck": [
+      218.32,
+      223.64
+     ],
+     "collarX": 218.32,
+     "hip": [
+      196.32,
+      311.64
+     ],
+     "bob": -1,
+     "scale": 1.0476,
+     "sole": 459
+    }
+   ],
+   "races": {
+    "lion": {
+     "head": {
+      "sprite": "Sprites/astral-kin/walk/heads/warrior-lion-right",
+      "pivot": [
+       131.46,
+       179.24
+      ],
+      "w": 227,
+      "h": 203,
+      "dx": 0.0,
+      "scaleFromSrc": 0.9415
+     },
+     "tail": {
+      "sprite": "Sprites/astral-kin/walk/tails/warrior-lion-right",
+      "pivot": [
+       175.06,
+       107.21
+      ],
+      "w": 171,
+      "h": 142,
+      "front": false,
+      "scaleFromSrc": 0.8031
+     }
+    },
+    "rabbit": {
+     "head": {
+      "sprite": "Sprites/astral-kin/walk/heads/warrior-rabbit-right",
+      "pivot": [
+       110.34,
+       227.1
+      ],
+      "w": 204,
+      "h": 252,
+      "dx": 0.0,
+      "scaleFromSrc": 1.0162
+     },
+     "tail": {
+      "sprite": "Sprites/astral-kin/walk/tails/warrior-rabbit-right",
+      "pivot": [
+       88.34,
+       41.43
+      ],
+      "w": 86,
+      "h": 76,
+      "front": false,
+      "scaleFromSrc": 0.7901
+     }
+    },
+    "fox": {
+     "head": {
+      "sprite": "Sprites/astral-kin/walk/heads/warrior-fox-right",
+      "pivot": [
+       108.14,
+       177.79
+      ],
+      "w": 198,
+      "h": 201,
+      "dx": 0.0,
+      "scaleFromSrc": 0.9811
+     },
+     "tail": {
+      "sprite": "Sprites/astral-kin/walk/tails/warrior-fox-right",
+      "pivot": [
+       160.97,
+       115.42
+      ],
+      "w": 172,
+      "h": 162,
+      "front": false,
+      "scaleFromSrc": 0.8412
+     }
+    }
+   }
+  },
+  "left": {
+   "body": "Sprites/astral-kin/walk/body/warrior-walk-left",
+   "bodyScaleGamePxPerSrcPx": [
+    0.9784,
+    0.9768,
+    0.9756,
+    0.9809,
+    0.9992,
+    0.9933,
+    0.9908,
+    0.9908
+   ],
+   "frames": [
+    {
+     "f": 0,
+     "neck": [
+      191.78,
+      224.14
+     ],
+     "collarX": 191.78,
+     "hip": [
+      213.78,
+      312.14
+     ],
+     "bob": 0,
+     "scale": 0.9784,
+     "sole": 460
+    },
+    {
+     "f": 1,
+     "neck": [
+      191.93,
+      226.49
+     ],
+     "collarX": 191.93,
+     "hip": [
+      213.93,
+      314.49
+     ],
+     "bob": 2,
+     "scale": 0.9768,
+     "sole": 462
+    },
+    {
+     "f": 2,
+     "neck": [
+      191.58,
+      222.02
+     ],
+     "collarX": 191.58,
+     "hip": [
+      213.58,
+      310.02
+     ],
+     "bob": -2,
+     "scale": 0.9756,
+     "sole": 458
+    },
+    {
+     "f": 3,
+     "neck": [
+      191.95,
+      223.09
+     ],
+     "collarX": 191.95,
+     "hip": [
+      213.95,
+      311.09
+     ],
+     "bob": -1,
+     "scale": 0.9809,
+     "sole": 459
+    },
+    {
+     "f": 4,
+     "neck": [
+      191.72,
+      224.18
+     ],
+     "collarX": 191.72,
+     "hip": [
+      213.72,
+      312.18
+     ],
+     "bob": 0,
+     "scale": 0.9992,
+     "sole": 460
+    },
+    {
+     "f": 5,
+     "neck": [
+      191.38,
+      226.91
+     ],
+     "collarX": 191.38,
+     "hip": [
+      213.38,
+      314.91
+     ],
+     "bob": 2,
+     "scale": 0.9933,
+     "sole": 462
+    },
+    {
+     "f": 6,
+     "neck": [
+      191.6,
+      222.94
+     ],
+     "collarX": 191.6,
+     "hip": [
+      213.6,
+      310.94
+     ],
+     "bob": -2,
+     "scale": 0.9908,
+     "sole": 458
+    },
+    {
+     "f": 7,
+     "neck": [
+      191.76,
+      223.94
+     ],
+     "collarX": 191.76,
+     "hip": [
+      213.76,
+      311.94
+     ],
+     "bob": -1,
+     "scale": 0.9908,
+     "sole": 459
+    }
+   ],
+   "races": {
+    "lion": {
+     "head": {
+      "sprite": "Sprites/astral-kin/walk/heads/warrior-lion-left",
+      "pivot": [
+       93.08,
+       179.24
+      ],
+      "w": 226,
+      "h": 202,
+      "dx": 0.0,
+      "scaleFromSrc": 0.9415
+     },
+     "tail": {
+      "sprite": "Sprites/astral-kin/walk/tails/warrior-lion-left",
+      "pivot": [
+       -4.48,
+       105.21
+      ],
+      "w": 170,
+      "h": 146,
+      "front": false,
+      "scaleFromSrc": 0.8031
+     }
+    },
+    "rabbit": {
+     "head": {
+      "sprite": "Sprites/astral-kin/walk/heads/warrior-rabbit-left",
+      "pivot": [
+       93.94,
+       226.08
+      ],
+      "w": 205,
+      "h": 251,
+      "dx": 0.0,
+      "scaleFromSrc": 1.0162
+     },
+     "tail": {
+      "sprite": "Sprites/astral-kin/walk/tails/warrior-rabbit-left",
+      "pivot": [
+       -1.62,
+       39.38
+      ],
+      "w": 86,
+      "h": 74,
+      "front": false,
+      "scaleFromSrc": 0.7901
+     }
+    },
+    "fox": {
+     "head": {
+      "sprite": "Sprites/astral-kin/walk/heads/warrior-fox-left",
+      "pivot": [
+       84.5,
+       177.77
+      ],
+      "w": 194,
+      "h": 204,
+      "dx": 0.0,
+      "scaleFromSrc": 0.9811
+     },
+     "tail": {
+      "sprite": "Sprites/astral-kin/walk/tails/warrior-fox-left",
+      "pivot": [
+       7.52,
+       105.73
+      ],
+      "w": 170,
+      "h": 164,
+      "front": false,
+      "scaleFromSrc": 0.8412
+     }
+    }
+   }
+  },
+  "up": {
+   "body": "Sprites/astral-kin/walk/body/warrior-walk-up",
+   "bodyScaleGamePxPerSrcPx": [
+    0.7032,
+    0.697,
+    0.697,
+    0.6888,
+    0.6949,
+    0.6888,
+    0.6868,
+    0.6789
+   ],
+   "frames": [
+    {
+     "f": 0,
+     "neck": [
+      209.27,
+      224.69
+     ],
+     "collarX": 209.27,
+     "hip": [
+      209.27,
+      356.69
+     ],
+     "bob": 0,
+     "scale": 0.7032,
+     "sole": 460
+    },
+    {
+     "f": 1,
+     "neck": [
+      209.88,
+      226.07
+     ],
+     "collarX": 209.88,
+     "hip": [
+      209.88,
+      358.07
+     ],
+     "bob": 2,
+     "scale": 0.697,
+     "sole": 462
+    },
+    {
+     "f": 2,
+     "neck": [
+      209.9,
+      222.07
+     ],
+     "collarX": 209.9,
+     "hip": [
+      209.9,
+      354.07
+     ],
+     "bob": -2,
+     "scale": 0.697,
+     "sole": 458
+    },
+    {
+     "f": 3,
+     "neck": [
+      209.95,
+      223.26
+     ],
+     "collarX": 209.95,
+     "hip": [
+      209.95,
+      355.26
+     ],
+     "bob": -1,
+     "scale": 0.6888,
+     "sole": 459
+    },
+    {
+     "f": 4,
+     "neck": [
+      209.94,
+      224.71
+     ],
+     "collarX": 209.94,
+     "hip": [
+      209.94,
+      356.71
+     ],
+     "bob": 0,
+     "scale": 0.6949,
+     "sole": 460
+    },
+    {
+     "f": 5,
+     "neck": [
+      209.46,
+      226.29
+     ],
+     "collarX": 209.46,
+     "hip": [
+      209.46,
+      358.29
+     ],
+     "bob": 2,
+     "scale": 0.6888,
+     "sole": 462
+    },
+    {
+     "f": 6,
+     "neck": [
+      210.16,
+      222.15
+     ],
+     "collarX": 210.16,
+     "hip": [
+      210.16,
+      354.15
+     ],
+     "bob": -2,
+     "scale": 0.6868,
+     "sole": 458
+    },
+    {
+     "f": 7,
+     "neck": [
+      209.21,
+      223.59
+     ],
+     "collarX": 209.21,
+     "hip": [
+      209.21,
+      355.59
+     ],
+     "bob": -1,
+     "scale": 0.6789,
+     "sole": 459
+    }
+   ],
+   "races": {
+    "lion": {
+     "head": {
+      "sprite": "Sprites/astral-kin/walk/heads/warrior-lion-up",
+      "pivot": [
+       108.81,
+       183.94
+      ],
+      "w": 219,
+      "h": 199,
+      "dx": 0.0,
+      "scaleFromSrc": 0.9415
+     },
+     "tail": {
+      "sprite": "Sprites/astral-kin/walk/tails/warrior-lion-up",
+      "pivot": [
+       28.22,
+       91.15
+      ],
+      "w": 88,
+      "h": 137,
+      "front": true,
+      "scaleFromSrc": 0.8031
+     }
+    },
+    "rabbit": {
+     "head": {
+      "sprite": "Sprites/astral-kin/walk/heads/warrior-rabbit-up",
+      "pivot": [
+       108.5,
+       232.16
+      ],
+      "w": 211,
+      "h": 253,
+      "dx": 0.0,
+      "scaleFromSrc": 1.0162
+     },
+     "tail": {
+      "sprite": "Sprites/astral-kin/walk/tails/warrior-rabbit-up",
+      "pivot": [
+       44.83,
+       76.21
+      ],
+      "w": 89,
+      "h": 81,
+      "front": true,
+      "scaleFromSrc": 0.7901
+     }
+    },
+    "fox": {
+     "head": {
+      "sprite": "Sprites/astral-kin/walk/heads/warrior-fox-up",
+      "pivot": [
+       99.12,
+       181.69
+      ],
+      "w": 200,
+      "h": 266,
+      "dx": 0.0,
+      "scaleFromSrc": 0.9811
+     },
+     "tail": {
+      "sprite": "Sprites/astral-kin/walk/tails/warrior-fox-up",
+      "pivot": [
+       42.29,
+       146.93
+      ],
+      "w": 110,
+      "h": 150,
+      "front": true,
+      "scaleFromSrc": 0.8412
+     }
+    }
+   }
+  }
+ },
+ "dirList": [
+  {
+   "dir": "down",
+   "body": "Sprites/astral-kin/walk/body/warrior-walk-down",
+   "frames": [
+    {
+     "neck": [
+      220.02,
+      224.95
+     ],
+     "hip": [
+      210.45,
+      311.91
+     ]
+    },
+    {
+     "neck": [
+      220.02,
+      226.95
+     ],
+     "hip": [
+      210.45,
+      313.91
+     ]
+    },
+    {
+     "neck": [
+      219.51,
+      222.95
+     ],
+     "hip": [
+      209.94,
+      309.91
+     ]
+    },
+    {
+     "neck": [
+      220.02,
+      223.95
+     ],
+     "hip": [
+      210.45,
+      310.91
+     ]
+    },
+    {
+     "neck": [
+      219.53,
+      224.95
+     ],
+     "hip": [
+      209.96,
+      311.91
+     ]
+    },
+    {
+     "neck": [
+      219.51,
+      226.95
+     ],
+     "hip": [
+      209.94,
+      313.91
+     ]
+    },
+    {
+     "neck": [
+      220.02,
+      222.95
+     ],
+     "hip": [
+      210.45,
+      309.91
+     ]
+    },
+    {
+     "neck": [
+      220.02,
+      223.95
+     ],
+     "hip": [
+      210.45,
+      310.91
+     ]
+    }
+   ],
+   "races": [
+    {
+     "race": "lion",
+     "headSprite": "Sprites/astral-kin/walk/heads/warrior-lion-down",
+     "headPivot": [
+      148.98,
+      165.54
+     ],
+     "headDx": 0.0,
+     "tailSprite": "Sprites/astral-kin/walk/tails/warrior-lion-down",
+     "tailPivot": [
+      187.39,
+      95.49
+     ],
+     "tailFront": false
+    },
+    {
+     "race": "rabbit",
+     "headSprite": "Sprites/astral-kin/walk/heads/warrior-rabbit-down",
+     "headPivot": [
+      98.42,
+      223.54
+     ],
+     "headDx": 0.0,
+     "tailSprite": "Sprites/astral-kin/walk/tails/warrior-rabbit-down",
+     "tailPivot": [
+      -19.16,
+      -29.51
+     ],
+     "tailFront": false
+    },
+    {
+     "race": "fox",
+     "headSprite": "Sprites/astral-kin/walk/heads/warrior-fox-down",
+     "headPivot": [
+      102.66,
+      184.54
+     ],
+     "headDx": 0.0,
+     "tailSprite": "Sprites/astral-kin/walk/tails/warrior-fox-down",
+     "tailPivot": [
+      -43.9,
+      81.49
+     ],
+     "tailFront": false
+    }
+   ]
+  },
+  {
+   "dir": "up",
+   "body": "Sprites/astral-kin/walk/body/warrior-walk-up",
+   "frames": [
+    {
+     "neck": [
+      209.27,
+      224.69
+     ],
+     "hip": [
+      209.27,
+      356.69
+     ]
+    },
+    {
+     "neck": [
+      209.88,
+      226.07
+     ],
+     "hip": [
+      209.88,
+      358.07
+     ]
+    },
+    {
+     "neck": [
+      209.9,
+      222.07
+     ],
+     "hip": [
+      209.9,
+      354.07
+     ]
+    },
+    {
+     "neck": [
+      209.95,
+      223.26
+     ],
+     "hip": [
+      209.95,
+      355.26
+     ]
+    },
+    {
+     "neck": [
+      209.94,
+      224.71
+     ],
+     "hip": [
+      209.94,
+      356.71
+     ]
+    },
+    {
+     "neck": [
+      209.46,
+      226.29
+     ],
+     "hip": [
+      209.46,
+      358.29
+     ]
+    },
+    {
+     "neck": [
+      210.16,
+      222.15
+     ],
+     "hip": [
+      210.16,
+      354.15
+     ]
+    },
+    {
+     "neck": [
+      209.21,
+      223.59
+     ],
+     "hip": [
+      209.21,
+      355.59
+     ]
+    }
+   ],
+   "races": [
+    {
+     "race": "lion",
+     "headSprite": "Sprites/astral-kin/walk/heads/warrior-lion-up",
+     "headPivot": [
+      108.81,
+      183.94
+     ],
+     "headDx": 0.0,
+     "tailSprite": "Sprites/astral-kin/walk/tails/warrior-lion-up",
+     "tailPivot": [
+      28.22,
+      91.15
+     ],
+     "tailFront": true
+    },
+    {
+     "race": "rabbit",
+     "headSprite": "Sprites/astral-kin/walk/heads/warrior-rabbit-up",
+     "headPivot": [
+      108.5,
+      232.16
+     ],
+     "headDx": 0.0,
+     "tailSprite": "Sprites/astral-kin/walk/tails/warrior-rabbit-up",
+     "tailPivot": [
+      44.83,
+      76.21
+     ],
+     "tailFront": true
+    },
+    {
+     "race": "fox",
+     "headSprite": "Sprites/astral-kin/walk/heads/warrior-fox-up",
+     "headPivot": [
+      99.12,
+      181.69
+     ],
+     "headDx": 0.0,
+     "tailSprite": "Sprites/astral-kin/walk/tails/warrior-fox-up",
+     "tailPivot": [
+      42.29,
+      146.93
+     ],
+     "tailFront": true
+    }
+   ]
+  },
+  {
+   "dir": "left",
+   "body": "Sprites/astral-kin/walk/body/warrior-walk-left",
+   "frames": [
+    {
+     "neck": [
+      191.78,
+      224.14
+     ],
+     "hip": [
+      213.78,
+      312.14
+     ]
+    },
+    {
+     "neck": [
+      191.93,
+      226.49
+     ],
+     "hip": [
+      213.93,
+      314.49
+     ]
+    },
+    {
+     "neck": [
+      191.58,
+      222.02
+     ],
+     "hip": [
+      213.58,
+      310.02
+     ]
+    },
+    {
+     "neck": [
+      191.95,
+      223.09
+     ],
+     "hip": [
+      213.95,
+      311.09
+     ]
+    },
+    {
+     "neck": [
+      191.72,
+      224.18
+     ],
+     "hip": [
+      213.72,
+      312.18
+     ]
+    },
+    {
+     "neck": [
+      191.38,
+      226.91
+     ],
+     "hip": [
+      213.38,
+      314.91
+     ]
+    },
+    {
+     "neck": [
+      191.6,
+      222.94
+     ],
+     "hip": [
+      213.6,
+      310.94
+     ]
+    },
+    {
+     "neck": [
+      191.76,
+      223.94
+     ],
+     "hip": [
+      213.76,
+      311.94
+     ]
+    }
+   ],
+   "races": [
+    {
+     "race": "lion",
+     "headSprite": "Sprites/astral-kin/walk/heads/warrior-lion-left",
+     "headPivot": [
+      93.08,
+      179.24
+     ],
+     "headDx": 0.0,
+     "tailSprite": "Sprites/astral-kin/walk/tails/warrior-lion-left",
+     "tailPivot": [
+      -4.48,
+      105.21
+     ],
+     "tailFront": false
+    },
+    {
+     "race": "rabbit",
+     "headSprite": "Sprites/astral-kin/walk/heads/warrior-rabbit-left",
+     "headPivot": [
+      93.94,
+      226.08
+     ],
+     "headDx": 0.0,
+     "tailSprite": "Sprites/astral-kin/walk/tails/warrior-rabbit-left",
+     "tailPivot": [
+      -1.62,
+      39.38
+     ],
+     "tailFront": false
+    },
+    {
+     "race": "fox",
+     "headSprite": "Sprites/astral-kin/walk/heads/warrior-fox-left",
+     "headPivot": [
+      84.5,
+      177.77
+     ],
+     "headDx": 0.0,
+     "tailSprite": "Sprites/astral-kin/walk/tails/warrior-fox-left",
+     "tailPivot": [
+      7.52,
+      105.73
+     ],
+     "tailFront": false
+    }
+   ]
+  },
+  {
+   "dir": "right",
+   "body": "Sprites/astral-kin/walk/body/warrior-walk-right",
+   "frames": [
+    {
+     "neck": [
+      218.79,
+      224.82
+     ],
+     "hip": [
+      196.79,
+      312.82
+     ]
+    },
+    {
+     "neck": [
+      218.08,
+      226.39
+     ],
+     "hip": [
+      196.08,
+      314.39
+     ]
+    },
+    {
+     "neck": [
+      218.52,
+      222.39
+     ],
+     "hip": [
+      196.52,
+      310.39
+     ]
+    },
+    {
+     "neck": [
+      218.2,
+      223.47
+     ],
+     "hip": [
+      196.2,
+      311.47
+     ]
+    },
+    {
+     "neck": [
+      217.81,
+      224.0
+     ],
+     "hip": [
+      195.81,
+      312.0
+     ]
+    },
+    {
+     "neck": [
+      218.07,
+      226.26
+     ],
+     "hip": [
+      196.07,
+      314.26
+     ]
+    },
+    {
+     "neck": [
+      218.6,
+      222.82
+     ],
+     "hip": [
+      196.6,
+      310.82
+     ]
+    },
+    {
+     "neck": [
+      218.32,
+      223.64
+     ],
+     "hip": [
+      196.32,
+      311.64
+     ]
+    }
+   ],
+   "races": [
+    {
+     "race": "lion",
+     "headSprite": "Sprites/astral-kin/walk/heads/warrior-lion-right",
+     "headPivot": [
+      131.46,
+      179.24
+     ],
+     "headDx": 0.0,
+     "tailSprite": "Sprites/astral-kin/walk/tails/warrior-lion-right",
+     "tailPivot": [
+      175.06,
+      107.21
+     ],
+     "tailFront": false
+    },
+    {
+     "race": "rabbit",
+     "headSprite": "Sprites/astral-kin/walk/heads/warrior-rabbit-right",
+     "headPivot": [
+      110.34,
+      227.1
+     ],
+     "headDx": 0.0,
+     "tailSprite": "Sprites/astral-kin/walk/tails/warrior-rabbit-right",
+     "tailPivot": [
+      88.34,
+      41.43
+     ],
+     "tailFront": false
+    },
+    {
+     "race": "fox",
+     "headSprite": "Sprites/astral-kin/walk/heads/warrior-fox-right",
+     "headPivot": [
+      108.14,
+      177.79
+     ],
+     "headDx": 0.0,
+     "tailSprite": "Sprites/astral-kin/walk/tails/warrior-fox-right",
+     "tailPivot": [
+      160.97,
+      115.42
+     ],
+     "tailFront": false
+    }
+   ]
+  }
+ ],
+ "bodyGrid": [
+  4,
+  2
+ ],
+ "strideCellPx": 370.0,
+ "sword": {
+  "sprite": "Sprites/astral-kin/weapons/warrior-sword",
+  "pivot": [
+   37.5,
+   148.58291457286433
+  ],
+  "w": 75,
+  "h": 192,
+  "note": "pivot = grip point (px, top-left origin); sprite tip UP; place pivot on the hand, rotate by -angle (screen deg, 0 up, clockwise)",
+  "dirs": [
+   {
+    "dir": "down",
+    "front": true,
+    "idleAngle": 235,
+    "angles": [
+     245,
+     242,
+     235,
+     228,
+     225,
+     228,
+     235,
+     242
+    ],
+    "hands": [
+     175.0,
+     330.5,
+     180.3,
+     331.5,
+     157.0,
+     328.2,
+     157.7,
+     331.9,
+     160.5,
+     331.7,
+     178.0,
+     330.5,
+     175.2,
+     330.4,
+     174.6,
+     332.2
+    ],
+    "handSheet": "Sprites/astral-kin/walk/hand/warrior-hand-down"
+   },
+   {
+    "dir": "up",
+    "front": false,
+    "idleAngle": 125,
+    "angles": [
+     115,
+     118,
+     125,
+     132,
+     135,
+     132,
+     125,
+     118
+    ],
+    "hands": [
+     302.0,
+     333.3,
+     300.0,
+     334.0,
+     301.3,
+     331.4,
+     311.0,
+     318.0,
+     304.0,
+     332.3,
+     300.7,
+     333.3,
+     303.2,
+     329.6,
+     301.9,
+     329.9
+    ],
+    "handSheet": ""
+   },
+   {
+    "dir": "left",
+    "front": false,
+    "idleAngle": 150,
+    "angles": [
+     160,
+     157,
+     153,
+     147,
+     143,
+     147,
+     153,
+     157
+    ],
+    "hands": [
+     213.8,
+     324.1,
+     213.9,
+     326.5,
+     213.6,
+     322.0,
+     213.9,
+     323.1,
+     213.7,
+     324.2,
+     213.4,
+     326.9,
+     213.6,
+     322.9,
+     213.8,
+     323.9
+    ],
+    "handSheet": ""
+   },
+   {
+    "dir": "right",
+    "front": true,
+    "idleAngle": 235,
+    "angles": [
+     245,
+     242,
+     235,
+     228,
+     225,
+     228,
+     235,
+     242
+    ],
+    "hands": [
+     196.6,
+     343.9,
+     218.3,
+     339.5,
+     178.5,
+     337.1,
+     236.5,
+     332.2,
+     258.5,
+     320.0,
+     249.2,
+     323.6,
+     265.4,
+     313.2,
+     263.0,
+     318.9
+    ],
+    "handSheet": "Sprites/astral-kin/walk/hand/warrior-hand-right"
+   }
+  ],
+  "idle": [
+   {
+    "race": "lion",
+    "hand": [
+     157.7,
+     332.0
+    ],
+    "angle": 235,
+    "handOverlay": "Sprites/astral-kin/walk/hand/warrior-hand-idle-lion",
+    "spriteW": 372,
+    "spriteH": 401
+   },
+   {
+    "race": "rabbit",
+    "hand": [
+     153.5,
+     339.0
+    ],
+    "angle": 235,
+    "handOverlay": "Sprites/astral-kin/walk/hand/warrior-hand-idle-rabbit",
+    "spriteW": 253,
+    "spriteH": 459
+   },
+   {
+    "race": "fox",
+    "hand": [
+     143.5,
+     340.2
+    ],
+    "angle": 235,
+    "handOverlay": "Sprites/astral-kin/walk/hand/warrior-hand-idle-fox",
+    "spriteW": 355,
+    "spriteH": 421
+   }
+  ]
+ }
+}

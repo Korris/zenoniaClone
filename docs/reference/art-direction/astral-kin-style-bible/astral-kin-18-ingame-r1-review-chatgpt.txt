@@ -1,0 +1,57 @@
+Chat Tan Pham https://chatgpt.com/c/6b1f6a1a-e110-83ec-98af-4d6a8b599719 (14/12/2026). In-game review R1 of the 18 Astral Kin figures on Beach 1 (--soft-cel --astral-lineup), shots plans/261214-astral-kin-test/ingame/{wide_1,close_1,overview_1}.png; known issues told: figures ~0.65x hero, grid over rocks/grass.
+
+
+ChatGPT đã nói:
+REVIEW — Astral Kin trong Sunshore Beach
+Không tính hai lỗi kích thước và vị trí mà dev đang sửa, bộ nhân vật mới hòa hợp với môi trường khá tốt.
+Tiêu chí
+Điểm hiện tại
+Nhận xét
+Hòa hợp với map Soft Cel
+9.2/10
+Nhân vật và môi trường đã có chung ngôn ngữ mỹ thuật.
+Ánh sáng
+9.0/10
+Tông sáng ấm phù hợp bãi biển, không có cảm giác lệch nguồn sáng rõ rệt.
+Độ rực màu
+9.1/10
+Màu trang phục nổi bật vừa đủ trên nền cát và cỏ.
+Nét viền và shading
+9.2/10
+Viền màu và phân mảng mềm hòa hợp với cây, đá và quái mới.
+Độ rõ ở kích thước gameplay
+8.5/10
+Chi tiết nhỏ trên Warrior và Battlemage hơi bết khi thu nhỏ. Tăng scale sẽ cải thiện đáng kể.
+Bóng tiếp xúc
+7.8/10
+Bóng quá tròn, đậm và rộng, tạo cảm giác nhân vật đứng trên một miếng đệm.
+So với hero hiện tại
+9.3/10
+Bộ mới hòa hợp với map hơn hero cũ, vốn có viền sắc, tương phản mạnh và màu gắt hơn.
+Các chỉnh sửa rẻ nên làm
+Ưu tiên
+Hạng mục
+Thông số đề xuất
+P1
+Bóng silhouette
+Giảm chiều rộng 15–20%, chiều cao 25–30%, alpha giảm 20% tương đối.
+P1
+Bóng tiếp xúc sát giày
+Thêm bóng nhỏ sát đế giày, alpha 0.18–0.22, mép mềm 1–2 px ở zoom gameplay.
+P2
+Độ sắc nét sprite
+Kiểm tra texture compression và mipmap sau khi tăng scale ×1.5. Không dùng sharpen shader ngay.
+P2
+Ánh sáng môi trường
+Dùng chung ambient lighting với hero và quái; không chỉnh màu riêng từng class.
+Điểm tổng hiện tại: 8.9/10.
+Điểm dự kiến sau chỉnh sửa: 9.4–9.5/10.
+Quyết định Art Director
+DUYỆT 18/18 — Không cần vẽ lại.
+P0 mỹ thuật: Không có.
+P1 mỹ thuật: Chỉ cần sửa bóng.
+Giữ nguyên thiết kế, bảng màu, nét viền và shading của cả 18 nhân vật.
+Bộ Astral Kin mới đang đi đúng hướng hơn hero cũ về sự đồng nhất mỹ thuật với Sunshore Beach. Tuy nhiên, cần chụp lại ở cùng kích thước hiển thị và cùng điều kiện ánh sáng để xác nhận mức chênh lệch chính xác. Không nên lấy hero cũ làm chuẩn để chỉnh ngược bộ mới.
+ChatGPT có thể mắc lỗi. Hãy kiểm tra thông tin quan trọng.
+Phản hồi mới nhất
+Vừa

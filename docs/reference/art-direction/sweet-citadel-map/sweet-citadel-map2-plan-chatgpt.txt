@@ -1,0 +1,199 @@
+Sweet Citadel MAP 2 plan, chat Tan Pham https://chatgpt.com/c/6b1fcc37-828c-83ec-b580-1f6c0b8c1a36 (14/12/2026). User: 'cái map 2 của bánh kẹo cũng to như map 1 nha chứ không được bé tí'. ChatGPT reply VERBATIM:
+
+ChatGPT đã nói:
+SWEET CITADEL MAP 2 — THE CONFECTIONER'S WONDERLAND
+Xứ sở Kẹo Mộng Ảo & Xưởng Bánh Hoàng Gia
+Định hướng: Nếu Map 1 là lâu đài bánh kẹo và tiệc trà hoàng gia, Map 2 là thế giới kỳ ảo phía sau lâu đài, nơi những chiếc bánh khổng lồ, rừng kẹo pha lê và các cỗ máy sản xuất bánh hoạt động bằng phép thuật.
+Không lặp lại bố cục lâu đài và bàn trà của Map 1. Map 2 phải tạo cảm giác bước sâu hơn vào một thế giới cổ tích.
+1. Kích thước và kết nối
+Kích thước Map 2
+128 × 104 ô
+8192 × 6656 px
+Tổng diện tích
+13.312 ô
+Lớn hơn Map 1 khoảng 15,6%
+Cấp độ
+Lv.26–32
+Phân vùng
+10 khu vực
+Tôi quyết định giữ Duchess Marzipan tại Sweet Crown Throne làm boss Map 1, không biến sân boss thành cổng chuyển map.
+Bổ sung hành lang hoàng gia và portal ở phía đông Royal Chess Hall, dự kiến gần (117,39) của Map 1. Người chơi không bắt buộc đánh boss mỗi lần muốn sang Map 2.
+Map 2 nằm về phía đông Map 1, người chơi xuất hiện từ cổng phía tây.
+2. Thiết kế 10 khu vực
+Khu vực
+Ý tưởng thiết kế
+01. Royal Sugar Passage
+Hành lang kẹo cứng dẫn vào thế giới mới.
+02. Marshmallow Meadows
+Đồng cỏ bánh marshmallow, đồi kem mềm, bãi farm mở.
+03. Lollipop Forest
+Rừng kẹo mút khổng lồ nhiều màu, đường đi uốn lượn.
+04. Caramel Cascades
+Thác caramel nhiều tầng, cầu bánh quy và hồ caramel.
+05. Crystal Candy Cavern
+Hang pha lê đường tím, hồng và xanh ngọc.
+06. Waffle Highlands
+Cao nguyên bánh waffle, nhiều tầng địa hình và cầu thang.
+07. Clockwork Bakery
+Xưởng bánh phép thuật với bánh răng, lò nướng và dây chuyền khổng lồ.
+08. Celestial Cake Garden
+Vườn bánh nhiều tầng, họa tiết mặt trăng và ngôi sao.
+09. Sugar Observatory
+Đài thiên văn bánh kẹo, khu tinh anh và phòng rương.
+10. Grand Confectioner's Palace
+Cung điện của Đại Pháp Sư Bánh Kẹo, sân boss cuối map.
+Điểm khác biệt lớn: Map 1 thiên về quảng trường và kiến trúc hoàng gia; Map 2 thiên về thiên nhiên kỳ ảo, địa hình nhiều tầng và máy móc phép thuật.
+3. Đường đi và không gian khám phá
+Hạng mục
+Thông số
+Đường chính
+Rộng 6–8 ô
+Đường phụ
+Rộng 4–5 ô
+Cầu và cầu thang
+Rộng 5–6 ô
+Tuyến đường vòng lớn
+4
+Nhánh khám phá phụ
+6
+Bãi farm chính
+6
+Phòng rương
+4
+Cầu
+4
+Sân boss
+32 × 28 ô
+Các tuyến vòng kết nối rừng kẹo, thác caramel, cao nguyên waffle và xưởng bánh. Không bố trí toàn bộ khu vực dọc theo một hành lang duy nhất.
+Giữ nguyên luật collision, Y-sort, footprint, khoảng trống chiến đấu và chặn ba hàng dưới HUD của Map 1.
+4. Bộ quái mới — Lv.26–32
+H = chiều cao hero chuẩn = 35,65 world units = 2,228 ô.
+Quái
+Lv
+Thiết kế và vai trò
+Cỡ
+Marshmallow Ram
+26
+Cừu marshmallow, sừng bánh xoắn, lao húc.
+1.2H
+Licorice Weaver
+27
+Nhện kẹo cam thảo, chân dây kẹo, khống chế từ xa.
+1.4H
+Caramel Croaker
+28
+Cóc caramel, lưng bánh flan, phun caramel.
+1.6H
+Prism Sugar Moth
+29
+Bướm đêm pha lê đường, tấn công phép từ xa.
+1.7H
+Waffle Sentinel
+30
+Vệ binh giáp waffle, khiên bánh tổ ong, tinh anh phòng thủ.
+2.0H
+Clockwork Baker
+31
+Người máy lò bánh phép thuật, hai tay cơ khí, tinh anh.
+2.5H
+Archbaker Chronos
+32
+Đại pháp sư bánh kẹo điều khiển thời gian và lò bánh thiên văn.
+3.8H
+Bộ quái mới có sự đa dạng về sinh vật, chất liệu và silhouette. Không tái sử dụng quái Map 1 rồi đổi màu.
+Boss — Archbaker Chronos
+Một đại pháp sư bánh kẹo cổ đại, đầu đội vương miện đồng hồ đường kết tinh, áo choàng nhiều lớp màu chocolate và tím thiên văn, quyền trượng mang hình đồng hồ cát chứa đường vàng.
+Chiều cao: 3.8H, tương đương 8.47 ô.
+Vai trò: boss pháp thuật và triệu hồi.
+Kỹ năng: Sugar Timefall, Caramel Spiral, Clockwork Minions và Grand Oven Eclipse.
+Sân boss 896 ô, không đặt prop giữa vùng chiến đấu.
+Duchess Marzipan đại diện cho hoàng gia bánh kẹo, còn Chronos đại diện cho phép thuật sáng tạo ra thế giới này.
+5. Prop và landmark đặc trưng
+Landmark
+Cỡ dự kiến
+Cây kẹo mút cổ thụ
+4–5H
+Thác caramel nhiều tầng
+6–8H
+Cổng hang pha lê đường
+4H
+Cối xay bánh waffle
+5H
+Lò nướng phép thuật khổng lồ
+6–7H
+Đồng hồ thiên văn bánh kẹo
+5–6H
+Đài quan sát hình bánh kem
+5H
+Prop nhỏ gồm lọ đường, túi bột, xe chở bánh, tinh thể kẹo, bánh răng, hoa marshmallow, đèn caramel và rương pha lê.
+Có thể tái sử dụng khoảng 30–40% kit kiến trúc và prop của Map 1, nhưng các landmark chính phải thiết kế mới.
+6. Bảng màu — Vivid Cozy Fantasy: Enchanted Confectionery
+Kem marshmallow
+#F3E6D5
+Vàng waffle
+#DAB078
+Caramel hổ phách
+#BD8753
+Tím việt quất
+#9585BC
+Pha lê đường xanh ngọc
+#8DC9C2
+Hồng kẹo phấn
+#DDA1B5
+Xanh lá sage
+#91B478
+Chocolate đậm
+#795243
+Viền cocoa tím
+#785C69
+Map 2 giảm sự thống trị của màu hồng, tăng tím lavender, caramel và xanh ngọc để phân biệt rõ với Map 1.
+Ánh sáng ngoài trời ấm dịu, hang pha lê có ánh sáng tím xanh, xưởng bánh có ánh sáng vàng cam cục bộ. Giữ nguyên chiều sâu bóng đổ, soft cel shading và soft line art của V3.0. Không phủ sương trắng, không blur toàn cảnh.
+7. Vì sao Map 2 sẽ cảm thấy rộng?
+Với camera thật của engine chỉ nhìn thấy khoảng 22,22 × 12,5 ô, Map 2 có diện tích tương đương khoảng 48 khung camera không chồng lấn.
+Dự kiến thiết kế tuyến đường như sau:
+Tốc độ hero (world units/giây)
+Tương đương 3.00 ô/giây
+Từ cổng đến boss
+~220 ô di chuyển
+1p 13s
+Khám phá các khu chính
+~800 ô di chuyển
+4p 26s
+Khám phá toàn bộ vòng và nhánh
+~1350 ô di chuyển
+7p 30s
+Tốc độ di chuyển thật của hero chưa được cung cấp, nên tôi dùng 48 world units/giây làm giá trị mô phỏng ban đầu. Các chiều dài tuyến đường cũng là mục tiêu thiết kế, sẽ đo lại khi hoàn thành Master Layout.
+Mục tiêu khám phá kết hợp đánh quái, mở rương và tham quan landmark là 12–18 phút.
+8. Chốt thiết kế toàn vùng bánh kẹo
+Thông số
+Map 1
+Map 2
+Tên
+Mad Tea Party & Sweet Citadel
+The Confectioner's Wonderland
+Kích thước
+120 × 96
+128 × 104
+Level
+19–25
+26–32
+Khu vực
+9
+10
+Đường vòng
+3
+4
+Nhánh phụ
+4
+6
+Boss
+Duchess Marzipan
+Archbaker Chronos
+Tổng toàn vùng: 24.832 ô, 19 khu vực, 12 loại quái thường và tinh anh, 2 boss, diện tích gấp khoảng 7,19 lần một map tiêu chuẩn 72 × 48.
+Quyết định Art Director: Map 2 phải rộng hơn Map 1, đa dạng địa hình hơn và kỳ ảo hơn, nhưng vẫn nhìn ra ngay đây là cùng một vùng bánh kẹo trong Astral Kin.
+Bước tiếp theo là vẽ Concept Map 2 V1.0 để duyệt bản sắc môi trường trước khi lập Master Layout riêng.
+ChatGPT có thể mắc lỗi. Hãy kiểm tra thông tin quan trọng.
+Phản hồi mới nhất
+Vừa
+sweet_citadel_master_layout.png
+Mở

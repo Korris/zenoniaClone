@@ -1,0 +1,650 @@
+{
+ "note": "Sweet Citadel prop PNGs in Assets/Resources/Sprites/village/props, drawn at 64 px / tile (hero H = 2.228 tiles = 142.6 px). Foot = bottom centre.",
+ "props": {
+  "scpCottonTreeLargePink": {
+   "pxW": 337,
+   "pxH": 392,
+   "tilesW": 5.27,
+   "tilesH": 6.12,
+   "heightH": 2.75
+  },
+  "scpCottonTreeLargeLilac": {
+   "pxW": 318,
+   "pxH": 392,
+   "tilesW": 4.97,
+   "tilesH": 6.12,
+   "heightH": 2.75
+  },
+  "scpCottonTreeSmallPink": {
+   "pxW": 192,
+   "pxH": 228,
+   "tilesW": 3.0,
+   "tilesH": 3.56,
+   "heightH": 1.6
+  },
+  "scpCottonTreeSmallLilac": {
+   "pxW": 194,
+   "pxH": 228,
+   "tilesW": 3.03,
+   "tilesH": 3.56,
+   "heightH": 1.6
+  },
+  "scpBushWhiteFlower": {
+   "pxW": 94,
+   "pxH": 71,
+   "tilesW": 1.47,
+   "tilesH": 1.11,
+   "heightH": 0.5
+  },
+  "scpBushPinkFlower": {
+   "pxW": 92,
+   "pxH": 71,
+   "tilesW": 1.44,
+   "tilesH": 1.11,
+   "heightH": 0.5
+  },
+  "scpLeafyBush": {
+   "pxW": 91,
+   "pxH": 71,
+   "tilesW": 1.42,
+   "tilesH": 1.11,
+   "heightH": 0.5
+  },
+  "scpLollipopPink": {
+   "pxW": 107,
+   "pxH": 171,
+   "tilesW": 1.67,
+   "tilesH": 2.67,
+   "heightH": 1.2
+  },
+  "scpLollipopBlue": {
+   "pxW": 101,
+   "pxH": 171,
+   "tilesW": 1.58,
+   "tilesH": 2.67,
+   "heightH": 1.2
+  },
+  "scpLollipopStar": {
+   "pxW": 102,
+   "pxH": 171,
+   "tilesW": 1.59,
+   "tilesH": 2.67,
+   "heightH": 1.2
+  },
+  "scpCandyCanePink": {
+   "pxW": 136,
+   "pxH": 214,
+   "tilesW": 2.12,
+   "tilesH": 3.34,
+   "heightH": 1.5
+  },
+  "scpCandyCaneLilac": {
+   "pxW": 151,
+   "pxH": 214,
+   "tilesW": 2.36,
+   "tilesH": 3.34,
+   "heightH": 1.5
+  },
+  "scpGumdropPlantPink": {
+   "pxW": 77,
+   "pxH": 86,
+   "tilesW": 1.2,
+   "tilesH": 1.34,
+   "heightH": 0.6
+  },
+  "scpGumdropPlantPurple": {
+   "pxW": 85,
+   "pxH": 86,
+   "tilesW": 1.33,
+   "tilesH": 1.34,
+   "heightH": 0.6
+  },
+  "scpCreamBulbPlant": {
+   "pxW": 83,
+   "pxH": 86,
+   "tilesW": 1.3,
+   "tilesH": 1.34,
+   "heightH": 0.6
+  },
+  "scpFlowerPatchWhite": {
+   "pxW": 59,
+   "pxH": 36,
+   "tilesW": 0.92,
+   "tilesH": 0.56,
+   "heightH": 0.25
+  },
+  "scpFlowerPatchPink": {
+   "pxW": 59,
+   "pxH": 36,
+   "tilesW": 0.92,
+   "tilesH": 0.56,
+   "heightH": 0.25
+  },
+  "scpFlowerBushYellow": {
+   "pxW": 122,
+   "pxH": 78,
+   "tilesW": 1.91,
+   "tilesH": 1.22,
+   "heightH": 0.55
+  },
+  "scpFlowerBushPink": {
+   "pxW": 109,
+   "pxH": 78,
+   "tilesW": 1.7,
+   "tilesH": 1.22,
+   "heightH": 0.55
+  },
+  "scpFlowerBushViolet": {
+   "pxW": 109,
+   "pxH": 78,
+   "tilesW": 1.7,
+   "tilesH": 1.22,
+   "heightH": 0.55
+  },
+  "scpFlowerSmallWhite": {
+   "pxW": 64,
+   "pxH": 43,
+   "tilesW": 1.0,
+   "tilesH": 0.67,
+   "heightH": 0.3
+  },
+  "scpFlowerSmallYellow": {
+   "pxW": 57,
+   "pxH": 43,
+   "tilesW": 0.89,
+   "tilesH": 0.67,
+   "heightH": 0.3
+  },
+  "scpFlowerSmallPink": {
+   "pxW": 60,
+   "pxH": 43,
+   "tilesW": 0.94,
+   "tilesH": 0.67,
+   "heightH": 0.3
+  },
+  "scpCookieRockLarge": {
+   "pxW": 104,
+   "pxH": 64,
+   "tilesW": 1.62,
+   "tilesH": 1.0,
+   "heightH": 0.45
+  },
+  "scpCookieRockMedium": {
+   "pxW": 75,
+   "pxH": 50,
+   "tilesW": 1.17,
+   "tilesH": 0.78,
+   "heightH": 0.35
+  },
+  "scpCookieRockSmall": {
+   "pxW": 46,
+   "pxH": 31,
+   "tilesW": 0.72,
+   "tilesH": 0.48,
+   "heightH": 0.22
+  },
+  "scpCookieCrumbs": {
+   "pxW": 23,
+   "pxH": 17,
+   "tilesW": 0.36,
+   "tilesH": 0.27,
+   "heightH": 0.12
+  },
+  "scpCandyLampTall": {
+   "pxW": 116,
+   "pxH": 257,
+   "tilesW": 1.81,
+   "tilesH": 4.02,
+   "heightH": 1.8
+  },
+  "scpCandyLampShort": {
+   "pxW": 89,
+   "pxH": 214,
+   "tilesW": 1.39,
+   "tilesH": 3.34,
+   "heightH": 1.5
+  },
+  "scpCandyJarBalls": {
+   "pxW": 50,
+   "pxH": 71,
+   "tilesW": 0.78,
+   "tilesH": 1.11,
+   "heightH": 0.5
+  },
+  "scpCandyJarStars": {
+   "pxW": 52,
+   "pxH": 71,
+   "tilesW": 0.81,
+   "tilesH": 1.11,
+   "heightH": 0.5
+  },
+  "scpBreadBasket": {
+   "pxW": 62,
+   "pxH": 64,
+   "tilesW": 0.97,
+   "tilesH": 1.0,
+   "heightH": 0.45
+  },
+  "scpBreadCart": {
+   "pxW": 116,
+   "pxH": 107,
+   "tilesW": 1.81,
+   "tilesH": 1.67,
+   "heightH": 0.75
+  },
+  "scpChestWood": {
+   "pxW": 133,
+   "pxH": 114,
+   "tilesW": 2.08,
+   "tilesH": 1.78,
+   "heightH": 0.8
+  },
+  "scpChestPink": {
+   "pxW": 137,
+   "pxH": 114,
+   "tilesW": 2.14,
+   "tilesH": 1.78,
+   "heightH": 0.8
+  },
+  "scpCrumbStar": {
+   "pxW": 20,
+   "pxH": 17,
+   "tilesW": 0.31,
+   "tilesH": 0.27,
+   "heightH": 0.12
+  },
+  "scpCrumbHeart": {
+   "pxW": 21,
+   "pxH": 17,
+   "tilesW": 0.33,
+   "tilesH": 0.27,
+   "heightH": 0.12
+  },
+  "scpCrumbMacaron": {
+   "pxW": 19,
+   "pxH": 17,
+   "tilesW": 0.3,
+   "tilesH": 0.27,
+   "heightH": 0.12
+  },
+  "scpTeaRug": {
+   "pxW": 1000,
+   "pxH": 463,
+   "tilesW": 15.62,
+   "tilesH": 7.23,
+   "heightH": [
+    "w",
+    1000
+   ]
+  },
+  "scpTeaTable": {
+   "pxW": 800,
+   "pxH": 351,
+   "tilesW": 12.5,
+   "tilesH": 5.48,
+   "heightH": [
+    "w",
+    800
+   ]
+  },
+  "scpTeaChairBackL": {
+   "pxW": 228,
+   "pxH": 314,
+   "tilesW": 3.56,
+   "tilesH": 4.91,
+   "heightH": 2.2
+  },
+  "scpTeaChairBackR": {
+   "pxW": 208,
+   "pxH": 314,
+   "tilesW": 3.25,
+   "tilesH": 4.91,
+   "heightH": 2.2
+  },
+  "scpTeaChairFrontL": {
+   "pxW": 285,
+   "pxH": 314,
+   "tilesW": 4.45,
+   "tilesH": 4.91,
+   "heightH": 2.2
+  },
+  "scpTeaChairFrontR": {
+   "pxW": 289,
+   "pxH": 314,
+   "tilesW": 4.52,
+   "tilesH": 4.91,
+   "heightH": 2.2
+  },
+  "scpTeapot": {
+   "pxW": 517,
+   "pxH": 356,
+   "tilesW": 8.08,
+   "tilesH": 5.56,
+   "heightH": 2.5
+  },
+  "scpTeacupA": {
+   "pxW": 143,
+   "pxH": 114,
+   "tilesW": 2.23,
+   "tilesH": 1.78,
+   "heightH": 0.8
+  },
+  "scpTeacupB": {
+   "pxW": 144,
+   "pxH": 114,
+   "tilesW": 2.25,
+   "tilesH": 1.78,
+   "heightH": 0.8
+  },
+  "scpDessertStand": {
+   "pxW": 204,
+   "pxH": 228,
+   "tilesW": 3.19,
+   "tilesH": 3.56,
+   "heightH": 1.6
+  },
+  "scpTeaVase": {
+   "pxW": 97,
+   "pxH": 114,
+   "tilesW": 1.52,
+   "tilesH": 1.78,
+   "heightH": 0.8
+  },
+  "scpCandyWallH": {
+   "pxW": 448,
+   "pxH": 161,
+   "tilesW": 7.0,
+   "tilesH": 2.52,
+   "footW": 7,
+   "footH": 1
+  },
+  "scpCandyWallV": {
+   "pxW": 135,
+   "pxH": 352,
+   "tilesW": 2.11,
+   "tilesH": 5.5,
+   "footW": 1,
+   "footH": 4
+  },
+  "scpCandyTower": {
+   "pxW": 154,
+   "pxH": 252,
+   "tilesW": 2.41,
+   "tilesH": 3.94,
+   "footW": 2,
+   "footH": 2
+  },
+  "scpSugarGate": {
+   "pxW": 1024,
+   "pxH": 486,
+   "tilesW": 16.0,
+   "tilesH": 7.59,
+   "footW": 16,
+   "footH": 1
+  },
+  "scpCastleTerraceStairs": {
+   "pxW": 420,
+   "pxH": 296,
+   "tilesW": 6.56,
+   "tilesH": 4.62,
+   "footW": 6,
+   "footH": 0
+  },
+  "scpWaferBridge": {
+   "pxW": 576,
+   "pxH": 320,
+   "tilesW": 9.0,
+   "tilesH": 5.0,
+   "footW": 8,
+   "footH": 0
+  },
+  "scpCandyFenceH": {
+   "pxW": 256,
+   "pxH": 100,
+   "tilesW": 4.0,
+   "tilesH": 1.56,
+   "footW": 4,
+   "footH": 1
+  },
+  "scpCandyFenceV": {
+   "pxW": 70,
+   "pxH": 300,
+   "tilesW": 1.09,
+   "tilesH": 4.69,
+   "footW": 1,
+   "footH": 4
+  },
+  "scpCastleFacade": {
+   "pxW": 2048,
+   "pxH": 579,
+   "tilesW": 32.0,
+   "tilesH": 9.05,
+   "footW": 32,
+   "footH": 2
+  },
+  "scpRoyalBakery": {
+   "pxW": 470,
+   "pxH": 379,
+   "tilesW": 7.34,
+   "tilesH": 5.92,
+   "footW": 7,
+   "footH": 7
+  },
+  "scpChessHorseWhite": {
+   "pxW": 163,
+   "pxH": 257,
+   "tilesW": 2.55,
+   "tilesH": 4.02,
+   "footW": 2,
+   "footH": 2
+  },
+  "scpChessHorseDark": {
+   "pxW": 156,
+   "pxH": 257,
+   "tilesW": 2.44,
+   "tilesH": 4.02,
+   "footW": 2,
+   "footH": 2
+  },
+  "scpCandyFenceH2": {
+   "pxW": 146,
+   "pxH": 100,
+   "tilesW": 2.28,
+   "tilesH": 1.56,
+   "footW": 2,
+   "footH": 1
+  },
+  "scpBankStone01": {
+   "pxW": 55,
+   "pxH": 47,
+   "tilesW": 0.86,
+   "tilesH": 0.73,
+   "footW": 1,
+   "footH": 0
+  },
+  "scpBankStone02": {
+   "pxW": 81,
+   "pxH": 58,
+   "tilesW": 1.27,
+   "tilesH": 0.91,
+   "footW": 1,
+   "footH": 0
+  },
+  "scpBankStone03": {
+   "pxW": 76,
+   "pxH": 68,
+   "tilesW": 1.19,
+   "tilesH": 1.06,
+   "footW": 1,
+   "footH": 0
+  },
+  "scpBankStone04": {
+   "pxW": 99,
+   "pxH": 67,
+   "tilesW": 1.55,
+   "tilesH": 1.05,
+   "footW": 1,
+   "footH": 0
+  },
+  "scpBankStone05": {
+   "pxW": 107,
+   "pxH": 69,
+   "tilesW": 1.67,
+   "tilesH": 1.08,
+   "footW": 1,
+   "footH": 0
+  },
+  "scpBankStone06": {
+   "pxW": 80,
+   "pxH": 66,
+   "tilesW": 1.25,
+   "tilesH": 1.03,
+   "footW": 1,
+   "footH": 0
+  },
+  "scpBankStone07": {
+   "pxW": 67,
+   "pxH": 67,
+   "tilesW": 1.05,
+   "tilesH": 1.05,
+   "footW": 1,
+   "footH": 0
+  },
+  "scpBankStone08": {
+   "pxW": 81,
+   "pxH": 59,
+   "tilesW": 1.27,
+   "tilesH": 0.92,
+   "footW": 1,
+   "footH": 0
+  },
+  "scpBankStone09": {
+   "pxW": 81,
+   "pxH": 60,
+   "tilesW": 1.27,
+   "tilesH": 0.94,
+   "footW": 1,
+   "footH": 0
+  },
+  "scpBankStone10": {
+   "pxW": 86,
+   "pxH": 66,
+   "tilesW": 1.34,
+   "tilesH": 1.03,
+   "footW": 1,
+   "footH": 0
+  },
+  "scpClump01": {
+   "pxW": 56,
+   "pxH": 38,
+   "tilesW": 0.88,
+   "tilesH": 0.59,
+   "footW": 1,
+   "footH": 0
+  },
+  "scpClump02": {
+   "pxW": 86,
+   "pxH": 63,
+   "tilesW": 1.34,
+   "tilesH": 0.98,
+   "footW": 1,
+   "footH": 0
+  },
+  "scpClump03": {
+   "pxW": 90,
+   "pxH": 61,
+   "tilesW": 1.41,
+   "tilesH": 0.95,
+   "footW": 1,
+   "footH": 0
+  },
+  "scpClump04": {
+   "pxW": 75,
+   "pxH": 58,
+   "tilesW": 1.17,
+   "tilesH": 0.91,
+   "footW": 1,
+   "footH": 0
+  },
+  "scpClump05": {
+   "pxW": 88,
+   "pxH": 60,
+   "tilesW": 1.38,
+   "tilesH": 0.94,
+   "footW": 1,
+   "footH": 0
+  },
+  "scpClump06": {
+   "pxW": 97,
+   "pxH": 75,
+   "tilesW": 1.52,
+   "tilesH": 1.17,
+   "footW": 1,
+   "footH": 0
+  },
+  "scpClumpCrumb01": {
+   "pxW": 42,
+   "pxH": 29,
+   "tilesW": 0.66,
+   "tilesH": 0.45,
+   "footW": 1,
+   "footH": 0
+  },
+  "scpClumpCrumb02": {
+   "pxW": 39,
+   "pxH": 28,
+   "tilesW": 0.61,
+   "tilesH": 0.44,
+   "footW": 1,
+   "footH": 0
+  },
+  "scpClumpCrumb03": {
+   "pxW": 54,
+   "pxH": 32,
+   "tilesW": 0.84,
+   "tilesH": 0.5,
+   "footW": 1,
+   "footH": 0
+  },
+  "scpClumpCrumb04": {
+   "pxW": 40,
+   "pxH": 27,
+   "tilesW": 0.62,
+   "tilesH": 0.42,
+   "footW": 1,
+   "footH": 0
+  },
+  "scpClumpCrumb05": {
+   "pxW": 44,
+   "pxH": 24,
+   "tilesW": 0.69,
+   "tilesH": 0.38,
+   "footW": 1,
+   "footH": 0
+  },
+  "scpClumpCrumb06": {
+   "pxW": 50,
+   "pxH": 31,
+   "tilesW": 0.78,
+   "tilesH": 0.48,
+   "footW": 1,
+   "footH": 0
+  },
+  "scpPlazaDecalFlower": {
+   "pxW": 384,
+   "pxH": 261,
+   "tilesW": 6.0,
+   "tilesH": 4.08,
+   "footW": 6,
+   "footH": 0
+  },
+  "scpPlazaDecalStar": {
+   "pxW": 512,
+   "pxH": 280,
+   "tilesW": 8.0,
+   "tilesH": 4.38,
+   "footW": 8,
+   "footH": 0
+  }
+ }
+}

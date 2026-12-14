@@ -138,6 +138,8 @@ namespace ZenoniaProto
             CharacterCustomizeScreen.Create(root.transform);
             session.StartFromCommandLine();
             DebugCapture.AttachIfRequested(root, session);
+            AstralKinDemo.AttachIfRequested(root); // `--astral-lineup`: 18 Astral Kin idle-down figures near the start (demo)
+            BeachPropsDemo.AttachIfRequested(root); // `--soft-cel --beach-props a|b`: ChatGPT's two Beach 1 prop styles to compare (demo)
         }
 
         /// <summary>

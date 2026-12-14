@@ -1,0 +1,309 @@
+https://chatgpt.com/c/6b1fd805-6254-83ec-a3b9-87146e91e14c
+
+ghi DUYỆT.
+ChatGPT đã nói:
+ART REVIEW V2 — Gingerbread Guard Lv20
+
+Bản V2 đã cải thiện rõ rệt so với V1, đặc biệt ở động tác lấy đà, độ phân biệt các frame WALK và silhouette khi tấn công.
+
+1. Chấm lại 7 tiêu chí
+
+Tiêu chí
+
+	
+
+V1
+
+	
+
+V2
+
+	
+
+Nhận xét
+
+
+
+
+Khớp thiết kế Monster Sheet V1.1
+
+	
+
+9.5
+
+	
+
+9.5
+
+	
+
+Giữ đúng thiết kế.
+
+
+
+
+Đồng nhất giữa các frame
+
+	
+
+8.8
+
+	
+
+9.0
+
+	
+
+Tỷ lệ đầu và thân ổn định hơn.
+
+
+
+
+KHÔNG giống sticker
+
+	
+
+9.2
+
+	
+
+9.2
+
+	
+
+Đạt yêu cầu bắt buộc.
+
+
+
+
+Hợp Soft Cel + Soft Line Art của hero
+
+	
+
+9.1
+
+	
+
+9.1
+
+	
+
+Đồng nhất tốt về chất liệu và nét.
+
+
+
+
+Chuyển động WALK
+
+	
+
+8.2
+
+	
+
+8.8
+
+	
+
+F2/F4 cải thiện rõ, F1/F3 vẫn hơi giống nhau.
+
+
+
+
+Chuyển động ATTACK
+
+	
+
+8.6
+
+	
+
+9.1
+
+	
+
+Lấy đà và chém rõ hơn, khiên dễ nhận diện hơn.
+
+
+
+
+Đúng tay kiếm / khiên
+
+	
+
+10
+
+	
+
+10
+
+	
+
+Không phát hiện đảo tay.
+
+
+
+
+TỔNG
+
+	
+
+9.06
+
+	
+
+9.24
+
+	
+
++0.18 điểm
+
+Điểm tổng V2
+9.24/10
+DUYỆT
+
+Thiết kế
+
+9.5
+
+Đồng nhất
+
+9.0
+
+Không giống sticker
+
+9.2
+
+Style
+
+9.1
+
+Walk
+
+8.8
+
+Attack
+
+9.1
+
+Tay kiếm / khiên
+
+10.0
+
+2. Mục duy nhất còn dưới 9
+
+WALK — 8.8/10
+
+Frame
+
+	
+
+Lỗi còn lại
+
+
+
+
+Hàng 3 — F1/F3 (trái)
+
+	
+
+Chân gần và chân xa chưa thể hiện sự đảo chân đủ rõ.
+
+
+
+
+Hàng 4 — F1/F3 (phải)
+
+	
+
+Hai dáng tiếp đất vẫn khá giống nhau.
+
+Tuy nhiên, F2/F4 đã phân biệt tốt hơn đáng kể. Ở kích thước game, lỗi còn lại không quá nổi bật. Hạ xuống P2, không bắt buộc sửa tiếp.
+
+3. Kiểm tra 4 frame ATTACK đã sửa
+
+Frame
+
+	
+
+Điểm V2
+
+	
+
+Kết quả
+
+
+
+
+Xuống F1
+
+	
+
+9.3
+
+	
+
+Lấy đà rõ, khác idle.
+
+
+
+
+Xuống F3
+
+	
+
+9.0
+
+	
+
+Tỷ lệ đầu tốt hơn, dáng chém có lực.
+
+
+
+
+Lên F3
+
+	
+
+9.0
+
+	
+
+Cánh tay và áo choàng thể hiện chuyển động tốt hơn.
+
+
+
+
+Phải F3
+
+	
+
+9.2
+
+	
+
+Khiên đã hiện rõ hơn.
+
+Lưu ý nhỏ: ATTACK xuống F3 có chân cao hơn đường đáy trong ảnh preview, có thể do căn sprite theo đáy kiếm. Nên kiểm tra pivot theo chân thay vì bounding box toàn sprite. Đánh giá chuyển động hiện dựa trên ảnh tĩnh, chưa kiểm tra playback.
+
+4. Chốt chính thức
+
+P0: Không có.
+
+P1: Không còn lỗi bắt buộc sửa về hình vẽ.
+
+P2: Luân phiên chân WALK hai hướng ngang và kiểm tra pivot ATTACK xuống F3.
+
+Không-sticker: 9.2/10 — PASS.
+
+Tổng: 9.24/10 — PASS.
+
+DUYỆT FINAL Gingerbread Guard V2. Không cần thêm vòng vẽ V3. Có thể khóa thiết kế, giữ cả ba bộ animation và chuyển sang quái tiếp theo của Sweet Citadel.
+
+ChatGPT có thể mắc lỗi. Hãy kiểm tra thông tin quan trọng.
+Phản hồi mới nhất
+
+
+
+
+Vừa

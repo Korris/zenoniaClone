@@ -1,0 +1,269 @@
+{
+ "map": "sweetCitadel1",
+ "width": 120,
+ "height": 96,
+ "tilePx": 64,
+ "legend": {
+  ".": "ground",
+  "#": "blocked",
+  "w": "chocolate river (blocked)",
+  "=": "bridge deck",
+  "S": "castle stair",
+  "G": "south gate portal (previous map)",
+  "P": "east portal (Sweet Citadel map 2)"
+ },
+ "spawn": [
+  77,
+  88
+ ],
+ "southGate": [
+  74,
+  92,
+  81,
+  92
+ ],
+ "eastPortal": [
+  118,
+  37,
+  119,
+  42
+ ],
+ "bridges": [
+  [
+   42,
+   18,
+   49,
+   22
+  ],
+  [
+   42,
+   48,
+   49,
+   53
+  ],
+  [
+   42,
+   78,
+   49,
+   83
+  ]
+ ],
+ "castleStair": [
+  106,
+  28,
+  111,
+  33
+ ],
+ "fields": [
+  {
+   "id": "F1",
+   "monster": "Pudding Puff",
+   "lv": 19,
+   "rect": [
+    54,
+    64,
+    71,
+    75
+   ],
+   "count": 24
+  },
+  {
+   "id": "F2",
+   "monster": "Gingerbread Guard",
+   "lv": 20,
+   "rect": [
+    92,
+    64,
+    107,
+    75
+   ],
+   "count": 22
+  },
+  {
+   "id": "F3",
+   "monster": "Teacup Mimic",
+   "lv": 21,
+   "rect": [
+    83,
+    35,
+    100,
+    46
+   ],
+   "count": 20
+  },
+  {
+   "id": "F4",
+   "monster": "Macaron Hopper",
+   "lv": 22,
+   "rect": [
+    20,
+    64,
+    37,
+    75
+   ],
+   "count": 22
+  },
+  {
+   "id": "F5",
+   "monster": "Sugar Knight",
+   "lv": 23,
+   "rect": [
+    54,
+    6,
+    69,
+    17
+   ],
+   "count": 12
+  },
+  {
+   "id": "F6",
+   "monster": "Royal Cake Golem",
+   "lv": 24,
+   "rect": [
+    20,
+    32,
+    37,
+    43
+   ],
+   "count": 10
+  }
+ ],
+ "boss": {
+  "id": "BOSS",
+  "monster": "Duchess Marzipan",
+  "lv": 25,
+  "rect": [
+   87,
+   4,
+   114,
+   27
+  ],
+  "spawn": [
+   100,
+   15
+  ]
+ },
+ "zones": {
+  "Sugar Gate": [
+   50,
+   84,
+   85,
+   92
+  ],
+  "Biscuit Courtyard": [
+   50,
+   55,
+   85,
+   83
+  ],
+  "Chocolate Canal": [
+   42,
+   0,
+   49,
+   92
+  ],
+  "Candy Rose Garden": [
+   0,
+   55,
+   41,
+   92
+  ],
+  "Mad Tea Plaza": [
+   86,
+   55,
+   119,
+   92
+  ],
+  "Royal Bakery": [
+   0,
+   0,
+   41,
+   54
+  ],
+  "Royal Chess Hall": [
+   50,
+   31,
+   119,
+   54
+  ],
+  "Sugar Crystal Gallery": [
+   50,
+   0,
+   84,
+   30
+  ],
+  "Sweet Crown Throne": [
+   85,
+   0,
+   119,
+   30
+  ]
+ },
+ "footprints": {
+  "bakery": [
+   2,
+   30,
+   8,
+   37
+  ],
+  "teaTable": [
+   93,
+   56,
+   104,
+   60
+  ],
+  "teaChairs": [
+   [
+    90,
+    56,
+    91,
+    57
+   ],
+   [
+    106,
+    56,
+    107,
+    57
+   ],
+   [
+    94,
+    62,
+    95,
+    62
+   ],
+   [
+    102,
+    62,
+    103,
+    62
+   ]
+  ],
+  "chessStatues": [
+   [
+    55,
+    36,
+    56,
+    37
+   ],
+   [
+    66,
+    36,
+    67,
+    37
+   ]
+  ]
+ },
+ "engineScale": {
+  "tileUnits": 16,
+  "heroTiles": 2.228,
+  "defaultViewTiles": [
+   22.22,
+   12.5
+  ]
+ },
+ "check": {
+  "walkable": 9325,
+  "unreachable": 0,
+  "fieldsBlocked": []
+ }
+}

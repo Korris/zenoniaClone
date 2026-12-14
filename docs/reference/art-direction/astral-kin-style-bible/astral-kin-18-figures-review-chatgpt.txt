@@ -1,0 +1,100 @@
+Chat Tan Pham https://chatgpt.com/c/6b1f6a1a-e110-83ec-98af-4d6a8b599719 (14/12/2026; pham tan ran out of image quota). Review of the 18 cut + scaled Astral Kin idle-down figures (all18-figures-cut-preview.png).
+
+
+ChatGPT đã nói:
+REVIEW FINAL — Astral Kin 18/18
+
+Tiêu chí
+
+	
+
+Điểm
+
+	
+
+Nhận xét
+
+
+
+
+Hướng thiết kế V3
+
+	
+
+9.6/10
+
+	
+
+Nhận diện rõ 6 class và 3 tộc. Tai, đuôi, tóc và trang phục có bản sắc riêng.
+
+
+
+
+Style Bible – Vivid Chibi Soft Cel
+
+	
+
+9.3/10
+
+	
+
+Đồng nhất nét viền màu, phân mảng sáng tối, độ rực và chất liệu.
+
+
+
+
+Đồng nhất kích thước
+
+	
+
+9.4/10
+
+	
+
+Đường chân, chiều cao cơ thể và kích thước đầu khá đồng đều.
+
+
+
+
+Đồng nhất tỉ lệ chibi
+
+	
+
+9.3/10
+
+	
+
+Battlemage và Cleric có silhouette lớn hơn do mũ, tóc và váy, nhưng không lệch chuẩn giải phẫu chibi.
+
+
+
+
+Sẵn sàng đưa vào game
+
+	
+
+9.5/10
+
+	
+
+Đủ chất lượng để triển khai cả bộ.
+
+Điểm tổng: 9.4/10.
+
+DUYỆT TOÀN BỘ 18/18 NHÂN VẬT
+
+P0: Không có.
+
+P1: Không có lỗi rõ ràng cần vẽ lại.
+
+Số nhân vật cần vẽ lại: 0/18.
+
+Chốt bộ này làm chuẩn thiết kế nhân vật Astral Kin chính thức. Cho phép đặt cả 18 nhân vật đứng trên map Sunshore Beach. Bước kiểm tra tiếp theo chỉ cần đánh giá độ hòa hợp với môi trường, ánh sáng và bóng tiếp xúc trong game thực tế, không cần sửa sprite lúc này.
+
+ChatGPT có thể mắc lỗi. Hãy kiểm tra thông tin quan trọng.
+Phản hồi mới nhất
+
+
+
+
+Medium

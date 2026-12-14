@@ -1,0 +1,180 @@
+https://chatgpt.com/c/6b1fdc2b-cd20-83ec-bf34-e064d74688d1
+
+thì ghi DUYỆT.
+ChatGPT đã nói:
+ART REVIEW — Macaron Hopper (Lv22)
+
+Đánh giá nghiêm khắc ở đúng kích thước trong game, đối chiếu Monster Sheet V1.1 và style hero Astral Kin.
+
+Tiêu chí
+
+	
+
+Điểm /10
+
+	
+
+Nhận xét
+
+
+
+
+1. Khớp thiết kế V1.1
+
+	
+
+9.2
+
+	
+
+Đúng nhận diện, màu sắc, tai bất đối xứng, nhân kem và trái cây. Có lỗi chi tiết ở một số frame attack.
+
+
+
+
+2. Đồng nhất giữa các frame
+
+	
+
+8.8
+
+	
+
+Thân ở một số frame attack hơi lớn, chân lệch đường đáy.
+
+
+
+
+3. KHÔNG giống sticker
+
+	
+
+9.3
+
+	
+
+Viền mềm, khối có chiều sâu, không có cảm giác viền bao dán lên nền.
+
+
+
+
+4. Khớp Soft Cel + Soft Line Art
+
+	
+
+9.2
+
+	
+
+Hợp hero, màu Vivid Cozy, độ bóng và độ dày viền đã tương đối cân bằng.
+
+
+
+
+5. WALK — nhảy thỏ
+
+	
+
+9.4
+
+	
+
+Đọc rõ chu kỳ nén, bật, lơ lửng và đáp đất. Tai chuyển động tự nhiên.
+
+
+
+
+6. ATTACK — lực và độ rõ
+
+	
+
+8.6
+
+	
+
+Hướng xuống và ngang khá tốt, hướng lên chưa phân biệt rõ đòn đánh với nhảy thường.
+
+9.08/10
+DUYỆT
+Các mục còn dưới 9
+
+Sheet / Hướng / Frame
+
+	
+
+Lỗi
+
+	
+
+Sửa đề xuất
+
+
+
+
+ATTACK – Lên – F1, F4 (cột 9, 12 ảnh 1)
+
+	
+
+Chân và đuôi lấn xuống dưới đường đáy.
+
+	
+
+Chỉnh pivot Y, đưa chân về đúng baseline idle.
+
+
+
+
+ATTACK – Trái/Phải – F1, F4 (cột 9, 12)
+
+	
+
+Thân hơi lớn so với idle.
+
+	
+
+Giảm scale đồng đều khoảng 5–7%, giữ độ nén của F1.
+
+
+
+
+ATTACK – Lên – F3 (cột 11)
+
+	
+
+Chưa đọc rõ động tác húc và quất tai, giống WALK F3.
+
+	
+
+Nghiêng thân về phía trên ảnh 20–25°, quất cả hai tai về hướng tấn công, nâng đuôi nhẹ.
+
+Lỗi phụ P2
+
+ATTACK – Xuống – F3: phía sau đầu xuất hiện các cuộn kem thừa, làm đuôi trông như bị nhân bản.
+
+ATTACK – Trái/Phải – F3: xuất hiện thêm một khối kem xoắn trên đỉnh, không đúng cấu tạo gốc.
+
+ATTACK – Lên – F3: tai dựng bị thêm hoa văn ca rô, làm mất đặc điểm hai tai bất đối xứng.
+
+Quyết định Art Director
+
+IDLE: Duyệt, khóa asset.
+
+WALK: Duyệt, khóa asset.
+
+ATTACK: Duyệt sử dụng, có thể polish cục bộ.
+
+Viền ngoài: Giữ nguyên mức giảm 10%, không giảm thêm.
+
+Kích thước trong game: Giữ nguyên.
+
+Không còn P0. Macaron Hopper đạt cả hai điều kiện nghiệm thu. Điểm chuyển động được đánh giá qua chuỗi frame tĩnh, chưa qua playback thực tế.
+
+DUYỆT — 9.08/10. Không cần vẽ lại toàn bộ sheet.
+
+ChatGPT có thể mắc lỗi. Hãy kiểm tra thông tin quan trọng.
+Phản hồi mới nhất
+
+
+
+
+Vừa

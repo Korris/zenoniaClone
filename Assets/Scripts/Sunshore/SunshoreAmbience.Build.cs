@@ -98,7 +98,7 @@ namespace ZenoniaProto
         }
 
         /// <summary>Vertical strip `w` x `h` units, foot centred at the origin, 10 rows so the bend is smooth (uv.y 0 foot .. 1 top).</summary>
-        static Mesh StripMesh(float w, float h, int rows = 10)
+        internal static Mesh StripMesh(float w, float h, int rows = 10)
         {
             var m = new Mesh { name = "SS_Strip", hideFlags = HideFlags.DontSave };
             var v = new Vector3[(rows + 1) * 2];

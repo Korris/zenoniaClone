@@ -1,0 +1,167 @@
+{
+ "map": "sunshoreBeach1",
+ "heroH": 31.0,
+ "props": [
+  {
+   "sprite": "SoftCel/Sprites/props/beach-a/fruitBasket",
+   "tx": 30.6,
+   "ty": 26.2,
+   "h": 0.32,
+   "flat": true
+  },
+  {
+   "sprite": "SoftCel/Sprites/props/beach-a/towels",
+   "tx": 27.6,
+   "ty": 34.6,
+   "h": 0.3,
+   "flat": true
+  },
+  {
+   "sprite": "SoftCel/Sprites/props/beach-a/hammockYellow",
+   "tx": 25.8,
+   "ty": 27.6,
+   "h": 0.9
+  },
+  {
+   "sprite": "SoftCel/Sprites/props/beach-a/tablesPair",
+   "tx": 31.0,
+   "ty": 35.0,
+   "h": 0.45,
+   "flat": true
+  },
+  {
+   "sprite": "SoftCel/Sprites/props/beach-a/lampPostA",
+   "tx": 27,
+   "ty": 24,
+   "h": 0.72
+  },
+  {
+   "sprite": "SoftCel/Sprites/props/beach-a/lampPostFlower",
+   "tx": 32,
+   "ty": 29,
+   "h": 0.72
+  },
+  {
+   "sprite": "SoftCel/Sprites/props/beach-a/lampPostB",
+   "tx": 27,
+   "ty": 37,
+   "h": 0.72
+  },
+  {
+   "sprite": "SoftCel/Sprites/props/beach-a/lampPostA",
+   "tx": 27,
+   "ty": 41,
+   "h": 0.72
+  },
+  {
+   "sprite": "SoftCel/Sprites/props/beach-a/hibiscusBush",
+   "tx": 48,
+   "ty": 24,
+   "h": 0.26,
+   "flat": true
+  },
+  {
+   "sprite": "SoftCel/Sprites/props/beach-a/hibiscusRock",
+   "tx": 47,
+   "ty": 26,
+   "h": 0.26,
+   "flat": true
+  },
+  {
+   "sprite": "SoftCel/Sprites/props/beach-a/yellowFlowers",
+   "tx": 57,
+   "ty": 27,
+   "h": 0.26,
+   "flat": true
+  },
+  {
+   "sprite": "SoftCel/Sprites/props/beach-a/pinkFlower",
+   "tx": 46,
+   "ty": 20,
+   "h": 0.26,
+   "flat": true
+  },
+  {
+   "sprite": "SoftCel/Sprites/props/beach-a/hibiscusBush",
+   "tx": 52,
+   "ty": 18,
+   "h": 0.26,
+   "flat": true
+  },
+  {
+   "sprite": "SoftCel/Sprites/props/beach-a/pinkFlower",
+   "tx": 28,
+   "ty": 30,
+   "h": 0.26,
+   "flat": true
+  },
+  {
+   "sprite": "SoftCel/Sprites/props/beach-a/yellowFlowers",
+   "tx": 31,
+   "ty": 31,
+   "h": 0.26,
+   "flat": true
+  },
+  {
+   "sprite": "SoftCel/Sprites/props/beach-a/hibiscusRock",
+   "tx": 31,
+   "ty": 39,
+   "h": 0.26,
+   "flat": true
+  },
+  {
+   "sprite": "SoftCel/Sprites/props/beach-a/fishingRodBarrel",
+   "tx": 60,
+   "ty": 25,
+   "h": 0.8
+  },
+  {
+   "sprite": "SoftCel/Sprites/props/beach-a/fishBarrelStool",
+   "tx": 59,
+   "ty": 26.6,
+   "h": 0.55,
+   "flat": true
+  },
+  {
+   "sprite": "SoftCel/Sprites/props/beach-a/fishLampPost",
+   "tx": 57.6,
+   "ty": 28.2,
+   "h": 0.85
+  },
+  {
+   "sprite": "SoftCel/Sprites/props/beach-a/crabRed",
+   "tx": 27,
+   "ty": 25,
+   "h": 0.2,
+   "flat": true
+  },
+  {
+   "sprite": "SoftCel/Sprites/props/beach-a/crabBlue",
+   "tx": 28,
+   "ty": 32,
+   "h": 0.2,
+   "flat": true
+  },
+  {
+   "sprite": "SoftCel/Sprites/props/beach-a/seagullStand",
+   "tx": 26,
+   "ty": 38,
+   "h": 0.3
+  },
+  {
+   "sprite": "SoftCel/Sprites/props/beach-a/butterflyYellow",
+   "tx": 50,
+   "ty": 22,
+   "h": 0.12,
+   "bob": 0.25,
+   "bobHz": 0.4
+  },
+  {
+   "sprite": "SoftCel/Sprites/props/beach-a/seasideRetreat",
+   "tx": 62,
+   "ty": 33,
+   "h": 2.3
+  }
+ ],
+ "hide": []
+}

@@ -1,0 +1,156 @@
+https://chatgpt.com/c/6b1fdb4e-e3a8-83ec-8e96-8f4194debf87
+
+thì ghi DUYỆT.
+ChatGPT đã nói:
+Review Teacup Mimic – Art Director
+
+Đánh giá nghiêm khắc ở đúng kích thước trong game, đối chiếu với Monster Sheet V1.1 và chuẩn nét hero Astral Kin.
+
+Tiêu chí
+
+	
+
+Điểm
+
+	
+
+Nhận xét
+
+
+
+
+1. Khớp thiết kế V1.1
+
+	
+
+9.5
+
+	
+
+Giữ đúng nhận diện, hoa văn, quai vàng, huy hiệu tim và khối bóng tối. Sứ đã đủ lì.
+
+
+
+
+2. Đồng nhất giữa các frame
+
+	
+
+9.2
+
+	
+
+Thân tách giữ kích thước tốt, đế ổn định, không có hiện tượng phóng to bất thường khi attack.
+
+
+
+
+3. KHÔNG giống sticker
+
+	
+
+9.2
+
+	
+
+Viền màu mềm, khối sáng tối tự nhiên, không có cảm giác viền cắt dán.
+
+
+
+
+4. Hợp Soft Cel + Soft Line Art
+
+	
+
+9.1
+
+	
+
+Hợp hero Astral Kin. Kim loại vàng vẫn hơi bóng nhưng chấp nhận được với chất liệu này.
+
+
+
+
+5. Chuyển động WALK
+
+	
+
+9.0
+
+	
+
+Đọc được chuyển động nhảy cóc nhờ độ nâng đế và chuyển động đóng mở nắp.
+
+
+
+
+6. Chuyển động ATTACK
+
+	
+
+8.5
+
+	
+
+Miệng và răng đọc rất rõ, nhưng động tác thiên về há miệng hơn là đớp tới mục tiêu.
+
+Điểm tổng — trung bình 6 tiêu chí
+9.08/10
+DUYỆT
+Mục dưới 9 – ATTACK
+
+Frame cần cải thiện
+
+	
+
+Đề xuất
+
+
+
+
+Hàng 1 – Xuống, F3 (cột 11 ảnh 1)
+
+	
+
+Khối miệng vươn về phía trước thêm 10–15%, nắp hạ thêm 8–10°.
+
+
+
+
+Hàng 2 – Lên, F3
+
+	
+
+Lỗi góc nhìn: thấy quá rõ khoang miệng và răng dù đang quay lưng. Nên thấy chủ yếu mặt sau khối bóng tối và nắp.
+
+
+
+
+Hàng 3–4 – Trái/Phải, F3
+
+	
+
+Miệng vươn theo phương ngang thêm 15–20%, thay vì chủ yếu vươn lên cao.
+
+Các thông số trên là đề xuất chỉnh hình, không phải số đo trực tiếp.
+
+Quyết định cuối
+
+P0: Không có.
+
+P1: Góc nhìn ATTACK F3 hướng lên.
+
+P2: Tăng lực chồm tới của ATTACK F3 các hướng còn lại.
+
+DUYỆT cả 3 sheet đưa vào game theo ngưỡng điểm đã thống nhất. Không cần vẽ lại toàn bộ. Nếu có vòng polish tiếp theo, chỉ cần sửa F3 của ATTACK.
+
+Teacup Mimic đã đạt chất lượng hình ảnh phù hợp Sweet Citadel và không cần giảm viền hay giảm độ bóng thêm. Điểm chuyển động hiện được đánh giá qua chuỗi ảnh tĩnh, chưa qua animation chạy thực tế.
+
+Bạn có thích tính cách này không?
+ChatGPT có thể mắc lỗi. Hãy kiểm tra thông tin quan trọng.
+Phản hồi mới nhất
+
+
+
+
+Vừa

@@ -1,0 +1,27 @@
+Warrior walk-down review (ChatGPT Tan Pham, chat https://chatgpt.com/c/6b1fd1b4-9a1c-83ec-a793-bae00f2d1c9a, 14/12/2026).
+Art: walk + body + heads + tails in chat https://chatgpt.com/c/6b1fcbb5-7d68-83ec-9af0-3a09e8e461c5; body colour/collar fix + reviews in 6b1fd1b4.
+
+Round 1 (V3 body, hue -14 deg by code): overall 9.1 APPROVED. Size/proportion 9.6, neck/collar 9.5, walk cycle 8.5 (arm swing restrained,
+upper body rigid), soft cel + soft line / non-sticker 9.2, colour 9.0 (shadows slightly purple), tails 8.8 (lion 9.4, rabbit 8.0: too far
+forward, looks like a belt accessory; fox 9.0). P2: arm swing +3-5 px, synced bob 2-3 px body+head+tail, rabbit tail 6-10 px right,
+2-4 px up, behind hip/cape.
+
+Arm-swing edit attempt (body v4) made fists ~15 % bigger -> rejected, V3 kept.
+
+Round 2 (V3.1 = V3 + code bob [0,+2,-2,-1,0,+2,-2,-1] px + rabbit tail behind, +8 px right, -3 px): overall 9.3/10 APPROVED.
+Size 9.6, neck 9.5, walk cycle 9.0 (provisional: judged from frames, not playback), soft cel / non-sticker 9.2, colour 9.0,
+tails 9.5 (lion 9.4, rabbit 9.6, fox 9.4). P0/P1 none. Note: in real-time playback check that the planted foot does not slide or
+sink as the whole character bobs. Do not regenerate for more arm swing (risk > benefit).
+
+===== RIGHT / LEFT / UP (same chat, 14/12) =====
+Round 1: RIGHT 9.1 approved, LEFT 9.0 approved (P1), UP 8.8 NOT approved. Tails were the problem (lion/fox too high, merging with hair;
+UP lion tail looked like part of the mane, UP fox tail covered the whole back), fox LEFT braid hung in front.
+Fixes: right/left tail offsets (lion down 18 + back 6, rabbit back 10, fox down 21 and 93 %; game px), ChatGPT redrew the lion + fox UP
+tails (65-75 % height, tilted / curved), ChatGPT redrew the fox LEFT head (braid hidden behind the neck); up tail root at neck + 132 px.
+Round 2 (final): RIGHT 9.3 YES, LEFT 9.3 YES, UP 9.2 YES. Size 9.4/9.4/9.3, neck 9.5 all, walk cycle 9.1/8.8/8.7 (body frames unchanged:
+playback QA only: LEFT F2-F3 hesitation?, UP F4-F5 swing vs contact, UP F8-F1 loop), soft cel / non-sticker 9.3 all, colour 9.2 all,
+tails 9.3 all. P0 / P1 none. Small magenta remnants on hair edges -> despill_edges added to the builder. DOWN 9.3, RIGHT / LEFT 9.3, UP 9.2: LOCK.
+
+===== UP V4 (broad back view, 14/12 evening) =====
+After the user's "walk up shoulders smaller than idle": UP redrawn (mantle 162-167 / cape 205-215 game px vs idle ~170 / ~204).
+ChatGPT: overall 9.3 APPROVED. Size / proportion 9.6, neck 9.5, walk cycle 8.7 (unchanged frames, playback QA), soft cel 9.3, colour 9.2, tails 9.3.

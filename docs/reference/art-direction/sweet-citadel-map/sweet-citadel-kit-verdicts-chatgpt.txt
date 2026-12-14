@@ -1,0 +1,1128 @@
+Sweet Citadel kit sheet verdicts, chat Tan Pham https://chatgpt.com/c/6b1fcc37-828c-83ec-b580-1f6c0b8c1a36 (14/12/2026). Engine scale given to ChatGPT (see sweet-citadel-master-layout-chatgpt.txt header).
+
+=== Kit Sheet 1 V1.0 sweet-citadel-kit-sheet-1-v1.png (verbatim)
+ChatGPT đã nói:
+REVIEW — Sweet Citadel Kit Sheet 1 V1.0
+Điểm tổng: 7.9/10 — Duyệt hướng mỹ thuật, chưa duyệt làm bộ asset production hoàn chỉnh.
+Kit Sheet 1 có thiết kế đẹp, đồng nhất với concept V3.0, nhưng có một số lỗi kỹ thuật về module kiến trúc, tỷ lệ tương đối và khả năng ghép vào Master Layout.
+1. Bảng chấm điểm
+Tiêu chí
+Điểm
+Nhận xét
+Khớp màu V3.0
+9.3
+Đúng Vivid Cozy Fantasy.
+Khớp nét vẽ V3.0
+8.9
+Hơi bóng ở bàn ghế, cột và ấm trà.
+Khả năng cắt asset
+8.3
+Nền xanh, các món khá tách biệt, nhưng chữ thừa và một số khoảng cách quá sát.
+Góc nhìn gameplay
+7.8
+Chưa đồng nhất giữa tường, cầu, bàn và nhà Bakery.
+Tỷ lệ theo số engine mới
+6.8
+Không dùng cùng một tỷ lệ pixel/world trên sheet.
+Đủ cho Master Layout
+6.8
+Thiếu một số module quan trọng và biến thể hướng.
+Khả năng tách footprint / overlay
+7.5
+Chưa tách các phần cao thành layer riêng.
+Tổng
+7.9
+Cần chuẩn hóa kỹ thuật.
+2. Khóa lại thông số engine chính thức
+Từ đây, toàn bộ Sweet Citadel phải sử dụng số đo thực tế từ engine, thay thế các ước lượng trước đó.
+Thông số
+Giá trị chính thức
+1 ô map
+16 world units
+Chiều cao hero chuẩn (H)
+35.65 world units
+H tính theo ô
+2.228 ô
+Hero thỏ có tai
+2.5 ô
+Camera mặc định cao
+200 world units
+Số ô nhìn thấy theo chiều dọc
+12.5 ô
+Số ô nhìn thấy theo chiều ngang (16:9)
+22.22 ô
+1 ô trên màn hình 1536 × 864
+69.12 px
+Hero chuẩn trên màn hình
+154 px
+Hero / chiều cao màn hình
+17.825%
+Điều này thay đổi kết luận về hai mockup trước. Hero cao khoảng 130–140 px trong các mockup thực ra gần chuẩn engine hơn con số 82 px tôi đã yêu cầu.
+Sai sót trước đây là sử dụng viewport 32 × 18 ô, trong khi camera mặc định thực tế chỉ nhìn thấy khoảng 22.22 × 12.5 ô.
+Không cần thay đổi kích thước Master Layout, chỉ cần sửa lại camera preview và tỷ lệ asset.
+3. Các kích thước ghi trên Kit Sheet 1 có cần sửa không?
+Có, nhưng không phải giảm đồng loạt các giá trị H. H là tỷ lệ thiết kế so với hero, còn footprint là kích thước trên mặt đất. Hai thông số cần được kiểm soát độc lập.
+Asset
+Cỡ H trên sheet
+Cỡ H chốt
+Chiều cao sprite quy ra ô
+Tường kẹo cứng
+1.6H
+1.6H
+3.57
+Cột kẹo
+2.0H
+2.0H
+4.46
+Cổng chính
+2.4H
+2.8H
+6.24
+Cầu thang lâu đài
+2.2H
+Theo module
+—
+Cầu wafer
+1.8H
+Theo module
+—
+Mặt bàn trà
+1.4H
+1.6H
+3.57
+Ghế trà
+2.1–2.2H
+2.2H
+4.90
+Ấm trà
+2.5H
+2.5H
+5.57
+Tách trà
+0.9H
+0.8H
+1.78
+Khay bánh nhiều tầng
+1.6H
+1.6H
+3.57
+Tượng quân cờ
+1.8H
+1.8H
+4.01
+Nhà Bakery
+3.0H
+3.5H
+7.80
+Rương
+1.2H
+0.8H
+1.78
+Đèn kẹo
+2.0H
+1.8H
+4.01
+Cờ hoàng gia
+1.8H
+1.8H
+4.01
+Cửa lâu đài
+2.0H
+2.2H
+4.90
+Chiều cao sprite ở đây là chiều cao hình vẽ, không phải chiều cao vật lý hoặc kích thước collider.
+Bộ bàn trà khổng lồ
+Với H = 2.228 ô, footprint bàn trà 12 × 5 ô hiện tại đã hợp lý hơn rất nhiều.
+Thông số
+Giá trị chốt
+Footprint
+12 × 5 ô
+Footprint world units
+192 × 80
+Footprint texture production
+768 × 320 px
+Footprint trên màn hình mặc định
+~829 × 346 px
+Chiều ngang footprint so với hero
+5.39H
+Chiều cao mặt bàn
+1.6H
+Chiều cao ghế
+2.2H
+Chiều cao ấm trà
+2.5H
+Giữ nguyên footprint bàn trà trong Master Layout. Không cần tăng kích thước bàn thêm nữa. Với camera thật, đây đã là một landmark rất lớn.
+4. Điểm yếu kỹ thuật của Kit Sheet 1
+Ưu tiên
+Vấn đề
+Xử lý
+P0
+Cầu wafer ghi 4 × 3 ô, không khớp sông rộng 8 ô.
+Làm module cầu 8 × 5 và 8 × 6 ô thông hành.
+P0
+Cầu thang ghi 5 × 3 ô, không khớp layout.
+Làm module 6 × 6 ô thông hành.
+P0
+Cổng chính rộng 5 ô tổng thể.
+Làm khoảng mở thông hành 8 ô cho Sugar Gate.
+P0
+Tỷ lệ các asset trên sheet không đồng nhất.
+Resize từng asset theo world units khi import.
+P1
+Ghế ghi footprint 1 × 2 ô, khác Master Layout.
+Dùng footprint ghế sau 2 × 2, ghế trước 2 × 1 theo layout.
+P1
+Thiếu thảm trà riêng.
+Vẽ riêng, không collision.
+P1
+Thiếu tường dọc và các đầu nối module.
+Bổ sung biến thể ngang, dọc, góc và đầu tường.
+P1
+Chữ ghi chú nằm trên nền chroma.
+Những sheet tiếp theo không chữ, chỉ có asset.
+P1
+Tường vẫn hơi giống gạch hồng.
+Tăng chất liệu kẹo cứng, giảm mạch gạch.
+P2
+Bàn ghế và ấm trà còn hơi bóng.
+Giảm highlight 10–15%.
+Kit Sheet 1 có thể dùng để tham chiếu thiết kế và cắt thử asset, nhưng không nên lấy nguyên kích thước pixel trên sheet làm kích thước import cuối.
+5. Kit Sheet 2 — Vegetation & Small Props
+Tôi quyết định sử dụng nền phẳng #FF00FF cho tấm 2 vì có nhiều cây và bụi màu xanh.
+Kích thước 1536 × 1024, không chữ, không bóng đổ, khoảng cách giữa các asset tối thiểu 24 px.
+Asset
+Số biến thể
+Cỡ theo H
+Cây kẹo bông lớn
+2
+2.5–3.0H
+Cây kẹo bông nhỏ
+2
+1.4–1.8H
+Kẹo mút trang trí
+3
+0.8–1.5H
+Gậy kẹo sọc
+2
+1.2–1.8H
+Bụi cây thường
+2
+0.4–0.6H
+Bụi hoa kẹo
+3
+0.4–0.7H
+Cụm hoa nhỏ
+3
+0.15–0.3H
+Đá bánh quy
+3
+0.2–0.5H
+Đèn dầu bánh kẹo thấp
+2
+0.6–0.8H
+Lọ kẹo
+2
+0.4–0.6H
+Giỏ bánh
+2
+0.4–0.6H
+Rương thường và hiếm
+2
+0.8H
+Mảnh bánh quy vụn
+3
+0.08–0.15H
+Tổng
+31 asset
+Cây và bụi phải có chất liệu vẽ tay, không bóng nhựa, đồng nhất với môi trường V3.0.
+Các sheet tiếp theo
+Sheet
+Nội dung
+Kit 1
+Kiến trúc và landmark — đã có
+Kit 2
+Cây cỏ và prop nhỏ
+Kit 3
+Module kiến trúc bổ sung, cầu, thang, cổng đúng kích thước
+Kit 4
+Bộ bàn trà production, thảm riêng, các lớp overlay
+Terrain 1
+Sàn bánh quy bàn cờ, bánh quy bơ nướng
+Terrain 2
+Sông sô-cô-la, mép sông, bờ cỏ, mép đường
+Terrain phải làm texture/tile riêng để bảo đảm nối liền mạch, không cắt chung với prop.
+6. Yêu cầu mới — Sweet Citadel Map 2
+Đã ghi nhận yêu cầu chính thức của người dùng:
+Cái map 2 của bánh kẹo cũng to như map 1 nha chứ không được bé tí.
+Thông số
+Map 1
+Map 2
+Chiều ngang
+120 ô
+≥ 120 ô
+Chiều dọc
+96 ô
+≥ 96 ô
+Tổng diện tích
+11.520 ô
+≥ 11.520 ô
+Độ phân giải production
+7680 × 6144
+Tối thiểu 7680 × 6144
+Nếu cả hai map đều dùng kích thước 120 × 96, toàn vùng bánh kẹo sẽ có 23.040 ô, tương đương diện tích 6,67 map tiêu chuẩn 72 × 48 ô.
+Map 2 không được làm theo kiểu dungeon nhỏ hoặc hành lang ngắn. Phải có bản sắc địa hình riêng, nhiều khu vực, đường vòng, nhánh khám phá và bãi farm rộng. Chưa chốt chủ đề, level hoặc quái của Map 2 ở bước này.
+Quyết định Art Director: duyệt hướng art Kit Sheet 1, chuẩn hóa lại kích thước theo số engine thật và tiếp tục production theo phương pháp dựng từng lớp. Từ giờ tuyệt đối không sử dụng lại thông số hero 82 px hoặc viewport 32 × 18 ô cho camera mặc định.
+ChatGPT có thể mắc lỗi. Hãy kiểm tra thông tin quan trọng.
+Phản hồi mới nhất
+Vừa
+sweet_citadel_master_layout.png
+Mở
+
+=== Kit Sheet 2 V1.0 sweet-citadel-kit-sheet-2-v1.png: not scored yet (user changed direction before the score request); ChatGPT note in the living-world plan: cotton-candy trees a bit glossy, cut what works.
+
+=== GROUND v1 (code-composed from tileable textures, Tools/build-sweet-citadel-ground.py) REVIEW verbatim = 7.5 'DUYỆT nền kỹ thuật, chưa duyệt mỹ thuật cuối'. After it: road contrast x0.78 sat 0.92, checker contrast 0.87, domain-warped material borders (+-0.5 tile), river visible inside its tiles with a wavy cookie bank 0.35-0.95 tile + contact line, chocolate continuous under bridges, +-5 % broad colour drift (re-review pending in game).
+ChatGPT đã nói:
+REVIEW — Sweet Citadel Map 1 — Terrain V1.0
+Điểm tổng: 7.5/10 — Duyệt nền kỹ thuật, chưa duyệt chất lượng mỹ thuật cuối cùng.
+Việc ghép nền bằng code theo Master Layout là hướng đúng. Không cần quay lại phương pháp vẽ nguyên map bằng AI, vì sẽ mất độ chính xác tọa độ.
+Tuy nhiên, khi nhìn ảnh 2 ở camera gameplay thật, nền hiện tại vẫn mang cảm giác map ghép texture, chưa có sự tự nhiên và chiều sâu của concept V3.0 hay Beach 1.
+1. Bảng chấm điểm
+Tiêu chí
+Điểm /10
+Nhận xét
+Khớp style V3.0
+7.7
+Đúng bảng màu bánh kẹo, nhưng texture và prop chưa hòa quyện.
+Vẻ đẹp tổng thể
+7.2
+Hơi đơn điệu, nhiều họa tiết lặp.
+Đọc gameplay
+8.4
+Đường đi và bãi farm dễ phân biệt.
+Ranh giới vật liệu
+6.0
+Quá thẳng, vuông vức, thiếu chuyển tiếp tự nhiên.
+Tỷ lệ prop / hero
+8.8
+Phần lớn đã đúng hướng theo tỷ lệ engine.
+Chiều sâu không gian
+6.8
+Thiếu bóng tiếp xúc, bóng đổ và phân lớp địa hình.
+Tổng
+7.5
+Cần polish bằng code trước khi build.
+Điểm này đánh giá bản nền thử nghiệm hiện tại, không phải chất lượng của map sau khi gắn đầy đủ kiến trúc, quái và hoạt ảnh.
+2. Những điểm yếu và cách sửa rẻ nhất
+P0 — Đường lát bánh quy quá nhiều chi tiết
+Trong ảnh 2, đường lát bánh quy đang tranh sự chú ý với hero. Các viên bánh có viền, lỗ khí, mảng sáng tối và độ tương phản quá rõ khi phủ trên diện tích lớn.
+So với Beach 1, nền thiếu khoảng nghỉ thị giác.
+Sửa bằng code, không cần vẽ lại texture:
+Thông số
+Điều chỉnh
+Tương phản texture đường
+×0.75–0.80
+Saturation
+×0.90–0.95
+Chi tiết tần số cao
+Giảm 25–30%
+Kích thước viên bánh
+Giữ nguyên
+Độ sắc nét
+Giữ nguyên, không blur toàn texture
+Sàn bàn cờ cũng nên giảm tương phản thêm 10–15%. Hero và quái phải nổi hơn mặt đất.
+P0 — Ranh giới vật liệu quá nhân tạo
+Ảnh toàn map hiện giống sơ đồ Master Layout được tô texture. Các vùng hình chữ nhật hiện lên quá rõ.
+Việc làm mờ mép hiện tại chưa đủ vì đường biên vẫn thẳng.
+Ranh giới
+Cách sửa
+Cỏ ↔ đường
+Mép lượn tự nhiên ±0.3–0.5 ô
+Cỏ ↔ bãi farm
+Mép bất quy tắc ±0.4–0.7 ô
+Bàn cờ ↔ bãi farm
+Viền bánh quy thấp hoặc mép bánh vỡ nhẹ
+Bàn cờ ↔ đường
+Mép gọn, chuyển tiếp 0.15–0.25 ô
+Pha lê ↔ đường
+Dải viền kem rộng 0.3–0.5 ô
+Sàn lâu đài ↔ bên ngoài
+Viền kiến trúc rõ, không cần hòa màu
+Sông ↔ đất
+Bờ kè bánh quy có hình khối và bóng sát mép
+Dùng noise mask có seed cố định, kết hợp distance field để tạo đường biên tự nhiên.
+Chỉ thay đổi material mask hiển thị. Không thay đổi tọa độ farm, chiều rộng đường hay collision grid đã chốt.
+P0 — Sông sô-cô-la quá thẳng
+Đây là điểm khác biệt lớn nhất so với V3.0. Sông hiện giống một rãnh chocolate hình chữ nhật chạy xuyên map.
+Cách sửa rẻ:
+Tạo đường bờ uốn lượn nhẹ ±0.4–0.8 ô, ưu tiên lấn vào phía trong vùng collision sông.
+Bờ kè bánh quy rộng khoảng 0.5–0.8 ô.
+Đặt các khối bánh quy rời dọc mép sông, kích thước biến thiên 80–120%.
+Thêm vùng tối tiếp xúc sát bờ, alpha 0.18–0.25.
+Giữ nguyên vị trí và chiều rộng ba cầu.
+Mặt chocolate phải liên tục bên dưới cầu; không để texture đường lát thay thế dòng sông tại vị trí cầu.
+Khi có shader dòng chảy và kẹo trôi, khu vực này sẽ cải thiện rất nhiều.
+P0 — Thiếu bóng đổ và bóng tiếp xúc
+Trong ảnh 2, cây, đèn và kẹo mút nhìn như đang được dán trực tiếp lên mặt đất.
+Đây chưa phải lỗi cần vẽ lại prop. Hãy bật hệ thống bóng đã có từ Beach 1 trước khi đánh giá lại.
+Loại bóng
+Alpha đề xuất ban đầu
+Tiếp xúc chân cây
+0.25–0.35
+Tiếp xúc chân đèn
+0.20–0.28
+Tiếp xúc kẹo mút
+0.18–0.25
+Tiếp xúc bụi hoa
+0.15–0.22
+Bóng silhouette
+0.16–0.24
+Giữ cùng hướng bóng với hero và Beach 1. Không dùng bóng đen đậm.
+3. Kiểm tra tỷ lệ prop / hero
+Lấy H = chiều cao hero chuẩn trong engine, tương đương khoảng 154 px ở camera mặc định.
+Prop
+Tỷ lệ nhìn từ ảnh 2
+Mục tiêu
+Đánh giá
+Cây kẹo bông lớn
+~2.7H
+2.5–3.0H
+Đạt
+Kẹo mút
+~1.2H
+0.8–1.5H
+Đạt
+Bụi hoa
+~0.45H
+0.4–0.7H
+Đạt
+Đèn hoàng gia
+~1.8H
+1.8H
+Đạt
+Hero
+Gần cỡ chuẩn
+154 px
+Đạt về thị giác
+Các tỷ lệ trên là ước lượng từ ảnh chụp, không phải phép đo bounding box sprite chính xác.
+Không cần resize đồng loạt prop. Tỷ lệ đang khá tốt, vấn đề chủ yếu là chất liệu và cách đặt chúng vào môi trường.
+P1 — Prop vẫn hơi giống sticker
+Cây kẹo bông đặc biệt bóng hơn hero Astral Kin.
+Prop
+Sửa bằng code hoặc texture processing
+Cây kẹo bông
+Highlight −20–25%
+Kẹo mút
+Highlight −15–20%
+Đèn
+Highlight −10–15%, giữ sáng lõi đèn
+Bụi hoa
+Saturation −5–8%
+Viền ngoài prop
+Giảm độ đậm 8–10%
+Không áp dụng giảm tương phản toàn bộ prop vì sẽ làm mất thể tích và chiều sâu.
+4. Thêm chi tiết để nền bớt cảm giác lặp texture
+Không cần repaint toàn bộ 20 chunk. Dùng decal và phân bố prop bằng code.
+Thành phần
+Mật độ đề xuất
+Mảnh bánh vụn nhỏ
+1–2 cụm / 20 ô²
+Đốm bánh nướng nhạt
+1 cụm / 12–20 ô²
+Cụm hoa ven đường
+Mỗi 3–6 ô
+Bụi cây ven đường
+Mỗi 5–8 ô
+Cây kẹo bông
+Mỗi 8–14 ô, bố trí không đều
+Cụm kẹo trang trí
+2–4 món/cụm
+Biến thiên màu terrain diện rộng
+±4–6%, noise scale 12–20 ô
+Các bãi farm chỉ được thêm decal phẳng không collision. Không đặt cây, bụi, đá lớn hoặc đèn trong bãi quái.
+5. Thứ tự sửa rẻ nhất trước bản chơi thử
+Thứ tự
+Công việc
+Chi phí
+Hiệu quả
+1
+Bật bóng tiếp xúc và bóng đổ
+Rất thấp
+Rất cao
+2
+Giảm tương phản texture đường
+Rất thấp
+Cao
+3
+Tạo mép vật liệu bất quy tắc
+Thấp
+Rất cao
+4
+Tạo bờ sông uốn nhẹ và bờ kè
+Thấp–vừa
+Rất cao
+5
+Gắn kiến trúc và bàn trà
+Vừa
+Rất cao
+6
+Phân bố cây, bụi, hoa theo cụm
+Thấp
+Cao
+7
+Shader sông, kẹo trôi, gió, hơi trà
+Thấp–vừa
+Rất cao
+8
+Gắn quái và test gameplay
+—
+Bắt buộc
+6. Điểm kỳ vọng sau khi sửa
+Tiêu chí
+Hiện tại
+Mục tiêu
+Khớp V3.0
+7.7
+9.0
+Vẻ đẹp
+7.2
+9.0
+Đọc gameplay
+8.4
+9.3
+Ranh giới vật liệu
+6.0
+9.0
+Tỷ lệ prop / hero
+8.8
+9.3
+Chiều sâu
+6.8
+9.2
+Tổng
+7.5
+9.1
+7. Quyết định Art Director
+DUYỆT nền V1.0 làm cơ sở kỹ thuật để tiếp tục dựng map.
+Không vẽ lại terrain.
+Không thay đổi Master Layout 120 × 96.
+Không thay đổi camera hoặc tỷ lệ hero.
+Chưa cần yêu cầu thêm art mới.
+Ưu tiên xử lý P0 bằng code rồi gắn kiến trúc, prop và quái.
+Điều quan trọng nhất cần đạt là cảm giác một thế giới được họa sĩ vẽ liền mạch, dù thực tế được ghép từ nhiều texture và sprite riêng biệt.
+Map hiện tại đã đúng về cấu trúc. Cần làm cho nó tự nhiên hơn, có chiều sâu và sức sống hơn — không cần làm lại từ đầu.
+Map 2 tiếp tục tạm dừng đến khi người dùng chơi thử Map 1.
+ChatGPT có thể mắc lỗi. Hãy kiểm tra thông tin quan trọng.
+Phản hồi mới nhất
+Vừa
+sweet_citadel_master_layout.png
+Mở
+
+=== IN-GAME REVIEW build 1 (code agent shots plans/reports/sweet-citadel-ingame/, build E:\zbuilds\sunshore-vivid3 19:21; asked on account 이은창 chat https://chatgpt.com/c/6b1ff610-988c-83e8-a661-2963d6cf25dc because the browser was on that account) verbatim = 7.8
+Xin lỗi: đoạn đầu tin trước (thiết kế kiếm Warrior) bị dán nhầm, BỎ QUA hoàn toàn, không vẽ gì. Chỉ làm phần sau: chấm map Sweet Citadel từ 10 ảnh đính kèm (ảnh 1 concept V3.0, ảnh 2-10 trong game) đúng như yêu cầu, chỉ trả lời bằng chữ.
+ChatGPT 답변:
+ART REVIEW — Mad Tea Party & Sweet Citadel
+Astral Kin · Map 01 · Lv19–25 · Build 1 vs Concept V3.0
+1. Đánh giá tổng thể
+7.8/10
+Chưa duyệt Art Final
+Mục tiêu nghiệm thu: ≥ 9.0/10
+Bản build đã truyền tải được bản sắc của Sweet Citadel: thế giới bánh kẹo, kiến trúc cổ tích, màu sắc tươi sáng, vui nhộn và phù hợp với RPG chibi. Các sprite riêng lẻ có chất lượng khá cao.
+Tuy nhiên, concept V3.0 tạo cảm giác một thế giới được vẽ hoàn chỉnh, trong khi bản build hiện tại vẫn tạo cảm giác một bản đồ tilemap được lắp ráp từ nhiều sprite đẹp. Đây là khoảng cách lớn nhất cần giải quyết.
+Không trừ điểm các vấn đề đã sửa mà bạn liệt kê: chunk tây nam, highlight, kích thước quái, kích thước kẹo trôi và hơi nước. Không chấm thiết kế Warrior cũ.
+2. Bảng chấm điểm chi tiết
+Khớp style Vivid Cozy Fantasy
+8.1/10
+Thẩm mỹ tổng thể
+8.0/10
+Chiều sâu không gian
+7.0/10
+Cảm giác sống động
+8.0/10
+Khả năng đọc gameplay
+8.4/10
+Tỉ lệ prop / kiến trúc / hero
+7.5/10
+Sông chocolate, kẹo trôi, cây
+7.6/10
+Trung bình
+7.8/10
+Tiêu chí
+Nhận xét của Art Director
+Khớp style
+Bảng màu và ngôn ngữ thiết kế đúng. Tuy nhiên nền và sprite chưa hòa quyện hoàn toàn.
+Thẩm mỹ
+Kiến trúc, bàn trà, cầu và cây có thiết kế đẹp. Mặt đất chưa đạt chất lượng tương đương.
+Chiều sâu
+Thiếu contact shadow, chuyển tiếp vật liệu và phân lớp cảnh quan tự nhiên.
+Sống động
+Hướng triển khai shader và animation tốt, nhưng bố cục môi trường còn cứng.
+Gameplay
+Phân biệt đường đi, bãi farm, sông và khu trang trí khá dễ dàng.
+Tỉ lệ
+Các landmark lớn hợp chủ đề nhưng một số chi tiết môi trường quá lớn so với hero.
+Sông và môi trường động
+Chất liệu chocolate dễ nhận biết, nhưng hình dáng và bờ sông còn quá nhân tạo.
+3. So sánh trực tiếp với Concept V3.0
+Đặc điểm
+Concept V3.0
+Build hiện tại
+Mặt đường
+Nhiều viên gạch nhỏ, tinh tế
+Viên lát quá lớn
+Checkerboard
+Nhẹ nhàng, có nhịp điệu
+Ô vuông lớn, lộ cấu trúc tile
+Bờ sông
+Uốn lượn, đá bánh quy, hoa cỏ
+Thẳng, song song, ranh giới cứng
+Thảm thực vật
+Cụm cây và hoa nhiều tầng
+Nhiều sprite rời rạc
+Chuyển tiếp địa hình
+Tự nhiên, bất quy tắc
+Vuông góc, dễ thấy đường biên
+Ánh sáng
+Đồng nhất toàn cảnh
+Chưa đồng nhất giữa nền và sprite
+Kiến trúc
+Có cảm giác thuộc về môi trường
+Một số công trình giống vật thể đặt lên nền
+Chiều sâu
+Không gian 2.5D rõ ràng
+Cảm giác 2D phẳng hơn
+Điểm khác biệt không chỉ nằm ở chất lượng texture, mà chủ yếu nằm ở mật độ chi tiết, tỉ lệ chi tiết và cách kết nối các thành phần môi trường.
+4. Chấm điểm từng ảnh trong game
+Ảnh
+Khu vực
+Điểm
+Nhận xét chính
+2
+Sugar Gate
+8.2
+Cổng đẹp, nhận diện landmark tốt. Nền quá đơn giản so với cổng.
+3
+Wafer Bridge
+8.4
+Cầu có thiết kế tốt, nhưng hai đầu cầu và bờ sông chưa hòa vào địa hình.
+4
+Chocolate River
+7.2
+Sông thẳng, texture lặp rõ, vùng nền xanh pha lê chuyển tiếp đột ngột.
+5
+Mad Tea Party
+7.7
+Prop bàn trà đẹp, mặt đất và bố cục phụ trợ chưa tương xứng.
+6
+Farm Field
+7.6
+Không gian chiến đấu dễ đọc nhưng mặt đất đơn điệu.
+7
+Castle Approach
+7.8
+Màu sắc và sprite tốt, đường lát lớn và ranh giới địa hình cứng.
+8
+Candy Garden
+8.5
+Khu vực gần tinh thần Vivid Cozy Fantasy nhất.
+9
+Chocolate River
+7.2
+Thiếu độ tự nhiên của bờ sông và sự đa dạng bề mặt.
+10
+Giant Teapot
+8.3
+Landmark đẹp, có cá tính, nhưng thiếu cảnh quan kết nối xung quanh.
+Điểm từng ảnh dùng để xác định khu vực cần ưu tiên sửa, không dùng để thay thế điểm trung bình theo bảy tiêu chí chính.
+5. Những vấn đề lớn nhất
+5.1. Tỉ lệ chi tiết mặt đất quá lớn — 6.5/10
+Đây là vấn đề thị giác nghiêm trọng nhất.
+Trong concept, gạch lát là chi tiết nền giúp tạo cảm giác thế giới rộng lớn. Trong build, nhiều viên gạch và ô checkerboard có kích thước gần bằng chiều cao thân hero hoặc hơn, khiến hero và môi trường giống những món đồ chơi đặt trên bàn.
+Thông số đề xuất, quy ước H là chiều cao hiển thị của hero, không tính vũ khí, bóng và cánh:
+Thành phần
+Kích thước đề xuất
+Viên lát đường chính
+0.20–0.35H
+Ô checkerboard
+0.35–0.45H
+Đá viền sông
+0.25–0.40H
+Cụm hoa nhỏ
+0.15–0.25H
+Bụi hoa lớn
+0.35–0.60H
+Cây kẹo bông
+1.8–2.5H
+Đèn đường
+1.4–1.8H
+Kẹo gậy
+1.1–1.6H
+Nên chỉnh mật độ chi tiết texture, không nhất thiết phải thay đổi kích thước logical tile hoặc collision grid.
+5.2. Sông chocolate — 7.6/10
+Chất liệu chocolate đã đúng chủ đề, nhưng ảnh 4 và 9 cho cảm giác một dải texture chocolate hình chữ nhật hơn là một dòng sông thực sự.
+Concept làm tốt hơn nhờ đá bánh quy bo bờ, cụm hoa sát mép nước, đường cong và sự thay đổi hình dạng theo từng đoạn.
+Cần sửa bốn lớp: nước chocolate, bóng sát bờ, đá bánh quy và thảm thực vật ven bờ.
+Đặc biệt, các vệt sáng trên mặt sông hiện có hình dáng khá giống nhau. Shader nên tạo biến thiên theo không gian để giảm cảm giác lặp texture.
+5.3. Độ hòa nhập sprite với nền — 7.0/10
+Các cây, hàng rào, đèn và kiến trúc có chất lượng render riêng lẻ tốt. Tuy nhiên, phần chân của một số vật thể chưa có đủ tương tác thị giác với môi trường.
+Biểu hiện rõ nhất là cây kẹo bông, hàng rào tại vùng pha lê và bàn trà khổng lồ.
+Cần bổ sung contact shadow, cỏ nhỏ, hoa, vụn bánh hoặc chi tiết địa hình ngay tại chân vật thể. Không nên chỉ tăng opacity bóng đổ toàn bộ sprite vì sẽ làm hình ảnh nặng và bẩn.
+5.4. Bố cục cảnh quan còn cứng — 7.3/10
+Concept có sự xen kẽ tự nhiên giữa khoảng trống, cụm hoa, bụi cây, đường đi và công trình. Build hiện tại vẫn lộ cách phân chia địa hình bằng hình chữ nhật.
+Ảnh 8 là hướng đi tốt nhất: mật độ cây và hoa tạo ra cảm giác phong phú mà vẫn giữ được không gian di chuyển.
+Nên lấy Candy Garden làm chuẩn cho cách phân bố vegetation ở những khu vực khác, nhưng không phủ kín bãi chiến đấu.
+6. Danh sách sửa P0 — Bắt buộc trước khi duyệt
+ID
+Phụ trách
+Nội dung sửa
+Tiêu chí nghiệm thu
+P0-01
+ART
+Giảm kích thước chi tiết gạch lát đường
+Viên lát khoảng 0.20–0.35H
+P0-02
+ART
+Giảm kích thước ô checkerboard
+Khoảng 0.35–0.45H
+P0-03
+ART
+Vẽ bộ đá bánh quy viền sông
+Có nhiều biến thể kích thước và góc
+P0-04
+ART + CODE
+Xử lý chuyển tiếp bờ sông tự nhiên
+Không còn cảm giác hai mép texture thẳng tuyệt đối
+P0-05
+ART + CODE
+Xử lý chuyển tiếp cỏ, cát, checkerboard và pha lê
+Không còn đường biên vuông cứng trên diện rộng
+P0-06
+ART + CODE
+Bổ sung contact shadow cho prop và công trình
+Chân vật thể bám nền, không tạo cảm giác nổi
+P0-07
+CODE
+Kiểm tra Y-sorting, pivot tại chân sprite và phân lớp che khuất
+Hero đi trước/sau vật thể đúng không gian
+P0-08
+CODE
+Xử lý khả năng nhìn thấy hero khi bị quái hoặc công trình che
+Không mất dấu vị trí người chơi trong chiến đấu
+P0-07 và P0-08 là hạng mục cần kiểm thử lại trong game. Các ảnh tĩnh chưa đủ để kết luận hệ thống sorting đang sai; việc hero bị quái che trong ảnh cũng có thể xuất phát từ kích thước quái cũ đã được sửa.
+7. Danh sách sửa P1 — Polish để đạt 9/10
+ID
+Phụ trách
+Nội dung sửa
+P1-01
+ART
+Tạo thêm 4–6 biến thể cụm hoa và bụi cỏ
+P1-02
+ART
+Thêm vụn bánh, viên kẹo nhỏ, đá và hoa sát chân kiến trúc
+P1-03
+ART
+Bổ sung họa tiết tròn hình hoa tại quảng trường như concept
+P1-04
+ART
+Đồng nhất hướng sáng giữa cây, hàng rào, kiến trúc và mặt đất
+P1-05
+CODE
+Giảm cảm giác lặp của shader chocolate bằng noise tần số thấp
+P1-06
+CODE
+Kẹo trôi có vận tốc, góc xoay và độ nhấp nhô khác nhau
+P1-07
+CODE
+Cây lắc lệch phase, biên độ nhẹ, giữ gốc cố định
+P1-08
+CODE
+Bổ sung animation môi trường nhẹ: cánh hoa, ánh sao hoặc bướm
+P1-09
+ART + CODE
+Trang trí tự nhiên tại hai đầu cầu wafer
+P1-10
+ART + CODE
+Tổ chức lại các cụm trang trí quanh bàn trà và cổng lâu đài
+P1-11
+CODE
+Dùng seed cố định cho biến thể trang trí để cảnh quan ổn định khi tải lại
+P1-12
+CODE
+Kiểm tra hiệu năng sau khi tăng mật độ cảnh quan và hiệu ứng
+8. Dự kiến chất lượng sau khi sửa
+Concept V3.0 — chuẩn tham chiếu
+10.0
+Build hiện tại
+7.8
+Sau khi hoàn thành P0
+8.7
+Sau khi hoàn thành P0 + P1
+9.2
+Các điểm sau sửa là mục tiêu dự kiến, không phải điểm nghiệm thu thực tế. Shader chuyển động, kẹo trôi, cây lắc, sorting động và hiệu năng ổn định cần được đánh giá bằng video hoặc build chạy trực tiếp; ảnh tĩnh không đủ để xác nhận.
+9. Quyết định của Art Director
+Hạng mục
+Quyết định
+Concept V3.0
+DUYỆT — giữ nguyên
+Bảng màu
+DUYỆT
+Thiết kế sprite kiến trúc
+DUYỆT
+Thiết kế sprite cây và kẹo
+DUYỆT
+Hướng camera top-down 3/4
+DUYỆT
+Texture mặt đất
+CẦN SỬA
+Bờ sông chocolate
+CẦN SỬA
+Tích hợp sprite với môi trường
+CẦN SỬA
+Bố cục cảnh quan
+CẦN POLISH
+Map Art Final
+CHƯA DUYỆT
+Không cần vẽ lại toàn bộ map. Nên giữ nguyên layout 120×96 ô, hệ thống sprite, kiến trúc, landmark và các cơ chế môi trường hiện có.
+Ưu tiên nguồn lực vào ba việc mang lại hiệu quả thị giác lớn nhất: thu nhỏ chi tiết mặt đất, tự nhiên hóa bờ sông và xóa cảm giác sprite đặt rời rạc trên tilemap.
+Nếu xử lý tốt ba vấn đề này, Sweet Citadel hoàn toàn có tiềm năng đạt 9.0–9.3/10 mà không cần thay đổi định hướng mỹ thuật V3.0.
+ChatGPT는 실수할 수 있습니다. 중요한 정보는 확인하세요.
+최신 응답
+High
+=== IN-GAME REVIEW build 2 (plans/reports/sweet-citadel-ingame/r4/, build 23:14; same 이은창 chat) verbatim = 8.4
+ChatGPT 답변:
+ART REVIEW — Sweet Citadel · Build 2
+Astral Kin | Map 01 | Lv19–25 | Chuẩn Concept V3.0 — Vivid Cozy Fantasy
+1. Kết luận tổng thể
+Điểm Build 2: 8.4/10 — tăng 0.6 điểm so với Build 1 (7.8/10).
+CHƯA DUYỆT ART FINAL, nhưng đã tiến bộ rõ rệt. Tôi duyệt hướng cải tiến hiện tại, không cần thay đổi concept, layout hay thiết kế kiến trúc.
+Build 2 đã giảm đáng kể cảm giác sprite đặt rời rạc trên tilemap. Bóng đổ, cụm hoa, đá bánh quy và mật độ chi tiết mặt đất giúp các thành phần kết nối với nhau tốt hơn.
+Tuy nhiên, khoảng cách với concept V3.0 vẫn nằm ở ba vấn đề chính: tính tự nhiên của mặt đất và bờ sông, sự đồng nhất về chất liệu mỹ thuật, khả năng nhìn thấy hero khi chiến đấu giữa nhiều quái.
+Phạm vi chấm: không chấm skin Warrior cũ, không trừ điểm hơi nước ấm trà. Nền được chấm theo phiên bản hiện tại, có điểm riêng. Các hiệu ứng chuyển động chỉ được đánh giá dựa trên những gì quan sát được trong ảnh tĩnh.
+2. Bảng chấm điểm — Build 1 vs Build 2
+Tiêu chí
+Build 1
+Build 2
+Thay đổi
+Khớp style Vivid Cozy Fantasy
+8.1
+8.7
++0.6
+Thẩm mỹ tổng thể
+8.0
+8.7
++0.7
+Chiều sâu không gian
+7.0
+8.3
++1.3
+Cảm giác sống động
+8.0
+8.6
++0.6
+Khả năng đọc gameplay
+8.4
+8.1
+-0.3
+Tỉ lệ prop / kiến trúc / hero
+7.5
+8.2
++0.7
+Sông chocolate / kẹo trôi / cây
+7.6
+8.2
++0.6
+TỔNG TRUNG BÌNH
+7.8
+8.4
++0.6
+Nền mặt đất (chấm riêng)
+6.5
+7.8
++1.3
+Điểm nền được tách riêng để theo dõi công việc của agent vẽ nền, không tính thêm lần nữa vào tổng trung bình.
+2.1. Khớp style Vivid Cozy Fantasy — 8.7/10
+Đá bánh quy mới, cụm hoa, cánh hoa bay và decal vụn bánh đều phù hợp với ngôn ngữ thiết kế V3.0. Màu sắc giữa các nhóm asset đã đồng nhất hơn.
+Điểm còn thiếu:
+Một số sprite vẫn có highlight bóng và viền đậm hơn concept.
+Texture nền còn lặp và có cảm giác được sinh bằng thuật toán.
+Mật độ chi tiết giữa vườn, quảng trường và bãi farm chưa đồng đều.
+Các viên đá viền sông còn giống bánh quy trang trí hơn là vật liệu xây dựng bờ sông.
+2.2. Thẩm mỹ tổng thể — 8.7/10
+Candy Garden là khu vực đẹp nhất trong Build 2. Cụm hoa bổ sung ở chân đèn, cây và kẹo gậy tạo hiệu quả rất tốt.
+Bàn trà, cổng Sugar Gate và cầu wafer đều có chất lượng sprite đủ cao để giữ nguyên.
+Tuy nhiên, concept V3.0 có bố cục cảnh quan tự nhiên và giàu tính hội họa hơn. Build 2 vẫn có nhiều khoảng trống checkerboard và đường lát quá đồng nhất.
+2.3. Chiều sâu không gian — 8.3/10
+Đây là tiêu chí có mức cải thiện lớn nhất cùng với nền mặt đất.
+Bóng đổ dưới ghế, cây, kẹo gậy và quái giúp vật thể có trọng lượng. Các cụm hoa ở chân công trình làm giảm cảm giác sticker.
+Điểm chưa đạt:
+Bóng đổ một số prop lớn hơi đậm và có cạnh rõ.
+Đá bánh quy ven sông chưa có đủ bóng tiếp xúc với bờ.
+Khu vực sân pha lê vẫn tương đối phẳng.
+Bóng tiếp xúc và bóng đổ xa chưa tạo được sự phân cấp hoàn toàn thống nhất.
+2.4. Cảm giác sống động — 8.6/10
+Cánh hoa bay đã xuất hiện trong ảnh vườn và có kích thước phù hợp. Hiệu ứng lấp lánh vừa đủ, không gây nhiễu hình ảnh nghiêm trọng.
+Kẹo trôi dễ nhận diện hơn Build 1. Việc bổ sung animation môi trường là đúng hướng.
+Chưa thể xác nhận độ mượt, chu kỳ lặp, phase cây lắc hoặc chuyển động thực tế của shader từ ảnh tĩnh.
+2.5. Khả năng đọc gameplay — 8.1/10
+Đây là tiêu chí duy nhất tôi hạ điểm so với lần trước, do ảnh mới vẫn cho thấy vấn đề che khuất người chơi, ngay cả khi đã cải thiện môi trường.
+Ảnh 4 và ảnh 6 cho thấy hero gần như biến mất hoàn toàn giữa nhóm quái. Người chơi chỉ còn nhìn thấy thanh HP và tên Warrior.
+Ảnh 8 cũng cho thấy quái thỏ che phần lớn hero.
+Cơ chế làm mờ prop khi hero đứng sau là đúng, nhưng cần mở rộng giải pháp nhận diện hero trong combat. Không nên giải quyết bằng cách tiếp tục thu nhỏ toàn bộ quái.
+2.6. Tỉ lệ prop / kiến trúc / hero — 8.2/10
+Việc thu nhỏ viên lát đường và ô checkerboard đã cải thiện đáng kể cảm giác về kích thước thế giới.
+Bàn trà khổng lồ và kiến trúc lớn phù hợp với chủ đề Mad Tea Party, không cần thu nhỏ chỉ vì chúng lớn hơn hero.
+Điểm còn thiếu là đá bánh quy ven sông. Một số viên dài có kích thước gần bằng chiều rộng thân hero và tạo cảm giác quá lớn khi đặt cạnh nhau. Cần phối hợp viên lớn, vừa và nhỏ thay vì sử dụng kích thước tương đối đồng đều.
+2.7. Sông chocolate / kẹo trôi / cây — 8.2/10
+Bờ sông đã cải thiện rõ nhưng chưa đạt chất lượng concept.
+Trong ảnh 2 và 3, các viên bánh quy còn đứng cách nhau khá xa, để lộ đường biên thẳng của nền sông phía dưới. Một số viên có kem xuất hiện với mật độ khá cao, làm bờ sông giống một hàng bánh trang trí.
+Concept V3.0 sử dụng đá bánh quy như một phần cấu trúc địa hình, liên kết gần như liên tục với hoa cỏ và đất ven sông. Build 2 cần tiến thêm một bước theo hướng đó.
+3. Chấm điểm từng ảnh
+Ảnh
+Khu vực
+Điểm
+Nhận xét
+1
+Spawn / Sugar Gate
+8.4
+Tỉ lệ nền tốt hơn, nhưng quảng trường còn đơn điệu.
+2
+Wafer Bridge
+8.6
+Cầu đẹp, bờ sông hai đầu cầu cần kết nối tự nhiên hơn.
+3
+Chocolate River
+8.2
+Asset mới đẹp nhưng cách đặt đá còn rời rạc.
+4
+Mad Tea Party
+8.0
+Bóng đổ và decal tốt; hero bị che bởi nhóm quái.
+5
+Giant Teapot
+8.5
+Landmark có chất lượng cao, nền chưa tương xứng.
+6
+Farm Field
+7.8
+Không gian rộng, dễ nhận diện bãi farm nhưng quái che mất hero.
+7
+Castle Approach
+8.3
+Màu sắc tốt, cần tăng tính trang trọng của lối vào.
+8
+Candy Garden
+8.9
+Gần nhất với tinh thần concept V3.0.
+9
+Behind Tree
+8.8
+Cảnh quan phong phú, có chiều sâu; cần kiểm thử cơ chế che khuất khi di chuyển.
+Candy Garden nên được dùng làm chuẩn tham chiếu nội bộ cho Build 3.
+4. Đánh giá riêng nền mặt đất — 7.8/10
+Thành phần nền
+Điểm
+Cookie Road
+7.8
+Biscuit Checkerboard
+7.7
+Grass Garden
+8.7
+Farm Clearing
+7.5
+Crystal Floor
+7.7
+Chuyển tiếp giữa vật liệu
+7.4
+Trung bình
+7.8
+Agent vẽ lại nền cần tập trung vào các điểm sau:
+Thành phần
+Yêu cầu ART
+Cookie Road
+Giữ kích thước mới, giảm cảm giác texture lặp, thêm biến thiên màu nhẹ giữa các viên.
+Checkerboard
+Giữ lưới nhỏ hiện tại, giảm tương phản nhẹ, sử dụng sắc kem và tan ấm giống concept.
+Grass
+Giữ màu sắc và mật độ hiện tại, tạo cụm lá và hoa có phân bố tự nhiên.
+Farm Clearing
+Giảm pattern hạt cát lặp, thêm biến thiên màu lớn và mềm. Giữ vùng combat sạch.
+Crystal Floor
+Giảm tương phản và highlight, hòa màu cyan với môi trường bánh kẹo.
+Mép vật liệu
+Vẽ chuyển tiếp bất quy tắc, không dùng dải blur đồng đều để che đường biên.
+Bờ sông
+Vẽ đất caramel, bóng sát nước, chi tiết bánh quy nhỏ và cỏ ven bờ.
+Quảng trường
+Thêm họa tiết tròn hình hoa hoặc sao giống concept V3.0.
+Không được tăng kích thước viên lát và checkerboard trở lại như Build 1. Kích thước hiện tại đã gần đúng, vấn đề chủ yếu là cách render và bố cục chi tiết.
+5. P0 — Các hạng mục bắt buộc còn lại
+ID
+Phụ trách
+Nội dung
+Tiêu chí nghiệm thu
+P0-01
+ART
+Vẽ tay lại toàn bộ nền
+Nền đạt tối thiểu 9.0/10, không lộ pattern lặp rõ ràng.
+P0-02
+CODE
+Sắp xếp lại đá bánh quy ven sông
+Các viên nối tiếp tự nhiên, không thành hàng vật thể rời rạc.
+P0-03
+ART + CODE
+Hoàn thiện chân bờ sông
+Không lộ đường biên thẳng phía dưới đá bánh quy.
+P0-04
+CODE
+Xử lý mob chồng lên nhau khi tiếp cận hero
+Giảm hiện tượng nhiều quái đứng gần như cùng tọa độ.
+P0-05
+CODE
+Đảm bảo hero luôn nhận diện được trong combat
+Có silhouette hoặc giải pháp hiển thị khi bị che hoàn toàn.
+P0-06
+CODE
+Kiểm thử Y-sorting và prop fade
+Hero đi xuyên các vùng che khuất đúng layer, không nhấp nháy.
+SPEC bố trí đá bánh quy ven sông
+Không cần vẽ lại sheet đá bánh quy vừa duyệt. Vấn đề hiện tại chủ yếu nằm ở cách bố trí bằng code.
+Thông số
+Đề xuất
+Đá nhỏ, tròn
+30%
+Đá vừa
+40%
+Đá dài / cong
+20%
+Đá có kem hoặc đường rắc
+10%
+Biến thiên scale
+0.80–1.10
+Biến thiên vị trí ngang bờ
+±0.08H
+Khoảng hở giữa các viên
+0–0.04H
+Tỉ lệ bờ có đá
+85–95%, trừ cửa cầu
+Tỉ lệ bờ có cụm thực vật
+30–45%
+Các viên nên bám theo đường cong địa hình. Không xoay tự do 360° sprite top-down 3/4 vì sẽ làm sai hướng mặt đứng và ánh sáng.
+SPEC xử lý hero bị che khuất
+Thành phần
+Đề xuất CODE
+Prop che hero
+Opacity 40–55%
+Thời gian fade in/out
+120–200 ms
+Cây lớn
+Chỉ fade khi vùng hiển thị của cây thực sự che hero
+Quái
+Giữ opacity bình thường
+Hero bị quái che
+Hiển thị silhouette riêng, opacity 55–70%
+Viền silhouette
+1–2 px ở độ phân giải game, không dùng viền đen
+Mob separation
+Khoảng cách tối thiểu thử nghiệm 0.5–0.7H giữa tâm chân các mob thường
+Mob bao vây
+Phân bổ vị trí tiếp cận quanh hero thay vì cùng một điểm
+H là chiều cao hiển thị thân nhân vật, không tính cánh, vũ khí và bóng.
+Đây là thông số khởi điểm để triển khai và kiểm thử, không phải số liệu đã được đo trực tiếp trong Unity.
+6. P1 — Polish để vượt 9.0/10
+ID
+Phụ trách
+Nội dung
+P1-01
+ART
+Giảm nhẹ highlight và viền đậm trên một số prop còn lệch style.
+P1-02
+ART
+Bổ sung họa tiết quảng trường trước lâu đài và khu bàn trà.
+P1-03
+ART + CODE
+Tạo cụm cảnh quan tự nhiên ở hai đầu cầu wafer.
+P1-04
+CODE
+Làm mềm cạnh bóng đổ của ghế, cây lớn và kiến trúc.
+P1-05
+CODE
+Tăng contact shadow sát chân vật thể thay vì tăng độ đậm toàn bộ bóng.
+P1-06
+CODE
+Tạo chuyển động kẹo trôi lệch vận tốc, góc và phase.
+P1-07
+CODE
+Giảm cảm giác lặp của vệt sáng trên chocolate.
+P1-08
+CODE
+Giới hạn mật độ cánh hoa bay trong khu combat.
+P1-09
+CODE
+Tạo biến thiên phase và biên độ cây lắc, giữ gốc cố định.
+P1-10
+ART + CODE
+Phân bố cụm hoa theo nhóm tự nhiên, tránh rải đều theo lưới.
+P1-11
+CODE
+Kiểm thử hơi nước ấm trà khi tích hợp vào build tiếp theo, không tính lỗi này vào Build 2.
+P1-12
+CODE
+Kiểm tra FPS, frame time và overdraw khi nhiều quái, particle và prop cùng xuất hiện.
+Các ảnh hiện tại hiển thị khoảng 56–60 FPS. Chưa có đủ dữ liệu để đánh giá hiệu năng ổn định trong combat hoặc trên thiết bị yếu.
+7. Những asset đã đạt — Không cần vẽ lại
+Asset
+Quyết định
+Sugar Gate
+DUYỆT
+Wafer Bridge
+DUYỆT
+Giant Teapot
+DUYỆT
+Bàn trà và ghế
+DUYỆT
+Hàng rào bánh kẹo
+DUYỆT
+Cây kẹo bông
+DUYỆT
+Kẹo gậy và đèn
+DUYỆT
+Sheet đá bánh quy mới
+DUYỆT
+Sheet cụm hoa / bụi cỏ
+DUYỆT
+Sheet decal vụn bánh
+DUYỆT
+Sheet cánh hoa bay
+DUYỆT
+Texture mặt đất hiện tại
+THAY THẾ BẰNG BẢN VẼ TAY
+Bố trí đá ven sông
+CẦN SỬA CODE
+Hệ thống che khuất trong combat
+CẦN SỬA CODE
+8. Lộ trình nghiệm thu Build 3
+Giai đoạn
+Điểm mục tiêu
+Build 1
+7.8/10
+Build 2 hiện tại
+8.4/10
+Build 2 + nền vẽ tay đạt chuẩn
+8.8–9.0/10
+Hoàn thành toàn bộ P0
+9.0–9.2/10
+Hoàn thành P0 + P1
+9.2–9.5/10
+Đây là dự báo chất lượng, không phải điểm được duyệt trước.
+Điều kiện nghiệm thu Art Final tôi đề xuất: tổng điểm ≥ 9.0, điểm nền ≥ 9.0, khớp style ≥ 9.0, chiều sâu ≥ 9.0, đọc gameplay ≥ 9.0 và không còn lỗi P0.
+9. Chốt quyết định Art Director
+Build 2: 8.4/10 — DUYỆT HƯỚNG PHÁT TRIỂN, CHƯA DUYỆT ART FINAL.
+Không cần tạo thêm hàng loạt sprite mới. Phần lớn asset hiện tại đã đủ chất lượng sản xuất.
+Build 3 chỉ cần tập trung vào ba nhiệm vụ quan trọng nhất:
+ART: Hoàn thành nền vẽ tay theo concept V3.0.
+CODE: Biến bờ sông từ các viên bánh quy rời rạc thành một cấu trúc địa hình liên tục, tự nhiên.
+CODE: Đảm bảo hero không biến mất giữa nhóm quái khi chiến đấu.
+Nếu hoàn thành tốt ba nhiệm vụ này, Sweet Citadel có khả năng vượt ngưỡng 9/10 mà không cần thay đổi kiến trúc, layout hay phong cách mỹ thuật đã duyệt.
+지금까지의 대화가 도움이 되었나요?
+ChatGPT는 실수할 수 있습니다. 중요한 정보는 확인하세요.
+최신 응답
+High

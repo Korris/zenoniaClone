@@ -1,0 +1,364 @@
+Sweet Citadel Mad Tea Plaza real-camera mockup verdicts, chat Tan Pham https://chatgpt.com/c/6b1fcc37-828c-83ec-b580-1f6c0b8c1a36 (14/12/2026). Refs: Beach 1 soft-cel in-game shot, concept V3.0, master layout V1.0; from V1.1 on, a tile-accurate blockout I drew from ChatGPT's layout coords (x85-116, y55-72, 32x18 tiles, 48 px/tile) and for V1.2 with hero 82 px / Gingerbread 106 px markers per ChatGPT's spec.
+
+=== sc-mock1-score-c (verbatim)
+ChatGPT đã nói:
+REVIEW — Mad Tea Plaza Camera Mockup V1.0
+Điểm tổng: 7.2/10 — KHÔNG DUYỆT.
+Ảnh đẹp về mặt mỹ thuật, nhưng mắc lỗi P0 nghiêm trọng về vị trí địa hình và tỷ lệ không gian. Đây vẫn là tranh concept được bố cục lại, chưa phải mockup camera gameplay chính xác theo Master Layout.
+1. Bảng chấm điểm
+Tiêu chí
+Điểm
+Nhận xét
+Khớp góc camera Beach 1
+8.5
+Hướng nhìn khá gần, nhưng sàn có cảm giác phối cảnh chưa đồng nhất.
+Khớp cỡ hero Beach 1
+8.0
+Hero hơi lớn nếu so theo chiều ngang khung hình.
+Khớp Master Layout V1.0
+3.0
+Sai nghiêm trọng vị trí sông, cầu và lâu đài.
+Khớp màu V3.0
+9.2
+Đúng hướng Vivid Cozy Fantasy.
+Khớp nét vẽ V3.0
+9.0
+Nét rõ, màu có chiều sâu, hơi bóng.
+Bàn trà khổng lồ đúng cỡ
+7.2
+Đúng cảm giác khổng lồ nhưng chưa đúng footprint 12 × 5 ô.
+Đọc gameplay
+8.6
+Bãi farm thoáng, nhân vật dễ nhìn.
+Khớp Monster Sheet V1.1
+6.8
+Gingerbread Guard đang dùng thiết kế cũ.
+Tổng
+7.2
+Không duyệt.
+2. Kiểm tra vị trí theo Master Layout
+Đối tượng
+Master Layout
+Mockup
+Kết quả
+Mad Tea Plaza
+X86–119, Y55–92
+Trung tâm ảnh
+Chưa đúng tương quan
+Sông sô-cô-la
+X42–49
+Sát bên trái quảng trường
+Sai P0
+Ba cầu wafer
+X42–49
+Cả ba xuất hiện trong ảnh
+Sai P0
+Lâu đài
+X85–119, Y0–30
+Ngay phía sau bàn trà
+Sai P0
+Bãi F2
+X92–107, Y64–75
+Phía nam bàn trà
+Đúng hướng
+R06
+X110–115, Y48–83
+Đường bên phải
+Đúng hướng
+R03
+Y78–83
+Đường phía dưới
+Đúng hướng
+R04
+Y48–53
+Không thể hiện rõ
+Chưa đạt
+Khoảng cách thực tế theo layout:
+Từ mép đông sông đến mép tây Mad Tea Plaza: 36 ô đất nằm giữa, tương đương 2.304 px world.
+Từ mép nam khu lâu đài đến mép bắc Mad Tea Plaza: 24 ô nằm giữa, tương đương 1.536 px world.
+Giữa cầu B01 và B03: khoảng 60 ô theo trục Y.
+Với camera gameplay Beach 1, khi đứng gần bàn trà không thể nhìn thấy cả sông, ba cây cầu và lâu đài như mockup vừa vẽ.
+Đây là lỗi lớn nhất. Nếu triển khai theo ảnh này, map sẽ bị thu nhỏ về mặt cảm nhận không gian, trái với yêu cầu ban đầu của người dùng.
+3. Kiểm tra cỡ hero và bàn trà
+Hero
+Ước lượng trực quan từ hai ảnh:
+Thông số
+Beach 1
+Mockup
+Chiều rộng ảnh
+1911 px
+1536 px
+Chiều cao ảnh
+800 px
+1024 px
+Chiều cao hero
+~90–100 px
+~85–95 px
+Hero / chiều rộng ảnh
+4.7–5.2%
+5.5–6.2%
+Hero / chiều cao ảnh
+11.3–12.5%
+8.3–9.3%
+Do hai ảnh khác tỷ lệ khung hình, không thể kết luận chính xác camera zoom chỉ bằng kích thước hero theo pixel.
+Nếu chuẩn hóa theo chiều ngang, hero mockup lớn hơn khoảng 15–20%. Nếu chuẩn hóa theo chiều dọc, hero lại nhỏ hơn. Vì vậy, chưa thể duyệt camera và cỡ hero nếu chưa khóa viewport theo Unity.
+Bàn trà
+Bàn trà nhìn đẹp và đủ khổng lồ, nhưng có một vấn đề trong chính Master Layout tôi đã đề xuất trước đó.
+Với hero cao 1.6–1.8 ô:
+Footprint bàn 12 ô tương đương chiều ngang khoảng 6.7–7.5H.
+Trong khi concept V1.2 đặt mục tiêu đường kính bàn 5.5–6.5H.
+Hai thông số chưa hoàn toàn đồng nhất. Cần lấy footprint 12 × 5 ô làm chuẩn kỹ thuật, sau đó kiểm tra kích thước sprite và phần nhô ra của mặt bàn trong Unity, thay vì tiếp tục ước lượng bằng ảnh concept.
+4. Các chỉnh sửa bắt buộc cho Mockup V1.1
+Ưu tiên
+Chỉnh sửa
+P0
+Loại bỏ hoàn toàn sông sô-cô-la và ba cây cầu khỏi khung hình.
+P0
+Loại bỏ lâu đài khỏi khung hình.
+P0
+Khóa tâm camera đề xuất tại (101,64), hướng bắc lên trên.
+P0
+Dựng khung cảnh trực tiếp từ tọa độ Master Layout trước khi vẽ art.
+P0
+Khóa footprint bàn trà tại X93–104, Y56–60.
+P0
+Giữ bãi F2 đúng 16 × 12 ô, không có prop cản đường.
+P1
+Dùng khung gameplay 16:9 để đối chiếu camera chính xác. Nếu xuất 1536 × 1024, mở rộng vùng nhìn theo chiều dọc thay vì đổi zoom.
+P1
+Gingerbread Guard phải có khiên sao tím, áo choàng tím và kiếm pha lê như Monster Sheet V1.1.
+P1
+Giữ R06 rộng 6 ô, R03/R04 rộng 6 ô ở phần nằm trong viewport.
+P1
+Giảm highlight trên ghế và ấm trà thêm 10–15%.
+P2
+Giảm mật độ hoa nhỏ ven đường 15%.
+5. Quyết định Art Director
+Không duyệt Mockup V1.0 làm chuẩn production.
+Duyệt màu sắc, nét vẽ và hướng thiết kế bàn trà. Không duyệt vị trí địa hình, camera và tỷ lệ theo layout.
+Bản V1.1 chỉ nên thể hiện một lát cắt nhỏ của Mad Tea Plaza, gồm bàn trà khổng lồ, bãi F2, đường lát bánh quy, đường vòng phía đông và các khu liền kề thực sự nằm trong tầm camera.
+Không cố nhồi các landmark của toàn map vào một khung hình. Người chơi phải di chuyển qua nhiều khung camera mới nhìn thấy hết các khu vực. Đó mới là cách tạo cảm giác map rộng thực sự.
+Mục tiêu Mockup V1.1: tổng ≥ 9.3/10, riêng độ chính xác Master Layout ≥ 9.5/10.
+ChatGPT có thể mắc lỗi. Hãy kiểm tra thông tin quan trọng.
+Phản hồi mới nhất
+Vừa
+sweet_citadel_master_layout.png
+Mở
+
+=== sc-mock11-c (verbatim)
+ChatGPT đã nói:
+Tôi chọn khung 1536 × 864 px (16:9), đúng blockout 32 × 18 ô, tương ứng 48 px/ô trên màn hình. Hero cao khoảng 77–86 px theo tỷ lệ 1,6–1,8 ô.
+Bãi F2 sẽ tiếp tục ra ngoài mép dưới ảnh, còn bộ bàn trà có thể vượt mép trên do chiều cao sprite. Không thu nhỏ vật thể để cố đưa toàn bộ vào khung hình.
+REVIEW — Mad Tea Plaza Mockup V1.1
+Điểm tổng: 8.2/10 — Chưa duyệt production. Đã sửa được lỗi địa lý nghiêm trọng của V1.0, nhưng camera, tỷ lệ hero và footprint vẫn chưa chính xác.
+Tiêu chí
+V1.0
+V1.1
+Nhận xét
+Khớp góc camera Beach 1
+8.5
+8.2
+Sàn vẫn hơi thiên về isometric.
+Khớp cỡ hero Beach 1
+8.0
+6.5
+Hero quá lớn so với blockout.
+Khớp Master Layout
+3.0
+8.0
+Đúng khu vực nhưng chưa đúng tỷ lệ ô.
+Khớp màu V3.0
+9.2
+9.3
+Màu đẹp, có chiều sâu.
+Khớp nét vẽ V3.0
+9.0
+9.0
+Tốt, hơi bóng ở bàn ghế.
+Bàn trà khổng lồ đúng cỡ
+7.2
+8.0
+Đúng thiết kế nhưng chưa đúng tương quan với hero.
+Đọc gameplay
+8.6
+8.5
+Thoáng nhưng chưa phân vùng bãi F2 rõ ràng.
+Khớp Monster Sheet V1.1
+6.8
+9.3
+Đúng khiên sao, áo choàng tím và kiếm pha lê.
+Tổng
+7.2
+8.2
+Chưa đạt 9.3.
+Kiểm tra các lỗi còn lại
+Ưu tiên
+Vấn đề
+Cách sửa
+P0
+Hero cao khoảng 130–140 px khi quy về khung rộng 1536 px.
+Giảm xuống 77–86 px, tương đương giảm khoảng 40%.
+P0
+Gingerbread Guard đang thấp hơn hero.
+Tăng tỷ lệ tương đối lên đúng 1.3H theo thiết kế đã duyệt.
+P0
+R06 chưa đủ rộng 6 ô.
+Khóa chiều rộng thông hành 288 px.
+P0
+F2 chưa có ranh giới nền rõ, xuất hiện cây và tường ở mép nam.
+Dùng nền bánh quy bơ nướng mịn, bãi tiếp tục ra ngoài mép dưới ảnh.
+P0
+Bàn trà và ghế chưa khớp chính xác footprint.
+Dựng trực tiếp theo blockout, không ước lượng bằng mắt.
+P1
+Sàn lát chéo quá rõ.
+Đồng nhất góc chiếu với Beach 1.
+P1
+Trang trí ven đường hơi dày.
+Giảm 15–20%.
+P1
+Bàn ghế còn hơi bóng.
+Giảm highlight 10–15%.
+Các kích thước vật thể trên ảnh là ước lượng thị giác, chưa phải kết quả đo collider trong Unity.
+Thông số bắt buộc cho bản tiếp theo
+Ở khung chuẩn 1536 × 864 px:
+Đối tượng
+Kích thước chuẩn
+1 ô map
+48 × 48 px
+Hero
+77–86 px cao
+Gingerbread Guard
+100–112 px cao
+Footprint bàn trà
+576 × 240 px
+R06
+288 px rộng
+F2 toàn phần
+768 × 576 px
+F2 nằm trong camera
+768 × 432 px
+Quyết định Art Director
+Duyệt màu sắc, nét vẽ, thiết kế bàn trà và Gingerbread Guard. Không duyệt tỷ lệ camera và bố cục production.
+Không còn lỗi sông, cầu và lâu đài xuất hiện sai vị trí.
+Không thay đổi Master Layout.
+Không thay đổi chuẩn Vivid Cozy Fantasy.
+Không tăng kích thước hero để khoe chi tiết trang phục.
+Vấn đề hiện tại không nằm ở chất lượng mỹ thuật mà nằm ở độ chính xác không gian. Mockup tiếp theo phải ưu tiên đúng tọa độ và tỷ lệ hơn vẻ đẹp của một bức tranh minh họa.
+ChatGPT có thể mắc lỗi. Hãy kiểm tra thông tin quan trọng.
+Phản hồi mới nhất
+Vừa
+sweet_citadel_master_layout.png
+Mở
+
+=== sc-mock12 V1.2 (verbatim)
+ChatGPT đã nói:
+REVIEW — Mad Tea Plaza Mockup V1.2
+Điểm tổng: 8.0/10 — KHÔNG DUYỆT. Bản vẽ vẫn không tuân thủ kích thước và vị trí trên blockout, mặc dù chất lượng mỹ thuật tốt.
+1. Bảng chấm điểm
+Tiêu chí
+V1.1
+V1.2
+Khớp góc camera Beach 1
+8.2
+8.0
+Khớp cỡ hero Beach 1
+6.5
+6.0
+Khớp Master Layout
+8.0
+7.5
+Khớp màu V3.0
+9.3
+9.3
+Khớp nét vẽ V3.0
+9.0
+9.0
+Bàn trà khổng lồ đúng cỡ
+8.0
+8.2
+Đọc gameplay
+8.5
+8.0
+Khớp Monster Sheet V1.1
+9.3
+9.5
+Tổng
+8.2
+8.0
+2. Kiểm tra kích thước so với blockout
+Ước lượng trực quan khi quy ảnh về chiều rộng 1536 px:
+Đối tượng
+Yêu cầu
+V1.2 thực tế
+Kết quả
+Hero
+82 px
+~130 px
+Sai P0
+Gingerbread Guard
+106 px
+~125 px
+Sai P0
+Tỷ lệ quái/hero
+1.3H
+~0.96H
+Sai P0
+R06
+288 px
+~190–220 px
+Sai P0
+Bãi F2
+768 px rộng
+Không phân vùng rõ
+Sai P0
+Footprint bàn
+576 × 240 px
+Không xác định chính xác
+Chưa đạt
+Nền bánh quy bơ nướng
+Mịn, không lát ô
+Lát ô toàn bộ
+Sai P0
+3. Vấn đề còn lại
+Hero vẫn lớn hơn yêu cầu khoảng 59%.
+Gingerbread Guard chưa lớn hơn hero đúng tỷ lệ.
+Vị trí nhân vật bị dịch chuyển so với blockout.
+Đường R06 bị uốn cong và thu hẹp.
+Sàn vẫn thiên về phối cảnh isometric.
+Trang trí ven đường quá dày.
+Bãi F2 chưa có chất liệu nền riêng.
+4. Quyết định thay đổi phương pháp production
+Không tiếp tục vẽ lại toàn cảnh bằng phương pháp tạo ảnh tự do. Hai vòng vừa rồi cho thấy phương pháp này không đảm bảo chính xác tọa độ và kích thước pixel.
+Tôi đề xuất chuyển sang dựng mockup theo từng lớp:
+Layer
+Cách thực hiện
+L0 — Terrain
+Nền 1536 × 864, dựng chính xác theo blockout.
+L1 — Road
+R06 rộng đúng 288 px.
+L2 — Farm
+F2 rộng 768 px, nền bánh quy bơ nướng.
+L3 — Landmark
+Vẽ bàn trà và bốn ghế thành asset riêng.
+L4 — Decoration
+Đặt prop theo tọa độ cho phép.
+L5 — Hero
+Ghép sprite game thật, cao 82 px.
+L6 — Monster
+Ghép Gingerbread Guard cao 106 px.
+L7 — Lighting
+Bóng tiếp xúc, bóng silhouette và ánh sáng môi trường.
+Các lớp được ghép bằng code để khóa tọa độ và kích thước, thay vì yêu cầu AI tự ước lượng.
+Chốt Art Director:
+Duyệt style V3.0.
+Duyệt thiết kế bàn trà.
+Duyệt Gingerbread Guard V1.1.
+Giữ nguyên Master Layout.
+Không duyệt Mockup V1.2.
+Bước tiếp theo nên là sản xuất asset riêng và ghép mockup kỹ thuật bằng code. Đây là cách đáng tin cậy hơn để đạt độ chính xác gameplay ≥ 9.5/10 mà không phải tiếp tục sửa những lỗi tỷ lệ tương tự.
+ChatGPT có thể mắc lỗi. Hãy kiểm tra thông tin quan trọng.
+Phản hồi mới nhất
+Vừa
+sweet_citadel_master_layout.png
+Mở

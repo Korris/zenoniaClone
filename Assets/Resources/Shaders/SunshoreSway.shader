@@ -15,6 +15,7 @@ Shader "ZenoniaProto/SunshoreSway"
         _Phase ("Phase (0..1)", Float) = 0
         _Pivot ("Bend starts at uv.y", Float) = 0
         _Gust ("Gust share", Float) = 1
+        _Fade ("Opacity (Sweet Citadel: thinned while the hero is behind)", Float) = 1
     }
     SubShader
     {
@@ -31,7 +32,7 @@ Shader "ZenoniaProto/SunshoreSway"
             #include "UnitGrade.cginc"
 
             sampler2D _MainTex;
-            float _Amp, _Period, _Phase, _Pivot, _Gust;
+            float _Amp, _Period, _Phase, _Pivot, _Gust, _Fade;
             float _SunshoreGust;
 
             struct appdata { float4 vertex : POSITION; float2 uv : TEXCOORD0; };
@@ -58,6 +59,7 @@ Shader "ZenoniaProto/SunshoreSway"
             {
                 fixed4 c = tex2D(_MainTex, i.uv);
                 c.rgb = UnitGradeApply(c.rgb, i.bounce);
+                c.a *= _Fade;
                 c.rgb *= c.a;
                 return c;
             }

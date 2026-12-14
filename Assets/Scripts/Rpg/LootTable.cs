@@ -166,6 +166,15 @@ namespace ZenoniaProto.Rpg
             { "sunReefShaman", new MonsterLootDef { Type = "sunReefShaman", Exp = 451, GoldMin = 32, GoldMax = 66, ItemLevel = 23, UpgradeStone = 0.06 } },
             { "sunCoconutBruiser", new MonsterLootDef { Type = "sunCoconutBruiser", Exp = 538, GoldMin = 38, GoldMax = 78, ItemLevel = 24, UpgradeStone = 0.08 } },
             { "sunSuncrestColossus", new MonsterLootDef { Type = "sunSuncrestColossus", Exp = 2428, GoldMin = 173, GoldMax = 353, ItemLevel = 26, IsBoss = true, HpPotion = 1, MpPotion = 1, UpgradeStone = 1, StoneCount = 2 } },
+            // Sweet Citadel map 1 (14/12/2026, Lv19-25): the same line (EXP 14L, gold L..2L+1) x the role factor (normals x1-1.05, elites x1.4-1.6),
+            // the boss Duchess Marzipan on the king's factor (x6.67) with his sure drops
+            { "sweetPuddingPuff", new MonsterLootDef { Type = "sweetPuddingPuff", Exp = 266, GoldMin = 19, GoldMax = 39, ItemLevel = 19 } },
+            { "sweetGingerbreadGuard", new MonsterLootDef { Type = "sweetGingerbreadGuard", Exp = 294, GoldMin = 20, GoldMax = 41, ItemLevel = 20 } },
+            { "sweetTeacupMimic", new MonsterLootDef { Type = "sweetTeacupMimic", Exp = 309, GoldMin = 21, GoldMax = 43, ItemLevel = 21 } },
+            { "sweetMacaronHopper", new MonsterLootDef { Type = "sweetMacaronHopper", Exp = 323, GoldMin = 22, GoldMax = 45, ItemLevel = 22 } },
+            { "sweetSugarKnight", new MonsterLootDef { Type = "sweetSugarKnight", Exp = 451, GoldMin = 32, GoldMax = 66, ItemLevel = 23, UpgradeStone = 0.06 } },
+            { "sweetRoyalCakeGolem", new MonsterLootDef { Type = "sweetRoyalCakeGolem", Exp = 538, GoldMin = 38, GoldMax = 78, ItemLevel = 24, UpgradeStone = 0.08 } },
+            { "sweetDuchessMarzipan", new MonsterLootDef { Type = "sweetDuchessMarzipan", Exp = 2335, GoldMin = 167, GoldMax = 340, ItemLevel = 25, IsBoss = true, HpPotion = 1, MpPotion = 1, UpgradeStone = 1, StoneCount = 2 } },
         };
 
         public static MonsterLootDef For(string type) { MonsterLootDef d; return type != null && Table.TryGetValue(type, out d) ? d : null; }

@@ -84,6 +84,7 @@ namespace ZenoniaProto
                 });
             }
             SunshoreGroundCover.AddCasters(map, list);
+            SweetCitadelDecor.AddCasters(map, list);   // Sweet Citadel bushes / flower bushes / jars (render-only decor, sub-tile)
             return list;
         }
 

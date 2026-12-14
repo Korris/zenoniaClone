@@ -1,0 +1,158 @@
+https://chatgpt.com/c/6b1fdadb-cbb4-83ec-80c8-785a32aead57
+
+thì ghi DUYỆT.
+ChatGPT đã nói:
+ART REVIEW — Pudding Puff (Lv19)
+
+Đánh giá nghiêm khắc ở đúng cỡ trong game, đối chiếu với Monster Sheet V1.1 và hero Astral Kin, sau khi giảm viền ngoài 10%.
+
+Tiêu chí
+
+	
+
+Điểm /10
+
+	
+
+Nhận xét
+
+
+
+
+1. Khớp thiết kế V1.1
+
+	
+
+9.4
+
+	
+
+Giữ đúng nhận diện, chất pudding mềm, độ bóng đã tiết chế tốt.
+
+
+
+
+2. Đồng nhất giữa các frame
+
+	
+
+9.2
+
+	
+
+Tỉ lệ thân ổn định, biến dạng có chủ đích, đường chân hợp lý.
+
+
+
+
+3. Không giống sticker
+
+	
+
+9.2
+
+	
+
+Viền màu ấm, phân khối tự nhiên, không có cảm giác viền bao cứng.
+
+
+
+
+4. Hợp style hero Astral Kin
+
+	
+
+9.3
+
+	
+
+Soft cel shading và soft line art đồng nhất tốt với hero.
+
+
+
+
+5. Chuyển động WALK
+
+	
+
+9.3
+
+	
+
+Đọc rõ chu kỳ nhún, bật, lơ lửng và tiếp đất.
+
+
+
+
+6. Chuyển động ATTACK
+
+	
+
+8.8
+
+	
+
+Đọc được đòn nhảy đè nhưng lực va chạm và hướng lao chưa thật mạnh.
+
+Điểm tổng — trung bình 6 tiêu chí
+9.20/10
+DUYỆT
+Không-sticker: 9.2/10 — đạt yêu cầu bắt buộc.
+Mục dưới 9 — ATTACK
+
+Frame cần cải thiện
+
+	
+
+Chỉnh sửa đề xuất
+
+
+
+
+Hàng 1–4, F3 (cột 11 ảnh 1)
+
+	
+
+Thân cần bẹt thêm 8–10%, rộng thêm 5–8% để phân biệt rõ lực đè với F1 lấy đà.
+
+
+
+
+Hàng 3–4, F2 (cột 10 ảnh 1)
+
+	
+
+Nghiêng thân thêm 8–12° về hướng tấn công. Hiện vẫn hơi giống nhảy tại chỗ.
+
+
+
+
+Hàng 3–4, F3 (cột 11 ảnh 1)
+
+	
+
+Kem và cherry cần nảy lệch ngược hướng lao để thể hiện quán tính tốt hơn.
+
+Đây đều là P2 — tinh chỉnh không bắt buộc. Không có lỗi P0/P1.
+
+Quyết định art director
+
+IDLE: DUYỆT.
+
+WALK: DUYỆT.
+
+ATTACK: DUYỆT.
+
+Không cần vẽ lại sheet nào. Giữ nguyên scale và mức giảm viền hiện tại. Phần lực va chạm còn thiếu của ATTACK có thể bổ sung bằng VFX tiếp đất trong Unity.
+
+Điểm chuyển động hiện được đánh giá qua các frame tĩnh, chưa tính timing và VFX khi chạy animation thực tế.
+
+CHỐT Pudding Puff V1.0 — Production Ready.
+
+ChatGPT có thể mắc lỗi. Hãy kiểm tra thông tin quan trọng.
+Phản hồi mới nhất
+
+
+
+
+Vừa

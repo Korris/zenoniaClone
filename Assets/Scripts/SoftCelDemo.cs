@@ -8,8 +8,9 @@ namespace ZenoniaProto
     /// DEMO SWITCH (14/12/2026, user: "Vivid Chibi Fantasy — Soft Cel V2.0" demo on Beach 1, idle-down only; ChatGPT art director,
     /// docs/reference/art-direction/soft-cel-demo/). `--soft-cel` (never in a release build) swaps textures for their soft-cel twins:
     /// SpriteSheet.TryLoad first looks for Resources/SoftCel/&lt;same path&gt; (Beach 1 ground chunks + minimap, Sunshore plants / chairs /
-    /// umbrellas, ground-cover atlas, the four Beach 1 monster idle sheets), the Warrior draws the test skin "greatsword-soft-cel" (idle-down
-    /// redraw). Only the idle-DOWN cells are redrawn: every other dir / anim keeps the current art (ChatGPT's call). Without the flag
+    /// umbrellas, ground-cover atlas, ALL sheets of the four Beach 1 monsters: walk / idle / attack / Puffle blink, "Monster Soft Cel 65% —
+    /// Grade Plus V2.0"), the Warrior draws the test skin "greatsword-soft-cel" (idle-down redraw; other hero dirs / anims keep the current
+    /// art). Without the flag
     /// nothing changes: the approved art is untouched. Built by Tools/build-soft-cel-demo.py.
     /// </summary>
     public static class SoftCelDemo

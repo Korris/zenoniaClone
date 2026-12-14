@@ -19,6 +19,7 @@ namespace ZenoniaProto
         public static bool TryGet(string type, out Spec s)
         {
             string t = type ?? "";
+            if (t.StartsWith("scp", System.StringComparison.Ordinal)) return TryGetSweet(t, out s); // Sweet Citadel props never take a beach row ('Chair', 'Star')
             if (SoftCelDemo.Active && TryGetSoftCel(t, out s)) return true; // `--soft-cel` demo: Shadow & Grounding V3.0
             if (Has(t, "Palm")) s = new Spec(0.52f, 0.46f, 0.55f);
             else if (Has(t, "Umbrella")) s = new Spec(0.48f, 0.43f, 0.62f);
@@ -47,6 +48,26 @@ namespace ZenoniaProto
             else if (Has(t, "Chair")) s = new Spec(0.36f, 0.28f, 0.32f);
             else if (Has(t, "ssbBush")) s = new Spec(0.36f, 0.24f, 0.28f);
             else if (Has(t, "BladeGrass") || Has(t, "ssbGrass") || Has(t, "Wildflower") || Has(t, "ssbFlowers") || Has(t, "Roundleaf") || Has(t, "Creeper")) s = new Spec(0.30f, 0.16f, 0.18f);
+            else { s = default(Spec); return false; }
+            return true;
+        }
+
+        /// <summary>Sweet Citadel map 1 (14/12/2026, ChatGPT ground review P0 for the code side, docs/reference/art-direction/sweet-citadel-map/sweet-citadel-kit-verdicts-chatgpt.txt):
+        /// contact trees 0.25-0.35, lamps 0.20-0.28, lollipops 0.18-0.25, flower bushes 0.15-0.22; silhouette casts 0.16-0.24 in the Beach 1 direction.
+        /// The tea table / chairs cast their own silhouettes (no single ellipse under the set). Flat pieces (bridges, stairs, rug, crumbs, small flowers): none.</summary>
+        static bool TryGetSweet(string t, out Spec s)
+        {
+            if (Has(t, "CottonTree")) s = new Spec(0.30f, 0.22f, 0.45f);
+            else if (Has(t, "CandyLamp")) s = new Spec(0.24f, 0.20f, 0.50f);
+            else if (Has(t, "Lollipop") || Has(t, "CandyCane")) s = new Spec(0.22f, 0.18f, 0.45f);
+            else if (Has(t, "FlowerBush") || Has(t, "Bush") || Has(t, "Gumdrop") || Has(t, "CreamBulb")) s = new Spec(0.18f, 0.16f, 0.25f);
+            else if (Has(t, "BankStone")) s = new Spec(0.26f, 0.16f, 0.25f);
+            else if (Has(t, "ClumpCrumb")) { s = default(Spec); return false; }   // flat crumb decals
+            else if (Has(t, "Clump")) s = new Spec(0.18f, 0.14f, 0.22f);
+            else if (Has(t, "TeaTable") || Has(t, "TeaChair")) s = new Spec(0.30f, 0.20f, 0.35f);
+            else if (Has(t, "CandyWall") || Has(t, "CandyTower") || Has(t, "CandyFence") || Has(t, "SugarGate") || Has(t, "CastleFacade") || Has(t, "RoyalBakery") || Has(t, "ChessHorse"))
+                s = new Spec(0.28f, 0.20f, 0.30f);
+            else if (Has(t, "CookieRock") || Has(t, "CandyJar") || Has(t, "BreadBasket") || Has(t, "BreadCart") || Has(t, "Chest")) s = new Spec(0.26f, 0.18f, 0.32f);
             else { s = default(Spec); return false; }
             return true;
         }

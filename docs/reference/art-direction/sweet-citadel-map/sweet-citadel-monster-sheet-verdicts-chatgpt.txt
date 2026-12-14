@@ -1,0 +1,305 @@
+Sweet Citadel monster sheet verdicts, chat Tan Pham https://chatgpt.com/c/6b1fcc37-828c-83ec-b580-1f6c0b8c1a36 (14/12/2026). User: 'quái vật cũng làm 1 cái monster sheet giống beach-monster-sheet cho tui'; refs sent: beach-tone/beach-monsters-sheet-chatgpt.png (format) + Astral Kin hero board (line standard); style = V3.0 Vivid Cozy Fantasy.
+
+=== V1.0 sweet-citadel-monster-sheet-v1.png (verbatim)
+ChatGPT đã nói:
+REVIEW — Sweet Citadel Monster Sheet V1.0
+Điểm tổng: 8.8/10 — Duyệt hướng thiết kế, chưa duyệt toàn bộ để sản xuất sprite.
+Bộ quái có bản sắc riêng, phù hợp chủ đề lâu đài bánh kẹo và tiệc trà. Tuy nhiên, khi so trực tiếp với hero Astral Kin, một số quái vẫn hơi bóng, viền đều và mang cảm giác sticker.
+1. Chấm điểm theo tiêu chí
+Tiêu chí
+Điểm
+Nhận xét
+Hợp style Astral Kin
+8.7
+Đúng tỷ lệ chibi, nhưng nét chưa mềm tự nhiên như hero.
+Không giống sticker
+8.2
+Bốn quái hàng trên còn hơi bóng và viền cứng.
+Khớp map V3.0
+9.2
+Bảng màu và chất liệu rất hợp môi trường.
+Thiết kế có hồn
+8.9
+Biểu cảm tốt, phân biệt được tính cách.
+Dễ đọc silhouette
+9.3
+Hình khối đa dạng, dễ nhận diện khi thu nhỏ.
+Tính độc đáo
+8.7
+Không thấy dấu hiệu sao chép trực tiếp phim hay game cụ thể, nhưng một số thiết kế còn phổ thông.
+Tổng
+8.8
+Cần chỉnh thêm một vòng.
+2. Chấm điểm từng quái
+Quái
+Điểm
+Nhận xét
+Pudding Puff
+8.5
+Dễ thương nhưng quá bóng, giống sticker pudding.
+Gingerbread Guard
+8.6
+Biểu cảm tốt, nhưng thiết kế người bánh gừng còn phổ thông.
+Teacup Mimic
+9.2
+Có hồn, đôi mắt trong tách trà tạo cảm giác bí ẩn rất tốt.
+Macaron Hopper
+8.3
+Dễ thương nhưng đơn giản quá, thiếu cá tính riêng của Astral Kin.
+Sugar Knight
+9.1
+Silhouette tốt, giáp kẹo đẹp, đúng chất Fantasy RPG.
+Royal Cake Golem
+9.3
+Quái thường và tinh anh có thiết kế tốt nhất bộ. Vừa đáng yêu vừa có sức nặng.
+Duchess Marzipan
+8.9
+Rất đẹp và có bản sắc, nhưng hơi giống một hero mặc costume cao cấp hơn boss.
+Ba thiết kế tốt nhất: Royal Cake Golem, Teacup Mimic và Sugar Knight.
+3. Đề xuất cấp độ chính thức
+Tôi đề xuất Sweet Citadel là vùng Lv.19–25, tiếp nối dải cấp độ Lv.12–18 của Beach. Đây là đề xuất progression, chưa phải cấp độ đã được xác nhận trong hệ thống world map hiện tại.
+Quy ước H = chiều cao hero trong game.
+Quái
+Lv mới
+Phân loại
+Chiều cao
+Pudding Puff
+19
+Thường
+0.9H
+Gingerbread Guard
+20
+Thường
+1.3H
+Teacup Mimic
+21
+Thường
+1.4H
+Macaron Hopper
+22
+Thường
+1.2H
+Sugar Knight
+23
+Tinh anh
+1.8H
+Royal Cake Golem
+24
+Tinh anh
+2.3H
+Duchess Marzipan
+25
+Boss
+3.5H
+Kích thước trên sheet hiện tại chỉ phục vụ trình bày concept, chưa phải tỷ lệ kích thước thực tế trong game.
+4. Những điểm cần sửa ở Monster Sheet V1.1
+Ưu tiên
+Đối tượng
+Chỉnh sửa
+P0
+Toàn bộ quái
+Giảm độ đậm viền 15–20%, dùng viền màu theo chất liệu thay vì viền nâu đồng đều.
+P0
+Toàn bộ quái
+Giảm highlight 30–35%, ưu tiên chất liệu vẽ tay, không blur.
+P1
+Pudding Puff
+Giảm độ bóng thân 40%, thêm kết cấu pudding nhẹ, tăng bất đối xứng lớp kem.
+P1
+Gingerbread Guard
+Thêm kết cấu bánh nướng, giảm đường viền kem trắng, làm trang bị có bản sắc thiên văn.
+P1
+Teacup Mimic
+Giữ thiết kế, giảm bóng sứ 20%.
+P1
+Macaron Hopper
+Thêm đuôi kem xoắn, tai bất đối xứng, tăng biểu cảm tinh nghịch.
+P1
+Sugar Knight
+Làm giáp giống kẹo cứng hơn kim loại sơn hồng.
+P1
+Royal Cake Golem
+Giữ silhouette, giảm chi tiết kem và nơ khoảng 15%.
+P1
+Duchess Marzipan
+Tăng uy quyền, mũ đổi thành vương miện bánh kẹo, quyền trượng mang hình thìa trà hoàng gia; giảm nơ và hoa 20%.
+P1
+Bảng tên
+Đổi Lv.19–25 nếu chốt dải cấp độ này.
+5. Chuẩn nét vẽ cần đạt
+Khi so với hero Astral Kin, quái cần có cùng ngôn ngữ hội họa:
+Soft Line Art: nét có độ đậm nhạt tự nhiên, không viền cứng như sticker.
+Soft Cel Shading: 2–3 tầng màu chính, giữ thể tích hình khối.
+Vivid Cozy Fantasy: màu rực rỡ vừa phải, không phủ sương trắng, không bạc màu.
+Giữ tương phản silhouette để đọc tốt khi thu nhỏ trong game.
+Không làm quái quá đơn giản theo kiểu mascot game mobile casual.
+6. Quyết định Art Director
+DUYỆT:
+Danh sách 6 quái và 1 boss.
+Hướng thiết kế tổng thể.
+Bảng màu và chủ đề.
+Hình khối cơ bản của từng quái.
+Định dạng trình bày Monster Sheet.
+CHƯA DUYỆT:
+Kỹ thuật nét vẽ và độ bóng.
+Thiết kế cuối của Macaron Hopper.
+Thiết kế cuối của Duchess Marzipan.
+Sản xuất sprite Idle / Walk / Attack.
+Tôi muốn giữ nguyên cả bảy quái, không thay thế con nào. Bộ này có tiềm năng đạt chất lượng cao hơn Beach Monster Sheet nếu xử lý tốt nét vẽ và chất liệu.
+Mục tiêu V1.1: tổng ≥ 9.3/10, riêng tiêu chí không giống sticker ≥ 9.2/10.
+ChatGPT có thể mắc lỗi. Hãy kiểm tra thông tin quan trọng.
+Phản hồi mới nhất
+Vừa
+
+=== V1.1 sweet-citadel-monster-sheet-v1.1.png (verbatim) = 9.2 DUYỆT
+ChatGPT đã nói:
+REVIEW — Sweet Citadel Monster Sheet V1.1
+Điểm tổng: 9.2/10 — DUYỆT THIẾT KẾ QUÁI. So với V1.0 (8.8/10), bản này có bản sắc Astral Kin rõ hơn, chất liệu tốt hơn và phân cấp giữa quái thường, tinh anh, boss thuyết phục hơn. Tuy nhiên, vẫn chưa đạt hoàn toàn mục tiêu 9.3.
+1. Chấm điểm theo tiêu chí cũ
+Tiêu chí
+V1.0
+V1.1
+Nhận xét
+Hợp style Astral Kin
+8.7
+9.1
+Họa tiết thiên văn và ngôn ngữ thiết kế gần hero hơn.
+Không giống sticker
+8.2
+8.8
+Viền mềm hơn, nhưng một số bề mặt vẫn quá bóng.
+Khớp map V3.0
+9.2
+9.5
+Rất hợp Vivid Cozy Fantasy.
+Thiết kế có hồn
+8.9
+9.4
+Tính cách từng quái rõ ràng hơn.
+Dễ đọc silhouette
+9.3
+9.4
+Hình khối đặc trưng, phân biệt tốt.
+Độc đáo, không chép phim/game
+8.7
+9.2
+Có bản sắc riêng rõ hơn, không thấy dấu hiệu sao chép trực tiếp thiết kế cụ thể.
+Tổng
+8.8
+9.2
++0.4 điểm
+2. Chấm điểm từng quái
+Quái
+Lv
+V1.0
+V1.1
+Nhận xét
+Pudding Puff
+19
+8.5
+8.8
+Mềm mại hơn nhưng thân và cherry vẫn khá bóng.
+Gingerbread Guard
+20
+8.6
+9.2
+Kết cấu bánh nướng, khiên sao và áo choàng rất hợp Astral Kin.
+Teacup Mimic
+21
+9.2
+9.3
+Bí ẩn, có hồn, silhouette đặc trưng.
+Macaron Hopper
+22
+8.3
+9.3
+Tai bất đối xứng, đuôi kem và biểu cảm tinh nghịch cải thiện rất rõ.
+Sugar Knight
+23
+9.1
+9.2
+Vũ khí kẹo kết tinh đẹp, nhưng mũ giáp vẫn hơi giống kim loại.
+Royal Cake Golem
+24
+9.3
+9.5
+Khối bánh chắc chắn, có sức nặng, ra chất quái tinh anh.
+Duchess Marzipan
+25
+8.9
+9.4
+Uy quyền hơn, quyền trượng thìa trà độc đáo, xứng đáng làm boss.
+Thiết kế tốt nhất: Royal Cake Golem.
+Tiến bộ nhiều nhất: Macaron Hopper (+1.0 điểm).
+Thiết kế yếu nhất: Pudding Puff (8.8 điểm).
+3. Kiểm tra các chỉnh sửa đã yêu cầu
+Hạng mục
+Mức độ hoàn thành
+Viền nhẹ theo màu chất liệu
+Đạt phần lớn
+Highlight giảm 30–35%
+Đạt một phần, vẫn còn bóng
+Pudding bớt bóng
+Chưa đạt hoàn toàn
+Gingerbread có kết cấu bánh nướng
+Đạt
+Dấu ấn thiên văn Astral Kin
+Đạt tốt
+Macaron tai bất đối xứng, đuôi kem
+Đạt tốt
+Sugar Knight ra chất kẹo cứng
+Đạt phần lớn
+Golem giảm kem và nơ
+Đạt tốt
+Duchess có vương miện và quyền trượng thìa trà
+Đạt, nhưng vẫn còn vành mũ lớn
+Duchess giảm nơ và hoa
+Đạt
+Lv.19–25
+Đạt hoàn toàn
+Định dạng Monster Sheet
+Đạt
+Các mức giảm highlight và độ đậm viền được đánh giá bằng thị giác, chưa phải số đo pixel chính xác.
+4. Điểm yếu còn lại cần xử lý
+Không còn lỗi P0 về concept. Các lỗi P1 và P2 có thể sửa trực tiếp khi vẽ sprite riêng.
+Ưu tiên
+Đối tượng
+Chỉnh sửa từ V1.1
+P1
+Pudding Puff
+Giảm highlight thân thêm 25–30%, cherry thêm 20%.
+P1
+Toàn bộ quái
+Giảm độ đậm viền ngoài thêm 8–12%, giữ nét rõ, không blur.
+P1
+Sugar Knight
+Giảm cảm giác kim loại của mũ giáp, tăng chất liệu kẹo cứng màu hổ phách.
+P1
+Duchess Marzipan
+Thu vành mũ 20–25% để vương miện nổi bật hơn.
+P1
+Duchess Marzipan
+Giảm 15–20% chi tiết nhỏ trên váy để dễ đọc ở kích thước gameplay.
+P2
+Gingerbread Guard
+Giảm chiều rộng áo choàng 10% để không giống hero Warrior quá nhiều.
+P2
+Macaron Hopper
+Giảm độ bóng tai và vỏ bánh thêm 15%.
+5. So với hero Astral Kin và Beach Monster Sheet
+V1.1 đã có ngôn ngữ thiết kế riêng của Astral Kin nhờ họa tiết ngôi sao, áo choàng, pha lê và trang bị fantasy.
+Tuy nhiên, hero Astral Kin vẫn có nét vẽ mộc mạc, độ đậm nhạt tự nhiên và chất liệu lì hơn. Monster Sheet V1.1 vẫn hơi thiên về minh họa quảng bá, đặc biệt ở nhóm quái thường.
+So với Beach Monster Sheet, tôi đánh giá Sweet Citadel V1.1 nhỉnh hơn về tính đồng nhất chủ đề, phân cấp quái và bản sắc fantasy.
+6. Quyết định Art Director
+DUYỆT — Toàn bộ 7 thiết kế quái.
+DUYỆT — Dải cấp độ Lv.19–25.
+DUYỆT — Phân cấp 4 quái thường, 2 tinh anh, 1 boss.
+DUYỆT — Bảng màu Vivid Cozy Fantasy.
+DUYỆT — Monster Sheet V1.1 làm ảnh tham chiếu production.
+CHƯA DUYỆT — Chất lượng sprite gameplay cuối cùng, cần kiểm tra khi thu nhỏ và ghép vào map V3.0.
+Không cần vẽ lại Monster Sheet V1.2. Giữ nguyên thiết kế hiện tại và xử lý các lỗi nhỏ khi vẽ từng quái riêng.
+Mục tiêu khi sản xuất sprite Idle / Walk / Attack là đạt 9.4/10, đặc biệt tiêu chí không giống sticker phải đạt tối thiểu 9.2/10.
+Sweet Citadel hiện đã có hai chuẩn art chính thức: Map Concept V3.0 (9.1/10) và Monster Sheet V1.1 (9.2/10).
+ChatGPT có thể mắc lỗi. Hãy kiểm tra thông tin quan trọng.
+Phản hồi mới nhất
+Vừa

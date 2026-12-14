@@ -62,7 +62,7 @@ namespace ZenoniaProto
         /// docs/reference/art-direction/beach-tone/sunshore-beach/sunshore-sticker-verdict-chatgpt.txt section 5 P1): warm sand shade #947454, firm narrow
         /// contact ellipse under units (alpha 0.32, depth 0.26 x width, 1-2 px rim) plus a directional cast toward the painted sun (down-right like the
         /// rocks in the picture, 0.42 H long, alpha 0.21) for heroes, monsters, palms and props alike. `--beach-harmony off` = the shared 2D values (A/B).</summary>
-        public static bool Sunshore { get { Parse(); return !Ro3 && !beachOff && SunshoreBeachMap.Is(MapRegistry.Current); } }
+        public static bool Sunshore { get { Parse(); return !Ro3 && !beachOff && (SunshoreBeachMap.Is(MapRegistry.Current) || SweetCitadel1Map.Is(MapRegistry.Current)); } }   // + Sweet Citadel map 1 (14/12/2026, living world plan 4: "bóng đổ dùng hệ thống Beach 1"; its own rows in SunshoreShadowProfile.TryGetSweet)
         public static Color SunshoreTint { get { return SoftCelDemo.Active ? SoftCelTint : SunshoreTintV2; } }   // `--soft-cel` demo: V3.0 cast #795361
         static readonly Color SunshoreTintV2 = Hex(0x68, 0x4B, 0x58), SoftCelTint = Hex(0x79, 0x53, 0x61);   // V2.0 (13/12): purple-brown multiply like tong-mau; #947454 at 0.28 darkened sand only 12-19 %
         // casts at the top of the verdict's range (0.50 H, alpha 0.24): at 0.42 / 0.21 the unit cast hid under the sprite (debug shots 12/12, `--shadow-debug 2`)

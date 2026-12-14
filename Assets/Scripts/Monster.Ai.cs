@@ -85,7 +85,7 @@ namespace ZenoniaProto
                     if (homeDist > def.LeashRange) { Enter(State.Return, 0f); break; }
                     if (def.UsesSkills && TryBeginWantedSkill()) break; // telegraph started: stands still until it lands
                     if (def.Ranged != null ? CanShoot(hero) : dist <= def.AttackRange || TouchesHero(hero, BodyCollisionRules.TouchStrikeSlack)) { Enter(State.Windup, def.WindupMs); break; } // ranged (Monster.Ranged.cs): stops at its range with a clear line
-                    if (dist > 0.001f) dir = toHero / dist;
+                    if (dist > 0.001f) dir = ApproachDir(toHero, dist);
                     factor = ChaseSpeedFactor;
                     break;
                 case State.Windup:
@@ -146,10 +146,26 @@ namespace ZenoniaProto
             if (BossFacingLog.On) facingLog.Turns++;
         }
 
+        /// <summary>Sweet Citadel map 1 (14/12/2026, ChatGPT in-game review P0-04: "the hero vanished in the crowd"): monsters keep ~0.55 H (20 units) between
+        /// their feet and approach from spread spots round the hero. Every other map keeps the old spacing (0 = no extra).</summary>
+        static float CrowdSpacing { get { return SweetCitadel1Map.Is(MapRegistry.Current) ? 20f : 0f; } }
+
+        /// <summary>Chase heading. Sweet Citadel: while farther than 1.2 x its reach, a monster heads for its own spot on a ring round the hero (golden-angle
+        /// slot from its net id, radius 0.8 x its reach) instead of the hero's feet, so a pack fans out round the hero; close in, straight at the hero.</summary>
+        Vector2 ApproachDir(Vector2 toHero, float dist)
+        {
+            if (CrowdSpacing <= 0f || dist <= def.AttackRange * 1.2f) return toHero / dist;
+            float a = NetId * 2.39996f;
+            Vector2 aim = toHero + new Vector2(Mathf.Cos(a), Mathf.Sin(a)) * (def.AttackRange * 0.8f);
+            float m = aim.magnitude;
+            return m > 0.001f ? aim / m : toHero / dist;
+        }
+
         /// <summary>Gentle push so monsters do not stack on one pixel. The radius grows with the hit boxes of the pair (05/12/2026, Clockwork Outskirts V2: the big Ironfang Hounds
         /// piled into one blob round the hero; ChatGPT review: ~25-35 % more spacing): 0.3 x (hitW + hitW), never under the old 10 units, so small monsters keep the old feel.</summary>
         Vector2 Separation()
         {
+            float spacing = CrowdSpacing;
             Vector2 push = Vector2.zero;
             IReadOnlyList<Monster> all = All;
             for (int i = 0; i < all.Count; i++)
@@ -158,7 +174,7 @@ namespace ZenoniaProto
                 if (o == this || o.IsDying) continue;
                 Vector2 d = new Vector2(x - o.x, y - o.y);
                 float m = d.magnitude;
-                float r = Mathf.Max(10f, 0.3f * (def.HitW + o.def.HitW));
+                float r = Mathf.Max(Mathf.Max(10f, 0.3f * (def.HitW + o.def.HitW)), spacing);
                 if (m < r && m > 0.001f) push += d / m * 30f;
             }
             return push;

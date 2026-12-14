@@ -1,0 +1,23 @@
+
+Worked for 1m 29s
+Edit
+ChatGPT said:
+Battlemage V3 — Astral Fist
+
+Giới tính cố định: Nữ.
+
+Giữ tinh thần võ sĩ đường phố của Battlemage cũ, chuyển sang trang phục đấu pháp sư fantasy.
+
+Áo choàng ngắn tím mận, cổ lông kem, tà áo hình sao băng.
+Đai vải quấn eo, quần chiến đấu, boots da viền lông.
+Găng Stellar Puff với sao vàng, viền cyan và các khớp băng.
+Ba tộc từ trái sang phải
+Tộc	Thiết kế
+Sư tử	Tóc tím bồng như bờm, búi cao, đuôi chóp tím. Mạnh mẽ, kiêu hãnh.
+Thỏ	Tóc lavender tết đôi, tai cụp một bên, mắt ruby. Dễ thương nhưng quyết liệt.
+Cáo	Tóc tím đuôi ngựa, mắt hổ phách, đuôi cam xù. Nhanh nhẹn, tinh nghịch.
+
+Mình thích Battlemage Cáo nhất để làm hình tượng đại diện class vì giữ được nhiều cá tính của Battlemage nguyên bản.
+
+Khi chuyển sang sprite sản xuất, cần che phần tai người còn lộ ở bản Sư tử và kiểm tra lại tỷ lệ đầu–thân cùng Warrior V3.
+

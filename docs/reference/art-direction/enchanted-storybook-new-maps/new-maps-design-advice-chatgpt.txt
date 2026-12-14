@@ -1,0 +1,1202 @@
+SUPERSEDED (14/12 ~19:30): whole caaaaa.png direction dropped by the user (looks copied from another game). See sweet-citadel-map/.
+
+Chat Tan Pham https://chatgpt.com/c/6b1f7aeb-13b4-83ec-b2c0-93afaca07193 (14/12/2026 ~17:40). Correction sent: Beach 1/2 redesign advice scrapped (my misunderstanding); user intent as-is: 'thiết kế 2 map mới theo style ảnh mẫu, có quái và sprite liên quan'. Refs in chat: D:/caaaaa.png, Beach 1 in-game shot (view/scale only), astral-kin-heroes-scale-ref.png. ChatGPT reply VERBATIM (tables flattened; it also showed web reference pictures inline, not saved):
+
+ChatGPT đã nói:
+
+Vậy tôi sẽ thiết kế hai map hoàn toàn mới, không chỉnh sửa Beach 1 và Beach 2. Hai map này sẽ là cơ hội để thử nghiệm phong cách của ảnh caaaaa.png ngay từ khâu thiết kế môi trường, quái vật và prop, thay vì cố chuyển đổi những asset cũ.
+
+Tôi chọn chủ đề vùng đất của những câu chuyện và phép thuật cổ xưa, gồm hai map liên thông, có sự chuyển tiếp về độ khó, không khí và mức độ huyền bí.
+
+I. Định hướng mỹ thuật chung
+
+ASTRAL KIN — Cozy Arcane Storybook
+
+Lấy những đặc điểm đẹp nhất của ảnh thư viện phép thuật làm chuẩn: màu sắc tiết chế, vật liệu cổ điển, hoa văn tinh xảo, ánh sáng vàng ấm, sinh vật kỳ ảo và không gian có chiều sâu.
+
+Map 1 — Whisperwood Hollow
+
+Thung lũng cổ tích, ấm áp và sống động.
+
+Map 2 — Astral Scriptorium
+
+Di tích học viện phép thuật ngoài trời.
+Ảnh tham khảo concept và không khí, chưa phải bản thiết kế chính thức.
+
+Quy tắc mỹ thuật
+
+	
+
+Mục tiêu
+
+
+
+
+Soft Cel môi trường
+
+	
+
+85–100%
+
+
+
+
+Soft Cel quái
+
+	
+
+65–75%
+
+
+
+
+Đường nét
+
+	
+
+Soft Line Art, cạnh sắc
+
+
+
+
+Saturation môi trường
+
+	
+
+Thấp hơn Beach 1 khoảng 15–20%
+
+
+
+
+Saturation quái
+
+	
+
+Thấp hơn quái Beach khoảng 10–15%
+
+
+
+
+Highlight vật liệu
+
+	
+
+Giảm 20–30% so với prop Beach B
+
+
+
+
+Phân bố màu
+
+	
+
+70% nền, 20% màu phụ, 10% accent phép thuật
+
+
+
+
+Ánh sáng
+
+	
+
+Có nguồn sáng cục bộ, bóng tiếp xúc rõ
+
+
+
+
+Hero Astral Kin
+
+	
+
+Giữ nguyên 100%
+
+Không sử dụng màu pastel quá ngọt, không viền đen dày, không biến prop thành những icon vật phẩm bóng bẩy.
+
+II. MAP 1 — Whisperwood Hollow
+
+Thung lũng Rừng Thì Thầm
+
+13
+1. Concept và vị trí
+
+Một thung lũng rừng cổ tích nằm giữa vùng đồng cỏ và một học viện phép thuật cổ xưa. Những cuốn sách bị thất lạc, đèn lồng và sinh vật trong rừng dần có sự sống nhờ nguồn phép thuật từ học viện.
+
+Kích thước đề xuất: 72×48 ô.
+
+Góc nhìn: top-down 3/4 giống Beach 1.
+
+Thời điểm mỹ thuật: chiều muộn, ánh nắng xuyên qua tán cây.
+
+Cảm giác: ấm áp, bí ẩn nhẹ, muốn khám phá.
+
+2. Bố cục map
+Sơ đồ zoning concept, chưa phải bản collision hoặc tọa độ tile chính thức.
+
+Khu vực
+
+	
+
+Thiết kế
+
+
+
+
+Phía bắc
+
+	
+
+Cây cổ thụ khổng lồ có cửa và cửa sổ nhỏ
+
+
+
+
+Phía tây
+
+	
+
+Góc đọc sách, ghế gỗ, đèn lồng
+
+
+
+
+Trung tâm
+
+	
+
+Bãi cỏ và đường đất rộng để train quái
+
+
+
+
+Phía đông
+
+	
+
+Suối nhỏ, hai cầu gỗ cong
+
+
+
+
+Đông bắc
+
+	
+
+Khu sinh vật phép thuật
+
+
+
+
+Đông nam
+
+	
+
+Sân boss và đường sang Map 2
+
+Landmark chính — Grand Storytree
+
+Một cây cổ thụ cao khoảng 4–5H, thân có cửa gỗ uốn cong, cửa sổ ánh vàng, những cuốn sách nhỏ bay quanh và một khoảng sân rộng trước cây.
+
+Đây sẽ là hình ảnh nhận diện của Map 1. Người chơi có thể đi đến sát cửa, đứng nghỉ và tương tác.
+
+H = chiều cao hero Astral Kin.
+
+3. Quái vật Map 1
+
+Mosskin Sprout
+
+0.8H · Melee
+
+Sinh vật rêu đội mũ hạt sồi, chân ngắn, tấn công bằng cú nhảy.
+
+Pageflutter
+
+0.9H · Ranged
+
+Cuốn sách phép thuật có sự sống, bay và phóng những trang giấy ma thuật.
+
+Wickling
+
+1.1H · Caster
+
+Tinh linh đèn lồng, thân màu kem, ngọn lửa vàng ấm.
+
+Bramble Owl
+
+1.4H · Heavy melee
+
+Cú gỗ cổ tích được đánh thức bằng phép thuật rừng.
+
+Elder Quillroot — Field Boss
+
+3.2H · Boss
+
+Thần cây cổ đại, trên vai có sách và đèn lồng, bảo vệ những câu chuyện bị lãng quên.
+
+Quái map này phải có cảm giác đồ vật cổ tích được phép thuật đánh thức, tương tự tinh thần quái nến và tranh sống trong ảnh mẫu, nhưng có thiết kế riêng của Astral Kin.
+
+4. Prop và sprite cần vẽ
+
+Asset
+
+	
+
+Biến thể
+
+	
+
+Cỡ
+
+
+
+
+Cây cổ thụ
+
+	
+
+1
+
+	
+
+4–5H
+
+
+
+
+Cây rừng thường
+
+	
+
+3
+
+	
+
+2.5–3.5H
+
+
+
+
+Đèn lồng cổ tích
+
+	
+
+3
+
+	
+
+0.7–1.2H
+
+
+
+
+Cụm nấm thần
+
+	
+
+4
+
+	
+
+0.2–0.5H
+
+
+
+
+Bụi hoa và cỏ
+
+	
+
+4
+
+	
+
+0.15–0.4H
+
+
+
+
+Sách cổ, chồng sách
+
+	
+
+3
+
+	
+
+0.2–0.4H
+
+
+
+
+Ghế đọc sách
+
+	
+
+2
+
+	
+
+0.6–0.8H
+
+
+
+
+Bàn đọc sách
+
+	
+
+1
+
+	
+
+0.8H
+
+
+
+
+Tượng cú đá
+
+	
+
+2
+
+	
+
+0.8–1.3H
+
+
+
+
+Cầu gỗ
+
+	
+
+1
+
+	
+
+Rộng 3 ô
+
+
+
+
+Hòm gỗ phép thuật
+
+	
+
+2
+
+	
+
+0.5H
+
+
+
+
+Đom đóm, lá bay
+
+	
+
+4
+
+	
+
+VFX nhỏ
+
+5. Bảng màu
+
+Rêu cổ
+
+#6F8350
+
+Lá rừng
+
+#465B42
+
+Cỏ sáng
+
+#A6B576
+
+Đường đất
+
+#C8B38C
+
+Gỗ cổ
+
+#78533F
+
+Giấy sách
+
+#EAD8B3
+
+Ánh đèn
+
+#F5C575
+
+Bóng tím
+
+#655564
+
+Ánh sáng
+
+	
+
+Thông số pilot
+
+
+
+
+Ambient brightness
+
+	
+
+×0.90
+
+
+
+
+Ambient tint
+
+	
+
+#F5DFC1, blend 6%
+
+
+
+
+Glow đèn lồng
+
+	
+
+Alpha 0.18–0.24
+
+
+
+
+Bán kính sáng
+
+	
+
+0.8–1.3H
+
+
+
+
+Bóng tiếp xúc
+
+	
+
+Alpha 0.22–0.30
+
+
+
+
+Đom đóm
+
+	
+
+6–10 hạt/màn hình
+
+
+
+
+Sun rays
+
+	
+
+Alpha 0.05–0.08
+
+III. MAP 2 — Astral Scriptorium
+
+Di tích Học viện Thiên Tinh
+
+16
+1. Concept và vị trí
+
+Một học viện phép thuật ngoài trời đã bị bỏ hoang hàng trăm năm. Các vòng thiên văn vẫn hoạt động, sách tự bay, tranh chân dung có sự sống và những người bảo vệ bằng đá vẫn tuần tra khu vực.
+
+Nơi đây sẽ gần tinh thần ảnh mẫu nhất trong hai map, nhưng vẫn là field map ngoài trời rộng rãi, không phải dungeon hành lang.
+
+Kích thước đề xuất: 108×96 ô, tương đương Beach 2.
+
+Địa hình: nhiều terrace, nền đá, vườn cổ, đài quan sát.
+
+Thời điểm mỹ thuật: chạng vạng tím lam.
+
+Cảm giác: cổ kính, huyền bí, kỳ diệu nhưng không kinh dị.
+
+2. Bố cục map
+Sơ đồ zoning: tầng trên có ba cầu thang kết nối, sân trung tâm thông thoáng, prop đặt ở rìa.
+
+Landmark
+
+	
+
+Thiết kế
+
+
+
+
+Astral Observatory
+
+	
+
+Đài thiên văn có vòng thiên thể xoay
+
+
+
+
+Grand Arcane Court
+
+	
+
+Sân đá khắc biểu tượng sao, dùng làm bãi quái
+
+
+
+
+Forgotten Book Garden
+
+	
+
+Vườn sách cổ và tượng đá
+
+
+
+
+Moon Reflection Pool
+
+	
+
+Hồ nước phản chiếu ánh trăng
+
+
+
+
+Celestial Court
+
+	
+
+Sân boss trên terrace phía bắc
+
+Tôi đặc biệt muốn sử dụng sàn đá cổ, họa tiết sao vàng trên nền xanh chàm, cột đá, tượng cú và đèn vàng ấm. Đây là ngôn ngữ hình ảnh rất hợp với ảnh caaaaa.png và trang phục Astral Kin.
+
+3. Quái vật Map 2
+
+Portrait Phantom
+
+1.2H · Ranged
+
+Bức chân dung pháp sư sống, có khung vàng cổ và đôi tay tinh linh.
+
+Orbit Familiar
+
+1.1H · Caster
+
+Quả cầu thiên văn sống, các vòng vàng quay quanh lõi tinh tú.
+
+Candle Regent
+
+1.5H · Area caster
+
+Sinh vật sáp nến đội vương miện lửa nhỏ, sử dụng phép ánh sáng.
+
+Runestone Sentinel
+
+1.9H · Tanker
+
+Kỵ sĩ đá cổ, lõi phép thuật và hoa văn sao trên áo giáp.
+
+Aurelion, the Astral Archivist — Boss
+
+3.5H · Boss pháp thuật
+
+Người thủ thư thiên tinh cổ đại, hình dáng thần cú với áo choàng xanh chàm, sách phép và vòng thiên văn.
+
+Tất cả hình ảnh quái phía trên chỉ là tham khảo ý tưởng. Lineup chính thức sẽ được thiết kế đồng bộ từ đầu.
+
+4. Prop và sprite cần vẽ
+
+Asset
+
+	
+
+Biến thể
+
+	
+
+Cỡ
+
+
+
+
+Kệ sách cổ ngoài trời
+
+	
+
+3
+
+	
+
+1.8–2.2H
+
+
+
+
+Cột đá nguyên / vỡ
+
+	
+
+4
+
+	
+
+0.8–2.5H
+
+
+
+
+Cổng vòm cổ
+
+	
+
+2
+
+	
+
+3H
+
+
+
+
+Đèn nến cổ
+
+	
+
+3
+
+	
+
+0.6–1.2H
+
+
+
+
+Tượng cú, tượng pháp sư
+
+	
+
+3
+
+	
+
+1–1.8H
+
+
+
+
+Bục sách phép thuật
+
+	
+
+2
+
+	
+
+0.8H
+
+
+
+
+Vòng thiên văn
+
+	
+
+2
+
+	
+
+1.5–2.5H
+
+
+
+
+Tranh cổ trang trí
+
+	
+
+3
+
+	
+
+0.8–1.2H
+
+
+
+
+Chậu cây cổ
+
+	
+
+3
+
+	
+
+0.4–0.7H
+
+
+
+
+Thảm xanh họa tiết sao
+
+	
+
+3
+
+	
+
+Overlay sàn
+
+
+
+
+Vòng ma pháp
+
+	
+
+3
+
+	
+
+Overlay sàn
+
+
+
+
+Đài thiên văn chính
+
+	
+
+1
+
+	
+
+4–5H
+
+
+
+
+Bụi sao, trang sách bay
+
+	
+
+4–6
+
+	
+
+VFX
+
+5. Bảng màu
+
+Đá cổ
+
+#B7A794
+
+Tím bóng
+
+#65566E
+
+Nâu gỗ
+
+#634D43
+
+Xanh thiên tinh
+
+#414F89
+
+Vàng cổ
+
+#C3A064
+
+Giấy ngà
+
+#E8D9BC
+
+Phép tím
+
+#A69BCB
+
+Ánh nến
+
+#FFD388
+
+Ánh sáng
+
+	
+
+Thông số pilot
+
+
+
+
+Ambient brightness
+
+	
+
+×0.76–0.82
+
+
+
+
+Ambient tint
+
+	
+
+#B9B1D8, blend 8%
+
+
+
+
+Glow đèn
+
+	
+
+Alpha 0.22–0.30
+
+
+
+
+Bán kính sáng
+
+	
+
+1–1.6H
+
+
+
+
+Bóng tiếp xúc
+
+	
+
+Alpha 0.25–0.32
+
+
+
+
+Rune trên sàn
+
+	
+
+Alpha 0.08–0.15
+
+
+
+
+Bụi sao
+
+	
+
+8–12 hạt/màn hình
+
+Không làm tối hero theo mức tối của nền. Phải giữ nhân vật và quái dễ đọc trong chiến đấu.
+
+IV. So sánh hai map
+
+Tiêu chí
+
+	
+
+Whisperwood Hollow
+
+	
+
+Astral Scriptorium
+
+
+
+
+Kích thước
+
+	
+
+72×48
+
+	
+
+108×96
+
+
+
+
+Chủ đề
+
+	
+
+Rừng cổ tích
+
+	
+
+Học viện phép thuật
+
+
+
+
+Không khí
+
+	
+
+Ấm áp, tự nhiên
+
+	
+
+Huyền bí, cổ kính
+
+
+
+
+Ánh sáng
+
+	
+
+Chiều vàng
+
+	
+
+Chạng vạng tím
+
+
+
+
+Vật liệu
+
+	
+
+Gỗ, rêu, lá, giấy
+
+	
+
+Đá, vàng cổ, sách, vải
+
+
+
+
+Quái thường
+
+	
+
+4
+
+	
+
+4
+
+
+
+
+Boss
+
+	
+
+Elder Quillroot
+
+	
+
+Astral Archivist
+
+
+
+
+Chất cozy mục tiêu
+
+	
+
+9.6
+
+	
+
+9.2
+
+
+
+
+Chất cổ tích mục tiêu
+
+	
+
+9.5
+
+	
+
+9.7
+
+
+
+
+Độ gần tinh thần ảnh mẫu
+
+	
+
+9.0
+
+	
+
+9.5
+
+Đây là điểm mục tiêu thiết kế, chưa phải điểm của ảnh đã vẽ.
+
+V. Luật thiết kế map bắt buộc
+
+Hạng mục
+
+	
+
+Quy tắc
+
+
+
+
+Diện tích đất đi lại
+
+	
+
+70–75% thông thoáng
+
+
+
+
+Đường chính
+
+	
+
+Rộng 4–6 ô
+
+
+
+
+Đường phụ
+
+	
+
+Rộng tối thiểu 3 ô
+
+
+
+
+Cầu, cầu thang
+
+	
+
+Rộng tối thiểu 3 ô
+
+
+
+
+Bãi quái thường
+
+	
+
+Tối thiểu 10×10 ô
+
+
+
+
+Sân boss Map 1
+
+	
+
+16×16 ô
+
+
+
+
+Sân boss Map 2
+
+	
+
+22×20 ô
+
+
+
+
+Prop lớn
+
+	
+
+Ven đường, chân vách, rìa sân
+
+
+
+
+Collision
+
+	
+
+Chỉ chặn footprint
+
+
+
+
+Cây, cổng, kiến trúc cao
+
+	
+
+Có lớp overlay che hero
+
+
+
+
+Landmark
+
+	
+
+Có đường tiếp cận và khoảng đứng tương tác
+
+Không vẽ các sân, terrace hoặc khu vườn trang trí mà người chơi không thể tiếp cận. Không đặt sách, đèn, tượng hay hoa giữa sân đánh quái.
+
+VI. Kế hoạch vẽ chính thức
+
+Whisperwood Hollow — Concept Map
+
+1536×1024 · Có 1–2 hero Astral Kin và quái mẫu · Đúng camera gameplay.
+
+Whisperwood Hollow — Prop Sheet
+
+Sprite tách rời, nền chroma key, không bóng đổ xuống nền.
+
+Whisperwood Hollow — Monster Lineup
+
+4 quái thường + 1 boss + hero làm thước cỡ.
+
+Astral Scriptorium — Concept Map
+
+1536×1024 · Cùng camera và tỷ lệ với Map 1.
+
+Astral Scriptorium — Prop Sheet
+
+Astral Scriptorium — Monster Lineup
+
+4 quái thường + 1 boss + hero làm thước cỡ.
+
+Production Assets
+
+Sau khi duyệt concept: vẽ nền map từng chunk, sprite riêng, overlay, animation quái, collision và VFX.
+
+Hai ảnh concept sẽ là cảnh ở tỷ lệ gameplay, không phải thu nhỏ toàn bộ map 72×48 hay 108×96 vào một khung hình. Bản production mới triển khai đầy đủ diện tích.
+
+Chốt quyết định Art Director:
+
+Beach 1 và Beach 2: giữ nguyên.
+
+Map mới 1: Whisperwood Hollow.
+
+Map mới 2: Astral Scriptorium.
+
+Phong cách: Cozy Arcane Storybook.
+
+Tổng cộng: 8 quái thường và 2 boss mới.
+
+Hero Astral Kin: không thiết kế lại.
+
+Tôi kỳ vọng Astral Scriptorium sẽ gần ảnh mẫu nhất, còn Whisperwood Hollow sẽ chứng minh rằng phong cách cổ tích phép thuật đó cũng có thể áp dụng rất đẹp cho môi trường thiên nhiên ngoài trời.
+
+Bước 2 tiếp theo: Vẽ concept map Whisperwood Hollow V1.0.

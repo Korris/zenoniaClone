@@ -1,0 +1,41 @@
+Chat Tan Pham https://chatgpt.com/c/6b1f7aeb-13b4-83ec-b2c0-93afaca07193 (14/12/2026). User: "bây giờ tôi có nên chuyển qua soft cel shading + vẽ nét mềm không, hay soft cel shading + vẽ nét cứng".
+First ask used shots with the OLD Warrior (discarded on user complaint). Re-asked with Astral Kin shots (old HUD portrait masked grey):
+plans/261214-soft-cel-monster-anims/ingame/q-rock.jpg (rock pilot + Warrior lion + 4 monsters), q-lineup.jpg (18 Astral Kin lineup + Warrior lion + monsters);
+launch `--soft-cel --map sunshoreBeach1 --time 12 --astral-lineup --astral-hero warrior-lion` (+ --tp 46,26 for the lineup shot).
+
+ANSWER (condensed): SOFT CEL + SOFT LINE ART for the whole game; soft lines must keep crisp edges, never blurred.
+Scores soft / hard: fits Astral Kin 9.7 / 8.0; hero-monster-map harmony 9.6 / 7.7; less sticker 9.5 / 7.5; painterly quality 9.6 / 8.0; natural 9.5 / 7.8;
+combat readability 9.2 / 9.5; whole-game potential 9.6 / 8.2; total 9.5 / 8.1.
+- Astral Kin heroes = best line art now (fine hair / fur, soft ear / mane curves, material-coloured lines, no black lines cutting the outfit) and the
+  line-art reference for every other group; do not make them harder.
+- Beach 1 monsters = biggest line gap vs the heroes: outline dark and even, still a bit sticker-like despite Soft Cel 65 % (design not wrong, line weight).
+- Map: the big round rock between the palms (shot 2) is the right environment direction, fits Astral Kin better than faceted rocks with heavy outlines
+  (shot 1); palms / bushes near the target, small tweaks only.
+- One style, softness differs per group: map / terrain 85 %, trees 70 %, props 55 %, monsters 40 %, Astral Kin heroes 10 % (keep), UI 0 %.
+- Bible (Soft Cel, outer / inner px at 406x510 scale, outer / inner contrast cut vs original art, not stacked on approved passes):
+  sand / water / grass 100 %, 0-1 / 0-1 px, prefer no line; rocks 85-100 %, 2.5-3.5 / 0.8-1.5, 20 / 30 %; trees 85 %, 2-3 / 0.8-1.5, 12 / 20 %;
+  props 70-80 %, 3-3.5 / 1-1.5, 10 / 15 %; monsters 65 %, 3-4 / 1.5-2, 10 / 15 %; heroes 40 %, 4 / 2 (hair, fur, ears, tails 5 / 2), keep;
+  UI own style, keep, 0 %. Crisp edges, natural AA, no texture blur.
+- Redraw? Heroes no. Monsters no repaint, but pilot line tweaks. Actions: 18 heroes keep design + lines; rocks continue V7.1 rollout; trees pilot outline
+  contrast -10-12 %; props pilot outer -10 %, inner -15 %; 4 monsters pilot Soft Line Art on B2.0 / B2.1: start with Sandy Puffle, outer line 10 %
+  thinner, outer contrast -10 %, protect eyes / mouth, keep silhouette, do not touch the locked shading; >= 9 before the other three; UI unchanged.
+- Official: "ASTRAL KIN — Vivid Chibi Fantasy V2.0 | Soft Cel Shading + Soft Line Art": vivid (not pastel), soft light / dark, thick-thin material lines,
+  crisp edges, gentle environment, heroes stand out, Astral Kin line art = quality reference. "Nếu đây là game của tôi, tôi sẽ chọn nét mềm mà không do dự."
+
+MONSTER SOFT LINE ART (Tools/soft-line-art-monster-pass.py, after the locked Grade Plus pass; thinned from the inside, alpha unchanged):
+- Puffle pilot thin 10 % / outer contrast -10 % (boards/puffle-line-board.jpg, puffle-line-zoom.jpg): 9.2 / 9.9 / 9.8 -> LOCK (P2 optional: -2-3 % outer
+  contrast on belly / bottom grain in a few attack / blink frames, not required). Rollout by material: Coral 8-10 / 8-10, Jelly 6-8 / 8-10, Hermit 5-7 / 6-8.
+- Built Coral 9 / 9, Jelly 7 / 9, Hermit 6 / 7 (boards/<id>-line-board.jpg, -line-zoom.jpg): Coral 9.3 / 9.9 / 9.8, Jelly 9.1 / 9.9 / 9.8 (P2: a few wavy px
+  on tentacle edges in the zoom), Hermit 9.2 / 9.9 / 9.8 -> all approved. "Beach 1 — Monster Soft Cel + Soft Line Art V2.0 Final" LOCK; no repaint,
+  no more thinning. Remaining: in-game check, the 4 monsters standing apart next to the official Astral Kin Warrior lion (line harmony at real zoom);
+  frame consistency still from static sheets.
+
+FINAL IN-GAME (build E:\zbuilds\sunshore-vivid3 after monster lines + rock rollout; own process, Astral Kin args; HUD portrait masked):
+plans/261214-soft-cel-monster-anims/ingame/q-wander_2.jpg, q-wander_4.jpg (18 Astral Kin + Warrior lion, monsters wandering free, --tp 44,27 --zoom 150),
+q-final-s1_2 (big rock cluster on sand), s2 (cliff + bushes, --tp 51,9), s3 (rocks by the sea, --tp 75,81), s4 (wide, --tp 72,57 --zoom 140); originals *.png.
+VERDICT: "ĐÃ ổn" — monsters + Astral Kin + map read as ONE style; sticker feel strongly reduced, only local. Scores: style unity 9.2, sticker (10 = none) 9.1,
+monster soft line in-game 9.3, rock soft line in-game 9.4, total 9.25 -> lock monsters + rocks, move on to a props / foliage pilot.
+Still off, by priority: P1 props / decor with the old lines (beach chairs, umbrellas, some shells / starfish / small sand details, wood: shipwreck / bridge):
+lines harder / darker, stronger cut-out; P1-P2 trees / bushes a half step too saturated and clean (bush edges round the cliff, riverside bushes, leaf
+clusters by the palms); P2 Tide Jelly and Hermit pop more than Puffle / Coral (bright blue; red claws + gold + blue goggles) = intended, do not touch;
+P3 water is its own strong graphic style, keep.

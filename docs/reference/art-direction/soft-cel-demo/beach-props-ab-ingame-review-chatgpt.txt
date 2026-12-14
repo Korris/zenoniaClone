@@ -1,0 +1,51 @@
+Chat Tan Pham https://chatgpt.com/c/6b1f7aeb-13b4-83ec-b2c0-93afaca07193 (14/12/2026). In-game A vs B props (build E:\zbuilds\sunshore-vivid3, own process,
+`--soft-cel --map sunshoreBeach1 --time 12 --astral-lineup --astral-hero warrior-lion --beach-props a|b`, 4 dummies wandering, HUD portrait masked):
+plans/261214-soft-cel-monster-anims/ingame/q-props-{a,b}-wide_1.jpg (--tp 44,28 --zoom 170), q-props-{a,b}-east_2.jpg (--tp 57,31 --zoom 100),
+q-props-{a,b}-west_2.jpg (--tp 30,30 --zoom 100); originals props-*.png. A sheet: chat https://chatgpt.com/c/6b1f9789-3900-83ec-8894-fc6b59f3322d.
+
+VERDICT (condensed): picks Style B (Enchanted Storybook); A currently blends a bit better with nature. A 8.8, B 9.2.
+- A / B: unity with monsters / heroes / map 9.3 / 8.9; cozy 9.4 / 9.3; fairy tale / magic 7.6 / 9.6; wonder when exploring 8.4 / 9.5; prop placement
+  9.1 / 8.7. Areas: wide 9.0 / 9.2 (B); river side 9.4 / 9.5 (B); west rest area 9.2 / 8.8 (A).
+- East: Seaside Retreat (A) is lovely (want to sit, drink, watch the river; wood + thatch fit the palms), but the Tide Shrine (B) makes it a real magic-world
+  place, a memorable landmark. West: A better now (hammock, oil lamps, chairs, umbrellas airy); B's canopy is fussy and stacked on the old chairs
+  (placement error, not concept).
+- A fixes (no repaint): Seaside Retreat 9.4 (wood posts a bit heavy: outline contrast -8 %, keep size); hammock 8.7 (too close to the surf: move 0.5-0.8 tile
+  inland); oil lamps 9.1 (some stand alone: put by chairs / flower clusters); fishing corner 9.0 (two clusters too close: +1-2 tiles apart); small flowers
+  8.6 (some look like stickers on sand: move 70 % to the grass edge); crabs 9.2 keep. A's weakness is world identity: without heroes / monsters it reads as
+  a cute tropical resort, not a fairy-tale land.
+- B fixes (Prop V1.1): Royal Shell Canopy 8.6 P1: it already contains a lounger but sits right behind two old chairs (looks pasted): scale 90 %, remove one
+  old chair per cluster, remaining old chair 0.5-0.8 tile from the canopy, canopy highlight -15 %, outer line contrast -8 %. Shell Lantern 8.8 P1: too small
+  at wide zoom: scale +15-20 % (target 0.7-0.8 H), near paths / rest areas not on open sand, contact shadow alpha 0.22-0.26. Fairy Bloom 8.3 P1 (most
+  sticker-like in B): scale +20-25 %, move 80 % to rock feet, palm roots, grass edges, mixed into foliage, no rows, white highlight -15 %. Moon Pearl 8.7
+  P1: three different clams in a row look like a shop display: keep one near the Tide Shrine, move the other two to different map areas, 8-12+ tiles apart,
+  keep size, shell / pearl highlight -15-20 %. Tide Spirit 8.5 P1: too small and close to the water colour: scale +25-30 % (0.3-0.35 H), blue outline
+  contrast +8 %, keep to shallow water edge, max 2-3 per screen. Ancient Tide Shrine 9.5 P2 (best B asset): keep size + place, shell white highlight -10 %,
+  masonry inner line contrast -10 %, water + pearl stay the main lights, later a light code waterfall animation.
+- B sticker causes (fixable without repaint): highlights glossier than the environment (canopy, pearl) P1; standing alone on sand (bloom, lantern) P1;
+  unnatural density / layout (pearls, rest cluster) P1; outline a bit different from V7.1 rocks (shrine, canopy) P2. B leans to jewellery / premium item
+  material; move magic props closer to the hand-painted hero material, not glossy inventory icons. Never desaturate all of B; only highlights, lines, layout.
+- Goal fit A / B: pretty relaxing beach 9.5 / 9.3; fairy-tale fantasy 7.8 / 9.6; magic world 7.4 / 9.7; Astral Kin identity 8.3 / 9.5; whole-game potential
+  8.7 / 9.6. Today A is slightly more natural; long term B wins clearly (Tide Shrine, Moon Pearl, Tide Spirit = things a real beach does not have).
+- Next: finish Style B Prop V1.1 before colour / light (canopy + old chairs, split pearls, bigger blooms moved into foliage, bigger lanterns + spirits,
+  local highlight cut P1; shrine polish P2; no hero / monster / rock redraw; colour + light next round). Expected after V1.1: 9.4-9.5. Do not lock A/B
+  until both are polished and get their own colour / light. Director: "I choose Style B, but want to keep the naturalness of [A] ..." (reply cut).
+
+USER QUESTION (as-is): "style nào hợp với phong cách nhân vật?" + q-props-{a,b}-wide_1.jpg and close-ups q-closeup-{a,b}.jpg (Astral Kin lineup next to the
+west props). ANSWER (condensed): Style B fits the Astral Kin characters clearly better (more sure after the close-ups). A 8.4, B 9.4.
+- A / B: costume motifs 8.0 / 9.6; magic design language 7.5 / 9.8; shapes and curves 8.5 / 9.5; materials and jewellery 8.2 / 9.5; palette 8.7 / 9.4;
+  shading and lines 9.2 / 8.9; detail density 8.5 / 9.3.
+- Why: Warrior royal cloak, gold armour, fur; Battlemage magic hat, orb, star motifs, gold trim; Cleric gems, flowers, magic staff, fairy-tale princess
+  dress; Archer leaves and vines; Mechanic energy crystals, goggles, brass-gold; Assassin layered stylised fantasy outfit. B's pearls, gold trim, flowers,
+  crystal, curved cloth and starfish motifs share that design language; A's props are pretty but ordinary resort items. B's curves, shell / petal shapes
+  and natural asymmetry fit the manes, bunny ears, fox tails and chibi costumes; A uses straight wooden posts, plain cloth roofs, realistic build.
+  Materials: A wood, cloth, rope, tropical colours; B gold, pearl, crystal, magic cloth, fairy-tale colours; B's palette links better with Battlemage
+  purple-gold, Cleric pink-cream, Warrior blue-gold.
+- Close-ups: A = fantasy characters standing in a tropical resort, props simpler than the costumes, cozy of real life, the characters are the only
+  source of fantasy. B = fantasy characters in the world they belong to, props as refined as the costumes, cozy of a fairy tale, characters and
+  environment both carry the fantasy. "The most important difference for your game."
+- B fixes to match the heroes more: shell / pearl material a bit glossier, brighter and cleaner than the heroes' painterly finish: magic prop white
+  highlight -10-15 %, outer line contrast -8 %, inner shading contrast -5-8 % on soft materials, keep saturation and identity colours, re-arrange the
+  canopy + old chairs as said, no hero change. Target fit after polish 9.6-9.7.
+- Decision: natural environment now -> A; Astral Kin fit, fairy-tale fantasy, magic world, whole-game direction -> B. "If the 18 Astral Kin characters
+  are the game's highest art standard, I choose Style B." Keep ~70 % of A's nature / everyday life with 30 % of B's fairy-tale magic, but the official
+  design language is Enchanted Storybook: the characters are fairy-tale by design, so the world should match them.

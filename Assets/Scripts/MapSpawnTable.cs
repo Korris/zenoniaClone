@@ -433,6 +433,28 @@ namespace ZenoniaProto
         /// <summary>Suncrest Colossus's post on Beach 2: the star ring in the ruins court on the temple plateau (master 126,12).</summary>
         static readonly Vector2Int SuncrestColossusTile = new Vector2Int(90, 12);
 
+        public const string SweetCitadel1Id = "sweetCitadel1"; // Sweet Citadel map 1 — Mad Tea Party & Sweet Citadel (14/12/2026), Lv19-24 + boss Lv25
+
+        /// <summary>
+        /// Sweet Citadel map 1 fields (Master Layout V1.0, docs/reference/art-direction/sweet-citadel-map/sweet-citadel-master-layout-chatgpt.txt section 6:
+        /// levels rise with the walking distance from the south spawn): F1 Pudding Puff Lv19 Biscuit Courtyard, F2 Gingerbread Guard Lv20 Mad Tea Plaza,
+        /// F3 Teacup Mimic Lv21 Royal Chess Hall, F4 Macaron Hopper Lv22 Candy Rose Garden, F5 Sugar Knight Lv23 Sugar Crystal Gallery, F6 Royal Cake Golem
+        /// Lv24 Royal Bakery; counts as the layout (110 in all, multiplayer). Duchess Marzipan Lv25 alone on the throne court (BossFor, SweetDuchessTile).
+        /// Fields are clear of props (Tools/place-sweet-citadel1-props.py keeps them out); SweetCitadelMapTests checks 2x the count in open tiles.
+        /// </summary>
+        public static readonly FrostHollowMap.Zone[] SweetCitadel1 =
+        {
+            new FrostHollowMap.Zone("sweetPuddingPuff", 24, 54, 64, 18, 12, 25000f),       // F1 Biscuit Courtyard
+            new FrostHollowMap.Zone("sweetGingerbreadGuard", 22, 92, 64, 16, 12, 25000f),  // F2 Mad Tea Plaza, south of the tea table
+            new FrostHollowMap.Zone("sweetTeacupMimic", 20, 83, 35, 18, 12, 25000f),       // F3 Royal Chess Hall
+            new FrostHollowMap.Zone("sweetMacaronHopper", 22, 20, 64, 18, 12, 25000f),     // F4 Candy Rose Garden
+            new FrostHollowMap.Zone("sweetSugarKnight", 12, 54, 6, 16, 12, 25000f),        // F5 Sugar Crystal Gallery
+            new FrostHollowMap.Zone("sweetRoyalCakeGolem", 10, 20, 32, 18, 12, 25000f),    // F6 Royal Bakery
+        };
+
+        /// <summary>Duchess Marzipan's post: the middle of the Sweet Crown Throne court (SweetCitadel1Map.BossTx / BossTy).</summary>
+        static readonly Vector2Int SweetDuchessTile = new Vector2Int(100, 15);
+
         public const string GildedDunesId = "gildedDunes"; // Leo hunting map (07/12/2026, Lv72-78 + field boss Azrakhan)
 
         /// <summary>
@@ -523,6 +545,7 @@ namespace ZenoniaProto
                 case GildedDunesId: return GildedDunes;
                 case SunshoreBeach1Id: return SunshoreBeach1;
                 case SunshoreBeach2Id: return SunshoreBeach2;
+                case SweetCitadel1Id: return SweetCitadel1;
                 case EmbermawCalderaId: return EmbermawCaldera;
                 case ClockworkOutskirtsId: return ClockworkOutskirts;
                 case HallOfJudgementId: return HallOfJudgement;
@@ -562,6 +585,7 @@ namespace ZenoniaProto
                 case AetherhavenId: return null; // Aquarius cloud city: a safe town
                 case RuinsOfTheFirstWorldId: return null; // XIII field A: no field boss (the region's field boss is on Nullstar Wastes)
                 case NullstarWastesId: return MonsterDef.OphWorldbreaker; // XIII field boss (30 min respawn: BossRespawnMs default)
+                case SweetCitadel1Id: return MonsterDef.SweetDuchessMarzipan; // Sweet Citadel boss court (30 min respawn: BossRespawnMs default)
                 case SunshoreBeach2Id: return MonsterDef.SunSuncrestColossus; // beach field boss (30 min respawn: BossRespawnMs default)
                 case GildedDunesId: return MonsterDef.LeoAzrakhan; // Leo field boss (30 min respawn: BossRespawnMs default)
                 case EmbermawCalderaId: return MonsterDef.AriMagmahideRavager; // Aries field boss (30 min respawn: BossRespawnMs default)
@@ -598,6 +622,7 @@ namespace ZenoniaProto
                 case LunarReefTempleId: return MooncarapaceTile;
                 case NullstarWastesId: return WorldbreakerTile;
                 case SunshoreBeach2Id: return SuncrestColossusTile;
+                case SweetCitadel1Id: return SweetDuchessTile;
                 case GildedDunesId: return AzrakhanTile;
                 case EmbermawCalderaId: return MagmahideRavagerTile;
                 case TauAncientRootShrineId: return TauElderRootGuardianTile;

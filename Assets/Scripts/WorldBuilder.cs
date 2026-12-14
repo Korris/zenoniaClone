@@ -39,6 +39,7 @@ namespace ZenoniaProto
             NullstarAmbience.Build(mapRoot, map);   // Nullstar Wastes (06/12/2026): void ash, abyssal breath, dead-star crater pulse, cliff veins (no-op elsewhere)
             SunshoreOutskirts.Build(mapRoot, map, Camera.main != null ? Camera.main.aspect : 16f / 9f); // Sunshore halves: render-only ground past the left / right edges (free zoom-out, 13/12)
             SunshoreAmbience.Build(mapRoot, map);   // Sunshore Beach (12/12/2026): palm / bush sway, shore wash, sparkles, waterfalls, bird shadows, god rays (no-op elsewhere)
+            SweetCitadelAmbience.Build(mapRoot, map); // Sweet Citadel map 1 (14/12/2026): chocolate river flow, floating candies, candy-tree sway, tea steam (no-op elsewhere)
             SunshoreHarmony.Apply(map);             // Sunshore unit colour grade globals (cleared on every other map)
             UnderwaterAmbience.Build(mapRoot, map); // underwater map (Lunar Reef Temple, 05/12/2026): caustics, light shafts, bubbles, plankton, kelp, pearl glow (no-op elsewhere)
             BuildSolidOverlay(map);

@@ -1,0 +1,295 @@
+https://chatgpt.com/c/6b1fdc8b-a3d4-83ec-852a-70a715c4a74a
+
+thì ghi DUYỆT.
+ChatGPT đã nói:
+ART REVIEW — Sugar Knight WALK V2
+
+Tỉ lệ mới 1.3H đẹp và hợp lý hơn 1.8H. Sugar Knight vẫn đủ nổi bật với vai trò quái tinh anh Lv23, không còn tạo cảm giác to như mini-boss khi đứng cạnh hero Astral Kin.
+
+Tiêu chí
+
+	
+
+V1
+
+	
+
+V2
+
+	
+
+Nhận xét
+
+
+
+
+1. Khớp thiết kế V1.1
+
+	
+
+9.3
+
+	
+
+9.3
+
+	
+
+Đúng thiết kế, chất liệu kẹo hổ phách rõ.
+
+
+
+
+2. Đồng nhất giữa các frame
+
+	
+
+9.1
+
+	
+
+9.2
+
+	
+
+Cỡ người ổn định, chuyển giữa 3 sheet khá tự nhiên.
+
+
+
+
+3. KHÔNG giống sticker
+
+	
+
+9.2
+
+	
+
+9.3
+
+	
+
+Viền mềm, khối rõ, ở cỡ 1.3H trông tự nhiên hơn.
+
+
+
+
+4. Khớp soft cel + soft line art
+
+	
+
+9.1
+
+	
+
+9.2
+
+	
+
+Hòa hợp tốt với hero Astral Kin.
+
+
+
+
+5. WALK hành quân
+
+	
+
+8.0
+
+	
+
+8.7
+
+	
+
+Đã cải thiện chân luân phiên, nhưng chưa hoàn toàn đúng ở cả 4 hướng.
+
+
+
+
+6. ATTACK có lực, đọc rõ
+
+	
+
+8.8
+
+	
+
+8.8
+
+	
+
+Giữ nguyên đánh giá trước.
+
+
+
+
+7. Giáo tay phải / khiên tay trái
+
+	
+
+9.1
+
+	
+
+9.1
+
+	
+
+Nhất quán, không thấy lỗi đổi tay rõ ràng.
+
+Điểm tổng V2
+9.09/10
+DUYỆT
+
+Thiết kế
+
+9.3
+
+Đồng nhất
+
+9.2
+
+Không sticker
+
+9.3
+
+Khớp style
+
+9.2
+
+WALK
+
+8.7
+
+ATTACK
+
+8.8
+
+Giáo / khiên
+
+9.1
+
+Các mục còn dưới 9
+
+Sheet
+
+	
+
+Hàng / Frame
+
+	
+
+Lỗi còn lại
+
+
+
+
+WALK
+
+	
+
+Hàng 1, F4
+
+	
+
+Chân trụ và chân nhấc chưa đảo rõ so với F2.
+
+
+
+
+WALK
+
+	
+
+Hàng 2, F3
+
+	
+
+Vẫn khá giống F1 về tư thế chân.
+
+
+
+
+WALK
+
+	
+
+Hàng 3, F4
+
+	
+
+Chưa đảo chân hoàn toàn so với F2.
+
+
+
+
+WALK
+
+	
+
+Hàng 4, F3
+
+	
+
+Chân gần vẫn dẫn trước, chưa đổi rõ sang chân xa.
+
+
+
+
+ATTACK
+
+	
+
+Hàng 1, F1–F2
+
+	
+
+Lấy đà và dồn lực hơi giống nhau.
+
+
+
+
+ATTACK
+
+	
+
+Hàng 2, F3
+
+	
+
+Hơi giống giơ giáo thay vì đâm.
+
+
+
+
+ATTACK
+
+	
+
+Hàng 3–4, F1–F2
+
+	
+
+Biên độ lấy đà còn nhỏ.
+
+Quyết định cuối cùng
+
+P0: Không còn.
+
+P1: Không còn lỗi bắt buộc sửa trước khi đưa vào bản chơi thử.
+
+P2: Các điểm chuyển động kể trên, chỉ sửa nếu thấy rõ khi chạy animation thực tế.
+
+DUYỆT Sugar Knight V2 — 9.09/10, không-sticker 9.3/10.
+
+Khóa thiết kế, màu sắc, viền, chất liệu và kích thước 1.3H. Không cần thêm vòng vẽ lại lúc này. Chuyển sang quái tiếp theo của Sweet Citadel.
+
+ChatGPT có thể mắc lỗi. Hãy kiểm tra thông tin quan trọng.
+Phản hồi mới nhất
+
+
+
+
+Vừa

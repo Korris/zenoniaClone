@@ -1,0 +1,215 @@
+{
+ "map": "sunshoreBeach1",
+ "heroH": 31.0,
+ "props": [
+  {
+   "sprite": "SoftCel/Sprites/props/beach-b/shellCanopyPink",
+   "tx": 29,
+   "ty": 26,
+   "h": 1.8
+  },
+  {
+   "sprite": "SoftCel/Sprites/props/beach-b/shellCanopyLilac",
+   "tx": 29,
+   "ty": 34,
+   "h": 1.8
+  },
+  {
+   "sprite": "SoftCel/Sprites/props/beach-b/shellLanternA",
+   "tx": 27,
+   "ty": 24,
+   "h": 0.72,
+   "glow": 0.15,
+   "glowR": 0.45,
+   "glowHz": 0.25
+  },
+  {
+   "sprite": "SoftCel/Sprites/props/beach-b/shellLanternB",
+   "tx": 32,
+   "ty": 29,
+   "h": 0.72,
+   "glow": 0.15,
+   "glowR": 0.45,
+   "glowHz": 0.25
+  },
+  {
+   "sprite": "SoftCel/Sprites/props/beach-b/shellLanternC",
+   "tx": 27,
+   "ty": 37,
+   "h": 0.72,
+   "glow": 0.15,
+   "glowR": 0.45,
+   "glowHz": 0.25
+  },
+  {
+   "sprite": "SoftCel/Sprites/props/beach-b/shellLanternD",
+   "tx": 27,
+   "ty": 41,
+   "h": 0.72,
+   "glow": 0.15,
+   "glowR": 0.45,
+   "glowHz": 0.25
+  },
+  {
+   "sprite": "SoftCel/Sprites/props/beach-b/fairyBloomBell",
+   "tx": 48,
+   "ty": 24,
+   "h": 0.26,
+   "flat": true,
+   "glow": 0.1,
+   "glowR": 0.35,
+   "glowHz": 0.2
+  },
+  {
+   "sprite": "SoftCel/Sprites/props/beach-b/fairyBloomStar",
+   "tx": 47,
+   "ty": 26,
+   "h": 0.26,
+   "flat": true,
+   "glow": 0.1,
+   "glowR": 0.35,
+   "glowHz": 0.2
+  },
+  {
+   "sprite": "SoftCel/Sprites/props/beach-b/fairyBloomCoral",
+   "tx": 57,
+   "ty": 27,
+   "h": 0.26,
+   "flat": true,
+   "glow": 0.1,
+   "glowR": 0.35,
+   "glowHz": 0.2
+  },
+  {
+   "sprite": "SoftCel/Sprites/props/beach-b/fairyBloomRose",
+   "tx": 46,
+   "ty": 20,
+   "h": 0.26,
+   "flat": true,
+   "glow": 0.1,
+   "glowR": 0.35,
+   "glowHz": 0.2
+  },
+  {
+   "sprite": "SoftCel/Sprites/props/beach-b/fairyBloomBell",
+   "tx": 52,
+   "ty": 18,
+   "h": 0.26,
+   "flat": true,
+   "glow": 0.1,
+   "glowR": 0.35,
+   "glowHz": 0.2
+  },
+  {
+   "sprite": "SoftCel/Sprites/props/beach-b/fairyBloomStar",
+   "tx": 28,
+   "ty": 30,
+   "h": 0.26,
+   "flat": true,
+   "glow": 0.1,
+   "glowR": 0.35,
+   "glowHz": 0.2
+  },
+  {
+   "sprite": "SoftCel/Sprites/props/beach-b/fairyBloomCoral",
+   "tx": 31,
+   "ty": 31,
+   "h": 0.26,
+   "flat": true,
+   "glow": 0.1,
+   "glowR": 0.35,
+   "glowHz": 0.2
+  },
+  {
+   "sprite": "SoftCel/Sprites/props/beach-b/fairyBloomRose",
+   "tx": 31,
+   "ty": 39,
+   "h": 0.26,
+   "flat": true,
+   "glow": 0.1,
+   "glowR": 0.35,
+   "glowHz": 0.2
+  },
+  {
+   "sprite": "SoftCel/Sprites/props/beach-b/moonPearlPeach",
+   "tx": 60,
+   "ty": 25,
+   "h": 0.75,
+   "glow": 0.14,
+   "glowR": 0.4,
+   "glowHz": 0.25
+  },
+  {
+   "sprite": "SoftCel/Sprites/props/beach-b/moonPearlAqua",
+   "tx": 59,
+   "ty": 26.6,
+   "h": 0.75,
+   "glow": 0.14,
+   "glowR": 0.4,
+   "glowHz": 0.25
+  },
+  {
+   "sprite": "SoftCel/Sprites/props/beach-b/moonPearlLilac",
+   "tx": 58,
+   "ty": 28,
+   "h": 0.75,
+   "glow": 0.14,
+   "glowR": 0.4,
+   "glowHz": 0.25
+  },
+  {
+   "sprite": "SoftCel/Sprites/props/beach-b/tideSpiritA",
+   "tx": 23,
+   "ty": 24,
+   "h": 0.3,
+   "bob": 0.08,
+   "bobHz": 0.45
+  },
+  {
+   "sprite": "SoftCel/Sprites/props/beach-b/tideSpiritC",
+   "tx": 25,
+   "ty": 31,
+   "h": 0.3,
+   "bob": 0.08,
+   "bobHz": 0.4,
+   "flip": true
+  },
+  {
+   "sprite": "SoftCel/Sprites/props/beach-b/tideSpiritB",
+   "tx": 24,
+   "ty": 38,
+   "h": 0.3,
+   "bob": 0.08,
+   "bobHz": 0.5
+  },
+  {
+   "sprite": "SoftCel/Sprites/props/beach-b/tideSpiritD",
+   "tx": 50,
+   "ty": 22,
+   "h": 0.3,
+   "bob": 0.08,
+   "bobHz": 0.35
+  },
+  {
+   "sprite": "SoftCel/Sprites/props/beach-b/tideShrineFountain",
+   "tx": 62,
+   "ty": 33,
+   "h": 2.3,
+   "glow": 0.12,
+   "glowR": 0.6,
+   "glowHz": 0.25
+  }
+ ],
+ "hide": [
+  {
+   "type": "ssdUmbrellaBlueA",
+   "tx": 29,
+   "ty": 26
+  },
+  {
+   "type": "ssdUmbrellaBlueB",
+   "tx": 29,
+   "ty": 34
+  }
+ ]
+}

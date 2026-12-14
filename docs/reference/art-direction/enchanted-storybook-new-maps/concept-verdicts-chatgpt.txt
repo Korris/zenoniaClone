@@ -1,0 +1,594 @@
+SUPERSEDED (14/12 ~19:30): whole caaaaa.png direction dropped by the user (looks copied from another game). See sweet-citadel-map/.
+
+SUPERSEDED (14/12 ~18:40): the outdoor concepts (Whisperwood Hollow v1-v1.3, Astral Scriptorium v1) are dropped. User: "2 map đang vẽ hơi nhỏ, đi có tí là hết, với cả concept không giống tôi muốn. Cái tôi muốn vẽ là họ đang ở trong 1 dungeon thư viện sách". New direction = library DUNGEON, files prefixed v2-dungeon-.
+
+Whisperwood Hollow concept rounds, chat Tan Pham https://chatgpt.com/c/6b1f7aeb-13b4-83ec-b2c0-93afaca07193 (14/12/2026).
+V1.0 whisperwood-concept-v1.png: 7.8 (verbatim review below). V1.1 whisperwood-concept-v1.1.png: ChatGPT returned a near-copy of V1.0 with a self-score banner (9.3) painted INTO the image -> rejected by me (still 1 bridge, orange ground); its later text table counts V1.1 as 7.8. V1.2 whisperwood-concept-v1.2.png: 8.4.
+
+=== V1.0 REVIEW (verbatim, tables flattened)
+
+Chỉnh sửa
+ChatGPT đã nói:
+1. Review Whisperwood Hollow V1.0
+Điểm giống ảnh mẫu caaaaa.png: 7.8/10 — CHƯA DUYỆT.
+Bản V1.0 đẹp nếu xét riêng như một map rừng cổ tích, nhưng chưa đạt đúng phong cách ảnh mẫu. Nó vẫn hơi giống tranh minh họa fantasy cao cấp, nhiều chi tiết trang trí và màu sắc tươi, trong khi ảnh mẫu mang cảm giác một thế giới game phép thuật cổ điển, trầm ấm và có chiều sâu ánh sáng hơn.
+Tiêu chí
+Điểm /10
+Nhận xét
+Phong cách nét vẽ
+7.8
+Nét khá mềm nhưng thiên về tranh minh họa
+Bảng màu
+7.2
+Nền đất quá vàng cam, hoa tím quá nhiều
+Ánh sáng
+7.4
+Ánh sáng toàn map quá đều, đèn chưa tạo được vùng sáng riêng biệt
+Cảm giác Cozy
+9.2
+Ấm áp, dễ thương, muốn khám phá
+Cảm giác Arcane Storybook
+8.3
+Đúng concept nhưng hơi cầu kỳ
+Tỉ lệ hero so với game
+9.0
+Khá đúng kích thước và góc nhìn gameplay
+Đường đi thông thoáng
+8.8
+Đường chính rộng, một số lối phụ còn hẹp
+Bãi quái
+9.1
+Có khoảng trống chiến đấu tốt
+Khả năng tiếp cận các khu vực
+7.8
+Terrace phía trên và khu vực bên kia suối cần kết nối rõ hơn
+Đồng nhất hero – quái – map
+8.5
+Quái và môi trường vẫn hơi khác chất liệu hero
+Điểm số là đánh giá mỹ thuật từ ảnh tĩnh, chưa xác minh collision hay khả năng di chuyển thực tế.
+2. Điểm yếu cần sửa
+P1 — Màu sắc và ánh sáng. Đây là khác biệt lớn nhất so với caaaaa.png. Ảnh mẫu có môi trường trầm, nguồn sáng vàng nổi bật và màu phép thuật được kiểm soát tốt hơn.
+P1 — Mật độ trang trí. Quá nhiều hoa, nấm, sách, dây treo và chi tiết vàng xuất hiện cùng lúc. Map đang đẹp theo kiểu tranh cổ tích nhưng chưa đủ tự nhiên như một map gameplay.
+P1 — Bố cục. Cần thêm cầu thứ hai, làm rõ đường lên terrace và tạo khoảng đứng trước từng landmark.
+P2 — Thiết kế quái. Wickling khá gần quái nến trong ảnh mẫu. Cần tạo silhouette riêng cho Astral Kin, tránh giống thiết kế tham khảo quá mức.
+3. Thông số chỉnh cho V1.1
+Hạng mục
+Thay đổi so với V1.0
+Saturation môi trường
+-18%
+Saturation hoa tím
+-30%
+Độ sáng nền đất
+-12%
+Ánh cam của nền đất
+-25%
+Highlight vật liệu
+-25%
+Tương phản viền ngoài
+-12%
+Tương phản nét trong
+-20%
+Chi tiết trang trí vụn
+-30%
+Số lượng hoa và nấm
+-35%
+Ambient brightness
+×0.82–0.86
+Ánh sáng cục bộ quanh đèn
+Tăng 20%
+Diện tích đất đi lại thông thoáng
+70–75%
+Cầu qua suối
+2 cầu, rộng tối thiểu 3 ô
+Kích thước hero
+Giữ nguyên
+Tôi sẽ chuyển không khí sang chiều muộn trong khu rừng phép thuật, dùng xanh rêu trầm, nâu gỗ cổ, tím bóng, xanh chàm và ánh đèn vàng hổ phách. Không làm tối đến mức mất khả năng đọc địa hình.
+4. Whisperwood Hollow V1.1 — Redesign
+Vẽ mới hoàn toàn, khung ngang 1536×1024, giữ concept đã duyệt nhưng ưu tiên chất game Cozy Arcane Storybook thay vì tranh minh họa trang trí.
+Mục tiêu vòng này: độ giống tinh thần ảnh mẫu đạt từ 9/10, đồng thời giữ nguyên khả năng phục vụ gameplay ARPG.
+
+=== V1.2 REVIEW (verbatim)
+ChatGPT đã nói:
+Review Whisperwood Hollow V1.2
+Điểm giống ảnh mẫu caaaaa.png: 8.4/10 — CHƯA DUYỆT.
+V1.2 tiến bộ rõ rệt so với V1.0 và V1.1. Màu sắc đã trầm hơn, ánh sáng có chiều sâu, không còn cảm giác rực rỡ như Beach 1. Tuy nhiên, nếu đặt trực tiếp cạnh ảnh thư viện phép thuật, V1.2 vẫn thiên về tranh minh họa rừng fantasy vẽ tay, trong khi ảnh mẫu thiên về đồ họa game cổ tích với hình khối đơn giản, nét thanh và ánh sáng phép thuật nổi bật.
+1. Chấm điểm chi tiết
+Giống phong cách nét vẽ ảnh mẫu
+7.8
+Bảng màu
+8.7
+Ánh sáng và chiều sâu
+8.8
+Cảm giác Cozy
+9.3
+Cảm giác Arcane Storybook
+8.5
+Tỉ lệ hero so với game
+8.4
+Độ thông thoáng đường đi
+9.2
+Bãi quái
+9.0
+Khả năng tiếp cận các khu vực
+8.5
+Đồng nhất hero – quái – map
+7.9
+2. So sánh trực tiếp với ảnh mẫu caaaaa.png
+Tiêu chí
+Ảnh mẫu
+V1.2
+Nét vẽ
+Thanh, tinh tế, chi tiết có chọn lọc
+Hơi nặng chất hội họa
+Hình khối
+Đơn giản, dễ đọc
+Đá và cây chia quá nhiều mảng
+Màu sắc
+Nâu tím, vàng cổ, xanh chàm
+Nâu vàng, xanh olive
+Ánh sáng
+Nguồn sáng phép thuật nổi bật
+Đèn đẹp nhưng thiên về ánh sáng tự nhiên
+Vật liệu
+Gỗ cổ, sách, vải, vàng cổ
+Chủ yếu cây, đá, đất
+Không khí
+Cổ tích phép thuật
+Rừng cổ tích ấm áp
+Quái vật
+Đồ vật phép thuật có sự sống
+Chủ yếu sinh vật rừng dễ thương
+Mật độ chi tiết
+Có phân cấp rõ ràng
+Cây và đá vẫn khá nhiều chi tiết
+Sự khác biệt không nằm hoàn toàn ở việc ảnh mẫu là thư viện còn V1.2 là rừng. Ngay cả khi chuyển sang môi trường ngoài trời, chúng ta vẫn có thể tái hiện tốt hơn ngôn ngữ hình khối, vật liệu và đường nét của ảnh mẫu.
+3. Những điểm V1.2 đã làm đúng
+Hai cầu qua suối: đã có, mặt cầu thông thoáng.
+Cầu thang lên terrace: rõ ràng, đủ rộng và dễ nhận biết.
+Bãi quái: có nhiều khoảng đất rộng, không bị prop chiếm chỗ.
+Grand Storytree: có sân đứng phía trước, cửa phép thuật đẹp.
+Hoa và nấm: mật độ đã giảm đáng kể về mặt thị giác.
+Ánh sáng: đèn lồng tạo vùng sáng cục bộ tốt hơn.
+Không có chữ hoặc bảng điểm trong ảnh.
+Tuy nhiên, khu đất dưới Grand Storytree có vẻ chưa có đường kết nối rõ ràng với phần còn lại trong khung hình. Cầu thứ hai kết nối sang bãi phía đông nam, nhưng không giải quyết hoàn toàn đường vào bãi phía tây nam.
+Chưa thể xác nhận toàn bộ khu vực đi tới được nếu chưa có bản layout tile và collision thực tế.
+4. Điểm yếu cần sửa ở vòng tiếp theo
+Ưu tiên
+Vấn đề
+Thông số đề xuất
+P1
+Đá và vách quá nhiều mặt nhỏ
+Giảm chi tiết 25–30%
+P1
+Tán cây hơi nặng, tối và dày
+Giảm chi tiết nội bộ 20%
+P1
+Đất vẫn thiên vàng nâu
+Giảm sắc vàng cam 10–15%, pha thêm nâu tím
+P1
+Thiếu vật thể kể chuyện cổ tích
+Thêm 4–6 cụm prop có chủ đề sách và phép thuật ở rìa đường
+P1
+Quái chưa cùng style với hero
+Thiết kế lineup riêng
+P1
+Kết nối bãi phía tây nam chưa rõ
+Bổ sung đường tiếp cận rộng 3 ô trở lên
+P2
+Ánh đèn chưa đủ nổi bật như ảnh mẫu
+Tăng cường độ lõi sáng 15–20%, giữ glow ngoài mềm
+P2
+Hero hơi nhỏ so với tỷ lệ cảnh gameplay Beach 1
+Tăng thử 10–15% ở cùng khung concept
+P2
+Nền đất còn nhiều texture vụn
+Giảm 20–25%
+Các thông số trên là giá trị đề xuất cho vòng thiết kế tiếp theo, không phải số đo pixel thực tế.
+5. Quyết định về quái vật
+Bạn nhận xét đúng. V1.2 đã tự ý thay đổi gần như toàn bộ lineup quái ban đầu. Đây là lỗi thiết kế của bản concept.
+Tôi không duyệt toàn bộ quái trong V1.2 làm lineup chính thức.
+Quái xuất hiện trong V1.2
+Điểm thiết kế
+Quyết định
+Tinh linh cành cây phát sáng
+9.0
+Giữ ý tưởng, phát triển thành Wickling mới
+Thỏ mang mai rêu
+8.3
+Không giữ làm quái chiến đấu
+Sinh vật cánh bướm
+7.8
+Không giữ
+Nấm nhỏ có mặt
+7.5
+Không giữ
+Tinh linh cành cây phát sáng là thiết kế đáng giữ nhất. Nó có silhouette riêng, dễ thương và mang cảm giác phép thuật thiên nhiên, không giống quái nến trong ảnh mẫu.
+Lineup chính thức vẫn giữ theo kế hoạch ban đầu
+Quái
+Cỡ
+Quyết định
+Mosskin Sprout
+0.8H
+Giữ concept sinh vật rêu đội mũ hạt sồi
+Pageflutter
+0.9H
+Giữ concept sách phép thuật có sự sống
+Wickling
+1.1H
+Đổi thành tinh linh cành cây phát sáng của V1.2
+Bramble Owl
+1.4H
+Giữ concept cú gỗ cổ tích
+Elder Quillroot
+3.2H
+Giữ concept boss thần cây
+H = chiều cao hero.
+Đặc biệt, Pageflutter và Bramble Owl không nên bị bỏ, vì hai con này giúp map mang bản sắc Storybook rõ hơn, thay vì trở thành một map rừng fantasy thông thường.
+6. So sánh tiến độ các phiên bản
+V1.0
+7.8
+V1.1
+7.8
+V1.2
+8.4
+Mục tiêu nghiệm thu
+9.0
+7. Chốt Art Director
+Hạng mục
+Điểm
+Đẹp nếu xét riêng như một map fantasy
+9.1
+Chất Cozy
+9.3
+Phù hợp gameplay ARPG
+8.9
+Phù hợp nhân vật Astral Kin
+8.5
+Giống phong cách caaaaa.png
+8.4
+Chưa LOCK V1.2. Chưa chuyển sang vẽ prop sheet.
+Tôi muốn giữ bố cục, hai cầu, terrace, Grand Storytree và hệ thống ánh đèn của V1.2. Vòng tiếp theo cần tập trung vào ngôn ngữ nét vẽ, đơn giản hóa hình khối, tăng bản sắc Storybook và khôi phục lineup quái đã thiết kế.
+Không cần làm map tối hơn nữa. Vấn đề lớn nhất hiện tại không còn là màu sắc, mà là chất nét vẽ và ngôn ngữ thiết kế chưa giống ảnh mẫu đủ nhiều.
+=== V1.3 (whisperwood-concept-v1.3.png) + ASTRAL SCRIPTORIUM V1.0 (astral-scriptorium-concept-v1.png) REVIEW, verbatim (same chat, ~18:10)
+Người dùng muốn xem CẢ 2 concept map trước khi sửa tiếp, nên ở tin này: (1) chấm V1.3 Whisperwood vừa vẽ bằng chữ, ngắn gọn: "giống ảnh mẫu (ảnh 1)" thang 10 + điểm yếu chính (chưa vẽ lại); (2) rồi vẽ luôn concept map Astral Scriptorium V1.0 theo đúng thiết kế của bạn (1536x1024 ngang, không chữ trong ảnh, camera gameplay top-down 3/4 và tỉ lệ như Beach 1, hero Astral Kin ở ảnh 4 làm thước cỡ và vài quái mẫu đúng lineup của bạn, style giống ảnh 1 nhất có thể; luật map: đường, cầu thang, bãi quái trống, mọi khu vực đi tới được), và chấm "giống ảnh mẫu" bằng chữ sau khi vẽ.
+Chỉnh sửa
+ChatGPT đã nói:
+1. Chấm Whisperwood Hollow V1.3
+Độ giống ảnh mẫu caaaaa.png: 8.7/10. Tiến bộ so với V1.2 (8.4), nhưng chưa đạt chuẩn 9.
+Tiêu chí
+Điểm /10
+Phong cách nét vẽ
+8.4
+Bảng màu
+8.9
+Ánh sáng
+9.0
+Cozy Arcane Storybook
+9.2
+Tỉ lệ hero
+8.5
+Thiết kế quái
+8.8
+Đường đi và bãi quái
+8.2
+Điểm yếu còn lại:
+Nền đất, đá và cây vẫn hơi thiên về tranh minh họa kỹ thuật số, chưa đủ chất đồ họa game cổ điển của ảnh mẫu.
+Hero hơi nổi khỏi môi trường do màu sắc và độ tương phản.
+Bãi phía tây nam trước Grand Storytree vẫn chưa có đường kết nối rõ ràng với các bãi còn lại.
+Hai cầu và cầu thang đã đạt về mặt bố cục thị giác.
+Bốn quái đã trở về đúng concept lineup, mặc dù Bramble Owl vẫn cần thể hiện chất gỗ rõ hơn.
+Tạm giữ V1.3 để so sánh, chưa LOCK và chưa vẽ lại.
+2. Astral Scriptorium V1.0
+Concept lần này sẽ bám sát ảnh thư viện phép thuật hơn: học viện cổ ngoài trời, nền đá nâu tím, thảm xanh chàm họa tiết sao vàng, kệ sách cổ, đèn nến, đài thiên văn và sân ma pháp rộng.
+Sử dụng hai hero Astral Kin làm thước cỡ, cùng bốn quái mẫu Portrait Phantom, Orbit Familiar, Candle Regent và Runestone Sentinel. Giữ các sân chiến đấu thông thoáng, cầu thang kết nối rõ ràng, trang trí tập trung ở rìa sân.
+3. Chấm Astral Scriptorium V1.0
+Độ giống ảnh mẫu caaaaa.png: 7.9/10 — CHƯA DUYỆT.
+Tiêu chí
+Whisperwood V1.3
+Scriptorium V1.0
+Nét vẽ
+8.4
+7.8
+Bảng màu
+8.9
+7.5
+Ánh sáng
+9.0
+7.6
+Cozy
+9.2
+9.1
+Arcane Storybook
+9.2
+8.8
+Tỉ lệ hero
+8.5
+8.5
+Đường đi, bãi quái
+8.2
+8.8
+Đúng thiết kế quái
+8.8
+4.0
+Giống ảnh mẫu
+8.7
+7.9
+Điểm yếu của Astral Scriptorium V1.0
+Màu sắc: quá sáng, nhiều vàng, tím và hồng. Thiếu nền nâu tím trầm và xanh chàm sâu của ảnh mẫu.
+Ánh sáng: môi trường sáng tương đối đồng đều, khiến đèn phép thuật không nổi bật.
+Kiến trúc: giống công viên thiên văn cổ tích hơn học viện phép thuật cổ đại. Thiếu kệ sách, thảm và kiến trúc đặc trưng của học viện.
+Prop: quá nhiều hoa, dây leo và đồ trang trí vàng bóng.
+Quái: sai toàn bộ lineup. Ảnh đã sử dụng quái của Whisperwood thay vì bốn quái riêng của Scriptorium.
+Gameplay: sân trung tâm rộng, cầu và cầu thang rõ. Tuy nhiên, chưa xác nhận được toàn bộ khu vực có thể tiếp cận nếu chưa dựng collision.
+4. Kết luận sau khi xem cả hai concept
+Tiêu chí
+Map tốt hơn
+Màu sắc dịu mắt
+Whisperwood
+Chiều sâu ánh sáng
+Whisperwood
+Cảm giác cổ tích
+Whisperwood
+Tiềm năng thể hiện thế giới phép thuật
+Scriptorium
+Bố cục sân chiến đấu
+Scriptorium
+Giống phong cách ảnh mẫu hiện tại
+Whisperwood
+Whisperwood Hollow V1.3 hiện đẹp và đúng hướng hơn. Tuy nhiên, xét về concept, Astral Scriptorium có tiềm năng giống ảnh mẫu hơn nếu thực hiện đúng thiết kế.
+Tôi chưa LOCK cả hai map. Điểm yếu chung là vẫn còn chất tranh minh họa fantasy kỹ thuật số, chưa đạt chất đồ họa game cổ tích cổ điển của caaaaa.png.
+Tạm dừng chỉnh sửa tại đây để người dùng đánh giá cả hai concept.
+ChatGPT có thể mắc lỗi. Hãy kiểm tra thông tin quan trọng.
+Phản hồi mới nhất
+Vừa
+
+=== MAP-SIZE QUESTION (user: 'cả 2 map đang làm hơi nhỏ đi có xíu là hết'), ChatGPT answer verbatim, also superseded by the dungeon direction
+Người dùng xem 2 concept (ảnh đính kèm: Whisperwood Hollow V1.3 và Astral Scriptorium V1.0) và nhận xét (nguyên văn): "theo quan sát của tui thì cả 2 map đang làm hơi nhỏ đi có xíu là hết". Với vai trò director, bạn trả lời BẰNG CHỮ trước (chưa vẽ ở tin này): (1) làm sao để mỗi map cảm thấy rộng hơn, đáng khám phá hơn: kích thước map, bố cục, thêm khu vực / vùng gì, và ảnh concept nên thể hiện điều đó thế nào; (2) kích thước dự kiến (72x48 và 108x96) có nên đổi không, cho số cụ thể.
+ChatGPT đã nói:
+Tôi đồng ý với nhận xét của bạn. Cả hai concept hiện tại đều tạo cảm giác giống một khu vườn phép thuật nhỏ hơn là một vùng đất rộng lớn để phiêu lưu trong game RPG.
+Nhìn hai ảnh, người chơi gần như thấy hết các địa điểm đáng chú ý ngay khi xuất hiện. Đi qua hai cây cầu, lên cầu thang, ghé vài landmark là hết. Thiếu cảm giác tò mò không biết phía trước còn gì.
+Đây là vấn đề về World Design và Level Design, không phải vấn đề về Soft Cel hay Soft Line Art.
+1. Tại sao hai map hiện tại trông nhỏ?
+Vấn đề
+Whisperwood
+Scriptorium
+Nhìn thấy gần hết landmark ngay lập tức
+Có
+Có
+Hero chiếm tỷ lệ lớn trong concept
+Có
+Có
+Khoảng cách giữa các landmark
+Quá gần
+Quá gần
+Số khu vực có bản sắc riêng
+Ít
+Ít
+Đường khám phá rẽ nhánh
+Ít
+Ít
+Cảm giác thế giới tiếp tục ngoài camera
+Yếu
+Yếu
+Bãi quái độc lập
+Thiếu
+Thiếu
+Điểm cảm nhận hiện tại của tôi:
+Tiêu chí
+Whisperwood
+Scriptorium
+Độ đẹp
+9.0
+8.8
+Không khí cổ tích
+9.2
+8.8
+Cảm giác rộng lớn
+5.5
+5.8
+Độ hấp dẫn khám phá
+6.0
+6.5
+Bố cục dành cho MMORPG
+6.2
+6.5
+Đây là đánh giá cảm nhận từ hai ảnh concept, không phải đo diện tích map thực tế.
+2. Tăng kích thước map
+Tôi quyết định tăng kích thước cả hai map.
+So sánh kích thước cũ và mới trong từng map.
+Thông số
+Whisperwood
+Scriptorium
+Kích thước cũ
+72×48
+108×96
+Kích thước mới
+96×72
+144×144
+Tổng số ô mới
+6.912
+20.736
+Diện tích tăng
+2 lần
+2,25 lần
+Texture nếu 64 px/ô
+6144×4608
+9216×9216
+Bãi quái
+6
+9
+Landmark chính
+4
+6
+Khu vực bí mật
+2
+3
+Sân boss
+20×20 ô
+28×26 ô
+Không tăng kích thước hero, quái hay cây cối để lấp đầy map. Diện tích tăng phải được sử dụng để tạo thêm nội dung khám phá, không chỉ kéo dài đường đi.
+3. Whisperwood Hollow V2.0
+Một khu rừng cổ tích thực sự
+Thay vì một khu vườn nhỏ có cây cổ thụ, tôi muốn map này là một khu rừng phép thuật gồm 7 vùng có bản sắc riêng.
+Sơ đồ phân vùng V2.0 đề xuất, chưa phải layout tile chính thức.
+Khu vực
+Nội dung
+01. Grand Storytree
+Cây cổ thụ phép thuật và sân tương tác
+02. Mosskin Glade
+Đồng cỏ rừng, 2 bãi Mosskin
+03. Reading Grove
+Vườn đọc sách cổ tích, Pageflutter
+04. Wicklight Forest
+Rừng đèn lồng, tinh linh Wickling
+05. Moonbrook Valley
+Thung lũng suối, cầu và thác nhỏ
+06. Owlwood Terrace
+Rừng trên cao, Bramble Owl
+07. Elder Sanctuary
+Khu bảo hộ của boss Elder Quillroot
+Những khu vực mới sẽ có cảm giác như thế nào?
+Wicklight Forest
+Đường xuyên rừng cổ thụ với đèn phép thuật treo trên cành. Tán cây che khu vực phía xa, tạo cảm giác không biết cuối đường có gì.
+Moonbrook Valley
+Một thung lũng có suối dài, thác, hai cầu và nhiều khoảng đất mở để chiến đấu.
+Elder Sanctuary
+Sân boss riêng biệt, nằm sâu trong rừng với cây cổ thụ, đá khắc rune và đèn cổ.
+Ảnh tham khảo không khí từng khu vực.
+Bốn quái và boss đã thiết kế vẫn giữ nguyên. Chưa cần tăng số loại quái, chỉ phân bố chúng hợp lý giữa các vùng.
+4. Astral Scriptorium V2.0
+Một quần thể học viện phép thuật cổ đại
+Map này cần thay đổi mạnh hơn Whisperwood. Bản hiện tại giống công viên thiên văn, trong khi tôi muốn nó là một học viện phép thuật ngoài trời có quy mô như một khu thành cổ, gồm nhiều sân, hành lang, thư viện, vườn và terrace.
+Sơ đồ phân vùng học viện V2.0, gồm các sân rộng nối bằng đường chính, đường vòng và cầu thang.
+Khu vực
+Nội dung
+01. Academy Entrance
+Cổng học viện và đường lát đá
+02. Outdoor Library
+Kệ sách cổ, hành lang và bãi quái
+03. Grand Arcane Court
+Quảng trường ma pháp trung tâm
+04. Moonwell Garden
+Vườn học viện và hồ ánh trăng
+05. Portrait Gallery
+Hành lang tranh sống
+06. Candlelight Court
+Khu đèn nến và nghi thức cổ
+07. Sentinel Terrace
+Sân tượng và lính đá bảo vệ
+08. Astral Observatory
+Đài thiên văn lớn
+09. Celestial Court
+Sân boss Astral Archivist
+Outdoor Library
+Đây sẽ là khu gần ảnh caaaaa.png nhất: kệ sách, tượng, thảm sao xanh chàm và nến vàng ấm. Nhưng vẫn có các sân mở để train quái.
+Grand Arcane Court
+Quảng trường lớn với đường lát đá và biểu tượng thiên tinh trên sàn. Không đặt vật cản ở trung tâm.
+Astral Observatory
+Landmark lớn của map, nằm sâu bên trong học viện. Người chơi phải đi qua nhiều khu vực trước khi đến đây.
+Ảnh tham khảo không khí, không phải concept chính thức.
+5. Quy tắc mới để tạo cảm giác map rộng
+Hạng mục
+Whisperwood
+Scriptorium
+Đường chính
+5–7 ô
+6–8 ô
+Đường phụ
+3–4 ô
+4–5 ô
+Bãi quái thường
+12×14 đến 16×16
+16×18 đến 20×20
+Khoảng cách giữa landmark chính
+20–30 ô
+30–45 ô
+Cầu và cầu thang
+3–4 ô
+4–6 ô
+Đường vòng
+2–3
+3–4
+Tỷ lệ đất đi lại thông thoáng
+70–75%
+70–75%
+Landmark lớn nhìn thấy cùng lúc
+Tối đa 1
+Tối đa 1–2
+Quan trọng nhất là không để người chơi nhìn thấy hết các địa điểm đẹp trong một màn hình. Cây, vách đá, kiến trúc và đường uốn cong sẽ giúp chia tầm nhìn một cách tự nhiên.
+Tuy nhiên, không biến map thành mê cung hoặc hành lang hẹp. Đây vẫn là MMORPG có các bãi chiến đấu rộng.
+6. Thay đổi cách vẽ concept
+Tôi cho rằng pipeline vẽ concept trước đó chưa hợp lý. Một ảnh 1536×1024 không nên vừa thể hiện toàn bộ bố cục map, vừa thể hiện chi tiết ở tỷ lệ gameplay.
+Pipeline mới sẽ gồm ba cấp độ:
+Cấp 1 — World Layout
+Vẽ tổng thể map từ trên xuống, thể hiện đầy đủ vùng, đường, cầu, sân boss và cổng chuyển map. Chưa cần chi tiết mỹ thuật.
+Cấp 2 — Gameplay Concept
+Mỗi ảnh 1536×1024 chỉ thể hiện một phần của map, đúng tỷ lệ camera trong game, có hero và quái làm thước cỡ.
+Cấp 3 — Production Map
+Sau khi duyệt bố cục và gameplay concept, mới chia chunk để vẽ texture độ phân giải cao, tạo overlay, collision và đặt sprite.
+Số lượng ảnh concept mới
+Loại ảnh
+Whisperwood
+Scriptorium
+World Layout tổng thể
+1
+1
+Gameplay Concept
+4
+6
+Prop Sheet
+2
+3
+Monster Lineup
+1
+1
+Tổng
+8 ảnh
+11 ảnh
+Không cần vẽ tất cả ngay. Phải duyệt World Layout trước để tránh mất công vẽ lại nhiều lần.
+7. Chốt quyết định Art Director
+Hạng mục
+Quyết định
+Style Cozy Arcane Storybook
+Giữ nguyên
+Hero Astral Kin
+Giữ nguyên
+Lineup quái hai map
+Giữ nguyên
+Whisperwood V1.3
+Giữ làm mẫu mỹ thuật
+Scriptorium V1.0
+Giữ một số ý tưởng landmark
+Bố cục hai map
+Thiết kế lại
+Whisperwood
+96×72 ô
+Scriptorium
+144×144 ô
+Beach 1 và Beach 2
+Không thay đổi
+Mục tiêu chất lượng của V2.0:
+Tiêu chí
+Hiện tại
+Mục tiêu
+Cảm giác rộng lớn
+5.7
+9.5
+Khả năng khám phá
+6.3
+9.5
+Bố cục MMORPG
+6.4
+9.5
+Cozy Arcane Storybook
+9.0
+9.5
+Bản sắc từng khu vực
+6.5
+9.4
+Các kích thước và số lượng khu vực mới là quyết định thiết kế đề xuất, cần kiểm chứng bằng tốc độ di chuyển, camera, thời gian train quái và hiệu năng Unity khi dựng blockout.
+Bước tiếp theo tôi muốn làm là World Layout Whisperwood Hollow V2.0 (96×72 ô), chưa vẽ lại gameplay concept.
+Tôi muốn người chơi có cảm giác đang khám phá cả một vùng đất cổ tích, chứ không phải tham quan một khu vườn cổ tích.
+ChatGPT có thể mắc lỗi. Hãy kiểm tra thông tin quan trọng.
+Phản hồi mới nhất
+Vừa

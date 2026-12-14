@@ -1,0 +1,743 @@
+Sweet Citadel map 1 LIVING WORLD analysis, chat Tan Pham https://chatgpt.com/c/6b1fcc37-828c-83ec-b580-1f6c0b8c1a36 (14/12/2026). User (as-is): 'map bánh kẹo chắc làm quái trước đi rồi gắn vào map 1 để tui test trước rồi hãy vẽ tiếp map 2. Kêu nó phân tích cái nào nên làm sprite thay vì mặt đất giống bãi biển ấy, vì map đó phải sống động như trong hình. Tui thấy dòng sông socola phải có nước chảy, bánh kẹo chạy trên dòng sông hay sao đó, rồi cây cối, cây kẹo thì lắc lư, nói chung giống như thật.' Map 2 ON HOLD. Beach 1 engine features described to ChatGPT (painted chunks, PaintedMapOccluders, SunshoreAmbience sway / foam / waterfall flipbook / sparkles / gull shadows / god rays, auto shadows). Reply VERBATIM:
+
+ChatGPT đã nói:
+SWEET CITADEL MAP 1 — ENVIRONMENT & LIVING WORLD PLAN V1.0
+Tôi đồng ý với hướng người dùng. Map bánh kẹo không nên chỉ là một bức tranh đẹp để nhân vật chạy qua. Nó phải tạo cảm giác một thế giới bánh kẹo đang thực sự tồn tại, có dòng chảy, gió, nhiệt độ và sự sống riêng.
+Tôi quyết định sử dụng mô hình Hybrid Painted World + Animated Environment, kế thừa công nghệ đã có của Beach 1, không cần thay đổi kiến trúc engine hiện tại.
+Thứ tự production mới:
+Map 2 tạm dừng hoàn toàn đến khi người dùng test và duyệt Map 1.
+Sprite quái Map 1 được thực hiện song song bởi người phụ trách khác.
+Ưu tiên hoàn thành nền Map 1, collision, prop và các hiệu ứng môi trường quan trọng.
+Đưa quái vào map để người dùng trải nghiệm thực tế trước khi tiếp tục mở rộng nội dung.
+1. Phân loại thành phần môi trường
+Nguyên tắc của tôi là những gì thuộc địa hình cố định thì vẽ vào nền; những gì đứng độc lập, chuyển động, tương tác hoặc cần bóng riêng thì làm sprite.
+1.1. Địa hình và kiến trúc
+Thành phần
+Vẽ vào nền
+Sprite rời
+Overlay che hero
+Hoạt ảnh
+Sàn bánh quy bàn cờ
+Có
+Không
+Không
+Không
+Nền bánh quy bơ bãi farm
+Có
+Không
+Không
+Không
+Đường chính, đường phụ
+Có
+Không
+Không
+Không
+Thảm cỏ, mép cỏ
+Có
+Không
+Không
+Không
+Bờ sông bánh quy
+Có
+Không
+Phần cao nếu cần
+Không
+Sông sô-cô-la
+Nền màu và lòng sông
+Lớp mặt nước động
+Không
+Có
+Cầu wafer
+Có
+Không
+Lan can, trụ phía trước
+Không
+Bậc thang lâu đài
+Có
+Không
+Lan can hai bên
+Không
+Tường kẹo cứng
+Có
+Không
+Có
+Không
+Cột kẹo kiến trúc
+Có
+Không
+Có
+Không
+Lâu đài
+Có
+Không
+Có
+Cửa sổ, ánh sáng
+Cổng lâu đài
+Có
+Cánh cửa nếu cần mở
+Có
+Tùy trạng thái
+Nhà Bakery
+Có
+Hiệu ứng lò riêng
+Có
+Có
+Đài phun sô-cô-la
+Đế và nền
+Dòng chảy riêng
+Có
+Có
+Thảm dưới bàn trà
+Có hoặc decal
+Không cần
+Không
+Không
+Những vật thể kiến trúc lớn, cố định nên tiếp tục dùng PaintedMapOccluders như Beach 1. Ưu điểm là ánh sáng, màu sắc và đường nét hòa vào cảnh tự nhiên hơn việc ghép hàng trăm module rời.
+Kit Sheet 1 được sử dụng làm chuẩn thiết kế kiến trúc khi repaint map, không nhất thiết phải cắt tất cả thành sprite.
+1.2. Landmark Mad Tea Plaza
+Thành phần
+Vẽ nền
+Sprite rời
+Overlay / Y-sort
+Hoạt ảnh
+Bàn trà khổng lồ
+Không
+Có
+Có
+Không
+Bốn ghế trà
+Không
+Có, từng ghế
+Có
+Không
+Ấm trà khổng lồ
+Không
+Có, gắn trên bàn
+Theo nhóm bàn
+Hơi nước
+Tách trà
+Không
+Có, gắn trên bàn
+Theo nhóm bàn
+Hơi nước nhẹ
+Khay bánh nhiều tầng
+Không
+Có
+Theo nhóm bàn
+Không
+Khăn trải bàn
+Không
+Chung sprite bàn
+Có
+Gấu khăn lay nhẹ tùy chọn
+Nơ và ruy băng
+Không
+Tách nếu làm động
+Có
+Lay nhẹ
+Hoa trang trí trên bàn
+Không
+Có
+Theo nhóm bàn
+Không
+Riêng bàn trà tôi chọn dựng sprite rời vì đây là landmark quan trọng, cần kiểm soát kích thước, footprint, bóng đổ và hiệu ứng chính xác.
+Bàn trà, ấm, tách và bánh nên thuộc cùng một nhóm render. Không tạo collider mặt đất riêng cho những đồ vật nằm trên bàn.
+1.3. Cây cỏ và prop
+Thành phần
+Vẽ nền
+Sprite rời
+Hoạt ảnh
+Cây kẹo bông lớn/nhỏ
+Không
+Có
+Lắc lư
+Cây xanh thông thường
+Không
+Có
+Lắc lư
+Bụi cây
+Không
+Có
+Uốn nhẹ
+Bụi hoa kẹo
+Không
+Có
+Uốn nhẹ
+Hoa nhỏ
+Một phần
+Một phần
+Nhẹ, theo cụm
+Cỏ phủ mặt đất
+Có
+Một phần
+Phần lớn tĩnh
+Kẹo mút trang trí
+Không
+Có
+Lắc lư
+Gậy kẹo trang trí
+Không
+Có
+Lắc rất nhẹ
+Đá bánh quy
+Có hoặc sprite
+Tùy kích thước
+Không
+Mảnh bánh vụn
+Có
+Decal tùy chọn
+Không
+Quân cờ khổng lồ
+Không
+Có
+Không
+Cờ hoàng gia
+Không
+Có
+Bay nhẹ
+Đèn kẹo
+Không
+Có
+Ánh sáng nhấp nháy
+Lọ kẹo
+Không
+Có
+Không
+Giỏ bánh
+Không
+Có
+Không
+Xe chở bánh
+Không
+Có
+Không
+Rương
+Không
+Có
+Mở rương, lấp lánh
+Kẹo trôi trên sông
+Không
+Có
+Trôi, xoay, nhấp nhô
+Tất cả prop đứng cao cần Y-sort theo chân hoặc overlay phù hợp. Collision chỉ chiếm footprint, không chặn toàn bộ vùng sprite.
+2. Thiết kế hoạt ảnh môi trường chi tiết
+2.1. Sông sô-cô-la — Chocolate River Flow
+Ưu tiên P0 — bắt buộc phải có trong bản chơi thử.
+Đây là thành phần chuyển động quan trọng nhất của Sweet Citadel. Nếu sông đứng im, toàn bộ map sẽ mất rất nhiều sức sống.
+Cấu trúc 6 lớp
+Layer
+Nội dung
+Kỹ thuật
+L0
+Màu nền sô-cô-la và lòng sông
+Painted background
+L1
+Khối màu chocolate chuyển động
+Shader UV flow
+L2
+Dải phản chiếu trên mặt sông
+Texture cuộn theo dòng
+L3
+Vệt chocolate xoáy nhẹ
+Flow map / noise distortion
+L4
+Kẹo và bánh quy trôi
+Sprite di chuyển theo spline
+L5
+Gợn sóng sát bờ, chân cầu
+Sprite strip hoặc shader mask
+Thông số shader đề xuất
+Thông số
+Giá trị
+Hướng chảy chính
+Bắc → Nam
+Tốc độ flow lớp chính
+0.035–0.055 UV/s
+Tốc độ lớp phản chiếu
+0.018–0.028 UV/s
+Noise distortion
+0.008–0.015 UV
+Chu kỳ gợn lớn
+6–9 giây
+Alpha highlight
+0.15–0.25
+Alpha lớp xoáy
+0.10–0.18
+Gợn sát bờ
+3–4.5 giây
+Các giá trị UV trên là điểm xuất phát cho texture có độ lặp khoảng 4–6 ô; cần tune theo kích thước texture thật.
+Không dùng shader nước xanh của Beach rồi đổi màu thành nâu. Chocolate phải có cảm giác đặc, mịn, chảy chậm và nặng hơn nước biển.
+Ở những đoạn sông uốn cong, sử dụng flow map hoặc hướng tiếp tuyến của spline để dòng chảy ôm theo địa hình.
+Sông vẫn chặn hero bằng collision grid. Hiệu ứng nước chỉ thay đổi hình ảnh, không thay đổi vùng walkable.
+2.2. Kẹo và bánh trôi trên sông
+Ưu tiên P0 — hiệu quả thị giác rất cao, chi phí thấp.
+Các món đề xuất: bánh quy ngôi sao, marshmallow, macaron nhỏ, viên kẹo xoắn, mảnh chocolate và bánh quy hình trái tim.
+Thông số
+Giá trị
+Số loại sprite
+6
+Kích thước
+0.12–0.30H
+Tốc độ trôi
+0.35–0.65 ô/s
+World units/s
+5.6–10.4
+Khoảng thời gian xuất hiện
+Ngẫu nhiên 2.5–5 giây cho mỗi đoạn nhìn thấy
+Nhấp nhô
+0.02–0.04H
+Chu kỳ nhấp nhô
+1.8–3 giây
+Xoay nhẹ
+±8–15°
+Chu kỳ xoay
+3–6 giây
+Lệch ngang khỏi trục dòng
+0.2–0.6 ô
+Số lượng nhìn thấy mục tiêu
+3–6 món/camera
+Di chuyển bằng spline hoặc hệ thống river path. Tạo vài làn chảy với tốc độ hơi khác nhau để tránh mọi viên kẹo đi thành hàng.
+Khi kẹo đi qua cầu, phải bị phần mặt cầu che đúng thứ tự render.
+Không dùng Rigidbody hoặc collider riêng cho các món kẹo này. Chúng chỉ là hiệu ứng trang trí client-side, dùng object pool.
+2.3. Cây kẹo bông, cây xanh và bụi hoa
+Ưu tiên P0 — tái sử dụng trực tiếp shader gió của Beach 1.
+Loại cây
+Biên độ dịch đỉnh
+Chu kỳ cơ bản
+Độ uốn
+Cây kẹo bông lớn
+0.035–0.065H
+4.5–6.5 s
+Mềm, có sức nặng
+Cây kẹo bông nhỏ
+0.045–0.075H
+3–4.5 s
+Nhanh hơn cây lớn
+Cây xanh
+0.05–0.09H
+3–5 s
+Tán lá linh hoạt
+Bụi cây
+0.015–0.035H
+2.5–4 s
+Rất nhẹ
+Bụi hoa
+0.025–0.045H
+2–3.5 s
+Hoa lay hơn lá
+Hoa nhỏ
+0.015–0.03H
+1.8–3 s
+Theo cụm
+H = 35.65 world units = 2.228 ô theo số engine thật.
+Quy tắc mesh bending:
+15% chiều cao dưới cùng: cố định hoàn toàn.
+Thân giữa: nhận 20–45% biên độ.
+Phần tán trên: nhận đủ 100% biên độ.
+Pha dao động ngẫu nhiên riêng từng cây.
+Cơn gió chung 7–12 giây như Beach 1.
+Trong cơn gió, biên độ tăng khoảng 1.4–1.6 lần.
+Cây kẹo bông cần chuyển động chậm và có độ trễ ở tán, giống một khối đường bông mềm. Không được lắc nhanh như cây cỏ nhẹ.
+2.4. Kẹo mút và gậy kẹo
+Ưu tiên P0.
+Đây là điểm khác biệt rất đáng làm so với Beach 1.
+Thành phần
+Biên độ góc
+Chu kỳ
+Kẹo mút tròn
+±1.5–3°
+3–5 s
+Kẹo mút ngôi sao
+±2–4°
+3–4.5 s
+Gậy kẹo cong
+±0.5–1.5°
+4–6 s
+Nơ trên kẹo mút
+±3–6°
+1.8–2.8 s
+Dùng mesh bending cùng hệ thống cây. Phần que kẹo gần chân giữ cố định, đầu kẹo chuyển động như một vật nặng trên thân đàn hồi.
+Không squash/stretch phần viên kẹo cứng. Không làm toàn bộ vật nghiêng từ chân như đang nhảy múa.
+2.5. Cờ lâu đài và ruy băng
+Ưu tiên P1.
+Thông số
+Giá trị
+Phương pháp
+Vertex shader wave
+Mesh
+8–12 đoạn theo chiều vải
+Chu kỳ sóng
+1.8–3 s
+Biên độ
+4–7% chiều dài cờ
+Gió mạnh
+Tăng biên độ 1.5 lần
+Cạnh gắn trên thanh
+Cố định
+Cờ hoàng gia phải là sprite riêng, không vẽ chết vào tường.
+Có thể sử dụng cùng hệ thống wind global của cây, nhưng cờ phản ứng nhanh hơn để tạo cảm giác tất cả vật thể đang chịu chung một cơn gió.
+2.6. Hơi nước từ ấm trà khổng lồ
+Ưu tiên P0 — bắt buộc tại Mad Tea Plaza.
+Nếu ấm trà khổng lồ chỉ đứng im, nó sẽ giống tượng trang trí. Hơi nước khiến landmark có cảm giác thực sự đang phục vụ một bữa tiệc.
+Thông số
+Giá trị
+Phương pháp
+Particle alpha-blended
+Số texture hơi nước
+3–4
+Điểm phát
+Miệng vòi ấm
+Emission
+3–5 hạt/s
+Lifetime
+2.2–3.2 s
+Kích thước ban đầu
+0.12–0.20H
+Kích thước cuối
+0.30–0.50H
+Tốc độ bay lên
+0.25–0.40H/s
+Alpha cực đại
+0.22–0.32
+Màu
+Kem trắng ấm, #FFF0DF
+Lệch theo gió
+0.1–0.2H
+Chu kỳ hơi mạnh hơn
+7–10 s
+Hơi nước mỏng, xoắn nhẹ, tan dần; không dùng additive mạnh vì sẽ giống hiệu ứng phép thuật.
+Tách trà nhỏ hơn chỉ phát 0.5–1.5 hạt/s. Có thể chọn hai tách có hơi thay vì tất cả cùng bốc khói.
+2.7. Lò bánh Royal Bakery
+Ưu tiên P1 — rất đáng làm để khu Bakery có sức sống riêng.
+Hiệu ứng
+Kỹ thuật
+Thông số
+Lửa trong lò
+Flipbook
+8 frame, 10–12 fps
+Ánh sáng vàng cam
+Sprite additive giới hạn vùng
+Dao động 8–15%, chu kỳ 0.8–1.8 s
+Than hồng
+Particle
+1–2 hạt/s
+Khói ống khói
+Particle
+1–2 hạt/s, lifetime 3–4 s
+Hơi nóng
+UV distortion có mask
+Biên độ 0.002–0.004 UV
+Nhà Bakery vẫn vẽ liền vào nền. Chỉ tách phần lửa và hiệu ứng nhiệt ra.
+Không cho ánh sáng lò chiếu quá rộng ra đường hoặc làm cháy trắng các bãi farm.
+2.8. Đài phun sô-cô-la
+Ưu tiên P1 — landmark bổ sung có chuyển động mạnh.
+Tôi đề xuất đặt một đài phun nhỏ tại Royal Bakery hoặc Candy Rose Garden, không đặt thêm giữa Mad Tea Plaza vì đã có bàn trà khổng lồ.
+Thành phần
+Kỹ thuật
+Thông số
+Thân và đế đài
+Painted background / sprite
+Tĩnh
+Chocolate chảy từ tầng trên
+Flipbook
+8 frame, 8–10 fps
+Chocolate tràn qua mép
+UV scroll có mask
+0.08–0.12 UV/s
+Gợn ở bồn dưới
+Shader / flipbook
+Chu kỳ 3–4 s
+Giọt chocolate
+Particle
+2–3 hạt/s
+Lifetime giọt
+Particle
+0.5–0.8 s
+Chocolate chảy thành dải mềm và liên tục, không tung bọt trắng như thác nước biển.
+2.9. Đèn, ánh sáng cửa sổ và rương
+Hiệu ứng
+Kỹ thuật
+Thông số
+Đèn dầu bánh kẹo
+Flipbook
+6–8 frame, 8 fps
+Glow đèn
+Additive sprite
+Alpha 0.12–0.25
+Nhịp sáng đèn
+Sin + noise
+1–2.5 s, cường độ ±10%
+Cửa sổ lâu đài
+Mask ánh sáng
+Chu kỳ 5–8 s, ±5%
+Rương hiếm lấp lánh
+Particle
+1 cụm mỗi 4–7 s
+Rương mở
+Sprite animation
+4–6 frame, 10–12 fps, one-shot
+Các hiệu ứng này chủ yếu phát huy vào ban đêm. Ban ngày giảm glow để ánh sáng môi trường không bị giả.
+2.10. Hạt môi trường và sự sống bổ sung
+Hiệu ứng
+Thông số
+Ưu tiên
+Bụi đường lấp lánh
+6–12 hạt nhìn thấy/camera, lifetime 4–7 s
+P1
+Cánh hoa bay
+1–2 hạt/s tại vườn hoa, lifetime 3–5 s
+P1
+Tia nắng chéo
+2–3 dải, alpha 0.04–0.08
+P2
+Bướm kẹo nhỏ
+1–3 con, bay quanh cụm hoa
+P2
+Bóng sinh vật bay ngang
+Một lượt mỗi 35–60 s
+P2
+Khăn bàn lay nhẹ
+Biên độ 1–2% chiều cao khăn
+P2
+Bánh xoay trang trí
+Một vòng 12–20 s
+P2
+Không cần khiến mọi vật thể đều chuyển động. Các kiến trúc, sàn, bàn ghế và tượng tĩnh sẽ làm điểm tựa thị giác, giúp chuyển động của nước, cây và hơi nước nổi bật hơn.
+3. Xếp hạng chi phí so với hiệu quả
+Hiệu quả tăng sức sống của map — đánh giá Art Director
+Sông sô-cô-la chảy
+9.8
+P0 · Chi phí: Trung bình
+Kẹo trôi trên sông
+9.6
+P0 · Chi phí: Thấp
+Cây kẹo bông và bụi lắc lư
+9.5
+P0 · Chi phí: Rất thấp · tái sử dụng
+Bóng tiếp xúc + bóng đổ
+9.4
+P0 · Chi phí: Rất thấp · tái sử dụng
+Hơi nước ấm trà
+9.3
+P0 · Chi phí: Thấp
+Kẹo mút lắc lư
+9.0
+P0 · Chi phí: Rất thấp
+Lửa và ánh sáng lò bánh
+8.8
+P1 · Chi phí: Thấp–trung bình
+Đài phun sô-cô-la
+8.7
+P1 · Chi phí: Trung bình
+Cờ bay
+8.4
+P1 · Chi phí: Thấp
+Bụi đường và cánh hoa
+8.2
+P1 · Chi phí: Rất thấp
+Đèn và cửa sổ phát sáng
+8.0
+P1 · Chi phí: Thấp
+Bướm, bóng bay, khăn bàn
+6.8
+P2 · Chi phí: Thấp–trung bình
+Khoản đầu tư đáng giá nhất là sông sô-cô-la và hệ thống kẹo trôi. Trong khi đó, cây, bụi, hoa, bóng và hiệu ứng gió có thể tận dụng phần lớn hệ thống đã viết cho Beach 1.
+4. Quy tắc ánh sáng và chiều sâu
+Để giữ được style V3.0 đã duyệt, hoạt ảnh không được phá hỏng chất lượng art.
+Thành phần
+Quy định
+Ambient ban ngày
+Ánh sáng kem ấm, không phủ haze trắng
+Hướng ánh sáng chính
+Trên trái, đồng nhất toàn map
+Bóng đổ
+Dùng hệ thống Beach 1
+Bóng tiếp xúc
+Có dưới cây, ghế, bàn, cột, quái
+Highlight chocolate
+Mềm, ít và chuyển động chậm
+Highlight kẹo cứng
+Sắc vừa phải, không bloom
+Hơi nước
+Alpha blend
+Ánh sáng lò và đèn
+Additive có giới hạn
+Màu quái
+Nổi rõ hơn nền, không bị ambient làm bạc màu
+Texture
+Giữ nét sắc ở độ phân giải gốc, không blur
+Đặc biệt, bóng của bàn trà khổng lồ phải được dựng từ silhouette hoặc shadow proxy phù hợp với bộ bàn ghế, không dùng một hình ellipse lớn màu đen bên dưới toàn bộ landmark.
+5. Bộ art còn thiếu ngoài Kit Sheet 1 và 2
+Hai kit hiện tại cung cấp thiết kế prop khá đầy đủ, nhưng chưa đủ để xây dựng một map sống động hoàn chỉnh.
+Các asset bắt buộc bổ sung
+Bộ art
+Nội dung
+Ưu tiên
+Master Terrain
+Toàn bộ nền map 120 × 96 ô
+P0
+Biscuit Terrain
+Bánh quy bàn cờ, bánh quy bơ nướng, mép đường
+P0
+Chocolate River Kit
+Nền chocolate, texture flow, highlight, noise và mask bờ
+P0
+Floating Candy Sheet
+6 món bánh kẹo trôi trên sông
+P0
+Tea Landmark Production
+Bàn, ghế, ấm, tách, khay bánh, thảm chuẩn tỷ lệ
+P0
+Steam Sheet
+3–4 texture hơi nước alpha mềm
+P0
+Castle Architecture
+Cổng 8 ô, thang 6 ô, cầu wafer 8 × 5/6 ô
+P0
+Bakery Animation
+Lửa lò 8 frame, khói và than hồng
+P1
+Chocolate Fountain
+Đế và dòng chảy flipbook 8 frame
+P1
+Ambient FX Sheet
+Bụi đường, cánh hoa, ánh sáng nhỏ
+P1
+Không cần vẽ lại toàn bộ Kit Sheet 1 và 2 ngay. Có thể cắt asset đạt yêu cầu, resize theo world units và sửa riêng những món chưa đúng.
+Riêng cây kẹo bông cần kiểm tra giảm highlight vì bản Kit Sheet 2 hiện tại hơi bóng. Tuy nhiên, chưa cần trì hoãn việc dựng map để sửa toàn bộ kit.
+6. BỘ TỐI THIỂU — FIRST PLAYABLE BUILD
+Tôi đề xuất bản chơi thử đầu tiên có tên Sweet Citadel Map 1 — Living World Alpha V0.1.
+A. Terrain và gameplay
+Toàn bộ map 120 × 96 ô, texture production 7680 × 6144 px.
+Đủ chín khu vực theo Master Layout.
+Ba cầu qua sông, đường vòng, cầu thang và lối vào phòng phụ.
+Collision grid hoàn chỉnh.
+PaintedMapOccluders cho kiến trúc và vật thể cao.
+Sáu bãi farm không có vật cản.
+Spawn, portal và sân boss.
+Chặn đủ ba hàng dưới HUD.
+Tích hợp quái Lv.19–25 khi nhận được sprite từ người phụ trách.
+Tôi đề xuất chia nền thành 5 × 4 chunk, mỗi chunk 24 × 24 ô = 1536 × 1536 px. Tổng cộng 20 chunk, giữ đúng độ phân giải 64 px/ô.
+B. Prop tối thiểu
+Prop
+Số biến thể cần có
+Cây kẹo bông
+4
+Cây xanh thường
+2, có thể tái sử dụng
+Bụi và hoa
+6–8
+Kẹo mút
+3
+Gậy kẹo
+2
+Đá và bánh vụn
+4–6
+Bộ bàn trà khổng lồ
+1 bộ đầy đủ
+Quân cờ
+2
+Đèn
+2
+Rương
+2
+Lọ kẹo, giỏ bánh
+3–4
+C. Hoạt ảnh bắt buộc trong bản test
+Checklist First Playable
+0/8
+Sông sô-cô-la chảy liên tục bằng shader
+Bánh kẹo trôi trên sông và đi dưới cầu
+Cây kẹo bông, cây xanh và bụi lắc theo gió
+Kẹo mút và gậy kẹo lay nhẹ
+Hơi nước từ ấm trà khổng lồ
+Bóng tiếp xúc và bóng đổ tự động
+Quái xuất hiện và di chuyển trong bãi farm
+Y-sort và overlay che hero chính xác
+Các hiệu ứng như đài phun, cờ bay, lửa lò bánh, bụi đường và cánh hoa có thể bổ sung sau khi bản test đầu tiên chạy ổn định. Không cần chờ đủ tất cả mới cho người dùng chơi.
+7. Hiệu năng multiplayer
+Toàn bộ hoạt ảnh môi trường trang trí nên chạy client-side, không đồng bộ từng viên kẹo, hạt bụi hoặc chuyển động của cây qua server.
+Hạng mục
+Giải pháp
+Cây và bụi
+Shared material, shader wind, GPU batching/instancing nếu pipeline hỗ trợ
+Sông
+Shader dùng chung, mask theo chunk
+Kẹo trôi
+Object pooling, chỉ cập nhật vùng camera và vùng đệm
+Particle
+Ngừng phát khi ngoài camera
+Cờ
+Vertex animation, không cần Animator riêng
+Bóng
+Tái sử dụng hệ thống Beach 1
+Chunk
+Culling theo vùng camera
+Quái
+Giữ hệ thống đồng bộ gameplay hiện tại
+Ngân sách hiệu ứng ban đầu
+Hiệu ứng
+Ngân sách trong camera
+Kẹo trôi
+3–6 sprite
+Hơi nước
+12–20 hạt
+Bụi môi trường
+6–12 hạt
+Cánh hoa
+4–8 hạt
+Lửa và than hồng
+6–12 hạt
+Gợn chocolate
+Shader, không dùng hàng trăm particle
+Tổng particle môi trường
+Mục tiêu 40–60
+Khi có nhiều người chơi, giảm particle trang trí 30–60% tùy tải. Không tắt chuyển động chính của sông và cây, vì đây là bản sắc môi trường.
+Các ngân sách trên là mục tiêu khởi đầu, cần xác nhận bằng Unity Profiler khi có nhiều hero, quái và hiệu ứng kỹ năng cùng xuất hiện.
+8. Thứ tự triển khai chính thức
+Bước
+Công việc
+Mục tiêu
+1
+Dựng terrain và collision toàn Map 1
+Chạy được toàn map
+2
+Cắt và gắn prop từ hai kit
+Có chiều sâu môi trường
+3
+Chocolate River Shader
+Sông chảy thực sự
+4
+Floating Candy System
+Kẹo trôi trên sông
+5
+Tích hợp wind shader
+Cây, bụi, kẹo mút sống động
+6
+Hơi nước ấm trà và bóng đổ
+Hoàn thiện landmark
+7
+Gắn sprite quái
+Test gameplay
+8
+Build cho người dùng trải nghiệm
+Duyệt Map 1 thực tế
+9
+Polish môi trường
+Cờ, lò bánh, đài phun, particle
+10
+Tiếp tục Map 2
+Sau khi Map 1 được duyệt
+9. Chốt Art Director
+Tôi muốn Sweet Citadel có mức độ sống động cao hơn Beach 1, chứ không chỉ ngang bằng.
+Beach 1 có biển động, cây dừa lay, bọt sóng, thác nước và tia nắng. Sweet Citadel phải có bản sắc chuyển động riêng:
+Sông chocolate chảy chậm, bánh kẹo trôi dưới cầu, cây kẹo bông đung đưa trong gió, kẹo mút lay nhẹ, hơi trà bốc lên từ chiếc ấm khổng lồ và ánh lửa ấm áp bên trong lò bánh.
+Đó là những thứ người chơi sẽ nhớ khi bước vào vùng bánh kẹo.
+Không cần tăng số lượng vật trang trí để map sống động hơn. Cần làm cho những vật thể đã có thực sự thuộc về một thế giới đang vận hành.
+Map 2: TẠM DỪNG.
+Map 1: ưu tiên First Playable Build, gắn quái và test thực tế trước.
+ChatGPT có thể mắc lỗi. Hãy kiểm tra thông tin quan trọng.
+Phản hồi mới nhất
+Vừa
+sweet_citadel_master_layout.png
+Mở

@@ -1,0 +1,39 @@
+Chat Tan Pham https://chatgpt.com/c/6b1f6a1a-e110-83ec-98af-4d6a8b599719 (14/12/2026). In-game review R2 (x1.5, grid on the open sand south of the shipwreck, softer shadows), shots plans/261214-astral-kin-test/ingame/r2-{spawn-overview,grid,close}_1.png.
+
+
+ChatGPT đã nói:
+REVIEW VÒNG 2 — Astral Kin trên Sunshore Beach
+Bản vòng 2 tốt lên rõ rệt so với vòng 1. Việc phóng to 1,5 lần, dời lưới ra bãi cát trống, và chỉnh lại bóng silhouette + bóng tiếp xúc là đúng hướng.
+Tiêu chí	Điểm	Nhận xét ngắn
+Hoà hợp với map soft cel	9.4/10	Đã nhập với nền cát, cỏ, đá tốt; không còn cảm giác “sprite dán lên map”.
+Ánh sáng	9.2/10	Ánh sáng đọc cùng hệ với môi trường beach; không thấy lệch nguồn sáng khó chịu.
+Độ rực	9.2/10	Màu nổi vừa đủ để đọc class/tộc, nhưng không chói hơn map.
+Viền	9.3/10	Viền mềm và sạch, khá hợp map soft cel.
+Độ rõ ở cỡ game	9.1/10	Sau khi scale lên, nhận diện class/tộc rõ hơn hẳn; chi tiết nhỏ vẫn đọc được.
+Bóng tiếp xúc	9.0/10	Đã tốt hơn nhiều; nhân vật bám đất hơn, không còn “đệm tròn” rõ như trước.
+So với hero hiện tại	9.2/10	Bộ 18 hình đứng cùng ngôn ngữ soft-cel với map hơn hero hiện tại; so cạnh nhau không còn bị bé hẳn.
+Cỡ so với hero	9.4/10	Hiện đã ở vùng hợp lý. Hero vẫn nổi bật vì cánh lớn và silhouette mạnh, nhưng NPC/class lineup không còn quá nhỏ.
+Vị trí đặt trên map	8.8/10	Vị trí nhìn chung ổn hơn hẳn; lỗi còn thấy ở build này là Warrior cáo góc dưới trái còn chạm ghế bãi biển.
+Điểm tổng
+9.2/10 hiện tại
+Nếu build sau đã dời cụm bên dưới sang phải như bạn nói, mục “vị trí” có thể lên khoảng 9.4/10, và điểm tổng lên khoảng 9.3–9.4/10.
+Kết luận art direction
+DUYỆT dùng trong game.
+Không cần vẽ lại nhân vật. Các sửa vừa làm đã giải quyết đúng những vấn đề lớn của vòng 1.
+Chỉnh sửa rẻ còn lại
+Chỉ còn vài việc nhỏ, không cần vẽ lại:
+Chốt spacing an toàn với prop/map
+Giữ mép ngoài mỗi nhân vật cách prop/cây/ghế/đá khoảng 0.35–0.5 body width ở layout trưng bày.
+Lỗi này bạn đã nói sẽ sửa ở build sau.
+Bóng tiếp xúc
+Có thể giảm thêm rất nhẹ 5–10% alpha của bóng lớn ở vài nhân vật sáng màu (nhất là Cleric/Battlemage sáng) nếu muốn hòa cát hơn nữa.
+Không bắt buộc.
+Khoảng cách cột
+Việc “thu khoảng cách cột” là đúng; giữ sao cho đuôi cáo / staff / cannon không ăn silhouette nhau ở góc nhìn gameplay.
+Ghi chú / disclosure
+Mình chấm dựa trên 3 ảnh chụp build hiện tại, không phải đo trực tiếp pixel trong engine, nên các điểm là đánh giá art direction thực chiến, không phải số đo kỹ thuật tuyệt đối.
+Mình không phạt nặng lỗi Warrior cáo chạm ghế vì bạn đã nói đã dời lưới sang phải trong build sau; nếu build sau chưa hết chạm thì mục “vị trí” cần giữ dưới 9.
+So sánh với hero hiện tại có một giới hạn: hero có cánh lớn và silhouette đặc biệt, nên mình xem đó là chuẩn “độ hiện diện”, không lấy làm chuẩn style để ép bộ 18 hình phải giống hoàn toàn.
+ChatGPT có thể mắc lỗi. Hãy kiểm tra thông tin quan trọng.
+Phản hồi mới nhất
+Vừa

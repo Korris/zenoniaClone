@@ -1,0 +1,41 @@
+Chat Tan Pham https://chatgpt.com/c/6b1f7aeb-13b4-83ec-b2c0-93afaca07193 (14/12/2026). Image: plans/261214-soft-cel-monster-anims/ingame/y-soft_7-full.jpg (in-game, soft cel on).
+User (as-is): "tôi có cần chuyển qua nét vẽ mềm không" (about LINE ART, not shading; context given: bible outer 4 px / inner 2 px, material-coloured lines).
+
+ChatGPT (condensed, near-verbatim):
+- CÓ — nên chuyển sang nét mềm hơn, nhưng KHÔNG sang nét mờ hay bỏ viền. Shading đã mềm, line art chưa đồng nhất: viền đá quá dày, viền quái hơi cứng,
+  tóc / trang phục Warrior thanh mảnh hơn nhiều => như các bộ tranh khác nhau. Hero = chuẩn line art, không lấy đá / quái làm chuẩn.
+- Chấm nét hiện tại: cát / nước 9.2 (đủ mềm); đá / vách 7.0 (viền ngoài quá dày, đều); cây 8.7 (vài mép lá tối, cứng); prop 8.2 (viền nặng so với nền);
+  quái 8.5 (viền đậm hơn hero); hero 9.1; UI 9.0 (không đổi).
+- Nét mềm = viền màu theo vật liệu + thanh đậm tự nhiên + tương phản vừa + cạnh vẫn sắc.
+- "Soft Line Art V2.0" (quy đổi theo cỡ hiển thị tương đương hero nguồn 406x510; outer / inner / giảm tương phản outer / inner so với line art cũ, không cộng dồn):
+  nền cát, cỏ, nước 0-1 / 0-1 px, ưu tiên không viền; đá 2.5-3.5 / 0.8-1.5 px, -20 / -30 %; cây 2-3 / 0.8-1.5 px, -12 / -20 %;
+  prop 3-3.5 / 1-1.5 px, -10 / -15 %; quái 3.5-4 / 1.5-2 px, -8 / -15 %; hero 4 / 2 px, 0-5 / 5 %; tóc, lông hero 4-5 / 1.5-2 px, 0-5 / 5 %;
+  UI 2-3 / 1-1.5 px (pixel hiển thị ở 1600x900), 0 / 0 %.
+- Màu viền tham chiếu (không phải LUT bắt buộc): đá sáng #89636A, đá tối #624651, lá #486035, thân cây / gỗ #805336, quái vàng #80502F, quái đỏ #7D303A,
+  quái tím #654064, quái xanh #315375, tóc bạc hero #696078, kim loại vàng #80542D.
+- Edge hardness (định hướng khi vẽ, không phải Gaussian blur; giữ anti-alias, không blur texture): nền 75-85 %, đá 90-95 %, cây 90-95 %, prop 95-100 %,
+  quái 95-100 %, hero 100 %, UI 100 %.
+- Mức áp dụng Soft Line Art: map đá / địa hình 85 %, cây 70 %, prop 55 %, quái 35 %, hero 10 %, UI 0 %. Không cần vẽ lại toàn bộ.
+  P0 đá / vách: giảm độ dày viền ngoài 30-40 %, thanh đậm theo hướng sáng (đáng sửa nhất). P1 cây + prop: chỉnh màu viền + tương phản nhẹ, không repaint hàng loạt.
+  P2 quái: giữ LOCK B2.0 / B2.1, chỉ xem lại viền sau khi map xong. Hero, UI giữ nguyên.
+- Chuẩn chốt (Soft Cel / Soft Line Art, độc lập): môi trường 85-100 / 70-85 %; prop 65-80 / 55 %; quái 65 / 35 %; hero 40 / 10 %; UI riêng / 0 %.
+- Không muốn màu nước / pastel / sprite mờ. Làm ngay: pilot riêng cụm đá lớn bên phải Warrior; đạt >= 9 mới áp toàn Beach 1. Số là đề xuất từ ảnh in-game, chưa đo texture nguồn.
+
+ROCK PILOT (user approved the pilot; tool Tools/soft-line-art-rock-pilot.py, twin chunk r0c1, world px x 1648-2084 y 581-813):
+- V7 (plans/261214-soft-cel-monster-anims/rock-pilot-v7-compare-2x.jpg): soft line 9.2, design 9.8, line cleanliness 8.5 -> not locked: removed rim was
+  refilled with sand also where the cast shadow is (torn look at rock feet), top rim slightly wavy at 2x.
+  V7.1 spec: keep ~4 px outer, lit cut 2.8, shadow cut 1.5, AA 1 px, colours, inner -30 %; at the shadow contact cut max 0.5 px with a 2-3 px
+  protection band; restore removed pixels with the REAL local ground (sand on sand, shadow in shadow). No blur, no more thinning, no shading change.
+- V7.1 (rock-pilot-v71-compare-2x.jpg): 9.3 / 9.8 / 9.2 -> "DUYỆT PILOT", keep all V7.1 settings (P2 only: a few wavy px at the feet of the left
+  pebbles, visible at 2x only, not worth fixing). Next: in-game shot same place / zoom with Warrior + a monster next to the rock.
+- IN-GAME V7.1 (plans/261214-soft-cel-monster-anims/ingame/rock-soft_2-crop.jpg vs rock-off_2-crop.jpg): soft line 9.3, design 9.7, cleanliness 9.1
+  -> DUYỆT in-game; YES roll out to all Beach 1 for the ROCK group only (not trees, wood props / chairs / umbrellas, shells / starfish, other assets:
+  the pilot proves rocks only). Rollout rules = V7.1 unchanged (~4 px outer, lit cut 2.5-2.8, shadow 1.5, shadow contact max 0.5 + 3 px band,
+  #89636A / #624651, 20 % old line, inner -30 %, AA 1 px, no blur, refill with nearest real ground, no extra thinning / lightening).
+  P2 checks on rollout: rock on bright sand, rock next to foliage / grass, rock over deep shadow / cliff foot.
+
+ROCK ROLLOUT ALL BEACH 1 (`python Tools/soft-line-art-rock-pilot.py world`; check images plans/261214-soft-cel-monster-anims/rock-world-overlay6.jpg,
+rock-rollout-compare.jpg): soft line 9.4, design 9.8, cleanliness 9.1 -> approved on the static map, no P0 / P1, no V7.2 needed (P2: 1-2 slightly wavy
+edge bits on small rocks next to grass / water, narrow contacts a bit soft, crop-only). In-game check wanted, 4 scenes with the Astral Kin hero:
+hero next to a big rock cluster on sand; hero next to a cliff + bushes; hero + 1-2 monsters by rocks at river / sea; one wide view with many rock
+kinds; same zoom / light / post-process, hero + monsters + rocks together.

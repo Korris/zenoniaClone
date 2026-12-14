@@ -1,0 +1,13 @@
+Sweet Citadel map 1 painted ground, chat 이은창 https://chatgpt.com/c/6b1fe2dc-d924-83ee-bb79-d3365f21e93b (14/12/2026; Tan Pham was out of image gens until 15/12 11:04).
+r0c0: v1 7.8 (cobbles 50-75 px, orange), v2 8.5, v3 8.8 (grass blurry), v4 9.1 style / 9.4 layout APPROVED = master reference for later windows.
+ChatGPT spec (verbatim):
+Sweet Citadel Ground Spec v1.0
+Style: V3.0 Vivid Cozy, hand-painted soft cel shading, warm candy colours, crisp but restrained detail.
+Pavers: 25-40 px rounded rectangular biscuits, staggered arrangement, pale cream and muted peach, subtle baked freckles, low relief.
+Joints: Thin 1-2 px muted pink-brown seams, soft highlights and minimal shadows.
+Grass: Crisp small painted strokes, irregular green patches, darker midtones and golden-green highlights. No blurry textures or obvious repeating patterns.
+Flowers: Small 5-12 px pink, cream and yellow flowers in sparse, irregular groups.
+Edges: Organic grass overlap of 4-12 px, occasional tiny crumbs and soft contact shadows. Maximum layout deviation +-20 px.
+Border: Outer map boundaries only; 85 px of darker grass blending naturally into the field. No walls.
+Canvas: 1536 x 1024 px, 36 x 24 tiles, 42.67 px/tile. No zoom or shift.
+Restrictions: GROUND ONLY. No props, characters, buildings, trees, bushes, text or grid.

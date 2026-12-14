@@ -1,0 +1,22 @@
+Chat Tan Pham https://chatgpt.com/c/6b1f7aeb-13b4-83ec-b2c0-93afaca07193 (14/12/2026). Image: user-acde.png (user's in-game shot, Beach 1, 18 Astral Kin heroes + Puffles).
+User (as-is): "chỉ cần vẽ lại quái soft cel là được phải không, có nên giảm tông màu của map, sprite cây cối cho bớt rực rỡ để trông không giống như sticker dán trên ảnh không"
+
+ChatGPT (condensed, near-verbatim):
+- Thẳng: KHÔNG, không nên hạ tông cả map / cây cối mạnh tay. Vấn đề chính không phải map quá rực mà là shading / viền / độ "cứng" của sprite động
+  (quái trước, sau đó hero) khác môi trường => cảm giác sticker.
+- Đang ổn: map đồng bộ nội bộ (cát, nước, đá, bụi, dừa cùng hệ); không rực theo nghĩa xấu; cụm đá + cây mép phải nhìn vẽ tay.
+- Gây sticker: viền + tách lớp của người / quái rõ hơn nền; bóng tiếp xúc chưa đủ neo; chuyển bóng trên entity cứng hơn môi trường; quái Beach 1 bản old hơi cứng.
+- Đừng chữa sticker bằng làm map nhạt: map sẽ bùn / thiếu sức sống mà entity vẫn sticker.
+- Ưu tiên: P0 soft-cel quái + tăng bóng tiếp xúc / AO dưới quái; P1 giảm nhẹ foliage / rock / prop; P2 nếu còn sticker, soft-cel hero nhẹ 30-40 %.
+- Bảng khởi điểm (sat / value / contrast / viền):
+  nền cát + nước 0..-4 % / 0..-2 % / 0..-3 % / giữ (gần như không đụng);
+  cây cối, bụi -6..-10 % / -2..-4 % / -4..-8 % / viền nội bộ -8..-12 %;
+  đá -4..-8 % / vùng tối +1..+3 % / -6..-10 % / viền nội bộ -8 %;
+  prop (ghế, dù, vỏ sò, sao biển) -5..-9 % / -1..-3 % / -5..-8 % / viền nội bộ -8..-12 %;
+  quái: giữ màu nhận diện (0..-4 % nếu chói) / vùng bóng sâu +2..+6 % / shading nội bộ -10..-18 % / viền nội bộ -10..-18 %, viền ngoài giữ (chỗ phải chỉnh chính);
+  hero -2..-6 % / 0..-2 % / -6..-12 % / viền nội bộ -8..-15 %, mắt / miệng giữ (chưa cần ngay; nhóm số 2).
+- Preset "Safe Environment Tuning": nền sat -2 % bright -1 % contrast -2 %; cây sat -8 % bright -3 % contrast -6 % highlight -10 %;
+  đá sat -5 % contrast -8 % vùng tối +2 % highlight trắng -8 %; prop sat -6 % contrast -6 % viền nội bộ -10 %;
+  quái shading -12..-18 %, highlight trắng -15..-30 %, viền nội bộ -10..-18 %; hero tạm không (test: sat -3 %, contrast -8 %, viền nội bộ -10 %).
+- Kết: "Đừng làm map nhạt đi để chữa sticker. Hãy làm quái mềm hơn và neo chúng xuống nền tốt hơn."
+- Disclosure: dựa trên 1 ảnh tĩnh, chưa xem chuyển động; số là preset test A/B đầu tiên, chưa lock.

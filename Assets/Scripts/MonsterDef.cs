@@ -330,7 +330,7 @@ namespace ZenoniaProto
             { SheetFile = CanSheets + "canPearlGuardian/canPearlGuardian", RenderScale = 1.25f, Swing = MonsterSwingStyle.ShellClap, WalkCellPx = 384, AttackCellPx = 512, FallbackSheet = "frostSlime", FallbackTint = new Color(1f, 0.85f, 0.85f) };
         public static readonly MonsterDef CanMoonEel = new MonsterDef("Moon Eel", "canMoonEel", 451f, 103f, 13f, 32f, 25, aggro: 96f, leash: 120f, windupMs: 400f, cooldownMs: 1700f, hitW: 16f, hitH: 12f, bodyHeightPx: 174f)
             { SheetFile = CanSheets + "canMoonEel/canMoonEel", RenderScale = 1.61f, WalkCellPx = 384, AttackCellPx = 512, FallbackSheet = "frostSlime", FallbackTint = new Color(0.6f, 0.55f, 0.9f), Ranged = Rpg.MonsterRangedProfile.PearlPulse };
-        public static readonly MonsterDef CanCoralbackLobster = new MonsterDef("Coralback Lobster", "canCoralbackLobster", 850f, 128f, 24f, 28f, 26, aggro: 80f, leash: 120f, attackRange: 28f, windupMs: 420f, cooldownMs: 1700f, hitW: 24f, hitH: 14f, bodyHeightPx: 157f)
+        public static readonly MonsterDef CanCoralbackLobster = new MonsterDef("Coralback Lobster", "canCoralbackLobster", 850f, 128f, 24f, 28f, 26, aggro: 80f, leash: 120f, attackRange: 28f, windupMs: 420f, cooldownMs: 1700f, hitW: 24f, hitH: 14f, bodyHeightPx: 156f)
             { SheetFile = CanSheets + "canCoralbackLobster/canCoralbackLobster", RenderScale = 1.99f, Swing = MonsterSwingStyle.ReefCrusher, WalkCellPx = 384, AttackCellPx = 512, FallbackSheet = "iceGoblin", FallbackTint = new Color(1f, 0.6f, 0.45f) };
         public static readonly MonsterDef CanMooncarapace = new MonsterDef("Mooncarapace", "canMooncarapace", 4256f, 167f, 21f, 22f, 27, aggro: 120f, leash: 200f,
             attackRange: 44f, windupMs: 450f, cooldownMs: 1750f, hitW: 56f, hitH: 26f, bodyHeightPx: 149f)
@@ -427,6 +427,31 @@ namespace ZenoniaProto
             attackRange: 32f, windupMs: 800f, cooldownMs: 1800f, hitW: 44f, hitH: 20f, bodyHeightPx: 184f)
             { SheetFile = SunSheets + "sunSuncrestColossus/sunSuncrestColossus", RenderScale = 2.49f, Stationary = true, IsBoss = true, WalkCellPx = 384, AttackCellPx = 512, FallbackSheet = "frostfangKing", FallbackTint = new Color(1f, 0.9f, 0.7f) };
 
+        // Sweet Citadel map 1 (14/12/2026, Lv19-25, approved monster sheet docs/reference/art-direction/sweet-citadel-map/sweet-citadel-monster-sheet-v1.1.png,
+        // ChatGPT plan sweet-citadel-plan-chatgpt.txt): same line (HP 14+22L / Atk 3+4L / Def 1+L) x a role factor like Sunshore. Normal = Pudding Puff
+        // (slow bouncy blob, x1), Gingerbread Guard (sword + shield: HP x1.1 Def x1.2), Teacup Mimic (ambusher, hits hard: Atk x1.1), Macaron Hopper (fast:
+        // HP x0.9 Atk x1.05 Def x0.7); Elite = Sugar Knight (HP x1.4 Atk x1.25 Def x1.2), Royal Cake Golem (slow tank: HP x1.6 Atk x1.25); boss Duchess
+        // Marzipan Lv25 on the Juggernaut recipe (line HP x7, Atk x1.5, Def x0.75), no skills yet. All melee for now. Heights in H = the Astral Kin hero (user 14/12: Pudding 0.8, Macaron 0.85, Teacup 0.9, Gingerbread 1.0, Knight 1.3, Golem 1.5, Duchess 2.5)
+        // (35.65 units, engine scale in sweet-citadel-master-layout-chatgpt.txt): sheets are cut at the 384 cell cap and RenderScale makes the height
+        // (Tools/build-sweet-citadel-monsters.py prints RenderScale + bodyHeightPx). Not on any map yet (the map is being built): test with
+        // --dummies N --dummy-types sweetGingerbreadGuard,... . The ctor doubles HP (farm rule).
+        const string SweetSheets = "sweet-citadel/";
+        public static readonly MonsterDef SweetPuddingPuff = new MonsterDef("Pudding Puff", "sweetPuddingPuff", 432f, 79f, 20f, 30f, 19, hitW: 14f, hitH: 9f, bodyHeightPx: 150f)
+            { SheetFile = SweetSheets + "sweetPuddingPuff/sweetPuddingPuff", RenderScale = 1.53f, WalkCellPx = 384, AttackCellPx = 512, FallbackSheet = "frostSlime", FallbackTint = new Color(1f, 0.9f, 0.55f) };
+        public static readonly MonsterDef SweetGingerbreadGuard = new MonsterDef("Gingerbread Guard", "sweetGingerbreadGuard", 499f, 83f, 25f, 34f, 20, attackRange: 16f, hitW: 16f, hitH: 10f, bodyHeightPx: 176f)
+            { SheetFile = SweetSheets + "sweetGingerbreadGuard/sweetGingerbreadGuard", RenderScale = 1.63f, WalkCellPx = 384, AttackCellPx = 512, FallbackSheet = "iceGoblin", FallbackTint = new Color(0.85f, 0.6f, 0.4f) };
+        public static readonly MonsterDef SweetTeacupMimic = new MonsterDef("Teacup Mimic", "sweetTeacupMimic", 476f, 96f, 22f, 30f, 21, aggro: 80f, windupMs: 420f, hitW: 16f, hitH: 10f, bodyHeightPx: 158f)
+            { SheetFile = SweetSheets + "sweetTeacupMimic/sweetTeacupMimic", RenderScale = 1.62f, WalkCellPx = 384, AttackCellPx = 512, FallbackSheet = "frostSlime", FallbackTint = new Color(1f, 0.85f, 0.9f) };
+        public static readonly MonsterDef SweetMacaronHopper = new MonsterDef("Macaron Hopper", "sweetMacaronHopper", 448f, 96f, 16f, 52f, 22, aggro: 90f, cooldownMs: 900f, hitW: 14f, hitH: 9f, bodyHeightPx: 166f)
+            { SheetFile = SweetSheets + "sweetMacaronHopper/sweetMacaronHopper", RenderScale = 1.46f, WalkCellPx = 384, AttackCellPx = 512, FallbackSheet = "frostSlime", FallbackTint = new Color(1f, 0.7f, 0.8f) };
+        public static readonly MonsterDef SweetSugarKnight = new MonsterDef("Sugar Knight", "sweetSugarKnight", 728f, 119f, 29f, 36f, 23, aggro: 90f, attackRange: 20f, windupMs: 450f, cooldownMs: 1300f, hitW: 18f, hitH: 12f, bodyHeightPx: 178f)
+            { SheetFile = SweetSheets + "sweetSugarKnight/sweetSugarKnight", RenderScale = 2.08f, WalkCellPx = 384, AttackCellPx = 512, FallbackSheet = "iceGoblin", FallbackTint = new Color(1f, 0.75f, 0.85f) };
+        public static readonly MonsterDef SweetRoyalCakeGolem = new MonsterDef("Royal Cake Golem", "sweetRoyalCakeGolem", 867f, 124f, 25f, 26f, 24, aggro: 80f, attackRange: 20f, windupMs: 600f, cooldownMs: 1600f, hitW: 24f, hitH: 14f, bodyHeightPx: 156f)
+            { SheetFile = SweetSheets + "sweetRoyalCakeGolem/sweetRoyalCakeGolem", RenderScale = 2.75f, WalkCellPx = 384, AttackCellPx = 512, FallbackSheet = "iceGoblin", FallbackTint = new Color(0.9f, 0.75f, 0.6f) };
+        public static readonly MonsterDef SweetDuchessMarzipan = new MonsterDef("Duchess Marzipan", "sweetDuchessMarzipan", 3948f, 155f, 20f, 20f, 25, aggro: 90f, leash: 130f,
+            attackRange: 32f, windupMs: 800f, cooldownMs: 1800f, hitW: 44f, hitH: 20f, bodyHeightPx: 180f)
+            { SheetFile = SweetSheets + "sweetDuchessMarzipan/sweetDuchessMarzipan", RenderScale = 3.96f, Stationary = true, IsBoss = true, WalkCellPx = 384, AttackCellPx = 512, FallbackSheet = "frostfangKing", FallbackTint = new Color(1f, 0.8f, 0.85f) };
+
         /// <summary>Awakening: once below 30 % HP (WantedSkillClock.EnrageHpFraction) the gaps and cooldowns of this skill boss shrink to this fraction (1 = unchanged, every other boss).</summary>
         public float EnrageRate = 1f;
 
@@ -444,7 +469,8 @@ namespace ZenoniaProto
             OphForgottenSoldier, OphMemoryDevourer, OphEternalWatcher, OphNamelessBeast, OphChronicleGuardian, OphNullColossus, OphWorldbreaker, // XIII Ophiuchus (06/12/2026): append only
             LeoSunfangRavager, LeoDuneReaver, LeoObsidianPraetorian, LeoAzrakhan, // Leo Gilded Dunes (07/12/2026): append only
             AriCindercoilPangolin, AriScorchmawSalamander, AriPyrewingMoth, AriCrucibleBrute, AriMagmahideRavager, // Aries Embermaw Caldera (07/12/2026): append only
-            SunSandyPuffle, SunHermitBouncer, SunCoralHopper, SunTideJelly, SunMangoPuffer, SunReefShaman, SunCoconutBruiser, SunSuncrestColossus }; // Sunshore Beach (13/12/2026): append only
+            SunSandyPuffle, SunHermitBouncer, SunCoralHopper, SunTideJelly, SunMangoPuffer, SunReefShaman, SunCoconutBruiser, SunSuncrestColossus, // Sunshore Beach (13/12/2026): append only
+            SweetPuddingPuff, SweetGingerbreadGuard, SweetTeacupMimic, SweetMacaronHopper, SweetSugarKnight, SweetRoyalCakeGolem, SweetDuchessMarzipan }; // Sweet Citadel map 1 (14/12/2026): append only
         public static int IndexOf(MonsterDef d) { return System.Array.IndexOf(All, d); }
         public static MonsterDef ByIndex(int i) { return i >= 0 && i < All.Length ? All[i] : null; }
 
@@ -556,6 +582,13 @@ namespace ZenoniaProto
                 case "sunReefShaman": return SunReefShaman;
                 case "sunCoconutBruiser": return SunCoconutBruiser;
                 case "sunSuncrestColossus": return SunSuncrestColossus;
+                case "sweetPuddingPuff": return SweetPuddingPuff;
+                case "sweetGingerbreadGuard": return SweetGingerbreadGuard;
+                case "sweetTeacupMimic": return SweetTeacupMimic;
+                case "sweetMacaronHopper": return SweetMacaronHopper;
+                case "sweetSugarKnight": return SweetSugarKnight;
+                case "sweetRoyalCakeGolem": return SweetRoyalCakeGolem;
+                case "sweetDuchessMarzipan": return SweetDuchessMarzipan;
                 default: return null;
             }
         }

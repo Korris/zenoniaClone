@@ -1,0 +1,491 @@
+MONSTER SIZES CHANGED (user decision via main, 14/12, already in MonsterDef.cs): Pudding Puff 0.8H, Macaron Hopper 0.85H, Teacup Mimic 0.9H, Gingerbread Guard 1.0H, Sugar Knight 1.3H, Royal Cake Golem 1.5H, Duchess Marzipan 2.5H (~5.6 tiles). The 'Derived' monster heights below are superseded; map art (ground, props, boss court 28x24) needs no change.
+
+ENGINE SCALE (measured 14/12/2026, fixed by the engine; replaces ChatGPT's own 'hero 1.6-1.8 tiles / 82 px at 48 px/tile' guess):
+- 1 tile = GameConfig.TileUnits = 16 world units.
+- Astral Kin hero: Data/astral-kin/lineup.json ppu 12.9018 / dev-start heroScale 1.15 = 11.22 px/unit; warrior-lion opaque height 400 px -> 35.65 units = 2.23 tiles (fox/lion classes 403 px = 2.24 tiles; rabbit with ears 448 px = 2.50 tiles).
+- Default Sunshore camera: MapUnitScale.SunshoreViewHeight 200 units = 12.5 tiles tall -> hero ~17.8 % of screen height (16:9 view ~22.2 x 12.5 tiles).
+- Cross-check in game: plans/261214-soft-cel-monster-anims/ingame/q-wander_2.jpg (--zoom 150 = 300 units over 1440 px, scaled to 960): predicted hero 114 px, measured warrior-lion hair top to feet ~114 px. OK.
+- Derived: 1536x864 frame at the default camera = 69.1 px/tile, hero 154 px, Gingerbread Guard 1.3H = 2.9 tiles = 200 px, Sugar Knight 1.8H = 4.0 tiles, Royal Cake Golem 2.3H = 5.1 tiles, Duchess Marzipan 3.5H = 7.8 tiles; tea table footprint 12 tiles = 5.4H wide.
+- Blockout at this scale: sweet-citadel-mockup-mad-tea-plaza-blockout-engine-scale.png (view x89.4-111.6, y56.25-68.75).
+
+Sweet Citadel MASTER LAYOUT, chat Tan Pham https://chatgpt.com/c/6b1fcc37-828c-83ec-b580-1f6c0b8c1a36 (14/12/2026). Prompt listed docs/map-design-rules.md rules (clear paths >=2, decor at edges, collision only at feet + overlay, fields >=2x monsters free tiles and >=5 from spawn, levels rising with distance, flood-fill reachability, front-only house entrances, bottom 3 HUD rows blocked). ChatGPT built the diagram with code (sweet-citadel-master-layout-v1.png, 1536x1280, map area 1500x1200, grid 8) and ran its own BFS. Reply VERBATIM (tables flattened):
+
+ChatGPT đã nói:
+SWEET CITADEL — MASTER LAYOUT V1.0
+Chuẩn production: Map Concept V3.0 — Vivid Cozy Fantasy + Monster Sheet V1.1 — Lv.19–25.
+Tôi chốt một map lớn liền mạch, có hai bờ sông kết nối bằng ba cây cầu, nhiều tuyến đường vòng, sáu bãi farm và lâu đài hoàng gia ở phía đông bắc.
+A. Thiết kế kỹ thuật và tọa độ
+1. Thông số toàn map
+Kích thước map
+120 × 96 ô
+Độ phân giải production
+7.680 × 6.144 px
+Tổng diện tích
+11.520 ô
+Diện tích đi được
+80,95%
+9.326 ô theo layout hiện tại
+Khu vực chính
+9 khu
+Bãi farm + sân boss
+6 + 1
+Quy ước tất cả tọa độ hình chữ nhật bên dưới là (xMin, yMin) → (xMax, yMax), tính cả ô đầu và cuối.
+Trục X: 0–119, từ tây sang đông.
+Trục Y: 0–95, từ bắc xuống nam.
+1 ô = 64 × 64 px.
+Hàng Y93–95: chặn toàn bộ do HUD.
+Giữ nguyên camera và kích thước hero như Beach 1.
+2. Phân chia 9 khu vực
+ID
+Khu vực
+Tọa độ
+Kích thước
+Z01
+Sugar Gate
+(50,84) → (85,92)
+36 × 9
+Z02
+Biscuit Courtyard
+(50,55) → (85,83)
+36 × 29
+Z03
+Chocolate Canal
+(42,0) → (49,92)
+8 × 93
+Z04
+Candy Rose Garden
+(0,55) → (41,92)
+42 × 38
+Z05
+Mad Tea Plaza
+(86,55) → (119,92)
+34 × 38
+Z06
+Royal Bakery
+(0,0) → (41,54)
+42 × 55
+Z07
+Royal Chess Hall
+(50,31) → (119,54)
+70 × 24
+Z08
+Sugar Crystal Gallery
+(50,0) → (84,30)
+35 × 31
+Z09
+Sweet Crown Throne
+(85,0) → (119,30)
+35 × 31
+Các tọa độ trên là ranh giới quản lý khu vực, không phải toàn bộ collision. Đường đi được phép chạy xuyên giữa các khu.
+3. Điểm xuất hiện và cổng vào
+Hạng mục
+Tọa độ
+Player Spawn
+(77,88)
+Portal về map trước
+(77,92)
+Khoảng mở cổng nam
+(74,90) → (81,92)
+Trụ cổng trái
+(70,90) → (73,91)
+Trụ cổng phải
+(82,90) → (85,91)
+Người chơi xuất hiện ở phía nam, tiến về phía bắc để vào quảng trường bánh quy, sau đó có thể rẽ sang Mad Tea Plaza hoặc qua cầu đến khu vườn.
+4. Hệ thống đường đi
+Đường chính
+ID
+Tọa độ
+Rộng
+Công dụng
+R01
+(74,8) → (81,92)
+8 ô
+Trục dọc bờ đông
+R02
+(10,8) → (17,83)
+8 ô
+Trục dọc bờ tây
+R03
+(10,78) → (115,83)
+6 ô
+Tuyến ngang phía nam
+R04
+(10,48) → (115,53)
+6 ô
+Tuyến ngang trung tâm
+R05
+(10,18) → (81,22)
+5 ô
+Tuyến ngang phía bắc
+R06
+(110,48) → (115,83)
+6 ô
+Đường vòng phía đông
+R07
+(106,30) → (111,53)
+6 ô
+Đường tiến vào lâu đài
+R05 là tuyến nối phía bắc, tôi chọn rộng 5 ô như đường phụ để tránh lấn vào phòng rương của Gallery.
+Đường phụ và nhánh khám phá
+ID
+Tọa độ
+Công dụng
+P01
+(18,15) → (29,17)
+Khoảng nối phía nam phòng rương Bakery
+P02
+(25,14) → (29,17)
+Cửa vào phòng rương Bakery
+P03
+(57,29) → (61,33)
+Cửa phòng rương Gallery
+P04
+(57,30) → (73,33)
+Nối Gallery với trục chính
+P05
+(58,45) → (62,47)
+Lối vào vườn quân cờ
+P06
+(28,84) → (32,85)
+Lối vào phòng rương Candy Garden
+P07
+(4,38) → (9,42)
+Sân trước tiệm bánh
+Các khoảng nối ngắn được kết hợp với sàn mở liền kề. Khi dựng terrain, phải duy trì hành lang đi thực tế tối thiểu 4 ô, không dùng hàng cây hoặc prop để thu hẹp các lối này.
+5. Sông sô-cô-la, cầu và cầu thang
+Sông sô-cô-la chạy theo trục bắc–nam, phân chia địa hình thành hai bờ. Khi repaint có thể làm mép sông uốn lượn tự nhiên trong phạm vi hành lang đã quy định.
+ID
+Hạng mục
+Tọa độ
+Rộng thông hành
+B01
+North Wafer Bridge
+(42,18) → (49,22)
+5 ô
+B02
+Royal Wafer Bridge
+(42,48) → (49,53)
+6 ô
+B03
+Garden Wafer Bridge
+(42,78) → (49,83)
+6 ô
+S01
+Cầu thang lâu đài
+(106,28) → (111,33)
+6 ô
+S02
+Chiếu nghỉ trên
+(106,25) → (111,27)
+6 ô
+S03
+Khoảng trống chân thang
+(106,34) → (111,37)
+6 ô
+Không đặt cột trang trí, đèn, kẹo, hoa hoặc quái spawn cố định trên mặt cầu, cầu thang và chiếu nghỉ.
+6. Sáu bãi farm chính
+Tôi phân cấp quái theo khoảng cách đường đi ngắn nhất từ Spawn, không chỉ dựa vào khoảng cách nhìn trên bản đồ.
+Bãi
+Quái
+Lv
+Tọa độ
+Số quái
+F01
+Pudding Puff
+19
+(54,64) → (71,75)
+24
+F02
+Gingerbread Guard
+20
+(92,64) → (107,75)
+22
+F03
+Teacup Mimic
+21
+(83,35) → (100,46)
+20
+F04
+Macaron Hopper
+22
+(20,64) → (37,75)
+22
+F05
+Sugar Knight
+23
+(54,6) → (69,17)
+12
+F06
+Royal Cake Golem
+24
+(20,32) → (37,43)
+10
+Kiểm tra diện tích và progression
+F01 — Pudding Puff
+216 ô
+24 quái · yêu cầu tối thiểu 48 ô
+Cách Spawn 34 ô*
+F02 — Gingerbread Guard
+192 ô
+22 quái · yêu cầu tối thiểu 44 ô
+Cách Spawn 41 ô*
+F03 — Teacup Mimic
+216 ô
+20 quái · yêu cầu tối thiểu 40 ô
+Cách Spawn 62 ô*
+F04 — Macaron Hopper
+216 ô
+22 quái · yêu cầu tối thiểu 44 ô
+Cách Spawn 68 ô*
+F05 — Sugar Knight
+192 ô
+12 quái · yêu cầu tối thiểu 24 ô
+Cách Spawn 93 ô*
+F06 — Royal Cake Golem
+216 ô
+10 quái · yêu cầu tối thiểu 20 ô
+Cách Spawn 100 ô*
+Diện tích tối thiểu theo luật
+Diện tích dư cho di chuyển và chiến đấu
+*Khoảng cách tính theo đường đi bốn hướng tới tâm bãi farm.
+Tổng cộng 110 quái thường và tinh anh + 1 boss khi spawn đầy đủ. Số lượng này là đề xuất cân bằng ban đầu cho multiplayer.
+Tất cả sáu bãi đều không có vật cản trong collision layout và cách Spawn tối thiểu 19 ô tính tới mép bãi gần nhất.
+7. Sân boss — Sweet Crown Throne
+Hạng mục
+Thông số
+Boss
+Duchess Marzipan
+Level
+25
+Sân chiến đấu
+(87,4) → (114,27)
+Kích thước
+28 × 24 ô
+Diện tích
+672 ô
+Điểm xuất hiện boss đề xuất
+(100,15)
+Cửa vào chính diện
+(106,28) → (111,30)
+Chiều cao boss
+3.5H
+Toàn bộ 672 ô bên trong sân boss được giữ thông thoáng. Ngai vàng, cột kẹo, hoa văn hoàng gia và rèm trang trí đặt sát tường hoặc sử dụng lớp overlay không tạo thêm collision trong sân chiến đấu.
+8. Bốn nhánh khám phá phụ
+Nhánh
+Tọa độ
+Cửa vào
+Nội dung
+Chest A
+(20,5) → (34,14)
+(25–29,14)
+Kho bánh hoàng gia
+Chest B
+(52,23) → (65,29)
+(57–61,29)
+Phòng pha lê đường
+Chess Garden
+(53,34) → (69,45)
+(58–62,45)
+Vườn quân cờ
+Chest C
+(24,85) → (35,91)
+(28–32,85)
+Rương bí mật trong vườn
+Vườn quân cờ đã có cửa mở về phía nam, rộng 5 ô, kết nối trực tiếp với tuyến đường ngang trung tâm. Đây là lỗi P0 của concept V3.0 cần được xử lý.
+9. Vùng collision và overlay
+Collision cố định
+Đối tượng
+Tọa độ chặn
+Biên bắc
+(0,0) → (119,1)
+Biên tây
+(0,2) → (1,92)
+Biên đông
+(118,2) → (119,92)
+Biên nam bên trái cổng
+(0,92) → (73,92)
+Biên nam bên phải cổng
+(82,92) → (119,92)
+HUD
+(0,93) → (119,95)
+Sông và bờ
+(42,2) → (49,91), trừ ba cầu
+Tường bắc lâu đài
+(85,2) → (116,3)
+Tường tây lâu đài
+(85,4) → (86,30)
+Tường đông lâu đài
+(115,4) → (116,30)
+Tường nam lâu đài
+(87,28) → (105,30) và (112,28) → (114,30)
+Các phòng rương và vườn quân cờ dùng collision tường biên dày 1 ô, trừ cửa vào đã chỉ định.
+Collision theo footprint vật thể
+Vật thể
+Footprint chặn
+Nhà Bakery
+(2,30) → (8,37), trừ cửa chính (4,37) → (7,37)
+Bàn trà khổng lồ
+(93,56) → (104,60)
+Ghế trà 1
+(90,56) → (91,57)
+Ghế trà 2
+(106,56) → (107,57)
+Ghế trà 3
+(94,62) → (95,62)
+Ghế trà 4
+(102,62) → (103,62)
+Tượng quân cờ 1
+(55,36) → (56,37)
+Tượng quân cờ 2
+(66,36) → (67,37)
+Quy tắc Unity: không tạo collider bằng toàn bộ bounding box của sprite. Phần thân cao, mái nhà, lưng ghế, ấm trà, ngọn tháp và tán cây phải tách lớp để che hero đúng thứ tự chiều sâu.
+Thảm dưới bàn trà không có collision. Nhà Bakery chỉ thể hiện mặt ngoài và cửa chính, không vẽ nội thất không thể tiếp cận.
+Các prop bổ sung chưa được đưa vào collision mask hiện tại; khi thêm chúng phải chạy lại kiểm tra kết nối.
+B. Master Layout — Sơ đồ toàn map
+Sweet Citadel Master Layout V1.0 · 1536 × 1280 px · North Up
+Mở ảnh Master Layout độ phân giải đầy đủ⁠
+Sơ đồ được dựng trực tiếp từ dữ liệu tọa độ ô, không phải ảnh concept AI ước lượng vị trí.
+Lưu ý: kích thước 1536 × 1280 có tỷ lệ 6:5, trong khi map 120 × 96 có tỷ lệ 5:4. Vì vậy, tôi sử dụng vùng bản đồ 1500 × 1200 px bên trong ảnh, phần dư dành cho tiêu đề và chú giải. Các ô vẫn vuông, không bị kéo giãn.
+10. Thiết kế các tuyến đường vòng
+Tuyến
+Lộ trình
+Chu vi ước tính
+Loop A — Garden Loop
+Cầu nam → Candy Garden → cầu giữa → Courtyard
+188 ô
+Loop B — Royal Loop
+Cầu giữa → Royal Bakery → cầu bắc → Gallery
+182 ô
+Loop C — Tea Loop
+Courtyard → Mad Tea Plaza → Chess Hall → Courtyard
+132 ô
+Ba tuyến vòng giúp người chơi khám phá và farm liên tục mà không phải luôn quay lại bằng đường cũ.
+Thời gian di chuyển dự kiến
+Tốc độ di chuyển hero giả định
+3.0 ô/giây
+192 px/giây
+1.5
+3
+4.5
+6
+Spawn → tâm sân boss
+108 ô
+0p 36s
+Garden Loop
+188 ô
+1p 3s
+Royal Loop
+182 ô
+1p 1s
+Tea Loop
+132 ô
+0p 44s
+Tổng chiều dài ba vòng
+502 ô
+2p 47s
+Chưa tính thời gian đánh quái, mở rương, dừng khám phá và né kỹ năng.
+Ở tốc độ giả định 3 ô/giây, chạy cả ba vòng mất gần 3 phút. Khám phá kết hợp farm và các phòng phụ dự kiến mất 10–15 phút.
+Thời gian thực tế cần xác nhận bằng tốc độ hero trong Unity. Đường chạy thẳng đến boss hiện ngắn hơn mục tiêu 2–3 phút ban đầu.
+11. Kiểm tra kỹ thuật collision
+Tôi đã chạy kiểm tra kết nối bằng thuật toán BFS trên toàn bộ lưới 120 × 96 ô, xuất phát từ Spawn (77,88).
+Hạng mục kiểm tra
+Kết quả
+Tổng số ô
+11.520
+Ô đi được
+9.326
+Ô bị chặn
+2.194
+Ô đi được nhưng không thể tiếp cận từ Spawn
+0
+Ô đường đi bị collision chặn
+0
+Bãi farm có vật cản
+0/6
+Bãi farm không đủ diện tích
+0/6
+Bãi farm quá gần Spawn
+0/6
+Cầu nối được hai bờ
+3/3
+Phòng phụ có thể tiếp cận
+4/4
+Hàng HUD bị chặn
+360/360 ô
+Kết quả: toàn bộ ô walkable trong collision mask hiện tại đều kết nối được tới Spawn.
+Đây là kiểm tra dữ liệu lưới tĩnh, chưa bao gồm bán kính collider hero, vật thể động, quái hoặc prop sẽ được bổ sung khi production.
+C. Art Director tự chấm điểm
+Tiêu chí
+Điểm /10
+Tuân thủ luật collision
+9.6
+Khả năng tiếp cận các khu vực
+9.7
+Cảm giác map rộng
+9.4
+Đường vòng và kết nối
+9.5
+Nhánh phụ và khám phá
+9.1
+Diện tích bãi farm
+9.7
+Phân cấp Lv.19–25
+9.0
+Bố cục sân boss
+9.3
+Phù hợp concept V3.0
+8.8
+Khả năng triển khai Unity
+9.5
+Điểm tổng
+9.4/10
+12. Điểm yếu còn lại
+Ưu tiên
+Vấn đề
+Xử lý
+P1
+Sông trên sơ đồ còn thẳng.
+Repaint bờ sông uốn lượn nhưng không làm hẹp đường đi.
+P1
+Đường đi còn nhiều góc vuông.
+Làm mềm mép đường bằng terrain art, giữ nguyên chiều rộng thông hành.
+P1
+Royal Chess Hall chưa thể hiện rõ kiến trúc đại sảnh.
+Bổ sung tường viền, cổng mở và overlay khi production.
+P1
+Bàn trà gần bãi F02.
+Giữ nguyên footprint và khoảng trống, kiểm tra phần sprite cao không che quá nhiều quái.
+P1
+Tuyến đi thẳng tới boss khá ngắn.
+Kiểm tra playtest trước khi quyết định điều chỉnh progression.
+P2
+Phân bố prop chưa chi tiết.
+Lập Prop Placement Sheet riêng.
+13. Quyết định Art Director
+DUYỆT MASTER LAYOUT V1.0 làm cơ sở production.
+Chưa cần tăng kích thước map nữa. Diện tích 120 × 96 ô đã đủ lớn so với map tiêu chuẩn 72 × 48 ô. Điểm quan trọng tiếp theo là làm cho từng khu có bản sắc riêng, tránh biến map thành nhiều bãi đất trống giống nhau.
+Bước sản xuất tiếp theo sẽ là:
+Bước
+Công việc
+Hoàn thành
+Map Concept V3.0
+Hoàn thành
+Monster Sheet V1.1
+Hoàn thành
+Master Layout V1.0
+Tiếp theo
+Master Terrain Art — toàn map Sweet Citadel
+Sau đó
+Repaint từng chunk độ phân giải cao
+Sau đó
+Prop Sheet, overlay, collision
+Sau đó
+Sprite quái Idle / Walk / Attack
+Cuối cùng
+Tích hợp và review in-game
+Tôi sẽ lấy V3.0 làm chuẩn màu và nét vẽ, V1.2 làm chuẩn kích thước landmark bàn trà, Master Layout V1.0 làm chuẩn tọa độ và gameplay. Ba chuẩn này phải được giữ xuyên suốt quá trình sản xuất.
+sweet_citadel_master_layout.png
+Ảnh
+ChatGPT có thể mắc lỗi. Hãy kiểm tra thông tin quan trọng.
+Phản hồi mới nhất
+Vừa

@@ -1,0 +1,144 @@
+Chat pham tan https://chatgpt.com/c/6b1f4575-85a8-83ec-9130-8dea9cdbc058 (14/12/2026). Request: lock the Astral Kin style bible (palette hex per material/role + soft cel rendering rules), refs: animal-kemonomimi-six-heroes-user.png, soft-cel demo in-game R2 shots, soft-cel-ai-version-user.png, soft-cel-verdict-chatgpt.txt, soft-cel-demo-blind-ab-vividness-question-chatgpt.txt.
+
+===== ChatGPT answer =====
+ChatGPT said:
+Astral Kin Style Bible — Vivid Chibi Soft Cel V1.0
+
+ĐÃ CHỐT — 14/12/2026
+
+Đây là chuẩn mỹ thuật chính thức cho hướng phát triển tiếp theo của Asteria, kết hợp tạo hình Astral Kin, ánh sáng Soft Cel V2.0 và độ nhận diện của Vivid Fantasy.
+
+A. Bảng màu và mẫu vật liệu
+
+Astral-Kin-V1.0.png
+ — 3200 × 3940 px, gồm 180 ô màu đã kiểm tra mã HEX, mẫu viền và bốn mẫu tô chất liệu.
+
+B. Văn bản quy tắc
+1. Quy tắc tô màu
+Ba tầng chính gồm bóng, nền và sáng.
+Thêm tông sâu tại khe khuất và highlight có chọn lọc.
+Hero giữ 60% cạnh cứng, 40% cạnh mềm.
+Quái giữ 35% cạnh cứng, 65% cạnh mềm.
+Ánh sáng ấm từ trên phải, bóng tím nâu nhẹ.
+Không blur toàn hình, không phủ vàng, không chuyển toàn game sang pastel.
+2. Thông số ở ô 406 × 510 px
+Vật liệu	Viền ngoài	Viền trong	Chuyển mềm
+Da	4 px	2 px	4–6 px
+Tóc	5 px	2 px	2–4 px
+Lông thú	5 px	2 px	2–4 px
+Vải	4 px	2 px	3–5 px
+Kim loại	4 px	2 px	0–2 px
+Da thuộc	4 px	2 px	2–3 px
+3. Phân cấp độ rực
+Thành phần	Độ rực mục tiêu
+Nền đất, cát	65–75%
+Cây cối, đá	75–85%
+Công trình	80–90%
+Quái vật	90–95%
+Hero	95–100%
+Trang bị đặc biệt, cánh	100%
+VFX kỹ năng	100% + điểm sáng
+
+Đây là mức độ rực tương đối về thị giác, không phải giá trị saturation trong Unity.
+
+4. Chuẩn tạo hình nhân vật
+100% Astral Kin, không có Human.
+Mặt chibi kemonomimi theo bộ sáu nhân vật mẫu.
+Giữ tỷ lệ V6.2.
+Tai và đuôi riêng theo loài.
+Tóc và lông được nhuộm độc lập.
+Trang phục fantasy, họa tiết tinh tú.
+Giữ đường nét đủ rõ khi hiển thị ở gameplay 720p.
+
+Phán quyết cuối cùng: ĐÃ CHỐT V1.0.
+
+Các mã màu và thông số pixel mới là chuẩn sản xuất mình đề xuất chốt dựa trên các tài liệu tham chiếu. Chúng vẫn cần được kiểm chứng trên sprite thực tế trong Unity.
+
+Warrior Fox hiện tạm dừng, giữ lại các bản cũ và chưa duyệt. Khi tiếp tục, nhân vật sẽ được đánh giá theo Style Bible này.
+
+Astral-Kin-V1.0.png
+Image
+Astral-Kin-V1.0.txt
+Document
+
+
+===== Astral-Kin-V1.0.txt (ChatGPT file) =====
+Astral Kin V1.0
+Share
+ASTRAL KIN STYLE BIBLE — VIVID CHIBI SOFT CEL V1.0
+ĐÃ CHỐT  •  ASTERIA  •  14/12/2026
+Bảng màu sRGB đi kèm trong Astral-Kin-V1.0.png
+
+01  TẠO HÌNH
+Toàn bộ hero là Astral Kin, mặt chibi, một đôi tai thú và đuôi đúng loài. Tóc che kín vị trí tai người. Giữ tỉ lệ V6.2 và điểm neo của từng tư thế. Tách tai, đuôi và thân theo class. Tóc và lông nhuộm độc lập. Giữ viền riêng của từng dải màu khi đổi màu.
+Lấy bộ sáu nhân vật tai thú làm chuẩn tạo hình và chất liệu fantasy. Beach 1 R2 là chuẩn độ rõ trong game. Tham khảo bản AI cho thể tích, chất cát và ánh sáng. Giữ HUD và Star Journal đã duyệt.
+
+02  DỰNG KHỐI
+Ánh sáng ấm từ trên phải. Tô ba mảng chính theo thứ tự nền, bóng, sáng. Dùng tông sâu ở khe khuất, dưới mái tóc và chỗ vật liệu chồng nhau. Điểm lóe chỉ chiếm diện tích nhỏ. Đọc bảng từ trái qua phải theo nhãn cột. Hàng nguồn sáng có nhãn riêng.
+Mọi số px dưới đây áp dụng ở ô gốc 406 × 510. Khi vẽ lớn gấp n lần, nhân độ dày nét và bề rộng chuyển màu với n. Đo bề rộng vuông góc với mép mảng, từ 10% đến 90% chuyển sắc.
+
+03  CẠNH CỨNG VÀ MỀM
+Tính theo chiều dài ranh giới sáng–tối bên trong hình. Mốc hero 60% cứng / 40% mềm, quái 35% / 65%. Giữ mắt, miệng, móng, cạnh giáp và dấu hiệu class sắc. Cạnh cứng chuyển trong 0–1 px. Không làm mờ đường bao.
+• Da và khối tròn 4–6 px ở má, cánh tay. Bóng dưới tóc có chân rõ.
+• Tóc và lông 2–4 px trên phần cong. Giữ đầu lọn và chóp lông sắc.
+• Vải 3–5 px ở nếp cuộn. Giữ nếp gấp, đường may và mép áo rõ.
+• Da thuộc 2–3 px trên mặt cong. Khóa và mép cắt sắc.
+• Kim loại 0–2 px ở dải phản chiếu. Giữ cạnh vát và điểm lóe sắc.
+Môi trường mềm nhất ở cát và đất. Tán lá có khối lớn, mặt đá rõ. Giảm tương phản viền cảnh 20–30% so với Vivid Cel cũ. Không phủ vàng, kéo pastel hay làm mờ toàn màn hình.
+
+04  VIỀN VÀ ĐIỂM SÁNG
+Viền ngoài lấy cột Viền, nét trong lấy cột Sâu cùng hàng. Da, vải, kim loại, da thuộc dùng 4 / 2 px. Tóc và lông dùng 5 / 2 px. Lòng tai dùng màu viền riêng ở ranh giới với lông. Nét khuất được dày thêm 1 px. Quái giữ đường bao rõ tương đương hero ở cùng cỡ hiển thị.
+Nắng #FFE29A. Lóe ấm #FFF0CB cho vàng, đồng, tóc vàng và lông ấm. Lóe lạnh #FFFAF0 cho thép, bạc và mắt. Dùng 1–2 nét ngắn theo mặt vát kim loại, cụm sáng đứt đoạn theo lọn tóc. Da và vải chủ yếu dùng cột Sáng. Tránh sọc trắng liên tục và viền phát sáng toàn thân.
+
+05  BÓNG TIẾP XÚC
+Tách bóng đất khỏi sprite. Đặt lõi #684B58 sát đế chân hoặc đáy vật, alpha 30–35%, mép mềm 2–4 px. Bóng đổ về dưới trái, alpha 18–24%, mép xa mềm 6–10 px. Trên cát dùng #947454 cho bóng đổ. Giữ sắc tím nâu ở vùng khuất, trần alpha tổng 60%. Khi bay, bóng vẫn bám đất, nhạt và rộng dần theo độ cao.
+
+06  ĐỘ RỰC VÀ NGHIỆM THU
+Nền 65–75% · cây, đá và cảnh 75–85% · công trình 80–90% · quái 90–95% · hero 95–100% · trang bị đặc biệt, cánh và VFX 100%. Đây là thứ bậc thị giác tương đối. Không nhập các số này vào thanh Saturation của Unity. Dành điểm sáng mạnh cho kỹ năng, tránh neon diện rộng.
+Kiểm tra ở 1280 × 720 trên cát sáng và cây tối, có và không có cánh. Mắt, tai, tóc, đuôi và dấu hiệu class phải dễ nhận khi đứng gần quái. Kiểm tra cả lúc di chuyển để phát hiện rung nét. Nếu hero chìm, chỉnh tương phản cục bộ trước khi tăng độ rực.
+
+===== Palette hex, transcribed from astral-kin-style-bible-v1-palette-chatgpt.png (columns: Deep / Shadow / Base / Light / Outline) =====
+SKIN
+  Porcelain (Sứ)        #B56962 #EFA995 #FFDDC7 #FFF2DF #774047
+  Peach (Đào)           #A35450 #E28A70 #FFC390 #FFE6BB #713B40
+  Honey (Mật ong)       #954744 #C67150 #EDA569 #FFCD91 #623640
+  Brown (Nâu)           #70373E #A75440 #C98056 #F5AE77 #492938
+  Deep brown (Nâu sâu)  #482837 #743D38 #995944 #D58D63 #331F2E
+HAIR (12 shared colours)
+  Ink black (Đen mực)   #272039 #40354D #564963 #837696 #191629
+  Chestnut (Hạt dẻ)     #542B39 #884333 #B96840 #EA9B59 #39232B
+  Honey gold (Vàng mật) #984131 #D97436 #FFB746 #FFE595 #62313A
+  Cream gold (Vàng kem) #B05C46 #E29A63 #FFD58A #FFF0BD #704044
+  Snow white (Trắng tuyết) #746686 #A598BA #E2DEED #FFFAF0 #493D5B
+  Silver (Bạc)          #514967 #807A99 #B7B8D1 #ECEEFF #342F4A
+  Vermilion (Đỏ son)    #78253D #AF303C #E64F42 #FF9870 #4A2034
+  Peach pink (Hồng đào) #A34060 #DD637B #FF969B #FFD3BD #642E4A
+  Plum (Tím mận)        #50214F #853584 #B958BE #ED9FDA #341C40
+  Lavender (Oải hương)  #63447D #9268B7 #C29AEA #EBD2FF #412C5D
+  Star blue (Lam sao)   #283769 #3951A2 #597CD9 #9EC9FF #202448
+  Mint (Bạc hà)         #205460 #288B88 #54CDB0 #A3F5D5 #193A47
+FUR (ears + tail)
+  Fox (Cáo)             #873F39 #C45B32 #F58B39 #FFB957 #50333D
+  Lion (Sư tử)          #864339 #BA6E37 #EAAB4E #FFDA89 #523039
+  Rabbit (Thỏ)          #976C81 #CFA3A9 #F7E0D6 #FFF6E7 #674558
+  Cat (Mèo)             #382841 #574162 #80618B #B99BC0 #241B33
+  Wolf (Sói)            #41405E #636781 #919EB6 #D9E3F1 #29283E
+  Raccoon (Gấu mèo)     #56343C #835344 #B78259 #EAC08F #37232F
+  Inner ear (Lòng tai)  #964552 #C96468 #F49B89 #FFCEAD #733541
+  Cream tip (Chóp kem)  #AA7563 #E4AF89 #FFF0CB #FFF9E8 #70464A
+CLOTH (class identity colours)
+  Warrior               #203567 #2555A1 #3989D4 #85CAFF #192842
+  Archer                #335432 #598433 #91BF32 #CDEE75 #24392E
+  Battlemage            #522566 #74359B #A250C2 #DE9AF4 #382044
+  Assassin              #73253D #9F303F #CF4543 #FF8B6C #482132
+  Mechanic              #964425 #CE7022 #EEA333 #FFDA76 #58312C
+  Cleric                #9A385F #C05580 #E7799C #FFBCD0 #582B48
+METAL AND LEATHER
+  Steel (Thép)          #384263 #7585A6 #BCCEE2 #F0FBFF #253049
+  Gold (Vàng)           #924421 #D47B23 #F8BC42 #FFE997 #60332A
+  Bronze (Đồng)         #713335 #AA5334 #D78247 #FFC084 #492633
+  Leather (Da thuộc)    #673A30 #865135 #B7743B #D99A52 #50342C
+LIGHT (own order: Occluded / Sand cast / Sun / Warm glint / Cool glint)
+  Light source          #684B58 #947454 #FFE29A #FFF0CB #FFFAF0
+OUTLINE SAMPLES (cell 406x510; outer / inner): peach skin #713B40 4 px / #A35450 2 px; yellow hair #62313A 5 / #984131 2;
+  fox fur #50333D 5 / #873F39 2; blue cloth #192842 4 / #203567 2; steel #253049 4 / #384263 2; leather #50342C 4 / #673A30 2.

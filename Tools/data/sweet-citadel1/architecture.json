@@ -1,0 +1,384 @@
+{
+ "props": [
+  {
+   "type": "scpCastleFacade",
+   "x": 85,
+   "y": 3
+  },
+  {
+   "type": "scpCandyWallV",
+   "x": 85,
+   "y": 8
+  },
+  {
+   "type": "scpCandyWallV",
+   "x": 85,
+   "y": 12
+  },
+  {
+   "type": "scpCandyWallV",
+   "x": 85,
+   "y": 16
+  },
+  {
+   "type": "scpCandyWallV",
+   "x": 85,
+   "y": 20
+  },
+  {
+   "type": "scpCandyWallV",
+   "x": 85,
+   "y": 24
+  },
+  {
+   "type": "scpCandyWallV",
+   "x": 85,
+   "y": 28
+  },
+  {
+   "type": "scpCandyWallV",
+   "x": 116,
+   "y": 8
+  },
+  {
+   "type": "scpCandyWallV",
+   "x": 116,
+   "y": 12
+  },
+  {
+   "type": "scpCandyWallV",
+   "x": 116,
+   "y": 16
+  },
+  {
+   "type": "scpCandyWallV",
+   "x": 116,
+   "y": 20
+  },
+  {
+   "type": "scpCandyWallV",
+   "x": 116,
+   "y": 24
+  },
+  {
+   "type": "scpCandyWallV",
+   "x": 116,
+   "y": 28
+  },
+  {
+   "type": "scpCandyTower",
+   "x": 85,
+   "y": 30
+  },
+  {
+   "type": "scpCandyTower",
+   "x": 115,
+   "y": 30
+  },
+  {
+   "type": "scpCandyWallH",
+   "x": 87,
+   "y": 30
+  },
+  {
+   "type": "scpCandyWallH",
+   "x": 94,
+   "y": 30
+  },
+  {
+   "type": "scpCandyWallH",
+   "x": 97,
+   "y": 30
+  },
+  {
+   "type": "scpCandyTower",
+   "x": 104,
+   "y": 30
+  },
+  {
+   "type": "scpCandyTower",
+   "x": 112,
+   "y": 30
+  },
+  {
+   "type": "scpCastleTerraceStairs",
+   "x": 106,
+   "y": 33
+  },
+  {
+   "type": "scpWaferBridge",
+   "x": 42,
+   "y": 22
+  },
+  {
+   "type": "scpWaferBridge",
+   "x": 42,
+   "y": 53
+  },
+  {
+   "type": "scpWaferBridge",
+   "x": 42,
+   "y": 83
+  },
+  {
+   "type": "scpSugarGate",
+   "x": 70,
+   "y": 92
+  },
+  {
+   "type": "scpCandyFenceH",
+   "x": 20,
+   "y": 5
+  },
+  {
+   "type": "scpCandyFenceH",
+   "x": 24,
+   "y": 5
+  },
+  {
+   "type": "scpCandyFenceH",
+   "x": 28,
+   "y": 5
+  },
+  {
+   "type": "scpCandyFenceH",
+   "x": 31,
+   "y": 5
+  },
+  {
+   "type": "scpCandyFenceH",
+   "x": 20,
+   "y": 14
+  },
+  {
+   "type": "scpCandyFenceH",
+   "x": 21,
+   "y": 14
+  },
+  {
+   "type": "scpCandyFenceH",
+   "x": 30,
+   "y": 14
+  },
+  {
+   "type": "scpCandyFenceH",
+   "x": 31,
+   "y": 14
+  },
+  {
+   "type": "scpCandyFenceV",
+   "x": 20,
+   "y": 9
+  },
+  {
+   "type": "scpCandyFenceV",
+   "x": 20,
+   "y": 13
+  },
+  {
+   "type": "scpCandyFenceV",
+   "x": 34,
+   "y": 9
+  },
+  {
+   "type": "scpCandyFenceV",
+   "x": 34,
+   "y": 13
+  },
+  {
+   "type": "scpCandyFenceH",
+   "x": 52,
+   "y": 23
+  },
+  {
+   "type": "scpCandyFenceH",
+   "x": 56,
+   "y": 23
+  },
+  {
+   "type": "scpCandyFenceH",
+   "x": 60,
+   "y": 23
+  },
+  {
+   "type": "scpCandyFenceH",
+   "x": 62,
+   "y": 23
+  },
+  {
+   "type": "scpCandyFenceH",
+   "x": 52,
+   "y": 29
+  },
+  {
+   "type": "scpCandyFenceH",
+   "x": 53,
+   "y": 29
+  },
+  {
+   "type": "scpCandyFenceH",
+   "x": 62,
+   "y": 29
+  },
+  {
+   "type": "scpCandyFenceV",
+   "x": 52,
+   "y": 27
+  },
+  {
+   "type": "scpCandyFenceV",
+   "x": 52,
+   "y": 28
+  },
+  {
+   "type": "scpCandyFenceV",
+   "x": 65,
+   "y": 27
+  },
+  {
+   "type": "scpCandyFenceV",
+   "x": 65,
+   "y": 28
+  },
+  {
+   "type": "scpCandyFenceH",
+   "x": 53,
+   "y": 34
+  },
+  {
+   "type": "scpCandyFenceH",
+   "x": 57,
+   "y": 34
+  },
+  {
+   "type": "scpCandyFenceH",
+   "x": 61,
+   "y": 34
+  },
+  {
+   "type": "scpCandyFenceH",
+   "x": 65,
+   "y": 34
+  },
+  {
+   "type": "scpCandyFenceH",
+   "x": 66,
+   "y": 34
+  },
+  {
+   "type": "scpCandyFenceH",
+   "x": 53,
+   "y": 45
+  },
+  {
+   "type": "scpCandyFenceH",
+   "x": 54,
+   "y": 45
+  },
+  {
+   "type": "scpCandyFenceH",
+   "x": 63,
+   "y": 45
+  },
+  {
+   "type": "scpCandyFenceH",
+   "x": 66,
+   "y": 45
+  },
+  {
+   "type": "scpCandyFenceV",
+   "x": 53,
+   "y": 38
+  },
+  {
+   "type": "scpCandyFenceV",
+   "x": 53,
+   "y": 42
+  },
+  {
+   "type": "scpCandyFenceV",
+   "x": 53,
+   "y": 44
+  },
+  {
+   "type": "scpCandyFenceV",
+   "x": 69,
+   "y": 38
+  },
+  {
+   "type": "scpCandyFenceV",
+   "x": 69,
+   "y": 42
+  },
+  {
+   "type": "scpCandyFenceV",
+   "x": 69,
+   "y": 44
+  },
+  {
+   "type": "scpCandyFenceH",
+   "x": 24,
+   "y": 85
+  },
+  {
+   "type": "scpCandyFenceH2",
+   "x": 33,
+   "y": 85
+  },
+  {
+   "type": "scpCandyFenceH2",
+   "x": 34,
+   "y": 85
+  },
+  {
+   "type": "scpCandyFenceH",
+   "x": 24,
+   "y": 91
+  },
+  {
+   "type": "scpCandyFenceH",
+   "x": 28,
+   "y": 91
+  },
+  {
+   "type": "scpCandyFenceH",
+   "x": 32,
+   "y": 91
+  },
+  {
+   "type": "scpCandyFenceV",
+   "x": 24,
+   "y": 89
+  },
+  {
+   "type": "scpCandyFenceV",
+   "x": 24,
+   "y": 90
+  },
+  {
+   "type": "scpCandyFenceV",
+   "x": 35,
+   "y": 89
+  },
+  {
+   "type": "scpCandyFenceV",
+   "x": 35,
+   "y": 90
+  },
+  {
+   "type": "scpRoyalBakery",
+   "x": 2,
+   "y": 36
+  },
+  {
+   "type": "scpChessHorseWhite",
+   "x": 55,
+   "y": 37
+  },
+  {
+   "type": "scpChessHorseDark",
+   "x": 66,
+   "y": 37
+  }
+ ]
+}

@@ -1,0 +1,162 @@
+https://chatgpt.com/c/6b1fdd7b-9f40-83ec-aad6-810fdd2f1e0c
+
+thì ghi DUYỆT.
+ChatGPT đã nói:
+Art Director Review – Royal Cake Golem V2
+
+Đánh giá lại cả 3 sheet ở tỉ lệ mới 1.5H. Tỉ lệ này hợp với quái tinh anh Lv24 hơn: vẫn có thân hình đồ sộ, nắm đấm lớn nhưng không lấn át hero như bản 2.3H.
+
+Tiêu chí
+
+	
+
+V1
+
+	
+
+V2
+
+	
+
+Nhận xét
+
+
+
+
+1. Khớp thiết kế Monster Sheet V1.1
+
+	
+
+9.5
+
+	
+
+9.5
+
+	
+
+Giữ nguyên nhận diện và chất liệu bánh.
+
+
+
+
+2. Đồng nhất giữa các frame
+
+	
+
+8.6
+
+	
+
+9.3
+
+	
+
+Cỡ thân và đường chân đã đồng nhất hơn, F4 attack gần khớp idle.
+
+
+
+
+3. KHÔNG giống sticker
+
+	
+
+9.3
+
+	
+
+9.3
+
+	
+
+Viền mềm, khối có chiều sâu, không có cảm giác viền dán.
+
+
+
+
+4. Hợp soft cel + soft line art của hero
+
+	
+
+9.2
+
+	
+
+9.3
+
+	
+
+Tỉ lệ 1.5H giúp tổng thể hài hòa hơn.
+
+
+
+
+5. WALK đọc được bước nặng nề
+
+	
+
+7.0
+
+	
+
+8.7
+
+	
+
+Hướng xuống/lên đã luân phiên đúng, hướng ngang vẫn chưa đủ rõ.
+
+
+
+
+6. ATTACK có lực, đọc rõ
+
+	
+
+9.3
+
+	
+
+9.4
+
+	
+
+Tư thế lấy đà và đập đất rõ ràng, không còn phóng đại thân quá mức.
+
+9.25/10
+DUYỆT
+Điểm tổng tăng từ 8.82 lên 9.25. Không-sticker đạt 9.3/10.
+Mục còn dưới 9
+
+WALK – 8.7/10 (P2, không chặn duyệt):
+
+Hàng 3 (trái) và hàng 4 (phải), F3: chân trước vẫn sáng và nổi khối tương tự F1, chưa phân biệt rõ chân gần và chân xa.
+
+Hai hàng này, F4: chân nhấc lên vẫn có silhouette khá giống F2.
+
+Nếu chỉnh tiếp, cần đổi rõ lớp che khuất giữa hai chân và giảm độ sáng chân xa khoảng 10–15%.
+
+Hướng xuống và lên đã sửa tốt. Không cần chỉnh thêm.
+
+Quyết định sản xuất
+
+IDLE: Duyệt.
+
+WALK: Duyệt, còn P2 nhỏ.
+
+ATTACK: Duyệt.
+
+Tỉ lệ 1.5H: Chốt.
+
+Thiết kế, màu sắc, độ dày viền: Chốt.
+
+Không còn P0/P1 qua kiểm tra ảnh tĩnh. Timing và độ nặng thực tế cần xác nhận khi chạy animation trong Unity.
+
+DUYỆT Royal Cake Golem V2 – 9.25/10. Không cần thêm vòng vẽ, có thể chuyển sang quái tiếp theo.
+
+ChatGPT có thể mắc lỗi. Hãy kiểm tra thông tin quan trọng.
+Phản hồi mới nhất
+
+
+
+
+Vừa

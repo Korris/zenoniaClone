@@ -10,6 +10,11 @@ grade preset "V2.0-R1": docs/reference/art-direction/soft-cel-demo/soft-cel-demo
                                                        back on the rock mask only (64 px rim locked)
   python Tools/build-soft-cel-demo.py decor SHEET.png  chairs / umbrellas from ChatGPT's edit of the v3 decor sheet
   python Tools/build-soft-cel-demo.py monster ID SRC.png   idle-down row (4 frames) of ChatGPT's soft-cel edit -> SoftCel/.../<id>-idle.png row 0
+  python Tools/build-soft-cel-demo.py monster-anims [ID ...]   EVERY frame (walk, idle, attack, Puffle blink) of the 4 Beach 1 monsters,
+                                                       "Monster Soft Cel 65% - Grade Plus V2.0" (ChatGPT 14/12): colour shift learned from the
+                                                       approved idle-down repaint + fixed structure pass, live alpha / layout
+                                                       (Tools/soft-cel-monster-anim-transfer.py). The repaint is kept as reference in
+                                                       Assets/ArtLibrary/soft-cel-demo/monster-idle-down-repaint/ (the idle twin is overwritten).
   python Tools/build-soft-cel-demo.py preview OUT.png  graded vs current crops side by side
 """
 import os
@@ -213,6 +218,25 @@ def monster(mid, src):
     print(dst)
 
 
+BEACH1_MONSTERS = ('sunSandyPuffle', 'sunHermitBouncer', 'sunCoralHopper', 'sunTideJelly')
+REPAINT_REF = os.path.join(REPO, 'Assets/ArtLibrary/soft-cel-demo/monster-idle-down-repaint')
+
+
+def monster_anims(ids):
+    """All sheets of each monster -> SoftCel/ twins. The approved idle-down repaint (what `monster` wrote) is the colour reference: it is
+    copied once to REPAINT_REF and read from there, because the twin idle sheet itself gets overwritten by the Grade Plus version."""
+    import shutil
+    tr = _load('softcelanim', os.path.join(REPO, 'Tools/soft-cel-monster-anim-transfer.py'))
+    os.makedirs(REPAINT_REF, exist_ok=True)
+    for mid in ids or BEACH1_MONSTERS:
+        ref = os.path.join(REPAINT_REF, mid + '-idle.png')
+        twin = os.path.join(OUT, MONSTERS + '%s/%s-idle.png' % (mid, mid))
+        if not os.path.exists(ref):
+            shutil.copyfile(twin, ref)
+        for f in tr.transfer(RES, mid, OUT, ref=ref):
+            print(f)
+
+
 CH_W, CH_H = 1440, 960
 
 
@@ -322,6 +346,8 @@ if __name__ == '__main__':
         decor(sys.argv[2])
     elif cmd == 'monster':
         monster(sys.argv[2], sys.argv[3])
+    elif cmd == 'monster-anims':
+        monster_anims(sys.argv[2:])
     elif cmd == 'preview':
         preview(sys.argv[2])
     else:

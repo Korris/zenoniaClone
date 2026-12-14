@@ -1,0 +1,21 @@
+Duchess Marzipan sprite review 1, ChatGPT account 이은창 (Tan Pham out of image gens until 15/12 11:04), chat https://chatgpt.com/c/6b1fe358-ca60-83ee-8236-1e98654286fc (14/12/2026).
+Sent: game-scale strip (walk | idle | attack at 2.5H next to the Astral Kin hero) + attack frames zoom. Download of the full text was blocked by Chrome (2nd download from the tab); key parts copied from the page:
+
+ART DIRECTOR REVIEW — Duchess Marzipan Boss Lv25 | Sweet Citadel | Monster Sheet V1.1
+Điểm tổng thể 8.9 / 10 — CHƯA DUYỆT
+1. Khớp thiết kế và các chỉnh sửa 9.0
+2. Đồng nhất giữa các frame 9.1
+3. Không giống sticker 9.3
+4. Soft cel + soft line art 9.2
+5. Chuyển động WALK 8.6 (một số frame quá gần IDLE; hướng LÊN yếu nhất: tăng khác biệt đuôi tóc / gấu váy)
+6. Lực và uy quyền ATTACK 8.4 (F1 / F2 / F3 theo hướng: Xuống 8.5/9.1/9.0, Lên 8.0/9.0/6.5, Trái 8.5/8.5/8.6, Phải 8.5/8.5/8.6; F4 9.3)
+7. Thìa ở đúng tay phải 8.8 (Trái F1-F2 chưa rõ tay phải phía xa)
+Lỗi nghiêm trọng nhất: ATTACK hàng 2 (lên) F3: quay lưng nhưng đầu thìa ở phía dưới ảnh.
+Phạm vi sửa: IDLE DUYỆT giữ nguyên; WALK sửa nhẹ biên độ; ATTACK sửa F1, F2, F3 theo các hướng; thiết kế, rendering, tỉ lệ 2.5H DUYỆT. Mục tiêu sau sửa 9.3.
+
+Action taken: attack part 1 (down/up) redrawn as V2 (row up F1 kept from V1 because V2 turned the face to the camera); part 2 (left/right) F1-F3 redraw requested.
+
+=== Review V2 (same chat), after attack V2 (row up F3 slams toward the top of the image, left/right F1-F3 stronger, row up F1 kept from V1):
+ART DIRECTOR REVIEW V2 — Duchess Marzipan: 9.03 / 10 DUYỆT (V1 8.91).
+Khớp thiết kế 9.0 | Đồng nhất 9.1 | Không giống sticker 9.3 | Soft cel + soft line 9.2 | WALK 8.6 | ATTACK 9.1 (was 8.4) | Thìa tay phải 8.9.
+Remaining under 9: WALK 8.6 (frames close to idle, up row weakest), spoon hand 8.9 (left F1-F2 right hand on the far side not fully readable).

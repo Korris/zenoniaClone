@@ -1,0 +1,137 @@
+New chat Tan Pham https://chatgpt.com/c/6b1fcc37-828c-83ec-b580-1f6c0b8c1a36 (14/12/2026 ~19:40). Sent: user order as-is (Mad Tea Party & Sweet Citadel) + size requirement as-is, refs = plans/261214-soft-cel-monster-anims/ingame/q-wander_2.jpg (Beach 1 soft-cel in-game style/scale) + docs/reference/art-direction/enchanted-storybook-new-maps/astral-kin-heroes-scale-ref.png; original designs from public-domain fairy tales, no film copying; caaaaa.png NOT used. ChatGPT plan VERBATIM (tables flattened):
+
+ChatGPT đã nói:
+MAD TEA PARTY & SWEET CITADEL
+Art Direction V1.0 — Lâu đài bánh kẹo & Tiệc trà điên rồ
+Định hướng: một lâu đài cổ tích xa hoa được xây dựng từ bánh kẹo, nơi bữa tiệc trà dường như không bao giờ kết thúc. Không khí ngọt ngào, kỳ quặc, có chút bí ẩn nhưng không kinh dị, không quá trẻ con.
+Giữ nguyên chuẩn Astral Kin — Soft Cel Shading + Soft Line Art của Beach 1. Không thay đổi tỷ lệ hero hay zoom camera để tạo cảm giác map rộng.
+1. Kích thước map
+Kích thước map mới
+120 × 96 ô
+7.680 × 6.144 px
+Tổng diện tích
+11.520 ô
+Gấp 3,33 lần map chuẩn 72 × 48
+Tôi chọn làm một map lớn liền mạch, kết hợp sân vườn, quảng trường, hành lang và đại sảnh lâu đài mở mái. Không chia thành nhiều map nhỏ phải loading liên tục.
+2. Bố cục tổng thể — 9 khu vực
+Khu vực
+Thiết kế
+01. Sugar Gate
+Cổng lâu đài kẹo cứng, điểm xuất hiện phía nam.
+02. Biscuit Courtyard
+Quảng trường bánh quy bàn cờ, bãi quái rộng.
+03. Chocolate Canal
+Sông sô-cô-la uốn lượn, ba cầu bánh wafer.
+04. Candy Rose Garden
+Vườn hoa kẹo, lối đi vòng và nhánh phụ.
+05. Mad Tea Plaza
+Quảng trường tiệc trà với bàn ghế khổng lồ.
+06. Royal Bakery
+Xưởng bánh hoàng gia, lò nướng, bao bột và xe bánh.
+07. Royal Chess Hall
+Đại sảnh bàn cờ, quân cờ bánh quy khổng lồ.
+08. Sugar Crystal Gallery
+Hành lang pha lê đường, phòng phụ chứa rương.
+09. Sweet Crown Throne
+Đại điện ngai vàng và đấu trường boss 28 × 24 ô.
+3. Vì sao map sẽ cảm thấy rộng?
+Không chỉ tăng diện tích mà phải tăng chiều sâu khám phá.
+9 khu vực có nhận diện riêng, không lặp lại cùng một kiểu sàn và vật thể.
+3 tuyến đường vòng lớn, cho phép trở về khu vực cũ bằng đường khác.
+4 nhánh phụ dẫn tới phòng rương, bãi quái hoặc góc khám phá.
+6 bãi farm chính, phân bố để nhiều người chơi cùng hoạt động.
+3 cây cầu qua sông sô-cô-la, tạo kết nối giữa các tuyến.
+Khoảng 75–80% diện tích sàn dành cho di chuyển và chiến đấu.
+Hoạt động
+Thời gian mục tiêu
+Chạy từ cổng đến boss
+2–3 phút
+Khám phá toàn bộ map
+5–7 phút
+Khám phá kết hợp đánh quái
+10–15 phút
+Thời gian trên là mục tiêu thiết kế, cần kiểm chứng bằng tốc độ di chuyển thực tế trong Unity.
+4. Thiết kế quái và boss
+Quy ước H = chiều cao hero.
+Quái
+Thiết kế
+Cỡ
+Pudding Puff
+Pudding tròn, mềm, đội quả cherry
+0.9H
+Gingerbread Guard
+Hiệp sĩ bánh gừng
+1.3H
+Teacup Mimic
+Tách trà sống, chân nhỏ, nắp sứ
+1.4H
+Macaron Hopper
+Thỏ bánh macaron hai tầng
+1.2H
+Sugar Knight
+Kỵ sĩ giáp kẹo cứng, khiên bánh quy
+1.8H
+Royal Cake Golem
+Golem bánh kem nhiều tầng
+2.3H
+Boss — Duchess Marzipan, the Mad Hostess
+Nữ công tước bánh kẹo chibi khổng lồ, váy nhiều tầng như bánh kem hoàng gia, vương miện đường kết tinh, quyền trượng thìa trà. Thiết kế nguyên bản, không sử dụng nhân vật Alice hay Nữ hoàng Đỏ.
+Chiều cao: 3.5H.
+Kỹ năng: cơn mưa tách trà, bàn cờ hỗn loạn, triệu hồi lính bánh gừng, sóng sô-cô-la.
+Đấu trường đủ rộng để nhiều người chơi cùng né kỹ năng.
+5. Bảng màu chính thức
+Bánh quy bơ — sàn chính
+#EBC58A
+Kem vanilla — ô bàn cờ sáng
+#FFF0D5
+Caramel — ô bàn cờ tối
+#C99565
+Hồng dâu — kiến trúc
+#DB8E9F
+Sô-cô-la — sông và chân tường
+#89513B
+Bạc hà — màu bổ trợ
+#8BC9AE
+Tím việt quất — điểm nhấn
+#9985C5
+Vàng mật ong — viền hoàng gia
+#DDA74F
+Nâu tím — soft line art
+#65444E
+Tỷ lệ màu: 60% màu nền bánh quy và vanilla, 25% màu kiến trúc, 15% màu nhấn. Tránh biến toàn bộ map thành một khối hồng tím rực rỡ khiến hero chìm vào cảnh vật.
+6. Quy chuẩn art và gameplay
+Sàn: bánh quy bàn cờ, vân nhẹ, không viền đậm từng ô.
+Tường: kẹo cứng, 3 tầng sáng tối rõ ràng, hạn chế bóng kính và bloom.
+Ánh sáng: vàng kem ấm từ trên trái, đồng nhất với Beach 1.
+Prop nhỏ: lọ kẹo, bánh cupcake, tách trà, hoa đường (0.3–0.8H).
+Prop lớn: bàn tiệc, ghế, ấm trà, quân cờ, đài phun sô-cô-la (1.5–3.5H).
+Đường chính: rộng 6–8 ô.
+Đường phụ: rộng 4–5 ô.
+Cầu và cầu thang: rộng tối thiểu 4 ô.
+Chỉ footprint vật thể có collision, phần cao dùng overlay và Y-sort.
+Không đặt bàn ghế, lọ kẹo hoặc quân cờ giữa bãi farm.
+Tất cả sân, phòng, hành lang và ban công được thể hiện đều phải tiếp cận được.
+7. Thứ tự triển khai
+Bước
+Công việc
+1
+Chốt concept và thông số — hiện tại
+2
+Vẽ master layout toàn map 120 × 96 ô
+3
+Vẽ mockup góc camera thực tế tại Mad Tea Plaza để duyệt style
+4
+Vẽ bộ kiến trúc, sàn, cầu và prop
+5
+Repaint map theo từng chunk độ phân giải cao
+6
+Collision, overlay, ánh sáng và kiểm tra đường đi
+7
+Thiết kế 6 quái thường và boss
+8
+Review trực tiếp trong game
+Chốt Art Director: Mad Tea Plaza sẽ là điểm nhận diện chính của map, sông sô-cô-la là trục kết nối địa hình, còn lâu đài bánh kẹo là đích khám phá. Mục tiêu là tạo ra một vùng phiêu lưu thực sự rộng lớn, không phải một căn phòng khổng lồ chứa đầy đồ trang trí.
+Giữ chất lượng nét vẽ ngang Beach 1, mục tiêu hòa hợp với hero Astral Kin ≥ 9/10.
+ChatGPT có thể mắc lỗi. Hãy kiểm tra thông tin quan trọng.
+Phản hồi mới nhất
+Medium

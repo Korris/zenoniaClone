@@ -1,0 +1,43 @@
+Chat Tan Pham https://chatgpt.com/c/6b1f6a1a-e110-83ec-98af-4d6a8b599719 (14/12/2026). In-game review R3 (grid moved right, tighter columns, hero hidden with --hide-hero), shots plans/261214-astral-kin-test/ingame/r3-{spawn,z130,z65}_1.png.
+
+
+ChatGPT đã nói:
+REVIEW VÒNG 3 — Astral Kin trên Sunshore Beach
+Vòng 3 là bản ổn nhất trong 3 vòng. Việc dời lưới sang phải, thu khoảng cách cột, và ẩn hero hiện tại khi chụp đã làm bài test sạch hơn, đọc tổng thể tốt hơn hẳn.
+Tiêu chí	Điểm	Nhận xét ngắn
+Hoà hợp map soft cel	9.5/10	Bộ 18 hình đã “ăn” vào nền beach khá tự nhiên, không còn cảm giác lạc style.
+Ánh sáng	9.3/10	Ánh sáng cùng hệ với cát, cỏ, đá; không thấy lệch nguồn sáng đáng kể.
+Độ rực	9.3/10	Màu đủ nổi để nhận class/tộc, nhưng vẫn nằm trong mức dễ chịu của map soft cel.
+Viền	9.4/10	Nét viền mềm, sạch, hợp môi trường; không bị gắt hơn prop/map.
+Độ rõ ở cỡ game	9.2/10	Sau khi scale lên, đọc class/tộc tốt; silhouette mỗi class vẫn rõ ở khoảng cách gameplay.
+Bóng tiếp xúc	9.1/10	Bóng hiện tại bám đất ổn, tự nhiên hơn nhiều so vòng 1; không còn cảm giác “miếng đệm” rõ.
+Cỡ	9.5/10	Scale hiện tại hợp lý cho NPC đứng trưng trong map; không còn bị bé rõ rệt.
+Vị trí	9.5/10	Cụm đứng gọn, thoáng, không chạm ghế như trước; bố cục trên bãi cát trống hợp lý.
+Điểm tổng
+9.35/10
+Làm tròn theo cảm nhận art direction: 9.4/10
+Kết luận
+DUYỆT.
+Ở vòng 3, bộ này đã đạt mức đưa vào game ổn định cho Sunshore Beach, không cần vẽ lại nhân vật.
+Chỉnh sửa rẻ còn lại
+Chỉ còn vài chỉnh nhẹ, không bắt buộc:
+Giảm rất nhẹ bóng lớn
+Nếu muốn mềm hơn nữa, giảm thêm khoảng 5% alpha bóng ellipse lớn ở vài nhân vật sáng màu (Cleric, Battlemage).
+Không bắt buộc, bản hiện tại đã ổn.
+Canh khoảng hở hàng trên cùng
+Ở một vài góc chụp, hàng trên nhìn hơi gần mép trên/HUD. Nếu về sau dùng cụm này cho ảnh quảng bá hay ảnh test nội bộ, có thể chừa thêm chút khoảng thở phía trên.
+Trong gameplay thường thì không thành vấn đề.
+Ảnh review nội bộ
+Nếu cần screenshot để duyệt mỹ thuật lần cuối, nên tạm ẩn quái đi ngang lúc chụp để nhìn silhouette trọn vẹn hơn.
+Đây là chỉnh cách chụp, không phải lỗi art.
+Chốt art direction
+Không có P0
+Không có P1 bắt buộc
+Chỉ còn P2 rất nhẹ như trên, làm cũng được, không làm cũng không ảnh hưởng quyết định duyệt.
+Ghi chú / disclosure
+Mình chấm dựa trên 3 ảnh chụp build vòng 3, không đo trực tiếp bằng pixel trong engine, nên đây là đánh giá art direction / cảm nhận hiển thị thực tế, không phải kiểm định kỹ thuật tuyệt đối.
+Mình không tính quái bãi biển đi ngang là lỗi bố cục, vì bạn đã nói đây là hành vi bình thường và hình không chặn đường.
+Vì ảnh vòng 3 đã ẩn hero hiện tại, mình không chấm hạng mục “so với hero” nữa, đúng theo yêu cầu mới; thay vào đó tập trung vào cỡ và vị trí của bộ 18 hình.
+ChatGPT có thể mắc lỗi. Hãy kiểm tra thông tin quan trọng.
+Phản hồi mới nhất
+Vừa

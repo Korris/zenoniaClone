@@ -1,0 +1,35 @@
+Chat Tan Pham https://chatgpt.com/c/6b1f7aeb-13b4-83ec-b2c0-93afaca07193 (14/12/2026). Question: soft cel 65 % for ALL anims of the 4 Beach 1 monsters; showed GRADE V1 (colour LUT learned from idle-down old <-> approved repaint). Boards: plans/261214-soft-cel-monster-anims/boards/*-proto-v1.jpg.
+
+VERDICT (summary, ChatGPT words translated / condensed):
+- GRADE V1 scores (soft cel / design / consistency): Puffle 8.5/10/9.9, Hermit 8.2/10/9.9, Coral 8.7/10/9.9, Jelly 8.6/10/9.9. Not approved (soft < 9).
+- Path chosen: B = grade + code post-process "Monster Soft Cel 65% — Grade Plus V2.0". Not C/D (stability of 208 frames matters more).
+- Params (applied on the graded result) Puffle / Hermit / Coral / Jelly:
+  inner shading contrast -12 / -18 / -8 / -12 %; white highlight intensity -25 / -40 / -18 / -30 %; inner line contrast -12 / -18 / -8 / -12 %;
+  deep shadow lift +6 / +9 / +4 / +6 %; saturation x1.00 / x0.98 / x1.00 / x1.00; outer outline, eyes, mouth 100 % protected.
+- Specials: Puffle sand grain contrast -30 %, crystal highlight only -10 % (keep crystal edges sharp). Hermit: soften claw highlights, lift deep red,
+  shell band contrast -15 %, goggles + turquoise gem unchanged. Coral: lightest; soften deep purple feet shadow, coral highlights; keep spots.
+  Jelly: tentacle bright bands contrast -20 %, dome highlight only -15 %, keep cyan + white frill.
+- Rules: fixed params per monster for all anims; no per-frame auto contrast / levels; no whole-sprite blur; no alpha erosion / dilation;
+  outline protect mask 1-2 px with soft falloff; only reduce contrast between regions inside a material.
+- Idle-down: REPLACE the approved repaint by the B version (no mixing materials between idle and walk); keep the repaint as master reference.
+- Targets B: soft 9.2 / 9.1 / 9.3 / 9.2, design >= 9.8, consistency >= 9.8. Test in game IDLE -> WALK -> ATTACK -> IDLE (Hermit claws, Jelly
+  tentacles), Puffle blink separately. Go to C only if a material still < 9 after B.
+
+B V2.0 REVIEW (boards plans/261214-soft-cel-monster-anims/boards/*-b-v1.jpg, b1-puffle-blink.jpg, zoom-hermit-b1.jpg):
+  soft / design / consistency: Puffle 9.2 / 9.9 / 9.9 DUYỆT; Hermit 8.9 / 9.8 / 9.8 CHƯA (claws still glossy, shell bands stepped, cream shell top
+  too bright/clean); Coral 9.3 / 9.8 / 9.8 DUYỆT; Jelly 9.1 / 9.7 / 9.8 DUYỆT; Puffle blink 9.2 / 9.9 / 9.9 (no material change after blink).
+  Puffle optional P2 only: -3-4 % contrast of orange belly / lower grain shadow (not required).
+  Hermit micro-pass V2.1: white highlight -8 % more, claw highlight -10 % more, inner shading -6 % more, deep red +3 %, shell stripe contrast -6 %,
+  claw red saturation -3 % more, inner lines shell / claws -5 %. C only if claws still glossy in game.
+B V2.1 HERMIT REVIEW (sunHermitBouncer-b-v21.jpg, zoom-hermit-b21.jpg: old | B2.0 | B2.1 | repaint):
+  Hermit 9.2 / 9.8 / 9.8 DUYỆT. "Không tiếp tục giảm highlight hoặc tương phản của Hermit nữa" (would lose volume).
+  FINAL "LOCK — Monster Soft Cel 65% — Beach 1 Final": Puffle B2.0 9.2/9.9/9.9, Hermit B2.1 9.2/9.8/9.8, Coral B2.0 9.3/9.8/9.8, Jelly B2.0
+  9.1/9.7/9.8. Remaining: runtime check of the 208 frames (no flicker on anim switch), consistency was judged from static sheets.
+
+IN-GAME REVIEW (build E:\zbuilds\sunshore-vivid3 12:31, own process, 4 dummies next to god Warrior; plans/261214-soft-cel-monster-anims/ingame/y-{soft,off}_{2,7,9}-crop.jpg):
+  soft / design / consistency: Puffle 9.2 / 9.8 / 9.7 (provisional); Hermit 9.1 / 9.8 / not enough (claws hidden by the hero); Coral 9.2 / 9.8 / 9.7
+  (provisional); Jelly 9.1 / 9.7 / not enough (tentacles cut by HUD). Overall on/off: blend with environment 8.3 -> 9.2, hero-monster style 8.5 -> 9.1,
+  silhouette 9.3 = 9.3, colour identity 9.5 -> 9.4, less sticker 8.0 -> 9.0, total 8.7 -> 9.2 (on/off shots also differ in hero hair, rock outline,
+  monster positions). Decision: keep LOCK, no sprite changes. Remaining runtime QA: scene 1 idle (4 monsters in a row, down), scene 2 walk right not
+  overlapping, scene 3 attack down F3, scene 4 attack right F3; hero / wings / weapon / HUD hidden, >= 3 tiles apart, empty sand, fixed camera / zoom /
+  time, same frame on / off; plus a 10-15 s clip idle -> walk -> attack -> idle.

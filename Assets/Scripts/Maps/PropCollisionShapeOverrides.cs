@@ -23,6 +23,14 @@ namespace ZenoniaProto
             { "ssbPalmLowB", PropShapeDef.Ellipse(0f, 0.35f, 0.26f, 0.2f) }, { "ssbPalmLowC", PropShapeDef.Ellipse(0f, 0.35f, 0.26f, 0.2f) },
             { "ssbPalmRockA", PropShapeDef.Ellipse(0f, 0.35f, 0.24f, 0.18f) }, { "ssbPalmRockB", PropShapeDef.Ellipse(0f, 0.35f, 0.24f, 0.18f) },
             { "ssbPalmRockC", PropShapeDef.Ellipse(0f, 0.35f, 0.24f, 0.18f) },
+            // Sweet Citadel map 1 (14/12/2026): cotton-candy trees block the trunk foot, lollipops / canes / lamps their stick or post, the big cookie rock its middle
+            { "scpCottonTreeLargePink", PropShapeDef.Ellipse(0f, 0.35f, 0.34f, 0.24f) }, { "scpCottonTreeLargeLilac", PropShapeDef.Ellipse(0f, 0.35f, 0.34f, 0.24f) },
+            { "scpCottonTreeSmallPink", PropShapeDef.Ellipse(0f, 0.35f, 0.26f, 0.2f) }, { "scpCottonTreeSmallLilac", PropShapeDef.Ellipse(0f, 0.35f, 0.26f, 0.2f) },
+            { "scpLollipopPink", PropShapeDef.Ellipse(0f, 0.3f, 0.16f, 0.14f) }, { "scpLollipopBlue", PropShapeDef.Ellipse(0f, 0.3f, 0.16f, 0.14f) },
+            { "scpLollipopStar", PropShapeDef.Ellipse(0f, 0.3f, 0.16f, 0.14f) }, { "scpCandyCanePink", PropShapeDef.Ellipse(0f, 0.3f, 0.2f, 0.16f) },
+            { "scpCandyCaneLilac", PropShapeDef.Ellipse(0f, 0.3f, 0.2f, 0.16f) }, { "scpCandyLampTall", PropShapeDef.Ellipse(0f, 0.3f, 0.24f, 0.18f) },
+            { "scpCandyLampShort", PropShapeDef.Ellipse(0f, 0.3f, 0.22f, 0.17f) }, { "scpCookieRockLarge", PropShapeDef.Ellipse(0f, 0.4f, 0.48f, 0.34f) },
+            { "scpBreadCart", PropShapeDef.Box(0f, 0.45f, 0.85f, 0.35f) },
             // Sunshore v3 beach decor (13/12): deck chairs block a low oval at the seat, umbrellas only their pole (ChatGPT: chair ~0.85 x 0.55 tile, pole ~0.35 tile)
             { "ssdChairRedA", PropShapeDef.Ellipse(0f, 0.3f, 0.42f, 0.27f) }, { "ssdChairRedB", PropShapeDef.Ellipse(0f, 0.3f, 0.42f, 0.27f) },
             { "ssdChairBlueA", PropShapeDef.Ellipse(0f, 0.3f, 0.42f, 0.27f) }, { "ssdChairBlueB", PropShapeDef.Ellipse(0f, 0.3f, 0.42f, 0.27f) },
