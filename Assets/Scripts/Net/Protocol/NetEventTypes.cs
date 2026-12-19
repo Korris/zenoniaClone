@@ -97,8 +97,8 @@ namespace ZenoniaProto.Net
                 case NetEventType.MonsterHit: w.Put(Id); w.Put(Other); w.Put(Dmg); w.Put(HpLeft); w.Put(Flags); w.Put(KnockX); w.Put(KnockY); break;
                 case NetEventType.HeroHit: w.Put(Id); w.Put(Dmg); w.Put(Other); break;
                 case NetEventType.SkillCast: w.Put(Id); w.Put(Step); w.Put(X); w.Put(Y); w.Put(Facing); w.Put(Other); w.Put(Flags); if ((Flags & SkillCastCode.HasGround) != 0) w.Put(Value); break;
-                case NetEventType.HeroDied:
-                case NetEventType.HeroRespawned: w.Put(Id); w.Put(X); w.Put(Y); break;
+                case NetEventType.HeroDied: w.Put(Id); w.Put(X); w.Put(Y); break;
+                case NetEventType.HeroRespawned: w.Put(Id); w.Put(X); w.Put(Y); w.Put(Other); break; // Other = the ally whose Divine Ascension raised it (0 = returned to town), protocol 43
                 case NetEventType.ExpGain: w.Put(Value); w.Put(Step); break;
                 case NetEventType.LevelUp: w.Put(Id); w.Put(Step); break;
                 case NetEventType.PotionUsed: w.Put(Id); w.Put(Step); break;
@@ -129,8 +129,8 @@ namespace ZenoniaProto.Net
                 case NetEventType.MonsterHit: e.Id = r.GetUShort(); e.Other = r.GetUShort(); e.Dmg = r.GetUShort(); e.HpLeft = r.GetUShort(); e.Flags = r.GetByte(); e.KnockX = r.GetSByte(); e.KnockY = r.GetSByte(); break;
                 case NetEventType.HeroHit: e.Id = r.GetUShort(); e.Dmg = r.GetUShort(); e.Other = r.GetUShort(); break;
                 case NetEventType.SkillCast: e.Id = r.GetUShort(); e.Step = r.GetByte(); e.X = r.GetShort(); e.Y = r.GetShort(); e.Facing = r.GetByte(); e.Other = r.GetUShort(); e.Flags = r.GetByte(); if ((e.Flags & SkillCastCode.HasGround) != 0) e.Value = r.GetUInt(); break;
-                case NetEventType.HeroDied:
-                case NetEventType.HeroRespawned: e.Id = r.GetUShort(); e.X = r.GetShort(); e.Y = r.GetShort(); break;
+                case NetEventType.HeroDied: e.Id = r.GetUShort(); e.X = r.GetShort(); e.Y = r.GetShort(); break;
+                case NetEventType.HeroRespawned: e.Id = r.GetUShort(); e.X = r.GetShort(); e.Y = r.GetShort(); e.Other = r.GetUShort(); break;
                 case NetEventType.ExpGain: e.Value = r.GetUInt(); e.Step = r.GetByte(); break;
                 case NetEventType.LevelUp: e.Id = r.GetUShort(); e.Step = r.GetByte(); break;
                 case NetEventType.PotionUsed: e.Id = r.GetUShort(); e.Step = r.GetByte(); break;

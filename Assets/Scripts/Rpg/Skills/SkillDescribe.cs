@@ -142,6 +142,10 @@ namespace ZenoniaProto.Rpg
                 case EffectKind.Projectile: return Projectile(d, e, rank);
                 case EffectKind.Motion: return Motion(d, e);
                 case EffectKind.Heal: return Heal(d, e, rank);
+                case EffectKind.Revive:
+                    return "Revive fallen allies within " + Tiles(e.Radius) + " at " + Num(ReviveCleanseRules.ReviveHpFraction * 100f) + "% HP and MP, no EXP lost, invulnerable " + Secs((int)ReviveCleanseRules.ReviveInvulnMs);
+                case EffectKind.Cleanse:
+                    return "Remove every debuff from you and allies within " + Tiles(e.Radius) + ", then block new debuffs for " + Secs((int)ReviveCleanseRules.CleanseImmunityMs);
                 case EffectKind.Summon: return Summon(d, e, rank);
                 case EffectKind.Turret:
                     return "Place a turret " + (GroundTargetRules.IsGround(d) ? "up to " + Tiles(d.CastRange) + " away" : "where you stand") + " for " + Secs(e.DurationMs) + ": shoots the nearest enemy within " + Tiles(e.Radius) + " for " + Atk(d.PctAt(e, rank)) + " every " + Secs(e.IntervalMs) + ". A new one replaces the old one";

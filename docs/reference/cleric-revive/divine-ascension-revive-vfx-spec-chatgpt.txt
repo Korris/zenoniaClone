@@ -1,0 +1,3011 @@
+Divine Ascension — Cleric Lv.50
+
+VFX Design Specification V1.0 · Astral Kin · Unity 2D
+
+Mình đã đọc world-art-direction-rules.md. Thiết kế này tuân theo Cozy Fantasy Painterly Cel — Soft World-Integrated Edition: ánh sáng khuếch tán, cạnh mềm có chọn lọc, màu kem ấm, độ sáng cao tập trung tại điểm tác động, không neon, không phủ vàng màn hình, không làm mất màu nhận diện của nhân vật.
+
+1. Định hướng nghệ thuật
+
+Chủ đề: Ân điển giáng thế — đánh thức sự sống.
+
+Mình muốn Divine Ascension tạo cảm giác thiêng liêng, kỳ diệu, khiến người chơi cảm nhận được đồng đội vừa được cứu sống, thay vì chỉ là một skill hồi máu có vòng phép lớn hơn.
+
+Ba hình ảnh nhận diện riêng của tuyệt kỹ:
+
+Thánh ấn tinh tú: vòng phép lớn mở ra dưới chân Cleric, với tám cánh hoa ánh sáng cách điệu.
+
+Đôi cánh ân điển: hai dải ánh sáng mềm bung ra sau lưng Cleric khi hoàn thành cast, tạo bằng Mesh Trail.
+
+Linh hồn trở về: những luồng sáng vàng ngà tụ lại quanh từng đồng đội đã chết, nâng đỡ họ đứng dậy, sau đó chuyển sang ánh sáng xanh lá của sự sống.
+
+Không sử dụng thiên thần khổng lồ, cột sáng trắng đặc, sấm sét, flash toàn màn hình hoặc vòng phép quá nhiều ký tự. Những yếu tố đó sẽ làm lệch phong cách của game tham chiếu.
+
+Bảng màu VFX
+
+Holy Ivory · #FFF4C9
+
+Ánh sáng thánh, lõi hiệu ứng
+
+Divine Gold · #F3D16B
+
+Thánh ấn, rune, đường viền phép
+
+Antique Gold · #D5AE60
+
+Nét phụ, tăng khả năng đọc trên nền sáng
+
+Soul Light · #FFF9E8
+
+Điểm lóe sáng nhỏ khi hồi sinh
+
+Life Green · #91DB76
+
+Hồi máu, sự sống trở lại
+
+Life Highlight · #DDF5C0
+
+Lõi hạt hồi máu
+
+Tỉ lệ màu cảm nhận: 70% vàng ngà, 20% vàng kim, 10% xanh lá. Xanh lá chỉ xuất hiện rõ khi hồi máu hoặc khi sự sống đã trở lại.
+
+2. Đặc tả toàn bộ các lớp hiệu ứng
+2.1. Kích thước chuẩn trong Unity
+
+Sử dụng thông số engine Astral Kin đã chốt:
+
+Thông số
+
+	
+
+Giá trị
+
+
+
+
+1 tile
+
+	
+
+16 world units
+
+
+
+
+H — chiều cao hero chuẩn
+
+	
+
+35,65 world units
+
+
+
+
+H theo tile
+
+	
+
+2,228 ô
+
+
+
+
+Bán kính skill
+
+	
+
+5 ô = 80 units
+
+
+
+
+Bán kính theo H
+
+	
+
+2,244H
+
+
+
+
+Đường kính skill
+
+	
+
+4,488H
+
+
+
+
+Camera mặc định
+
+	
+
+Cao 200 units
+
+
+
+
+Hero tại 1536 × 864
+
+	
+
+~154 px
+
+
+
+
+Đường kính vùng skill theo world scale
+
+	
+
+~691 px trước phép chiếu mặt đất
+
+H sử dụng chiều cao nhân vật chuẩn, không tính tai thỏ, vũ khí hoặc phụ kiện nhô cao. Không tự tăng bán kính skill theo kích thước sprite từng chủng tộc.
+
+Vòng phép phải nằm trên mặt phẳng gameplay và tuân theo góc nhìn của map. Không dùng một vòng tròn billboard dựng đứng hướng camera.
+
+2.2. Timeline tổng thể
+Toàn bộ hiệu ứng kéo dài tối đa 2,9 giây. Gameplay hồi sinh và hồi máu được kích hoạt tại mốc cast hoàn tất 900 ms.
+
+Giai đoạn
+
+	
+
+Thời gian
+
+	
+
+Cảm xúc
+
+
+
+
+Khởi niệm
+
+	
+
+0–240 ms
+
+	
+
+Nhẹ nhàng, tập trung
+
+
+
+
+Tụ thánh lực
+
+	
+
+240–650 ms
+
+	
+
+Năng lượng tăng dần
+
+
+
+
+Chuẩn bị giải phóng
+
+	
+
+650–900 ms
+
+	
+
+Mong chờ
+
+
+
+
+Ân điển giáng thế
+
+	
+
+900–1200 ms
+
+	
+
+Cao trào
+
+
+
+
+Sự sống trở lại
+
+	
+
+1200–1900 ms
+
+	
+
+Kỳ diệu, ấm áp
+
+
+
+
+Dư âm
+
+	
+
+1900–2900 ms
+
+	
+
+Êm dịu, tan biến
+
+Khoảnh khắc concept đẹp nhất: khoảng 1200–1300 ms. Lúc đó cánh Cleric còn mở, vòng phép vẫn rõ, hai đồng đội đang đứng dậy trong luồng sáng vàng và đồng đội còn sống nhận hạt hồi máu xanh.
+
+2.3. Nhóm A — Hiệu ứng dưới mặt đất
+A01 — Sacred Ground Glow (quầng thánh lực)
+Tạo cảm giác mặt đất đang nhận ánh sáng thật từ Cleric, không phải một tấm decal vàng đặc.
+
+Thuộc tính
+
+	
+
+Đặc tả
+
+
+
+
+Hình dạng
+
+	
+
+Radial gradient tròn, mép tan mềm
+
+
+
+
+Màu
+
+	
+
+Lõi #FFF4C9, mép #F3D16B
+
+
+
+
+Đường kính
+
+	
+
+0,6H → 4,488H
+
+
+
+
+Alpha
+
+	
+
+0 → 9% → 15% → 0
+
+
+
+
+Blend
+
+	
+
+Alpha
+
+
+
+
+Thời gian
+
+	
+
+0–2400 ms
+
+
+
+
+Sorting
+
+	
+
+GroundVFX, dưới bóng chân
+
+
+
+
+Công nghệ
+
+	
+
+Quad mesh + radial mask
+
+Chuyển động:
+
+0–450 ms: mở rộng từ 0,6H đến 3,2H.
+
+450–850 ms: mở đến đúng đường kính vùng skill.
+
+900–1100 ms: alpha đạt 15%.
+
+1100–2400 ms: giảm sáng từ từ.
+
+Trên map tối, giảm alpha cực đại còn 10–12% nếu bị quá sáng.
+
+A02 — Divine Seal (thánh ấn chính)
+Hai vòng tròn mảnh, tám cánh hoa tinh tú và một ngôi sao bốn cánh ở tâm. Đây là dấu hiệu nhận diện chính của skill.
+
+Thuộc tính
+
+	
+
+Đặc tả
+
+
+
+
+Màu nét chính
+
+	
+
+#F3D16B
+
+
+
+
+Màu lõi nét
+
+	
+
+#FFF4C9
+
+
+
+
+Màu nét phụ
+
+	
+
+#D5AE60
+
+
+
+
+Đường kính ngoài
+
+	
+
+4,488H
+
+
+
+
+Đường kính vòng trong
+
+	
+
+4,22H
+
+
+
+
+Độ dày nét
+
+	
+
+0,012–0,020H
+
+
+
+
+Alpha
+
+	
+
+0 → 65% → 82% → 0
+
+
+
+
+Blend
+
+	
+
+Alpha chính, additive nhẹ cho lõi
+
+
+
+
+Thời gian
+
+	
+
+80–2400 ms
+
+
+
+
+Sorting
+
+	
+
+GroundVFX
+
+
+
+
+Công nghệ
+
+	
+
+Mesh + rune mask + dissolve shader
+
+Chuyển động:
+
+80–550 ms: các đường nét lần lượt được vẽ ra theo chiều kim đồng hồ.
+
+550–900 ms: vòng phép hoàn thiện, tăng sáng.
+
+900–1100 ms: lõi nét đạt alpha 82%.
+
+1100–1700 ms: giữ hình, giảm sáng nhẹ.
+
+1700–2400 ms: dissolve theo từng đoạn, không biến mất đồng loạt.
+
+Vòng ngoài không quay liên tục. Người chơi cần đọc chính xác phạm vi 5 ô.
+
+A03 — Astral Rune Orbit (rune tinh tú)
+
+Thuộc tính
+
+	
+
+Đặc tả
+
+
+
+
+Hình dạng
+
+	
+
+8 rune nhỏ: sao, giọt sáng, cánh hoa, trăng cách điệu
+
+
+
+
+Màu
+
+	
+
+#F3D16B / #FFF4C9
+
+
+
+
+Kích thước mỗi rune
+
+	
+
+0,12–0,18H
+
+
+
+
+Bán kính quỹ đạo
+
+	
+
+1,95H
+
+
+
+
+Alpha
+
+	
+
+25–65%
+
+
+
+
+Blend
+
+	
+
+Alpha
+
+
+
+
+Thời gian
+
+	
+
+240–2100 ms
+
+
+
+
+Sorting
+
+	
+
+GroundVFX
+
+
+
+
+Công nghệ
+
+	
+
+Instanced quad hoặc Particle System
+
+Rune xuất hiện lần lượt cách nhau 35 ms, xoay quanh tâm với tốc độ 12°/s. Khi đến mốc 900 ms, tất cả sáng lên một nhịp rồi tan dần.
+
+Không sử dụng hàng chục ký tự nhỏ khiến vòng phép giống một bánh răng máy móc.
+
+A04 — Blessing Wave (sóng ân điển)
+Một gợn sáng mỏng lan từ Cleric đến rìa vùng skill. Cảm giác như gợn nước ánh sáng, không giống vụ nổ gây sát thương.
+
+Thuộc tính
+
+	
+
+Đặc tả
+
+
+
+
+Màu
+
+	
+
+#FFF4C9 / #F3D16B
+
+
+
+
+Đường kính
+
+	
+
+0,35H → 4,488H
+
+
+
+
+Độ rộng dải sóng
+
+	
+
+0,12–0,20H
+
+
+
+
+Alpha
+
+	
+
+65% → 0
+
+
+
+
+Blend
+
+	
+
+Additive
+
+
+
+
+Thời gian
+
+	
+
+900–1400 ms
+
+
+
+
+Sorting
+
+	
+
+GroundVFX
+
+
+
+
+Công nghệ
+
+	
+
+Ring mesh + radial shader
+
+Sóng đạt bán kính 5 ô tại 1250 ms, sau đó đứng tại rìa và tan trong 150 ms.
+
+Distortion tùy chọn:
+
+Chỉ áp lên nền bên dưới vòng sóng.
+
+Biên độ 0,5–1,2 px ở 1080p.
+
+Không làm méo nhân vật, thanh HP hoặc HUD.
+
+Tắt mặc định ở chế độ đông người.
+
+2.4. Nhóm B — Hiệu ứng riêng của Cleric
+B01 — Holy Focus (tụ sáng tại quyền trượng)
+
+Thuộc tính
+
+	
+
+Đặc tả
+
+
+
+
+Hình dạng
+
+	
+
+Điểm sáng tròn mềm, lõi sao bốn cánh
+
+
+
+
+Màu
+
+	
+
+#FFF9E8 / #FFF4C9
+
+
+
+
+Kích thước lõi
+
+	
+
+0,045–0,09H
+
+
+
+
+Kích thước quầng
+
+	
+
+0,16–0,32H
+
+
+
+
+Alpha lõi / quầng
+
+	
+
+85% / 25–40%
+
+
+
+
+Blend
+
+	
+
+Additive
+
+
+
+
+Thời gian
+
+	
+
+0–1150 ms
+
+
+
+
+Sorting
+
+	
+
+Quanh người, gắn socket quyền trượng
+
+
+
+
+Công nghệ
+
+	
+
+Particle System + glow mask
+
+Ánh sáng lớn dần trong 900 ms cast. Tại 900 ms, lõi sáng phồng lên 1,25 lần trong 60 ms rồi thu lại và biến mất.
+
+Không tạo lens flare dài ngang màn hình.
+
+B02 — Gathering Stardust (bụi sao tụ phép)
+
+Thuộc tính
+
+	
+
+Đặc tả
+
+
+
+
+Hình dạng
+
+	
+
+Hạt tròn, giọt sáng, sao nhỏ
+
+
+
+
+Màu
+
+	
+
+#FFF4C9 / #F3D16B
+
+
+
+
+Kích thước
+
+	
+
+0,012–0,035H
+
+
+
+
+Alpha
+
+	
+
+30–75%
+
+
+
+
+Blend
+
+	
+
+Additive
+
+
+
+
+Thời gian
+
+	
+
+100–950 ms
+
+
+
+
+Sorting
+
+	
+
+Quanh người, ưu tiên sau thân
+
+
+
+
+Số lượng
+
+	
+
+24–32 hạt
+
+
+
+
+Lifetime
+
+	
+
+350–600 ms
+
+Hạt xuất phát trong vùng bán kính 0,5–1,1H, bay cong vào đầu quyền trượng.
+
+Tốc độ ban đầu: 0,3H/s.
+
+Tốc độ cuối: 1,8H/s.
+
+Quỹ đạo xoắn nhẹ, không quay quá nhanh.
+
+Size over lifetime: 0,6 → 1 → 0,2.
+
+B03 — Wings of Grace (đôi cánh ân điển)
+
+Đây là hiệu ứng signature quan trọng nhất của Cleric Lv.50.
+
+Sơ đồ cấu trúc Mesh Trail của cánh, không phải concept nhân vật hay asset sprite cuối.
+
+Không vẽ cánh thiên thần hoàn chỉnh bằng sprite. Dùng ba dải Mesh Trail cong mỗi bên, tạo ấn tượng cánh ánh sáng mềm, thanh thoát.
+
+Thuộc tính
+
+	
+
+Đặc tả
+
+
+
+
+Số dải
+
+	
+
+3 mỗi bên, tổng 6
+
+
+
+
+Sải cánh tổng
+
+	
+
+2,4–2,6H
+
+
+
+
+Chiều cao
+
+	
+
+1,45–1,65H
+
+
+
+
+Điểm gốc
+
+	
+
+0,60H trên chân Cleric
+
+
+
+
+Dải chính
+
+	
+
+#FFF4C9
+
+
+
+
+Dải phụ
+
+	
+
+#F3D16B
+
+
+
+
+Alpha thân dải
+
+	
+
+25–45%
+
+
+
+
+Alpha lõi sáng
+
+	
+
+65–80%
+
+
+
+
+Blend
+
+	
+
+Alpha thân, additive lõi
+
+
+
+
+Thời gian
+
+	
+
+650–1550 ms
+
+
+
+
+Sorting
+
+	
+
+Sau thân Cleric, trước nền
+
+
+
+
+Công nghệ
+
+	
+
+Procedural ribbon mesh + gradient + dissolve
+
+Thông số từng dải:
+
+Dải mỗi bên
+
+	
+
+Chiều dài
+
+	
+
+Rộng cực đại
+
+	
+
+Alpha
+
+
+
+
+Cánh trên
+
+	
+
+1,35H
+
+	
+
+0,22H
+
+	
+
+45%
+
+
+
+
+Cánh giữa
+
+	
+
+1,05H
+
+	
+
+0,16H
+
+	
+
+38%
+
+
+
+
+Cánh dưới
+
+	
+
+0,72H
+
+	
+
+0,12H
+
+	
+
+28%
+
+Chuyển động:
+
+650–800 ms: hình thành hai nét sáng nhỏ sau vai.
+
+800–1050 ms: bung cánh theo đường cong Ease Out Cubic.
+
+1050–1200 ms: mở tối đa, đầu cánh hơi vươn lên.
+
+1200–1350 ms: dao động nhẹ 3–5°.
+
+1350–1550 ms: tan từ đầu cánh vào gốc, giải phóng 8–12 hạt vàng nhỏ.
+
+Không vỗ cánh như cánh chim thật. Chỉ mở một lần rồi tan, tạo cảm giác ân điển được giải phóng.
+
+B04 — Ascension Halo (vương miện thánh quang)
+
+Thuộc tính
+
+	
+
+Đặc tả
+
+
+
+
+Hình dạng
+
+	
+
+Vòng hào quang ellipse mảnh, một sao nhỏ ở đỉnh
+
+
+
+
+Màu
+
+	
+
+#FFF4C9 / #F3D16B
+
+
+
+
+Rộng × cao
+
+	
+
+0,58H × 0,14H
+
+
+
+
+Vị trí
+
+	
+
+1,13H trên chân, điều chỉnh tránh tai thú
+
+
+
+
+Alpha
+
+	
+
+40–70%
+
+
+
+
+Blend
+
+	
+
+Additive
+
+
+
+
+Thời gian
+
+	
+
+450–1600 ms
+
+
+
+
+Sorting
+
+	
+
+Quanh người, trên đầu
+
+
+
+
+Công nghệ
+
+	
+
+Ring mesh + star particle
+
+Vòng hào quang nâng lên 0,12H trong quá trình cast, sáng nhất tại 900 ms rồi dissolve.
+
+B05 — Divine Release Flash (điểm bùng sáng)
+
+Thuộc tính
+
+	
+
+Đặc tả
+
+
+
+
+Hình dạng
+
+	
+
+Quầng sáng nhỏ và sao bốn cánh
+
+
+
+
+Màu
+
+	
+
+#FFF9E8
+
+
+
+
+Kích thước
+
+	
+
+0,15H → 0,65H
+
+
+
+
+Alpha
+
+	
+
+0 → 75% → 0
+
+
+
+
+Blend
+
+	
+
+Additive
+
+
+
+
+Thời gian
+
+	
+
+880–1080 ms
+
+
+
+
+Sorting
+
+	
+
+Trước người, tại quyền trượng
+
+
+
+
+Công nghệ
+
+	
+
+Particle burst
+
+Chỉ một nhịp sáng. Không flash toàn thân Cleric và không làm trắng mặt nhân vật.
+
+3. Hiệu ứng riêng trên từng đồng đội
+3.1. Đồng đội đã chết — Resurrection Sequence
+
+Mỗi đồng đội được hồi sinh phải có một hiệu ứng độc lập tại đúng vị trí đang nằm. Không kéo họ về Cleric, không dịch chuyển, không nâng cơ thể bay lên khỏi mặt đất.
+
+Tiếp nhận
+
+Linh hồn tụ lại
+
+Đứng dậy
+
+Sống trở lại
+
+R01 — Resurrection Seal (ấn hồi sinh cá nhân)
+
+Thuộc tính
+
+	
+
+Đặc tả
+
+
+
+
+Hình dạng
+
+	
+
+Vòng tròn mảnh với 4 cánh hoa hướng tâm
+
+
+
+
+Màu
+
+	
+
+#F3D16B / #FFF4C9
+
+
+
+
+Đường kính
+
+	
+
+0,95–1,25H
+
+
+
+
+Độ dày nét
+
+	
+
+0,014H
+
+
+
+
+Alpha
+
+	
+
+0 → 75% → 0
+
+
+
+
+Blend
+
+	
+
+Alpha
+
+
+
+
+Thời gian
+
+	
+
+900–2200 ms
+
+
+
+
+Sorting
+
+	
+
+GroundVFX
+
+
+
+
+Công nghệ
+
+	
+
+Mesh + rune mask
+
+Vòng mở rộng nhanh trong 180 ms đầu, sau đó giữ dưới chân đồng đội cho đến khi đứng dậy hoàn toàn.
+
+R02 — Soul Descent (luồng sáng linh hồn)
+
+Thuộc tính
+
+	
+
+Đặc tả
+
+
+
+
+Hình dạng
+
+	
+
+Cột sáng mềm, hơi loe phía trên
+
+
+
+
+Màu lõi
+
+	
+
+#FFF4C9
+
+
+
+
+Màu mép
+
+	
+
+#F3D16B
+
+
+
+
+Chiều cao
+
+	
+
+1,9–2,2H
+
+
+
+
+Rộng chân
+
+	
+
+0,48H
+
+
+
+
+Rộng đỉnh
+
+	
+
+0,75H
+
+
+
+
+Alpha phía sau
+
+	
+
+18–28%
+
+
+
+
+Alpha phía trước
+
+	
+
+5–9%
+
+
+
+
+Blend
+
+	
+
+Additive
+
+
+
+
+Thời gian
+
+	
+
+950–1850 ms
+
+
+
+
+Sorting
+
+	
+
+Sau người + một lớp rất nhẹ trước người
+
+
+
+
+Công nghệ
+
+	
+
+Vertical mesh + beam mask + noise
+
+Luồng sáng xuất hiện từ trên xuống trong 200 ms, sau đó giữ sáng và thu nhỏ dần.
+
+Đặc biệt:
+
+Không sử dụng hình chữ nhật sáng đặc.
+
+Không để mép cột sáng sắc.
+
+Không làm trắng toàn bộ sprite.
+
+Nhân vật luôn đọc rõ mặt, tay, chân và trang phục.
+
+R03 — Soul Spiral (dải linh hồn xoắn)
+
+Thuộc tính
+
+	
+
+Đặc tả
+
+
+
+
+Hình dạng
+
+	
+
+Hai dải ánh sáng xoắn nhẹ quanh thân
+
+
+
+
+Màu
+
+	
+
+#FFF4C9 / #F3D16B
+
+
+
+
+Bán kính
+
+	
+
+0,32–0,42H
+
+
+
+
+Chiều cao
+
+	
+
+1,35H
+
+
+
+
+Độ rộng dải
+
+	
+
+0,025–0,045H
+
+
+
+
+Alpha
+
+	
+
+35–65%
+
+
+
+
+Blend
+
+	
+
+Additive
+
+
+
+
+Thời gian
+
+	
+
+1050–1900 ms
+
+
+
+
+Sorting
+
+	
+
+Luân phiên trước / sau người
+
+
+
+
+Công nghệ
+
+	
+
+Procedural Mesh Trail
+
+Thông số chuyển động:
+
+Hai dải lệch pha 180°.
+
+Tổng số vòng xoắn: 1,25 vòng.
+
+Tốc độ nâng dải: khoảng 1,6H/s.
+
+Đầu dải sáng, đuôi mảnh và mờ dần.
+
+Dissolve từ đuôi khi kết thúc.
+
+Trong Unity 2D, chia ribbon thành đoạn trước và sau nhân vật dựa theo pha quỹ đạo. Không vẽ toàn bộ dải lên trước sprite.
+
+R04 — Returning Soul Motes (hạt linh hồn)
+
+Thuộc tính
+
+	
+
+Đặc tả
+
+
+
+
+Hình dạng
+
+	
+
+Sao bốn cánh và giọt sáng nhỏ
+
+
+
+
+Màu
+
+	
+
+#FFF4C9 / #FFF9E8
+
+
+
+
+Kích thước
+
+	
+
+0,018–0,05H
+
+
+
+
+Alpha
+
+	
+
+40–80%
+
+
+
+
+Blend
+
+	
+
+Additive
+
+
+
+
+Thời gian
+
+	
+
+950–2100 ms
+
+
+
+
+Sorting
+
+	
+
+Quanh người
+
+
+
+
+Số lượng
+
+	
+
+14–18 hạt/người
+
+
+
+
+Lifetime
+
+	
+
+400–750 ms
+
+Trong giai đoạn đầu, hạt tụ vào ngực nhân vật. Khi nhân vật đứng dậy, hạt đổi hướng bay lên và tản ra nhẹ.
+
+R05 — Life Awakening (sự sống thức tỉnh)
+
+Thuộc tính
+
+	
+
+Đặc tả
+
+
+
+
+Hình dạng
+
+	
+
+Quầng xanh mềm và 4–6 dấu cộng bo tròn
+
+
+
+
+Màu
+
+	
+
+#91DB76 / #DDF5C0
+
+
+
+
+Quầng sáng
+
+	
+
+0,75H
+
+
+
+
+Kích thước dấu cộng
+
+	
+
+0,065–0,10H
+
+
+
+
+Alpha quầng
+
+	
+
+15–22%
+
+
+
+
+Alpha dấu cộng
+
+	
+
+65–85%
+
+
+
+
+Blend
+
+	
+
+Alpha dấu cộng, additive quầng
+
+
+
+
+Thời gian
+
+	
+
+1500–2300 ms
+
+
+
+
+Sorting
+
+	
+
+Quanh người, trước người có chọn lọc
+
+
+
+
+Công nghệ
+
+	
+
+Particle System
+
+Dấu cộng xuất hiện quanh phần hông và vai, bay lên khoảng 0,65H với tốc độ giảm dần.
+
+Đây là tín hiệu chuyển từ holy vàng — hồi sinh sang xanh lá — đã sống lại.
+
+3.2. Đồng bộ animation hồi sinh
+
+Mốc thời gian
+
+	
+
+Animation nhân vật
+
+	
+
+Hiệu ứng
+
+
+
+
+0–900 ms
+
+	
+
+Nằm bất động
+
+	
+
+Cleric đang cast
+
+
+
+
+900 ms
+
+	
+
+Server xác nhận hồi sinh
+
+	
+
+R01 bắt đầu
+
+
+
+
+950 ms
+
+	
+
+Vẫn nằm
+
+	
+
+Luồng sáng giáng xuống
+
+
+
+
+1050 ms
+
+	
+
+Cử động nhẹ
+
+	
+
+Hạt tụ vào thân
+
+
+
+
+1100–1300 ms
+
+	
+
+Chống tay hoặc ngồi dậy
+
+	
+
+Dải sáng xoắn
+
+
+
+
+1300–1550 ms
+
+	
+
+Đứng lên
+
+	
+
+Luồng sáng đạt cao trào
+
+
+
+
+1550–1650 ms
+
+	
+
+Trở về idle
+
+	
+
+Hạt xanh xuất hiện rõ
+
+
+
+
+1650–1900 ms
+
+	
+
+Idle hoặc tiếp tục gameplay
+
+	
+
+Cột sáng tan
+
+
+
+
+1900–2300 ms
+
+	
+
+Gameplay bình thường
+
+	
+
+Hạt hồi máu cuối cùng
+
+Mình đề xuất animation đứng dậy kéo dài khoảng 550 ms, đủ để cảm nhận sự hồi sinh mà không gây chậm nhịp combat.
+
+Server xác nhận trạng thái sống tại 900 ms. Nếu game cho phép di chuyển ngay sau hồi sinh, animation đứng dậy cần hỗ trợ cancel hoặc blend nhanh sang walk/attack; VFX không được tự khóa input thêm ngoài luật gameplay.
+
+Không dùng dissolve trên toàn bộ cơ thể nhân vật. Dissolve chỉ dùng cho các lớp ánh sáng.
+
+3.3. Đồng đội còn sống — Healing Sequence
+
+Đồng đội còn sống không nhận cột sáng hồi sinh, không có dải xoắn lớn và không có thánh ấn bốn cánh riêng. Phải phân biệt rõ hai chức năng.
+
+ID
+
+	
+
+Hình dạng
+
+	
+
+Màu
+
+	
+
+Kích thước
+
+	
+
+Alpha
+
+	
+
+Blend
+
+	
+
+Thời gian
+
+	
+
+Sorting
+
+
+
+
+H01
+
+	
+
+Vòng sáng mềm dưới chân
+
+	
+
+#91DB76
+
+	
+
+Ø 0,85H
+
+	
+
+35%
+
+	
+
+Alpha
+
+	
+
+900–1450 ms
+
+	
+
+Đất
+
+
+
+
+H02
+
+	
+
+Quầng hồi máu
+
+	
+
+#DDF5C0
+
+	
+
+0,7H
+
+	
+
+18–25%
+
+	
+
+Additive
+
+	
+
+900–1500 ms
+
+	
+
+Sau người
+
+
+
+
+H03
+
+	
+
+4 dấu cộng bo tròn
+
+	
+
+#91DB76
+
+	
+
+0,08H
+
+	
+
+80%
+
+	
+
+Alpha
+
+	
+
+950–1750 ms
+
+	
+
+Quanh người
+
+
+
+
+H04
+
+	
+
+6–8 hạt sáng xanh
+
+	
+
+#DDF5C0
+
+	
+
+0,025H
+
+	
+
+60%
+
+	
+
+Additive
+
+	
+
+950–1650 ms
+
+	
+
+Quanh người
+
+Chuyển động H01: mở rộng từ 0,45H đến 0,85H rồi tan.
+
+Chuyển động H03: bay lên 0,6H, lệch ngang nhẹ ±0,1H, không xoay dấu cộng.
+
+Chuyển động H04: bay từ chân lên vai theo quỹ đạo cong nhẹ.
+
+Thời gian hiệu ứng hồi máu ngắn hơn hồi sinh khoảng 550 ms.
+
+4. Hiệu ứng dư âm toàn vùng
+C01 — Sacred Afterglow
+
+Thuộc tính
+
+	
+
+Đặc tả
+
+
+
+
+Hình dạng
+
+	
+
+Hạt vàng nhỏ lơ lửng
+
+
+
+
+Màu
+
+	
+
+#FFF4C9 / #F3D16B
+
+
+
+
+Kích thước
+
+	
+
+0,012–0,025H
+
+
+
+
+Alpha
+
+	
+
+20–45%
+
+
+
+
+Blend
+
+	
+
+Additive
+
+
+
+
+Thời gian
+
+	
+
+1500–2900 ms
+
+
+
+
+Sorting
+
+	
+
+Không khí trong vùng skill
+
+
+
+
+Số lượng
+
+	
+
+12–16 hạt
+
+
+
+
+Tốc độ
+
+	
+
+0,15–0,35H/s
+
+Hạt bay chậm lên cao, hơi lệch theo gió của map rồi biến mất.
+
+Mục đích là tạo cảm giác phép thuật vừa xảy ra trong thế giới thật, thay vì toàn bộ hiệu ứng tắt đột ngột như UI.
+
+5. Quy tắc Sorting Layer trong Unity
+
+Đề xuất mở rộng hệ thống sorting hiện tại bằng các nhóm VFX cục bộ, không thay đổi Y-sort của hero và prop.
+
+UI / HUD / HP / Combat Text
+
+Combat VFX không gian — hạt nhỏ
+
+Foreground — tán cây, kiến trúc
+
+Unit Front VFX — dấu cộng, nửa trước ribbon
+
+Unit Sprite — thân, đầu, vũ khí
+
+Unit Back VFX — cánh, cột sáng
+
+World Shadow — bóng chân
+
+Ground VFX — thánh ấn, sóng sáng
+
+Ground Decal / Ground
+
+Thứ tự từ trên xuống dưới. Unit Front, Unit Sprite và Unit Back nằm trong Sorting Group của từng nhân vật.
+
+Các lớp hiệu ứng gắn nhân vật phải bị che đúng khi nhân vật đứng sau cây hoặc kiến trúc. Không để cột sáng xuyên qua lâu đài chỉ vì VFX sử dụng sorting order cao hơn toàn bộ map.
+
+Bloom và shader
+
+Theo rule hiện tại, bloom toàn cảnh mặc định tắt. Divine Ascension nên dùng local glow giả lập bằng texture additive, đủ để đạt cảm giác phát sáng mà không cần bật post-processing cho cả camera.
+
+Shader
+
+	
+
+Thông số đề xuất
+
+
+
+
+Local glow
+
+	
+
+HDR intensity 1,1–1,6 nếu pipeline hỗ trợ
+
+
+
+
+Điểm nhấn tại 900 ms
+
+	
+
+Tối đa 1,8
+
+
+
+
+Quầng sáng
+
+	
+
+Rộng 0,08–0,15H
+
+
+
+
+Dissolve edge
+
+	
+
+0,06–0,12 UV
+
+
+
+
+Dissolve noise
+
+	
+
+Low frequency, mảng lớn
+
+
+
+
+Distortion
+
+	
+
+0,5–1,2 px tại 1080p
+
+
+
+
+Fullscreen bloom
+
+	
+
+Tắt
+
+
+
+
+Color grading
+
+	
+
+Tắt
+
+
+
+
+Character tint
+
+	
+
+Tắt
+
+Không ghi đè sharedMaterial. Dùng MaterialPropertyBlock hoặc material instance được quản lý bằng pool.
+
+6. Bản rút gọn khi có 40 người chơi
+
+Không nên cho mỗi người hồi sinh một cột sáng, hai ribbon và hàng chục hạt nếu có nhiều Cleric cast đồng thời. Khi đó cảnh sẽ trở thành một vùng sáng vàng hỗn loạn, mất chất cozy fantasy.
+
+Mình đề xuất 3 cấp VFX LOD.
+
+6.1. So sánh ba cấp
+
+Thành phần
+
+	
+
+Full
+
+	
+
+Reduced
+
+	
+
+Crowd
+
+
+
+
+Thánh ấn chính
+
+	
+
+Đầy đủ
+
+	
+
+Đầy đủ
+
+	
+
+Một vòng mảnh
+
+
+
+
+Rune tinh tú
+
+	
+
+8
+
+	
+
+4
+
+	
+
+0
+
+
+
+
+Dải cánh Cleric
+
+	
+
+6
+
+	
+
+4
+
+	
+
+2
+
+
+
+
+Hạt tụ phép
+
+	
+
+32
+
+	
+
+14
+
+	
+
+6
+
+
+
+
+Sóng ân điển
+
+	
+
+Có
+
+	
+
+Có
+
+	
+
+Có
+
+
+
+
+Distortion
+
+	
+
+Có tùy chọn
+
+	
+
+Tắt
+
+	
+
+Tắt
+
+
+
+
+Ấn hồi sinh cá nhân
+
+	
+
+Có
+
+	
+
+Có
+
+	
+
+Có
+
+
+
+
+Cột sáng hồi sinh
+
+	
+
+2 lớp
+
+	
+
+1 lớp sau
+
+	
+
+1 lớp sau, ngắn
+
+
+
+
+Ribbon mỗi người hồi sinh
+
+	
+
+2
+
+	
+
+1
+
+	
+
+0
+
+
+
+
+Hạt linh hồn mỗi người
+
+	
+
+18
+
+	
+
+8
+
+	
+
+3
+
+
+
+
+Hạt xanh hồi máu mỗi người
+
+	
+
+8
+
+	
+
+4
+
+	
+
+2
+
+
+
+
+Dấu cộng mỗi người
+
+	
+
+4
+
+	
+
+2
+
+	
+
+1
+
+
+
+
+Hạt dư âm toàn vùng
+
+	
+
+16
+
+	
+
+6
+
+	
+
+0
+
+
+
+
+Thời lượng tổng
+
+	
+
+2900 ms
+
+	
+
+2300 ms
+
+	
+
+1900 ms
+
+6.2. Điều kiện chuyển LOD
+
+Điều kiện
+
+	
+
+LOD
+
+
+
+
+1–12 người chơi nhìn thấy
+
+	
+
+Full
+
+
+
+
+13–24 người chơi nhìn thấy
+
+	
+
+Reduced
+
+
+
+
+25–40+ người chơi nhìn thấy
+
+	
+
+Crowd
+
+
+
+
+FPS trung bình giảm dưới 50
+
+	
+
+Hạ một cấp
+
+
+
+
+FPS trung bình giảm dưới 40
+
+	
+
+Crowd
+
+
+
+
+Nhân vật ngoài camera
+
+	
+
+Không render VFX
+
+Dùng số người thực sự nằm trong camera, không phải tổng số người online trong map.
+
+Nên có hysteresis khoảng 2 giây để tránh LOD thay đổi liên tục. Chọn LOD khi bắt đầu cast và giữ nguyên trong suốt vòng đời hiệu ứng, trừ trường hợp cần cắt giảm khẩn cấp.
+
+6.3. Ngân sách VFX đề xuất
+Mô phỏng ngân sách particle cho một lần cast
+Đồng đội được hồi sinh
+
+10
+
+Đồng đội còn sống được hồi máu
+
+29
+
+Full
+
+636 hạt
+
+Reduced
+
+314 hạt
+
+Crowd
+
+143 hạt
+
+Giảm ngân sách với Crowd
+77.5%
+Ước tính tổng hạt phát sinh trong vòng đời skill, chưa phải số particle đồng thời hay kết quả Unity Profiler. Không tính mesh và decal.
+Nguyên tắc ưu tiên khi đông người
+
+Thứ tự giữ lại hiệu ứng:
+
+Dấu hiệu đồng đội được hồi sinh.
+
+Phạm vi 5 ô của skill.
+
+Dấu hiệu hồi máu xanh.
+
+Đôi cánh signature của Cleric.
+
+Rune, hạt phụ, distortion và dư âm.
+
+VFX của chính người chơi được ưu tiên cao hơn VFX của người chơi khác. Tuy nhiên, tất cả đồng đội được hồi sinh vẫn phải có dấu hiệu trực quan, không được bỏ hoàn toàn hiệu ứng của họ.
+
+Tối ưu kỹ thuật
+
+Hạng mục
+
+	
+
+Giải pháp
+
+
+
+
+Khởi tạo
+
+	
+
+Object Pool, không Instantiate/Destroy mỗi lần cast
+
+
+
+
+Particle
+
+	
+
+Texture atlas chung
+
+
+
+
+Material
+
+	
+
+Dùng chung theo blend mode
+
+
+
+
+Ribbon
+
+	
+
+16–24 segments/dải ở Full
+
+
+
+
+Ribbon Crowd
+
+	
+
+8–12 segments/dải
+
+
+
+
+Collision particle
+
+	
+
+Tắt
+
+
+
+
+Particle Lights
+
+	
+
+Tắt
+
+
+
+
+Realtime shadows của VFX
+
+	
+
+Tắt
+
+
+
+
+Simulation Space
+
+	
+
+World cho hạt rời; Local cho hiệu ứng gắn socket
+
+
+
+
+Distortion
+
+	
+
+Tắt ở Reduced và Crowd
+
+
+
+
+GC Allocation
+
+	
+
+Mục tiêu 0 B/frame sau khi warm-up
+
+
+
+
+Network
+
+	
+
+Đồng bộ event, không đồng bộ từng particle
+
+Nếu nhiều Cleric cast cùng lúc, đặt thêm ngân sách toàn camera, khởi điểm 350 particle sống đồng thời, rồi điều chỉnh dựa trên Unity Profiler và thiết bị mục tiêu. Đây là ngân sách đề xuất để thử nghiệm, không phải giới hạn hiệu năng đã được đo.
+
+7. Danh sách texture nhỏ cần vẽ
+
+Không cần sprite sheet animation cho bất kỳ lớp hiệu ứng nào. Chỉ cần 10 texture mask tái sử dụng, sau đó dùng shader, Particle System và mesh để tạo chuyển động.
+
+T01 — Soft Radial Glow
+
+128 × 128 px
+
+Quầng đất, ánh sáng quyền trượng, hồi máu.
+
+T02 — Soft Ring Mask
+
+256 × 256 px
+
+Sóng lan, vòng hồi sinh, halo.
+
+T03 — Divine Seal Mask
+
+512 × 512 px
+
+Thánh ấn 8 cánh tinh tú, hai vòng ngoài.
+
+T04 — Astral Rune Atlas
+
+256 × 256 px
+
+8 rune nhỏ, bố trí atlas 4 × 2.
+
+T05 — Four-point Star
+
+64 × 64 px
+
+Hạt sao, lóe sáng, đỉnh hào quang.
+
+T06 — Holy Ribbon Mask
+
+256 × 64 px
+
+Gradient ngang dải cánh và dải xoắn.
+
+T07 — Soft Light Beam
+
+128 × 256 px
+
+Cột sáng hồi sinh, lõi sáng và mép mềm.
+
+T08 — Dissolve Noise
+
+128 × 128 px
+
+Noise mảng mềm, dùng dissolve và distortion.
+
+T09 — Life Cross
+
+64 × 64 px
+
+Dấu cộng hồi máu, đầu bo tròn.
+
+T10 — Soul Droplet
+
+64 × 64 px
+
+Giọt sáng hoặc cánh hoa ánh sáng nhỏ.
+
+Các hình trên chỉ là sơ đồ mask kỹ thuật để định hướng dựng asset, chưa phải texture sản xuất cuối.
+Import Settings
+
+Thuộc tính
+
+	
+
+Thiết lập
+
+
+
+
+Định dạng gốc
+
+	
+
+PNG
+
+
+
+
+Màu texture
+
+	
+
+Trắng grayscale, alpha mask
+
+
+
+
+Màu VFX thực tế
+
+	
+
+Gán bằng material / particle color
+
+
+
+
+Texture Type
+
+	
+
+Default
+
+
+
+
+Filter Mode
+
+	
+
+Bilinear
+
+
+
+
+Wrap Mode
+
+	
+
+Clamp
+
+
+
+
+Noise Wrap Mode
+
+	
+
+Repeat
+
+
+
+
+Mipmap
+
+	
+
+Tắt mặc định, kiểm lại khi zoom xa
+
+
+
+
+Compression
+
+	
+
+None cho mask nhỏ và rune cần nét
+
+
+
+
+Read/Write
+
+	
+
+Tắt
+
+
+
+
+sRGB
+
+	
+
+Tắt đối với texture dùng làm dữ liệu mask
+
+
+
+
+Atlas đề xuất
+
+	
+
+1024 × 1024
+
+
+
+
+Atlas padding
+
+	
+
+4–8 px
+
+Không bake màu vàng hoặc xanh trực tiếp vào texture. Như vậy có thể tái sử dụng phần lớn mask cho skill của Wizard, Archer, Warrior hoặc các hiệu ứng buff khác.
+
+8. Cấu trúc Prefab đề xuất
+Văn bản thuần túy
+VFX_Cleric_Lv50_DivineAscension
+│
+├── Ground
+│   ├── A01_SacredGroundGlow
+│   ├── A02_DivineSeal
+│   ├── A03_AstralRuneOrbit
+│   └── A04_BlessingWave
+│
+├── Caster
+│   ├── B01_HolyFocus
+│   ├── B02_GatheringStardust
+│   ├── B03_WingsOfGrace
+│   │   ├── LeftWing_Ribbon
+│   │   └── RightWing_Ribbon
+│   ├── B04_AscensionHalo
+│   └── B05_DivineReleaseFlash
+│
+├── TargetEffects
+│   ├── ResurrectionPrefab [Pool]
+│   │   ├── R01_ResurrectionSeal
+│   │   ├── R02_SoulDescent
+│   │   ├── R03_SoulSpiral
+│   │   ├── R04_ReturningSoulMotes
+│   │   └── R05_LifeAwakening
+│   │
+│   └── HealingPrefab [Pool]
+│       ├── H01_LifeRing
+│       ├── H02_LifeGlow
+│       ├── H03_HealingCross
+│       └── H04_LifeMotes
+│
+├── C01_SacredAfterglow
+│
+└── DivineAscensionVFXController
+Đồng bộ online
+
+Server chỉ cần xác nhận các dữ liệu gameplay và thời điểm thực thi. Client tự dựng VFX.
+
+C#
+public struct DivineAscensionEvent
+{
+    public uint CastId;
+    public uint CasterId;
+    public Vector2 CastPosition;
+
+    public long ServerCastStartMs;
+    public long ServerImpactMs;
+
+    public uint[] ResurrectedTargetIds;
+    public uint[] HealedTargetIds;
+
+    public uint VisualSeed;
+}
+
+Lưu
+
+ChatGPT có thể mắc lỗi. Hãy kiểm tra thông tin quan trọng.
+Phản hồi mới nhất
+
+
+
+
+Nghĩ nhanh

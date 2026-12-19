@@ -26,6 +26,8 @@ namespace ZenoniaProto
                 case EffectKind.Summon: SkillMinion.Spawn(ctx, e); break;
                 case EffectKind.Zone: SkillGroundZone.Spawn(ctx, e); break;
                 case EffectKind.Turret: DeployedTurret.Place(ctx, e); break;
+                case EffectKind.Revive: SkillReviveCleanse.Revive(ctx, e); break;
+                case EffectKind.Cleanse: SkillReviveCleanse.Cleanse(ctx, e); break;
             }
         }
 

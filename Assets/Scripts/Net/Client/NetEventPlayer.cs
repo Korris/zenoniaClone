@@ -91,6 +91,11 @@ namespace ZenoniaProto
                     Vector2? ground = SkillCastCode.TryGround(e, out gx, out gy) ? new Vector2(gx, gy) : (Vector2?)null;
                     if (fx && caster != null) caster.PlaySkillFx(skill, SkillCastCode.Rank(e.Step), e.Other, ground);
                     break;
+                case NetEventType.HeroRespawned:
+                    stats.Add("heroRespawnsSeen", 1);
+                    // Other != 0: an ally's Divine Ascension raised this hero where it lay (0 = it returned to town). The standing-up itself comes with the snapshots.
+                    if (fx && e.Other != 0) { HeroController revived = HeroOf(e.Id); if (revived != null) ClericReviveFx.Play(revived, HeroOf(e.Other)); }
+                    break;
                 case NetEventType.PetSkill:
                     stats.Add("petSkillsSeen", 1);
                     if (fx) PetSkillFx.Play(HeroOf(e.Id), MonsterOf(e.Other), (ZenoniaProto.Rpg.PetSkillKind)(e.Step & 0x3F), (e.Step & 0x80) != 0, (e.Step & 0x40) != 0);

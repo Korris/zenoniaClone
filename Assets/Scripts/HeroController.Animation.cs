@@ -118,6 +118,7 @@ namespace ZenoniaProto
             UpdateFrozenFx();
             UpdatePoisonFx();
             UpdateWantedOverlay();
+            UpdateCastBar();
         }
     }
 }

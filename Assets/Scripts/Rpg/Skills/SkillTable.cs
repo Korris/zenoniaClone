@@ -54,12 +54,12 @@ namespace ZenoniaProto.Rpg
         static int MpPerRankFor(int unlock) { return unlock < 20 ? 1 : unlock < 32 ? 2 : unlock < 50 ? 3 : 5; }
 
         static SkillDef Def(string cls, int index, string name, int unlock, int mp, float cdSec, SkillTargeting targeting, SkillEffect[] fx,
-            SkillReq[] prereqs = null, float targetRange = 0f, int lockMs = 350, LegacySkill legacy = LegacySkill.None, float castRange = 0f)
+            SkillReq[] prereqs = null, float targetRange = 0f, int lockMs = 350, LegacySkill legacy = LegacySkill.None, float castRange = 0f, int delayMs = 0)
         {
             return new SkillDef
             {
                 Id = cls + "." + name.ToLowerInvariant().Replace(' ', '-'), Class = cls, Index = index, Name = name, UnlockLevel = unlock,
-                Prereqs = prereqs ?? new SkillReq[0], Mp = mp, MpPerRank = MpPerRankFor(unlock), BaseCooldownMs = (int)(cdSec * 1000f), CooldownMs = FarmSkillRules.CooldownMs(cls, index, (int)(cdSec * 1000f)), BaseCastLockMs = lockMs, CastLockMs = CappedLock(lockMs, fx),
+                Prereqs = prereqs ?? new SkillReq[0], Mp = mp, MpPerRank = MpPerRankFor(unlock), BaseCooldownMs = (int)(cdSec * 1000f), CooldownMs = FarmSkillRules.CooldownMs(cls, index, (int)(cdSec * 1000f)), BaseCastLockMs = lockMs, CastLockMs = CappedLock(lockMs, fx), AfterCastMs = delayMs > 0 ? delayMs : lockMs,
                 Targeting = targeting, TargetRange = targetRange, CastRange = castRange, Effects = fx, Legacy = legacy,
             };
         }
@@ -112,6 +112,18 @@ namespace ZenoniaProto.Rpg
 
         /// <summary>Self shield worth `pct` % of the caster's max HP (Battlemage Astral Guard), `ms` long.</summary>
         static SkillEffect MaxHpShield(float pct, int ms) { SkillEffect e = BuffFx(BuffKind.Shield, pct, ms); e.OfMaxHp = true; return e; }
+
+        /// <summary>Revives dead allies inside the circle at their own spot (50 % HP / MP, no EXP loss, ReviveCleanseRules). Put it AFTER a Heal at the same step: the heal skips the dead, so the revived stay at 50 %.</summary>
+        static SkillEffect ReviveFx(float radius, int atMs = 0)
+        {
+            return new SkillEffect { Kind = EffectKind.Revive, Ally = true, Shape = AreaShape.Circle, Radius = radius, AtMs = atMs };
+        }
+
+        /// <summary>Removes every debuff from the caster and allies inside the circle, then 3 s of immunity to new ones (ReviveCleanseRules).</summary>
+        static SkillEffect CleanseFx(float radius, int atMs = 0)
+        {
+            return new SkillEffect { Kind = EffectKind.Cleanse, Ally = true, Shape = AreaShape.Circle, Radius = radius, AtMs = atMs };
+        }
 
         static SkillEffect HealFx(float pct, float radius = 0f, float range = 0f, int atMs = 0)
         {

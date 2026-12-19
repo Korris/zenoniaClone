@@ -197,8 +197,15 @@ namespace ZenoniaProto
             NetEventBus.Potion(hero, hp, size); // host: the other players see the drink too
         }
 
-        void OnApplicationQuit() { SaveNow(); }
-        void OnApplicationPause(bool paused) { if (paused) SaveNow(); }
+        void OnApplicationQuit() { ReturnFallenHeroToTown(); SaveNow(); }
+        void OnApplicationPause(bool paused) { if (paused) { ReturnFallenHeroToTown(); SaveNow(); } }
+
+        /// <summary>A dead hero no longer respawns by itself (19/12/2026): leaving while down = Return to town (-10 % EXP, saved at the map start), not a free revive from the last autosave.</summary>
+        void ReturnFallenHeroToTown()
+        {
+            HeroController hero = GameSession.Hero;
+            if (hero != null && hero.IsDead && hero.Rpg == player && NetMode.IsAuthority) hero.ForceReturnToTown();
+        }
 
         // ---- PlayerRpg events -> presentation ----
 

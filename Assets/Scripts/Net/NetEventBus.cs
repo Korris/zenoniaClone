@@ -116,10 +116,11 @@ namespace ZenoniaProto
             Add(new NetEvent { Type = NetEventType.HeroDied, Id = h.NetId, X = NetQuantize.Pos(h.Position.x), Y = NetQuantize.Pos(h.Position.y) }, h.Position);
         }
 
-        public static void HeroRespawned(HeroController h)
+        /// <summary>A hero stands up: `reviver` null = it returned to town (Respawn), else an ally's Divine Ascension raised it where it lay (Other = the reviver's id; clients call ClericReviveFx).</summary>
+        public static void HeroRespawned(HeroController h, HeroController reviver)
         {
             if (!Active) return;
-            Add(new NetEvent { Type = NetEventType.HeroRespawned, Id = h.NetId, X = NetQuantize.Pos(h.Position.x), Y = NetQuantize.Pos(h.Position.y) }, h.Position);
+            Add(new NetEvent { Type = NetEventType.HeroRespawned, Id = h.NetId, Other = reviver != null ? reviver.NetId : (ushort)0, X = NetQuantize.Pos(h.Position.x), Y = NetQuantize.Pos(h.Position.y) }, h.Position);
         }
 
         public static void ExpGain(HeroController h, int exp, int levels)

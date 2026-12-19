@@ -36,7 +36,7 @@ namespace ZenoniaProto
             {
                 DashDir = dashLeft > 0f ? DirIndex(dashDir) : (byte)0, ComboPhase = (byte)c.Phase, ComboStep = (byte)c.Step, ComboLast = (byte)c.LastStep, ComboQueued = c.Queued,
                 DashLeft = T(dashLeft), DashCooldown = T(dashCooldown), ComboTimer = T(c.Timer), ChainTimer = T(c.ChainTimer), Invuln = T(invuln), Hurt = T(hurt),
-                CastLeft = T(castLeft), StabLeft = T(stabLeft), CastSkill = (byte)castSkill, AtkSpeedLeft = T(hasteLeft), AtkSpeedPct = hastePct, FreezeLeft = T(frozenMs),
+                CastLeft = T(castLeft), StabLeft = T(stabLeft), CastSkill = (byte)castSkill, AtkSpeedLeft = T(hasteLeft), AtkSpeedPct = hastePct, FreezeLeft = T(frozenMs), AfterCastLeft = T(afterCastLeft),
             };
             if (withSkills && AnySkillCooldown)
             {
@@ -54,7 +54,7 @@ namespace ZenoniaProto
             if (isDead && !dead) deathTimer = deathProgress * RespawnMs;
             dead = isDead;
             dashLeft = s.DashLeft; dashCooldown = s.DashCooldown; invuln = s.Invuln; hurt = s.Hurt;
-            castLeft = s.CastLeft; stabLeft = s.StabLeft; castSkill = s.CastSkill; frozenMs = s.FreezeLeft;
+            castLeft = s.CastLeft; stabLeft = s.StabLeft; castSkill = s.CastSkill; frozenMs = s.FreezeLeft; afterCastLeft = s.AfterCastLeft;
             for (int i = 0; i < SkillCooldowns.Slots; i++) cds.Start(i, s.CdOf(i));
             HeroBuffs.SetAtkSpeed(this, s.AtkSpeedPct, s.AtkSpeedLeft);
             if (castLeft > 0f)

@@ -151,6 +151,8 @@ namespace ZenoniaProto
         // Stand-in motion (RO Fantasy class bodies before their walk / attack art exists): the idle frame hops and tilts while walking, leans
         // back then lunges toward the facing on attacks. Per frame, cell px / degrees.
         const int StandInFrames = 4;
+        const float CorpseAlpha = 0.75f, CorpseTiltDeg = 80f;                 // a fallen hero lying on its side, still readable
+        static readonly Color CorpseTint = new Color(0.62f, 0.62f, 0.7f, 1f); // cool grey: reads as down, not as a living hero
         static readonly float[] WalkHopPx = { 0f, 3f, 0f, 3f }, WalkTiltDeg = { 2.5f, 0f, -2.5f, 0f };
         static readonly float[] AttackLungePx = { -3f, 5f, 7f, 2f }, AttackLeanDeg = { -3f, 6f, 8f, 2f };
         static readonly float[] FaceX = { 0f, 0.7f, 1f, 0.7f, 0f, -0.7f, -1f, -0.7f }, FaceY = { -1f, -0.7f, 0f, 0.7f, 1f, 0.7f, 0f, -0.7f };
@@ -240,11 +242,14 @@ namespace ZenoniaProto
                 frame = 0;
             }
             if (painted == "fly" || HoverMoving(anim)) tilt += FlyLeanDeg(SoftRow(dir)); // wings: lean into the flight (HeroRenderer.Wings.cs)
-            if (anim == "death") { a *= 1f - Mathf.Clamp01((frame + 1f) / DeathFadeSteps); frame = 0; }
+            // Dead (19/12/2026): a fallen hero now lies there until "Return to town" or a Divine Ascension, so the layered body (no death art yet)
+            // no longer fades to nothing: it topples over (tilt to the facing side) and settles grey and a little see-through.
+            float fallen = anim == "death" ? Mathf.Clamp01((frame + 1f) / DeathFadeSteps) : 0f;
+            if (anim == "death") { a *= Mathf.Lerp(1f, CorpseAlpha, fallen); tilt += (FaceX[SoftRow(dir) & 7] < 0f ? 1f : -1f) * CorpseTiltDeg * fallen; frame = 0; }
             else if (painted.StartsWith("attack", StringComparison.Ordinal)) frame = PoseFrame(anim, painted, frame, n);
             else if (painted == "fly" && n > 1) frame = Mathf.FloorToInt((Time.time + breathPhase) * n / HoverFlyPeriod) % n; // 4 frames over 0.8 s (ChatGPT)
             else if (painted == "walk" && n > 1) frame = (frame + Mathf.FloorToInt(crowdPhase * n)) % n; // crowd: not every walker steps in time
-            Color c = anim == "hurt" ? HurtTint : Color.white;
+            Color c = anim == "hurt" ? HurtTint : anim == "death" ? Color.Lerp(Color.white, CorpseTint, fallen) : Color.white;
             shadow.sortingOrder = orderBase;
             shadow.color = new Color(1f, 1f, 1f, 0.3f * a);
             HoverShadow(); // hovering on wings: smaller, lighter ground blob (HeroRenderer.Wings.cs)

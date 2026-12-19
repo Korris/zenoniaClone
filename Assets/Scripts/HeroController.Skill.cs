@@ -67,6 +67,8 @@ namespace ZenoniaProto
             int rank = rpg.Skills[index];
             if (rank <= 0) { SkillCastFeedback.Refused(this, def, SkillCastFeedback.Reason.NotLearned); return false; }
             if (!cds.Ready(index)) return false;
+            // After-cast delay (Ragnarok-style cast bar): the previous skill is still in use. The server's own replayed cast is never refused here.
+            if (!replaying && afterCastLeft > 0f) { SkillCastFeedback.Refused(this, SkillTable.Get(rpg.ClassId, castSkill) ?? def, SkillCastFeedback.Reason.InUse); return false; }
             int cost = SkillCooldowns.DevFreeMp ? 0 : def.MpAt(rank);
             if (mp < cost) { SkillCastFeedback.Refused(this, def, SkillCastFeedback.Reason.NoMp); return false; }
             if (predicted && !SkillPrediction.Predicts(def)) return false; // motion / targeted skills: the server decides, its SkillCast shows it
@@ -81,6 +83,7 @@ namespace ZenoniaProto
             if (!replaying) mp -= cost;
             StampAttack();
             cds.Start(index, SkillCooldowns.DevNone ? 0f : def.CooldownMs);
+            afterCastLeft = afterCastTotal = SkillCooldowns.DevNone ? 0f : def.AfterCastMs; // no other skill until the cast bar has run
             castLeft = castTotal = Mathf.Max(1f, def.CastLockMs);
             castSkill = index;
             if (!replaying) SkillCasts++;
@@ -108,6 +111,7 @@ namespace ZenoniaProto
         {
             if (!predicted) mp = Mathf.Min(MaxMp, mp + MpRegenPerSecond * dt);
             cds.Tick(dtMs);
+            if (afterCastLeft > 0f) afterCastLeft = Mathf.Max(0f, afterCastLeft - dtMs);
             if (castLeft <= 0f) return false;
             castLeft = Mathf.Max(0f, castLeft - dtMs);
             moving = false;
@@ -120,10 +124,25 @@ namespace ZenoniaProto
             anim = "attack3";
             frame = 0;
             if (castLeft <= 0f) return false;
-            // A class without an attack3 sheet for this facing (the Fighter) casts in its
-            // second combo pose instead of drawing nothing.
+
+            // Use the second combo pose when a cast frame is unavailable.
             if (!view.HasAnim(anim, facing) && cls.ComboAnims != null && cls.ComboAnims.Length > 1) anim = cls.ComboAnims[1];
             frame = ByProgress(Mathf.Max(1, view.FrameCount(anim, facing)), 1f - castLeft / castTotal);
+            return true;
+        }
+
+        /// <summary>After-cast delay (SkillDef.AfterCastMs, user 19/12/2026): ms left before another skill can be cast; the hero may walk / attack.
+        /// Its own timer, not the cooldown slots (the hotbar must not grey every skill); travels in OwnerSim.AfterCastLeft.</summary>
+        float afterCastLeft, afterCastTotal;
+
+        /// <summary>The cast bar (HeroController.CastBar.cs): ms left of the after-cast delay and its full length. False when none runs. A hero
+        /// restored from the server without a local cast takes the first value it sees as the length.</summary>
+        public bool AfterCastDelay(out float leftMs, out float totalMs)
+        {
+            leftMs = afterCastLeft;
+            if (leftMs <= 0f) { afterCastTotal = 0f; totalMs = 0f; return false; }
+            if (leftMs > afterCastTotal) afterCastTotal = leftMs;
+            totalMs = afterCastTotal;
             return true;
         }
 

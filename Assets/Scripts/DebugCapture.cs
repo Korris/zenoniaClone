@@ -21,6 +21,8 @@ namespace ZenoniaProto
     ///   --offscreen-capture              render camera/canvas into a texture (for hidden player windows)
     ///   --solids                          start with the collision tint on
     ///   --skill-at 1.5,9                  press the class skill (L) at those seconds after start
+    ///   --skill-index N                   with --skill-at: cast tree skill N (0-7) instead of the primary one (VFX captures)
+    ///   --skill-aim DX,DY                 with --skill-at: Ground skills land DX,DY tiles from the hero (e.g. Inferno Crash: --skill-aim 3.5,0), instead of the aim-less default
     ///   --dummies N                       spawn N frost slimes in front of the hero (skill / AoE targets)
     ///   --dummy-grid                      lay the dummies out as a 10-wide grid round the hero, all on screen (FPS runs with 70 monsters in view)
     ///   --nobloom                         disable the bloom post effect (A/B for blown-out FX)
@@ -60,6 +62,8 @@ namespace ZenoniaProto
         GameSession session;
         string recordArg, classArg, faceArg, shotPath, botArg, petArg;
         float[] shotTimes, skillTimes;
+        Vector2? skillAimTiles; // --skill-aim DX,DY (tiles from the hero): the Ground point of the captured cast
+        int skillIndex = -1; // --skill-index N: --skill-at casts tree skill N (0-7) instead of the primary skill
         int dummies;
         string[] dummyTypes; // --dummy-types: MonsterDef.ByType ids cycled by the dummies (RO Soft monster redraw captures)
         float dummyDist = 30f;
@@ -162,6 +166,9 @@ namespace ZenoniaProto
             if (dt != null) dummyTypes = dt.Split(',');
             shotTimes = Times(Arg(a, "--shots"));
             skillTimes = Times(Arg(a, "--skill-at"));
+            if (!int.TryParse(Arg(a, "--skill-index") ?? "-1", out skillIndex)) skillIndex = -1;
+            string aim = Arg(a, "--skill-aim");
+            if (aim != null) { string[] xy = aim.Split(','); float ax, ay; if (xy.Length == 2 && float.TryParse(xy[0], System.Globalization.NumberStyles.Float, System.Globalization.CultureInfo.InvariantCulture, out ax) && float.TryParse(xy[1], System.Globalization.NumberStyles.Float, System.Globalization.CultureInfo.InvariantCulture, out ay)) skillAimTiles = new Vector2(ax, ay); }
             skillUi = Arg(a, "--skill-ui");
             UiScreens.ApplyArgs(Arg(a, "--ui"), Arg(a, "--ui-new")); // old / rebuilt look per screen, before anything is built
         }
@@ -257,6 +264,7 @@ namespace ZenoniaProto
             DebugUiRedesign(); // --kit-sheet and the capture hooks of the rebuilt screens (DebugCapture.UiRedesign.cs)
             DebugMountShop(hero, p); // --mount-gold / --mount-own / --open-mounts / --mount-shop-demo (DebugCapture.MountShop.cs)
             DebugBook(); // --book / --book-bag / --book-skill / --book-flip: the Asteria Star Journal (DebugCapture.Book.cs)
+            DebugClericAllies(hero); // --dead-allies N / --afflict: Divine Ascension revive and Purification chain captures (DebugCapture.ClericAllies.cs)
         }
 
         /// <summary>--chat-demo: one line per channel, like the approved chat designs (screenshots of the chat layouts).</summary>
@@ -274,7 +282,8 @@ namespace ZenoniaProto
             {
                 while (Time.realtimeSinceStartup - start < at) yield return null;
                 HeroController h = GameSession.Hero;
-                Debug.Log("[ZenoniaProto] skill cast at " + at + " => " + (h != null && h.TryCastSkill()));
+                if (h != null && skillAimTiles.HasValue) { Vector2 off = skillAimTiles.Value * GameConfig.TileUnits; h.InputGroundAim = () => h.Position + off; }
+                Debug.Log("[ZenoniaProto] skill cast at " + at + " => " + (h != null && (skillIndex >= 0 ? h.TryCastSkill(skillIndex) : h.TryCastSkill())));
                 lastCastTime = Time.realtimeSinceStartup;
             }
         }

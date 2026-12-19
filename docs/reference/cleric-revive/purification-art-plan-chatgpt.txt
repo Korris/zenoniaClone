@@ -1,0 +1,90 @@
+Purification Lv.40 — Chuông Thánh Thanh Tẩy
+
+Mình chọn chủ đề tiếng chuông thần thánh phá bỏ nguyền rủa, lấy xanh ngọc, trắng ngọc trai và vàng champagne làm tông màu chính.
+
+Ô atlas
+
+	
+
+Hình ảnh
+
+	
+
+Chuyển động
+
+
+
+
+Trên trái
+
+	
+
+Chuông thánh pha lê chạm vàng
+
+	
+
+Hiện trên đầu Cleric, ngân nhẹ.
+
+
+
+
+Trên phải
+
+	
+
+Xiềng xích nguyền rủa đang đứt
+
+	
+
+Xuất hiện trên đồng đội bị hiệu ứng xấu, vỡ và dissolve khi thanh tẩy.
+
+
+
+
+Dưới trái
+
+	
+
+Dải nước thanh khiết uốn cong
+
+	
+
+Xoay và lan ra bán kính 3 ô trong 760 ms.
+
+
+
+
+Dưới phải
+
+	
+
+Thánh ấn giọt pha lê
+
+	
+
+Thu nhỏ, lơ lửng bên vai từng đồng đội trong 3 giây miễn nhiễm.
+
+Điểm nhấn thị giác là tiếng chuông ngân, xiềng xích vỡ, làn nước cuốn sạch nguyền rủa. Không sử dụng lửa, kiếm, hoa sen hay sinh vật triệu hồi.
+
+Mình chọn tấm thứ hai để triển khai trong Unity. Nền magenta sạch hơn bản trong suốt đầu tiên, nhưng cần chừa thêm padding phía trên ô thánh ấn khi cắt sprite.
+
+Khác với Divine Ascension mang cảm giác kỳ diệu và hùng vĩ, Purification mang cảm giác thanh khiết, giải thoát và bảo hộ.
+
+Chưa duyệt chính thức: cần xem bản dựng chuyển động trong game ở đúng camera gameplay để chấm theo quy chuẩn mỹ thuật.
+
+ChatGPT có thể mắc lỗi. Hãy kiểm tra thông tin quan trọng.
+Phản hồi mới nhất
+
+
+
+
+Tức thì
+Đầu ra
+Phượng thần và sen vàng
+Ảnh
+Bảng 2x2 phượng hoàng và hoa sen
+Ảnh
+Bộ thánh vật pha lê thanh tẩy
+Ảnh
+Bộ sưu tập vật phẩm phép thuật
+Ảnh

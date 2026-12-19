@@ -27,9 +27,11 @@ namespace ZenoniaProto.Net
         /// <summary>Remaining ms of a Wanted Boss freeze (0 = not frozen); the owning client also guesses this itself the instant the telegraph
         /// resolves (WantedSkillTelegraphFx), this field only confirms / corrects that guess.</summary>
         public float FreezeLeft;
+        /// <summary>Remaining ms of the after-cast delay (Ragnarok-style cast bar, SkillDef.AfterCastMs): no other skill until 0. CastSkill names it.</summary>
+        public float AfterCastLeft;
 
         public const int CdSlots = 8;
-        const int BaseFields = 8, ExtFields = CdSlots + 3;
+        const int BaseFields = 8, ExtFields = CdSlots + 4;
         const byte ExtFlag = 128;
 
         float Field(int i)
@@ -62,14 +64,15 @@ namespace ZenoniaProto.Net
             }
         }
 
-        float ExtField(int i) { return i < CdSlots ? CdOf(i) : i == CdSlots ? AtkSpeedLeft : i == CdSlots + 1 ? AtkSpeedPct : FreezeLeft; }
+        float ExtField(int i) { return i < CdSlots ? CdOf(i) : i == CdSlots ? AtkSpeedLeft : i == CdSlots + 1 ? AtkSpeedPct : i == CdSlots + 2 ? FreezeLeft : AfterCastLeft; }
 
         void SetExtField(int i, float v)
         {
             if (i < CdSlots) { if (Cd == null) Cd = new float[CdSlots]; Cd[i] = v; }
             else if (i == CdSlots) AtkSpeedLeft = v;
             else if (i == CdSlots + 1) AtkSpeedPct = v;
-            else FreezeLeft = v;
+            else if (i == CdSlots + 2) FreezeLeft = v;
+            else AfterCastLeft = v;
         }
 
         public float CdOf(int i) { return Cd != null && i >= 0 && i < Cd.Length ? Cd[i] : 0f; }

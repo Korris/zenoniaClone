@@ -3,25 +3,17 @@ using UnityEngine;
 
 namespace ZenoniaProto
 {
-    /// <summary>
-    /// What a hero wears WHILE Spirit Blessing (+ATK), Divine Aegis (+DEF) and / or Guardian Spirit (shield) last.
-    /// 2026-11-21 10:30 (user: "khi buff dam và defense trên người sẽ có 1 cái vòng bao xung quanh chứ không phải icon trên đầu"; exception to
-    /// RO3 rule 10 in docs/sprite-rules.md): no head emblem for these two, a clearly visible ring round the BODY each (ClericBuffBodyRing):
-    ///  - ATK: gold-ivory ring at the waist (42 % of the hero height above the feet), 1.2 x the sprite width, depth 0.42, 1 turn / 6 s clockwise
-    ///    seen from above, 2 short bright segments (30 % of the ring);
-    ///  - DEF: pale-blue ring with gold segments at the low chest (56 %), 1.3 x the width, 1 turn / 8 s counter-clockwise; a hit taken under it
-    ///    lights the whole ring for 150 ms. Both buffs = both rings.
-    /// Far half behind the hero, near half in front (below the face, never over the face, hair, name or HP bar).
-    ///  - Guardian Spirit: ClericGuardianStatus (small halo over the head at ~25 %, flash on a hit, wings flash once if the shield breaks early).
-    /// ~1.5 motes / s per ring beside the body for the own hero and party (none for strangers).
-    /// The time is the buff's real one (ClericBuffStatusSource: own state / SelfState / AllyBuff), so it follows refreshes, deaths and the end on every
-    /// hero; it fades in after the receive burst (hold) and dissolves over 300 ms when its buff ends. Rings are laid in LateUpdate on the hero's feet
-    /// (no lag). Crowd: own full (ribbon ~4 px), party 80 % and a little thinner, anyone else 55 % and thinner (~3 px), no motes.
-    /// </summary>
+    // Attack and defense follow actual buff time. Guardian Spirit keeps its own halo.
     public sealed class ClericBuffStatusFx : MonoBehaviour
     {
-        /// <summary>Hold a status created by a cast until its receive burst has played (stream lands at 460 ms + most of the burst).</summary>
-        public const float HoldForCastMs = 1000f, HoldAfterReceiveMs = 800f; // receive burst 950 / 1050 ms: the ring fades in as it fades out
+        public const float HoldForCastMs = 460f;
+        public static void Arrive(HeroController hero, bool atk)
+        {
+            Ensure(hero,0f);
+            if (!Live.TryGetValue(hero,out var status) || status == null) return;
+            status.holdUntil=status.age;
+            if (status.aura!=null) status.aura.Arrive(status.age*.001f,atk);
+        }
         /// <summary>Resting brightness of a small maintained sign (Guardian halo; RO3 rule 10: 15-30 % of the cast).</summary>
         public const float Rest = 0.28f;
         const float FadeInMs = 250f, DissolveMs = 300f, GraceMs = 1500f, HitFlashMs = 150f;
@@ -39,6 +31,7 @@ namespace ZenoniaProto
 
         HeroController hero;
         ClericBuffBodyRing atkRing, defRing;
+        ClericBodyAura aura;
         ClericGuardianStatus guard;
         ParticleSystem motes;
         SignState atkS, defS, guardS;
@@ -80,6 +73,7 @@ namespace ZenoniaProto
             hero = h;
             lastHp = h.Hp;
             guard = new ClericGuardianStatus(transform);
+            aura = ClericBodyAura.Create(transform);
             motes = WantedFxParticles.Create(transform, "Motes", ClericLightLook.DotMat, FeelConfig.FxOrder - 21, 12, 0f);
             SetTier(TierOf(h));
             Lay();
@@ -91,6 +85,7 @@ namespace ZenoniaProto
             dim = t == 0 ? 1f : t == 1 ? 0.6f : 0.3f;
             if (t == tier) return;
             tier = t;
+            if (aura != null) return;
             if (atkRing != null) atkRing.Destroy();
             if (defRing != null) defRing.Destroy();
             atkRing = defRing = null;
@@ -121,8 +116,8 @@ namespace ZenoniaProto
             float atk = ClericBuffStatusSource.LeftMs(hero, ClericBuffStatusSource.Atk), def = ClericBuffStatusSource.LeftMs(hero, ClericBuffStatusSource.Def),
                 shieldLeft = ClericBuffStatusSource.LeftMs(hero, ClericBuffStatusSource.Guard);
             bool show = age >= holdUntil;
-            Step(ref atkS, atk, show, dt);
-            Step(ref defS, def, show, dt);
+            Step(ref atkS, atk, show || atkS.On > 0f, dt);
+            Step(ref defS, def, show || defS.On > 0f, dt);
             Step(ref guardS, shieldLeft, show, dt);
             guard.Track(hero, shieldLeft, age);
             if (atk <= 0f && def <= 0f && shieldLeft <= 0f && atkS.On <= 0f && defS.On <= 0f && guardS.On <= 0f && age > Mathf.Max(GraceMs, holdUntil)) { Destroy(gameObject); return; }
@@ -133,7 +128,7 @@ namespace ZenoniaProto
             if (hit && age - hitAt > HitFlashMs) { hitAt = age; guard.Flash(age); }
 
             // Motes: one per ring every ~0.65 s, own hero and party only (strangers: rings only)
-            if (!FeelConfig.FxOn || tier >= 2) return;
+            if (aura != null || !FeelConfig.FxOn || tier >= 2) return;
             if (age >= nextAtkMote) { nextAtkMote = age + MoteEveryMs * Random.Range(0.8f, 1.2f); if (atkS.Visible > 0.5f) Mote(ClericBuffStatusLook.Atk.Light, AtkRx, AtkY, 3.5f); }
             if (age >= nextDefMote) { nextDefMote = age + MoteEveryMs * Random.Range(0.8f, 1.2f); if (defS.Visible > 0.5f) Mote(ClericBuffStatusLook.Def.Light, DefRx, DefY, 3f); }
         }
@@ -154,6 +149,7 @@ namespace ZenoniaProto
             Vector2 feet = hero.Position;
             int order = GameConfig.OrderBase(feet.y);
             float since = age - hitAt, flash = since < HitFlashMs ? 1f - since / HitFlashMs : 0f, k = tier >= 0 ? TierAlpha[tier] : 1f;
+            if (aura != null) aura.Lay(feet, order, age*.001f, atkS.Visible*k, defS.Visible*k, flash);
             if (atkRing != null) atkRing.Lay(feet + new Vector2(0f, AtkY), order, atkS.On * k, atkS.Gone, age * AtkTurnsPerMs);
             if (defRing != null) defRing.Lay(feet + new Vector2(0f, DefY), order, defS.On * Mathf.Lerp(k, 1f, flash), defS.Gone, age * DefTurnsPerMs + 0.25f, flash);
             guard.Lay(feet, order, guardS.On * dim, guardS.Gone, age, dim);

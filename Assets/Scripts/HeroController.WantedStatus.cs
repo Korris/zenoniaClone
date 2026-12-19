@@ -43,7 +43,7 @@ namespace ZenoniaProto
         /// <summary>Capture runs (--ro-poison): poison this hero for `ms` with a token damage tick (god mode keeps the HP), as a boss skill would.</summary>
         internal void DebugPoison(float ms)
         {
-            if (dead) return;
+            if (dead || debuffImmunity.Blocks) return;
             wantedStatus.Apply(new StatusSpec(StatusKind.Poison, 0.01f, (int)ms), null, false, 1f);
         }
 
@@ -64,6 +64,7 @@ namespace ZenoniaProto
         /// <summary>Client: a HeroStatus event (poison applied / refreshed / cured) played at server time `serverMs`.</summary>
         public void ProxyStatus(int kind, uint msLeft, bool drained, double serverMs)
         {
+            if (kind == (int)StatusKind.None) { ProxyImmunity(msLeft, serverMs); return; }
             if (kind != (int)StatusKind.Poison) return;
             netPoisonEndMs = msLeft > 0 ? (float)serverMs + msLeft : 0f;
             if (drained) netDrainedAtMs = (float)serverMs;
@@ -94,7 +95,7 @@ namespace ZenoniaProto
                 netDrainedAtMs = StatusNowMs;
                 NetEventBus.HeroStatus(this, StatusKind.Poison, 0f, true);
             }
-            if (dead) return taken;
+            if (dead || debuffImmunity.Blocks) return taken; // Purification's immunity: the damage landed, no status, no freeze, no shove (HeroController.Death.cs)
             if (StatusRules.CancelsPendingStab(skill.StatusKind, skill.KnockbackTiles)) stabLeft = 0f; // a real disable drops the committed second stab
             if (skill.StatusKind == StatusKind.Freeze) frozenMs = Mathf.Max(frozenMs, skill.StatusMs); // non-stacking: the stronger of remaining / new
             else if (skill.StatusKind != StatusKind.None && skill.StatusMs > 0)
@@ -116,7 +117,7 @@ namespace ZenoniaProto
         /// </summary>
         public void PredictFreeze(int ms)
         {
-            if (!predicted || dead || God || dashLeft > 0f) return;
+            if (!predicted || dead || God || dashLeft > 0f || NetImmune) return; // NetImmune: the server told us a Purification is running (HeroStatus kind None)
             frozenMs = Mathf.Max(frozenMs, ms);
         }
 

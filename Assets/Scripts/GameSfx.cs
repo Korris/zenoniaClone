@@ -47,6 +47,9 @@ namespace ZenoniaProto
             return c;
         }
 
+        /// <summary>Loads a clip ahead of its first play (class spawn) so the first cast does not hitch on the decode.</summary>
+        public static void Warm(string path) { if (NetMode.RendersFx) Clip(path); }
+
         /// <summary>Plays a clip (path under Resources/Audio/sfx, no extension) with a small random pitch so repeats don't sound identical.</summary>
         public static void Play(string path, float volume = 1f, float pitchJitter = 0.05f)
         {

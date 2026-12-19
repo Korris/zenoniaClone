@@ -4,20 +4,10 @@ using UnityEngine;
 
 namespace ZenoniaProto
 {
-    /// <summary>
-    /// Light picture of Spirit Blessing (+ATK ally buff), RO3 Soft Fantasy V1 (spec 4.2 CLERIC_SPIRIT_BLESSING_V1, Blessing + Impositio Manus),
-    /// Holy palette gold #F2D078 / ivory #FFF1BC / core #FFFBE5. ClericBuffFx still runs the caster's raise-hand pose; times are its (cast 620 ms,
-    /// hand up at 110 ms, streams 180-460 ms), the buff itself is skill data (applied at the cast, atMs 0, 60 s).
-    ///  - caster: a faint gold pool + a thin gold ring 1.3 H under the feet with a bright arc running round, a small ivory light over the raised
-    ///    hand, 6 gold motes / sparks spiralling up (no light column: RO3 keeps none for the +ATK time);
-    ///  - one stream per ally (ivory head + gold ribbon, mesh trail), landing at StreamToMs; the caster receives at StreamFromMs;
-    ///  - receive burst: ClericBuffReceiveFx (star rune circle drawing in, rays, column, sword badge + arrows, two ribbons); then ClericBuffStatusFx
-    ///    keeps the small dim star emblem. The cast ring stops at 340 ms, where the caster's own receive sigil (from 180 ms) takes over.
-    /// Crowd tiers: ClericLightFx.DimFor / ClericLightFxLod.
-    /// </summary>
+    // Hand light and party streams. Each wearer plays the arrival on their own aura.
     public static class ClericBlessingLightFx
     {
-        public const float CastMs = 620f, RaiseMs = 110f, StreamFromMs = 180f, StreamToMs = 460f, HandLift = 25f, ChestLift = 9f;
+        public const float CastMs = 2850f, RaiseMs = 110f, StreamFromMs = 1060f, StreamToMs = 1340f, HandLift = 25f, ChestLift = 9f;
         public const int MaxStreams = 8;
 
         public static void Cast(HeroController caster, List<HeroController> targets, float buffMs)
@@ -25,28 +15,25 @@ namespace ZenoniaProto
             if (caster == null || !ClericBuffStatusLook.Ready) return;
             ClericLightLook.Pal p = ClericLightLook.Holy;
             var fx = ClericLightFx.Create("Blessing", caster.Position, caster, CastMs, ClericLightFx.DimFor(caster, null));
-            fx.Ground(ClericLightLook.M(ClericLightLook.Band, p, ClericLightLook.Role.Fill), 0f, 560f, 16f, 28f, 1f).Kind(LayerKind.Glow)
-              .Ground(ClericLightLook.M(ClericLightLook.RuneRing, p, ClericLightLook.Role.Arc), 0f, 340f, 18f / 0.955f, 27f / 0.955f, 0.9f, ClericLightFx.Squash, 0f, 5).Arc(5f, 0f, 2).Env(60f, 150f) // hands over to the caster's own receive sigil (from 180 ms)
-              .Upright(ClericLightLook.M(ClericLightLook.Core, p, ClericLightLook.Role.Flash), ClericLightFx.Band.Over, false, RaiseMs, 480f, 4f, 8f, 4f, 8f, 0.65f, new Vector2(0f, HandLift));
-            for (int i = 0; i < 6; i++)
-            {
-                int k = i;
-                fx.At(RaiseMs + k * 50f, f =>
-                {
-                    if (!f.Own && k % 3 != 0) return;
-                    float a = k * 2.4f;
-                    Vector2 at = f.Anchor + new Vector2(Mathf.Cos(a) * 10f, Mathf.Sin(a) * 4f + 2f);
-                    bool spark = k % 2 == 1;
-                    f.Emit(spark, at, new Vector2(-Mathf.Sin(a) * 8f, 24f), spark ? UnityEngine.Random.Range(1.6f, 2.2f) : UnityEngine.Random.Range(1.8f, 2.6f),
-                        spark ? ClericLightLook.A(p.Light, 0.95f) : ClericLightLook.A(p.Main, 0.9f), 0.5f);
-                });
-            }
+            fx.Upright(ClericLightLook.M(ClericLightLook.Core, p, ClericLightLook.Role.Flash), ClericLightFx.Band.Over, false, RaiseMs, 480f, 4f, 8f, 4f, 8f, 0.65f, new Vector2(0f, HandLift));
             LaunchAll(fx, caster, targets, true);
         }
 
         /// <summary>Streams to every ally (the caster receives at StreamFromMs), each target's receive burst + maintained status. Shared with Divine Aegis.</summary>
         public static void LaunchAll(ClericLightFx fx, HeroController caster, List<HeroController> targets, bool atk)
         {
+            ClericCrestFx.Attach(fx, atk, targets);
+            if (atk)
+            {
+                foreach (var hero in targets)
+                {
+                    if (hero == null) continue;
+                    float dim = ClericLightFx.DimFor(caster, hero);
+                    ClericBuffStatusFx.Ensure(hero, 1220f);
+                    fx.At(1220f, f => ClericBuffReceiveFx.Receive(hero, true, dim));
+                }
+                return;
+            }
             ClericBuffStatusLook.Set look = atk ? ClericBuffStatusLook.Atk : ClericBuffStatusLook.Def;
             int streams = 0;
             foreach (HeroController t in targets)

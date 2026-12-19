@@ -116,7 +116,7 @@ namespace ZenoniaProto
         /// </summary>
         public void ArriveInZone(Vector2 feet, int dir)
         {
-            dashLeft = 0f; hurt = 0f; stabLeft = 0f; castLeft = 0f; castSkill = 0; moving = false; animTimer = 0f;
+            dashLeft = 0f; hurt = 0f; stabLeft = 0f; castLeft = 0f; afterCastLeft = 0f; castSkill = 0; moving = false; animTimer = 0f;
             Dismount(false); // a portal ends the ride
             ClearWantedFreeze();
             combo.Reset();
@@ -171,11 +171,7 @@ namespace ZenoniaProto
         void StepOnce(float dt)
         {
             float dtMs = dt * 1000f;
-            if (dead)
-            {
-                deathTimer += dtMs;
-                if (!predicted && deathTimer >= RespawnMs) Respawn(); // a predicting client waits for the server's respawn
-            }
+            if (dead) StepDead(dtMs); // a player's hero stays down until Return to town / an ally revives it (HeroController.Death.cs)
             else
             {
                 Simulate(dt, dtMs);
@@ -193,6 +189,7 @@ namespace ZenoniaProto
             if (!predicted) hp = Mathf.Min(MaxHp, hp + HpRegenPerSecond * dt); // a predicting client shows the server's HP
             if (frozenMs > 0f) { moving = false; return; } // Wanted Boss freeze: no move / attack / skill / dash, frame held still (idleTimer / animTimer untouched)
             idleTimer += dtMs;
+            debuffImmunity.Tick(dtMs); // Purification's immunity (HeroController.Death.cs)
             if (TickSkill(dt, dtMs)) return; // rooted by a skill cast
 
             Vector2 input = ReadMove();
@@ -279,12 +276,12 @@ namespace ZenoniaProto
             combo.Reset();
             // -10% of the current-level EXP, full HP / MP. Last, so the revive event (toast + save) sees the respawn position.
             if (Owner != null) Owner.Revive(); else rpg.Revive();
-            NetEventBus.HeroRespawned(this);
+            NetEventBus.HeroRespawned(this, null);
         }
 
         void HandleGearKeys()
         {
-            if (view == null || AiPressed != null) return; // headless / scripted heroes ignore the debug look keys
+            if (view == null || AiPressed != null || dead) return; // headless / scripted heroes ignore the debug look keys; R is "Return to town" while dead
             bool changed = false;
             int tier = view.Tier;
             bool enh = view.Enhanced;
@@ -298,6 +295,7 @@ namespace ZenoniaProto
             if (InputAdapter.Pressed(GameKey.Enhance)) { enh = !enh; changed = true; }
             if (HeroHeadLayer.CycleKeyPressed()) view.HairStyle = view.HairStyle + 1; // H: next hairstyle (not saved; online it goes to the server via SyncHairStyleOnline)
             if (HeroHeadLayer.DyeKeyPressed()) view.HairDye = view.HairDye + 1; // Shift+H: next hair dye (layered heads, local only)
+            debuffImmunity.Clear();
             if (HeroHeadLayer.FaceKeyPressed()) view.FaceStyle = view.FaceStyle + 1; // Ctrl+H: next face style (Trickster modular test skin, local only)
             if (HeroHeadLayer.EyeKeyPressed()) view.EyeColor = view.EyeColor + 1; // Ctrl+Shift+H: next eye (iris) colour, local only
             if (!changed) return;

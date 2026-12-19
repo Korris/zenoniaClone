@@ -23,6 +23,9 @@ namespace ZenoniaProto.Rpg
         public int CooldownMs, CastLockMs = 350; // CooldownMs = BaseCooldownMs x SkillTable.CooldownScale (0 = skills can be spammed, MP is the limit)
         public int BaseCooldownMs;
         public int BaseCastLockMs;               // cast lock as designed in the data files; CastLockMs is capped by SkillTable.MaxCastLockMs               // cooldown as designed in the data files, kept so it can be brought back
+        /// <summary>After-cast delay (user 19/12/2026, Ragnarok-style cast bar): ms after the cast before ANY skill can be cast again; the hero
+        /// may walk / attack meanwhile (only CastLockMs roots). Default = BaseCastLockMs; longer when the skill's cast FX runs longer.</summary>
+        public int AfterCastMs;
         public SkillTargeting Targeting;
         public float TargetRange;               // tiles: NearestEnemy / LowestAlly search radius or blink range
         public float CastRange;                 // tiles, Ground skills: farthest the chosen centre may be from the caster (GroundTargetRules)

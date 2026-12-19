@@ -121,7 +121,7 @@ namespace ZenoniaProto
         ISkillBody body; // the zone pump finds a skill object's caster through this field: a portal transfer ends the picture with its hero
         Look look;
         float age;
-        bool posing, raised;
+        bool posing, raised, starLeap;
         SpriteRenderer back, backGlow, front, frontGlow;
         readonly SpriteRenderer[] streams = new SpriteRenderer[MaxStreams];
         readonly List<HeroController> streamTargets = new List<HeroController>(MaxStreams);
@@ -139,6 +139,7 @@ namespace ZenoniaProto
             body = ctx.Body;
             look = l;
             age = 0f;
+            starLeap = ctx.Def.Id == BlessingId && ClericLightLook.Active;
             posing = true;
             raised = false;
             streamTargets.Clear();
@@ -171,7 +172,7 @@ namespace ZenoniaProto
         void Apply()
         {
             if (hero == null) return;
-            if (age < CastMs) hero.SetSkillPose(PoseAnim, age < RaiseFromMs ? PoseLowered : age < ReachFromMs ? PoseRaised : PoseReach, 0f);
+            if (age < CastMs) hero.SetSkillPose(PoseAnim, age < RaiseFromMs ? PoseLowered : age < ReachFromMs ? PoseRaised : PoseReach, starLeap ? 10f * Mathf.Sin(Mathf.PI * age / CastMs) : 0f);
             else if (posing) { hero.ClearSkillPose(); posing = false; }
             int order = GameConfig.OrderBase(hero.Position.y);
             Show(back, backGlow, front, frontGlow, look.Cast, Mathf.Clamp(Mathf.FloorToInt(age / CastMs * Frames), 0, Frames - 1), hero.Position, order, look, 0.95f, 0.8f, 0.3f);

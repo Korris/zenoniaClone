@@ -141,6 +141,7 @@ namespace ZenoniaProto
             party.OnLeave(p);
             duel.OnLeave(p, (long)host.ClockMs); // a duel in the middle is lost, nothing paid
             trade.OnLeave(p);
+            if (p.Hero != null) p.Hero.ForceReturnToTown(); // left while down: pays the -10 % EXP and is saved at the start of the map, not as a free revive where it fell
             if (persistence != null) persistence.OnLeave(p); // while the hero is still here to say where it stood; a trade being written goes first
             players.Remove(p);
             if (p.Hero != null && p.Hero.HomeZone != null) p.Hero.HomeZone.Players.Remove(p);
@@ -173,7 +174,9 @@ namespace ZenoniaProto
                     if (p == null || !NetMessageReader.TryInvAction(reader, out inv)) { Kick(peer, "bad inventory action"); break; }
                     ServerInventoryActions.Apply(repl, p, inv);
                     break;
-                case NetOp.Revive: break; // phase 1 respawns automatically
+                case NetOp.Revive: // "Return to town" of a dead player hero (protocol 43; a player hero no longer respawns by itself). Ignored unless it really is down long enough.
+                    if (p != null && p.Hero != null) p.Hero.OnReturnToTownRequest();
+                    break;
                 case NetOp.PartyRequest:
                     PartyRequestMsg pr;
                     if (p == null || !PartyRequestMsg.TryRead(reader, out pr)) { Kick(peer, "bad party request"); break; }

@@ -1,0 +1,90 @@
+Làm lần lượt: trước tiên nói ngắn bạn chọn vẽ gì cho Divine Ascension và nó chuyển động thế nào trong skill, rồi vẽ tấm 2x2 của Divine Ascension.
+Đã xử lý
+ChatGPT đã nói:
+Divine Ascension Lv.50 — Phượng hoàng tái sinh
+
+Thay vì chỉ dùng cánh ánh sáng và cột sáng như V1, mình chọn Phượng hoàng Thánh Quang làm hình tượng chính của tuyệt kỹ hồi sinh.
+
+Tấm atlas 2×2 gồm bốn vật thể:
+
+Ô
+
+	
+
+Hình ảnh
+
+	
+
+Chuyển động trong game
+
+
+
+
+Trên trái
+
+	
+
+Phượng hoàng khép cánh
+
+	
+
+Hiện sau Cleric, bay lên khi tụ phép.
+
+
+
+
+Trên phải
+
+	
+
+Phượng hoàng giang rộng cánh
+
+	
+
+Bung cánh tại 900 ms, sải cánh khoảng 4H, sau đó bay lên và tan thành hạt sáng.
+
+
+
+
+Dưới trái
+
+	
+
+Nụ hoa sen thiêng
+
+	
+
+Mọc tại vị trí từng đồng đội đã chết.
+
+
+
+
+Dưới phải
+
+	
+
+Hoa sen thiêng nở rộ
+
+	
+
+Nở khi đồng đội đứng dậy, tỏa ánh vàng ngà rồi chuyển sang xanh hồi máu.
+
+Tông màu: vàng ngà, vàng mật ong, trắng kem và một chút xanh ngọc dịu. Phượng hoàng mang vẻ thần thánh, hiền hòa, không phải phượng hoàng lửa của hệ Wizard.
+
+Giữ nét Painterly Cel mềm có chọn lọc theo file quy chuẩn, có hình khối và chi tiết thực sự được vẽ trên asset, không phụ thuộc vào bloom để tạo vẻ đẹp.
+
+Atlas đang được tạo. Mình dùng hai tư thế của cùng một phượng hoàng và hai trạng thái của cùng một hoa sen để dễ cắt ô, chuyển động và dissolve trong Unity.
+
+Xem trước
+
+Kiểm tra kích thước và độ trong suốt ảnh
+
+Bản đầu có hình khối đúng hướng, nhưng khi kiểm tra kênh alpha mình thấy còn hạt màu thừa chạm đường chia ô. Mình sẽ sửa sang nền magenta phẳng để bạn key màu và cắt sprite sạch hơn.
+
+ChatGPT có thể mắc lỗi. Hãy kiểm tra thông tin quan trọng.
+Phản hồi mới nhất
+
+
+
+
+Tức thì

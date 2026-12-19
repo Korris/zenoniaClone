@@ -123,6 +123,16 @@ namespace ZenoniaProto
             return true;
         }
 
+        /// <summary>The dead local hero's "Return to town" (NetOp.Revive, no payload, reliable): the server respawns it (-10 % EXP) and the next snapshots stand it up. False when not joined.</summary>
+        public static bool SendReturnToTown()
+        {
+            NetClient c = Active;
+            if (c == null || c.server == null || c.State != ClientState.Joined) return false;
+            NetMessageWriter.Revive(c.w);
+            c.server.Send(c.w, NetProtocol.ChannelReliable, DeliveryMethod.ReliableOrdered);
+            return true;
+        }
+
         // ---- callbacks ----
 
         void OnConnected(NetPeer peer)

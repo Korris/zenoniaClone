@@ -7,7 +7,7 @@ namespace ZenoniaProto
     /// RO3 Soft Fantasy V1 pictures of the Cleric skills other than the two ally buffs (ClericBuffFx: Spirit Blessing, Divine Aegis), 2026-11-21,
     /// spec docs/reference/ro3-skill-style/ro3-acolyte-priest-skill-style-chatgpt.md section 4. Render only: heals, damage, shields stay in the skill
     /// data (SkillRun); every piece is timed on the SkillTable step it shows (Heal / Divine Light / Purification at 0 ms, Sanctuary pulses every
-    /// 1000 ms from 0, Divine Ascension heal 0 ms + strike 100 ms, Guardian Spirit shield at 0 ms).
+    /// 1000 ms from 0, Divine Ascension heal + revive at 0 ms (no strike since 19/12/2026), Guardian Spirit shield at 0 ms; Purification = cleanse at 0 ms).
     ///  - Heal (4.1, 650 ms): ClericHealLightFx below; also on the caster (LowestAllyHealRule), the caster's share smaller.
     ///  - Divine Light (4.4, 620 ms): Judex-style holy ray onto the strike centre + star, see DivineLight();
     ///  - Sanctuary / Guardian Spirit / Purification / Divine Ascension: ClericSanctuaryLightFx, ClericGuardianLightFx, ClericPurifyLightFx, ClericAscensionLightFx.

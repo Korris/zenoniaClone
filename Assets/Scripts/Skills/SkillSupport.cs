@@ -67,10 +67,14 @@ namespace ZenoniaProto
         /// <summary>Heals one hero; the authority changes HP, a replaying client only draws the number and sparkle.</summary>
         public static void HealOne(SkillContext ctx, HeroController h, float amount)
         {
+            if (h == null || h.IsDead || amount <= 0f) return;
+            bool full = h.Hp >= h.MaxHp;
             float healed = ctx.Authority ? new HeroSkillBody(h).Heal(amount) : Mathf.Min(amount, h.MaxHp - h.Hp);
-            if (!ctx.View || healed <= 0.5f) return;
-            if (ClericLightSkills.Handles(ctx.Def.Id)) HeroFx.HealNumber(h.Position, Mathf.RoundToInt(healed)); // RO3 look: the light FX is the picture, only the number here
-            else HeroFx.Heal(h.Position, Mathf.RoundToInt(healed));
+            // At full health show the spell's potency without awarding extra HP.
+            float shown = full ? amount : healed;
+            if (!ctx.View || shown <= 0.5f) return;
+            if (ClericLightSkills.Handles(ctx.Def.Id)) HeroFx.HealNumber(h.Position, Mathf.RoundToInt(shown)); // RO3 look: the light FX is the picture, only the number here
+            else HeroFx.Heal(h.Position, Mathf.RoundToInt(shown));
             Sparkle(ctx, h);
         }
 

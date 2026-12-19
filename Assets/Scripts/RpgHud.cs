@@ -119,6 +119,7 @@ namespace ZenoniaProto
             if (p == null) return;
             if (useNew) badge.Refresh(hero, p, dt); else if (ro) roStatus.Refresh(hero, p); else Refresh(hero, p);
             DevBuffKey.Tick(hero);
+            DevReviveKey.Tick(hero);
         }
 
         void Refresh(HeroController hero, PlayerState p)
