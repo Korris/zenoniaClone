@@ -223,6 +223,17 @@ namespace ZenoniaProto
         /// <summary>True when this anim + facing has a sheet row to draw.</summary>
         public bool HasAnim(string anim, int dir) { return FrameCount(anim, dir) > 0; }
 
+        internal SpriteRenderer MainHand
+        {
+            get
+            {
+                if (layered != null) return layered.MainHand;
+                foreach (Part part in parts)
+                    if (!part.Spec.IsOffhand && !part.Empty) return part.Sr;
+                return null;
+            }
+        }
+
         int weaponArt, shieldArt;
         /// <summary>Shield art of a baked layered skin (class.json weapons[].item of the offhand), wrapping; local look only.</summary>
         public int ShieldArt

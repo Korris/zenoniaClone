@@ -13,7 +13,12 @@ namespace ZenoniaProto
     {
         const float T = SweetCitadelAmbience.T;
         const int Pool = 22;
-        static readonly Rect Garden = new Rect(0f, 55f, 42f, 38f);   // tiles (x, y from the top, w, h): the Candy Rose Garden zone of the layout
+        /// <summary>Map 1: the Candy Rose Garden zone of the layout (tiles: x, y from the top, w, h).</summary>
+        public static readonly Rect Map1Garden = new Rect(0f, 55f, 42f, 38f);
+        readonly Rect Garden;   // where petals fall
+        /// <summary>Map 2 (16/12/2026): the light motes come from SweetCitadel2Atmosphere, so only a few sugar glints, and every mote / petal draws on the
+        /// ground layer (never over the hero or a telegraph).</summary>
+        public int SparkleCap = 12, AirOrder = FeelConfig.FxOrder - 75;
 
         sealed class Mote { public SpriteRenderer Sr; public bool Live, Petal; public Vector2 Pos, Vel; public float Age, Life, Peak, Spin; }
 
@@ -21,8 +26,9 @@ namespace ZenoniaProto
         readonly Sprite[] sparkles, petals;
         float sparkleAcc, petalAcc;
 
-        public SweetAmbientLife(Transform owner, List<Renderer> all)
+        public SweetAmbientLife(Transform owner, List<Renderer> all, Rect garden)
         {
+            Garden = garden;
             var list = new List<Sprite>();
             foreach (string n in new[] { "glint0", "glint1", "star0", "star1", "dot1" })
             {
@@ -69,7 +75,7 @@ namespace ZenoniaProto
             }
             // sugar sparkles: ~1.5 per second, up to 12 at once
             sparkleAcc += 1.5f * lod * dt;
-            while (sparkleAcc >= 1f && sparkles.Length > 0) { sparkleAcc -= 1f; if (live < 12) { Spawn(false, cam, halfW, halfH); live++; } }
+            while (sparkleAcc >= 1f && sparkles.Length > 0) { sparkleAcc -= 1f; if (live < SparkleCap) { Spawn(false, cam, halfW, halfH); live++; } }
             // petals over the garden when the view is there
             float cx = cam.x / T, cy = (GameConfig.MapH - cam.y) / T;
             if (petals.Length == 0 || !Garden.Contains(new Vector2(cx, cy))) return;
@@ -97,7 +103,7 @@ namespace ZenoniaProto
                 m.Sr.transform.rotation = Quaternion.identity;
                 if (spriteDefault == null) spriteDefault = m.Sr.sharedMaterial;
                 m.Sr.sharedMaterial = petal || add == null ? spriteDefault : add;
-                m.Sr.sortingOrder = FeelConfig.FxOrder - 75;   // in the air: over units, under combat FX / HP bars
+                m.Sr.sortingOrder = AirOrder;   // default in the air: over units, under combat FX / HP bars
                 m.Sr.enabled = true;
                 return;
             }

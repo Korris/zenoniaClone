@@ -64,8 +64,6 @@ namespace ZenoniaProto.Rpg
             { "mechanic.orbital-cannon", new HitSplit(4, 60) },    // 6 shells 250 ms apart
             // Cleric
             { "cleric.divine-light", new HitSplit(4, 80) },
-            { "cleric.purification", new HitSplit(5, 80) },
-            { "cleric.divine-ascension", new HitSplit(7, 75) },
             // Assassin
             { "assassin.shadow-strike", new HitSplit(2, 60) },     // 2 real hits 120 ms apart
             { "assassin.shadow-step", new HitSplit(4, 70) },
@@ -74,13 +72,6 @@ namespace ZenoniaProto.Rpg
             { "assassin.venom-daggers", new HitSplit(3, 80) },
             { "assassin.shadow-clone", new HitSplit(2, 70) },      // the clone strikes every 600 ms
             { "assassin.nightfall-execution", new HitSplit(2, 60) },// 8 real hits 120 ms apart -> 16 numbers
-            // Fighter
-            { "fighter.dash-punch", new HitSplit(3, 75) },
-            { "fighter.ground-slam", new HitSplit(4, 80) },
-            { "fighter.rapid-jabs", new HitSplit(1, 60) },         // 5 real jabs 90 ms apart already
-            { "fighter.shockwave", new HitSplit(4, 75) },
-            { "fighter.tiger-rush", new HitSplit(3, 60) },         // 3 hooks 160 ms apart
-            { "fighter.dragon-fist", new HitSplit(7, 75) },
             // Archer
             { "archer.piercing-arrow", new HitSplit(3, 70) },
             { "archer.multi-shot", new HitSplit(2, 70) },          // 5 arrows at once

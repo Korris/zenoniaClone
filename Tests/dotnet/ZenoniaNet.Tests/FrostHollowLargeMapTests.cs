@@ -13,6 +13,99 @@ public class FrostHollowLargeMapTests
 {
     static IGameMap Frost { get { return MapRegistry.Get(FrostHollowLayout.MapId); } }
 
+    [Fact]
+    public void SquareFitsOneViewportAndConnectsShopsPierRinkAndExits()
+    {
+        var map=MapRegistry.Get(ChristmasHarbor3Map.MapId);
+        foreach(float ratio in new[]{4f/3,16f/9,3440f/1440,32f/9})
+        {
+            float half=ChristmasHarbor3Map.OverviewHalf(ratio);
+            Assert.True(half>=216 && half*ratio>=383.99f);
+        }
+        var seen=new HashSet<int>();
+        var queue=new Queue<int>();
+        queue.Enqueue(17*48+23);
+        while(queue.Count>0)
+        {
+            int n=queue.Dequeue(),x=n%48,y=n/48;
+            if(map.IsSolidTile(x,y)||!seen.Add(n)) continue;
+            if(x>0) queue.Enqueue(n-1);
+            if(x<47) queue.Enqueue(n+1);
+            if(y>0) queue.Enqueue(n-48);
+            if(y<26) queue.Enqueue(n+48);
+        }
+        foreach(var exit in map.Portals) Assert.Contains(exit.Ty*48+exit.Tx,seen);
+        foreach(var merchant in map.Npcs) Assert.Contains((merchant.Ty+1)*48+merchant.Tx,seen);
+        foreach(int tile in new[]{5*48+40,23*48+26,21*48+15,5*48+6,4*48+24,13*48+45})
+            Assert.Contains(tile,seen);
+    }
+
+    [Fact]
+    public void HarborOverviewContainsAllTilesAndBothExitsAreReachable()
+    {
+        var map=MapRegistry.Get(ChristmasHarbor2Map.MapId);
+        Assert.Equal(96,map.Width);
+        Assert.Equal(40,map.Height);
+        foreach(float ratio in new[]{16f/9,3440f/1440,2.4f,32f/9})
+        {
+            float half=ChristmasHarbor2Map.OverviewHalf(ratio);
+            Assert.True(half>=320 && half*ratio>=767.99f);
+        }
+        var seen=new HashSet<int>();
+        var queue=new Queue<int>();
+        queue.Enqueue(18*96+37);
+        while(queue.Count>0)
+        {
+            int n=queue.Dequeue(),x=n%96,y=n/96;
+            if(map.IsSolidTile(x,y)||!seen.Add(n)) continue;
+            if(x>0) queue.Enqueue(n-1);
+            if(x<95) queue.Enqueue(n+1);
+            if(y>0) queue.Enqueue(n-96);
+            if(y<39) queue.Enqueue(n+96);
+        }
+        foreach(var exit in map.Portals) Assert.Contains(exit.Ty*96+exit.Tx,seen);
+        foreach(var merchant in map.Npcs) Assert.Contains((merchant.Ty+1)*96+merchant.Tx,seen);
+        Assert.Contains(9*96+76,seen);
+        Assert.Contains(38*96+23,seen);
+        Assert.True(ChristmasHarbor2Map.OnIce(1220,490));
+        Assert.False(ChristmasHarbor2Map.OnSnow(374,84));
+    }
+
+    [Fact]
+    public void HarborBootPrintsExcludeIceAndTimber()
+    {
+        Assert.True(ChristmasHarborMap.OnSnow(280,178));
+        Assert.False(ChristmasHarborMap.OnSnow(457,272));
+        Assert.False(ChristmasHarborMap.OnSnow(120,82));
+        Assert.False(ChristmasHarborMap.OnSnow(568,204));
+    }
+
+    [Fact]
+    public void ChristmasHarborHasAClearReturnPathAndShops() // Christmas Village removed 19/12/2026 (user)
+    {
+        var holiday = MapRegistry.Get(FrostHollowLayout.ChristmasId);
+        var harbor = MapRegistry.Get(ChristmasHarborMap.MapId);
+        Assert.DoesNotContain(harbor.Npcs, n => n.Id == "childTim" || n.Id == "villagerMia");
+        Assert.Contains(harbor.Npcs, n => n.Id == "harborFinn");
+        Assert.Contains(harbor.Npcs, n => n.Id == "harborNoelle");
+        Assert.False(harbor.IsSolidTile(22,13));
+        Assert.False(harbor.IsSolidTile(9,11));
+        Assert.False(harbor.Hostile);
+        var forest = Assert.Single(harbor.Portals, p => p.TargetMapId == holiday.Id);
+        Assert.Contains(forest.TargetTy * 72 + forest.TargetTx, ReachableFromStart());
+        for (int x=0; x<=33; x++) Assert.False(harbor.IsSolidTile(x,12));
+        for (int x=31; x<=35; x++) Assert.False(harbor.IsSolidTile(x,11));
+        for (int y=6; y<=12; y++) Assert.False(harbor.IsSolidTile(27,y));
+        Assert.True(ChristmasHarborMap.OnIce(457,272));
+        Assert.False(ChristmasHarborMap.OnIce(457,60));
+        Assert.False(ChristmasHarborMap.OnIce(286,188));
+        Assert.Equal(5, holiday.Portals.Length);
+        Assert.Equal(Frost.GroundTexture, holiday.GroundTexture);
+        var trail = Assert.Single(holiday.Portals, p => p.TargetMapId == harbor.Id);
+        Assert.Contains(trail.Ty * 72 + trail.Tx, ReachableFromStart());
+        Assert.Null(MapRegistry.Get("christmasVillage"));
+    }
+
     static string RepoFile(string relative)
     {
         string dir = AppContext.BaseDirectory;

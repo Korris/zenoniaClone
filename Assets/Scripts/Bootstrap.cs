@@ -10,6 +10,22 @@ namespace ZenoniaProto
     public static class Bootstrap
     {
         const string RootName = "ZenoniaProto";
+        public static string[] LaunchArgs { get; private set; }
+
+#if UNITY_EDITOR
+        const string EditorSweetLionTestKey = "Zenonia.PlayTest.SweetCitadelWarriorLion";
+
+        static string[] WithEditorPlayTest(string[] cmd)
+        {
+            if (!UnityEditor.EditorPrefs.GetBool(EditorSweetLionTestKey, false)) return cmd;
+            UnityEditor.EditorPrefs.DeleteKey(EditorSweetLionTestKey);
+            string[] test = { "--map", "sweetCitadel1", "--class", "warrior", "--astral-hero", "warrior-lion", "--god" };
+            var combined = new string[cmd.Length + test.Length];
+            cmd.CopyTo(combined, 0);
+            test.CopyTo(combined, cmd.Length);
+            return combined;
+        }
+#endif
 
         /// <summary>
         /// TEST (28/11): dev-start.json "startMap" acts as `--map &lt;id&gt;` for an offline normal start when the command line names no map.
@@ -34,12 +50,16 @@ namespace ZenoniaProto
             if (GameObject.Find(RootName) != null) return; // already built (e.g. scene reloaded)
 
             string[] cmd = Environment.GetCommandLineArgs();
+#if UNITY_EDITOR
+            cmd = WithEditorPlayTest(cmd);
+#endif
             NetMode.Current = NetMode.ParseMode(cmd);
             NetLaunchArgs.Parse(cmd);
             ZenoniaProto.Rpg.SaveStore.FrostHollowRows = FrostHollowLayout.RowCount; // old Frost Hollow saves shift when the map has grown
             bool captureRun = DebugCapture.Requested(cmd);
             if (captureRun) ZenoniaProto.Rpg.WorldFlags.LegacyEnabled = true; // the debug captures and bots were written for the pre-Taurus maps (Frost Hollow's tiles)
             cmd = WithDevStartMap(cmd, captureRun);
+            LaunchArgs = cmd;
             MapRegistry.ParseLaunch(cmd, captureRun); // --map <id>; offline normal start = MapRegistry.StartMapId (Taurus), --legacy-maps brings the old maps back
             bool headless = NetMode.IsHeadless;
             bool paced = headless || (Application.isBatchMode && !NetMode.IsOffline); // dedicated server and unattended bot clients run at 30 fps, no vsync
@@ -120,7 +140,7 @@ namespace ZenoniaProto
             if (bloom == null) bloom = cam.gameObject.AddComponent<BloomEffect>();
             root.AddComponent<FeelHotkeys>().Init(bloom);
             MapTeleportTestList.Attach(root); // TEST builds, offline: M world map + list of every map, click = teleport
-            DayNightCycle.Attach(cam); // day / night screen grade, after bloom, before the HUD (shared UTC clock; `--time`, `--time-speed`, Ctrl+F7)
+            // DayNightCycle is intentionally not attached; the world stays at neutral daytime.
             GroundShadowRenderer.Attach(cam); // FakeSun soft shadows: unit blobs + baked prop shadows, max-opacity mask (`--shadows off` = old unit ellipses)
             View25DWorld.AttachIfRequested(root, cam); // 2.5D maps (View25D.Maps, + Hydra arena with --view25d); after bloom: the atmosphere pass runs last
             RenderScaleCamera.Attach(cam);            // world camera at RenderScale.Current (Settings > Resolution / Dynamic resolution), HUD stays native

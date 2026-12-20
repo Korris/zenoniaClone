@@ -20,7 +20,6 @@ ROOT = Path(__file__).resolve().parent.parent
 CLASSES = ROOT / "Assets/Resources/Sprites/classes"
 ART = ROOT / "Assets/ArtLibrary/classes"
 BG_SHOT = ROOT / "docs/reference/cleric-fx-ro3/willowbrook-meadows-ingame-cleric.jpg"
-# icon.png.meta used as the import-settings template for icons that had no file yet (Fighter, Mechanic deploy-turret)
 META_TEMPLATE = CLASSES / "cleric/skills/heal/icon.png.meta"
 # slug = SkillDef.Id without the class prefix, in SkillTable.<Class>.cs index order 0-7
 SLUGS = {
@@ -29,7 +28,6 @@ SLUGS = {
     "wizard": ["arcane-bolt", "fireball", "ice-storm", "arcane-lance", "mana-shield", "frost-nova", "elemental-burst", "astral-cataclysm"],
     "mechanic": ["power-shot", "plasma-barrage", "rocket-barrage", "target-lock", "rocket-punch", "deploy-turret", "emp-burst", "orbital-cannon"],
     "assassin": ["shadow-strike", "shadow-step", "blade-dance", "phantom-rush", "venom-daggers", "shadow-clone", "death-mark", "nightfall-execution"],
-    "fighter": ["dash-punch", "iron-fist", "ground-slam", "rapid-jabs", "shockwave", "tiger-rush", "iron-body", "dragon-fist"],
     # Archer (26/11/2026): slug = SkillDef.Id tail, so Hunter's Focus keeps its apostrophe
     "archer": ["piercing-arrow", "multi-shot", "eagle-eye", "arrow-rain", "binding-shot", "wind-step", "hunter's-focus", "starfall-volley"],
 }

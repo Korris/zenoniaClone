@@ -7,13 +7,14 @@
     "level": 1,
     "skillPointBonus": 100,
     "allSkills": true,
-    "noCooldowns": false,
+    "noCooldowns": true,
     "noMpCost": true,
     "allWeapons": true,
     "allPets": true,
     "cameraViewHeight": 0,
     "heroScale": 1.15,
     "startMap": "",
-    "warriorTestSkin": "",
+    "warriorTestSkin": "greatsword",
+    "wizardTestSkin": "battlemage-v1",
     "classTestSkin": "trickster-baked"
 }

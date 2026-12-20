@@ -5,7 +5,7 @@ saved as Assets/ArtLibrary/classes/<class>/gear-icons-src/<slot>-chatgpt-<n>.png
 The helmet slot is shown as a NECKLACE shared by every class (designer 08/11, no hats): source Assets/ArtLibrary/custom/necklace-icons/necklace-chatgpt-1.png,
 installed over the shared helmet-0..9 (existing .meta kept); Tools/build-item-icons.py no longer writes helmet-N.
 Output: Assets/Resources/Sprites/icons/<slot>-<class>-<tier>.png (96 px, content max ICON_MAX, ~10% margin for enhance glow),
-read by ItemInfo.ClassIconName / LootSprites.Icon; the shared "<slot>-<tier>" icons stay as fallback (fighter, ground loot).
+read by ItemInfo.ClassIconName / LootSprites.Icon; the shared "<slot>-<tier>" icons stay as fallback (ground loot).
 .meta copied from armor-0.png.meta with a new guid (kept on reruns).
 
   python Tools/build-class-gear-icons.py write <class|all> [slot]   cut + install armor / gloves / boots

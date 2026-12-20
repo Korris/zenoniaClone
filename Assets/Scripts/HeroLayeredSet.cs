@@ -66,7 +66,7 @@ namespace ZenoniaProto
             try
             {
                 TextAsset c = Resources.Load<TextAsset>(classJson);
-                if (c == null) return null; // this class has no layered art (Fighter): the other renderer paths draw it, no warning
+                if (c == null) return null;
                 ClassFile cf = c != null ? JsonUtility.FromJson<ClassFile>(c.text) : null;
                 TextAsset b = cf != null && cf.body != null ? Resources.Load<TextAsset>(cf.body) : null;
                 BodyFile bf = b != null ? JsonUtility.FromJson<BodyFile>(b.text) : null;
@@ -149,7 +149,11 @@ namespace ZenoniaProto
             return "idle";
         }
 
-        public Sprite[][] BodyGrid(string anim) { return Grid(sheets + anim); }
+        // Both human greatsword skins use the same 406 x 510 throw poses and anchors.
+        string BodyFolder(string anim) => anim == "cyclone" && sheets == "Sprites/classes/warrior/body/greatsword/"
+            ? "Sprites/classes/warrior/body/greatsword-palette-test/" : sheets;
+
+        public Sprite[][] BodyGrid(string anim) { return Grid(BodyFolder(anim) + anim); }
 
         readonly Dictionary<string, bool> allDirs = new Dictionary<string, bool>();
         /// <summary>The anim's body sheet has a row for each of the 8 Dir8 dirs (left dirs painted, not mirrored), head anchors and hand rows likewise.</summary>
@@ -162,8 +166,8 @@ namespace ZenoniaProto
         }
         /// <summary>Collar overlay of a body drawn OVER the head (shared head standard 30/11: the head ends in neck skin, the body's collar covers
         /// the joint), sheets + "collar/" + anim, or null.</summary>
-        public Sprite[][] CollarGrid(string anim) { return SpriteSheet.TryLoad(sheets + "collar/" + anim) != null ? Grid(sheets + "collar/" + anim) : null; }
-        public Sprite[][] HandGrid(string anim) { return SpriteSheet.TryLoad(sheets + "hand/" + anim) != null ? Grid(sheets + "hand/" + anim) : null; }
+        public Sprite[][] CollarGrid(string anim) => Grid(BodyFolder(anim) + "collar/" + anim);
+        public Sprite[][] HandGrid(string anim) => Grid(BodyFolder(anim) + "hand/" + anim);
         public Texture2D Mask(string anim) { return SpriteSheet.TryLoad(sheets + anim + "-mask"); }
 
         Sprite[][] Grid(string path)

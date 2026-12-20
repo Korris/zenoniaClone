@@ -1,0 +1,189 @@
+import json, math, heapq
+from pathlib import Path
+import matplotlib.pyplot as plt
+from matplotlib.patches import Polygon as MP, Rectangle, Patch
+from matplotlib.lines import Line2D
+from shapely.geometry import Polygon, LineString, Point, box
+from shapely.ops import unary_union
+from shapely.prepared import prep
+from PIL import Image
+p=Path('/mnt/data')
+for n in ['castle-front_1.webp','arrival_1.webp','checker-plaza_1.webp','field-f4-macaron_1.webp','sc-v4-M2-overview-1(1).webp','4f80d2d7-1c57-4b6c-93cf-1c8cc1b812b9.webp']:
+    with Image.open(p/n) as im: print(n,im.size)
+def road(id,kind,w,pts): return dict(id=id,kind=kind,width=w,polyline=pts)
+def field(id,mob,lv,poly,spawn):return dict(id=id,monster=mob,lv=lv,count=len(spawn),polygon=poly,spawn=spawn)
+def zone(id,name,kind,poly):return dict(id=id,name=name,kind=kind,polygon=poly)
+D={
+ 'version':'M2 Layout V5.0','map':{'name':'Royal Sugar Palace','width':96,'height':96,'tile_px':64,'hero_height_tiles':2.2,'origin':'top-left; x right, y down; continuous tile coordinates; cells 0..95'},
+ 'style':'Vivid Chibi Fantasy — Hand-Painted Cel V1.0',
+ 'roads':[
+ road('R01','main',4,[[0,70],[9,70],[15,73],[20,76]]),
+ road('R02','main',4.5,[[40,78],[46,85],[56,89],[69,89],[75,83]]),
+ road('R03','main',4.5,[[66,65],[62,59],[53,56],[44,56],[35,61],[25,61],[16,55],[13,47]]),
+ road('R04','main',4.5,[[28,34],[34,41],[40,44],[48,39],[48,35]]),
+ road('R05','exit',4.5,[[66,30],[73,32],[79,39],[88,40],[96,40]]),
+ road('S01','optional',3,[[9,70],[9,75],[9,79]]),
+ road('S02','optional',3,[[53,56],[51,62],[51,66]]),
+ road('S03','optional',3,[[23,36],[23,26],[23,23],[20,20]]),
+ road('S04','optional_postboss',3.5,[[73,32],[78,27],[81,23]]),
+ road('S05','optional',3,[[16,55],[20,53]]),
+ road('S06','optional',3,[[53,56],[58,52],[59,48]])],
+ 'zones':[
+ zone('Z01','Arrival / staging','safe',[[0,65],[9,65],[12,68],[12,72],[9,75],[0,75]]),
+ zone('Z02','Royal reward garden','reward',[[75,13],[85,11],[91,16],[91,23],[85,27],[77,26],[74,21]]),
+ zone('Z03','Duchess arena','boss',[[33,18],[63,18],[66,22],[66,31],[62,35],[34,35],[30,31],[30,22]]),
+ zone('Z04','East portal staging','safe',[[88,36],[96,36],[96,44],[88,44]]),
+ zone('W01','Southern rest clearing','walkable_grass',[[55,90],[67,90],[69,94],[66,96],[56,96],[54,94]]),
+ zone('W02','West exploration clearing','walkable_grass',[[18,50],[23,49],[27,51],[26,55],[21,56],[18,54]]),
+ zone('W03','Central exploration grove','walkable_grass',[[56,43],[64,41],[68,44],[67,49],[62,51],[57,50]]),
+ zone('D01','Western candy thicket','decor',[[0,1],[5,1],[5,25],[0,28]]),
+ zone('D02','North palace grounds','decor',[[25,1],[72,1],[72,4],[25,4]]),
+ zone('D03','Central royal hedge','decor',[[33,48],[46,48],[50,49],[50,52],[37,53]]),
+ zone('D04','Southern candy grove','decor',[[18,92],[48,91],[54,94],[54,96],[18,96]]),
+ zone('D05','Eastern boundary grove','decor',[[90,48],[96,48],[96,95],[88,95],[88,84],[89,64]]),
+ zone('D06','Western middle grove','decor',[[0,30],[6,29],[6,46],[10,54],[9,63],[0,63]]),
+ zone('D07','Northeast outer hedge','decor',[[92,0],[96,0],[96,34],[92,32]]),
+ zone('D08','Royal orchard buffer','decor',[[70,45],[84,46],[87,53],[84,60],[73,59],[69,53]])],
+ 'fields':[
+ field('F4A','MacaronHopper',22,[[20,72],[25,67],[35,67],[41,72],[40,81],[34,84],[23,83],[19,78]],[[25,71],[31,70],[36,72],[23,76],[29,76],[35,77],[27,80],[35,81]]),
+ field('F4B','MacaronHopper',22,[[4,80],[9,78],[13,82],[13,89],[9,93],[4,91],[3,85]],[[7,82],[10,85],[6,87],[9,89]]),
+ field('F5A','SugarKnight',23,[[63,67],[68,63],[79,64],[84,70],[83,79],[78,84],[68,83],[63,78]],[[69,67],[75,67],[80,71],[67,72],[74,73],[80,77],[68,79],[75,80]]),
+ field('F5B','SugarKnight',23,[[46,68],[50,65],[56,65],[59,69],[58,76],[52,79],[46,75]],[[50,68],[55,68],[49,72],[54,72],[51,75],[56,75]]),
+ field('F6A','RoyalCakeGolem',24,[[8,32],[13,27],[22,27],[28,32],[28,40],[21,46],[13,47],[8,42]],[[14,30],[20,30],[24,33],[11,35],[17,36],[24,39],[13,41],[19,43]]),
+ field('F6B','RoyalCakeGolem',24,[[6,12],[10,7],[19,7],[23,12],[22,19],[17,22],[9,21],[6,17]],[[11,11],[18,11],[10,17],[17,17]])],
+ 'field_traversals':[
+ road('T04','dirt_main',4,[[20,76],[29,75],[40,78]]),
+ road('T05','dirt_main',4,[[75,83],[74,76],[72,70],[66,65]]),
+ road('T06','dirt_main',4,[[13,47],[16,40],[23,36],[28,34]])],
+ 'landmarks':[
+ {'id':'L01','name':'Castle V5.0','sprite':'20 replacement: approved Castle V5.0 incl walls and stairs','visual_rect':[27,4,69,18],'solid_rect':[27,12,69,15],'stairs_walkable_rect':[44,15,52,18],'door':[48,15]},
+ {'id':'L02','name':'Royal court lamps','sprite':16,'positions':[[32,20],[64,20],[32,33],[64,33]]},
+ {'id':'L03','name':'Macaron garden chest','sprite':25,'position':[7,91]},
+ {'id':'L04','name':'Knight supply chest','sprite':25,'position':[57,70]},
+ {'id':'L05','name':'Golem royal cache','sprite':24,'position':[19,19]},
+ {'id':'L06','name':'Royal reward chest','sprite':24,'position':[85,19]},
+ {'id':'L07','name':'Royal reward garden medallion','sprite':62,'position':[81,21],'flat':True},
+ {'id':'L08','name':'Watchpost pair','sprite':17,'positions':[[42,89],[48,93]]},
+ {'id':'L09','name':'Candy sentinels','sprite':60,'positions':[[37,49],[46,49]]},
+ {'id':'L10','name':'East checker portal pad','sprite':None,'terrain':'checkerboard','center':[92,40],'radius':4},
+ {'id':'L11','name':'Royal floral medallion','sprite':61,'position':[48,25],'flat':True}],
+ 'boss':{'id':'B01','monster':'DuchessMarzipan','lv':25,'count':1,'spawn':[48,25],'zone':'Z03'},
+ 'portals':[
+ {'id':'PW','edge':'west','tile_range':{'x':[0,0],'y':[68,71]},'arrival':[6,70],'target':'Sweet Citadel 1 east portal','clearance_tiles':5},
+ {'id':'PE','edge':'east','tile_range':{'x':[95,95],'y':[37,42]},'arrival':[89,40],'target':'Archbaker Chronos west portal','clearance_tiles':5,'requires':'B01 defeated'}],
+ 'gates':[{'id':'G01','road':'R05','center':[70,31.14],'block_radius':3.5,'rule':'block exit branch until B01 defeated','physical_gate':False}],
+ 'elevation':{'default':0,'cliffs':[],'transitions':[],'castle_stairs':'walkable decorative stairs; door interaction only; no second elevation'},
+ 'navigation':{'walkable':'union of roads, fields, safe/reward/boss zones and castle stairs; subtract solid landmark footprints; all other grass decorative collision; no global grass shortcut','spawn_min_distance_tiles':2,'portal_clearance_tiles':5,'main_path_order':['R01','T04','R02','T05','R03','T06','R04','Z03','R05'],'side_paths':['S01','S02','S03','S04','S05','S06'],'boundary':'all edges blocked except PW and PE; avoid collision in safe zones','grass_clearings':'W01-W03 walkable; props at perimeter only','field_route_not_paved':True,'props_allowed':'decorative grass, field rims outside spawn and path clearances; no blocking in arena or roads; flat decals allowed','boss_leash':'Z03','mob_leash':'own field; runtime separation and attack slots required'}
+}
+# path and field checks
+roads={r['id']:r for r in D['roads']+D['field_traversals']}
+fieldsh={f['id']:Polygon(f['polygon']) for f in D['fields']}
+zone_sh={z['id']:Polygon(z['polygon']) for z in D['zones']}
+roadsh={r['id']:LineString(r['polyline']).buffer(r['width']/2,cap_style=2,join_style=1) for r in D['roads']}
+# castle stairs only, body unwalkable. continuous bounds
+walk=unary_union(list(roadsh.values())+list(fieldsh.values())+[zone_sh[z['id']] for z in D['zones'] if z['kind']!='decor']+[box(44,15,52,18)]).difference(box(27,12,69,15)).intersection(box(0,0,96,96))
+print('walk',walk.geom_type, 'area',walk.area)
+for f in D['fields']:
+    points=[Point(s) for s in f['spawn']]; poly=fieldsh[f['id']]
+    print(f['id'],'area',poly.area,'edge clearance',min(round(poly.boundary.distance(q),2) for q in points),'min separation',min(round(q.distance(t),2) for i,q in enumerate(points) for t in points[i+1:]))
+    assert all(poly.covers(q) for q in points)
+    assert min(q.distance(t) for i,q in enumerate(points) for t in points[i+1:])>=2
+for a in D['fields']:
+    for b in D['fields']:
+        if a['id']<b['id']: assert fieldsh[a['id']].intersection(fieldsh[b['id']]).area==0
+for z in D['zones']:
+    if z['kind']=='decor':
+        overlap=zone_sh[z['id']].intersection(walk).area
+        if overlap>0.01: print('decor overlap',z['id'],overlap)
+# BFS 4 connected cell centers; Dijkstra approximate route with 8 neighbors no corner cutting
+import numpy as np
+P=prep(walk)
+grid=np.array([[P.covers(Point(x+.5,y+.5)) for x in range(96)] for y in range(96)])
+def flood(g,start):
+    seen={start}; q=[start]
+    for x,y in q:
+        for nx,ny in ((x+1,y),(x-1,y),(x,y+1),(x,y-1)):
+            if 0<=nx<96 and 0<=ny<96 and g[ny,nx] and (nx,ny) not in seen:seen.add((nx,ny));q.append((nx,ny))
+    return seen
+seen=flood(grid,(6,70)); print('grid reachable',len(seen),'walkable',grid.sum())
+for id in ['F4A','F5A','F6A']:
+    g=grid.copy(); poly=fieldsh[id]
+    for y in range(96):
+        for x in range(96):
+            if poly.covers(Point(x+.5,y+.5)):g[y,x]=False
+    print('remove',id,'boss reachable?',(48,25) in flood(g,(6,70)))
+# gate and portal verification
+g=grid.copy()
+for y in range(96):
+    for x in range(96):
+        if math.dist((x+.5,y+.5),(70,31.14))<=3.5:g[y,x]=False
+locked=flood(g,(6,70));print('locked gate: boss reachable', (48,25) in locked,'east reachable',(95,40) in locked)
+assert (48,25) in locked and (95,40) not in locked
+for f in D['fields']:
+    for s in f['spawn']:
+        assert box(0,68,1,72).distance(Point(s))>=5 and box(95,37,96,43).distance(Point(s))>=5
+for l in D['landmarks']:
+    for s in l.get('positions',[l.get('position')]):
+        if s is not None: assert box(0,68,1,72).distance(Point(s))>=5 and box(95,37,96,43).distance(Point(s))>=5
+# distance approximate on intended centerline
+length=lambda a:sum(math.dist(x,y) for x,y in zip(a,a[1:]))
+main=sum(length(roads[k]['polyline']) for k in ['R01','T04','R02','T05','R03','T06','R04'])+10
+exitdist=math.dist([48,25],[66,30])+length(roads['R05']['polyline'])
+print('main length',main,'full',main+exitdist,'from spawn',main+exitdist-6)
+# export json and plot
+(p/'sweet-citadel-2-layout-v5.json').write_text(json.dumps(D,ensure_ascii=False,indent=2))
+fig,ax=plt.subplots(figsize=(12,13.2),facecolor='#f5f3ee');ax.set_facecolor('#a9c47d')
+colors={'safe':'#b4dcf0','reward':'#b0c9c1','walkable_grass':'#d2e4a9','boss':'#efa7bd','decor':'#6c9c57'}
+for z in D['zones']:
+    ax.add_patch(MP(z['polygon'],closed=True,facecolor=colors[z['kind']],edgecolor='#476c42' if z['kind']=='decor' else '#59615b',lw=1.1,zorder=1))
+for r in D['roads']:
+    poly=roadsh[r['id']]; x,y=poly.exterior.xy; c={'main':'#f9e0b7','optional':'#f4e9cb','exit':'#f3c37f','optional_postboss':'#ead3a9'}[r['kind']]
+    ax.fill(x,y,color=c,ec='#ac8656',lw=.8,zorder=2)
+for f in D['fields']:
+    c={'MacaronHopper':'#f6d889','SugarKnight':'#e9b56f','RoyalCakeGolem':'#d7b9e8'}[f['monster']]
+    ax.add_patch(MP(f['polygon'],closed=True,facecolor=c,edgecolor='#8c744d',lw=1.4,zorder=3))
+    xs,ys=zip(*f['spawn']);ax.scatter(xs,ys,s=26,c='#563b31',edgecolors='white',lw=.6,zorder=6)
+    label_pos={'F4A':(31,68.7),'F4B':(7.9,79.7),'F5A':(75,65.3),'F5B':(52.5,66.6),'F6A':(18,28.5),'F6B':(15,8.4)}[f['id']]
+    ax.text(*label_pos,f"{f['id']}  Lv{f['lv']} · {f['count']}",ha='center',va='center',fontsize=8.5,fontweight='bold',zorder=8,bbox=dict(fc=c,ec='none',pad=1.1,alpha=.9))
+# centerline dashed for entire route, no pavement in fields
+for r in D['roads']+D['field_traversals']:
+    xy=r['polyline'];x,y=zip(*xy); mainr=r['kind'] in ['main','dirt_main'];color='#b45b35' if mainr else ('#9d6a3a' if r['kind'] in ['exit','optional_postboss'] else '#6a655a')
+    ax.plot(x,y,ls=(0,(3,3)),color=color,lw=1.5,zorder=4,alpha=.9)
+    if mainr or r['kind']=='exit':
+        a,b=xy[-2:]; t=.57; q=(a[0]+(b[0]-a[0])*t,a[1]+(b[1]-a[1])*t); u=(a[0]+(b[0]-a[0])*(t+.22),a[1]+(b[1]-a[1])*(t+.22));ax.annotate('',xy=u,xytext=q,arrowprops=dict(arrowstyle='-|>',color=color,lw=1.8),zorder=5)
+# castle
+ax.add_patch(Rectangle((27,4),42,14,facecolor='#8b647e',edgecolor='#4a3b4e',lw=1.5,zorder=5));ax.add_patch(Rectangle((44,15),8,3,facecolor='#eeb2c1',edgecolor='#fff0d5',lw=1.2,zorder=6));ax.text(48,10.5,'L01  CASTLE V5.0\n42 × 14 tiles',ha='center',va='center',color='white',fontsize=12,fontweight='bold',zorder=7)
+ax.text(48,16.4,'stairs',ha='center',va='center',fontsize=7,zorder=7)
+ax.scatter([48],[25],marker='*',s=290,c='#c22f68',edgecolors='white',lw=1,zorder=9);ax.text(48,29,'B01  DUCHESS MARZIPAN\nLv25 · Boss arena',ha='center',va='center',fontsize=10,fontweight='bold',zorder=8)
+# portal pad and gates
+ax.add_patch(plt.Circle((92,40),4,fc='#f6d4d8',ec='#a56a81',lw=1.4,zorder=3));ax.plot([0,0],[68,72],lw=6,color='#2673bf',solid_capstyle='butt',zorder=8);ax.plot([96,96],[37,43],lw=6,color='#2673bf',solid_capstyle='butt',zorder=8)
+ax.scatter([6,89],[70,40],marker='^',s=100,c='#2673bf',edgecolor='white',lw=.8,zorder=9)
+ax.text(2,66,'WEST / MAP 1',ha='left',va='center',fontsize=9,fontweight='bold',color='#174a82',zorder=9)
+ax.text(94,34.5,'EAST / NEXT MAP',ha='right',va='center',fontsize=9,fontweight='bold',color='#174a82',zorder=9)
+ax.scatter([70],[31.14],marker='X',s=90,c='#b52838',edgecolor='white',lw=.8,zorder=8);ax.text(72,29.3,'G01',fontsize=8,fontweight='bold',color='#9e2531',zorder=9)
+for l in D['landmarks']:
+    if l['id'] in ['L01','L10','L11']:continue
+    pts=l.get('positions',[l.get('position')]);
+    for x,y in pts:
+        marker='s' if l['sprite'] in [24,25] else ('D' if l['sprite']==62 else 'o')
+        ax.scatter([x],[y],marker=marker,s=60,c='#956a3b' if marker=='s' else '#f8e99d',edgecolors='#624938',lw=.9,zorder=7)
+    if l['id'] in ['L03','L04','L05','L06']:
+        x,y=pts[0];ax.text(x+1,y+1.1,l['id'],fontsize=7,zorder=8,color='#5d3b21',fontweight='bold')
+for z in D['zones']:
+    if z['kind']=='walkable_grass':
+        x,y=zone_sh[z['id']].representative_point().coords[0];ax.text(x,y,z['id'],fontsize=8,ha='center',va='center',color='#476442',fontweight='bold',zorder=7)
+ax.text(82,14,'Z02  REWARD\nGARDEN',fontsize=9,ha='center',va='center',fontweight='bold',zorder=8)
+for z in D['zones']:
+    if z['kind']=='decor':
+        x,y=zone_sh[z['id']].representative_point().coords[0];ax.text(x,y,z['id'],fontsize=8,ha='center',va='center',color='#e6efda',fontweight='bold')
+# road labels in safe readable locations
+for label,xy in {'R01':(16,70),'R02':(57,87),'R03':(43,54),'R04':(40,42),'R05':(82,38),'S01':(5.5,76),'S02':(53,61),'S03':(25,24),'S04':(80,30)}.items():
+    ax.text(*xy,label,fontsize=7.5,ha='center',va='center',color='#69472e',fontweight='bold',zorder=9,bbox=dict(fc='#fff3dc',ec='none',pad=.7,alpha=.85))
+ax.set_xlim(0,96);ax.set_ylim(96,0);ax.set_aspect('equal');ax.set_xticks(range(0,97,8));ax.set_yticks(range(0,97,8));ax.xaxis.tick_top();ax.tick_params(labelsize=9,colors='#455849',length=0,pad=5);ax.grid(color='#fff',alpha=.22,lw=.7);ax.set_axisbelow(False)
+for s in ax.spines.values():s.set_color('#496348');s.set_linewidth(1.1)
+fig.text(.09,.975,'SWEET CITADEL 2  /  LEVEL LAYOUT V5.0',fontsize=20,fontweight='bold',color='#2e4136',ha='left')
+fig.text(.09,.95,'Royal Sugar Palace  ·  96 × 96 tiles  ·  64 px/tile  ·  design guide, not final art',fontsize=11,color='#52665a')
+legend=[Patch(fc='#f9e0b7',ec='#ac8656',label='Main road'),Patch(fc='#f4e9cb',ec='#ac8656',label='Side road'),Patch(fc='#f3c37f',ec='#ac8656',label='Post-boss exit'),Patch(fc='#f6d889',label='Lv22 Macaron'),Patch(fc='#e9b56f',label='Lv23 Knight'),Patch(fc='#d7b9e8',label='Lv24 Golem'),Patch(fc='#efa7bd',label='Boss arena'),Patch(fc='#8b647e',label='Castle'),Patch(fc='#6c9c57',label='Dense decor'),Patch(fc='#b4dcf0',label='Safe zone'),Patch(fc='#b0c9c1',label='Reward garden'),Patch(fc='#d2e4a9',label='Walkable grass'),Line2D([],[],marker='o',ls='',color='#563b31',label='Mob spawn'),Line2D([],[],marker='s',ls='',color='#956a3b',label='Chest'),Line2D([],[],marker='^',ls='',color='#2673bf',label='Arrival'),Line2D([],[],marker='X',ls='',color='#b52838',label='Boss gate')]
+fig.legend(handles=legend,loc='lower center',bbox_to_anchor=(.5,.025),ncol=5,frameon=False,fontsize=9,columnspacing=1.4)
+fig.subplots_adjust(left=.075,right=.95,top=.91,bottom=.115)
+fig.savefig(p/'sweet-citadel-2-layout-v5.png',dpi=180,facecolor=fig.get_facecolor());plt.close(fig)

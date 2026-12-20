@@ -2,77 +2,92 @@
  "props": [
   {
    "type": "scpCastleFacade",
-   "x": 85,
+   "x": 67,
    "y": 3
   },
   {
    "type": "scpCandyWallV",
-   "x": 85,
+   "x": 67,
    "y": 8
   },
   {
    "type": "scpCandyWallV",
-   "x": 85,
+   "x": 67,
    "y": 12
   },
   {
    "type": "scpCandyWallV",
-   "x": 85,
+   "x": 67,
    "y": 16
   },
   {
    "type": "scpCandyWallV",
-   "x": 85,
+   "x": 67,
    "y": 20
   },
   {
    "type": "scpCandyWallV",
-   "x": 85,
+   "x": 67,
    "y": 24
   },
   {
    "type": "scpCandyWallV",
-   "x": 85,
+   "x": 67,
    "y": 28
   },
   {
    "type": "scpCandyWallV",
-   "x": 116,
+   "x": 98,
    "y": 8
   },
   {
    "type": "scpCandyWallV",
-   "x": 116,
+   "x": 98,
    "y": 12
   },
   {
    "type": "scpCandyWallV",
-   "x": 116,
+   "x": 98,
    "y": 16
   },
   {
    "type": "scpCandyWallV",
-   "x": 116,
+   "x": 98,
    "y": 20
   },
   {
    "type": "scpCandyWallV",
-   "x": 116,
+   "x": 98,
    "y": 24
   },
   {
    "type": "scpCandyWallV",
-   "x": 116,
+   "x": 98,
    "y": 28
   },
   {
    "type": "scpCandyTower",
-   "x": 85,
+   "x": 67,
    "y": 30
   },
   {
    "type": "scpCandyTower",
-   "x": 115,
+   "x": 70,
+   "y": 30
+  },
+  {
+   "type": "scpCandyTower",
+   "x": 78,
+   "y": 30
+  },
+  {
+   "type": "scpCandyTower",
+   "x": 97,
+   "y": 30
+  },
+  {
+   "type": "scpCandyWallH",
+   "x": 80,
    "y": 30
   },
   {
@@ -82,47 +97,32 @@
   },
   {
    "type": "scpCandyWallH",
-   "x": 94,
-   "y": 30
-  },
-  {
-   "type": "scpCandyWallH",
-   "x": 97,
-   "y": 30
-  },
-  {
-   "type": "scpCandyTower",
-   "x": 104,
-   "y": 30
-  },
-  {
-   "type": "scpCandyTower",
-   "x": 112,
+   "x": 90,
    "y": 30
   },
   {
    "type": "scpCastleTerraceStairs",
-   "x": 106,
+   "x": 72,
    "y": 33
   },
   {
    "type": "scpWaferBridge",
-   "x": 42,
+   "x": 52,
    "y": 22
   },
   {
    "type": "scpWaferBridge",
-   "x": 42,
-   "y": 53
+   "x": 38,
+   "y": 45
   },
   {
    "type": "scpWaferBridge",
-   "x": 42,
-   "y": 83
+   "x": 21,
+   "y": 68
   },
   {
    "type": "scpSugarGate",
-   "x": 70,
+   "x": 23,
    "y": 92
   },
   {
@@ -187,198 +187,208 @@
   },
   {
    "type": "scpCandyFenceH",
-   "x": 52,
-   "y": 23
+   "x": 102,
+   "y": 6
   },
   {
    "type": "scpCandyFenceH",
-   "x": 56,
-   "y": 23
+   "x": 106,
+   "y": 6
   },
   {
    "type": "scpCandyFenceH",
-   "x": 60,
-   "y": 23
+   "x": 110,
+   "y": 6
   },
   {
    "type": "scpCandyFenceH",
-   "x": 62,
-   "y": 23
+   "x": 112,
+   "y": 6
   },
   {
    "type": "scpCandyFenceH",
-   "x": 52,
-   "y": 29
+   "x": 102,
+   "y": 12
   },
   {
    "type": "scpCandyFenceH",
-   "x": 53,
-   "y": 29
+   "x": 103,
+   "y": 12
   },
   {
    "type": "scpCandyFenceH",
-   "x": 62,
-   "y": 29
+   "x": 112,
+   "y": 12
   },
   {
    "type": "scpCandyFenceV",
-   "x": 52,
-   "y": 27
+   "x": 102,
+   "y": 10
   },
   {
    "type": "scpCandyFenceV",
-   "x": 52,
-   "y": 28
+   "x": 102,
+   "y": 11
   },
   {
    "type": "scpCandyFenceV",
-   "x": 65,
-   "y": 27
+   "x": 115,
+   "y": 10
   },
   {
    "type": "scpCandyFenceV",
-   "x": 65,
-   "y": 28
-  },
-  {
-   "type": "scpCandyFenceH",
-   "x": 53,
-   "y": 34
-  },
-  {
-   "type": "scpCandyFenceH",
-   "x": 57,
-   "y": 34
-  },
-  {
-   "type": "scpCandyFenceH",
-   "x": 61,
-   "y": 34
-  },
-  {
-   "type": "scpCandyFenceH",
-   "x": 65,
-   "y": 34
-  },
-  {
-   "type": "scpCandyFenceH",
-   "x": 66,
-   "y": 34
-  },
-  {
-   "type": "scpCandyFenceH",
-   "x": 53,
-   "y": 45
-  },
-  {
-   "type": "scpCandyFenceH",
-   "x": 54,
-   "y": 45
-  },
-  {
-   "type": "scpCandyFenceH",
-   "x": 63,
-   "y": 45
-  },
-  {
-   "type": "scpCandyFenceH",
-   "x": 66,
-   "y": 45
-  },
-  {
-   "type": "scpCandyFenceV",
-   "x": 53,
-   "y": 38
-  },
-  {
-   "type": "scpCandyFenceV",
-   "x": 53,
-   "y": 42
-  },
-  {
-   "type": "scpCandyFenceV",
-   "x": 53,
-   "y": 44
-  },
-  {
-   "type": "scpCandyFenceV",
-   "x": 69,
-   "y": 38
-  },
-  {
-   "type": "scpCandyFenceV",
-   "x": 69,
-   "y": 42
-  },
-  {
-   "type": "scpCandyFenceV",
-   "x": 69,
-   "y": 44
-  },
-  {
-   "type": "scpCandyFenceH",
-   "x": 24,
-   "y": 85
-  },
-  {
-   "type": "scpCandyFenceH2",
-   "x": 33,
-   "y": 85
-  },
-  {
-   "type": "scpCandyFenceH2",
-   "x": 34,
-   "y": 85
-  },
-  {
-   "type": "scpCandyFenceH",
-   "x": 24,
-   "y": 91
+   "x": 115,
+   "y": 11
   },
   {
    "type": "scpCandyFenceH",
    "x": 28,
-   "y": 91
+   "y": 70
+  },
+  {
+   "type": "scpCandyFenceH",
+   "x": 30,
+   "y": 70
+  },
+  {
+   "type": "scpCandyFenceH",
+   "x": 40,
+   "y": 70
+  },
+  {
+   "type": "scpCandyFenceH",
+   "x": 44,
+   "y": 70
+  },
+  {
+   "type": "scpCandyFenceH",
+   "x": 28,
+   "y": 84
   },
   {
    "type": "scpCandyFenceH",
    "x": 32,
-   "y": 91
+   "y": 84
+  },
+  {
+   "type": "scpCandyFenceH",
+   "x": 36,
+   "y": 84
+  },
+  {
+   "type": "scpCandyFenceH",
+   "x": 40,
+   "y": 84
+  },
+  {
+   "type": "scpCandyFenceH",
+   "x": 44,
+   "y": 84
   },
   {
    "type": "scpCandyFenceV",
-   "x": 24,
-   "y": 89
+   "x": 28,
+   "y": 74
   },
   {
    "type": "scpCandyFenceV",
-   "x": 24,
-   "y": 90
+   "x": 28,
+   "y": 78
   },
   {
    "type": "scpCandyFenceV",
-   "x": 35,
-   "y": 89
+   "x": 28,
+   "y": 82
   },
   {
    "type": "scpCandyFenceV",
-   "x": 35,
-   "y": 90
+   "x": 28,
+   "y": 83
+  },
+  {
+   "type": "scpCandyFenceV",
+   "x": 47,
+   "y": 74
+  },
+  {
+   "type": "scpCandyFenceV",
+   "x": 47,
+   "y": 78
+  },
+  {
+   "type": "scpCandyFenceV",
+   "x": 47,
+   "y": 82
+  },
+  {
+   "type": "scpCandyFenceV",
+   "x": 47,
+   "y": 83
+  },
+  {
+   "type": "scpCandyFenceH",
+   "x": 3,
+   "y": 4
+  },
+  {
+   "type": "scpCandyFenceH",
+   "x": 7,
+   "y": 4
+  },
+  {
+   "type": "scpCandyFenceH",
+   "x": 11,
+   "y": 4
+  },
+  {
+   "type": "scpCandyFenceH",
+   "x": 3,
+   "y": 10
+  },
+  {
+   "type": "scpCandyFenceH2",
+   "x": 12,
+   "y": 10
+  },
+  {
+   "type": "scpCandyFenceH2",
+   "x": 13,
+   "y": 10
+  },
+  {
+   "type": "scpCandyFenceV",
+   "x": 3,
+   "y": 8
+  },
+  {
+   "type": "scpCandyFenceV",
+   "x": 3,
+   "y": 9
+  },
+  {
+   "type": "scpCandyFenceV",
+   "x": 14,
+   "y": 8
+  },
+  {
+   "type": "scpCandyFenceV",
+   "x": 14,
+   "y": 9
   },
   {
    "type": "scpRoyalBakery",
-   "x": 2,
-   "y": 36
+   "x": 13,
+   "y": 39
   },
   {
    "type": "scpChessHorseWhite",
-   "x": 55,
-   "y": 37
+   "x": 30,
+   "y": 78
   },
   {
    "type": "scpChessHorseDark",
-   "x": 66,
-   "y": 37
+   "x": 41,
+   "y": 78
   }
  ]
 }

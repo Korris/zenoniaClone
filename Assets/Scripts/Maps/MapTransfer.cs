@@ -181,6 +181,21 @@ namespace ZenoniaProto
                 SnapCamera();
                 return;
             }
+            // The separate local comparison map reuses the same two neighbouring areas.
+            if (MapRegistry.Current is ChristmasHarbor3Map) returnToSquare = true;
+            if (returnToSquare && portal.TargetMapId == ChristmasHarborMap.MapId)
+            {
+                bool west = MapRegistry.Current.Id == FrostHollowLayout.ChristmasId;
+                portal = new MapPortal(portal.Tx, portal.Ty, ChristmasHarbor3Map.MapId, west ? 1 : 45, west ? 11 : 13);
+                returnToSquare = false;
+            }
+            if (MapRegistry.Current is ChristmasHarbor2Map) returnToHarbor2 = true;
+            if (returnToHarbor2 && portal.TargetMapId == ChristmasHarborMap.MapId)
+            {
+                bool west = MapRegistry.Current.Id == FrostHollowLayout.ChristmasId;
+                portal = new MapPortal(portal.Tx, portal.Ty, ChristmasHarbor2Map.MapId, west ? 12 : 39, west ? 12 : 7);
+                returnToHarbor2 = false;
+            }
             Instant(portal.TargetMapId);
             HeroController h = GameSession.Hero;
             if (h == null) return;
@@ -188,5 +203,6 @@ namespace ZenoniaProto
             gate.Disarm(); // just placed: step off the triggers first
             SnapCamera();
         }
+        bool returnToHarbor2, returnToSquare;
     }
 }

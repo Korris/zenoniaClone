@@ -138,7 +138,15 @@ namespace ZenoniaProto
         }
 
         /// <summary>Figure scale with the crowd variation (layered heroes only: the other paths keep their exact size).</summary>
-        float FigureK { get { return FigureScale * (layered != null ? crowdScale : 1f); } }
+        float FigureK
+        {
+            get
+            {
+                float k = FigureScale * (layered != null ? crowdScale : 1f);
+                return VisualPresetManager.AnimeLight && GameSession.Hero && GameSession.Hero.View == this
+                    ? k * VisualPresetManager.HeroArtScale : k;
+            }
+        }
 
         int LayeredFrameCount(string anim)
         {
@@ -197,6 +205,9 @@ namespace ZenoniaProto
         }
 
         /// <summary>The main hand holds something: a non-offhand part with an item (SetEquipmentGear / SetGear), or no paper-doll parts at all.</summary>
+        internal bool UsesGreatsword => layered != null && layered.Set.HasAnim("cyclone");
+        internal int AnimalBladeTier => weaponArt;
+        internal Sprite AnimalBlade => LayeredWeaponOn && !HideHeldGear ? layered.Set.Weapon("weapon", 0, weaponArt) : null;
         bool LayeredWeaponOn { get { return parts.Count == 0 || parts.Exists(p => !p.Spec.IsOffhand && !p.Empty); } }
 
         /// <summary>A skill pose's frame is counted on its classic sheet: spread it over the painted attack's frames.</summary>

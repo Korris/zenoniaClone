@@ -41,6 +41,7 @@ namespace ZenoniaProto
             var go = new GameObject("SunshoreAmbience");
             go.transform.SetParent(mapRoot, false);
             var a = go.AddComponent<SunshoreAmbience>();
+            if (!ReleaseBuild.IsRelease) go.AddComponent<VisualPresetManager>();
             a.map = map;
             a.tiles = map as TileMapBase;
             SunshoreGroundCover.Build(mapRoot);   // free-placed ground cover + grass-edge pieces (13/12 depth pass), static meshes
@@ -48,7 +49,24 @@ namespace ZenoniaProto
             a.GradeDecor(mapRoot);
             a.BuildFoam();
             a.BuildFalls();
-            a.BuildRays();
+            // 16/12/2026 beach trial (user: "áp dụng cho bãi biển thử"): the Sweet Citadel 2 world-light rig (light map, world shafts, air particles,
+            // unit light, vignette, water glints) with the Sunshore preset replaces the old god rays; `--old-beach-light` keeps the old look (A/B)
+            WorldLightPreset pr = System.Array.IndexOf(System.Environment.GetCommandLineArgs(), "--old-beach-light") < 0 ? WorldLightPreset.For(map.Id) : null;
+            if (pr != null && SunshoreBeachMap.Is(map.Id))   // fields of THIS half (the preset is shared by both halves)
+            {
+                var zs = map.Id == SunshoreBeachMap.Beach1Id ? MapSpawnTable.SunshoreBeach1 : MapSpawnTable.SunshoreBeach2;
+                var rects = new Rect[zs.Length];
+                for (int i = 0; i < zs.Length; i++) rects[i] = new Rect(zs[i].Tx, zs[i].Ty, zs[i].W, zs[i].H);
+                pr.Fields = rects;
+                pr.MapW = map.Width; pr.MapH = map.Height; pr.ShaftRows = Mathf.CeilToInt((map.Height - 6f) / 12.5f) + 1;
+                TileMapBase tm = map as TileMapBase;
+                pr.SkipShaft = tm == null ? null : (System.Func<Vector2, bool>)(t =>   // shaft centre on / next to the sea
+                {
+                    for (int dy = -1; dy <= 1; dy++) for (int dx = -1; dx <= 1; dx++) if (tm.CharAt((int)t.x + dx, (int)t.y + dy) == 'w') return true;
+                    return false;
+                });
+            }
+            if (!WorldLightRig.Build(mapRoot, map, pr)) a.BuildRays();
             a.BuildPools();
         }
 

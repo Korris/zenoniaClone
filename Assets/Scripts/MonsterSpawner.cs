@@ -18,6 +18,7 @@ namespace ZenoniaProto
         Zone homeZone;
         FrostHollowMap.Zone[] zones;
         List<float>[] pending;
+        float bossTimer = -1f; // ms until the boss returns (BossAlwaysRespawns maps only), < 0 = none pending
 
         public static void SpawnAll(Transform parent)
         {
@@ -27,6 +28,8 @@ namespace ZenoniaProto
             spawner.mapId = MapRegistry.Current.Id;
             spawner.homeZone = Zone.Main;
             spawner.zones = MapSpawnTable.ZonesFor(spawner.mapId);
+            if (SunshoreBeachMap.Is(spawner.mapId))
+                spawner.zones = MixBeachCamps(spawner.zones);
             spawner.pending = new List<float>[spawner.zones.Length];
             if (Zone.Main != null) Zone.Main.Spawner = spawner;
             for (int z = 0; z < spawner.zones.Length; z++)
@@ -38,6 +41,38 @@ namespace ZenoniaProto
             }
             spawner.SpawnBoss();
             WantedBossSpawner.Attach(go, Zone.Main, spawner.mapId); // online event boss of the day, if it stands on this map
+        }
+
+        // Deal each species across the whole beach, one slot per camp per round.
+        // A private slot per monster keeps the same mix on respawn without changing
+        // the shared camp definitions used by the world map and ambience.
+        static FrostHollowMap.Zone[] MixBeachCamps(FrostHollowMap.Zone[] camps)
+        {
+            var deck = new List<string>();
+            var order = new int[camps.Length];
+            int rounds = 0;
+            for (int i = 0; i < camps.Length; i++)
+            {
+                // Insert into a random position in the camp order.
+                int j = Random.Range(0, i + 1);
+                if (i != j) order[i] = order[j];
+                order[j] = i;
+                rounds = Mathf.Max(rounds, camps[i].Count);
+                for (int n = 0; n < camps[i].Count; n++) deck.Add(camps[i].Type);
+            }
+            deck.Sort(System.StringComparer.Ordinal);
+            var result = new FrostHollowMap.Zone[deck.Count];
+            int slot = 0;
+            for (int round = 0; round < rounds; round++)
+            foreach (int i in order)
+            {
+                var camp = camps[i];
+                if (round >= camp.Count) continue;
+                camp.Type = deck[slot];
+                camp.Count = 1;
+                result[slot++] = camp;
+            }
+            return result;
         }
 
         /// <summary>Places the map's boss at its home tile (no-op while a living boss exists or on a map without a boss).</summary>
@@ -60,6 +95,7 @@ namespace ZenoniaProto
         /// <summary>Schedules the replacement of a zone monster that just died (boss = zone -1 is ignored).</summary>
         public void OnDeath(int zone)
         {
+            if (zone < 0 && MapSpawnTable.BossAlwaysRespawns(mapId)) { bossTimer = MapSpawnTable.BossRespawnMs(mapId); return; } // temporary: boss back like a normal monster
             if (zone < 0 || zone >= pending.Length) return;
             pending[zone].Add(zones[zone].RespawnMs);
         }
@@ -74,13 +110,25 @@ namespace ZenoniaProto
         {
             FrostHollowMap.Zone zone = zones[z];
             Vector2 feet = Vector2.zero;
-            bool found = false;
-            for (int attempt = 0; attempt < 30 && !found; attempt++) // same 30 random tries as before, now rejecting spots near ANY hero
+            bool beach = SunshoreBeachMap.Is(mapId);
+            float best = -1f;
+            for (int attempt = 0; attempt < 30; attempt++)
             {
-                if (!FrostHollowMap.TryZoneSpot(zone, Vector2.zero, 0f, out feet)) continue;
-                found = !MapSpawnTable.NearEntrance(MapRegistry.Current, feet) && (minDist <= 0f || Zone.Main == null || !Zone.Main.Heroes.AnyWithin(feet, minDist));
+                Vector2 candidate;
+                if (!FrostHollowMap.TryZoneSpot(zone, Vector2.zero, 0f, out candidate)) continue;
+                if (MapSpawnTable.NearEntrance(MapRegistry.Current, candidate) ||
+                    (minDist > 0f && Zone.Main != null && Zone.Main.Heroes.AnyWithin(candidate, minDist))) continue;
+                if (!beach || homeZone == null) { feet = candidate; best = 0f; break; }
+
+                // Prefer a gap of three tiles. Keep the best available spot in narrow camps.
+                float gap = float.MaxValue;
+                foreach (var other in homeZone.Monsters)
+                    if (other != null && !other.IsDying)
+                        gap = Mathf.Min(gap, (candidate - other.Feet).sqrMagnitude);
+                if (gap > best) { best = gap; feet = candidate; }
+                if (best >= 9f * GameConfig.TileUnits * GameConfig.TileUnits) break;
             }
-            if (!found) return false;
+            if (best < 0f) return false;
             Monster m = Monster.Create(transform.parent, MonsterDef.ByType(zone.Type), feet, z);
             if (m != null) m.Passive = zone.Passive;
             return true;
@@ -90,6 +138,7 @@ namespace ZenoniaProto
         {
             Zone.Enter(homeZone);
             float dtMs = GameClock.Dt * 1000f;
+            if (bossTimer >= 0f && (bossTimer -= dtMs) < 0f) SpawnBoss();
             for (int z = 0; z < pending.Length; z++)
             {
                 List<float> timers = pending[z];

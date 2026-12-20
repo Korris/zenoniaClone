@@ -9,7 +9,7 @@ namespace ZenoniaProto
 {
     /// <summary>
     /// Player-build verification helper, active only when a command-line flag is present (normal play is unaffected):
-    ///   --class warrior|wizard|mechanic|assassin|cleric|fighter   skip the class select
+    ///   --class warrior|wizard|mechanic|assassin|cleric|archer   skip the class select
     ///   --tp tx,ty                        put the hero on a tile (and --face down|up|left|right)
     ///   --face8 DIR / --bot walk8 DIR     RO Soft 8 view directions (down-right...), see DebugCapture.Face8.cs; --hero-style classic = old paper doll
     ///   --tier N / --enhanced             gear tier / enhanced art
@@ -87,7 +87,7 @@ namespace ZenoniaProto
 
         public static void AttachIfRequested(GameObject root, GameSession gameSession)
         {
-            string[] args = Environment.GetCommandLineArgs();
+            string[] args = Bootstrap.LaunchArgs ?? Environment.GetCommandLineArgs();
             if (!Requested(args)) return;
             SaveStore.Enabled = false; // capture runs never touch the player's saves
             string saveRoot = Arg(args, "--save-root"); // a throw-away folder of its own: the run may write and delete saves there (--character-select-test)
@@ -276,6 +276,16 @@ namespace ZenoniaProto
             ChatHub.Receive(ChatChannel.Map, "Lina", "The shop is by the well.");
         }
 
+        IEnumerator ToggleHudAt(float start, float[] times)
+        {
+            foreach (float at in times)
+            {
+                while (Time.realtimeSinceStartup - start < at) yield return null;
+                Hud.ToggleVisibility();
+                Debug.Log("[Capture] HUD hidden=" + Hud.Hidden);
+            }
+        }
+
         IEnumerator CastSkills(float start)
         {
             foreach (float at in skillTimes)
@@ -335,6 +345,7 @@ namespace ZenoniaProto
             if (Array.IndexOf(Environment.GetCommandLineArgs(), "--create-face-test") >= 0) { yield return RunCreateFaceTest(); yield break; } // DebugCapture.CharacterCreateFace.cs
             if (CharacterListSizesRequested()) { yield return RunCharacterListSizes(); yield break; } // DebugCapture.CharacterListSizes.cs
             if (Array.IndexOf(Environment.GetCommandLineArgs(), "--character-select-test") >= 0) { yield return RunCharacterSelectTest(); yield break; } // DebugCapture.CharacterSelect.cs
+            if (compareArg == "wing-duel" || compareArg == "wing-duel-skills") { yield return RecordWingDuel(); yield break; }
             if (compareArg != null) { yield return RecordCompare(compareArg); yield break; }
             if (comboArg != null) { yield return RecordCombo(comboArg); yield break; }
             if (walkArg != null) { yield return RecordWalk(walkArg); yield break; }
@@ -384,6 +395,8 @@ namespace ZenoniaProto
                 if (Array.IndexOf(Environment.GetCommandLineArgs(), "--nobloom") >= 0) { FeelConfig.BloomOn = false; var b = Camera.main.GetComponent<BloomEffect>(); if (b != null) b.enabled = false; }
                 if (dummies > 0) SpawnDummies(hero);
                 ApplyRpgFlags(hero);
+                if (botArg == "mechanic-duel" && NetMode.IsOffline)
+                    StartCoroutine(MechanicPractice(session, hero));
                 if (Array.IndexOf(Environment.GetCommandLineArgs(), "--record-layered") >= 0) { yield return RecordLayered(hero); yield break; } // DebugCapture.Layered.cs
                 if (Array.IndexOf(Environment.GetCommandLineArgs(), "--record-layered-real") >= 0) { yield return RecordLayeredReal(hero); yield break; } // DebugCapture.LayeredReal.cs
                 if (Array.IndexOf(Environment.GetCommandLineArgs(), "--record-layered-farm") >= 0) { yield return RecordLayeredFarm(hero); yield break; } // DebugCapture.LayeredFarm.cs
@@ -396,14 +409,28 @@ namespace ZenoniaProto
             }
             if (solids) WorldBuilder.ToggleSolidOverlay();
             float start = Time.realtimeSinceStartup;
+            float[] hudTimes = Times(Arg(Environment.GetCommandLineArgs(), "--hud-toggle-at"));
+            if (hudTimes != null) StartCoroutine(ToggleHudAt(start, hudTimes));
             if (skillTimes != null) StartCoroutine(CastSkills(start));
             if (skillUi != null) StartCoroutine(RunSkillUi(start));
             if (RecordFramesRequested()) { yield return RecordFrames(); yield break; } // --record-frames: fixed-step frame dump (DebugCapture.MonsterSwing.cs)
             if (runSeconds > 0f) { while (Time.realtimeSinceStartup - start < runSeconds) yield return null; Application.Quit(); yield break; }
             if (shotTimes == null) yield break;
+            bool checkClasses = NetMode.IsOffline && Array.IndexOf(Environment.GetCommandLineArgs(), "--check-human-keys") >= 0;
+            GameKey[] classKeys = { GameKey.Switch1, GameKey.Switch2, GameKey.Switch3, GameKey.Switch4, GameKey.Switch5, GameKey.Switch7 };
             for (int i = 0; i < shotTimes.Length; i++)
             {
                 while (Time.realtimeSinceStartup - start < shotTimes[i]) yield return null;
+                if (checkClasses && i < classKeys.Length)
+                {
+                    var previous = InputAdapter.BotPressed;
+                    InputAdapter.BotPressed = key => key == classKeys[i];
+                    yield return null;
+                    InputAdapter.BotPressed = previous;
+                    for (int wait = 0; wait < 12; wait++) yield return null;
+                    var current = GameSession.Hero;
+                    Debug.Log($"[ClassKeys] F{i+1} {current.Class.Id} animal={AstralKinDemo.DrawsAnimal(current)}");
+                }
                 yield return new WaitForEndOfFrame();
                 Save(shotPath + "_" + (i + 1) + ".png");
                 HeroController h = GameSession.Hero;
@@ -427,7 +454,7 @@ namespace ZenoniaProto
         }
 
         // Hidden player windows have no readable swapchain. Render the camera/canvas explicitly for art reviews.
-        static void SaveInventory(string path)
+        static void SaveInventory(string path, Stream raw = null)
         {
             Camera camera = Camera.main;
             Canvas canvas = UiKit.Canvas(null);
@@ -450,7 +477,12 @@ namespace ZenoniaProto
                 RenderTexture.active = target;
                 texture.ReadPixels(new Rect(0, 0, target.width, target.height), 0, 0);
                 texture.Apply();
-                File.WriteAllBytes(path, texture.EncodeToPNG());
+                if (raw == null) File.WriteAllBytes(path, texture.EncodeToPNG());
+                else
+                {
+                    byte[] bytes = texture.GetRawTextureData();
+                    raw.Write(bytes,0,bytes.Length);
+                }
             }
             finally
             {

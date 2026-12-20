@@ -2,18 +2,7 @@ using UnityEngine;
 
 namespace ZenoniaProto
 {
-    /// <summary>
-    /// Picture of the Warrior's BLADE CYCLONE, "RO trailer style" (21/11 evening; concept docs/reference/warrior-fx-ro-trailer/concept-blade-cyclone-chatgpt.png):
-    /// the Warrior's AoE standard: force spreading wide while the hero and the monsters in the middle stay clearly visible. Follows the caster like
-    /// the skill. Hits and their times stay in BladeCycloneUltimate (16 small every 100 ms from 500, 2100, finisher 2250); this lays the matching
-    /// shapes once at the cast:
-    ///  - ground: a faint pale-gold full-circle light with a thin ivory rim exactly on the real radius;
-    ///  - 0-500 cast: a soft glow on the blade, one champagne arc forming round him;
-    ///  - 450-2250: THREE wide translucent champagne arcs (~200 degrees each, broken, tilted differently) orbiting at 0.5 / 0.75 / 0.97 r, hollow
-    ///    centre, faster from 1250; every 4th small hit a small flash on the ring; 2100: a star + a thin shock ring;
-    ///  - 2250 finisher: a 1.6 H white-gold star behind the hero, a thin shock ring to 1.2 r, one last wide arc slashing round at the edge; fades by ~2800.
-    /// No pillars, scorch, embers or red. Shake / hit-stop / punch / flash and the loop sound stay in BladeCycloneUltimate (local caster only).
-    /// </summary>
+    // The planar vortex uses the same hit timeline as the camera-aware ribbon fallback.
     public static class WarriorCycloneLightFx
     {
         const float H = WarriorLightLook.H, Lift = 5f;
@@ -25,6 +14,13 @@ namespace ZenoniaProto
             float sq = ClericLightFx.Squash;
             Vector2 ring = new Vector2(0f, Lift);
             var fx = ClericLightFx.Create("BladeCyclone", hero.Position, hero, totalMs + 400f, ClericLightFx.DimFor(hero, null));
+            if (!ClericLightFx.Deep && CycloneVortex.Attach(fx, hero, r, spinFrom, peakFrom, peakTo))
+            {
+                WarriorGrandFx.Charge(fx, 60f, castMs, new Vector2(0f, 12f), .9f * H, p);
+                WarriorGrandFx.Shock(fx, peakTo, 250f, Vector2.zero, .35f*r, r, steel, .68f);
+                WarriorLightSkills.SplitPulses(fx, "warrior.blade-cyclone", peakTo, true, ring + Vector2.up*6, p, 14f);
+                return;
+            }
             WarriorGrandFx.Sector(fx, 0f, 420f, totalMs + 100f, 420f, Vector2.zero, 90f, 360f, r, WarriorLightLook.Earth, 0.12f, 0.24f, false, 0.25f, 2); // V3 review: boundary -30-35 %, #C6B37D
             WarriorGrandFx.Charge(fx, 60f, castMs, new Vector2(0f, 12f), 0.9f * H, p);
             float start = Random.value * 360f;

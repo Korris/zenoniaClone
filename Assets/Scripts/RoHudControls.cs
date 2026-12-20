@@ -194,7 +194,7 @@ namespace ZenoniaProto
         internal static void ShowPotion(PlayerState p, bool hp, Image icon, Text count, ref int shownSize, ref int shownCount)
         {
             int size = p.QuickPotionSize(hp), n = p.PotionCount(hp, size);
-            if (size != shownSize) { shownSize = size; icon.sprite = RoHud.Piece(hp ? "hud-potion-red" : "hud-potion-blue"); } // the RO flask; the count is of the size it drinks
+            if (size != shownSize) { shownSize = size; icon.sprite = LootSprites.Potion(hp, size); icon.preserveAspect = true; }
             if (n != shownCount) { shownCount = n; count.text = n.ToString(); icon.color = n > 0 ? Color.white : new Color(0.7f, 0.7f, 0.72f, 0.6f); }
         }
     }

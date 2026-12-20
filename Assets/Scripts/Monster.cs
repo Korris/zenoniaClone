@@ -117,7 +117,7 @@ namespace ZenoniaProto
             float sw = big && FakeSun.Enabled ? FootRadius * 2.1f : def.HitW + 2f; // FakeSun: a boss blob follows its foot core, not the painted width (spec 2.4)
             shadow.transform.localScale = new Vector3(sw, sw, 1f);
             body = ProceduralSprites.Child(transform, "Body", null);
-            GroundShadowBlobs.Attach(shadow, big ? ShadowKind.Boss : ShadowKind.Monster, body.transform); // body y = Earth Break lift
+            GroundShadowBlobs.Attach(shadow, big ? ShadowKind.Boss : ShadowKind.Monster, body.transform, 0.3f, body); // body y = Earth Break lift; body height sizes the map-profile shadow
             body.sharedMaterial = FeelMaterials.SpriteFlash; // white-flash capable sprite shader
             body.transform.localScale = new Vector3(DrawScale, DrawScale, 1f);
             barBack = ProceduralSprites.Child(transform, "BarBack", ProceduralSprites.White(true));
@@ -184,15 +184,22 @@ namespace ZenoniaProto
             }
             else
             {
+                if (practiceOpponent != null)
+                {
+                    PracticeMove(dt);
+                    return;
+                }
                 HeroController hero = AcquireTarget();
                 if (hero == null) return;
+                RefreshCrowd(); // this frame's attack slots (Monster.Crowd.cs), read by Think
                 bool strike;
                 Vector2 move = Think(dtMs, hero, out strike);
                 dx = move.x * dt; dy = move.y * dt;
                 if (strike) Strike(hero);
             }
+            // Crowd separation (Monster.Crowd.cs): also while standing (winding up, cooling down, waiting on a slot), so a pack never stays stacked.
+            if (!pulling && !Charging && (state == State.Chase || state == State.Windup || state == State.Cooldown)) { RefreshCrowd(); Vector2 sep = Separation(); dx += sep.x * dt; dy += sep.y * dt; }
             if (dx == 0f && dy == 0f) return;
-            if (state == State.Chase && !pulling) { Vector2 sep = Separation(); dx += sep.x * dt; dy += sep.y * dt; }
             if (!Charging) ClipAgainstHeroes(ref dx, ref dy); // soft collision: stops at a hero's feet, never shoves (Monster.BodyCollision.cs); a charge runs through
             if (dx == 0f && dy == 0f) return;
             bool bx, by;
@@ -204,7 +211,9 @@ namespace ZenoniaProto
         void Strike(HeroController hero)
         {
             if (def.Ranged != null) { FireRangedShot(hero); return; } // the projectile does the hitting (MonsterProjectile)
-            bool landed = Vector2.Distance(hero.Position, new Vector2(x, y)) <= def.AttackRange + 10f || TouchesHero(hero, 10f);
+            float distance = Vector2.Distance(hero.Position, new Vector2(x, y));
+            bool landed = UsesSpacing ? distance <= StandOff + Rpg.MonsterCrowdRules.StrikeSlack
+                : distance <= def.AttackRange + 10f || TouchesHero(hero, 10f);
             if (landed) hero.TakeDamage(CombatMath.Damage(def.Atk, 1f, hero.DefStat));
             SwingStruck(hero, landed); // impact picture on the damage frame (Monster.Swing.cs)
             if (def.IsBoss) CameraFollow.AddTrauma(0.25f); // was 0.5: with the hurt shake on top it pinned the camera (2026-11-17)
@@ -238,6 +247,7 @@ namespace ZenoniaProto
         public void TakeHit(int dmg, Vector2 knockVel, bool crit, bool finisher, bool quietFx = false, HeroController src = null)
         {
             if (IsDying || proxy) return;
+            if (practiceOpponent != null && src == practiceOpponent) return;
             if (state == State.Return && def.ResetOnReturn) return; // walking home to reset: no damage in between (BIBLE XII leash rule)
             if (src == null) src = LocalPlayer.Hero;
             if (src != null && !dotTick) src.PetAttackLanded(this); // the owner's pet marks this monster (HeroController.Pet.cs)
@@ -265,7 +275,7 @@ namespace ZenoniaProto
             state = State.Dying;
             deathTimer = 0f;
             target = null;
-            if (homeZone != null) homeZone.OnMonsterDied(this, zone);
+            if (practiceOpponent == null && homeZone != null) homeZone.OnMonsterDied(this, zone);
         }
     }
 }

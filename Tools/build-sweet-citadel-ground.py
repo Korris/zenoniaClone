@@ -62,19 +62,9 @@ def material_map():
     rows = open(os.path.join(D, 'sweet-citadel-1-rows.txt')).read().split()
     W, H = L['width'], L['height']
     m = np.full((H, W), 'grass', dtype=object)
-    for name, (x0, y0, x1, y1) in L['zones'].items():
-        v = {'Biscuit Courtyard': 'checker', 'Mad Tea Plaza': 'checker', 'Royal Chess Hall': 'checker', 'Sugar Gate': 'checker',
-             'Sugar Crystal Gallery': 'crystal', 'Sweet Crown Throne': 'castle'}.get(name)
-        if v: m[y0:y1 + 1, x0:x1 + 1] = v
-    for x0, y0, x1, y1 in [(74, 8, 81, 92), (10, 8, 17, 83), (10, 78, 115, 83), (10, 48, 115, 53), (10, 18, 81, 22), (110, 48, 115, 83),
-                           (106, 30, 111, 53), (112, 37, 119, 42)]:
-        m[y0:y1 + 1, x0:x1 + 1] = 'road'
-    for f in L['fields']:
-        x0, y0, x1, y1 = f['rect']; m[y0:y1 + 1, x0:x1 + 1] = 'butter'
-    for y in range(H):
-        for x in range(W):
-            if rows[y][x] == 'w': m[y, x] = 'river'
-            elif rows[y][x] == '=': m[y, x] = 'river'     # chocolate continues under the wafer bridge sprites
+    from sweet_citadel_terrain import terrain
+    for x, y, material in terrain(L):
+        m[y, x] = material
     m[0:2, :] = 'grass'; m[:, 0:2] = 'grass'; m[:, 118:] = np.where(m[:, 118:] == 'road', 'road', 'grass')
     return m, rows
 
@@ -82,13 +72,21 @@ def material_map():
 def build():
     m, rows = material_map()
     H, W = m.shape; PH, PW = H * T, W * T
-    mats = sorted(set(m.ravel()))
+    mats = sorted(set(m.ravel()) | {'river'})
     tex = {}
     for k in mats:
         t = np.asarray(Image.open(os.path.join(TEX, k + '.png')).convert('RGB')).astype(np.float32)
+        # Match the smaller paving in the concept without resizing props or units.
+        if k in ('checker', 'road'):
+            period = 164 if k == 'checker' else 136
+            t = np.asarray(Image.fromarray(t.astype(np.uint8)).resize((period,period), Image.LANCZOS), np.float32)
         if k in GRADE:
             b, sat, con = GRADE[k]; g = t.mean(axis=2, keepdims=True); t = (g + (t - g) * sat) * b
             m0 = t.mean(axis=(0, 1), keepdims=True); t = m0 + (t - m0) * con
+        if k == 'checker':
+            t = .86*t + .14*np.array([255, 215, 182],np.float32)
+        if k == 'grass':
+            t *= np.array([.83, 1, .86], np.float32)
         tex[k] = t
     rng = np.random.default_rng(3)
     # two-scale smooth noise (fixed seed) for irregular material borders, the wavy river bank and broad colour variation
@@ -105,9 +103,16 @@ def build():
     yy, xx = np.mgrid[0:H * 4, 0:W * 4].astype(np.float32)
     WY, WX = yy + field(), xx + field()
     out = np.zeros((PH, PW, 3), np.float32); wsum = np.zeros((PH, PW), np.float32)
-    riv_t = np.asarray(Image.fromarray(((m == 'river') * 255).astype(np.uint8)).resize((PW, PH), Image.NEAREST)) > 127
-    din = ndimage.distance_transform_edt(riv_t) / T                                   # tiles from the river edge, inside
-    bank_w = np.clip(0.6 + nz * 0.9, 0.35, 0.95)                                    # wavy bank ~0.4-0.9 tile wide
+    profile = json.load(open(os.path.join(D, 'sweet-citadel-1-layout.json')))['riverQuarterRows']
+    centres, widths = np.array(profile).T
+    samples = (np.arange(PH)+.5)*4/T
+    def interp(values):
+        return np.interp(samples, np.arange(len(values)), values).astype(np.float32)[:, None]
+    din = interp(widths) - np.abs((np.arange(PW, dtype=np.float32)+.5)/T - interp(centres))
+    # Caramel lip on the land side, with a thin dark contact shadow.
+    din += .46 + nz*.32
+    riv_t = din > 0
+    bank_w = .43
     inner = np.clip((din - bank_w) / 0.12, 0, 1)                                      # 1 = visible chocolate
     for k in mats:
         t = tex[k]; th, tw = t.shape[:2]
@@ -116,7 +121,9 @@ def build():
             w = riv_t.astype(np.float32); tiled = tiled * 0.85
         else:
             mask = (m == k).astype(np.float32)
-            sm = ndimage.gaussian_filter(np.kron(mask, np.ones((4, 4))), 1.6)
+            # Rounded clearings and soft borders along the garden paths.
+            blur = 4.5 if k in ('butter','grass') else 2.4
+            sm = ndimage.gaussian_filter(np.kron(mask, np.ones((4, 4))), blur)
             sm = ndimage.map_coordinates(sm, [WY, WX], order=1, mode='nearest')            # domain warp: borders wobble +-0.5 tile
             big = np.asarray(Image.fromarray((sm * 255).astype(np.uint8)).resize((PW, PH), Image.BILINEAR)).astype(np.float32) / 255
             amp = 0.55 if k in ('grass', 'butter') else 0.3                           # soft natural edges for grass / fields, tidier for paving

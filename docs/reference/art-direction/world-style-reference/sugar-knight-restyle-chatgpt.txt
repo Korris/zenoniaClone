@@ -1,0 +1,19 @@
+Sugar Knight restyle V2.0 (technical restyle, 16/12/2026). ChatGPT (Tan Pham), chats:
+ - "Restyle quái Sugar Knight" https://chatgpt.com/c/6b222feb-2ef0-83ec-b749-cf5634b9a412 (idle-down rounds + 10 rows)
+ - "Tô lại 4 frame Sugar Knight" https://chatgpt.com/c/6b2235d5-86a4-83ec-8612-94ad86b81d22 (attack right, walk left redo, final verdict)
+Scores (in-game 1600x900 true scale, next to lion V2.3; old Knight / R1 / R2):
+ reference-game similarity 8.20 / 8.76 / 9.12 ; blend with V6 ground 8.45 / 8.91 / 9.24 ; design fidelity 10.00 / 9.78 / 9.68
+ R1 faults: helmet too orange/plastic, plume pink harsh, outline still heavy in places, shield rim competes with star, armour highlights crumbly, cape purple too saturated.
+ R2 saturation estimate: ground 59 %, old Knight 91 %, R1 86 %, R2 81 % (target 75-85 %), lion 92 %. R2 APPROVED as paint master.
+Full set (48 frames, every row repainted from the live row with R2 as paint master, fitted on live silhouette, bbox diff <= 2 px, feet locked):
+ A (as painted): reference 9.13, blend V6 9.16, separation from sand 9.25, design 9.82, sync with hero 9.24, material 9.18 -> 9.30 APPROVED
+ B (A + baked saturation -12 %, highlights -22 %): 9.04 / 9.28 / 8.76 / 9.78 / 8.91 / 8.83 -> 9.10 rejected ("bac mau", gold rims sink into sand, loses depth).
+ Per anim (down/up/left/right): idle 9.45/9.12/9.28/9.27, walk 9.18/9.08/9.23/9.25, attack 9.12/9.06/9.19/9.22; consistency 9.20.
+ Minor (no redraw needed): back of helmet slightly glossy in idle/walk UP; walk LEFT F3 far boot a bit bright; attack UP F3 spear highlight strong.
+ Decision: A for all 48 frames, no further saturation / highlight cut.
+
+MOTION REVIEW (16/12, chat "Chấm animation Sugar Knight" https://chatgpt.com/c/6b223930-d91c-83ec-b807-924b792bf0c1):
+ in-game frames 33 ms (Tools/motion-contact-sheet.py, --record-frames, plans/reports/sugar-knight-restyle/motion/):
+ frame consistency 9.35, no flicker 9.12, colour same across dirs/anims 9.08 (up / left gold slightly brighter than down), feet 9.05, style in motion 9.24 -> 9.17 DUYET.
+ idle down 9.42, walk right 9.19, walk left 9.10, walk up 9.15, attack cluster 9.18; blend V6 9.32, no sticker 9.30, design 9.70.
+ P0/P1 none; P2 slight metal highlight difference between directions, can stay. "Chot Sugar Knight V2.0 lam mau restyle cho cac quai con lai."

@@ -1,0 +1,468 @@
+﻿(chỉ áp riêng map này).
+ChatGPT đã nói:
+Đánh giá ánh sáng Sweet Citadel 2 — V6.4
+Ánh sáng V6.4 đã tiến bộ, nhưng vẫn chưa tạo được cảm giác thơ mộng, có hồn như game tham chiếu. Khoảng cách hiện tại không còn chủ yếu nằm ở màu sắc của asset, mà nằm ở cách ánh sáng bao phủ và kết nối toàn bộ khung cảnh.
+Game tham chiếu tạo cảm giác nhân vật đang sống trong một môi trường có ánh sáng tự nhiên. Game của bạn hiện vẫn hơi giống một bản đồ được vẽ đẹp rồi đặt hiệu ứng ánh sáng lên trên.
+1. Chấm điểm trực tiếp
+Tôi chỉ chấm ánh sáng và không khí, không tính HUD, thiết kế nhân vật hay độ đẹp riêng của kiến trúc.
+Tiêu chí
+Game tham chiếu
+Sweet Citadel V6.4
+Chênh lệch
+Tia nắng (god rays)
+9,5
+7,5
+−2,0
+Hạt sáng, lấp lánh
+9,4
+6,8
+−2,6
+Độ ấm ánh sáng
+9,3
+8,5
+−0,8
+Chiều sâu sáng – tối trên nền
+9,5
+7,3
+−2,2
+Không khí, cảm giác có hồn
+9,6
+7,8
+−1,8
+Trung bình
+9,46
+7,58
+−1,88
+So sánh chất lượng ánh sáng và không khí /10
+Tham chiếu
+V6.4
+Tia nắng
+9.5
+7.5
+Hạt sáng
+9.4
+6.8
+Độ ấm
+9.3
+8.5
+Chiều sâu
+9.5
+7.3
+Có hồn
+9.6
+7.8
+Điểm yếu của từng khu vực V6.4
+Khu vực
+Ánh sáng /10
+Nhận xét
+Trước lâu đài
+7,9
+Nhìn thấy hiệu ứng nắng rõ nhất nhưng hơi trắng, tập trung thành vệt sáng trên sàn.
+Vườn thưởng
+7,6
+Màu cỏ dễ chịu nhưng thiếu vùng bóng râm, ánh sáng chưa tạo được chiều sâu giữa các cụm hoa.
+Bãi Sugar Knight
+7,2
+Nền cát vàng tương đối đồng đều, thiếu tương phản ánh sáng trên diện rộng, hạt sáng quá thưa.
+Điểm khác biệt lớn nhất là game tham chiếu có vùng tối đủ lớn để làm cho vùng sáng trở nên đẹp. V6.4 có thêm ánh sáng nhưng chưa có đủ sự phân tầng sáng – tối.
+2. Phân tích tia nắng (god rays) của game tham chiếu
+Quan sát kỹ ảnh 1, tia nắng không phải chỉ là những dải trắng mờ đặt chéo trên nền. Nó có nhiều lớp ánh sáng với độ rộng và cường độ khác nhau, hòa vào nhau khá tự nhiên.
+Đặc điểm
+Game tham chiếu
+V6.4 hiện tại
+Độ rộng
+Có vệt rộng, vệt hẹp xen kẽ
+Chưa thấy phân tầng rõ
+Hướng
+Trên trái xuống dưới phải, khá dốc
+Chéo trên trái xuống dưới phải
+Mép tia
+Mềm, tan dần vào không khí
+Một số vùng sáng khá tập trung
+Màu ánh sáng
+Kem vàng ấm
+Hơi thiên trắng
+Phạm vi
+Trải gần như toàn khung cảnh
+Chủ yếu thấy từng vùng riêng lẻ
+Khoảng cách giữa tia
+Không đều
+Chưa tạo được nhịp sáng tối rõ
+Tương tác với nền
+Nắng hiện rõ nhờ các vùng tối xen kẽ
+Nền vốn đã sáng nên tia nắng ít nổi bật
+2.1. Cấu trúc ánh sáng nên dùng
+Tôi đề xuất chuyển từ một lớp god rays sang ba lớp hiệu ứng.
+Lớp 1 — Ambient sunlight
+Vùng ánh sáng lớn, mềm, tạo nền không khí ấm áp cho toàn cảnh.
+Alpha 5–9%
+Lớp 2 — Broad rays
+Các dải nắng rộng, tạo nhịp sáng tối chính trên mặt đất.
+Alpha 10–17%
+Lớp 3 — Accent rays
+Một vài tia hẹp hơn, sáng hơn để tạo điểm nhấn, không rải đều.
+Alpha 18–24%
+Minh họa cấu trúc từng lớp riêng biệt, không phải cường độ hiển thị thực tế.
+2.2. Thông số cụ thể trong Unity 2D
+Với camera mặc định của Astral Kin nhìn thấy khoảng 22,22 × 12,5 tile, mỗi tile art 64 px tương ứng 16 world units, tôi đề xuất bộ thông số V6.5 như sau.
+Thông số
+Giá trị đề xuất
+Màu tia chính
+#FFF0C7
+Màu tia điểm nhấn
+#FFF6DB
+Góc tia
+20–30° so với phương thẳng đứng
+Góc mặc định
+25°, từ trên trái xuống dưới phải
+Số tia rộng trong camera
+4–6
+Số tia điểm nhấn
+2–3
+Alpha tia rộng
+10–17%
+Alpha điểm nhấn
+18–24%
+Alpha trung bình tia rộng
+14%
+Chiều rộng tia rộng
+3–5 tile (192–320 px art)
+Chiều rộng tia điểm nhấn
+0,8–1,8 tile (51–115 px art)
+Chiều dài tia
+24–36 tile
+Khoảng cách giữa tâm tia
+3–6 tile, không đều
+Dao động alpha
+±1,5–2,5 điểm %
+Chu kỳ dao động
+8–16 giây
+Dao động vị trí
+0,1–0,25 tile
+Blend mode
+Alpha blend hoặc Screen nhẹ
+Không gian
+World Space
+Các alpha trên là giá trị đỉnh của từng texture gradient, không phải độ đậm đồng đều của cả tia. Không cộng dồn tất cả các lớp ở cường độ tối đa.
+2.3. Gradient ngang của tia nắng
+Đây là phần rất quan trọng. Không nên dùng texture dạng hình chữ nhật rồi chỉ blur hai mép.
+Gradient alpha đề xuất
+Tia rộng
+Tia điểm nhấn
+Vị trí ngang texture
+Alpha tương đối
+0%
+0%
+10%
+5%
+20%
+20%
+35%
+70%
+48%
+100%
+60%
+85%
+75%
+35%
+90%
+5%
+100%
+0%
+Nên thêm noise tần số thấp để tia hơi bất đối xứng, giảm cảm giác gradient được tạo bằng code. Không thêm noise hạt nhỏ quá nhiều.
+2.4. Cố định theo map hay màn hình?
+Chỉ từ ảnh tĩnh, không thể xác định game tham chiếu đang sử dụng World Space hay Screen Space, cũng không thể biết chính xác alpha gốc của họ. Tuy nhiên, để đạt hiệu quả tương tự, tôi khuyên dùng:
+Hiệu ứng
+Không gian
+Tia nắng chính
+World Space
+Tia nắng điểm nhấn
+World Space
+Vùng sáng trên nền
+World Space
+Bóng râm
+World Space
+Hạt sáng trong không khí
+World Space
+Ánh sáng không khí rất nhẹ
+Screen Space
+Vignette
+Screen Space
+Không cần bỏ cách gắn tia nắng cố định trên map của V6.4. Cách đó đúng. Cần cải thiện texture, mật độ, độ rộng và tương phản giữa các vùng nắng.
+Khi nhân vật chạy, người chơi phải có cảm giác đi từ vùng bóng râm vào vùng có nắng, chứ không phải mang theo một lớp filter sáng đi khắp bản đồ.
+3. Hạt sáng và lấp lánh
+Đây là phần game của bạn thua game tham chiếu rõ nhất.
+Ảnh tham chiếu có hàng chục hạt sáng trong không khí, ngoài ra còn có rất nhiều điểm lấp lánh riêng trên mặt biển. V6.4 chỉ có một số chấm sáng nhỏ, mờ và thưa, chưa đủ tạo cảm giác môi trường sống động.
+Không nên lấy tổng số điểm lấp lánh trên mặt biển làm mật độ hạt không khí của Sweet Citadel. Hai hiệu ứng có chức năng khác nhau.
+3.1. Chia thành ba loại hạt
+Loại hạt
+Mật độ trong camera
+Kích thước ở 1600×900
+Alpha
+Bụi sáng nhỏ
+30–45
+1–2,5 px
+20–45%
+Hạt vàng phát sáng
+15–25
+3–5 px
+40–75%
+Đốm bokeh mềm
+5–8
+6–11 px
+10–25%
+Tổng
+50–78
+Bụi sáng
+#FFF6DE
+Hạt vàng
+#FFE6A3
+Bokeh mềm
+#FFF6D0
+3.2. Cài đặt Particle System
+Unity Particle System
+Giá trị đề xuất
+Simulation Space
+World
+Start Lifetime
+6–12 giây
+Start Speed
+0,3–1,0 world units/s
+Start Size – bụi nhỏ
+0,22–0,55 units
+Start Size – hạt vàng
+0,65–1,1 units
+Start Size – bokeh
+1,3–2,4 units
+Emission tổng
+7–9 hạt/giây trong vùng camera
+Gravity Modifier
+0
+Shape
+Box, phủ camera và vùng đệm
+Noise Strength
+0,2–0,6 units
+Noise Frequency
+0,15–0,3
+Noise Scroll Speed
+0,1–0,2
+Renderer
+Billboard
+Material
+Unlit Transparent
+Collision
+Off
+3.3. Hạt có nên nhấp nháy không?
+Có, nhưng phải nhẹ và không đồng bộ. Ảnh tĩnh không xác nhận được game tham chiếu có nhấp nháy thực sự hay không, đây là hiệu ứng tôi đề xuất để tái tạo cảm giác đó.
+Hạt nhỏ: xuất hiện và biến mất từ từ.
+Hạt vàng: dao động độ sáng với chu kỳ ngẫu nhiên 1,8–4,5 giây.
+Bokeh: trôi chậm, không nhấp nháy mạnh.
+Khoảng 10–15% hạt có khoảnh khắc sáng rõ hơn bình thường.
+Mật độ hạt trong vùng có nắng cao hơn vùng tối khoảng 1,5–2 lần.
+Không làm tất cả hạt phát sáng mạnh như sao hoặc di chuyển nhanh như hiệu ứng phép thuật. Đây là bụi sáng trong một thế giới fantasy, không phải hiệu ứng combat.
+4. Vùng tối – sáng trên nền: phần cần ưu tiên nhất
+Nếu chỉ tăng alpha god rays từ 13% lên 25%, tôi cho rằng kết quả sẽ tệ hơn. Nền pastel vốn đã sáng, thêm nhiều ánh sáng trắng sẽ khiến cảnh bạc màu.
+Thay vào đó, cần tạo bản đồ ánh sáng tần số thấp (low-frequency light map).
+4.1. Tạo bốn cấp độ ánh sáng môi trường
+Vùng bóng râm
+25% diện tích
+−10 đến −15%
+Vùng trung tính
+35% diện tích
+0%
+Vùng nắng
+30% diện tích
++5 đến +10%
+Điểm nhấn nắng
+10% diện tích
++12 đến +18%
+Tỷ lệ diện tích và mức điều chỉnh độ sáng mục tiêu, không phải alpha của overlay. Màu chỉ mang tính minh họa.
+Vùng tối nên rộng khoảng 5–12 tile, chuyển tiếp trong 2–4 tile. Không tạo các đốm bóng tối nhỏ rời rạc giống vết bẩn trên nền.
+4.2. Điều chỉnh riêng từng khu vực
+Hiệu ứng
+Bãi Sugar Knight
+Trước lâu đài
+Vườn thưởng
+Vùng bóng râm
+−12–15%
+−10–13%
+−8–12%
+Ambient ấm
+7%
+5%
+6%
+Alpha tia rộng
+14–17%
+10–14%
+12–15%
+Alpha tia nhấn
+20–24%
+16–20%
+18–22%
+Số hạt trong camera
+55–70
+40–55
+60–78
+Bóng tiếp xúc prop
+15–20%
+16–22%
+12–18%
+Vignette
+Nhẹ
+Nhẹ
+Rất nhẹ
+Bãi Sugar Knight: cần sửa mạnh nhất về phân bố sáng tối. Nền cát hiện gần như một màu vàng trên toàn màn hình. Thêm bóng râm lớn từ ngoài khung cảnh, xen kẽ các vùng nắng vàng kem.
+Trước lâu đài: sàn hồng đã sáng, không nên tăng tia nắng mạnh. Cần thêm vùng bóng râm gần chân tường, bóng kiến trúc và giảm cảm giác bóng nhựa của lâu đài.
+Vườn thưởng: đây là nơi phù hợp nhất để tăng bụi sáng và tạo cảm giác cổ tích. Thêm bóng mềm quanh các cụm hoa, vùng sáng nhẹ trên cỏ và một vài hạt vàng bay gần cây kẹo.
+4.3. Vignette và post-processing
+Game tham chiếu có cảm giác trung tâm sáng, vùng rìa dịu và tối hơn. Đây cũng là một lý do khiến nhân vật nổi bật mà không cần tăng viền.
+URP Volume Override
+Giá trị thử nghiệm
+Vignette Intensity
+0,13–0,18
+Vignette Smoothness
+0,65–0,80
+Vignette Color
+#695744
+Bloom Intensity
+0,10–0,20
+Bloom Threshold
+1,1–1,3
+Color Adjustments – Exposure
+−0,05 đến 0 EV
+Contrast
++3 đến +6
+Saturation
+−2 đến −4
+White Balance – Temperature
++3 đến +6
+Chromatic Aberration
+Off
+Film Grain
+Off
+Depth of Field
+Off
+Vignette không được làm thành một vòng tối dễ nhận biết quanh màn hình. Bloom cũng chỉ nên tác động tới các vùng đủ sáng, không làm nhòe nét của hero hay monster. Nếu asset và particle không có giá trị HDR vượt threshold, Bloom có thể gần như không xuất hiện.
+5. Triển khai riêng cho Sweet Citadel 2, không ảnh hưởng map khác
+Tôi đề xuất tạo một prefab môi trường độc lập:
+SweetCitadel2_Atmosphere_V65
+AmbientWarmth
+Ánh sáng môi trường
+WorldShadowMask
+Vùng tối mềm trên map
+GodRays_Broad
+Tia nắng rộng
+GodRays_Accent
+Tia nắng điểm nhấn
+Particles_FineDust
+Bụi sáng nhỏ
+Particles_GoldenDust
+Hạt vàng
+Particles_SoftBokeh
+Bokeh mềm
+LocalLampGlow
+Quầng sáng đèn
+MapVolume_V65
+Post-processing riêng map
+AtmosphereController
+Điều khiển hiệu ứng
+Nguyên tắc triển khai:
+Prefab chỉ được load khi vào Sweet Citadel 2.
+Tạo Volume Profile riêng, không sửa profile dùng chung.
+Nếu dùng Volume với Is Global = true, Volume đó chỉ được tồn tại hoặc bật khi đang ở map này.
+Material, shader property và màu ánh sáng phải thuộc instance riêng, không sửa shared material của các map khác.
+Tia nắng và bụi sáng render trên thế giới game nhưng dưới HUD.
+Khi đổi map, unload prefab, dừng particle và trả các thiết lập camera về mặc định.
+Nếu HUD đang dùng Screen Space Overlay thì giữ nguyên, không áp post-processing vào HUD.
+Chưa cần dùng volumetric lighting 3D thật. Với game RPG 2D chibi của bạn, texture gradient, shader đơn giản, light mask và particle là đủ để đạt chất lượng cao với chi phí render hợp lý.
+6. Bộ thông số chốt cho V6.5
+Đây là preset tôi sẽ giao cho lập trình viên triển khai vòng tiếp theo.
+Sweet Citadel 2 — V6.5
+Atmosphere preset
+Ambient warm alpha
+6%
+Ambient color
+#FFF0C7
+World shadow alpha
+12%
+Shadow patch width
+8 tiles
+Shadow feather
+3 tiles
+Broad rays count
+5 / viewport
+Broad rays alpha
+14%
+Broad rays width
+4 tiles
+Accent rays count
+2 / viewport
+Accent rays alpha
+21%
+Accent rays width
+1.3 tiles
+Ray angle
+25° from vertical
+Ray animation period
+12s
+Ray alpha variation
+±2%
+Visible particles
+65
+Particle lifetime
+6–12s
+Particle emission
+8/s
+Vignette intensity
+0.15
+Vignette smoothness
+0.75
+Bloom intensity
+0.15
+Bloom threshold
+1.2
+Contrast
++4
+Saturation
+−3
+White balance temperature
++4
+Sao chép toàn bộ thông số
+7. Thứ tự ưu tiên và điểm kỳ vọng
+Ưu tiên
+Công việc
+Tác động
+P0
+Thêm vùng sáng – tối lớn trên nền
+Rất cao
+P0
+Tăng mật độ và phân loại hạt sáng
+Rất cao
+P0
+Tách god rays thành tia rộng và tia nhấn
+Cao
+P1
+Chuyển ánh sáng trắng sang vàng kem
+Cao
+P1
+Vignette và color grading riêng map
+Trung bình – cao
+P1
+Thêm chuyển động nhẹ của nắng và bụi
+Cao khi chơi thực tế
+P2
+Restyle lâu đài và các prop còn cũ
+Cải thiện độ đồng nhất
+Điểm ánh sáng và không khí
+V6.4 hiện tại
+7.58/10
+V6.5 dự kiến
+8.70/10
+V6.6 tối ưu sau playtest
+9.10/10
+Game tham chiếu
+9.46/10
+Điểm V6.5 và V6.6 là kỳ vọng sau triển khai, chưa phải điểm đã kiểm chứng trong game.
+Kết luận của tôi: chưa nên tiếp tục vẽ lại hàng loạt asset chỉ để cải thiện không khí. Hãy dành một vòng riêng cho hệ thống ánh sáng V6.5.
+Game tham chiếu đẹp không đơn thuần vì có nhiều tia nắng. Nó đẹp vì có sự kết hợp giữa ánh nắng vàng kem, vùng bóng râm dịu, hạt bụi lấp lánh, bóng đổ và sự chuyển tiếp ánh sáng trên toàn cảnh.
+V6.4 đã có nền tảng tốt, nhưng đang thiếu chính sự kết hợp đó. Mục tiêu trước mắt là làm cho người chơi cảm nhận được ánh nắng, thay vì chỉ nhìn thấy hiệu ứng tia nắng.

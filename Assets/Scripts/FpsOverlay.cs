@@ -57,7 +57,7 @@ namespace ZenoniaProto
 
         void OnGUI()
         {
-            if (!visible || Hud.CaptureClean || Event.current.type != EventType.Repaint) return;
+            if (!visible || Hud.Hidden || Hud.CaptureClean || Event.current.type != EventType.Repaint) return;
             if (GameSession.Hero == null || HeroChangeScreen.IsOpen) return; // login / hero select screens draw full screen
             float s = Screen.height / 640f;
             if (style == null) style = new GUIStyle(GUI.skin.label) { fontStyle = FontStyle.Bold, alignment = TextAnchor.MiddleLeft };

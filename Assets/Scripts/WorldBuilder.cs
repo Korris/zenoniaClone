@@ -33,11 +33,15 @@ namespace ZenoniaProto
             if (Map3D.Active) Map3D.Build(mapRoot, map); // `--map3d`: terrain mesh, water, sun, border forest instead of the painted ground
             else BuildGround(map);
             MapScenery.Build(mapRoot, map);
+            WinterFestival.Build(mapRoot, map);
+            if (map.Id == ChristmasHarborMap.MapId || map is ChristmasHarbor2Map || map is ChristmasHarbor3Map) mapRoot.gameObject.AddComponent<HarborLife>();
             if (Map3D.Active) Map3D.Finish(mapRoot); // merge the generated props per cell
             DungeonLights.Build(mapRoot, map); // dark 2.5D dungeon: point lights from the props + floor light pools (no-op elsewhere)
             View25DGroundApron.Build(mapRoot, map); // 2.5D map: render-only forest border past every edge (no visible end of the ground)
             NullstarAmbience.Build(mapRoot, map);   // Nullstar Wastes (06/12/2026): void ash, abyssal breath, dead-star crater pulse, cliff veins (no-op elsewhere)
             SunshoreOutskirts.Build(mapRoot, map, Camera.main != null ? Camera.main.aspect : 16f / 9f); // Sunshore halves: render-only ground past the left / right edges (free zoom-out, 13/12)
+            SweetCitadel2Outskirts.Build(mapRoot, map, Camera.main != null ? Camera.main.aspect : 16f / 9f); // Sweet Citadel 2 (48 wide): mirrored ground past the side edges (free zoom-out, 15/12)
+            ChristmasHarborOutskirts.Build(mapRoot, map); // Christmas Harbor (36x24): mirrored ground on all sides (free zoom-out, 18/12)
             SunshoreAmbience.Build(mapRoot, map);   // Sunshore Beach (12/12/2026): palm / bush sway, shore wash, sparkles, waterfalls, bird shadows, god rays (no-op elsewhere)
             SweetCitadelAmbience.Build(mapRoot, map); // Sweet Citadel map 1 (14/12/2026): chocolate river flow, floating candies, candy-tree sway, tea steam (no-op elsewhere)
             SunshoreHarmony.Apply(map);             // Sunshore unit colour grade globals (cleared on every other map)
@@ -58,6 +62,7 @@ namespace ZenoniaProto
             GroundPatches.Unload(map);
             PaintedMapOccluders.Unload(map);
             if (SunshoreBeachMap.Is(map)) SunshoreOutskirts.Unload(); // the neighbour chunks drawn past the edges
+            if (SweetCitadel2Map.Is(map)) SweetCitadel2Outskirts.Unload(); // mirrored chunks drawn past the side edges
         }
 
         static string ChunkPath(IGameMap map, int row, int col) { return map.GroundTexture + "-r" + row + "c" + col; }

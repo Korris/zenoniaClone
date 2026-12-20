@@ -1,4 +1,4 @@
-"""Gender hair sets (29/11/2026): 6 male (Warrior / Archer / Mechanic / Fighter) + 6 female (Wizard / Assassin / Cleric) hairstyles,
+"""Gender hair sets (29/11/2026): 6 male (Warrior / Archer / Mechanic) + 6 female (Wizard / Assassin / Cleric) hairstyles,
 Asteria Paper Doll V3 (ChatGPT draws only the grey wig over the shared head master; Tools/gender_hair_styles.py has the style list).
 
 usage: python Tools/build-gender-hair.py refs              (geometry / master sheets sent to ChatGPT: Assets/ArtLibrary/hair/ref/)

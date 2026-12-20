@@ -51,6 +51,8 @@ namespace ZenoniaProto
         static List<float> patches;
 
         static Dictionary<string, SunshoreCoverSprite> Rects() { Load(); return rects; }
+        internal static SunshoreCoverSprite Detail(string key) => Rects()[key];
+        internal static IEnumerable<SunshoreCoverPlant> DetailAnchors() => Flat();
 
         /// <summary>Parses both text assets once (S / C / M / F / P lines, D lines). Missing asset = empty layer.</summary>
         static void Load()
@@ -134,12 +136,15 @@ namespace ZenoniaProto
                 list.Sort((a, b) => a.Y.CompareTo(b.Y));                      // north first: drawn first = behind
                 var v = new List<Vector3>(list.Count * 4); var uv = new List<Vector2>(list.Count * 4);
                 var col = new List<Color32>(list.Count * 4); var tri = new List<int>(list.Count * 6);
+                var blades = VisualPresetManager.Foliage != null ? new List<int>() : null;
                 float ySum = 0f;
                 foreach (SunshoreCoverPlant p in list)
                 {
                     SunshoreCoverSprite s;
                     if (!r.TryGetValue(p.Type, out s)) continue;
                     ySum += World(p.X, p.Y).y;
+                    if (blades != null && p.Type.StartsWith("sscBladeGrass", System.StringComparison.Ordinal))
+                        blades.Add(v.Count);
                     AddQuad(p, s, tex, v, uv, col, tri);
                 }
                 if (v.Count == 0) continue;
@@ -150,7 +155,9 @@ namespace ZenoniaProto
                 var go = new GameObject("SSC_Block" + kv.Key);
                 go.transform.SetParent(root, false);
                 go.transform.position = new Vector3(0f, 0f, ySum / (v.Count / 4) * DepthPerUnit);   // blocks sort among themselves north to south
-                go.AddComponent<MeshFilter>().sharedMesh = mesh;
+                var filter = go.AddComponent<MeshFilter>();
+                filter.sharedMesh = mesh;
+                if (blades != null && blades.Count > 0) VisualPresetManager.Foliage.Register(filter, blades);
                 var mr = go.AddComponent<MeshRenderer>();
                 mr.sharedMaterial = mat;
                 mr.sortingOrder = GameConfig.GroundOrder + 3;

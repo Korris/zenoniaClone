@@ -15,7 +15,7 @@ public class ComboKnockbackTests
     {
         return new TheoryData<string, float>
         {
-            { "fighter", 22f }, { "wizard", 18f }, { "mechanic", 20f }, { "cleric", 16f },
+            { "wizard", 18f }, { "mechanic", 20f }, { "cleric", 16f },
         };
     }
 
@@ -23,7 +23,6 @@ public class ComboKnockbackTests
     {
         switch (cls)
         {
-            case "fighter": return ComboConfigs.FighterHits;
             case "wizard": return ComboConfigs.WizardHits;
             case "mechanic": return ComboConfigs.MechanicHits;
             default: return ComboConfigs.ClericHits;
@@ -48,7 +47,7 @@ public class ComboKnockbackTests
         var fin = new ComboHit(80f, 110f, 180f, 2f, 30f, 30f, 61f, 0f, 1f, null, 2);
         Assert.Equal(0f, fin.KnockbackFor(false)); // first stab: keeps the monster in reach, no windup cancel
         Assert.Equal(fin.Knockback, fin.KnockbackFor(true));
-        ComboHit single = ComboConfigs.FighterHits[3]; // one-stab steps push with their only hit
+        ComboHit single = ComboConfigs.WizardHits[3]; // one-stab steps push with their only hit
         Assert.Equal(single.Knockback, single.KnockbackFor(false));
     }
 

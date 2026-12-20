@@ -1,0 +1,1430 @@
+Inferno Crash làm theo đặc tả V2.0 ở trên vào game rồi, ảnh kèm là kết quả thật trong game (bảng 6 khung: cất cánh, trên không, đáp, chuỗi 13 nhát, nổ 940, kết liễu; ảnh lớn là lúc kết liễu). Người chơi chê rất xấu: lửa như giấy cắt màu cam đặc, phẳng, không phát sáng, không ra chất ultimate. Giờ BỎ QUA hết các quy tắc / đặc tả skill trước đó (kể cả V2.0, bảng màu, giới hạn độ sáng, quy tắc trong world-art-direction-rules), mục tiêu duy nhất là ĐẸP và hoành tráng như ultimate lửa của game hành động 2D hàng đầu. 1) Nói thẳng vì sao bản hiện tại xấu. 2) Vẽ đè (paint-over) lên chính các khung hình này của game, giữ nguyên Warrior, map, góc camera, cỡ hiển thị, để cho thấy skill PHẢI trông như thế nào ở 3 khoảnh khắc: lúc đáp, giữa chuỗi nhát, lúc kết liễu. 3) Hướng dẫn cụ thể cách làm trong Unity 2D (URP không bắt buộc) để đạt đúng hình đó: các lớp, blend mode (additive / alpha), bloom, texture lửa cần (flipbook hay noise shader, cỡ, số frame), particle (số lượng, tốc độ, trọng lực, màu theo đời sống), ánh sáng đổ lên nền / nhân vật, rung màn hình, thứ tự thời gian theo ms (giữ mốc gameplay: đáp 400, 13 nhát từ 450 mỗi 35 ms, nổ 940, kết liễu 1100).
+Đã xử lý trong 6m 44s
+Chỉnh sửa
+ChatGPT đã nói:
+Inferno Crash — V3.0 Cinematic Fire
+1. Vì sao bản hiện tại xấu?
+
+Mình đồng ý với nhận xét của người chơi. Đây không phải vấn đề thiếu số lượng hiệu ứng, mà là sai bản chất thị giác của lửa. Đặc tả V2.0 trước đó của mình đã ưu tiên quá mức sự gọn gàng, làm mất đi cảm giác năng lượng và sức mạnh cần có của Ultimate.
+
+Nhìn trực tiếp ảnh kết liễu, có bảy lỗi lớn:
+
+Vấn đề
+
+	
+
+Biểu hiện trong game
+
+
+
+
+Lửa không phát sáng
+
+	
+
+Mảng vàng và cam đặc, nhìn giống vật thể được sơn màu
+
+
+
+
+Silhouette quá cứng
+
+	
+
+Ngọn lửa có đường viền rõ, chân bị cắt ngang giống sticker
+
+
+
+
+Không có chiều sâu
+
+	
+
+Mọi ngọn lửa tô gần như cùng một công thức
+
+
+
+
+Lặp hình
+
+	
+
+Các ngọn lửa giống nhau cả hình dáng lẫn hướng
+
+
+
+
+Thiếu luồng chuyển động
+
+	
+
+Lửa mọc lên từng cục thay vì cảm giác năng lượng đang bùng nổ
+
+
+
+
+Thiếu ánh sáng môi trường
+
+	
+
+Tuyết, đá và nhân vật gần như không được chiếu sáng bởi lửa
+
+
+
+
+Thiếu điểm nhấn
+
+	
+
+Ultimate giống vòng nến bao quanh Warrior, chưa có tâm bùng nổ mạnh
+
+Lỗi nghiêm trọng nhất: đang dùng sprite lửa giống như sprite của prop hoặc quái.
+
+Lửa phải được xây từ nhiều lớp năng lượng chuyển động và ánh sáng, không phải chỉ là một hình vẽ đặt trên mặt đất rồi scale lên.
+
+2. Hướng sửa mới
+
+Mình sẽ bỏ cách xây vành lửa bằng các ngọn lửa đặc đứng rời nhau.
+
+Thay bằng Cinematic Fire Burst với bốn đặc điểm:
+
+Lõi sáng trắng vàng gần như phát quang.
+
+Thân lửa cam đỏ trong mờ, cuộn và biến dạng liên tục.
+
+Sợi lửa dài, tia nóng và tàn lửa bật ra theo hướng chuyển động.
+
+Ánh sáng thật hoặc ánh sáng mô phỏng phản chiếu lên đá, tuyết và Warrior.
+
+Sơ đồ khác biệt về vật liệu thị giác: bên phải có phần sáng mạnh, vùng trong mờ, mép tan và hạt tách khỏi hình chính.
+
+Không giới hạn độ sáng theo V2.0 cũ nữa. Cho phép HDR, bloom, additive, ánh sáng cục bộ và rung màn hình để tạo khoảnh khắc bùng nổ thật sự.
+
+Nhưng ánh sáng mạnh phải tập trung vào thời điểm nổ, không duy trì một mảng trắng cháy suốt cả skill.
+
+3. Thiết kế ba khoảnh khắc paint-over
+A — Đáp đất, 400 ms
+
+Tâm va chạm có ánh sáng cực mạnh.
+
+Lửa bị ép sát mặt đất rồi bật ra theo phương ngang.
+
+Tia sáng kéo dài theo hướng tỏa từ tâm.
+
+Đá dưới chân và tuyết xung quanh phản chiếu ánh vàng cam.
+
+B — Giữa chuỗi 13 nhát, khoảng 660 ms
+
+Các vệt chém lửa trắng vàng sắc, dài và cong.
+
+Phần đuôi có màu cam đỏ trong mờ, kéo thành những sợi lửa mảnh.
+
+Các điểm phát sáng nhỏ chạy liên tục quanh vùng tác động.
+
+Không còn các ngọn lửa hình giọt nước đứng độc lập.
+
+C — Kết liễu, 1100 ms
+
+Vành lửa bùng nổ như một sóng năng lượng đang tràn ra ngoài.
+
+Lửa cao ở phía sau, tỏa rộng ở phía trước.
+
+Lõi sáng HDR, mép lửa cuộn và tan dần vào không khí.
+
+Tàn lửa, sợi sáng và ánh sáng môi trường tạo thêm chiều sâu.
+
+Ba mockup là mục tiêu thị giác để tái tạo bằng VFX động, không phải hình texture đem cắt trực tiếp vào game.
+
+4. Công thức xây dựng lửa mới trong Unity 2D
+
+Không nên tiếp tục dùng nguyên sprite lửa tĩnh của V2.0.
+
+Mình đề xuất kiến trúc 7 lớp:
+
+7. Ember & hot sparks
+
+6. Emissive white-hot core
+
+5. Fire ribbons / flame flipbook
+
+4. Translucent flame body
+
+3. Ground shockwave mesh
+
+2. Local light / reflected glow
+
+1. Ground decals & fissures
+
+Blend mode cho từng lớp
+
+Thành phần
+
+	
+
+Blend
+
+	
+
+Mục đích
+
+
+
+
+Thân lửa đỏ cam
+
+	
+
+Premultiplied Alpha
+
+	
+
+Giữ màu, độ tương phản trên tuyết trắng
+
+
+
+
+Mép, đuôi lửa
+
+	
+
+Premultiplied Alpha
+
+	
+
+Tan tự nhiên, không có đường bao cứng
+
+
+
+
+Lõi lửa
+
+	
+
+Additive HDR
+
+	
+
+Tạo cảm giác phát sáng thực sự
+
+
+
+
+Vệt chém
+
+	
+
+Alpha body + Additive core
+
+	
+
+Vừa đọc rõ hình chém vừa có ánh sáng
+
+
+
+
+Shockwave
+
+	
+
+Alpha + Additive viền mảnh
+
+	
+
+Truyền cảm giác lực lan ra
+
+
+
+
+Ember nóng
+
+	
+
+Additive
+
+	
+
+Những điểm sáng nhỏ
+
+
+
+
+Khói, tro
+
+	
+
+Alpha
+
+	
+
+Chiều sâu và dư âm
+
+
+
+
+Ánh sáng nền
+
+	
+
+Light2D hoặc shader cục bộ
+
+	
+
+Tương tác với môi trường
+
+Công thức shader blend:
+
+hlsl
+// Premultiplied Alpha — thân lửa
+Blend One OneMinusSrcAlpha
+
+// Additive — lõi năng lượng đã nhân alpha
+Blend One One
+
+Nếu dùng texture chưa nhân alpha, shader phải nhân RGB với alpha trước khi xuất ra theo công thức tương ứng. Không được dùng Blend One One với RGB nguyên của vùng alpha bằng 0, vì sẽ tạo quầng hoặc viền không mong muốn.
+
+Quan trọng: Additive đơn thuần trên tuyết trắng sẽ làm lửa gần như biến mất. Thân Alpha đỏ cam kết hợp lõi Additive mới tạo được đồng thời màu sắc và ánh sáng.
+
+5. Texture lửa cần sản xuất lại từ đầu
+Bộ asset tối thiểu
+
+Asset
+
+	
+
+Kích thước
+
+	
+
+Thiết kế
+
+
+
+
+FireBurst_Flipbook
+
+	
+
+1024×1024
+
+	
+
+16 frame, lửa bùng rồi co tan
+
+
+
+
+FlameTongue_Flipbook
+
+	
+
+1024×1024
+
+	
+
+16 frame, cuộn biến dạng liên tục
+
+
+
+
+FireSlash_Trail
+
+	
+
+512×128
+
+	
+
+Dải sáng có lõi trắng, đuôi thuôn
+
+
+
+
+FireImpact_Flipbook
+
+	
+
+1024×1024
+
+	
+
+16 frame va chạm tỏa ngang
+
+
+
+
+Shockwave_Ribbon
+
+	
+
+512×128
+
+	
+
+Dải nhiệt có cạnh nhiễu, dùng cho mesh vòng
+
+
+
+
+GroundGlow
+
+	
+
+256×256
+
+	
+
+Mask ánh sáng xuyên tâm mềm
+
+
+
+
+Ember
+
+	
+
+64×64
+
+	
+
+Hạt sáng nhỏ
+
+
+
+
+SparkStreak
+
+	
+
+128×32
+
+	
+
+Tia sáng thuôn dài
+
+
+
+
+Smoke_Flipbook
+
+	
+
+1024×1024
+
+	
+
+16 frame khói cuộn nhẹ
+
+
+
+
+NoiseRG
+
+	
+
+256×256
+
+	
+
+Noise cuộn và biến dạng UV
+
+Unity Particle System hỗ trợ lấy các frame từ một texture dạng lưới thông qua Texture Sheet Animation, với lựa chọn chạy theo lifetime hoặc FPS. 
+Unity Manual
+
+Hình dung flipbook lửa cần có
+12
+Tham khảo về cấu trúc flipbook, không dùng trực tiếp hình ảnh của game khác.
+
+Không cần 16 frame nhân vật vẽ tay cực chi tiết. Cần 16 trạng thái thay đổi silhouette của lửa:
+
+Frame 1–3: năng lượng co lại.
+
+Frame 4–6: bùng ra nhanh.
+
+Frame 7–11: lửa tách sợi và cuộn mạnh.
+
+Frame 12–16: rìa tan, chỉ còn ember.
+
+Cấu hình import
+
+Texture Type: Default hoặc Sprite tùy renderer.
+
+Filter Mode: Bilinear.
+
+Wrap Mode: Clamp cho flipbook.
+
+Padding: 4–8 px giữa các frame để tránh bleed.
+
+Không nén mạnh làm hỏng alpha.
+
+Mipmap chỉ bật nếu cần cho khoảng zoom xa.
+
+Với mask grayscale/noise: tắt sRGB.
+
+6. Shader lửa
+
+Mình chọn flipbook + noise shader, không dùng một trong hai đơn lẻ.
+
+Flipbook tạo chuyển động hình dáng lớn có chủ đích.
+
+Noise shader kéo mép, cuộn những chi tiết nhỏ và tránh cảm giác lặp.
+
+Texture riêng điều khiển alpha và vùng phát sáng.
+
+Shader Graph / HLSL inputs
+
+Property
+
+	
+
+Giá trị khởi điểm
+
+
+
+
+_DistortionStrength
+
+	
+
+0,035–0,065 UV cục bộ
+
+
+
+
+_NoiseScale
+
+	
+
+2,5–4,0
+
+
+
+
+_NoiseScrollSpeedY
+
+	
+
+1,2–2,4 UV/s
+
+
+
+
+_NoiseScrollSpeedX
+
+	
+
+0,15–0,4 UV/s
+
+
+
+
+_EmissionIntensity
+
+	
+
+2–8 HDR tùy thời điểm
+
+
+
+
+_EdgeSoftness
+
+	
+
+0,08–0,18
+
+
+
+
+_Dissolve
+
+	
+
+0 → 1 cuối lifetime
+
+Mỗi particle/module có seed khác nhau để 7 ngọn lửa không biến dạng đồng loạt như những bản sao.
+
+Đối với texture atlas, tính noise trong UV cục bộ của từng frame, rồi mới quy đổi về UV atlas. Nếu distort thẳng UV atlas sẽ có khả năng lấy mẫu lẫn frame bên cạnh.
+
+Bảng màu lửa mới
+
+Lõi
+
+#FFFDE9
+
+Vàng sáng
+
+#FFD35D
+
+Cam nóng
+
+#FF8C24
+
+Đỏ lửa
+
+#F34419
+
+Đỏ tàn
+
+#8E271C
+
+Đây là màu nguồn. Độ phát sáng thực sự phụ thuộc hệ số HDR trong shader, không chỉ phụ thuộc mã HEX.
+
+Đường chuyển màu theo đời sống
+0% lifetime
+100%
+
+Alpha lên nhanh lúc sinh ra, giảm chậm ở giữa, mất nhanh ở cuối. Hệ số phát sáng giảm sớm hơn alpha để những ngọn lửa cuối đời không còn rực trắng.
+
+7. HDR, Bloom và ánh sáng
+Phương án A — Unity URP 2D
+
+Đây là phương án mình ưu tiên nếu project chuyển đổi sang URP không ảnh hưởng những hệ thống đang hoạt động.
+
+Unity cung cấp Light2D trong 2D Renderer, có thể điều chỉnh màu, cường độ và kiểu blend ánh sáng. 
+14.0.2
++1
+
+Bloom settings khởi điểm
+
+Thông số
+
+	
+
+Giá trị test
+
+
+
+
+HDR
+
+	
+
+Bật
+
+
+
+
+Color Space
+
+	
+
+Linear nếu pipeline hiện tại hỗ trợ phù hợp
+
+
+
+
+Bloom Threshold
+
+	
+
+1,1–1,3
+
+
+
+
+Bloom Intensity
+
+	
+
+0,65–1,1
+
+
+
+
+Scatter
+
+	
+
+0,55–0,7
+
+
+
+
+Clamp
+
+	
+
+6–10
+
+
+
+
+Tint
+
+	
+
+Trắng hoặc kem rất nhẹ
+
+Bloom hoạt động bằng cách tạo vùng sáng lan quanh pixel đủ sáng; với HDR, có thể chọn ngưỡng để nguồn phát sáng nổi bật hơn các vật thể thông thường. 
+12.1.1
++1
+
+Không cần tăng toàn bộ Bloom lúc tung skill. Giữ profile ổn định và tăng emission của riêng Inferno Crash.
+
+Phương án B — Nếu giữ Built-in Render Pipeline
+
+Bạn vẫn có thể đạt phần lớn hình ảnh mong muốn bằng:
+
+Shader Alpha/Additive của VFX.
+
+Một bloom pass tương thích pipeline nếu dự án đã có.
+
+Sprite glow cục bộ, mesh light và shader phản chiếu ánh sáng giả.
+
+Nếu chưa cài Bloom, sử dụng hai sprite glow mềm:
+
+Glow
+
+	
+
+Đường kính
+
+	
+
+Cường độ tương đối
+
+
+
+
+Hot core halo
+
+	
+
+1,2–2 ô
+
+	
+
+0,65–1,0
+
+
+
+
+Outer halo
+
+	
+
+3–5 ô
+
+	
+
+0,15–0,30
+
+Glow không thay được flipbook. Nó chỉ bổ sung phần quầng sáng quanh những hình lửa đã có.
+
+Ánh sáng lên nền và nhân vật
+
+Đây là phần không nên bỏ qua.
+
+Chỉ đặt sprite lửa lên bản đồ
+Thêm ánh sáng tương tác với mặt đất
+Với Light2D
+
+Dùng 1 light trung tâm và tối đa 2 light cục bộ dùng lại ở các điểm sáng lớn.
+
+Màu: #FFAF55.
+
+Bán kính: khoảng 3,0–3,8 ô.
+
+Falloff mềm, tập trung gần khu vực phát sáng.
+
+Chỉ ảnh hưởng các sorting layer của Ground, World Objects và Hero phù hợp.
+
+Không ảnh hưởng HUD.
+
+Các sprite muốn nhận Light2D cần sử dụng vật liệu và 2D Renderer hỗ trợ chiếu sáng. Nếu game đang dùng sprite unlit hoặc nền đã bake, việc thêm Light2D chưa chắc có tác dụng.
+
+Với map unlit
+
+Dùng shader hoặc mesh phủ ánh sáng có mask theo vị trí world-space:
+
+Tâm vùng sáng: alpha tương đương 20–35%.
+
+Vùng bên ngoài: giảm dần về 0 ở 3,5 ô.
+
+Chân và cạnh đá: được tint vàng cam nhiều hơn vùng tuyết bên ngoài.
+
+Hero: tăng sáng cục bộ và ánh phản chiếu cam trên phần hướng về nguồn lửa.
+
+Ánh sáng trên tuyết cần phối giữa tint ấm và tăng sáng. Chỉ tăng RGB bằng additive trên nền trắng sẽ không tạo được màu cam đẹp.
+
+Không cần nhuộm vàng toàn màn hình.
+
+8. Particle System — Thông số cụ thể
+
+Toàn bộ kích thước và tốc độ dưới đây tính theo tile. Trong project của bạn, nhân với 16 để quy đổi sang world units.
+
+PS_FlameBurst
+
+Dùng để tạo cụm lửa lớn ở lúc đáp, 940 ms và 1100 ms.
+
+Property
+
+	
+
+Giá trị
+
+
+
+
+Start Lifetime
+
+	
+
+0,28–0,65 s
+
+
+
+
+Start Size
+
+	
+
+0,7–2,8 ô
+
+
+
+
+Start Speed
+
+	
+
+2–5 ô/s
+
+
+
+
+Simulation Space
+
+	
+
+World
+
+
+
+
+Start Rotation
+
+	
+
+Ngẫu nhiên ±25°
+
+
+
+
+Texture Sheet
+
+	
+
+4×4, 16 frame
+
+
+
+
+Frame over Time
+
+	
+
+0 → 1 theo lifetime
+
+
+
+
+Size over Lifetime
+
+	
+
+30% → 125% → 85% → 0%
+
+
+
+
+Noise Strength
+
+	
+
+0,25–0,45 ô
+
+
+
+
+Noise Frequency
+
+	
+
+1,5–3
+
+
+
+
+Noise Scroll Speed
+
+	
+
+1,2–2,0
+
+Đừng để tất cả các particle lửa đi thẳng lên. Hướng chuyển động cần nghiêng ra ngoài từ tâm, tạo hiệu ứng lực nổ hướng tâm lan ra rìa.
+
+Với game top-down 2D, chiều cao giả của particle nên tách khỏi tọa độ mặt đất. Không áp trọng lực world-Y một cách máy móc vì nó có thể khiến lửa trượt xuống bản đồ sai phối cảnh.
+
+PS_Ember
+
+Property
+
+	
+
+Giá trị
+
+
+
+
+Lifetime
+
+	
+
+0,35–0,9 s
+
+
+
+
+Size
+
+	
+
+0,025–0,075 ô
+
+
+
+
+Speed
+
+	
+
+2,5–7 ô/s
+
+
+
+
+Gia tốc chiều cao giả
+
+	
+
+−2 đến −4 ô/s²
+
+
+
+
+Blend
+
+	
+
+Additive
+
+
+
+
+HDR intensity ban đầu
+
+	
+
+2–4
+
+
+
+
+Size over Lifetime
+
+	
+
+100% → 35% → 0%
+
+Hạt ember nguội từ trắng vàng sang cam đỏ. Một số hạt có thể bay vượt ngoài ranh giới một chút, nhưng không tạo hình trông giống vùng gây sát thương mở rộng.
+
+PS_HotSpark
+
+Property
+
+	
+
+Giá trị
+
+
+
+
+Lifetime
+
+	
+
+0,12–0,35 s
+
+
+
+
+Chiều dài
+
+	
+
+0,15–0,4 ô
+
+
+
+
+Chiều rộng
+
+	
+
+0,015–0,04 ô
+
+
+
+
+Speed
+
+	
+
+6–14 ô/s
+
+
+
+
+Renderer
+
+	
+
+Stretched Billboard hoặc mesh quad
+
+
+
+
+Blend
+
+	
+
+Additive HDR
+
+
+
+
+HDR intensity
+
+	
+
+3–6
+
+Đây là những tia sáng dài xuất hiện rất nhiều trong hình paint-over. Chúng tạo cảm giác tốc độ và uy lực tốt hơn các hạt vuông hoặc đốm tròn.
+
+PS_Smoke
+
+Property
+
+	
+
+Giá trị
+
+
+
+
+Lifetime
+
+	
+
+0,5–1,0 s
+
+
+
+
+Start Size
+
+	
+
+0,35–0,75 ô
+
+
+
+
+End Size
+
+	
+
+1,0–1,6 ô
+
+
+
+
+Speed
+
+	
+
+0,5–1,5 ô/s
+
+
+
+
+Màu
+
+	
+
+Nâu đỏ xám
+
+
+
+
+Alpha tối đa
+
+	
+
+10–22%
+
+Khói dùng ít, giúp tách các lớp sáng chứ không phủ đen toàn bộ vùng skill.
+
+9. Timeline V3.0 chi tiết
+Cường độ thị giác theo thời gian
+Không để skill luôn sáng cực đại. Có nhiều nhịp tăng giảm trước khi đạt đỉnh ở 1100 ms.
+
+Mốc
+
+	
+
+VFX
+
+	
+
+Particle
+
+	
+
+HDR emission đỉnh
+
+
+
+
+0–100 ms
+
+	
+
+Lửa nén quanh chân, đại kiếm nóng lên
+
+	
+
+8–12 ember
+
+	
+
+2
+
+
+
+
+100–399 ms
+
+	
+
+Mesh trail kiếm kéo dài trong lúc nhảy
+
+	
+
+12–18 spark
+
+	
+
+3,5
+
+
+
+
+400 ms
+
+	
+
+Cú đáp phát xung lực và lửa tỏa ngang
+
+	
+
+24–32 spark, 12 ember
+
+	
+
+5
+
+
+
+
+450–870 ms
+
+	
+
+13 vệt chém lửa, tăng dần cường độ
+
+	
+
+2–4 spark/hit
+
+	
+
+2,5–4
+
+
+
+
+940 ms
+
+	
+
+Bùng nổ trung gian
+
+	
+
+4–5 cụm lửa, 20 spark
+
+	
+
+5,5
+
+
+
+
+990–1099 ms
+
+	
+
+Năng lượng co lại trong thời gian ngắn
+
+	
+
+Ember bám theo dòng xoáy
+
+	
+
+2–3
+
+
+
+
+1100 ms
+
+	
+
+Bùng nổ kết liễu, vành lửa cuộn lên
+
+	
+
+7–9 cụm lửa, 40–56 spark, 24 ember
+
+	
+
+7–8
+
+
+
+
+1150–1350 ms
+
+	
+
+Vành lửa hạ dần, tan thành dải
+
+	
+
+Ember, 3–5 khói
+
+	
+
+4 → 1
+
+
+
+
+1350–1800 ms
+
+	
+
+Tàn lửa và tro tan
+
+	
+
+10–15 ember còn sống
+
+	
+
+1 → 0
+
+Cú đáp — 400 ms
+
+Impact flipbook: rộng 2–2,5 ô, thời lượng 180–240 ms.
+
+Shockwave chạy ra tới bán kính 3 ô trong 130–160 ms.
+
+Lõi sáng đạt đỉnh trong 30–50 ms.
+
+Screen shake: 3–4 px trong khoảng 100 ms tại 1536×864.
+
+Chuỗi 13 nhát — 450 đến 870 ms
+
+Mỗi hit kích hoạt một mesh trail cong.
+
+Chiều dài: 1,4–2,2 ô.
+
+Độ dày: 0,18–0,35 ô.
+
+Lifetime: 110–140 ms.
+
+Góc quay và chiều cong thay đổi.
+
+Giữ 3–4 vệt lớn đồng thời, không tạo 13 vòng lửa chồng nhau.
+
+Có một điểm sáng ngắn tại đầu hoặc cuối vệt chém.
+
+Gameplay vẫn đầy đủ 13 hit, cách nhau 35 ms.
+
+Nổ 940 ms
+
+4–5 cụm lửa cuộn lớn tạo một đợt bùng này.
+
+Chiều cao khoảng 1,1–1,8 ô.
+
+Một shockwave rộng chạy tới rìa.
+
+Ánh sáng nền tăng mạnh trong 70–100 ms.
+
+Screen shake: 2–3 px, 80–100 ms.
+
+Kết liễu — 1100 ms
+
+Đây là khoảnh khắc cần đạt đúng tinh thần ảnh paint-over cuối.
+
+7–9 cụm lửa bùng lên lệch hướng, nối với nhau bằng mesh ribbon ở mặt đất.
+
+Cụm phía sau cao nhất khoảng 2,8–3,8 ô.
+
+Cụm phía trước cao khoảng 0,6–1,4 ô, kéo rộng để tránh che Warrior.
+
+Lõi va chạm phát sáng cực đại trong 40–65 ms.
+
+Ánh sáng môi trường giảm dần sau khoảng 200 ms.
+
+Screen shake: 5–7 px trong 140–180 ms, giảm biên độ theo thời gian.
+
+Dùng hai đợt particle khác nhau: tia sáng nhanh xuất hiện ngay 1100 ms và ember chậm hơn xuất hiện khoảng 1120–1140 ms. Đây chỉ là lệch nhịp hình ảnh, không thêm bất kỳ hit gameplay nào.
+
+Vùng tác động luôn cố định bán kính 3 ô. Khi triển khai cần bật debug gizmo để kiểm tra kích thước chính xác trong world-space, thay vì lấy kích thước pixel của hình paint-over làm hitbox.
+
+10. Thứ tự triển khai để không mất công làm lại
+
+Bước
+
+	
+
+Công việc
+
+	
+
+Mục tiêu
+
+
+
+
+1
+
+	
+
+Làm một module lửa Alpha + Additive
+
+	
+
+Lửa phải đẹp ngay khi đứng riêng trên tuyết
+
+
+
+
+2
+
+	
+
+Thêm flipbook và noise
+
+	
+
+Không còn cảm giác giấy cắt
+
+
+
+
+3
+
+	
+
+Tạo mesh trail
+
+	
+
+Đạt hình chém trong paint-over
+
+
+
+
+4
+
+	
+
+Thêm ánh sáng nền và hero
+
+	
+
+VFX hòa nhập vào môi trường
+
+
+
+
+5
+
+	
+
+Xây riêng kết liễu 1100 ms
+
+	
+
+Duyệt sức mạnh Ultimate
+
+
+
+
+6
+
+	
+
+Hoàn thiện các mốc còn lại
+
+	
+
+Đúng timeline gameplay
+
+
+
+
+7
+
+	
+
+Tối ưu và test party
+
+	
+
+Giữ FPS, không mất hiệu ứng chính
+
+Ảnh gameplay hiện tại có khung hiển thị khoảng 19 FPS và khung khác 48 FPS. Chưa đủ để kết luận VFX là nguyên nhân, nhưng nên đo bằng Unity Profiler trước khi tăng số lượng particle hàng loạt. Ưu tiên ít mesh trail lớn, flipbook hiệu quả và nhiều tia sáng nhỏ hơn hàng chục sprite glow phủ toàn bộ khu vực.
+
+Kết luận
+
+Không sửa tiếp bộ texture lửa đặc V2.0. Nên thay hẳn bằng bộ Cinematic Fire V3.0.
+
+Ba paint-over đã thể hiện hướng hình ảnh mình muốn đạt. Chúng giữ bố cục, góc camera và tỷ lệ nhân vật theo ảnh game gửi vào, tuy có một số chi tiết được công cụ vẽ tái tạo lại nên không khớp nguyên bản ở cấp độ từng pixel.
+
+Theo mình, bước tiếp theo nên là sản xuất riêng fire flipbook 16 frame, fire trail texture và impact flipbook, rồi duyệt một lần nổ 1100 ms chạy thật trong game trước khi hoàn thiện toàn bộ skill.
+
+Đừng làm thêm số lượng ngọn lửa cũ. Hãy thay đổi chất liệu, ánh sáng và chuyển động của lửa.
+
+Phản hồi mới nhất
+
+
+
+
+6.2 Sol Vừa

@@ -1,0 +1,650 @@
+[
+ {
+  "window": "S6-a",
+  "file": "Assets\\ArtLibrary\\sweet-citadel\\ground-v6\\map2\\raw\\sc-v6-S6-a-1.png",
+  "x": 3840,
+  "y": 3840,
+  "ecc": 0.8518866972800493,
+  "shift": [
+   -0.1,
+   -0.2
+  ],
+  "seamColourError": 78.6
+ },
+ {
+  "window": "S6-b",
+  "file": "Assets\\ArtLibrary\\sweet-citadel\\ground-v6\\map2\\raw\\sc-v6-S6-b-1.png",
+  "x": 1920,
+  "y": 1152,
+  "ecc": 0.8092602075199626,
+  "shift": [
+   -0.4,
+   0.4
+  ],
+  "seamColourError": 34.9
+ },
+ {
+  "window": "R1-01",
+  "file": "Assets\\ArtLibrary\\sweet-citadel\\ground-v6\\map2\\raw\\sc-v6-R1-01-1.png",
+  "x": 2304,
+  "y": 1280,
+  "ecc": 0.7934508281129917,
+  "shift": [
+   -1.2,
+   -9.6
+  ],
+  "seamColourError": 33.0
+ },
+ {
+  "window": "R1-02",
+  "file": "Assets\\ArtLibrary\\sweet-citadel\\ground-v6\\map2\\raw\\sc-v6-R1-02-1.png",
+  "x": 1152,
+  "y": 1280,
+  "ecc": 0.8966522418737997,
+  "shift": [
+   -0.5,
+   0.1
+  ],
+  "seamColourError": 38.0
+ },
+ {
+  "window": "R1-03",
+  "file": "Assets\\ArtLibrary\\sweet-citadel\\ground-v6\\map2\\raw\\sc-v6-R1-03-1.png",
+  "x": 3456,
+  "y": 1280,
+  "ecc": 0.7027934770573032,
+  "shift": [
+   -30.2,
+   -13.4
+  ],
+  "seamColourError": 72.1
+ },
+ {
+  "window": "R1-04",
+  "file": "Assets\\ArtLibrary\\sweet-citadel\\ground-v6\\map2\\raw\\sc-v6-R1-04-1.png",
+  "x": 2304,
+  "y": 640,
+  "ecc": 0.8639489340806673,
+  "shift": [
+   -1.0,
+   2.0
+  ],
+  "seamColourError": 28.3
+ },
+ {
+  "window": "R1-05",
+  "file": "Assets\\ArtLibrary\\sweet-citadel\\ground-v6\\map2\\raw\\sc-v6-R1-05-1.png",
+  "x": 1152,
+  "y": 640,
+  "ecc": 0.9104732438796643,
+  "shift": [
+   -0.6,
+   -0.4
+  ],
+  "seamColourError": 24.2
+ },
+ {
+  "window": "R1-06",
+  "file": "Assets\\ArtLibrary\\sweet-citadel\\ground-v6\\map2\\raw\\sc-v6-R1-06-1.png",
+  "x": 3456,
+  "y": 640,
+  "ecc": 0.8192481144352066,
+  "shift": [
+   -0.3,
+   1.9
+  ],
+  "seamColourError": 35.6
+ },
+ {
+  "window": "R1-07",
+  "file": "Assets\\ArtLibrary\\sweet-citadel\\ground-v6\\map2\\raw\\sc-v6-R1-07-1.png",
+  "x": 4608,
+  "y": 640,
+  "ecc": 0.6589160062710581,
+  "shift": [
+   1.5,
+   1.2
+  ],
+  "seamColourError": 66.8
+ },
+ {
+  "window": "R1-08",
+  "file": "Assets\\ArtLibrary\\sweet-citadel\\ground-v6\\map2\\raw\\sc-v6-R1-08-1.png",
+  "x": 4608,
+  "y": 1280,
+  "ecc": 0.7734572427196696,
+  "shift": [
+   0.2,
+   -2.1
+  ],
+  "seamColourError": 37.6
+ },
+ {
+  "window": "R1-09",
+  "file": "Assets\\ArtLibrary\\sweet-citadel\\ground-v6\\map2\\raw\\sc-v6-R1-09-1.png",
+  "x": 2304,
+  "y": 0,
+  "ecc": 0.8995333130369559,
+  "shift": [
+   -0.5,
+   -2.2
+  ],
+  "seamColourError": 47.1
+ },
+ {
+  "window": "R1-10",
+  "file": "Assets\\ArtLibrary\\sweet-citadel\\ground-v6\\map2\\raw\\sc-v6-R1-10-1.png",
+  "x": 1152,
+  "y": 0,
+  "ecc": 0.9107393931192571,
+  "shift": [
+   -0.8,
+   -0.6
+  ],
+  "seamColourError": 22.8
+ },
+ {
+  "window": "R1-11",
+  "file": "Assets\\ArtLibrary\\sweet-citadel\\ground-v6\\map2\\raw\\sc-v6-R1-11-1.png",
+  "x": 3456,
+  "y": 0,
+  "ecc": 0.9286309190669396,
+  "shift": [
+   0.3,
+   0.0
+  ],
+  "seamColourError": 32.7
+ },
+ {
+  "window": "R1-12",
+  "file": "Assets\\ArtLibrary\\sweet-citadel\\ground-v6\\map2\\raw\\sc-v6-R1-12-1.png",
+  "x": 4608,
+  "y": 0,
+  "ecc": 0.5885299951292536,
+  "shift": [
+   -10.5,
+   -22.7
+  ],
+  "seamColourError": 17.6
+ },
+ {
+  "window": "R2-01",
+  "file": "Assets\\ArtLibrary\\sweet-citadel\\ground-v6\\map2\\raw\\sc-v6-R2-01-1.png",
+  "x": 3456,
+  "y": 3840,
+  "ecc": 0.9299730497525531,
+  "shift": [
+   0.0,
+   -0.3
+  ],
+  "seamColourError": 36.4
+ },
+ {
+  "window": "R2-02",
+  "file": "Assets\\ArtLibrary\\sweet-citadel\\ground-v6\\map2\\raw\\sc-v6-R2-02-1.png",
+  "x": 4608,
+  "y": 3840,
+  "ecc": 0.8679519738177257,
+  "shift": [
+   -24.9,
+   -17.1
+  ],
+  "seamColourError": 54.6
+ },
+ {
+  "window": "R2-03",
+  "file": "Assets\\ArtLibrary\\sweet-citadel\\ground-v6\\map2\\raw\\sc-v6-R2-03-1.png",
+  "x": 2304,
+  "y": 3840,
+  "ecc": 0.9112595893218135,
+  "shift": [
+   0.4,
+   -0.6
+  ],
+  "seamColourError": 58.2
+ },
+ {
+  "window": "R2-04",
+  "file": "Assets\\ArtLibrary\\sweet-citadel\\ground-v6\\map2\\raw\\sc-v6-R2-04-1.png",
+  "x": 3456,
+  "y": 4480,
+  "ecc": 0.7975596332714219,
+  "shift": [
+   -27.2,
+   -24.1
+  ],
+  "seamColourError": 41.3
+ },
+ {
+  "window": "R2-05",
+  "file": "Assets\\ArtLibrary\\sweet-citadel\\ground-v6\\map2\\raw\\sc-v6-R2-05-1.png",
+  "x": 4608,
+  "y": 4480,
+  "ecc": 0.8616755940797738,
+  "shift": [
+   -28.9,
+   -31.4
+  ],
+  "seamColourError": 44.2
+ },
+ {
+  "window": "R2-06",
+  "file": "Assets\\ArtLibrary\\sweet-citadel\\ground-v6\\map2\\raw\\sc-v6-R2-06-1.png",
+  "x": 2304,
+  "y": 4480,
+  "ecc": 0.8456808700324766,
+  "shift": [
+   -3.2,
+   -14.9
+  ],
+  "seamColourError": 37.1
+ },
+ {
+  "window": "R2-07",
+  "file": "Assets\\ArtLibrary\\sweet-citadel\\ground-v6\\map2\\raw\\sc-v6-R2-07-1.png",
+  "x": 3456,
+  "y": 5120,
+  "ecc": 0.8544991748430613,
+  "shift": [
+   -14.1,
+   -4.4
+  ],
+  "seamColourError": 47.1
+ },
+ {
+  "window": "R2-08",
+  "file": "Assets\\ArtLibrary\\sweet-citadel\\ground-v6\\map2\\raw\\sc-v6-R2-08-1.png",
+  "x": 4608,
+  "y": 5120,
+  "ecc": 0.8015530828010723,
+  "shift": [
+   -27.7,
+   -11.7
+  ],
+  "seamColourError": 16.0
+ },
+ {
+  "window": "R2-09",
+  "file": "Assets\\ArtLibrary\\sweet-citadel\\ground-v6\\map2\\raw\\sc-v6-R2-09-1.png",
+  "x": 2304,
+  "y": 5120,
+  "ecc": 0.8701437037214893,
+  "shift": [
+   -11.1,
+   -0.0
+  ],
+  "seamColourError": 40.6
+ },
+ {
+  "window": "P1-a",
+  "file": "Assets\\ArtLibrary\\sweet-citadel\\ground-v6\\map2\\raw\\sc-v6-P1-a-1.png",
+  "x": 2304,
+  "y": 1280,
+  "ecc": 0.9571583818158076,
+  "shift": [
+   -0.3,
+   0.0
+  ],
+  "seamColourError": 16.1
+ },
+ {
+  "window": "P1-b",
+  "file": "Assets\\ArtLibrary\\sweet-citadel\\ground-v6\\map2\\raw\\sc-v6-P1-b-1.png",
+  "x": 1152,
+  "y": 1280,
+  "ecc": 0.8734643076701498,
+  "shift": [
+   -4.0,
+   -6.6
+  ],
+  "seamColourError": 19.5
+ },
+ {
+  "window": "P1-c",
+  "file": "Assets\\ArtLibrary\\sweet-citadel\\ground-v6\\map2\\raw\\sc-v6-P1-c-1.png",
+  "x": 3456,
+  "y": 1280,
+  "ecc": 0.9560481883093107,
+  "shift": [
+   -0.7,
+   0.3
+  ],
+  "seamColourError": 17.5
+ },
+ {
+  "window": "R3-01",
+  "file": "Assets\\ArtLibrary\\sweet-citadel\\ground-v6\\map2\\raw\\sc-v6-R3-01-1.png",
+  "x": 1152,
+  "y": 4480,
+  "ecc": 0.9134192339354674,
+  "shift": [
+   -0.0,
+   0.2
+  ],
+  "seamColourError": 49.3
+ },
+ {
+  "window": "R3-02",
+  "file": "Assets\\ArtLibrary\\sweet-citadel\\ground-v6\\map2\\raw\\sc-v6-R3-02-1.png",
+  "x": 0,
+  "y": 4480,
+  "ecc": 0.8534498008344067,
+  "shift": [
+   -6.9,
+   1.3
+  ],
+  "seamColourError": 52.6
+ },
+ {
+  "window": "R3-03",
+  "file": "Assets\\ArtLibrary\\sweet-citadel\\ground-v6\\map2\\raw\\sc-v6-R3-03-1.png",
+  "x": 1152,
+  "y": 3840,
+  "ecc": 0.9073055133604476,
+  "shift": [
+   0.1,
+   0.2
+  ],
+  "seamColourError": 44.3
+ },
+ {
+  "window": "R3-04",
+  "file": "Assets\\ArtLibrary\\sweet-citadel\\ground-v6\\map2\\raw\\sc-v6-R3-04-1.png",
+  "x": 0,
+  "y": 3840,
+  "ecc": 0.9104321958602422,
+  "shift": [
+   -1.4,
+   -2.1
+  ],
+  "seamColourError": 45.0
+ },
+ {
+  "window": "R3-05",
+  "file": "Assets\\ArtLibrary\\sweet-citadel\\ground-v6\\map2\\raw\\sc-v6-R3-05-1.png",
+  "x": 1152,
+  "y": 5120,
+  "ecc": 0.8863098290485639,
+  "shift": [
+   -2.2,
+   -4.1
+  ],
+  "seamColourError": 32.8
+ },
+ {
+  "window": "R3-06",
+  "file": "Assets\\ArtLibrary\\sweet-citadel\\ground-v6\\map2\\raw\\sc-v6-R3-06-1.png",
+  "x": 0,
+  "y": 5120,
+  "ecc": 0.8100964959572944,
+  "shift": [
+   -14.0,
+   -23.2
+  ],
+  "seamColourError": 20.5
+ },
+ {
+  "window": "R4-01",
+  "file": "Assets\\ArtLibrary\\sweet-citadel\\ground-v6\\map2\\raw\\sc-v6-R4-01-1.png",
+  "x": 0,
+  "y": 1280,
+  "ecc": 0.8818319757091593,
+  "shift": [
+   -3.5,
+   -0.9
+  ],
+  "seamColourError": 54.6
+ },
+ {
+  "window": "R4-02",
+  "file": "Assets\\ArtLibrary\\sweet-citadel\\ground-v6\\map2\\raw\\sc-v6-R4-02-1.png",
+  "x": 0,
+  "y": 640,
+  "ecc": 0.8630930534774135,
+  "shift": [
+   -4.4,
+   -1.7
+  ],
+  "seamColourError": 22.2
+ },
+ {
+  "window": "R4-03",
+  "file": "Assets\\ArtLibrary\\sweet-citadel\\ground-v6\\map2\\raw\\sc-v6-R4-03-1.png",
+  "x": 0,
+  "y": 0,
+  "ecc": 0.8596638483260582,
+  "shift": [
+   -2.8,
+   -23.8
+  ],
+  "seamColourError": 15.4
+ },
+ {
+  "window": "R4-04",
+  "file": "Assets\\ArtLibrary\\sweet-citadel\\ground-v6\\map2\\raw\\sc-v6-R4-04-1.png",
+  "x": 0,
+  "y": 1920,
+  "ecc": 0.9144774156030672,
+  "shift": [
+   0.6,
+   0.0
+  ],
+  "seamColourError": 44.9
+ },
+ {
+  "window": "R4-05",
+  "file": "Assets\\ArtLibrary\\sweet-citadel\\ground-v6\\map2\\raw\\sc-v6-R4-05-1.png",
+  "x": 1152,
+  "y": 1920,
+  "ecc": 0.942567821458915,
+  "shift": [
+   -0.1,
+   1.1
+  ],
+  "seamColourError": 47.1
+ },
+ {
+  "window": "R4-06",
+  "file": "Assets\\ArtLibrary\\sweet-citadel\\ground-v6\\map2\\raw\\sc-v6-R4-06-1.png",
+  "x": 0,
+  "y": 2560,
+  "ecc": 0.7653492537675384,
+  "shift": [
+   -5.0,
+   -6.7
+  ],
+  "seamColourError": 51.4
+ },
+ {
+  "window": "R4-07",
+  "file": "Assets\\ArtLibrary\\sweet-citadel\\ground-v6\\map2\\raw\\sc-v6-R4-07-1.png",
+  "x": 1152,
+  "y": 2560,
+  "ecc": 0.6850090078956552,
+  "shift": [
+   -22.1,
+   -16.9
+  ],
+  "seamColourError": 50.4
+ },
+ {
+  "window": "R5-01",
+  "file": "Assets\\ArtLibrary\\sweet-citadel\\ground-v6\\map2\\raw\\sc-v6-R5-01-1.png",
+  "x": 2304,
+  "y": 1920,
+  "ecc": 0.8157021156475317,
+  "shift": [
+   -3.6,
+   1.6
+  ],
+  "seamColourError": 41.3
+ },
+ {
+  "window": "R5-02",
+  "file": "Assets\\ArtLibrary\\sweet-citadel\\ground-v6\\map2\\raw\\sc-v6-R5-02-1.png",
+  "x": 3456,
+  "y": 1920,
+  "ecc": 0.7704352410703871,
+  "shift": [
+   -50.0,
+   -2.6
+  ],
+  "seamColourError": 41.3
+ },
+ {
+  "window": "R5-03",
+  "file": "Assets\\ArtLibrary\\sweet-citadel\\ground-v6\\map2\\raw\\sc-v6-R5-03-1.png",
+  "x": 4608,
+  "y": 1920,
+  "ecc": 0.8089721657302422,
+  "shift": [
+   -0.3,
+   -14.2
+  ],
+  "seamColourError": 44.1
+ },
+ {
+  "window": "R5-04",
+  "file": "Assets\\ArtLibrary\\sweet-citadel\\ground-v6\\map2\\raw\\sc-v6-R5-04-1.png",
+  "x": 2304,
+  "y": 2560,
+  "ecc": 0.9043563172464257,
+  "shift": [
+   0.6,
+   -0.2
+  ],
+  "seamColourError": 29.3
+ },
+ {
+  "window": "R5-05",
+  "file": "Assets\\ArtLibrary\\sweet-citadel\\ground-v6\\map2\\raw\\sc-v6-R5-05-1.png",
+  "x": 3456,
+  "y": 2560,
+  "ecc": 0.8884941426333279,
+  "shift": [
+   1.9,
+   -7.1
+  ],
+  "seamColourError": 49.8
+ },
+ {
+  "window": "R5-06",
+  "file": "Assets\\ArtLibrary\\sweet-citadel\\ground-v6\\map2\\raw\\sc-v6-R5-06-1.png",
+  "x": 4608,
+  "y": 2560,
+  "ecc": 0.7909496624990608,
+  "shift": [
+   -8.6,
+   -9.8
+  ],
+  "seamColourError": 26.9
+ },
+ {
+  "window": "R5-07",
+  "file": "Assets\\ArtLibrary\\sweet-citadel\\ground-v6\\map2\\raw\\sc-v6-R5-07-1.png",
+  "x": 0,
+  "y": 3200,
+  "ecc": 0.8891488043505562,
+  "shift": [
+   -16.5,
+   -6.3
+  ],
+  "seamColourError": 22.2
+ },
+ {
+  "window": "R5-08",
+  "file": "Assets\\ArtLibrary\\sweet-citadel\\ground-v6\\map2\\raw\\sc-v6-R5-08-1.png",
+  "x": 1152,
+  "y": 3200,
+  "ecc": 0.8625100236754737,
+  "shift": [
+   -5.9,
+   -11.2
+  ],
+  "seamColourError": 25.0
+ },
+ {
+  "window": "R5-09",
+  "file": "Assets\\ArtLibrary\\sweet-citadel\\ground-v6\\map2\\raw\\sc-v6-R5-09-1.png",
+  "x": 2304,
+  "y": 3200,
+  "ecc": 0.8386162595820617,
+  "shift": [
+   -23.2,
+   -4.9
+  ],
+  "seamColourError": 29.4
+ },
+ {
+  "window": "R5-10",
+  "file": "Assets\\ArtLibrary\\sweet-citadel\\ground-v6\\map2\\raw\\sc-v6-R5-10-1.png",
+  "x": 3456,
+  "y": 3200,
+  "ecc": 0.8086847254182582,
+  "shift": [
+   -22.5,
+   -42.5
+  ],
+  "seamColourError": 34.9
+ },
+ {
+  "window": "R5-11",
+  "file": "Assets\\ArtLibrary\\sweet-citadel\\ground-v6\\map2\\raw\\sc-v6-R5-11-1.png",
+  "x": 4608,
+  "y": 3200,
+  "ecc": 0.8274543483503282,
+  "shift": [
+   -10.6,
+   -27.0
+  ],
+  "seamColourError": 30.3
+ },
+ {
+  "window": "F5-04",
+  "file": "Assets\\ArtLibrary\\sweet-citadel\\ground-v6\\map2\\raw\\sc-v6-F5-04-1.png",
+  "x": 2304,
+  "y": 2560,
+  "ecc": 0.9241766987746606,
+  "shift": [
+   0.1,
+   -3.5
+  ],
+  "seamColourError": 19.7
+ },
+ {
+  "window": "F5-05",
+  "file": "Assets\\ArtLibrary\\sweet-citadel\\ground-v6\\map2\\raw\\sc-v6-F5-05-1.png",
+  "x": 3456,
+  "y": 2560,
+  "ecc": 0.9086209432862818,
+  "shift": [
+   -0.3,
+   -2.4
+  ],
+  "seamColourError": 19.3
+ },
+ {
+  "window": "F5-06",
+  "file": "Assets\\ArtLibrary\\sweet-citadel\\ground-v6\\map2\\raw\\sc-v6-F5-06-1.png",
+  "x": 4608,
+  "y": 2560,
+  "ecc": 0.7585327148898151,
+  "shift": [
+   3.0,
+   0.3
+  ],
+  "seamColourError": 11.6
+ },
+ {
+  "window": "FX-1",
+  "file": "Assets\\ArtLibrary\\sweet-citadel\\ground-v6\\map2\\raw\\sc-v6-FX-1-1.png",
+  "x": 512,
+  "y": 4800,
+  "ecc": 0.8879511992036807,
+  "shift": [
+   -7.9,
+   -8.4
+  ],
+  "seamColourError": 10.1
+ }
+]

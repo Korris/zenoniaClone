@@ -141,6 +141,12 @@ namespace ZenoniaProto
             // Sunshore Beach 1 / 2 (13/12/2026, user after the split: "sao không zoom được nữa"; Beach 2 is 54 tiles wide): zoom out to the normal maximum,
             // the view is centred once wider than the map (Clamp) and SunshoreOutskirts draws the neighbour / mirrored ground past the left and right edges
             if (SunshoreBeachMap.Is(MapRegistry.Current)) return float.MaxValue;
+            // Sweet Citadel 2 (15/12/2026, user: "ko zoom out đc map 2"; 48 tiles wide): same, SweetCitadel2Outskirts fills the sides
+            if (SweetCitadel2Map.Is(MapRegistry.Current)) return float.MaxValue;
+            // Christmas Harbor (18/12/2026, user: "zoom out"; 36x24 tiles stopped the wheel at ~1.5x): ChristmasHarborOutskirts fills all sides
+            if (MapRegistry.Current is ChristmasHarbor3Map) return ChristmasHarbor3Map.OverviewHalf(aspect);
+            if (MapRegistry.Current is ChristmasHarbor2Map) return ChristmasHarbor2Map.OverviewHalf(aspect);
+            if (ChristmasHarborOutskirts.Is(MapRegistry.Current)) return float.MaxValue;
             return Mathf.Min(GameConfig.MapH * 0.5f, GameConfig.MapW * 0.5f / Mathf.Max(0.01f, aspect));
         }
 

@@ -160,6 +160,7 @@ namespace ZenoniaProto
         /// </summary>
         internal static Texture2D MinimapSource(IGameMap map)
         {
+            if (map is ChristmasHarbor2Map) return HarborLife.Chart();
             Texture2D art = SpriteSheet.TryLoad(map.GroundTexture + "-minimap");
             if (art != null) return art;
             if (map.GroundChunkCols * map.GroundChunkRows > 1)

@@ -4,11 +4,17 @@ RPG 2D kiểu Zenonia: client Unity 6000.3.9f1 (branch `unity`), online qua zone
 
 Trả lời người dùng bằng tiếng Việt.
 
+## Luật mỹ thuật chung (đọc đầu tiên)
+
+**Mọi việc vẽ, thiết kế, chấm map / hero / quái / NPC / prop / VFX / UI trong thế giới game: đọc `docs/world-art-direction-rules.md` trước. Gửi kèm file đó cho ChatGPT, câu đầu prompt là "Đọc và tuân thủ world-art-direction-rules.md trước khi làm". Ghi yêu cầu này trong brief agent** (người dùng chốt 16/12/2026). File gồm: style, nét sắc / mềm, tông màu, bóng và ánh sáng, hero Astral Kin, quái, mật độ map, ghép vào Unity, nghiệm thu ≥ 9. Khi mâu thuẫn với nguồn cũ, file đó thắng.
+
 ## Sprite và VFX
 
 **Trước mọi việc về sprite nhân vật, vũ khí hay hiệu ứng, kể cả khi giao cho agent: đọc hết `docs/sprite-rules.md` rồi mới làm.** Khi giao agent, ghi rõ yêu cầu này trong brief.
 
 **Hiệu ứng skill / đòn đánh KHÔNG làm bằng sprite nữa (người dùng chốt 20/11):** làm như RO Mobile / RO3: Particle System (tia lửa, khói bụi, luồng gió), Mesh Trail (vệt chém uốn theo đường kiếm), shader (Bloom, Distortion, Dissolve). Chi tiết đầu `docs/sprite-rules.md`.
+
+**Làm hoặc sửa skill / hiệu ứng thì làm luôn âm thanh (ElevenLabs, `server-api/scripts/generate-sound-effects.mjs`), không đợi nhắc (người dùng chốt 19/12/2026, điều 8a `docs/sprite-rules.md`).** Ghi yêu cầu này trong brief agent.
 
 - Mỗi lỗi sprite hoặc VFX mới phải ghi ngay vào mục "Sổ lỗi" của file đó, kèm nguyên nhân và cách sửa.
 - Những lỗi đã gây mất thời gian nhất:
@@ -34,6 +40,7 @@ Trả lời người dùng bằng tiếng Việt.
 
 - Đường, cầu, cầu thang, bãi quái phải trống; trang trí đặt ở ven đường, chân vách, góc map. Đồ nhỏ đi xuyên qua được.
 - Rà từng cầu thang trên ảnh tô ô chặn: script phân loại màu hay chặn nhầm bậc đá.
+- Map mới (người dùng chốt 15/12/2026, điều 36 của file đó): ChatGPT vẽ map đầy đủ có đồ vật + quái (dùng sprite đang có), người dùng duyệt -> vẽ lại y chang không đồ vật / quái -> từ đó mới chia mảnh nền + đặt sprite đúng chỗ. Map trong game phải y chang concept. Map là thế giới sống: sông chảy, kẹo trôi, cây / bụi / cây kẹo lung lay như Sunshore.
 
 ## UI
 
@@ -67,7 +74,7 @@ Assets/ArtLibrary/classes/<class>/       ảnh gốc: anim, frames, overlays, sk
 
 Dùng tài khoản Tan Pham (Plus), kiểm tra đúng tên tài khoản trước khi gửi. Tay đã huỷ gói Plus (người dùng báo 29/11/2026), nhưng khi Tan Pham hết lượt tạo ảnh thì chuyển sang Tay (Plus) (người dùng chốt 30/11/2026). Không dùng tài khoản "xaochai" hay "Tieu Duy Phuong".
 
-**Style chuẩn của game = ảnh `docs/reference/art-direction/beach-tone/beach-tone-reference-user.png` (bản sao `D:\tong-mau.png`) (người dùng chốt 12/12/2026: "game của tao phải y chang cái style đó", thiết kế lại cũng được):** Stylized Chibi Fantasy, hand-painted cel shading: viền ngoài rõ đậm, mảng sáng tối tách bạch, khối to tròn, màu tươi bão hòa có vùng tối sâu, ít chi tiết li ti; nền cát mềm, mọi vật trên nền sắc nét. Mọi prompt vẽ map / hero / quái / prop PHẢI gửi kèm ảnh này và yêu cầu giống y chang style đó; ChatGPT chấm "giống ảnh mẫu" ≥ 9 mới chốt. Tên chuẩn: **Vivid Chibi Fantasy — Hand-Painted Cel V1.0** + **Color Bible — Vivid Fantasy V1.0**, thay Soft Fantasy Hybrid (bảng màu, quy chuẩn viền/khối/tỉ lệ hero 2.3–2.5 đầu, kế hoạch làm lại: `docs/reference/art-direction/beach-tone/vivid-chibi-style-plan-chatgpt.txt`; phân tích: `tong-mau-style-check-chatgpt.txt`). Đoạn Hybrid / Beach V1.0 bên dưới chỉ còn là lịch sử. Màu nhận diện của hero (tóc, mắt, màu áo chính) theo đúng ảnh thiết kế của người dùng; Color Bible chỉ quyết cách đổ bóng, viền và màu môi trường (12/12: tóc Warrior bị kéo sang hồng, người dùng: "sao quả tóc màu hồng vậy", tóc đúng là trắng bạc). Mọi prompt vẽ gửi kèm `D:\tong-mau.png` + bảng `docs/reference/art-direction/vivid-chibi/color-bible-vivid-fantasy-v1.png` (hex, mẫu viền, cel shading, bóng) và ghi tên style; chat vẽ chính (pham tan) và checklist: `docs/reference/art-direction/vivid-chibi/chat-url.txt`, `style-checklist-pham-tan.txt`. Hero (người dùng chốt 12/12): thiết kế (trang phục, tóc, phụ kiện, vũ khí) giữ nguyên 100 % như hero của người dùng (`six-heroes-compare/new-six-heroes-user.png`, `hybrid-heroes-idle/`), chỉ tỉ lệ cơ thể + cỡ theo nhân vật trong `D:\tong-mau.png`, màu + nét theo Color Bible; không để ChatGPT thiết kế lại.
+**ĐỔI CHUẨN STYLE 16/12/2026 (người dùng: "tui ko muốn dùng tong-mau.png làm chuẩn màu nữa, tôi muốn style màu giống 2 game kia, thực ra 2 game đó là 1"): chuẩn style mới = 2 ảnh cùng một game `docs/reference/art-direction/world-style-reference/reference-game-beach-user.png` + `reference-game-library-user.png` (học màu, ánh sáng, nét mềm có chọn lọc, hoà nhập; không chép lưới pixel). Luật chi tiết: `docs/world-art-direction-rules.md`. Không gửi `tong-mau.png` / Color Bible Vivid cho ChatGPT nữa. Đoạn sau chỉ còn là lịch sử:** **Style chuẩn của game = ảnh `docs/reference/art-direction/beach-tone/beach-tone-reference-user.png` (bản sao `D:\tong-mau.png`) (người dùng chốt 12/12/2026: "game của tao phải y chang cái style đó", thiết kế lại cũng được):** Stylized Chibi Fantasy, hand-painted cel shading: viền ngoài rõ đậm, mảng sáng tối tách bạch, khối to tròn, màu tươi bão hòa có vùng tối sâu, ít chi tiết li ti; nền cát mềm, mọi vật trên nền sắc nét. Mọi prompt vẽ map / hero / quái / prop PHẢI gửi kèm ảnh này và yêu cầu giống y chang style đó; ChatGPT chấm "giống ảnh mẫu" ≥ 9 mới chốt. Tên chuẩn: **Vivid Chibi Fantasy — Hand-Painted Cel V1.0** + **Color Bible — Vivid Fantasy V1.0**, thay Soft Fantasy Hybrid (bảng màu, quy chuẩn viền/khối/tỉ lệ hero 2.3–2.5 đầu, kế hoạch làm lại: `docs/reference/art-direction/beach-tone/vivid-chibi-style-plan-chatgpt.txt`; phân tích: `tong-mau-style-check-chatgpt.txt`). Đoạn Hybrid / Beach V1.0 bên dưới chỉ còn là lịch sử. Màu nhận diện của hero (tóc, mắt, màu áo chính) theo đúng ảnh thiết kế của người dùng; Color Bible chỉ quyết cách đổ bóng, viền và màu môi trường (12/12: tóc Warrior bị kéo sang hồng, người dùng: "sao quả tóc màu hồng vậy", tóc đúng là trắng bạc). Mọi prompt vẽ gửi kèm `D:\tong-mau.png` + bảng `docs/reference/art-direction/vivid-chibi/color-bible-vivid-fantasy-v1.png` (hex, mẫu viền, cel shading, bóng) và ghi tên style; chat vẽ chính (pham tan) và checklist: `docs/reference/art-direction/vivid-chibi/chat-url.txt`, `style-checklist-pham-tan.txt`. Hero (người dùng chốt 12/12): thiết kế (trang phục, tóc, phụ kiện, vũ khí) giữ nguyên 100 % như hero của người dùng (`six-heroes-compare/new-six-heroes-user.png`, `hybrid-heroes-idle/`), chỉ tỉ lệ cơ thể + cỡ theo nhân vật trong `D:\tong-mau.png`, màu + nét theo Color Bible; không để ChatGPT thiết kế lại.
 
 **Đồng bộ map và nhân vật (người dùng chốt 12/12/2026):** mọi prompt design / vẽ art mới (map, quái, hero, NPC, prop, VFX) PHẢI gửi kèm bảng màu chuẩn `docs/reference/art-direction/beach-tone/beach-8316ea64.png` (Color Bible Beach V1.0) và ghi rõ nét vẽ "Soft Fantasy Hybrid V1.0" (thiết kế mới, cách vẽ sprite cũ: viền màu theo vật liệu, rõ nét có kiểm soát), để map và nhân vật cùng một nét, không lặp lại chuyện map mềm còn hero sắc. Ảnh mẫu nét: `docs/reference/art-direction/beach-tone/beach-six-heroes-chatgpt.png`, `frost-hollow-new-tone-six-heroes-chatgpt.png`.
 
@@ -81,6 +88,7 @@ Tỉ lệ cơ thể chuẩn của mọi nhân vật là **chuẩn V6.2**, mục 
 
 Người dùng thường mở Unity trên chính project này:
 - Không build hay chạy batch vào project đang mở; build từ bản sao (`Tools/build-from-copy.ps1`).
+- **Build PC luôn ĐÈ vào một chỗ cố định `D:\zbuilds\zenonia\Zenonia.exe`** (`-OutExe D:\zbuilds\zenonia\Zenonia.exe`), không tạo thư mục build mới mỗi lần (người dùng chốt 19/12/2026: "build đè vào bản cũ đi"; ổ E đã đầy vì các bản build riêng). Bản sao project: `E:\zu-unity`.
 - Unity có thể biên dịch giữa hai lần lưu file nên báo lỗi thoáng qua: đọc lần biên dịch mới nhất trong `%LOCALAPPDATA%\Unity\Editor\Editor.log`.
 - Người dùng có thể tự đổi file trong lúc test, như `dev-start.json`; đừng tự đổi lại khi chưa hỏi.
 

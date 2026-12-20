@@ -18,6 +18,7 @@ namespace ZenoniaProto.Rpg
         {
             switch (npcId)
             {
+                case "harborFinn": return "christmasHarbor";
                 case "smithBram": return PotionShops.Oakhaven;
                 case "tauBram": return PotionShops.TauWillowbrook;
                 case "smithHolt": return PotionShops.Thatchwick;
@@ -36,6 +37,7 @@ namespace ZenoniaProto.Rpg
         {
             switch (npcId)
             {
+                case "harborFinn":
                 case "smithBram": minTier = 0; maxTier = 1; return true;
                 case "tauBram": minTier = 0; maxTier = 1; return true; // Taurus: Willowbrook sells what Lv 1-10 can wear
                 case "smithHolt": minTier = 1; maxTier = 2; return true;        // Thatchwick, region Lv 11-20: T1 Lv 10, T2 Lv 20
@@ -68,6 +70,7 @@ namespace ZenoniaProto.Rpg
         /// <summary>Null when this hero may buy: the seller stocks this entry, works on the hero's map and stands in reach.</summary>
         public static string Refusal(string npcId, string mapId, int entryIndex, float distance)
         {
+            if ((mapId == "christmasHarbor2" || mapId == "christmasHarbor3") && npcId == "harborFinn") mapId = "christmasHarbor";
             if (!IsSeller(npcId) || MapOf(npcId) != mapId) return "Nobody sells that here";
             HeadgearDef hat; WingsDef wings;
             if (!Sells(npcId, entryIndex) && !HeadgearCatalog.TryShopHat(entryIndex, out hat) && !WingsCatalog.TryShopWings(entryIndex, out wings)) return "Not sold here"; // every blacksmith also sells the shop hats and the wings

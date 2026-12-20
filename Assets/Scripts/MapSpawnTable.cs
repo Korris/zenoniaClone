@@ -35,7 +35,10 @@ namespace ZenoniaProto
         public const float DungeonRespawnMs = 25000f, DungeonBossRespawnMs = 5f * 60f * 1000f;
 
         /// <summary>How long after its death the map's boss returns online.</summary>
-        public static float BossRespawnMs(string mapId) { return mapId == FrostfangDenId || mapId == ThornheartChamberId || mapId == Rootburrow3Id || mapId == TauAncientRootShrineId || mapId == HallOfJudgementId || mapId == CelestialArcheryGroundsId || mapId == LunarReefTempleId ? DungeonBossRespawnMs : BossRespawnTimer.DefaultRespawnMs; }
+        /// <summary>Temporary (user 15/12/2026: "tạm thời cứ để boss luôn luôn hs binh thuong di"): the Sweet Citadel boss comes back like a normal
+        /// monster (DungeonRespawnMs), offline too, and a save's kill never keeps it away.</summary>
+        public static bool BossAlwaysRespawns(string mapId) { return mapId == SweetCitadel1Id || mapId == SweetCitadel2Id; }
+        public static float BossRespawnMs(string mapId) { return BossAlwaysRespawns(mapId) ? DungeonRespawnMs : mapId == FrostfangDenId || mapId == ThornheartChamberId || mapId == Rootburrow3Id || mapId == TauAncientRootShrineId || mapId == HallOfJudgementId || mapId == CelestialArcheryGroundsId || mapId == LunarReefTempleId ? DungeonBossRespawnMs : BossRespawnTimer.DefaultRespawnMs; }
 
         /// <summary>A few guards on the way to the boss: Lv16 goblins in the north cave, Lv18 wolves in the south cave (World Map 2.0 step 1, 13/11/2026 moved both from Lv2 to fill the Lv16-20
         /// band; Glacier Warden stays Lv20). The arena itself only holds the boss.</summary>
@@ -444,16 +447,38 @@ namespace ZenoniaProto
         /// </summary>
         public static readonly FrostHollowMap.Zone[] SweetCitadel1 =
         {
-            new FrostHollowMap.Zone("sweetPuddingPuff", 24, 54, 64, 18, 12, 25000f),       // F1 Biscuit Courtyard
+            new FrostHollowMap.Zone("sweetPuddingPuff", 24, 47, 70, 18, 12, 25000f),       // F1 Biscuit Courtyard
             new FrostHollowMap.Zone("sweetGingerbreadGuard", 22, 92, 64, 16, 12, 25000f),  // F2 Mad Tea Plaza, south of the tea table
-            new FrostHollowMap.Zone("sweetTeacupMimic", 20, 83, 35, 18, 12, 25000f),       // F3 Royal Chess Hall
-            new FrostHollowMap.Zone("sweetMacaronHopper", 22, 20, 64, 18, 12, 25000f),     // F4 Candy Rose Garden
-            new FrostHollowMap.Zone("sweetSugarKnight", 12, 54, 6, 16, 12, 25000f),        // F5 Sugar Crystal Gallery
-            new FrostHollowMap.Zone("sweetRoyalCakeGolem", 10, 20, 32, 18, 12, 25000f),    // F6 Royal Bakery
+            new FrostHollowMap.Zone("sweetTeacupMimic", 20, 91, 34, 18, 12, 25000f),       // F3 Royal Chess Hall
+            new FrostHollowMap.Zone("sweetMacaronHopper", 22, 9, 49, 16, 12, 25000f),     // F4 Candy Rose Garden
+            new FrostHollowMap.Zone("sweetSugarKnight", 12, 37, 5, 16, 12, 25000f),        // F5 Sugar Crystal Gallery
+            new FrostHollowMap.Zone("sweetRoyalCakeGolem", 10, 20, 26, 18, 12, 25000f),    // F6 Royal Bakery
         };
 
         /// <summary>Duchess Marzipan's post: the middle of the Sweet Crown Throne court (SweetCitadel1Map.BossTx / BossTy).</summary>
-        static readonly Vector2Int SweetDuchessTile = new Vector2Int(100, 15);
+        static readonly Vector2Int SweetDuchessTile = new Vector2Int(82, 15);
+
+        public const string SweetCitadel2Id = "sweetCitadel2"; // Sweet Citadel map 2 — Royal Sugar Palace (V5.0 96 x 96, 16/12/2026), Lv22-24 + boss Lv25
+
+        /// <summary>
+        /// Sweet Citadel map 2 V5.0 (96 x 96, 16/12/2026) fields: the six dirt patches of the painted ground, each the largest open box inside the patch traced from
+        /// the art (Tools/data/sweet-citadel-v5/map2/fields-from-art.json; Tools/build-sweet-citadel2-map.py prints them; counts from layout.json, 38 monsters):
+        /// F4A / F4B Macaron Hopper Lv22 (SW, first on the road from the west pad), F5A / F5B Sugar Knight Lv23 (S / SE; F5B is two lobes split by a grass
+        /// strip -> two boxes), F6A / F6B Royal Cake Golem Lv24 (W / NW, last before the boss). Duchess Marzipan Lv25 alone on the plaza medallion (BossFor, SweetDuchess2Tile).
+        /// </summary>
+        public static readonly FrostHollowMap.Zone[] SweetCitadel2 =
+        {
+            new FrostHollowMap.Zone("sweetMacaronHopper", 8, 18, 66, 16, 16, 25000f),   // F4A
+            new FrostHollowMap.Zone("sweetMacaronHopper", 4, 2, 77, 12, 10, 25000f),    // F4B
+            new FrostHollowMap.Zone("sweetSugarKnight", 8, 63, 61, 19, 19, 25000f),     // F5A
+            new FrostHollowMap.Zone("sweetSugarKnight", 3, 52, 65, 6, 11, 25000f),      // F5B east lobe
+            new FrostHollowMap.Zone("sweetSugarKnight", 3, 43, 62, 5, 13, 25000f),      // F5B west lobe
+            new FrostHollowMap.Zone("sweetRoyalCakeGolem", 8, 6, 25, 16, 17, 25000f),   // F6A
+            new FrostHollowMap.Zone("sweetRoyalCakeGolem", 4, 8, 9, 11, 11, 25000f),    // F6B
+        };
+
+        /// <summary>Duchess Marzipan's post on map 2: the plaza medallion (SweetCitadel2Map.BossTx / BossTy).</summary>
+        static readonly Vector2Int SweetDuchess2Tile = new Vector2Int(47, 26);
 
         public const string GildedDunesId = "gildedDunes"; // Leo hunting map (07/12/2026, Lv72-78 + field boss Azrakhan)
 
@@ -546,6 +571,7 @@ namespace ZenoniaProto
                 case SunshoreBeach1Id: return SunshoreBeach1;
                 case SunshoreBeach2Id: return SunshoreBeach2;
                 case SweetCitadel1Id: return SweetCitadel1;
+                case SweetCitadel2Id: return SweetCitadel2;
                 case EmbermawCalderaId: return EmbermawCaldera;
                 case ClockworkOutskirtsId: return ClockworkOutskirts;
                 case HallOfJudgementId: return HallOfJudgement;
@@ -586,6 +612,7 @@ namespace ZenoniaProto
                 case RuinsOfTheFirstWorldId: return null; // XIII field A: no field boss (the region's field boss is on Nullstar Wastes)
                 case NullstarWastesId: return MonsterDef.OphWorldbreaker; // XIII field boss (30 min respawn: BossRespawnMs default)
                 case SweetCitadel1Id: return MonsterDef.SweetDuchessMarzipan; // Sweet Citadel boss court (30 min respawn: BossRespawnMs default)
+                case SweetCitadel2Id: return MonsterDef.SweetDuchessMarzipan; // Sweet Citadel 2 boss plaza under the castle (V4.2: the boss lives on map 2)
                 case SunshoreBeach2Id: return MonsterDef.SunSuncrestColossus; // beach field boss (30 min respawn: BossRespawnMs default)
                 case GildedDunesId: return MonsterDef.LeoAzrakhan; // Leo field boss (30 min respawn: BossRespawnMs default)
                 case EmbermawCalderaId: return MonsterDef.AriMagmahideRavager; // Aries field boss (30 min respawn: BossRespawnMs default)
@@ -623,6 +650,7 @@ namespace ZenoniaProto
                 case NullstarWastesId: return WorldbreakerTile;
                 case SunshoreBeach2Id: return SuncrestColossusTile;
                 case SweetCitadel1Id: return SweetDuchessTile;
+                case SweetCitadel2Id: return SweetDuchess2Tile;
                 case GildedDunesId: return AzrakhanTile;
                 case EmbermawCalderaId: return MagmahideRavagerTile;
                 case TauAncientRootShrineId: return TauElderRootGuardianTile;
@@ -637,7 +665,7 @@ namespace ZenoniaProto
         }
 
         /// <summary>True for a map with a boss of its own, whose kill is saved in SaveData.defeatedBossMaps; the king's kill stays in SaveData.bossDefeated.</summary>
-        public static bool HasOwnBoss(string mapId) { return mapId == FrostfangDenId || mapId == SunkenReliquaryId || mapId == BramblewoodForestId || mapId == ThornheartChamberId || mapId == SunbreakFoothillsId || mapId == ScorpionGorgeId || mapId == TauCloverMeadowsId || mapId == TauAncientRootShrineId || mapId == ClockworkOutskirtsId || mapId == HallOfJudgementId || mapId == GalecrestFrontierId || mapId == CelestialArcheryGroundsId || mapId == LunarReefTempleId || mapId == NullstarWastesId || mapId == GildedDunesId || mapId == EmbermawCalderaId || mapId == SunshoreBeach2Id; }
+        public static bool HasOwnBoss(string mapId) { return mapId == FrostfangDenId || mapId == SunkenReliquaryId || mapId == BramblewoodForestId || mapId == ThornheartChamberId || mapId == SunbreakFoothillsId || mapId == ScorpionGorgeId || mapId == TauCloverMeadowsId || mapId == TauAncientRootShrineId || mapId == ClockworkOutskirtsId || mapId == HallOfJudgementId || mapId == GalecrestFrontierId || mapId == CelestialArcheryGroundsId || mapId == LunarReefTempleId || mapId == NullstarWastesId || mapId == GildedDunesId || mapId == EmbermawCalderaId || mapId == SunshoreBeach2Id || mapId == SweetCitadel1Id || mapId == SweetCitadel2Id; } // + Sweet Citadel 1 / 2 (15/12: Duchess vanished on map 2 for saves with the king killed)
 
         /// <summary>
         /// True when a spot of a table-driven map is too close to where heroes arrive (its portals, its start tile). Monsters are placed before the

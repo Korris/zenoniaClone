@@ -24,7 +24,7 @@ namespace ZenoniaProto
         {
             foreach (MapProp p in map.Props) BuildProp(parent, p);
             PaintedMapOccluders.Build(parent, map); // painted one-picture maps: height of lamps / trees / buildings drawn over the hero (04/12/2026)
-            if (ShowsPortals)
+            if (ShowsPortals && map.Id != ChristmasHarborMap.MapId && !(map is ChristmasHarbor2Map) && !(map is ChristmasHarbor3Map))
             {
                 // shader + particle + bloom light (user, 19/11/2026); `--portal-fx off` or missing shaders: edge exits fade into bright haze, inner ones keep the light column (13/11/2026)
                 // `--map3d`: real 3D warp gates (stone ring, vortex, light column, point light); the flat quads skewed under the turning camera (22/11/2026)

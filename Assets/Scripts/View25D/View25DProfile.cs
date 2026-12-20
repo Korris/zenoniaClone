@@ -214,7 +214,7 @@ namespace ZenoniaProto
             if (mapId == SunkenReliquaryMap.MapId) return Prototype;
             if (mapId == RootburrowMap.MapId) return DarkDungeon1F;
             if (mapId == RootburrowB2Map.MapId) return DarkDungeon2F;
-            if (mapId == FrostHollowLayout.MapId) return SnowField;
+            if (mapId == FrostHollowLayout.MapId || mapId == FrostHollowLayout.ChristmasId) return SnowField;
             if (mapId == FrostfangDenMap.MapId) return IceDungeon;
             if (mapId == TauAncientRootShrineMap.MapId) return RootShrine;
             return mapId == RootburrowB3Map.MapId ? DarkDungeon3F : Ro3Feel;

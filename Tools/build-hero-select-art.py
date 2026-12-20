@@ -45,12 +45,11 @@ HEROES = {
                    body_top=30, body_height=640),
     "warrior": dict(key=GREEN, boots=(305, 830), eye=415, face=(446, 352, 85)),
     "assassin": dict(key=GREEN, boots=(285, 990), eye=570, face=(426, 360, 100)),
-    "boxing": dict(key=GREEN, boots=(235, 1020), eye=490, face=None),
     "cleric": dict(key=GREEN, boots=(590, 800), eye=555, face=(379, 356, 90)),
 }
 # Each banner is its own original, copied from its own crop of the mock, so each keeps that crop's proportions.
-BANNER_KEYS = {"mechanic": GREEN, "wizard": GREEN, "warrior": GREEN, "assassin": GREEN, "boxing": GREEN, "cleric": MAGENTA}
-NAME_ROWS = ["name-mechanic", "name-wizard", "name-warrior", "name-assassin", "name-boxing", "name-cleric"]
+BANNER_KEYS = {"mechanic": GREEN, "wizard": GREEN, "warrior": GREEN, "assassin": GREEN, "cleric": MAGENTA}
+NAME_ROWS = ["name-mechanic", "name-wizard", "name-warrior", "name-assassin", None, "name-cleric"]
 LABEL_ROWS = ["label-start", "label-continue", "label-switch", "label-playing"]
 MISC_ROWS = ["arrow-left", "slider", "slider-knob"]
 STATS = ["stat-atk", "stat-def", "stat-hp", "stat-mp", "stat-crit"]
@@ -299,6 +298,7 @@ def main():
 
     # Text and labels.
     for name, part in zip(NAME_ROWS, split(key_out(SRC / "names.png", MAGENTA), len(NAME_ROWS), 1)):
+        if name is None: continue
         save(trim(part), name, sizes)
     for name, part in zip(LABEL_ROWS, split(key_out(SRC / "labels.png", MAGENTA), len(LABEL_ROWS), 1)):
         save(trim(part), name, sizes)

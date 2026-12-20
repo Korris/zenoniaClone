@@ -15,6 +15,7 @@ namespace ZenoniaProto
         static readonly Color Mint = new Color(0.45f, 1f, 0.62f, 1f);
 
         SpriteRenderer ring;
+        float combatUntil;
 
         void Start()
         {
@@ -32,6 +33,11 @@ namespace ZenoniaProto
             ring.transform.position = new Vector3(at.x, at.y, -0.1f); // ties with the shadow's order: the nearer z draws the ring over it
             ring.sortingOrder = GameConfig.OrderBase(at.y);
             float breathe = 0.78f + 0.22f * Mathf.Sin(Time.time * 2.6f); // slow and soft: a buff ring flashes, this one only breathes
+            if (VisualPresetManager.SoftWorld)
+            {
+                if (hero.FightingPose() || hero.MsSinceHurt < 500f) combatUntil = Time.time + 2f;
+                breathe *= Mathf.Lerp(.14f, 1f, Mathf.InverseLerp(0f, .45f, combatUntil - Time.time));
+            }
             ring.color = new Color(Mint.r, Mint.g, Mint.b, breathe);
         }
 

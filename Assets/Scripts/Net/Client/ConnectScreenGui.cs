@@ -33,7 +33,8 @@ namespace ZenoniaProto
             AccountFlow.Open();
             if (heroClass < 0)
             {
-                heroClass = Mathf.Clamp(PlayerPrefs.GetInt(PrefClass, GameSession.ClassIndex(NetLaunchArgs.ClassName)), 0, HeroClassDef.All.Length - 1);
+                heroClass = PlayerPrefs.GetInt(PrefClass, GameSession.ClassIndex(NetLaunchArgs.ClassName));
+                if (!HeroClassDef.ValidId(heroClass)) heroClass = 0;
                 playerName = NetLaunchArgs.Name ?? PlayerPrefs.GetString(PrefName, "Hero" + Random.Range(100, 999));
                 address = NetLaunchArgs.Host != null ? NetLaunchArgs.Host + ":" + NetLaunchArgs.Port : PlayerPrefs.GetString(PrefAddress, "127.0.0.1:" + NetLaunchArgs.Port);
             }
@@ -111,9 +112,9 @@ namespace ZenoniaProto
             button.fontSize = Mathf.RoundToInt(10f * s); // five class names share one row
             for (int i = 0; i < HeroClassDef.All.Length; i++)
             {
-                bool on = heroClass == i;
+                bool on = heroClass == (int)HeroClassDef.All[i].Id;
                 GUI.color = on ? new Color(1f, 0.9f, 0.5f) : Color.white;
-                if (GUI.Button(new Rect(x + lw + 8f * s + i * cw, y, cw - 4f * s, rowH), HeroClassDef.All[i].Title, button)) heroClass = i;
+                if (GUI.Button(new Rect(x + lw + 8f * s + i * cw, y, cw - 4f * s, rowH), HeroClassDef.All[i].Title, button)) heroClass = (int)HeroClassDef.All[i].Id;
             }
             GUI.color = Color.white;
             button.fontSize = bigFont;

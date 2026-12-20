@@ -1,0 +1,9 @@
+VẼ VÒNG 4 overview V5.0, 1 ảnh vuông 1024 x 1024, sửa đúng các lỗi bạn vừa chấm (giữ mọi chỗ đã đạt: lâu đài, sân boss, nửa trên, lối tây, đường R02 phía nam, không chữ / banner / rương). Ảnh 1 = vòng 3 có viền tím của bố cục. Sửa: (1) dời các bãi quái XUỐNG đúng viền tím: F4A y 715-896 px, F4B y 832-992, F5A y 672-896, F5B y 694-843 (x như cũ); (2) đúng số quái từng bãi: F4A 8 Macaron, F4B 4 Macaron, F5A 8 Sugar Knight, F5B 6 Sugar Knight, F6A 8 Royal Cake Golem, F6B 4 Royal Cake Golem, 1 boss; quái giữ đúng thiết kế bảng quái, Golem đúng dáng sprite gốc; (3) rừng phía nam D04 không lấn lên trên y 970 px (trừ góc x < 200 px); (4) style gần tong-mau hơn: viền ngoài sprite rõ đậm hơn, cel shading mảng sáng tối tách bạch, hoa trang trí bớt dày đều. Sau khi vẽ, chấm lại thang 10 như lần trước (style, so overview cũ, khớp hình học, số quái).
+편집
+ChatGPT는 실수할 수 있습니다. 중요한 정보는 확인하세요.
+최신 응답
+
+
+
+
+High

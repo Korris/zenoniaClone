@@ -18,8 +18,10 @@
     <Compile Include="..\..\..\Assets\Scripts\World\DayNightClock.cs" />
     <Compile Include="..\..\..\Assets\Scripts\World\DayNightPalette.cs" />
     <Compile Include="..\..\..\Assets\Scripts\World\DayNightMapRules.cs" />
+    <!-- Per-map shadow profile + unit shadow math (World Integration V1.1, MapEnvironmentProfileTests). -->
+    <Compile Include="..\..\..\Assets\Scripts\Shadows\MapEnvironmentProfile.cs" />
     <!-- The real map data, against the small engine stand-ins in MapGraphStubs.cs: portal graph checks for every registered map. -->
-    <Compile Include="..\..\..\Assets\Scripts\Maps\*.cs" Exclude="..\..\..\Assets\Scripts\Maps\MapScenery.cs;..\..\..\Assets\Scripts\Maps\MapTransfer.cs;..\..\..\Assets\Scripts\Maps\MapPortalBeam.cs;..\..\..\Assets\Scripts\Maps\MapPortalHaze.cs;..\..\..\Assets\Scripts\Maps\MapPortalLightFx.cs;..\..\..\Assets\Scripts\Maps\MapPortalLightLook.cs" />
+    <Compile Include="..\..\..\Assets\Scripts\Maps\*.cs" Exclude="..\..\..\Assets\Scripts\Maps\MapScenery.cs;..\..\..\Assets\Scripts\Maps\MapTransfer.cs;..\..\..\Assets\Scripts\Maps\MapPortalBeam.cs;..\..\..\Assets\Scripts\Maps\MapPortalHaze.cs;..\..\..\Assets\Scripts\Maps\MapPortalLightFx.cs;..\..\..\Assets\Scripts\Maps\MapPortalLightLook.cs;..\..\..\Assets\Scripts\Maps\ChristmasHarborOutskirts.cs" />
   </ItemGroup>
   <ItemGroup>
     <PackageReference Include="Microsoft.NET.Test.Sdk" Version="17.*" />

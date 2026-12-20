@@ -34,7 +34,7 @@ namespace ZenoniaProto
                     HeroController h = existing as HeroController;
                     if (h == null)
                     {
-                        HeroClassDef def = m.Type < HeroClassDef.All.Length ? HeroClassDef.All[m.Type] : null;
+                        HeroClassDef def = m.Type < HeroClassDef.ById.Length ? HeroClassDef.ById[m.Type] : null;
                         if (def == null) return;
                         h = GameSession.Instance.CreateProxyHero(def, m.Id, m.Id == myHeroId);
                         h.Teleport(at, m.Facing & 3);

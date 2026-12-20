@@ -59,6 +59,8 @@ public class SkillScheduleTests
                     case EffectKind.Turret: Assert.True(e.DurationMs > 0 && e.IntervalMs > 0 && e.Pct > 0f && e.Radius > 0f, d.Id); break;
                     case EffectKind.Rain: Assert.True(e.Count > 0 && e.ImpactRadius > 0f && e.IntervalMs > 0, d.Id); break;
                     case EffectKind.Zone: Assert.True(e.DurationMs > 0 && e.IntervalMs > 0 && e.Hits > 0 && e.Radius > 0f, d.Id); break;
+                    case EffectKind.Revive:
+                    case EffectKind.Cleanse: Assert.True(e.Ally && e.Shape == AreaShape.Circle && e.Radius > 0f, d.Id); break;
                 }
             }
         }

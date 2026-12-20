@@ -18,7 +18,7 @@ namespace ZenoniaProto
             m.Amount = e.Value;
             if (e.Kind != LootKind.Equipment || e.Item == null) return;
             Item it = e.Item;
-            int slot = Math.Max(0, Slots.Index(it.slot)), cls = Math.Max(0, Array.IndexOf(RpgClasses.Ids, it.classId)), lvl = Math.Max(0, Math.Min(127, it.itemLevel));
+            int slot = Math.Max(0, Slots.Index(it.slot)), cls = Math.Max(0, RpgClasses.WireId(it.classId)), lvl = Math.Max(0, Math.Min(127, it.itemLevel));
             if (it.slot == Slots.Headgear) lvl = HeadgearCatalog.IdOf(it); // a hat is always level 1: its 7 level bits carry the hat id instead (icon + name on the ground)
             m.ItemDefId = (ushort)(slot | (cls << 3) | (lvl << 6));
             m.Rarity = (byte)Math.Max(0, Array.IndexOf(ItemDefs.RarityOrder, it.rarity));
@@ -37,7 +37,7 @@ namespace ZenoniaProto
             if (slot == Slots.Index(Slots.Headgear)) { e.Item = HeadgearCatalog.CreateItem(HeadgearCatalog.Get(lvl) ?? HeadgearCatalog.Get(1), null, "net"); return true; }
             e.Item = new Item
             {
-                uid = "net", templateId = "net", name = "Item", slot = Slots.All[Math.Min(slot, Slots.All.Length - 1)], classId = RpgClasses.Ids[Math.Min(cls, RpgClasses.Ids.Length - 1)],
+                uid = "net", templateId = "net", name = "Item", slot = Slots.All[Math.Min(slot, Slots.All.Length - 1)], classId = RpgClasses.FromWire(cls) ?? RpgClasses.Default,
                 itemLevel = lvl, enhance = m.Enhance, rarity = ItemDefs.RarityOrder[Math.Min(m.Rarity, ItemDefs.RarityOrder.Length - 1)],
             };
             return true;

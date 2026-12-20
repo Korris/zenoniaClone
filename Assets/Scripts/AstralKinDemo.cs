@@ -26,11 +26,35 @@ namespace ZenoniaProto
         Transform built;
         float nextCheck;
         bool hideHero, lineup;
+        bool human;
+        // Class hotkeys always select human artwork. F10 can then opt into the Warrior skin.
+        internal static void SelectHuman()
+        {
+            if (activeSkin == null) return;
+            activeSkin.human = true;
+            activeSkin.RestoreClassic();
+        }
+        internal static SpriteRenderer HeldSword(HeroController hero) =>
+            DrawsAnimal(hero) ? activeSkin.heroWalk?.HeldSword : null;
+        static AstralKinDemo activeSkin;
+        internal static bool UsesLionStance(HeroController hero) =>
+            hero != null && DrawsAnimal(hero) && activeSkin.heroFigure == "warrior-lion" &&
+            VisualPresetManager.AnimeLight && hero.View?.UsesGreatsword == true && hero.View.AnimalBlade != null;
+        internal static bool DrawsAnimal(HeroController hero) =>
+            hero == GameSession.Hero && activeSkin != null && activeSkin.isActiveAndEnabled &&
+            activeSkin.heroFigure != null && !activeSkin.human;
+        AstralKinRaceButton raceButton;
+        readonly System.Collections.Generic.List<Renderer> hiddenRenderers = new System.Collections.Generic.List<Renderer>();
+        readonly System.Collections.Generic.List<Canvas> hiddenCanvases = new System.Collections.Generic.List<Canvas>();
+        internal static bool HumanKey(HeroController hero) =>
+            !ReleaseBuild.IsRelease && hero != null && hero.Class?.Id == HeroClass.Warrior &&
+            !Input.GetKey(KeyCode.LeftShift) && !Input.GetKey(KeyCode.RightShift);
         string heroFigure;           // --astral-hero NAME
-        SpriteRenderer heroBody, heroShadow, heroContact;
+        SpriteRenderer heroBody, heroShadow;
         AstralKinWalkFigure heroWalk; // layered 4-direction walk (AstralKinWalkFigure.cs) when its data exists for this figure
         float heroPpu;
         static readonly string[] Races = { "lion", "rabbit", "fox" }; // race switch order (AstralKinRaceButton)
+        const string AutoFigure = "<auto-lion>"; // default (no --astral-hero): "<class>-lion", picked when the hero exists
         Vector2 lastFeet;
         float bobPhase;
         const float BobUnits = 0.9f, BobHz = 3.2f; // walk bob of the sliding figure (world units, cycles per second)
@@ -38,11 +62,14 @@ namespace ZenoniaProto
         /// <summary>Adds the spawner when `--astral-lineup` is on the command line (Bootstrap, after the session started).</summary>
         public static void AttachIfRequested(GameObject root)
         {
-            string[] a = Environment.GetCommandLineArgs();
+            string[] a = Bootstrap.LaunchArgs ?? Environment.GetCommandLineArgs();
             int h = Array.IndexOf(a, "--astral-hero");
             string figure = h >= 0 && h + 1 < a.Length ? a[h + 1].Trim().ToLowerInvariant() : null;
-            bool lineup = Array.IndexOf(a, "--astral-lineup") >= 0;
-            if (ReleaseBuild.IsRelease || (!lineup && string.IsNullOrEmpty(figure))) return;
+            bool lineup = Array.IndexOf(a, "--astral-lineup") >= 0 && !ReleaseBuild.IsRelease;
+            // 16/12/2026, user: "gắn nhân vật sư tử vào luôn nha ko xài nhân vật cũ nữa": with no --astral-hero the hero is drawn as the lion of
+            // its own class (AutoFigure, resolved once the hero exists). `--classic-hero` keeps the old human art (fallback / comparison).
+            if (string.IsNullOrEmpty(figure) && Array.IndexOf(a, "--classic-hero") < 0) figure = AutoFigure;
+            if (!lineup && string.IsNullOrEmpty(figure)) return;
             var d = root.AddComponent<AstralKinDemo>();
             d.lineup = lineup;
             d.heroFigure = string.IsNullOrEmpty(figure) ? null : figure;
@@ -51,6 +78,8 @@ namespace ZenoniaProto
 
         void Awake()
         {
+            activeSkin = this;
+            gameObject.AddComponent<ClassicHeroRestore>().owner = this;
             TextAsset ta = Resources.Load<TextAsset>("Data/astral-kin/lineup");
             data = ta != null ? JsonUtility.FromJson<Lineup>(ta.text) : null;
             if (data == null || data.figures == null) Debug.LogWarning("[ZenoniaProto] --astral-lineup: Data/astral-kin/lineup missing");
@@ -59,6 +88,12 @@ namespace ZenoniaProto
 
         void Update()
         {
+            if (!ReleaseBuild.IsRelease && heroFigure != null && !UiWindows.ChatTyping &&
+                Input.GetKeyDown(KeyCode.F10) && HumanKey(GameSession.Hero))
+            {
+                human = !human;
+                Debug.Log("[Astral] F10 " + (human ? "Warrior human" : heroFigure));
+            }
             if (!lineup || data == null || data.figures == null || Time.unscaledTime < nextCheck) return;
             nextCheck = Time.unscaledTime + 0.5f;
             IGameMap map = MapRegistry.Current;
@@ -72,9 +107,37 @@ namespace ZenoniaProto
             if (!hideHero) return;
             HeroController me = GameSession.Hero;
             if (me == null) return;
-            foreach (Renderer r in me.GetComponentsInChildren<Renderer>(true)) r.enabled = false; // the hero, wings, weapon, shadow, name tag mesh
-            foreach (Canvas c in me.GetComponentsInChildren<Canvas>(true)) c.enabled = false;
+            bool showHuman = human;
+            if (heroBody != null && heroBody.transform.parent.gameObject.activeSelf == showHuman)
+                heroBody.transform.parent.gameObject.SetActive(!showHuman);
+            if (raceButton != null && raceButton.gameObject.activeSelf == showHuman)
+                raceButton.gameObject.SetActive(!showHuman);
+            if (showHuman) return;
+            bool animalRide = me.Riding != null && me.Class?.Id == HeroClass.Warrior &&
+                me.View != null && heroFigure != null &&
+                (heroFigure == AutoFigure || heroFigure.StartsWith("warrior-", StringComparison.Ordinal));
+            foreach (Renderer r in me.GetComponentsInChildren<Renderer>(true))
+                if (r.enabled && (!animalRide || !me.View.IsAnimalMountPart(r))) { hiddenRenderers.Add(r); r.enabled = false; }
+            foreach (Canvas c in me.GetComponentsInChildren<Canvas>(true))
+                if (c.enabled) { hiddenCanvases.Add(c); c.enabled = false; }
             if (heroFigure != null) PlaceHeroFigure(me);
+        }
+
+        // Restore only components hidden by the skin before the next simulation update.
+        internal void RestoreClassic()
+        {
+            foreach (Renderer r in hiddenRenderers) if (r != null) r.enabled = true;
+            foreach (Canvas c in hiddenCanvases) if (c != null) c.enabled = true;
+            hiddenRenderers.Clear();
+            hiddenCanvases.Clear();
+        }
+
+        void OnDisable() => RestoreClassic();
+        void OnDestroy()
+        {
+            if (activeSkin == this) activeSkin = null;
+            heroWalk?.ClearBeachArt();
+            heroWalk?.ReleaseBladePalette();
         }
 
         /// <summary>The local hero drawn as an Astral Kin figure at its feet (--astral-hero): slide + bob while moving, mirrored facing left.</summary>
@@ -82,20 +145,27 @@ namespace ZenoniaProto
         {
             if (heroBody == null)
             {
+                if (heroFigure == AutoFigure) // lion of the hero's class (Battlemage = wizard art key, figures use the shown name)
+                {
+                    HeroClassDef cls = me.Class;
+                    heroFigure = (cls != null ? cls.Title : "warrior").ToLowerInvariant() + "-lion";
+                    if (Resources.Load<Texture2D>("Sprites/astral-kin/" + heroFigure) == null) { Debug.LogWarning("[ZenoniaProto] astral hero: no " + heroFigure + ", keeping the classic art"); heroFigure = null; hideHero = false; return; }
+                }
                 Texture2D tex = Resources.Load<Texture2D>("Sprites/astral-kin/" + heroFigure);
                 if (tex == null) { Debug.LogWarning("[ZenoniaProto] --astral-hero: missing Sprites/astral-kin/" + heroFigure); heroFigure = null; return; }
                 float ppu = (data != null ? data.ppu : 19.35f) / Mathf.Max(0.1f, DevStartConfig.HeroScale());
                 var go = new GameObject("AstralKinHero_" + heroFigure);
+                // World Integration V1.1 step 3 (16/12): the hero's ground shadow is a FakeSun blob like every monster (map profile colour,
+                // contact + cast along the map's sun); this sprite only draws with `--shadows off`. The two black ellipses of the demo are gone.
                 heroShadow = ProceduralSprites.Child(go.transform, "Shadow", ProceduralSprites.Shadow());
-                heroShadow.transform.localScale = new Vector3(17f, 15f, 1f);
-                heroShadow.color = new Color(0f, 0f, 0f, 0.28f);
-                heroContact = ProceduralSprites.Child(go.transform, "Contact", ProceduralSprites.Shadow());
-                heroContact.transform.localScale = new Vector3(10f, 5f, 1f);
-                heroContact.color = new Color(0f, 0f, 0f, 0.2f);
+                heroShadow.transform.localScale = new Vector3(10f, 10f, 1f); // ~12 units of body under the 17-unit-wide figure (cape / tail excluded): contact ~ the two shoes
+                heroShadow.color = new Color(0f, 0f, 0f, 0.3f);
                 heroBody = ProceduralSprites.Child(go.transform, "Body", Sprite.Create(tex, new Rect(0, 0, tex.width, tex.height), new Vector2(0.5f, 0f), ppu));
                 heroPpu = ppu;
                 heroWalk = AstralKinWalkFigure.TryCreate(heroFigure, ppu, heroBody.sprite);
-                if (heroWalk != null) { heroWalk.Attach(heroBody); AstralKinRaceButton.Create(transform, () => heroFigure, SwitchRace); }
+                if (heroWalk != null) { heroWalk.Attach(heroBody); raceButton = AstralKinRaceButton.Create(transform, () => heroFigure, SwitchRace); }
+                GroundShadowBlobs.Attach(heroShadow, ShadowKind.Hero, null, 0.3f, null, tex.height / ppu,
+                    go.GetComponentsInChildren<SpriteRenderer>(true));
                 lastFeet = me.Position;
                 Debug.Log("[ZenoniaProto] --astral-hero: drawing the hero as " + heroFigure);
             }
@@ -106,22 +176,26 @@ namespace ZenoniaProto
             float bob = moving ? Mathf.Abs(Mathf.Sin(bobPhase * Mathf.PI)) * BobUnits : 0f;
             Transform root = heroBody.transform.parent;
             root.position = new Vector3(feet.x, feet.y, 0f);
+            // Warrior layers are authored at Sunshore scale. Keep the feet anchored across map changes.
+            if (heroFigure.StartsWith("warrior-", StringComparison.OrdinalIgnoreCase))
+            {
+                float scale = MapUnitScale.Current / MapUnitScale.SunshoreUnits * VisualPresetManager.HeroArtScale;
+                root.localScale = new Vector3(scale, scale, 1f);
+            }
             if (heroWalk != null) // layered walk: frames carry their own bob, 4-way facing, no mirroring
             {
                 int ord = GameConfig.OrderBase(feet.y);
-                heroShadow.enabled = heroContact.enabled = !me.IsDead;
+                heroShadow.enabled = !me.IsDead && me.Riding == null;
                 heroShadow.sortingOrder = ord;
-                heroContact.sortingOrder = ord + 1;
                 heroWalk.Update(me, moving, me.IsDead, ord);
                 return;
             }
             heroBody.transform.localPosition = new Vector3(0f, bob, 0f);
             heroBody.flipX = me.Facing == 2; // 2 = left
             bool dead = me.IsDead;
-            heroBody.enabled = heroShadow.enabled = heroContact.enabled = !dead;
+            heroBody.enabled = heroShadow.enabled = !dead;
             int order = GameConfig.OrderBase(feet.y);
             heroShadow.sortingOrder = order;
-            heroContact.sortingOrder = order + 1;
             heroBody.sortingOrder = order + 3;
         }
 
@@ -164,13 +238,10 @@ namespace ZenoniaProto
                 // ChatGPT in-game R1 (14/12): the round blob read as a cushion -> narrower (-18 %), flatter (-28 %), lighter (-20 %), plus a
                 // small soft contact shadow right under the shoes (alpha 0.2)
                 SpriteRenderer shadow = ProceduralSprites.Child(go.transform, "Shadow", ProceduralSprites.Shadow());
-                shadow.transform.localScale = new Vector3(17f, 15f, 1f);
-                shadow.color = new Color(0f, 0f, 0f, 0.28f);
+                shadow.transform.localScale = new Vector3(10f, 10f, 1f);
+                shadow.color = new Color(0f, 0f, 0f, 0.3f);
                 shadow.sortingOrder = order;
-                SpriteRenderer contact = ProceduralSprites.Child(go.transform, "Contact", ProceduralSprites.Shadow());
-                contact.transform.localScale = new Vector3(10f, 5f, 1f);
-                contact.color = new Color(0f, 0f, 0f, 0.2f);
-                contact.sortingOrder = order + 1;
+                GroundShadowBlobs.Attach(shadow, ShadowKind.Hero, null, 0.3f, null, tex.height / ppu); // same FakeSun blob as the playing hero (16/12)
                 Sprite s = Sprite.Create(tex, new Rect(0, 0, tex.width, tex.height), new Vector2(0.5f, 0f), ppu);
                 SpriteRenderer body = ProceduralSprites.Child(go.transform, "Body", s);
                 body.sortingOrder = order + 3;

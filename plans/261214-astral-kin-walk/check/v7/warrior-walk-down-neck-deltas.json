@@ -1,0 +1,146 @@
+{
+ "lion": {
+  "idle": {
+   "neckExposure": -0.5,
+   "faceX": -3.1
+  },
+  "frames": [
+   {
+    "f": 1,
+    "neckExposureDelta": -1.4,
+    "headXDelta": -0.9
+   },
+   {
+    "f": 2,
+    "neckExposureDelta": -1.4,
+    "headXDelta": -0.9
+   },
+   {
+    "f": 3,
+    "neckExposureDelta": -1.4,
+    "headXDelta": 0.1
+   },
+   {
+    "f": 4,
+    "neckExposureDelta": -1.4,
+    "headXDelta": -0.9
+   },
+   {
+    "f": 5,
+    "neckExposureDelta": -1.4,
+    "headXDelta": 0.1
+   },
+   {
+    "f": 6,
+    "neckExposureDelta": -1.4,
+    "headXDelta": 0.1
+   },
+   {
+    "f": 7,
+    "neckExposureDelta": -1.4,
+    "headXDelta": -0.9
+   },
+   {
+    "f": 8,
+    "neckExposureDelta": -1.4,
+    "headXDelta": -0.9
+   }
+  ]
+ },
+ "rabbit": {
+  "idle": {
+   "neckExposure": 0.5,
+   "faceX": -0.0
+  },
+  "frames": [
+   {
+    "f": 1,
+    "neckExposureDelta": 2.6,
+    "headXDelta": -1.6
+   },
+   {
+    "f": 2,
+    "neckExposureDelta": 2.6,
+    "headXDelta": -1.6
+   },
+   {
+    "f": 3,
+    "neckExposureDelta": 2.6,
+    "headXDelta": -1.6
+   },
+   {
+    "f": 4,
+    "neckExposureDelta": 2.6,
+    "headXDelta": -1.6
+   },
+   {
+    "f": 5,
+    "neckExposureDelta": 2.6,
+    "headXDelta": -1.6
+   },
+   {
+    "f": 6,
+    "neckExposureDelta": 2.6,
+    "headXDelta": -1.6
+   },
+   {
+    "f": 7,
+    "neckExposureDelta": 2.6,
+    "headXDelta": -1.6
+   },
+   {
+    "f": 8,
+    "neckExposureDelta": 2.6,
+    "headXDelta": -1.6
+   }
+  ]
+ },
+ "fox": {
+  "idle": {
+   "neckExposure": -4.5,
+   "faceX": -5.8
+  },
+  "frames": [
+   {
+    "f": 1,
+    "neckExposureDelta": 5.6,
+    "headXDelta": 2.9
+   },
+   {
+    "f": 2,
+    "neckExposureDelta": 5.6,
+    "headXDelta": 2.9
+   },
+   {
+    "f": 3,
+    "neckExposureDelta": 5.6,
+    "headXDelta": 2.7
+   },
+   {
+    "f": 4,
+    "neckExposureDelta": 5.6,
+    "headXDelta": 2.9
+   },
+   {
+    "f": 5,
+    "neckExposureDelta": 5.6,
+    "headXDelta": 2.7
+   },
+   {
+    "f": 6,
+    "neckExposureDelta": 5.6,
+    "headXDelta": 2.7
+   },
+   {
+    "f": 7,
+    "neckExposureDelta": 5.6,
+    "headXDelta": 2.9
+   },
+   {
+    "f": 8,
+    "neckExposureDelta": 5.6,
+    "headXDelta": 2.9
+   }
+  ]
+ }
+}

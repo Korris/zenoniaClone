@@ -1,7 +1,7 @@
 """Per-class settings of the Trickster modular idle of the other classes (29/11/2026; Tools/build-class-trickster-modular-skin.py).
 
 User 29/11: MALE warrior / archer / mechanic, FEMALE wizard / assassin / cleric; all share the Warrior head master; hair is a per-GENDER Paper
-Doll set (stand-in until it lands: the Warrior hair). Fighter is not in HeroSelectScreen.PickerClasses nor in the Trickster lineup: skipped.
+Doll set (stand-in until it lands: the Warrior hair).
 
 Each class: ChatGPT sources in Assets/ArtLibrary/classes/<class>/trickster-modular/src/ (chats in docs/pending-tasks.md):
   down    one figure, Dir8 0

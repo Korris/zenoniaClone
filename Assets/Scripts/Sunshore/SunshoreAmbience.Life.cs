@@ -9,7 +9,7 @@ namespace ZenoniaProto
         sealed class Glint { public SpriteRenderer Sr; public float Age, Life, Peak, Size; public Vector2 Vel; public bool Mote; }
         sealed class Bird { public SpriteRenderer[] Sr; public Vector2 From, To; public Vector2[] Offset; public float Age, Life, Peak, Size; public bool Flock; }
 
-        const int SparkleMax = 34, MoteMax = 22;       // spec: 18-40 sparkles, 25-60 motes per screen (motes kept at the low end: subtle)
+        const int SparkleMax = 34, MoteMax = 22, AnimeMotes = 40;       // spec: 18-40 sparkles, 25-60 motes per screen (motes kept at the low end: subtle)
         readonly List<Glint> glints = new List<Glint>();
         readonly List<Bird> birds = new List<Bird>();
         Sprite[] sparkleArt, moteArt, birdArt;
@@ -27,7 +27,7 @@ namespace ZenoniaProto
             birdArt = new[] { Load("bird0", new Vector2(0.5f, 0.5f)), Load("bird1", new Vector2(0.5f, 0.5f)), Load("bird2", new Vector2(0.5f, 0.5f)) };
             flockArt = Load("flock", new Vector2(0.5f, 0.5f));
             if (add == null || sparkleArt.Length == 0) return;
-            for (int i = 0; i < SparkleMax + MoteMax; i++)
+            for (int i = 0; i < SparkleMax + AnimeMotes; i++)
             {
                 SpriteRenderer sr = Add("SS_Glint", sparkleArt[0], i < SparkleMax ? GameConfig.GroundOrder + 4 : FeelConfig.FxOrder - 72, add);
                 sr.enabled = false;
@@ -38,21 +38,33 @@ namespace ZenoniaProto
         void TickPools(float t, float dt, Vector2 c, float halfW, float halfH, float lod)
         {
             int sparkles = 0, motes = 0;
-            foreach (Glint g in glints)
+            int maxMotes = VisualPresetManager.AnimeLight ? AnimeMotes : MoteMax;
+            for (int i = 0; i < glints.Count; i++)
             {
+                Glint g = glints[i];
+                if (i >= SparkleMax + maxMotes)
+                {
+                    g.Sr.enabled = false;
+                    g.Life = 0f;
+                    continue;
+                }
                 g.Age += dt;
                 if (g.Age < g.Life)
                 {
                     float u = g.Age / g.Life;
-                    g.Sr.transform.position += (Vector3)(g.Vel * dt);
+                    Vector2 drift = g.Vel;
+                    if (g.Mote && VisualPresetManager.AnimeLight) drift.x += VisualPresetManager.Wind * 3f;
+                    g.Sr.transform.position += (Vector3)(drift * dt);
                     Color col = g.Mote ? SunHighlight : Color.white;
                     col.a = g.Peak * Mathf.Sin(u * Mathf.PI);
+                    if (g.Mote && VisualPresetManager.AnimeLight)
+                        col.a *= Mathf.Lerp(.76f, 2.25f, VisualPresetManager.Sunlight(g.Sr.transform.position, Time.time));
                     g.Sr.color = col;
                     if (g.Mote) motes++; else sparkles++;
                     continue;
                 }
                 g.Sr.enabled = false;
-                if (g.Mote ? motes >= MoteMax * lod : sparkles >= SparkleMax * lod) continue;
+                if (g.Mote ? motes >= maxMotes * lod : sparkles >= SparkleMax * lod) continue;
                 if (g.Mote) SpawnMote(g, c, halfW, halfH); else SpawnSparkle(g, c, halfW, halfH);
             }
         }
@@ -85,6 +97,11 @@ namespace ZenoniaProto
             g.Sr.transform.position = c + new Vector2(Random.Range(-halfW, halfW), Random.Range(-halfH, halfH));
             float size = (s.name.StartsWith("bokeh") ? Random.Range(0.8f, 1.4f) : Random.Range(0.15f, 0.35f)) * T;
             Fit(g.Sr, size, size * s.bounds.size.y / Mathf.Max(0.01f, s.bounds.size.x));
+            if (VisualPresetManager.AnimeLight)
+            {
+                size = (s == moteArt[0] ? .13f : s == moteArt[1] ? .26f : .92f) * T * Random.Range(.8f, 1.2f);
+                Fit(g.Sr, size, size * s.bounds.size.y / Mathf.Max(.01f, s.bounds.size.x));
+            }
             g.Life = Random.Range(3f, 8f); g.Age = 0f; g.Peak = s.name.StartsWith("bokeh") ? Random.Range(0.05f, 0.12f) : Random.Range(0.10f, 0.30f);
             g.Vel = new Vector2(Random.Range(1f, 4f), Random.Range(0.5f, 2.5f));
             g.Sr.enabled = true;
@@ -143,6 +160,7 @@ namespace ZenoniaProto
                 b.Offset[k] = k == 0 ? Vector2.zero : (-dir * row * 1.8f + side * sgn * row * 1.5f + Random.insideUnitCircle * 0.5f) * T;
             }
             birds.Add(b);
+            SunshoreBirdCalls.BirdsCrossing(flock);                                                 // the crossing birds call (19/12/2026)
         }
     }
 }

@@ -1,0 +1,13 @@
+Inferno Crash V4 — Painted Fire Flipbooks (ChatGPT, Tan Pham, 20/12/2026, chat: see chat-url.txt)
+
+4 sheets, 1536x1536, grid 4x4, cell 384x384, black #000000 bg (additive), read L->R, top->bottom, >=20 px black border per cell.
+
+| Sheet | File | Kind | Use | Duration |
+| 01 Rising Flame Vortex | inferno-flipbook-01-rising-flame-vortex.png | Loop (16 -> 1) | 940 ms eruption + 1100 ms finale crown; many instances around the rim, random phase | 400-500 ms / cycle |
+| 02 Flaming Crescent Slash | inferno-flipbook-02-flaming-crescent-slash.png | One-shot | 13-hit chain (450-870 ms) | 120-160 ms |
+| 03 Ground Impact Star | inferno-flipbook-03-ground-impact-star.png | One-shot | Landing 400 ms, core of 940 / 1100 | 180-220 ms |
+| 04 Expanding Fire Ring | inferno-flipbook-04-expanding-fire-ring.png | One-shot | Ground fire wave (already drawn in top-down ellipse perspective) | 220-300 ms |
+
+Unity: Texture Sheet Animation 4x4, Additive, Bilinear, Clamp, Compression None for first test. Impacts: tune Frame over Time so the bright frame lands on the gameplay beat.
+Shader now only adds glow + slight distortion; flame shape comes from the painted frames.
+Check the 16 -> 1 seam of sheet 01 in game.

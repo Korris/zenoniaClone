@@ -167,7 +167,7 @@ namespace ZenoniaProto
         static bool KnownClass(CharacterSummary c, out HeroClass id)
         {
             int i = c != null ? GameSession.ClassIndex(c.classId) : -1;
-            bool known = c != null && i >= 0 && i < HeroClassDef.All.Length && RpgSession.ClassId((HeroClass)i) == c.classId;
+            bool known = c != null && i >= 0 && i < HeroClassDef.ById.Length && RpgSession.ClassId((HeroClass)i) == c.classId;
             id = known ? (HeroClass)i : HeroClass.Warrior;
             return known;
         }

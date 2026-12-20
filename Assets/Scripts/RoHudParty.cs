@@ -111,7 +111,7 @@ namespace ZenoniaProto
         {
             HeroController hero = PartyHudList.FindHero(info.PlayerId);
             bool dead = info.Hp == 0, otherMap = info.MapId != myMap, away = otherMap || hero == null;
-            HeroClassDef cls = info.HeroClass < HeroClassDef.All.Length ? HeroClassDef.All[info.HeroClass] : null;
+            HeroClassDef cls = info.HeroClass < HeroClassDef.ById.Length ? HeroClassDef.ById[info.HeroClass] : null;
             bool real = RoHudPortraits.Show(r.Live, r.Slot, hero); // in sight: its NetAppearance look (hair, colours, hat)
             if (r.Face.gameObject.activeSelf == real) r.Face.gameObject.SetActive(!real);
             if (!real) { if (hero != null) r.Portrait.Show(hero); else r.Portrait.ShowPainted(cls); }

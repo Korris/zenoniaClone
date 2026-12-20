@@ -42,6 +42,7 @@ namespace ZenoniaProto
         public static void Play(SkillContext ctx, string kind, float volume = 0.9f)
         {
             if (ctx == null || !ctx.View || !ctx.Body.IsLocal && !NearListener(ctx)) return;
+            if (ctx.Def.Id == InfernoCrashUltimate.SkillId) return; // Inferno Crash V2 plays one clip per beat itself (InfernoCrashSound): no old impact clip on each of its 15 strikes
             string path = PathOf(ctx, kind);
             if (!HasClip(path)) return;
             float last;

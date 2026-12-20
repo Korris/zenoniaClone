@@ -31,6 +31,9 @@ foreach ($d in "Scripts", "Plugins", "Editor", "Resources") {
   robocopy "$repo\Assets\$d" "$CopyDir\Assets\$d" /MIR /NFL /NDL /NJH /NJS /NP /XF "*.meta" | Out-Null
   if ($LASTEXITCODE -ge 8) { throw "robocopy failed for $d (code $LASTEXITCODE)" }
 }
+# 0-byte .meta files (56 in the repo, 16/12/2026) still reach the copy; Unity then ignores their asset ("does not have a valid GUID": scpCandyTower,
+# scpFlowerBushPink... showed as "Missing prop art"). Delete them in the COPY so Unity recreates valid ones; the repo is left alone.
+Get-ChildItem -Path "$CopyDir\Assets" -Recurse -Filter *.meta -File | Where-Object { $_.Length -eq 0 } | Remove-Item -Force
 if ($FarmTrial) {
   # Trial-only settings in the COPY: preserve the user's real dev-start.json.
   $trialConfigPath = Join-Path $CopyDir 'Assets/Resources/Data/dev-start.json'

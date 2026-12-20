@@ -29,7 +29,7 @@ namespace ZenoniaProto
         /// </summary>
         public static bool BossDefeatedOn(string mapId)
         {
-            if (Instance == null) return false;
+            if (Instance == null || MapSpawnTable.BossAlwaysRespawns(mapId)) return false;
             return MapSpawnTable.HasOwnBoss(mapId) ? Instance.defeatedBossMaps.Contains(mapId) : Instance.bossDefeated;
         }
 

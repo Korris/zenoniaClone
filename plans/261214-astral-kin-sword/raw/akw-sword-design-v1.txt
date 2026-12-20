@@ -1,0 +1,164 @@
+ASTRAL KIN — Warrior Sword Design V1.0
+Định hướng Art Director: Warrior sử dụng kiếm một tay, mang phong cách Royal Astral Knight. Kiếm phải có độ nhận diện riêng nhưng vẫn thuộc cùng một bộ trang bị với áo choàng lam royal, viền vàng, khóa ngôi sao và giáp da hiện tại.
+Tôi chọn phương án cầm kiếm tay phải, hạ thấp bên hông, mũi kiếm hướng chéo xuống và ra ngoài. Không chọn tư thế vác kiếm trên vai vì dễ che tóc, tai và khuôn mặt, đồng thời gây khó khăn khi sử dụng chung thân cho cả ba tộc.
+1. Thiết kế thanh kiếm — Royal Astral Sword
+Phác thảo cấu trúc kiếm và ngôn ngữ thiết kế.
+Thép
+#BCCEE2
+Lam royal
+#3989D4
+Vàng
+#F8BC42
+Da thuộc
+#865135
+Ánh vàng
+#FFE997
+Hạng mục
+Thông số đề xuất
+Loại kiếm
+Kiếm thẳng một tay, hai lưỡi
+Chiều dài tổng thể
+62% chiều cao nhân vật (H)
+Chiều dài lưỡi
+44% H
+Chiều rộng lưỡi tối đa
+8–9% H
+Chắn tay
+15–17% H, hình cánh sao
+Chuôi kiếm
+12% H, bọc da nâu
+Đốc kiếm
+6% H, vàng đính đá lam
+Điểm nắm
+40% chiều dài chuôi tính từ chắn tay
+Viền ngoài
+4 px ở chuẩn ô 406 × 510 px
+Viền chi tiết
+1,5–2 px
+Shading
+Vivid Chibi Soft Cel, khoảng 40% cạnh mềm
+Ánh sáng
+Từ trên phải
+Độ rực tương đối
+95–100%
+Quy ước H: tính từ đỉnh tóc chính đến đế giày, không tính tai và đuôi. Nhờ đó, kiếm giữ nguyên kích thước cho cả sư tử, thỏ và cáo.
+Không thêm aura, glow, hạt sáng hoặc hiệu ứng phép thuật vào sprite kiếm mặc định.
+2. Thiết kế cách cầm kiếm
+Tay phải: luôn cầm kiếm, bất kể hướng di chuyển.
+Kiểu nắm: nắm thuận một tay, bốn ngón ôm chuôi, ngón cái khóa nhẹ.
+Cổ tay: gần trung tính, khuỷu tay hơi cong.
+Tay trái: để tự nhiên và đánh nhịp khi đi.
+Idle: mũi kiếm thấp hơn bàn tay nhưng không chạm đất, không che mặt hoặc ngực.
+Walk: kiếm đung đưa nhẹ theo chuyển động cánh tay, không lắc mạnh như khi tấn công.
+3. Góc kiếm và thứ tự layer theo bốn hướng
+Quy ước góc trên màn hình: 0° hướng lên, 90° sang phải, 180° hướng xuống, 270° sang trái. Góc được tính từ điểm nắm đến mũi kiếm.
+Xuống
+245° · Layer trước
+Lên
+115° · Layer sau
+Trái
+115° · Layer sau
+Phải
+245° · Layer trước
+Sơ đồ hướng kiếm và vị trí tương đối, không phải sprite thành phẩm.
+Hướng
+Vị trí tay phải
+Idle
+Walk (biên độ góc)
+Layer kiếm
+Xuống ↓
+Bên trái ảnh
+245°
+235–255°
+Trước thân
+Lên ↑
+Bên phải ảnh
+115°
+105–125°
+Sau thân
+Trái ←
+Tay phía xa camera
+115°
+105–130°
+Sau thân
+Phải →
+Tay phía gần camera
+245°
+230–255°
+Trước thân
+Tuyệt đối không dùng Flip X để tạo hướng trái từ hướng phải. Hai hướng phải được vẽ riêng, vì Warrior thuận tay phải và vị trí kiếm trước/sau thân khác nhau.
+4. Chuyển động kiếm trong chu kỳ Walk
+Đề xuất sử dụng bốn keyframe cho mỗi hướng.
+Hướng
+F1
+F2
+F3
+F4
+Xuống
+235°
+245°
+255°
+245°
+Lên
+125°
+115°
+105°
+115°
+Trái
+105°
+115°
+130°
+115°
+Phải
+255°
+245°
+230°
+245°
+Các góc trên là thông số thiết kế ban đầu. Khi lắp sprite thật cần hiệu chỉnh theo vị trí cổ tay từng frame, bảo đảm mũi kiếm không xuyên qua chân, áo choàng hoặc mặt đất.
+5. Quy tắc tách layer cho Unity
+Hướng xuống / phải
+Trên cùng — gần camera
+Ngón tay nắm chuôi
+Sword
+Body + Arm
+Tail / Cape phía sau
+Dưới cùng — xa camera
+Hướng lên / trái
+Trên cùng — gần camera
+Body / Cape phía trước
+Ngón tay nắm chuôi
+Sword
+Cánh tay phía xa
+Tail / Cape phía sau
+Dưới cùng — xa camera
+Thiết lập kỹ thuật:
+Thuộc tính
+Giá trị
+Weapon pivot
+GripPoint
+Hand socket
+Hand_R
+Lớp ngón tay
+Hand_R_GripOverlay
+Góc gốc sprite kiếm
+0°, mũi kiếm hướng lên
+Rotation Z trong Unity
+Âm góc quy ước trên màn hình
+Scale
+Cố định cho cả ba tộc
+Sorting Order
+Theo hướng nhân vật
+Flip X
+False
+Nền xuất sprite
+#FF00FF
+6. Design sheet — Warrior Royal Astral Sword
+Bố cục thiết kế 1536 × 1024 px, tỷ lệ 3:2, nền magenta phẳng, không chữ.
+Hàng trên: kiếm chính diện mũi hướng lên, góc 3/4, góc cạnh và góc nhìn mặt còn lại.
+Hàng dưới: sư tử Idle xuống, Walk xuống, Walk lên, Walk trái, Walk phải.
+Giữ nguyên nhận diện nhân vật đã duyệt: tóc lam, tỷ lệ đầu–thân, tai, đuôi, áo choàng, viền vàng, giáp gối và giày. Đây là design sheet để duyệt concept và tư thế cầm kiếm trước khi triển khai spritesheet animation hoàn chỉnh.
+밑그림 그리는 중
+39%
+ChatGPT는 실수할 수 있습니다. 중요한 정보는 확인하세요.
+최신 응답
+High

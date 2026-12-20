@@ -120,6 +120,17 @@ namespace ZenoniaProto
         {
             int i = (hp ? 0 : PotionCatalog.Sizes) + size;
             if (PotionArt[i] != null) return PotionArt[i];
+            var atlas = Resources.Load<Texture2D>("Sprites/ui/potions/berry-star");
+            if (atlas != null)
+            {
+                // Cells grow with the bottle silhouette. Preserve a square frame and the original drop size.
+                Rect cell = size == PotionCatalog.Small ? new Rect(30, hp ? 524 : 8, 420, 420)
+                    : size == PotionCatalog.Medium ? new Rect(467, hp ? 522 : 5, 460, 460)
+                    : new Rect(922, hp ? 512 : 0, 560, 512);
+                PotionArt[i] = Sprite.Create(atlas, cell, new Vector2(.5f,.06f),
+                    PotionArtPpu * cell.width / 128f, 0, SpriteMeshType.FullRect);
+                return PotionArt[i];
+            }
             var tex = Resources.Load<Texture2D>("Sprites/ui/potions/" + (hp ? "hp-" : "mp-") + PotionFiles[size]);
             if (tex == null) return Flask(hp);
             PotionArt[i] = Sprite.Create(tex, new Rect(0, 0, tex.width, tex.height), new Vector2(0.5f, 0.06f), PotionArtPpu, 0, SpriteMeshType.FullRect);

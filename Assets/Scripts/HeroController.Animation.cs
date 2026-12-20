@@ -9,20 +9,37 @@ namespace ZenoniaProto
     {
         static int ByProgress(int n, float p) { return Mathf.Min(n - 1, Mathf.FloorToInt(Mathf.Clamp01(p) * n)); }
 
-        const string SpinAnim = "melee3";
-        const int SpinFrame = 1;              // the sword is held straight out in this frame of every row
-        const float SpinMsPerFacing = 70f;
-        static readonly int[] SpinOrder = { 2, 1, 3, 0 }; // read backward as the time left counts down: down, right, up, left, one clockwise turn
-        float spinLeftMs;
+        BladeCycloneUltimate cyclone;
+        internal float AnimalThrowMs { get; private set; } = -1f;
+        internal int AnimalSwing { get; private set; }
 
-        /// <summary>Plays the spinning pose for this long: view only, the sim, facing and hit boxes are untouched.</summary>
-        public void PlaySpinPose(float ms) { spinLeftMs = ms; }
+        internal void PlayCyclonePose(BladeCycloneUltimate cast) => cyclone = cast;
+
+        // The throw sheet is front-facing. Its grip exists only on frames 0, 1 and 2.
+        static int CycloneFrame(float ms)
+        {
+            if (ms < 80) return 0;
+            if (ms < 160) return 1;
+            if (ms < 240) return 2;
+            if (ms < 410) return 3;
+            if (ms < 600) return 4;
+            if (ms < 1800) return 5 + (int)((ms-600)/200) % 2;
+            if (ms < 2030) return 6;
+            if (ms < 2200) return 7;
+            if (ms < 2390) return 8;
+            if (ms < 2490) return 7;
+            if (ms < 2560) return 3;
+            if (ms < 2675) return 2;
+            return 1;
+        }
 
         string skillPoseAnim;
         int skillPoseFrame, skillPoseFacing = -1;
         float skillPoseLift, skillPoseAlpha = 1f, skillPoseSideways;
 
         /// <summary>A hand-made skill timeline drives the figure this frame: pose frame and height above the ground. View only; the shadow stays on the ground.</summary>
+        internal bool HasInfernoPose => skillPoseAnim == InfernoCrashUltimate.PoseAnim;
+        internal bool HasOtherSkillPose => skillPoseAnim != null && !HasInfernoPose;
         public void SetSkillPose(string anim, int frame, float lift, int drawFacing = -1) { skillPoseAnim = anim; skillPoseFrame = frame; skillPoseLift = lift; skillPoseFacing = drawFacing; }
 
         public void ClearSkillPose() { skillPoseAnim = null; skillPoseLift = 0f; skillPoseFacing = -1; skillPoseAlpha = 1f; skillPoseSideways = 0f; }
@@ -37,12 +54,12 @@ namespace ZenoniaProto
             int frame, drawFacing = facing;
             Vector2 lunge = Vector2.zero;
             float rigPhase = -1f; // continuous phase for the `--hero-rig` TEST rig (HeroRenderer.Rig.cs); -1 = frame / n
-            if (spinLeftMs > 0f) spinLeftMs -= GameClock.Dt * 1000f;
             // A client proxy has no combo state machine: pose / step / progress come from the server snapshot.
             bool attacking = proxy ? proxyPose == HeroPose.Attack : combo.IsAttacking;
             int comboStep = proxy ? proxyStep : combo.Step;
             bool finisherStep = proxy ? comboStep == combo.HitCount : combo.IsFinisher;
             float phase = proxy ? proxyProgress : combo.PhaseProgress;
+            AnimalSwing = 0;
             if (dead)
             {
                 anim = "death";
@@ -60,6 +77,14 @@ namespace ZenoniaProto
                 frame = skillPoseFrame;
                 if (skillPoseFacing >= 0) drawFacing = skillPoseFacing;
             }
+            else if (cyclone && !moving && dashLeft <= 0f && !attacking &&
+                     view.IsLayered && view.LayeredView.Set.HasAnim("cyclone") &&
+                     view.LayeredView.Set.Frames("cyclone") == 9)
+            {
+                anim = "cyclone";
+                frame = CycloneFrame(cyclone.PoseMs);
+                drawFacing = 0;
+            }
             else if (CastPose(out anim, out frame)) { }
             else if (dashLeft > 0f)
             {
@@ -67,15 +92,9 @@ namespace ZenoniaProto
                 int n = Mathf.Max(1, view.FrameCount(anim, facing));
                 frame = Mathf.FloorToInt(animTimer / (220f / n)) % n; // one cycle per 220 ms whatever the sheet's frame count (was 4 frames x 55 ms)
             }
-            else if (spinLeftMs > 0f)
-            {
-                // Blade Cyclone: turns through the four facings with the sword held out, while the sim keeps the real facing.
-                anim = SpinAnim;
-                frame = SpinFrame;
-                drawFacing = SpinOrder[Mathf.FloorToInt(spinLeftMs / SpinMsPerFacing) % SpinOrder.Length];
-            }
             else if (attacking)
             {
+                AnimalSwing = comboStep;
                 string[] steps = cls.ComboAnims;
                 anim = steps != null && comboStep >= 1 && comboStep <= steps.Length ? steps[comboStep - 1]
                     : finisherStep ? "attack3" : (((comboStep - 1) % 2) + 1 == 1 ? "attack1" : "attack2");
@@ -105,8 +124,9 @@ namespace ZenoniaProto
                 anim = "idle";
                 frame = Mathf.FloorToInt(idleTimer / 200f) % Mathf.Max(1, view.FrameCount(anim, facing));
             }
+            AnimalThrowMs = anim == "cyclone" && cyclone ? cyclone.PoseMs : -1f;
             view.RigPhase = rigPhase;
-            if (view.IsSoft) { UpdateDir8(); view.Dir8 = dir8; view.ViewYaw = View25D.YawDeg; } // view-only 8-way facing (HeroController.Dir8.cs)
+            if (view.IsSoft) { UpdateDir8(); view.Dir8 = anim == "cyclone" ? 0 : dir8; view.ViewYaw = View25D.YawDeg; } // view-only 8-way facing (HeroController.Dir8.cs)
             if (!RenderMounted(GameConfig.OrderBase(y), CrowdFadeAlpha())) // riding: idle rider on the mount, 4 directions (HeroController.Mount.cs)
             {
                 // Raised over whatever stands in front of the landing line while in the air.

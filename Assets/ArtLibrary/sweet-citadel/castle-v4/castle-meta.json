@@ -1,0 +1,62 @@
+{
+ "source": "raw/sc-v4-castle-5.png (ChatGPT V5.0, score 9.3/10 vs overview crop raw/castle-crop-overview.png), keyed #00FF00",
+ "sizePx": [
+  1482,
+  495
+ ],
+ "layers": {
+  "full": "castle-full.png",
+  "base": "castle-base.png (rows >= wallTopY)",
+  "top": "castle-top.png (rows < wallTopY: towers, dome, wall tops)"
+ },
+ "wallTopY": 271,
+ "baselineY": 397,
+ "baselineNote": "feet line of walls and towers; only the stairs reach lower (to y 483)",
+ "stairsRectPx": [
+  678,
+  346,
+  818,
+  483
+ ],
+ "stairsTrapezoidPx": {
+  "top": [
+   680,
+   813,
+   346
+  ],
+  "bottom": [
+   643,
+   851,
+   483
+  ]
+ },
+ "stairsNote": "walkable steps between the two rail posts, from the door landing (top) to the bottom step",
+ "recommendedScale": 1.823,
+ "scaleNote": "source px -> game px (64 px/tile); uniform, keeps the crop look (3.06:1). Width covers overview tiles x 3.75-45.5. Overview is stretched (21.33 px/tile x, 16 px/tile y), so the same-look sprite is 14.1 tiles tall, not the ~18 tiles the stretched overview shows",
+ "placementMap2LocalTiles": {
+  "left": 3.52,
+  "top": 3.69,
+  "right": 45.73,
+  "bottom": 17.79,
+  "baselineTileY": 15.0,
+  "stairsTiles": [
+   22.83,
+   13.55,
+   26.82,
+   17.45
+  ],
+  "measuredFromOverview": "castle x 3.75-45.5, star top y 0.3, side-wall feet y 15.0, main-tower feet y ~16, stairs bottom y ~18.1"
+ },
+ "pillar": {
+  "file": "pillar.png",
+  "source": "raw/sc-v4-pillar-1.png (ChatGPT, from overview crop raw/pillar-crop-overview-x4.png), keyed #00FF00",
+  "sizePx": [
+   467,
+   945
+  ],
+  "baselineY": 939,
+  "use": "P19 and P20 (map-2 local tiles 19.5,35.9 and 31.9,35.9), same sprite both sides",
+  "recommendedScale": 0.22,
+  "scaleNote": "~1.6 tiles wide (overview pillar ~35 px / 21.33), about 3.2 tiles tall in game"
+ }
+}

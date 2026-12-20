@@ -435,6 +435,9 @@ namespace ZenoniaProto
         // (35.65 units, engine scale in sweet-citadel-master-layout-chatgpt.txt): sheets are cut at the 384 cell cap and RenderScale makes the height
         // (Tools/build-sweet-citadel-monsters.py prints RenderScale + bodyHeightPx). Not on any map yet (the map is being built): test with
         // --dummies N --dummy-types sweetGingerbreadGuard,... . The ctor doubles HP (farm rule).
+        // 16/12/2026 sizes (user: "chỉnh lại cỡ quái"; ChatGPT v5-map2-rpg-critique, hero = 140 px on screen): Macaron 90-115 px, Knight 115-145, Golem 150-180,
+        // Duchess 230-285. Measured on Sweet Citadel 2 (hero ~155 px): Macaron 1.19H, Knight 1.94H, Golem 2.1H, Duchess ~3.7H, so RenderScale x ~0.5-0.56
+        // (after a second in-game check: Macaron 0.82, Knight 0.93, Golem 1.54, Duchess 1.98) to land mid-range (0.73H / 0.93H / 1.18H / 1.84H); hit boxes and the Duchess reach shrink with them; the Golem reach grows 20 -> 26 so its slot ring clears the hero. Pudding / Gingerbread / Teacup unchanged.
         const string SweetSheets = "sweet-citadel/";
         public static readonly MonsterDef SweetPuddingPuff = new MonsterDef("Pudding Puff", "sweetPuddingPuff", 432f, 79f, 20f, 30f, 19, hitW: 14f, hitH: 9f, bodyHeightPx: 150f)
             { SheetFile = SweetSheets + "sweetPuddingPuff/sweetPuddingPuff", RenderScale = 1.53f, WalkCellPx = 384, AttackCellPx = 512, FallbackSheet = "frostSlime", FallbackTint = new Color(1f, 0.9f, 0.55f) };
@@ -442,15 +445,15 @@ namespace ZenoniaProto
             { SheetFile = SweetSheets + "sweetGingerbreadGuard/sweetGingerbreadGuard", RenderScale = 1.63f, WalkCellPx = 384, AttackCellPx = 512, FallbackSheet = "iceGoblin", FallbackTint = new Color(0.85f, 0.6f, 0.4f) };
         public static readonly MonsterDef SweetTeacupMimic = new MonsterDef("Teacup Mimic", "sweetTeacupMimic", 476f, 96f, 22f, 30f, 21, aggro: 80f, windupMs: 420f, hitW: 16f, hitH: 10f, bodyHeightPx: 158f)
             { SheetFile = SweetSheets + "sweetTeacupMimic/sweetTeacupMimic", RenderScale = 1.62f, WalkCellPx = 384, AttackCellPx = 512, FallbackSheet = "frostSlime", FallbackTint = new Color(1f, 0.85f, 0.9f) };
-        public static readonly MonsterDef SweetMacaronHopper = new MonsterDef("Macaron Hopper", "sweetMacaronHopper", 448f, 96f, 16f, 52f, 22, aggro: 90f, cooldownMs: 900f, hitW: 14f, hitH: 9f, bodyHeightPx: 166f)
-            { SheetFile = SweetSheets + "sweetMacaronHopper/sweetMacaronHopper", RenderScale = 1.46f, WalkCellPx = 384, AttackCellPx = 512, FallbackSheet = "frostSlime", FallbackTint = new Color(1f, 0.7f, 0.8f) };
-        public static readonly MonsterDef SweetSugarKnight = new MonsterDef("Sugar Knight", "sweetSugarKnight", 728f, 119f, 29f, 36f, 23, aggro: 90f, attackRange: 20f, windupMs: 450f, cooldownMs: 1300f, hitW: 18f, hitH: 12f, bodyHeightPx: 178f)
-            { SheetFile = SweetSheets + "sweetSugarKnight/sweetSugarKnight", RenderScale = 2.08f, WalkCellPx = 384, AttackCellPx = 512, FallbackSheet = "iceGoblin", FallbackTint = new Color(1f, 0.75f, 0.85f) };
-        public static readonly MonsterDef SweetRoyalCakeGolem = new MonsterDef("Royal Cake Golem", "sweetRoyalCakeGolem", 867f, 124f, 25f, 26f, 24, aggro: 80f, attackRange: 20f, windupMs: 600f, cooldownMs: 1600f, hitW: 24f, hitH: 14f, bodyHeightPx: 156f)
-            { SheetFile = SweetSheets + "sweetRoyalCakeGolem/sweetRoyalCakeGolem", RenderScale = 2.75f, WalkCellPx = 384, AttackCellPx = 512, FallbackSheet = "iceGoblin", FallbackTint = new Color(0.9f, 0.75f, 0.6f) };
+        public static readonly MonsterDef SweetMacaronHopper = new MonsterDef("Macaron Hopper", "sweetMacaronHopper", 448f, 96f, 16f, 52f, 22, aggro: 90f, cooldownMs: 900f, hitW: 10f, hitH: 7f, bodyHeightPx: 166f)
+            { SheetFile = SweetSheets + "sweetMacaronHopper/sweetMacaronHopper", RenderScale = 0.82f, WalkCellPx = 384, AttackCellPx = 512, FallbackSheet = "frostSlime", FallbackTint = new Color(1f, 0.7f, 0.8f) };
+        public static readonly MonsterDef SweetSugarKnight = new MonsterDef("Sugar Knight", "sweetSugarKnight", 728f, 119f, 29f, 36f, 23, aggro: 90f, attackRange: 20f, windupMs: 450f, cooldownMs: 1300f, hitW: 12f, hitH: 9f, bodyHeightPx: 178f)
+            { SheetFile = SweetSheets + "sweetSugarKnight/sweetSugarKnight", RenderScale = 0.93f, WalkCellPx = 384, AttackCellPx = 512, FallbackSheet = "iceGoblin", FallbackTint = new Color(1f, 0.75f, 0.85f) };
+        public static readonly MonsterDef SweetRoyalCakeGolem = new MonsterDef("Royal Cake Golem", "sweetRoyalCakeGolem", 867f, 124f, 25f, 26f, 24, aggro: 80f, attackRange: 26f, windupMs: 600f, cooldownMs: 1600f, hitW: 15f, hitH: 10f, bodyHeightPx: 156f)
+            { SheetFile = SweetSheets + "sweetRoyalCakeGolem/sweetRoyalCakeGolem", RenderScale = 1.54f, WalkCellPx = 384, AttackCellPx = 512, FallbackSheet = "iceGoblin", FallbackTint = new Color(0.9f, 0.75f, 0.6f) };
         public static readonly MonsterDef SweetDuchessMarzipan = new MonsterDef("Duchess Marzipan", "sweetDuchessMarzipan", 3948f, 155f, 20f, 20f, 25, aggro: 90f, leash: 130f,
-            attackRange: 32f, windupMs: 800f, cooldownMs: 1800f, hitW: 44f, hitH: 20f, bodyHeightPx: 180f)
-            { SheetFile = SweetSheets + "sweetDuchessMarzipan/sweetDuchessMarzipan", RenderScale = 3.96f, Stationary = true, IsBoss = true, WalkCellPx = 384, AttackCellPx = 512, FallbackSheet = "frostfangKing", FallbackTint = new Color(1f, 0.8f, 0.85f) };
+            attackRange: 22f, windupMs: 800f, cooldownMs: 1800f, hitW: 26f, hitH: 12f, bodyHeightPx: 180f)
+            { SheetFile = SweetSheets + "sweetDuchessMarzipan/sweetDuchessMarzipan", RenderScale = 1.98f, Stationary = true, IsBoss = true, WalkCellPx = 384, AttackCellPx = 512, FallbackSheet = "frostfangKing", FallbackTint = new Color(1f, 0.8f, 0.85f) };
 
         /// <summary>Awakening: once below 30 % HP (WantedSkillClock.EnrageHpFraction) the gaps and cooldowns of this skill boss shrink to this fraction (1 = unchanged, every other boss).</summary>
         public float EnrageRate = 1f;

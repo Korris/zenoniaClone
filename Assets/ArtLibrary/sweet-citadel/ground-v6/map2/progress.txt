@@ -1,0 +1,59 @@
+V6 style repaint of Sweet Citadel 2 ground (palette V2.0 + approved sample sweet-citadel-style-sample-v1.png), 16/12/2026.
+Tool: python Tools/sweet-citadel-v4-ground-windows.py m2v6style seedall|window|accept ... (every window = PATCH: new inside, 192 px fade at edges).
+Collision / fields stay classified from ground-v5/map2/canvas.png (Tools/build-sweet-citadel2-map.py STYLE_CANVAS); chunks come from this canvas.
+Chat: Tan Pham "Lập bảng palette Sweet Citadel" https://chatgpt.com/c/6b221c19-ab78-83ec-96ef-d406f4530ade
+Full-coverage grid (each pixel >192 px from an inner window edge): x 0,1152,2304,3456,4608 x y 0,640,...,5120 (45 windows); NOTE `rebuild` must start with seedall.
+S6-a raw/sc-v6-S6-a-1.png x3840 y3840 cc 0.852 - DAT (sand field + cookie road + paving + grass; edges overlay khop)
+S6-b raw/sc-v6-S6-b-1.png x1920 y1152 cc 0.809 - DAT (boss plaza + medallion; mau = mau mau)
+R1-01 raw/sc-v6-R1-01-1.png x2304 y1280 - accepted
+R1-02 raw/sc-v6-R1-02-1.png x1152 y1280 - accepted
+R1-03 raw/sc-v6-R1-03-1.png x3456 y1280 - accepted
+R1-04 raw/sc-v6-R1-04-1.png x2304 y640 - accepted
+R1-05 raw/sc-v6-R1-05-1.png x1152 y640 - accepted
+R1-06 raw/sc-v6-R1-06-1.png x3456 y640 - accepted
+R1-07 raw/sc-v6-R1-07-1.png x4608 y640 - accepted
+R1-08 raw/sc-v6-R1-08-1.png x4608 y1280 - accepted
+R1-09 raw/sc-v6-R1-09-1.png x2304 y0 - accepted
+R1-10 raw/sc-v6-R1-10-1.png x1152 y0 - accepted
+R1-11 raw/sc-v6-R1-11-1.png x3456 y0 - accepted
+R1-12 raw/sc-v6-R1-12-1.png x4608 y0 - accepted
+R2-01 raw/sc-v6-R2-01-1.png x3456 y3840 - accepted
+R2-02 raw/sc-v6-R2-02-1.png x4608 y3840 - accepted
+R2-03 raw/sc-v6-R2-03-1.png x2304 y3840 - accepted
+R2-04 raw/sc-v6-R2-04-1.png x3456 y4480 - accepted
+R2-05 raw/sc-v6-R2-05-1.png x4608 y4480 - accepted
+R2-06 raw/sc-v6-R2-06-1.png x2304 y4480 - accepted
+R2-07 raw/sc-v6-R2-07-1.png x3456 y5120 - accepted
+R2-08 raw/sc-v6-R2-08-1.png x4608 y5120 - accepted
+R2-09 raw/sc-v6-R2-09-1.png x2304 y5120 - accepted
+P1-a raw/sc-v6-P1-a-1.png x2304 y1280 - accepted
+P1-b raw/sc-v6-P1-b-1.png x1152 y1280 - accepted
+P1-c raw/sc-v6-P1-c-1.png x3456 y1280 - accepted
+R3-01 raw/sc-v6-R3-01-1.png x1152 y4480 - accepted
+R3-02 raw/sc-v6-R3-02-1.png x0 y4480 - accepted
+R3-03 raw/sc-v6-R3-03-1.png x1152 y3840 - accepted
+R3-04 raw/sc-v6-R3-04-1.png x0 y3840 - accepted
+R3-05 raw/sc-v6-R3-05-1.png x1152 y5120 - accepted
+R3-06 raw/sc-v6-R3-06-1.png x0 y5120 - accepted
+R4-01 raw/sc-v6-R4-01-1.png x0 y1280 - accepted
+R4-02 raw/sc-v6-R4-02-1.png x0 y640 - accepted
+R4-03 raw/sc-v6-R4-03-1.png x0 y0 - accepted
+R4-04 raw/sc-v6-R4-04-1.png x0 y1920 - accepted
+R4-05 raw/sc-v6-R4-05-1.png x1152 y1920 - accepted
+R4-06 raw/sc-v6-R4-06-1.png x0 y2560 - accepted
+R4-07 raw/sc-v6-R4-07-1.png x1152 y2560 - accepted
+R5-01 raw/sc-v6-R5-01-1.png x2304 y1920 - accepted
+R5-02 raw/sc-v6-R5-02-1.png x3456 y1920 - accepted
+R5-03 raw/sc-v6-R5-03-1.png x4608 y1920 - accepted
+R5-04 raw/sc-v6-R5-04-1.png x2304 y2560 - accepted
+R5-05 raw/sc-v6-R5-05-1.png x3456 y2560 - accepted
+R5-06 raw/sc-v6-R5-06-1.png x4608 y2560 - accepted
+R5-07 raw/sc-v6-R5-07-1.png x0 y3200 - accepted
+R5-08 raw/sc-v6-R5-08-1.png x1152 y3200 - accepted
+R5-09 raw/sc-v6-R5-09-1.png x2304 y3200 - accepted
+R5-10 raw/sc-v6-R5-10-1.png x3456 y3200 - accepted
+R5-11 raw/sc-v6-R5-11-1.png x4608 y3200 - accepted
+F5-04 raw/sc-v6-F5-04-1.png x2304 y2560 - accepted
+F5-05 raw/sc-v6-F5-05-1.png x3456 y2560 - accepted
+F5-06 raw/sc-v6-F5-06-1.png x4608 y2560 - accepted
+FX-1 raw/sc-v6-FX-1-1.png x512 y4800 - accepted

@@ -67,6 +67,39 @@ namespace ZenoniaProto
         /// </summary>
         float flashLen = FeelConfig.FlashMs, flashCap = FeelConfig.FlashMaxAmount; // set per hit (HitFx)
 
+        // Keep the authoritative feet and attack slots unchanged. Only ease apart
+        // overlapping non-attacking sprites within a fraction of their hit width.
+        float beachOffset, beachGoal, nextBeachSample;
+        float BeachSpacing()
+        {
+            if (!VisualPresetManager.AnimeLight || homeZone == null || def.IsBoss ||
+                state != State.Idle && state != State.Chase)
+            {
+                beachGoal = beachOffset = nextBeachSample = 0;
+                return 0;
+            }
+            if (Time.time >= nextBeachSample)
+            {
+                nextBeachSample = Time.time + .12f;
+                float push = 0;
+                foreach (var other in homeZone.Monsters)
+                {
+                    if (!other || other == this || other.IsDying) continue;
+                    float dx=x-other.x, dy=y-other.y;
+                    if (Mathf.Abs(dy)>18 || Mathf.Abs(dx)>34) continue;
+                    float span=Mathf.Min(34, (CrowdRadius+other.CrowdRadius)*1.28f);
+                    float overlap=span-Mathf.Sqrt(dx*dx+dy*dy*2.2f);
+                    if (overlap<=0) continue;
+                    float side=Mathf.Abs(dx)>.5f ? Mathf.Sign(dx) : GetInstanceID()<other.GetInstanceID() ? -1 : 1;
+                    push+=side*overlap*.44f;
+                }
+                float cap=Mathf.Min(5f,def.HitW*.32f);
+                beachGoal=Mathf.Clamp(push,-cap,cap);
+            }
+            beachOffset=Mathf.MoveTowards(beachOffset,beachGoal,Time.deltaTime*29f);
+            return beachOffset;
+        }
+
         void ApplyHitReaction(float alpha)
         {
             bool fx = FeelConfig.FxOn && flash > 0f;
@@ -74,7 +107,7 @@ namespace ZenoniaProto
             body.color = !fx && flash > 0f ? new Color(1f, 0.55f, 0.55f, alpha) : new Color(tint.r, tint.g, tint.b, alpha);
             FeelMaterials.SetFlash(body, fx ? Mathf.Clamp01(flash / (flashLen * 0.6f)) : 0f, flashCap);
             float jitter = fx && !def.IsBoss ? (Time.frameCount % 2 == 0 ? FeelConfig.HitJitterUnits : -FeelConfig.HitJitterUnits) : 0f; // a boss is too heavy to jitter (it is not shoved either)
-            body.transform.localPosition = new Vector3(jitter + SwingShiftX(), AirLift(), 0f); // + swing coil / lunge / shudder (Monster.Swing.cs)
+            body.transform.localPosition = new Vector3(jitter + SwingShiftX() + BeachSpacing(), AirLift(), 0f); // + swing coil / lunge / shudder (Monster.Swing.cs)
             ApplyImpactSquash();
         }
 
@@ -116,6 +149,16 @@ namespace ZenoniaProto
                 if (alpha <= 0f) { body.enabled = false; shadow.enabled = false; barBack.enabled = false; barFill.enabled = false; SetRoFootLabel(false); return; }
             }
             Sprite[] attackRow = SpriteSheet.Row(attack, facing);
+            // Only vary the resting artwork. Keep simulation and combat facing intact.
+            int view = facing;
+            float idleTime = animTimer;
+            if (VisualPresetManager.SoftWorld && state == State.Idle && !def.IsBoss && !def.IsWanted && idle != null)
+            {
+                int seed = (Mathf.RoundToInt(home.x * 13) ^ Mathf.RoundToInt(home.y * 31)) & 1023;
+                int variant = (seed * 37 % 101) % 5;
+                if (variant < 2) view = 2 + variant;
+                idleTime += seed * 7f;
+            }
             Sprite[] walkRow = SpriteSheet.Row(walk, facing);
             int ai = proxy ? proxyAttack : AttackIndex();
             UpdateSwingFx(ai); // glint / trail of a weapon swing (Monster.Swing.cs)
@@ -129,22 +172,22 @@ namespace ZenoniaProto
             else if (walkRow != null && walkRow.Length > 0)
             {
                 bool still = state == State.Idle || state == State.Cooldown || state == State.Windup;
-                Sprite[] idleRow = still ? SpriteSheet.Row(idle, facing) : null;
+                Sprite[] idleRow = still ? SpriteSheet.Row(idle, view) : null;
                 if (idleRow != null && idleRow.Length > 0)
                 {
-                    int k = Mathf.FloorToInt(animTimer / IdleFrameMs), f = k % idleRow.Length;
+                    int k = Mathf.FloorToInt(idleTime / IdleFrameMs), f = k % idleRow.Length;
                     s = idleRow[f];
                     // blink: every BlinkEveryLoops-th loop shows the eyes-closed art for BlinkMs from the start of frame 2, then the
                     // open idle again (~0.5 s closed in every ~2.1 s). The -idle-blink sheet is closed-eyed in every cell by design; only this beat uses it.
-                    Sprite[] blinkRow = idleBlink != null ? SpriteSheet.Row(idleBlink, facing) : null;
-                    float loopStart = (k / idleRow.Length) * idleRow.Length * IdleFrameMs, intoClosed = animTimer - loopStart - IdleFrameMs; // closed span starts at frame 2
+                    Sprite[] blinkRow = idleBlink != null ? SpriteSheet.Row(idleBlink, view) : null;
+                    float loopStart = (k / idleRow.Length) * idleRow.Length * IdleFrameMs, intoClosed = idleTime - loopStart - IdleFrameMs; // closed span starts at frame 2
                     bool blinkBeat = (k / idleRow.Length) % BlinkEveryLoops == BlinkEveryLoops - 1 && intoClosed >= 0f && intoClosed < BlinkMs; // may span frames 2-3 (body keeps moving)
                     if (blinkBeat && blinkRow != null && f < blinkRow.Length && blinkRow[f] != null) s = blinkRow[f];
                 }
                 else s = walkRow[still ? 0 : Mathf.FloorToInt(animTimer / WalkFrameMs) % walkRow.Length];
             }
             if (IdleDownOnlyTest && idle != null && idle.Length > 0 && idle[0] != null && idle[0].Length > 0) s = idle[0][0]; // TEST flag: always the idle-down redraw
-            body.sprite = s;
+            body.sprite = VisualPresetManager.Resolve(s, body);
             ApplyHitReaction(alpha);
             body.sortingOrder = order + 3;
             shadow.sortingOrder = order;

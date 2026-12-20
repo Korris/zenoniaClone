@@ -121,7 +121,7 @@ namespace ZenoniaProto
 
         // ---- heroes ----
 
-        /// <summary>The classes on the picker, left to right as in ChatGPT's mockup. The Fighter (old "boxing" slot) is no longer offered; its enum value stays for old saves.</summary>
+
         internal static readonly HeroClass[] PickerClasses = { HeroClass.Warrior, HeroClass.Wizard, HeroClass.Mechanic, HeroClass.Assassin, HeroClass.Cleric, HeroClass.Archer };
         // Hair colour each class shows on the picker (palettes.json hair index), nearest to its V3 design: starlight blonde, twilight lavender, moon silver, sakura rose, golden honey, story chestnut.
         static readonly int[] PickerHair = { 8, 6, 3, 7, 2, 0 };

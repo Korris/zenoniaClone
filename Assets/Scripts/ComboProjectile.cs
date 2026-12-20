@@ -177,6 +177,19 @@ namespace ZenoniaProto
                 for (int i = 0; i < steps; i++)
                 {
                     pos += dir * (dist / steps);
+                      if (src != null && src.PracticeBot)
+                      {
+                          var player = GameSession.Hero;
+                          if (player != null && !player.IsDead && (player.Position + Vector2.up * 7f - pos).sqrMagnitude < 81f)
+                          {
+                              bool blast = def.ExplodeRadius > 0f;
+                              if (blast) ExplodeVisuals(); else HitFx(false);
+                              player.TakeDamage(Mathf.CeilToInt(player.MaxHp * (blast ? .135f : .067f)));
+                              gameObject.SetActive(false);
+                              return;
+                          }
+                          continue;
+                      }
                     if (def.Pierce) { if (NetMode.IsAuthority) PierceHits(); else PierceVisuals(); continue; } // flies its whole range, hits every monster once
                     if ((NetMode.IsAuthority ? HitSomething() : predictedOwner != null && PredictedImpact())) { gameObject.SetActive(false); return; } // a client bolt is only a picture: the server decides what it hits
                 }

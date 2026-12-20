@@ -3,24 +3,25 @@ using UnityEngine;
 namespace ZenoniaProto
 {
     /// <summary>
-    /// Sweet Citadel map 1 — Mad Tea Party &amp; Sweet Citadel (14/12/2026), 120 x 96, Lv19-25. Master Layout V1.0 (ChatGPT, approved:
-    /// docs/reference/art-direction/sweet-citadel-map/sweet-citadel-master-layout-chatgpt.txt): spawn (77,88) at the south Sugar Gate, a north-south chocolate
-    /// river (x 42-49) with three wafer bridges, 6 fields + the Sweet Crown Throne boss court (NE), the Mad Tea Plaza landmark (SE).
+    /// Sweet Citadel map 1 — Mad Tea Party &amp; Sweet Citadel (14/12/2026), 120 x 96, Lv19-25. V3.0 concept layout:
+    /// spawn (53,45) by the middle bridge, a meandering chocolate river running southwest with three wafer bridges, 6 fields + the Sweet Crown Throne boss court (NE), the Mad Tea Plaza landmark (east).
     /// Built like Sunshore Beach 1: painted ground chunks (5 x 4 of 1536 px = 24 tiles at 64 px / tile), occluders, unit scale / camera of the Vivid maps
     /// (MapUnitScale), and a client-only living layer (SweetCitadelAmbience: flowing chocolate river, floating candies, wind sway, tea steam).
     /// Rows: Tools/data/sweet-citadel1/rows.txt (art agent, from the layout) -> `python Tools/install-sweet-citadel1-rows.py`. Props: blocking ones from
     /// Resources/Data/maps/sweet-citadel1-props.json (Tools/place-sweet-citadel1-props.py), read here so the server collides with the same trunks.
     /// R solid (walls, footprints)  w chocolate river (solid)  g walkable.
     /// Test map: no portal leads here yet (MapRegistry.UnlinkedTestMaps): `--map sweetCitadel1`. The south gate leads to Sunshore Beach 2 for now
-    /// (one way, until the world link is decided); the east corridor (x 118-119, rows 37-42) waits for map 2 (on hold), no portal yet.
+    /// (one way, until the world link is decided); the east corridor (x 118-119, rows 37-42) leads to Sweet Citadel 2 (15/12/2026).
     /// </summary>
-    public sealed class SweetCitadel1Map : TileMapBase
+    public sealed class SweetCitadel1Map : TileMapBase, ISweetCitadelMap
     {
         public const string MapId = "sweetCitadel1";
         /// <summary>Start = the layout's player spawn; the boss post is the throne court centre. Const on purpose (docs/map-design-rules.md).</summary>
-        public const int StartTx = 77, StartTy = 84, BossTx = 100, BossTy = 15;   // start 4 rows north of the layout spawn (77,88): the Sugar Gate sprite (7.6 tiles tall on row 92) covered a hero standing there
-        /// <summary>South gate opening (row 92, x 74-81) = the portal lane.</summary>
-        public const int GateRow = 92, GateX0 = 74, GateX1 = 81;
+        public const int StartTx = 53, StartTy = 45, BossTx = 82, BossTy = 15;
+        /// <summary>South gate opening (row 92, x 27-34) = the portal lane.</summary>
+        public const int GateRow = 92, GateX0 = 27, GateX1 = 34;
+        /// <summary>East corridor (x 119, rows 37-42) = the lane to Sweet Citadel 2 (15/12/2026; V4.2 puts the link at map-1 rows 68-71, but this is still the V3 map).</summary>
+        public const int EastX = 119, EastRow0 = 37, EastRow1 = 42;
         public const string PropDataPath = "Data/maps/sweet-citadel1-props";
 
         public static bool Is(string mapId) { return mapId == MapId; }
@@ -31,97 +32,97 @@ namespace ZenoniaProto
         {
             "RRRRRRRRRRRRRRRRRRRRRRRRRRRRRRRRRRRRRRRRRRRRRRRRRRRRRRRRRRRRRRRRRRRRRRRRRRRRRRRRRRRRRRRRRRRRRRRRRRRRRRRRRRRRRRRRRRRRRRRR",
             "RRRRRRRRRRRRRRRRRRRRRRRRRRRRRRRRRRRRRRRRRRRRRRRRRRRRRRRRRRRRRRRRRRRRRRRRRRRRRRRRRRRRRRRRRRRRRRRRRRRRRRRRRRRRRRRRRRRRRRRR",
-            "RRggggggggggggggggggggggggggggggggggggggggwwwwwwwwgggggggggggggggggggggggggggggggggggRRRRRRRRRRRRRRRRRRRRRRRRRRRRRRRRRRR",
-            "RRggggggggggggggggggggggggggggggggggggggggwwwwwwwwgggggggggggggggggggggggggggggggggggRRRRRRRRRRRRRRRRRRRRRRRRRRRRRRRRRRR",
-            "RRggggggggggggggggggggggggggggggggggggggggwwwwwwwwgggggggggggggggggggggggggggggggggggRRggggggggggggggggggggggggggggRRRRR",
-            "RRggggggggggggggggggRRRRRRRRRRRRRRRgggggggwwwwwwwwgggggggggggggggggggggggggggggggggggRRggggggggggggggggggggggggggggRRRRR",
-            "RRggggggggggggggggggRgggggggggggggRgggggggwwwwwwwwgggggggggggggggggggggggggggggggggggRRggggggggggggggggggggggggggggRRRRR",
-            "RRggggggggggggggggggRgggggggggggggRgggggggwwwwwwwwgggggggggggggggggggggggggggggggggggRRggggggggggggggggggggggggggggRRRRR",
-            "RRggggggggggggggggggRgggggggggggggRgggggggwwwwwwwwgggggggggggggggggggggggggggggggggggRRggggggggggggggggggggggggggggRRRRR",
-            "RRggggggggggggggggggRgggggggggggggRgggggggwwwwwwwwgggggggggggggggggggggggggggggggggggRRggggggggggggggggggggggggggggRRRRR",
-            "RRggggggggggggggggggRgggggggggggggRgggggggwwwwwwwwgggggggggggggggggggggggggggggggggggRRggggggggggggggggggggggggggggRRRRR",
-            "RRggggggggggggggggggRgggggggggggggRgggggggwwwwwwwwgggggggggggggggggggggggggggggggggggRRggggggggggggggggggggggggggggRRRRR",
-            "RRggggggggggggggggggRgggggggggggggRgggggggwwwwwwwwgggggggggggggggggggggggggggggggggggRRggggggggggggggggggggggggggggRRRRR",
-            "RRggggggggggggggggggRgggggggggggggRgggggggwwwwwwwwgggggggggggggggggggggggggggggggggggRRggggggggggggggggggggggggggggRRRRR",
-            "RRggggggggggggggggggRRRRRgggggRRRRRgggggggwwwwwwwwgggggggggggggggggggggggggggggggggggRRggggggggggggggggggggggggggggRRRRR",
-            "RRggggggggggggggggggggggggggggggggggggggggwwwwwwwwgggggggggggggggggggggggggggggggggggRRggggggggggggggggggggggggggggRRRRR",
-            "RRggggggggggggggggggggggggggggggggggggggggwwwwwwwwgggggggggggggggggggggggggggggggggggRRggggggggggggggggggggggggggggRRRRR",
-            "RRggggggggggggggggggggggggggggggggggggggggwwwwwwwwgggggggggggggggggggggggggggggggggggRRggggggggggggggggggggggggggggRRRRR",
-            "RRgggggggggggggggggggggggggggggggggggggggggggggggggggggggggggggggggggggggggggggggggggRRggggggggggggggggggggggggggggRRRRR",
-            "RRgggggggggggggggggggggggggggggggggggggggggggggggggggggggggggggggggggggggggggggggggggRRggggggggggggggggggggggggggggRRRRR",
-            "RRgggggggggggggggggggggggggggggggggggggggggggggggggggggggggggggggggggggggggggggggggggRRggggggggggggggggggggggggggggRRRRR",
-            "RRgggggggggggggggggggggggggggggggggggggggggggggggggggggggggggggggggggggggggggggggggggRRggggggggggggggggggggggggggggRRRRR",
-            "RRgggggggggggggggggggggggggggggggggggggggggggggggggggggggggggggggggggggggggggggggggggRRggggggggggggggggggggggggggggRRRRR",
-            "RRggggggggggggggggggggggggggggggggggggggggwwwwwwwwggRRRRRRRRRRRRRRgggggggggggggggggggRRggggggggggggggggggggggggggggRRRRR",
-            "RRggggggggggggggggggggggggggggggggggggggggwwwwwwwwggRggggggggggggRgggggggggggggggggggRRggggggggggggggggggggggggggggRRRRR",
-            "RRggggggggggggggggggggggggggggggggggggggggwwwwwwwwggRggggggggggggRgggggggggggggggggggRRggggggggggggggggggggggggggggRRRRR",
-            "RRggggggggggggggggggggggggggggggggggggggggwwwwwwwwggRggggggggggggRgggggggggggggggggggRRggggggggggggggggggggggggggggRRRRR",
-            "RRggggggggggggggggggggggggggggggggggggggggwwwwwwwwggRggggggggggggRgggggggggggggggggggRRggggggggggggggggggggggggggggRRRRR",
-            "RRggggggggggggggggggggggggggggggggggggggggwwwwwwwwggRggggggggggggRgggggggggggggggggggRRRRRRRRRRRRRRRRRRRRRggggggRRRRRRRR",
-            "RRggggggggggggggggggggggggggggggggggggggggwwwwwwwwggRRRRRgggggRRRRgggggggggggggggggggRRRRRRRRRRRRRRRRRRRRRggggggRRRRRRRR",
-            "RRRRRRRRRgggggggggggggggggggggggggggggggggwwwwwwwwgggggggggggggggggggggggggggggggggggRRRRRRRRRRRRRRRRRRRRRggggggRRRRRRRR",
-            "RRRRRRRRRgggggggggggggggggggggggggggggggggwwwwwwwwggggggggggggggggggggggggggggggggggggggggggggggggggggggggggggggggggggRR",
-            "RRRRRRRRRgggggggggggggggggggggggggggggggggwwwwwwwwggggggggggggggggggggggggggggggggggggggggggggggggggggggggggggggggggggRR",
-            "RRRRRRRRRgggggggggggggggggggggggggggggggggwwwwwwwwggggggggggggggggggggggggggggggggggggggggggggggggggggggggggggggggggggRR",
-            "RRRRRRRRRgggggggggggggggggggggggggggggggggwwwwwwwwgggRRRRRRRRRRRRRRRRRggggggggggggggggggggggggggggggggggggggggggggggggRR",
-            "RRRRRRRRRgggggggggggggggggggggggggggggggggwwwwwwwwgggRgggggggggggggggRggggggggggggggggggggggggggggggggggggggggggggggggRR",
-            "RRRRRRRRRgggggggggggggggggggggggggggggggggwwwwwwwwgggRgRRgggggggggRRgRggggggggggggggggggggggggggggggggggggggggggggggggRR",
-            "RRRRggggRgggggggggggggggggggggggggggggggggwwwwwwwwgggRgRRgggggggggRRgRgggggggggggggggggggggggggggggggggggggggggggggggggg",
-            "RRggggggggggggggggggggggggggggggggggggggggwwwwwwwwgggRgggggggggggggggRgggggggggggggggggggggggggggggggggggggggggggggggggg",
-            "RRggggggggggggggggggggggggggggggggggggggggwwwwwwwwgggRgggggggggggggggRgggggggggggggggggggggggggggggggggggggggggggggggggg",
-            "RRggggggggggggggggggggggggggggggggggggggggwwwwwwwwgggRgggggggggggggggRgggggggggggggggggggggggggggggggggggggggggggggggggg",
-            "RRggggggggggggggggggggggggggggggggggggggggwwwwwwwwgggRgggggggggggggggRgggggggggggggggggggggggggggggggggggggggggggggggggg",
-            "RRggggggggggggggggggggggggggggggggggggggggwwwwwwwwgggRgggggggggggggggRgggggggggggggggggggggggggggggggggggggggggggggggggg",
-            "RRggggggggggggggggggggggggggggggggggggggggwwwwwwwwgggRgggggggggggggggRggggggggggggggggggggggggggggggggggggggggggggggggRR",
-            "RRggggggggggggggggggggggggggggggggggggggggwwwwwwwwgggRgggggggggggggggRggggggggggggggggggggggggggggggggggggggggggggggggRR",
-            "RRggggggggggggggggggggggggggggggggggggggggwwwwwwwwgggRRRRRgggggRRRRRRRggggggggggggggggggggggggggggggggggggggggggggggggRR",
-            "RRggggggggggggggggggggggggggggggggggggggggwwwwwwwwggggggggggggggggggggggggggggggggggggggggggggggggggggggggggggggggggggRR",
-            "RRggggggggggggggggggggggggggggggggggggggggwwwwwwwwggggggggggggggggggggggggggggggggggggggggggggggggggggggggggggggggggggRR",
+            "RRggggggggggggggggggggggggggggggggggggggggggggggggggggggwwwwwwwwwggRRRRRRRRRRRRRRRRRRRRRRRRRRRRRRRRgggggggggggggggggggRR",
+            "RRgggggggggggggggggggggggggggggggggggggggggggggggggggggwwwwwwwwwgggRRRRRRRRRRRRRRRRRRRRRRRRRRRRRRRRgggggggggggggggggggRR",
+            "RRgRRRRRRRRRRRRgggggggggggggggggggggggggggggggggggggggwwwwwwwwwggggRRggggggggggggggggggggggggggggRRgggggggggggggggggggRR",
+            "RRgRggggggggggRgggggRRRRRRRRRRRRRRRgggggggggggggggggggwwwwwwwwwggggRRggggggggggggggggggggggggggggRRgggggggggggggggggggRR",
+            "RRgRggggggggggRgggggRgggggggggggggRgggggggggggggggggggwwwwwwwwgggggRRggggggggggggggggggggggggggggRRgggRRRRRRRRRRRRRRggRR",
+            "RRgRggggggggggRgggggRgggggggggggggRgggggggggggggggggggwwwwwwwwgggggRRggggggggggggggggggggggggggggRRgggRggggggggggggRggRR",
+            "RRgRggggggggggRgggggRgggggggggggggRgggggggggggggggggggwwwwwwwwwggggRRggggggggggggggggggggggggggggRRgggRggggggggggggRggRR",
+            "RRgRggggggggggRgggggRgggggggggggggRggggggggggggggggggggwwwwwwwwggggRRggggggggggggggggggggggggggggRRgggRggggggggggggRggRR",
+            "RRgRRRRgggggRRRgggggRgggggggggggggRggggggggggggggggggggwwwwwwwwwgggRRggggggggggggggggggggggggggggRRgggRggggggggggggRggRR",
+            "RRggggggggggggggggggRgggggggggggggRgggggggggggggggggggggwwwwwwwwgggRRggggggggggggggggggggggggggggRRgggRggggggggggggRggRR",
+            "RRggggggggggggggggggRgggggggggggggRgggggggggggggggggggggwwwwwwwwgggRRggggggggggggggggggggggggggggRRgggRRRRRgggggRRRRggRR",
+            "RRggggggggggggggggggRgggggggggggggRgggggggggggggggggggggwwwwwwwggggRRggggggggggggggggggggggggggggRRgggggggggggggggggggRR",
+            "RRggggggggggggggggggRRRRRgggggRRRRRggggggggggggggggggggwwwwwwwgggggRRggggggggggggggggggggggggggggRRgggggggggggggggggggRR",
+            "RRggggggggggggggggggggggggggggggggggggggggggggggggggggwwwwwwwggggggRRggggggggggggggggggggggggggggRRgggggggggggggggggggRR",
+            "RRgggggggggggggggggggggggggggggggggggggggggggggggggggwwwwwwwgggggggRRggggggggggggggggggggggggggggRRgggggggggggggggggggRR",
+            "RRggggggggggggggggggggggggggggggggggggggggggggggggggwwwwwwwwgggggggRRggggggggggggggggggggggggggggRRgggggggggggggggggggRR",
+            "RRgggggggggggggggggggggggggggggggggggggggggggggggggggggggggggggggggRRggggggggggggggggggggggggggggRRgggggggggggggggggggRR",
+            "RRgggggggggggggggggggggggggggggggggggggggggggggggggggggggggggggggggRRggggggggggggggggggggggggggggRRgggggggggggggggggggRR",
+            "RRgggggggggggggggggggggggggggggggggggggggggggggggggggggggggggggggggRRggggggggggggggggggggggggggggRRgggggggggggggggggggRR",
+            "RRgggggggggggggggggggggggggggggggggggggggggggggggggggggggggggggggggRRggggggggggggggggggggggggggggRRgggggggggggggggggggRR",
+            "RRgggggggggggggggggggggggggggggggggggggggggggggggggggggggggggggggggRRggggggggggggggggggggggggggggRRgggggggggggggggggggRR",
+            "RRgggggggggggggggggggggggggggggggggggggggggggggggggwwwwwwwwwgggggggRRggggggggggggggggggggggggggggRRgggggggggggggggggggRR",
+            "RRgggggggggggggggggggggggggggggggggggggggggggggggggwwwwwwwwggggggggRRggggggggggggggggggggggggggggRRgggggggggggggggggggRR",
+            "RRggggggggggggggggggggggggggggggggggggggggggggggggwwwwwwwwgggggggggRRggggggggggggggggggggggggggggRRgggggggggggggggggggRR",
+            "RRgggggggggggggggggggggggggggggggggggggggggggggggwwwwwwwwggggggggggRRggggggggggggggggggggggggggggRRgggggggggggggggggggRR",
+            "RRggggggggggggggggggggggggggggggggggggggggggggggwwwwwwwwgggggggggggRRggggggggggggggggggggggggggggRRgggggggggggggggggggRR",
+            "RRgggggggggggggggggggggggggggggggggggggggggggggwwwwwwwwggggggggggggRRRRRggggggRRRRRRRRRRRRRRRRRRRRRgggggggggggggggggggRR",
+            "RRggggggggggggggggggggggggggggggggggggggggggggwwwwwwwwgggggggggggggRRRRRggggggRRRRRRRRRRRRRRRRRRRRRgggggggggggggggggggRR",
+            "RRgggggggggggggggggggggggggggggggggggggggggggwwwwwwwwggggggggggggggRRRRRggggggRRRRRRRRRRRRRRRRRRRRRgggggggggggggggggggRR",
+            "RRgggggggggggggggggggggggggggggggggggggggggggwwwwwwwwgggggggggggggggggggggggggggggggggggggggggggggggggggggggggggggggggRR",
+            "RRgggggggggggggggggggggggggggggggggggggggggggwwwwwwwggggggggggggggggggggggggggggggggggggggggggggggggggggggggggggggggggRR",
+            "RRgggggggggggRRRRRRRgggggggggggggggggggggggggwwwwwwwggggggggggggggggggggggggggggggggggggggggggggggggggggggggggggggggggRR",
+            "RRgggggggggggRRRRRRRgggggggggggggggggggggggggwwwwwwwggggggggggggggggggggggggggggggggggggggggggggggggggggggggggggggggggRR",
+            "RRgggggggggggRRRRRRRggggggggggggggggggggggggwwwwwwwgggggggggggggggggggggggggggggggggggggggggggggggggggggggggggggggggggRR",
+            "RRgggggggggggRRRRRRRgggggggggggggggggggggggwwwwwwwwgggggggggggggggggggggggggggggggggggggggggggggggggggggggggggggggggggRR",
+            "RRgggggggggggRRRRRRRggggggggggggggggggggggwwwwwwwwgggggggggggggggggggggggggggggggggggggggggggggggggggggggggggggggggggggg",
+            "RRgggggggggggRRRRRRRgggggggggggggggggggggwwwwwwwgggggggggggggggggggggggggggggggggggggggggggggggggggggggggggggggggggggggg",
+            "RRgggggggggggRRRRRRRgggggggggggggggggggwwwwwwwwggggggggggggggggggggggggggggggggggggggggggggggggggggggggggggggggggggggggg",
+            "RRgggggggggggRRggggRgggggggggggggggggggwwwwwwwwgggggggggggggggggggggggggggggggggggggRRgRRRRRRRRRRRRgRRgggggggggggggggggg",
+            "RRggggggggggggggggggggggggggggggggggggggggggggggggggggggggggggggggggggggggggggggggggRRgRRRRRRRRRRRRgRRgggggggggggggggggg",
+            "RRgggggggggggggggggggggggggggggggggggggggggggggggggggggggggggggggggggggggggggggggggggggRRRRRRRRRRRRggggggggggggggggggggg",
+            "RRgggggggggggggggggggggggggggggggggggggggggggggggggggggggggggggggggggggggggggggggggggggRRRRRRRRRRRRgggggggggggggggggggRR",
+            "RRgggggggggggggggggggggggggggggggggggggggggggggggggggggggggggggggggggggggggggggggggggggRRRRRRRRRRRRgggggggggggggggggggRR",
+            "RRggggggggggggggggggggggggggggggggggggggggggggggggggggggggggggggggggggggggggggggggggggggggggggggggggggggggggggggggggggRR",
+            "RRgggggggggggggggggggggggggggggggggggwwwwwwwwwggggggggggggggggggggggggggggggggggggggggggRRggggggRRggggggggggggggggggggRR",
+            "RRgggggggggggggggggggggggggggggggggggwwwwwwwwgggggggggggggggggggggggggggggggggggggggggggggggggggggggggggggggggggggggggRR",
+            "RRggggggggggggggggggggggggggggggggggwwwwwwwwggggggggggggggggggggggggggggggggggggggggggggggggggggggggggggggggggggggggggRR",
+            "RRgggggggggggggggggggggggggggggggggwwwwwwwwgggggggggggggggggggggggggggggggggggggggggggggggggggggggggggggggggggggggggggRR",
+            "RRggggggggggggggggggggggggggggggggwwwwwwwwggggggggggggggggggggggggggggggggggggggggggggggggggggggggggggggggggggggggggggRR",
+            "RRgggggggggggggggggggggggggggggggwwwwwwwggggggggggggggggggggggggggggggggggggggggggggggggggggggggggggggggggggggggggggggRR",
+            "RRgggggggggggggggggggggggggggggwwwwwwwwgggggggggggggggggggggggggggggggggggggggggggggggggggggggggggggggggggggggggggggggRR",
+            "RRgggggggggggggggggggggggggggggwwwwwwwggggggggggggggggggggggggggggggggggggggggggggggggggggggggggggggggggggggggggggggggRR",
+            "RRggggggggggggggggggggggggggggwwwwwwwgggggggggggggggggggggggggggggggggggggggggggggggggggggggggggggggggggggggggggggggggRR",
+            "RRgggggggggggggggggggggggggggwwwwwwwggggggggggggggggggggggggggggggggggggggggggggggggggggggggggggggggggggggggggggggggggRR",
+            "RRgggggggggggggggggggggggggggwwwwwwwggggggggggggggggggggggggggggggggggggggggggggggggggggggggggggggggggggggggggggggggggRR",
+            "RRggggggggggggggggggggggggggwwwwwwwwggggggggggggggggggggggggggggggggggggggggggggggggggggggggggggggggggggggggggggggggggRR",
+            "RRgggggggggggggggggggggggggwwwwwwwwgggggggggggggggggggggggggggggggggggggggggggggggggggggggggggggggggggggggggggggggggggRR",
+            "RRggggggggggggggggggggggggwwwwwwwwggggggggggggggggggggggggggggggggggggggggggggggggggggggggggggggggggggggggggggggggggggRR",
+            "RRgggggggggggggggggggggggwwwwwwwwgggggggggggggggggggggggggggggggggggggggggggggggggggggggggggggggggggggggggggggggggggggRR",
+            "RRgggggggggggggggggggggwwwwwwwwwggggggggggggggggggggggggggggggggggggggggggggggggggggggggggggggggggggggggggggggggggggggRR",
+            "RRggggggggggggggggggggwwwwwwwwggggggggggggggggggggggggggggggggggggggggggggggggggggggggggggggggggggggggggggggggggggggggRR",
+            "RRggggggggggggggggggggwwwwwwwwggggggggggggggggggggggggggggggggggggggggggggggggggggggggggggggggggggggggggggggggggggggggRR",
             "RRggggggggggggggggggggggggggggggggggggggggggggggggggggggggggggggggggggggggggggggggggggggggggggggggggggggggggggggggggggRR",
             "RRggggggggggggggggggggggggggggggggggggggggggggggggggggggggggggggggggggggggggggggggggggggggggggggggggggggggggggggggggggRR",
             "RRggggggggggggggggggggggggggggggggggggggggggggggggggggggggggggggggggggggggggggggggggggggggggggggggggggggggggggggggggggRR",
             "RRggggggggggggggggggggggggggggggggggggggggggggggggggggggggggggggggggggggggggggggggggggggggggggggggggggggggggggggggggggRR",
             "RRggggggggggggggggggggggggggggggggggggggggggggggggggggggggggggggggggggggggggggggggggggggggggggggggggggggggggggggggggggRR",
-            "RRggggggggggggggggggggggggggggggggggggggggggggggggggggggggggggggggggggggggggggggggggggggggggggggggggggggggggggggggggggRR",
-            "RRggggggggggggggggggggggggggggggggggggggggwwwwwwwwggggggggggggggggggggggggggggggggggggggggggggggggggggggggggggggggggggRR",
-            "RRggggggggggggggggggggggggggggggggggggggggwwwwwwwwggggggggggggggggggggggggggggggggggggggggggggggggggggggggggggggggggggRR",
-            "RRggggggggggggggggggggggggggggggggggggggggwwwwwwwwggggggggggggggggggggggggggggggggggggggggRRgRRRRRRRRRRRRgRRggggggggggRR",
-            "RRggggggggggggggggggggggggggggggggggggggggwwwwwwwwggggggggggggggggggggggggggggggggggggggggRRgRRRRRRRRRRRRgRRggggggggggRR",
-            "RRggggggggggggggggggggggggggggggggggggggggwwwwwwwwgggggggggggggggggggggggggggggggggggggggggggRRRRRRRRRRRRgggggggggggggRR",
-            "RRggggggggggggggggggggggggggggggggggggggggwwwwwwwwgggggggggggggggggggggggggggggggggggggggggggRRRRRRRRRRRRgggggggggggggRR",
-            "RRggggggggggggggggggggggggggggggggggggggggwwwwwwwwgggggggggggggggggggggggggggggggggggggggggggRRRRRRRRRRRRgggggggggggggRR",
-            "RRggggggggggggggggggggggggggggggggggggggggwwwwwwwwggggggggggggggggggggggggggggggggggggggggggggggggggggggggggggggggggggRR",
-            "RRggggggggggggggggggggggggggggggggggggggggwwwwwwwwggggggggggggggggggggggggggggggggggggggggggggRRggggggRRggggggggggggggRR",
-            "RRggggggggggggggggggggggggggggggggggggggggwwwwwwwwggggggggggggggggggggggggggggggggggggggggggggggggggggggggggggggggggggRR",
-            "RRggggggggggggggggggggggggggggggggggggggggwwwwwwwwggggggggggggggggggggggggggggggggggggggggggggggggggggggggggggggggggggRR",
-            "RRggggggggggggggggggggggggggggggggggggggggwwwwwwwwggggggggggggggggggggggggggggggggggggggggggggggggggggggggggggggggggggRR",
-            "RRggggggggggggggggggggggggggggggggggggggggwwwwwwwwggggggggggggggggggggggggggggggggggggggggggggggggggggggggggggggggggggRR",
-            "RRggggggggggggggggggggggggggggggggggggggggwwwwwwwwggggggggggggggggggggggggggggggggggggggggggggggggggggggggggggggggggggRR",
-            "RRggggggggggggggggggggggggggggggggggggggggwwwwwwwwggggggggggggggggggggggggggggggggggggggggggggggggggggggggggggggggggggRR",
-            "RRggggggggggggggggggggggggggggggggggggggggwwwwwwwwggggggggggggggggggggggggggggggggggggggggggggggggggggggggggggggggggggRR",
-            "RRggggggggggggggggggggggggggggggggggggggggwwwwwwwwggggggggggggggggggggggggggggggggggggggggggggggggggggggggggggggggggggRR",
-            "RRggggggggggggggggggggggggggggggggggggggggwwwwwwwwggggggggggggggggggggggggggggggggggggggggggggggggggggggggggggggggggggRR",
-            "RRggggggggggggggggggggggggggggggggggggggggwwwwwwwwggggggggggggggggggggggggggggggggggggggggggggggggggggggggggggggggggggRR",
-            "RRggggggggggggggggggggggggggggggggggggggggwwwwwwwwggggggggggggggggggggggggggggggggggggggggggggggggggggggggggggggggggggRR",
-            "RRggggggggggggggggggggggggggggggggggggggggwwwwwwwwggggggggggggggggggggggggggggggggggggggggggggggggggggggggggggggggggggRR",
-            "RRggggggggggggggggggggggggggggggggggggggggwwwwwwwwggggggggggggggggggggggggggggggggggggggggggggggggggggggggggggggggggggRR",
-            "RRggggggggggggggggggggggggggggggggggggggggwwwwwwwwggggggggggggggggggggggggggggggggggggggggggggggggggggggggggggggggggggRR",
-            "RRggggggggggggggggggggggggggggggggggggggggwwwwwwwwggggggggggggggggggggggggggggggggggggggggggggggggggggggggggggggggggggRR",
-            "RRggggggggggggggggggggggggggggggggggggggggggggggggggggggggggggggggggggggggggggggggggggggggggggggggggggggggggggggggggggRR",
-            "RRggggggggggggggggggggggggggggggggggggggggggggggggggggggggggggggggggggggggggggggggggggggggggggggggggggggggggggggggggggRR",
-            "RRggggggggggggggggggggggggggggggggggggggggggggggggggggggggggggggggggggggggggggggggggggggggggggggggggggggggggggggggggggRR",
-            "RRggggggggggggggggggggggggggggggggggggggggggggggggggggggggggggggggggggggggggggggggggggggggggggggggggggggggggggggggggggRR",
-            "RRggggggggggggggggggggggggggggggggggggggggggggggggggggggggggggggggggggggggggggggggggggggggggggggggggggggggggggggggggggRR",
-            "RRggggggggggggggggggggggggggggggggggggggggggggggggggggggggggggggggggggggggggggggggggggggggggggggggggggggggggggggggggggRR",
-            "RRggggggggggggggggggggggggggggggggggggggggwwwwwwwwggggggggggggggggggggggggggggggggggggggggggggggggggggggggggggggggggggRR",
-            "RRggggggggggggggggggggggRRRRgggggRRRggggggwwwwwwwwggggggggggggggggggggggggggggggggggggggggggggggggggggggggggggggggggggRR",
-            "RRggggggggggggggggggggggRggggggggggRggggggwwwwwwwwggggggggggggggggggggggggggggggggggggggggggggggggggggggggggggggggggggRR",
-            "RRggggggggggggggggggggggRggggggggggRggggggwwwwwwwwggggggggggggggggggggggggggggggggggggggggggggggggggggggggggggggggggggRR",
-            "RRggggggggggggggggggggggRggggggggggRggggggwwwwwwwwggggggggggggggggggggggggggggggggggggggggggggggggggggggggggggggggggggRR",
-            "RRggggggggggggggggggggggRggggggggggRggggggwwwwwwwwggggggggggggggggggggggggggggggggggggggggggggggggggggggggggggggggggggRR",
-            "RRggggggggggggggggggggggRggggggggggRggggggwwwwwwwwggggggggggggggggggggggggggggggggggggggggggggggggggggggggggggggggggggRR",
-            "RRggggggggggggggggggggggRRRRRRRRRRRRggggggwwwwwwwwggggggggggggggggggggggggggggggggggggggggggggggggggggggggggggggggggggRR",
-            "RRRRRRRRRRRRRRRRRRRRRRRRRRRRRRRRRRRRRRRRRRRRRRRRRRRRRRRRRRRRRRRRRRRRRRRRRRggggggggRRRRRRRRRRRRRRRRRRRRRRRRRRRRRRRRRRRRRR",
+            "RRggggggggggggggggggwwwwwwwwwgggggggggggggggggggggggggggggggggggggggggggggggggggggggggggggggggggggggggggggggggggggggggRR",
+            "RRggggggggggggggggggwwwwwwwwRRRRRRggggggRRRRRRRRggggggggggggggggggggggggggggggggggggggggggggggggggggggggggggggggggggggRR",
+            "RRgggggggggggggggggwwwwwwwwgRggggggggggggggggggRggggggggggggggggggggggggggggggggggggggggggggggggggggggggggggggggggggggRR",
+            "RRggggggggggggggggwwwwwwwgggRggggggggggggggggggRggggggggggggggggggggggggggggggggggggggggggggggggggggggggggggggggggggggRR",
+            "RRggggggggggggggwwwwwwwwggggRggggggggggggggggggRggggggggggggggggggggggggggggggggggggggggggggggggggggggggggggggggggggggRR",
+            "RRgggggggggggggwwwwwwwggggggRggggggggggggggggggRggggggggggggggggggggggggggggggggggggggggggggggggggggggggggggggggggggggRR",
+            "RRgggggggggggwwwwwwwwgggggggRggggggggggggggggggRggggggggggggggggggggggggggggggggggggggggggggggggggggggggggggggggggggggRR",
+            "RRggggggggggwwwwwwwgggggggggRggggggggggggggggggRggggggggggggggggggggggggggggggggggggggggggggggggggggggggggggggggggggggRR",
+            "RRgggggggggwwwwwwwggggggggggRgRRgggggggggRRggggRggggggggggggggggggggggggggggggggggggggggggggggggggggggggggggggggggggggRR",
+            "RRggggggggwwwwwwwwggggggggggRgRRgggggggggRRggggRggggggggggggggggggggggggggggggggggggggggggggggggggggggggggggggggggggggRR",
+            "RRggggggggwwwwwwwwggggggggggRggggggggggggggggggRggggggggggggggggggggggggggggggggggggggggggggggggggggggggggggggggggggggRR",
+            "RRggggggggwwwwwwwwggggggggggRggggggggggggggggggRggggggggggggggggggggggggggggggggggggggggggggggggggggggggggggggggggggggRR",
+            "RRgggggggggwwwwwwwwgggggggggRggggggggggggggggggRggggggggggggggggggggggggggggggggggggggggggggggggggggggggggggggggggggggRR",
+            "RRgggggggggwwwwwwwwgggggggggRggggggggggggggggggRggggggggggggggggggggggggggggggggggggggggggggggggggggggggggggggggggggggRR",
+            "RRgggggggggwwwwwwwwwggggggggRggggggggggggggggggRggggggggggggggggggggggggggggggggggggggggggggggggggggggggggggggggggggggRR",
+            "RRggggggggggwwwwwwwwggggggggRRRRRRRRRRRRRRRRRRRRggggggggggggggggggggggggggggggggggggggggggggggggggggggggggggggggggggggRR",
+            "RRggggggggggwwwwwwwwggggggggggggggggggggggggggggggggggggggggggggggggggggggggggggggggggggggggggggggggggggggggggggggggggRR",
+            "RRgggggggggwwwwwwwwwggggggggggggggggggggggggggggggggggggggggggggggggggggggggggggggggggggggggggggggggggggggggggggggggggRR",
+            "RRgggggggggwwwwwwwwwggggggggggggggggggggggggggggggggggggggggggggggggggggggggggggggggggggggggggggggggggggggggggggggggggRR",
+            "RRgggggggggwwwwwwwwgggggggggggggggggggggggggggggggggggggggggggggggggggggggggggggggggggggggggggggggggggggggggggggggggggRR",
+            "RRggggggggwwwwwwwwwgggggggggggggggggggggggggggggggggggggggggggggggggggggggggggggggggggggggggggggggggggggggggggggggggggRR",
+            "RRggggggggwwwwwwwwggggggggggggggggggggggggggggggggggggggggggggggggggggggggggggggggggggggggggggggggggggggggggggggggggggRR",
+            "RRgggggggwwwwwwwwgggggggggggggggggggggggggggggggggggggggggggggggggggggggggggggggggggggggggggggggggggggggggggggggggggggRR",
+            "RRRRRRRRRRRRRRRRRRRRRRRRRRRggggggggRRRRRRRRRRRRRRRRRRRRRRRRRRRRRRRRRRRRRRRRRRRRRRRRRRRRRRRRRRRRRRRRRRRRRRRRRRRRRRRRRRRRR",
             "RRRRRRRRRRRRRRRRRRRRRRRRRRRRRRRRRRRRRRRRRRRRRRRRRRRRRRRRRRRRRRRRRRRRRRRRRRRRRRRRRRRRRRRRRRRRRRRRRRRRRRRRRRRRRRRRRRRRRRRR",
             "RRRRRRRRRRRRRRRRRRRRRRRRRRRRRRRRRRRRRRRRRRRRRRRRRRRRRRRRRRRRRRRRRRRRRRRRRRRRRRRRRRRRRRRRRRRRRRRRRRRRRRRRRRRRRRRRRRRRRRRR",
             "RRRRRRRRRRRRRRRRRRRRRRRRRRRRRRRRRRRRRRRRRRRRRRRRRRRRRRRRRRRRRRRRRRRRRRRRRRRRRRRRRRRRRRRRRRRRRRRRRRRRRRRRRRRRRRRRRRRRRRRR",
@@ -130,8 +131,10 @@ namespace ZenoniaProto
 
         static MapPortal[] GatePortals()
         {
-            var p = new MapPortal[GateX1 - GateX0 + 1];
-            for (int i = 0; i < p.Length; i++) p[i] = new MapPortal(GateX0 + i, GateRow, SunshoreBeach2Map.MapId, SunshoreBeach2Map.ArrivalTx, SunshoreBeach2Map.ArrivalTy);
+            int south = GateX1 - GateX0 + 1;
+            var p = new MapPortal[south + EastRow1 - EastRow0 + 1];
+            for (int i = 0; i < south; i++) p[i] = new MapPortal(GateX0 + i, GateRow, SunshoreBeach2Map.MapId, SunshoreBeach2Map.ArrivalTx, SunshoreBeach2Map.ArrivalTy);
+            for (int y = EastRow0; y <= EastRow1; y++) p[south + y - EastRow0] = new MapPortal(EastX, y, SweetCitadel2Map.MapId, SweetCitadel2Map.ArrivalTx, SweetCitadel2Map.ArrivalTy);
             return p;
         }
 
@@ -152,7 +155,6 @@ namespace ZenoniaProto
         public override string GroundTexture { get { return "Sprites/village/tiles/sweet-citadel1-ground"; } }
         public override int GroundChunkCols { get { return 5; } }   // 120 tiles = 5 chunks of 24 (1536 px)
         public override int GroundChunkRows { get { return 4; } }   // 96 rows = 4 chunks of 24
-        public override string OccluderData { get { return "Data/maps/sweet-citadel1-occluders"; } }
         public override string Music { get { return "frost-hollow"; } } // TEMP: no candy track yet
         public override bool Hostile { get { return true; } }
         public override Vector2 PlayerStart { get { return FrostHollowMap.TileFeet(StartTx, StartTy, 2f); } }

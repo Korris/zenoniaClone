@@ -19,8 +19,7 @@ public class GroundTargetRulesTests
     [InlineData("cleric", "Sanctuary", 5f)]
     [InlineData("archer", "Arrow Rain", 7f)]
     [InlineData("archer", "Starfall Volley", 7.5f)]
-    [InlineData("fighter", "Dragon Fist", 4f)]
-    public void TheTwelveChosenSkillsAreGroundTargeted(string cls, string name, float range)
+    public void TheElevenChosenSkillsAreGroundTargeted(string cls, string name, float range)
     {
         SkillDef d = SkillTable.ForClass(cls).Single(s => s.Name == name);
         Assert.True(GroundTargetRules.IsGround(d));
@@ -29,9 +28,9 @@ public class GroundTargetRulesTests
     }
 
     [Fact]
-    public void OnlyThoseTwelveAreGround()
+    public void OnlyThoseElevenAreGround()
     {
-        Assert.Equal(12, SkillTable.All.Count(GroundTargetRules.IsGround));
+        Assert.Equal(11, SkillTable.All.Count(GroundTargetRules.IsGround));
         foreach (SkillDef d in SkillTable.All) if (!GroundTargetRules.IsGround(d)) Assert.Equal(0f, d.CastRange);
     }
 
@@ -50,7 +49,6 @@ public class GroundTargetRulesTests
     public void IndicatorKinds()
     {
         Assert.Equal(GroundIndicator.Placement, GroundTargetRules.IndicatorOf(SkillTable.ForClass("mechanic").Single(s => s.Name == "Deploy Turret")));
-        Assert.Equal(GroundIndicator.Leap, GroundTargetRules.IndicatorOf(SkillTable.ForClass("fighter").Single(s => s.Name == "Dragon Fist")));
         Assert.Equal(GroundIndicator.Area, GroundTargetRules.IndicatorOf(SkillTable.ForClass("archer").Single(s => s.Name == "Arrow Rain")));
         SkillDef rain = SkillTable.ForClass("archer").Single(s => s.Name == "Arrow Rain");
         Assert.Equal(2.5f, GroundTargetRules.AreaRadiusTiles(rain));

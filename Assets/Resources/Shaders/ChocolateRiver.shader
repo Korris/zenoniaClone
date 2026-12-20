@@ -1,6 +1,5 @@
 // Sweet Citadel chocolate river surface (14/12/2026, living world plan section 2.1: thick slow chocolate, NOT the beach water recoloured).
-// Mesh = the river's 'w' tiles (SweetChocolateRiver), vertices on tile corners in world units, over the painted river bed (layer L0).
-//   TEXCOORD1.xy  flow direction (world, unit) at the vertex = tangent of the river centre line there (follows bends)
+// Mesh follows the terrain spline. TEXCOORD1 = normalized lane offset in tiles, negative arc length.
 //   TEXCOORD2.x   distance to the bank in tiles (0 on the bank edge): fades the surface into the painted bank and drives the bank ripples
 // Layers: L1 chocolate body (_FlowTex, scrolled downstream 0.035-0.055 UV/s), L2 sheen streaks (_HighTex, slower 0.018-0.028 UV/s, alpha 0.15-0.25,
 // a 6-9 s swell), L3 noise distortion 0.008-0.015 UV + soft swirl alpha 0.10-0.18, L5 bank ripples every 3-4.5 s. The texture frame turns with the flow
@@ -50,9 +49,7 @@ Shader "ZenoniaProto/ChocolateRiver"
                 v2f o;
                 o.pos = UnityObjectToClipPos(v.vertex);
                 float2 t = v.vertex.xy / 16.0;                         // tiles
-                float2 along = normalize(v.flow + float2(0, -1e-4));    // downstream
-                float2 across = float2(-along.y, along.x);
-                o.local = float2(dot(t, across), -dot(t, along)) / _Repeat;   // v grows upstream, so scrolling +v moves the picture downstream
+                o.local = v.flow / _Repeat;
                 o.world = t / _Repeat;
                 o.bank = v.bank.x;
                 return o;

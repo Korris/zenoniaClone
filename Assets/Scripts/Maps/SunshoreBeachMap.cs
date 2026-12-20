@@ -41,7 +41,7 @@ namespace ZenoniaProto
         /// <summary>Ground cover / grass edge / sand grain / palm foot layers (SunshoreGroundCover) and the shells / starfish / pebbles (Sand Scatter V2.1).</summary>
         public string CoverData { get { return "Data/maps/" + Key + "-ground-cover"; } }
         public string ScatterData { get { return "Data/maps/" + Key + "-sand-scatter"; } }
-        public override string Music { get { return "frost-hollow"; } } // TEMP: no beach track yet
+        public override string Music { get { return "sunshore-tide"; } }
         public override bool Hostile { get { return true; } }
         public override Vector2 PlayerStart { get { return FrostHollowMap.TileFeet(StartX, StartY, 2f); } }
 

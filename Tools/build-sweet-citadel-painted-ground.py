@@ -1,13 +1,13 @@
 """Sweet Citadel map 1 painted ground (map rules 33-35: the ground is ONE ChatGPT painting, repainted window by window).
 
-The code-composed v1 ground (Tools/build-sweet-citadel-ground.py, backup Assets/ArtLibrary/sweet-citadel/ground-v1-composed/) is the paint
+The curved ground from Tools/build-sweet-citadel-ground.py build is the paint
 guide: every road / field / river / border sits on its layout tile there. ChatGPT repaints it in 4 x 5 overlapping windows of 36 x 24 tiles
 (2304 x 1536 canvas px; ChatGPT paints 1536 x 1024 = the concept V3.0 scale, hero ~95 px, x1.5 back to 64 px / tile), row-major. Each window
 input already carries the REAL painting of the approved neighbours in the overlap (8 tiles across, 6 down), so the new window continues it; the
 join is a min-cut seam through the overlap + 6 px feather (method of Tools/build-sunshore-vivid-chunks.py). Each output is ECC-aligned
 (affine, bounded) onto its input before stitching.
 
-Files: Assets/ArtLibrary/sweet-citadel/ground-v2-painted/  window-<k>.png (sent to ChatGPT), chunk-<k>-chatgpt-<n>.png (outputs),
+Files: Assets/ArtLibrary/sweet-citadel/ground-v3-painted/  window-<k>.png (sent to ChatGPT), chunk-<k>-chatgpt-<n>.png (outputs),
        approved.json, joined-7680.png, review/ (stitched preview, seam strips, river check, cache/)
 Usage:
   python Tools/build-sweet-citadel-painted-ground.py window <k>          k = r<row>c<col>, row 0-4, col 0-3
@@ -23,8 +23,7 @@ import cv2
 from PIL import Image
 
 REPO = os.path.dirname(os.path.dirname(os.path.abspath(__file__)))
-V1 = os.path.join(REPO, 'Assets/ArtLibrary/sweet-citadel/ground-v1-composed')
-DIR = os.path.join(REPO, 'Assets/ArtLibrary/sweet-citadel/ground-v2-painted')
+DIR = os.path.join(REPO, 'Assets/ArtLibrary/sweet-citadel/ground-v3-painted')
 REVIEW = os.path.join(DIR, 'review')
 APPROVED = os.path.join(DIR, 'approved.json')
 JOINED = os.path.join(DIR, 'joined-7680.png')
@@ -41,7 +40,7 @@ OVX, OVY = 8 * T, 6 * T
 FEATHER = 6
 # windows whose ECC locks onto the wrong period of a repeating pattern (checker): keep the painting where ChatGPT put it
 NO_ALIGN = set()
-RIVER_EAST = 50          # first tile column east of the chocolate river ('w' x 42-49)
+LAYOUT = json.load(open(os.path.join(REPO, 'Tools/data/sweet-citadel/sweet-citadel-1-layout.json')))
 
 
 def save(a, p, q=None):
@@ -57,7 +56,7 @@ def base_canvas():
     c = np.zeros((CH, CW, 3), np.uint8)
     for r in range(4):
         for k in range(5):
-            c[r * 1536:(r + 1) * 1536, k * 1536:(k + 1) * 1536] = np.asarray(Image.open(os.path.join(V1, 'sweet-citadel1-ground-r%dc%d.png' % (r, k))).convert('RGB'))
+            c[r * 1536:(r + 1) * 1536, k * 1536:(k + 1) * 1536] = np.asarray(Image.open(os.path.join(TILES, 'sweet-citadel1-ground-r%dc%d.png' % (r, k))).convert('RGB'))
     return c
 
 
@@ -99,6 +98,9 @@ def checker_mask():
         spec = importlib.util.spec_from_file_location('scg', os.path.join(REPO, 'Tools/build-sweet-citadel-ground.py'))
         mod = importlib.util.module_from_spec(spec); spec.loader.exec_module(mod)
         m, _ = mod.material_map()
+        for y in range(len(m)):
+            x, half = LAYOUT['riverQuarterRows'][4*y+2]
+            m[y, :round(x+half)] = 'river'
         t = cv2.erode((m == 'checker').astype(np.uint8), np.ones((3, 3), np.uint8))
         _CHK.append(cv2.resize(t.astype(np.float32), (CW, CH), interpolation=cv2.INTER_NEAREST))
     return _CHK[0]
@@ -150,8 +152,10 @@ def checker_snap(k, a):
     ms = np.clip((corr - 4.0) / 6.0, 0, 1)
     mo = cv2.warpAffine(ms, M, (w, h), flags=cv2.INTER_LINEAR | cv2.WARP_INVERSE_MAP, borderMode=cv2.BORDER_CONSTANT, borderValue=0)
     m = cv2.GaussianBlur(np.minimum(ms, mo), (0, 0), 3)
-    if x0 < RIVER_EAST * T < x0 + w:      # the river must stay on its 'w' tiles
-        m *= (np.arange(w) >= RIVER_EAST * T - x0).astype(np.float32)[None, :]
+    # Keep both the caramel edge and the chocolate out of the alignment warp.
+    centres, widths = np.array(LAYOUT['riverQuarterRows']).T
+    east = np.interp((y0 + np.arange(h)) * 4/T, np.arange(len(centres)), centres + widths + 1)
+    m *= x0 + np.arange(w) >= east[:, None] * T
     print('  %s snapped checker covers %.0f %% of the window' % (k, 100 * (m > 0.5).mean()))
     m = m[..., None]
     return snap * m + a * (1 - m)
@@ -302,14 +306,15 @@ def cmd_check():
     choc = (hsv[..., 2] < 120) & (hsv[..., 0] < 25) & (hsv[..., 1] > 70)
     frac = choc.reshape(H, T, W, T).mean(axis=(1, 3))
     bad_w, bad_g = [], []
+    decks = {(x,y) for a,b,c,d in LAYOUT['bridges'] for y in range(b,d+1) for x in range(a,c+1)}
     for y in range(H):
         for x in range(W):
             if R[y][x] == 'w' and frac[y, x] < 0.35: bad_w.append((x, y, round(float(frac[y, x]), 2)))
-            if R[y][x] == 'g' and frac[y, x] > 0.30: bad_g.append((x, y, round(float(frac[y, x]), 2)))
+            if R[y][x] == 'g' and (x,y) not in decks and frac[y, x] > 0.30: bad_g.append((x, y, round(float(frac[y, x]), 2)))
     print('water tiles not chocolate (<35 %%): %d %s' % (len(bad_w), bad_w[:20]))
     print('walkable tiles reading as chocolate (>30 %%): %d %s' % (len(bad_g), bad_g[:40]))
     # flood fill of the rows from the spawn
-    seen = set([(77, 88)]); q = deque([(77, 88)])
+    seen = {tuple(LAYOUT['spawn'])}; q = deque(seen)
     while q:
         x, y = q.popleft()
         for dx, dy in ((1, 0), (-1, 0), (0, 1), (0, -1)):

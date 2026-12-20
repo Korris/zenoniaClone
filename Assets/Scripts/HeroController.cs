@@ -76,6 +76,10 @@ namespace ZenoniaProto
         public int Facing { get { return facing; } }
         public bool IsDead { get { return dead; } }
         public bool IsBasicAttacking { get { return combo != null && combo.IsAttacking; } }
+        /// <summary>Current basic attack phase for dev-only presentation layers such as the Astral Kin test figure.</summary>
+        public ComboPhase BasicAttackPhase { get { return combo != null ? combo.Phase : ComboPhase.Idle; } }
+        /// <summary>0..1 progress through the current basic attack, for dev-only presentation layers.</summary>
+        public float BasicAttackProgress { get { return combo != null ? combo.PhaseProgress : 0f; } }
         public string GearLabel { get { return gearLabel; } }
 
         /// <summary>party = an extra AI-driven hero: it never becomes the LocalPlayer (the HUD, camera and touch controls keep following the player).</summary>
@@ -146,7 +150,8 @@ namespace ZenoniaProto
         }
 
         /// <summary>Debug / screenshot helper: put the hero on a tile (feet) and face a direction.</summary>
-        public void Teleport(Vector2 feet, int dir) { x = feet.x; y = feet.y; facing = dir; if (predicted) predictor.OnTeleport(); transform.position = new Vector3(x, y, 0f); }
+        public void Teleport(Vector2 feet, int dir) { glide = Vector2.zero; x = feet.x; y = feet.y; facing = dir; if (predicted) predictor.OnTeleport(); transform.position = new Vector3(x, y, 0f); }
+        Vector2 glide;
 
         void Update()
         {
@@ -184,12 +189,12 @@ namespace ZenoniaProto
             invuln = Mathf.Max(0f, invuln - dtMs);
             hurt = Mathf.Max(0f, hurt - dtMs);
             dashCooldown = Mathf.Max(0f, dashCooldown - dtMs);
+            debuffImmunity.Tick(dtMs); // Purification's immunity (HeroController.Death.cs)
             frozenMs = Mathf.Max(0f, frozenMs - dtMs); // ticks the same on the predicted copy (dash / invuln / hurt already do): RestoreSim / PredictFreeze set it, this just counts it down
             if (!predicted) TickWantedStatus(dtMs); // a predicting client shows the server's slow / poison the same way it shows its HP
             if (!predicted) hp = Mathf.Min(MaxHp, hp + HpRegenPerSecond * dt); // a predicting client shows the server's HP
             if (frozenMs > 0f) { moving = false; return; } // Wanted Boss freeze: no move / attack / skill / dash, frame held still (idleTimer / animTimer untouched)
             idleTimer += dtMs;
-            debuffImmunity.Tick(dtMs); // Purification's immunity (HeroController.Death.cs)
             if (TickSkill(dt, dtMs)) return; // rooted by a skill cast
 
             Vector2 input = ReadMove();
@@ -229,12 +234,29 @@ namespace ZenoniaProto
             {
                 ComboHit hit = combo.CurrentHit;
                 // Lunge forward during windup + active only (web stepPx; 0 for the ranged classes).
-                if (hit != null && hit.StepPx > 0f && combo.Phase != ComboPhase.Recover && !LockedInReach()) vel = DirVec[facing] * (hit.StepPx / ((hit.WindupMs + hit.ActiveMs) / 1000f));
+                // A knockback can open a gap during the active frame. Finish the
+                // planted cut before AttackChase closes that gap on the next step.
+                if (hit != null && hit.StepPx > 0f && combo.Phase != ComboPhase.Recover &&
+                    !LockedInReach() && !(LocksTarget && AstralKinDemo.UsesLionStance(this)))
+                    vel = DirVec[facing] * (hit.StepPx / ((hit.WindupMs + hit.ActiveMs) / 1000f));
             }
             else
             {
                 vel = input * rpg.Speed * WantedSpeedFactor * MountSpeedFactor * MapUnitScale.Current; // MapUnitScale (13/12 user: "map bãi biển đi chậm hơn"): units drawn 1.5x there, so the walk keeps the same body-lengths per second; riding: +MountDef.SpeedBonus (HeroController.Mount.cs)
             }
+            bool harbor2 = MapRegistry.Current is ChristmasHarbor2Map;
+            bool square = MapRegistry.Current is ChristmasHarbor3Map;
+            if ((square || harbor2 || MapRegistry.Current is ChristmasHarborMap) && !dashing && !combo.IsAttacking)
+            {
+                if (square ? ChristmasHarbor3Map.OnIce(x,y) : harbor2 ? ChristmasHarbor2Map.OnIce(x,y) : ChristmasHarborMap.OnIce(x,y))
+                {
+                    float acceleration = input == Vector2.zero ? 1.65f : 3.5f;
+                    glide = Vector2.MoveTowards(glide, vel * 1.15f, rpg.Speed * acceleration * dt);
+                    vel = glide;
+                }
+                else glide = vel;
+            }
+            else glide = Vector2.zero;
             moving = !combo.IsAttacking && vel != Vector2.zero;
             if (moving && !dashing) animTimer += dtMs;
             else if (!dashing) animTimer = 0f;
@@ -243,6 +265,8 @@ namespace ZenoniaProto
             if (step == Vector2.zero) return;
             bool bx, by;
             Vector2 p = FrostHollowMap.Move(new Vector2(x, y), step.x, step.y, BoxW, BoxH, out bx, out by);
+            if (bx) glide.x = 0;
+            if (by) glide.y = 0;
             x = p.x; y = p.y;
         }
 
@@ -275,6 +299,7 @@ namespace ZenoniaProto
             dashLeft = 0f;
             combo.Reset();
             // -10% of the current-level EXP, full HP / MP. Last, so the revive event (toast + save) sees the respawn position.
+            debuffImmunity.Clear();
             if (Owner != null) Owner.Revive(); else rpg.Revive();
             NetEventBus.HeroRespawned(this, null);
         }
@@ -295,7 +320,6 @@ namespace ZenoniaProto
             if (InputAdapter.Pressed(GameKey.Enhance)) { enh = !enh; changed = true; }
             if (HeroHeadLayer.CycleKeyPressed()) view.HairStyle = view.HairStyle + 1; // H: next hairstyle (not saved; online it goes to the server via SyncHairStyleOnline)
             if (HeroHeadLayer.DyeKeyPressed()) view.HairDye = view.HairDye + 1; // Shift+H: next hair dye (layered heads, local only)
-            debuffImmunity.Clear();
             if (HeroHeadLayer.FaceKeyPressed()) view.FaceStyle = view.FaceStyle + 1; // Ctrl+H: next face style (Trickster modular test skin, local only)
             if (HeroHeadLayer.EyeKeyPressed()) view.EyeColor = view.EyeColor + 1; // Ctrl+Shift+H: next eye (iris) colour, local only
             if (!changed) return;

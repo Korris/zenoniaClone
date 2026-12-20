@@ -109,6 +109,10 @@ namespace ZenoniaProto
             { "aetherSkyguardKael", DefArt("aetherSkyguardKael", "Skyguard Kael", "guardRook", Down, false,
                 "The Westwind Gate leads to the Skydrift Archipelago. The wind bridges are sealed for now.", "Storm rifts tore the outer isles apart. Nobody crosses until the bridges hold again.\n(Skydrift Archipelago: coming soon)") },
             // Oakhaven's blacksmith (world-map-2 step 1): same look as the carpenter, a hammer at the forge.
+            { "harborNoelle", Def("harborNoelle", "Noelle", Down, false,
+                "A warming potion for the road? I brew these with winter berries.") },
+            { "harborFinn", Def("harborFinn", "Finn", Down, false,
+                "The morning boat brought fresh gear. Take a look!") },
             { "smithBram", DefArt("smithBram", "Bram", "carpenterBrol", Down, false,
                 "Steel and leather, nothing fancy, but it holds an edge.", "Oakhaven forges plain gear. Good enough until you see higher country.") },
         };

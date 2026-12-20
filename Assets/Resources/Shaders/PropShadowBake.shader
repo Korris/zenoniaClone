@@ -77,6 +77,7 @@ Shader "Hidden/ZenoniaProto/PropShadowBake"
     
         // pass 3 (Sunshore, SunshoreShadowMeshes, every frame into the screen mask): lying silhouettes baked into one mesh per texture,
         // alpha per vertex (colour a), uv already in the atlas rect; BlendOp Max like pass 0. No blur: the screen-res mask keeps a 1-2 px edge.
+        // Written into the mask's green (cast) channel so the composite colours casts with the map profile's cast colour.
         Pass
         {
             BlendOp Max
@@ -92,7 +93,7 @@ Shader "Hidden/ZenoniaProto/PropShadowBake"
             half4 frag(v2f i) : SV_Target
             {
                 float a = smoothstep(0.3, 0.7, tex2D(_ShadowSrc, i.uv).a) * i.color.a;
-                return half4(a, a, a, a);
+                return half4(0, a, 0, 0); // GREEN = cast channel of the ground shadow mask (contacts are red), 16/12/2026
             }
             ENDCG
         }

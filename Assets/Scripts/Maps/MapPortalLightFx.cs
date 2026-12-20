@@ -45,6 +45,9 @@ namespace ZenoniaProto
             var go = new GameObject("PortalLight_" + e.Target);
             go.transform.SetParent(parent, false);
             go.transform.position = feet;
+            // The harbor gate sits on a narrow path, close to the trail.
+            if (e.Target == ChristmasHarborMap.MapId)
+                go.transform.localScale = new Vector3(.6f, .42f, 1f);
             float span = Mathf.Clamp(e.Tiles, 1, 3);
             float poolW = 60f + 14f * span, colW = 40f + 8f * span; // twice the first version (user 19/11)
             int ground = UltimateFx.GroundFxOrder + 1, order = GameConfig.OrderBase(feet.y); // ground light under everyone; column y-sorted like a prop

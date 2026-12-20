@@ -26,7 +26,6 @@ namespace ZenoniaProto
         SkillTree,                 // T: skill tree window
         Skill1, Skill2, Skill3, Skill4, Skill5, Skill6, Skill7, Skill8, // tree skill 1-8 (touch magazine taps, bots, resolved slot keys); no physical key
         SlotKey1, SlotKey2, SlotKey3, // U / I(L) / O: the three visible magazine slots of the current page (Dash or a skill)
-        Class6, Switch6,           // Fighter: class select screen (6), in-game class switch (F11)
         PetWindow, PetGacha,       // P: Pet Companion window, G: pet gacha window
         Quests,                    // N: quest list (read by the Adventure Paper HUD only, TouchControls.Paper.cs)
         AutoToggle,                // V: Auto-battle on / off (AutoBattle)
@@ -83,8 +82,6 @@ namespace ZenoniaProto
             new[] { KeyCode.U },
             new[] { KeyCode.I, KeyCode.L },
             new[] { KeyCode.O },
-            new[] { KeyCode.Alpha6, KeyCode.Keypad6 },
-            new[] { KeyCode.F11 },
             new[] { KeyCode.P },
             new[] { KeyCode.G },
             new[] { KeyCode.N },
@@ -151,8 +148,6 @@ namespace ZenoniaProto
             new[] { Key.U },
             new[] { Key.I, Key.L },
             new[] { Key.O },
-            new[] { Key.Digit6, Key.Numpad6 },
-            new[] { Key.F11 },
             new[] { Key.P },
             new[] { Key.G },
             new[] { Key.N },
@@ -223,6 +218,7 @@ namespace ZenoniaProto
         /// <summary>Pressed without the walk-to-target layer (AttackChase reads the player's own attack press through it).</summary>
         public static bool PressedNoChase(GameKey k)
         {
+            if (VisualPresetManager.Reserves(k)) return false;
             if (Gated(k) || WebKeyBlocked(k) || (k == GameKey.TierUp && UiWindows.InteractPrompt)) return false; // E talks to the NPC instead of changing the weapon tier
             if (k >= GameKey.Skill1 && k <= GameKey.Skill8 && GroundAimInput.IsAimed(k - GameKey.Skill1))
             {

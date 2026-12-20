@@ -1,0 +1,30 @@
+{
+ "raw": "fun-T1-raw.png",
+ "scale": 1.0025,
+ "offset": [
+  -1.0,
+  -2.0
+ ],
+ "reg": 0.977,
+ "bootsShift": [
+  0,
+  0,
+  0.965
+ ],
+ "bootDiff": 27.4,
+ "neck": [
+  192.0,
+  166.0
+ ],
+ "neckMatch": 0.928,
+ "hip": [
+  186.0,
+  262.0
+ ],
+ "hipMatch": 0.97,
+ "grip": [
+  135.7,
+  275.0
+ ],
+ "gripMatch": 0.931
+}

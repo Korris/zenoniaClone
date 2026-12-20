@@ -1,0 +1,68 @@
+Chat Tan Pham "Sửa ảnh đầu sư tử" https://chatgpt.com/c/6b220b7a-77d4-83ec-8cbb-e48082d8500f (16/12/2026). Chấm lớp V2.3 ba loài (plans/reports/warrior-lion-v20/ab-race-*-v23*.png).
+Chỉ chấm (chữ, KHÔNG vẽ). Mình đã ghép LỚP V2.3 (thân chung + đầu / đuôi từng loài + kiếm mới bạn vừa vẽ) vào game đúng cỡ thật trên 5 nền (Sweet Citadel 2 sân hồng / cát / cỏ, Sunshore, Frost Hollow). Ảnh 1–3 = phóng 2x cho sư tử / thỏ / cáo: trái = bản cũ đang chạy trong game (thiết kế đã duyệt), phải = V2.3 theo lớp. Ảnh 4 = A/B thỏ cỡ thật. Chấm cho TỪNG loài: (a) giống game tham chiếu (≥ 9), (b) hoà nền TB 5 nền (≥ 9), (c) trung thành thiết kế so bản đã duyệt của loài đó (≥ 9,5: tóc, tai, mặt, mắt, đuôi, bím tóc cáo); (d) lỗi còn sửa được (chỗ nối đầu / cổ, đuôi, kiếm). Ghi "DUYỆT" cho loài đạt cả 3. Ngắn gọn, dạng bảng.
+ChatGPT đã nói:
+Đã đối chiếu theo world-art-direction-rules.md, chấm nghiêm khắc bản V2.3 ghép lớp (bên phải) trên cả 5 nền.
+Tiêu chí
+Sư tử
+Thỏ
+Cáo
+(a) Giống style game tham chiếu
+9,12
+9,15
+9,08
+(b) Hoà nền trung bình
+9,10
+9,12
+9,05
+(c) Trung thành thiết kế
+9,55
+9,30
+9,55
+Điểm tổng
+9,26
+9,19
+9,23
+Kết luận
+DUYỆT
+CHƯA DUYỆT
+DUYỆT
+(d) Lỗi còn sửa được
+Hạng mục
+Sư tử
+Thỏ
+Cáo
+Nối đầu/cổ
+Tự nhiên
+Tự nhiên
+Tự nhiên
+Tóc, mặt
+Tóc hơi tím hơn
+Đầu hơi nhỏ
+Tóc hơi vàng rực
+Tai
+Tốt
+Ngắn hơn bản cũ
+Tốt
+Đuôi
+Tốt
+Hơi tròn, lộ ra ngoài quá nhiều
+Tốt
+Bím tóc
+—
+—
+Đúng thiết kế
+Kiếm
+Tốt
+Tốt
+Tốt
+Chỉnh sửa cuối cho thỏ
+Phóng lớp đầu khoảng 5–7%, neo tại cằm.
+Tăng chiều dài tai thêm 5% sau khi phóng đầu.
+Thu đuôi 8–10%, dịch vào trong về phía thân khoảng 3–4 px ở ảnh phóng 2x.
+Giữ nguyên thân chung và kiếm.
+Kết luận art director: V2.3 cải thiện rõ nét vẽ, độ mềm, đổ khối và giảm cảm giác sticker ở cả ba loài. Khoá thân chung, kiếm, đầu và đuôi sư tử/cáo. Chỉ cần sửa nhẹ lớp thỏ, không cần vẽ lại toàn bộ.
+Điểm trên là đánh giá thị giác từ ảnh tĩnh; chưa tính độ ổn định khi chạy animation.
+ChatGPT có thể mắc lỗi. Hãy kiểm tra thông tin quan trọng.
+Phản hồi mới nhất
+Vừa
+Vòng 2 thỏ (đầu +6 %, đuôi -9 %, plans/reports/warrior-lion-v20/ab-race-rabbit-v23b-zoom2x.png): giống game tham chiếu 9,16, hoà nền 9,15, trung thành 9,52 — DUYỆT; 'Khoá thiết kế cả ba loài, không cần vẽ lại.'

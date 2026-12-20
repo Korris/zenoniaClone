@@ -6,7 +6,7 @@ namespace ZenoniaProto
 {
     /// <summary>
     /// Hair belongs to the hero's GENDER, not the class (user 29/11/2026): Data/hair/hair-styles.json (Tools/build-gender-hair.py) maps every class
-    /// to "male" / "female" (warrior, archer, mechanic, fighter = male; wizard, assassin, cleric = female) and lists each gender's styles (index =
+    /// to "male" / "female" (warrior, archer, mechanic = male; wizard, assassin, cleric = female) and lists each gender's styles (index =
     /// CharacterAppearanceData.hairStyle = H order, display name, grey HairFront sheet + optional HairBack sheet, Sprites/hair/&lt;gender&gt;/&lt;id&gt;/).
     /// A layered class.json opts in with "hairGender": "male" | "female" | "class" (class = look the class up here); HeroLayeredSet then takes
     /// its hair list from here instead of its own "hair" entries. A character-creation UI reads Names(gender) / GenderOf(class).

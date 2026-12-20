@@ -38,7 +38,8 @@ namespace ZenoniaProto
         {
             var decor = new GameObject("SC_Decor").transform;
             decor.SetParent(owner, false);
-            foreach (SweetDecor d in data.Decor) Place(decor, d);
+            bool castle = PlaceCastle(decor, data);
+            foreach (SweetDecor d in data.Decor) if (!(castle && d.Group == "castle")) Place(decor, d);
             BuildSway(owner, mapRoot);
         }
 
@@ -51,20 +52,55 @@ namespace ZenoniaProto
             sr.transform.position = new Vector3(p.x, p.y, 0f);
             float k = d.Scale > 0f ? d.Scale : 1f;
             sr.transform.localScale = new Vector3(d.Flip ? -k : k, k, 1f);
+            if (d.Tint > 0f && d.Tint < 1f) sr.color = new Color(d.Tint, d.Tint, d.Tint, 1f);   // blocking hedge rows (map 2 V5.2)
             sr.sortingOrder = d.SortY > 0f ? GameConfig.OrderBase(GameConfig.MapH - d.SortY * GameConfig.TileUnits) + d.Layer : GameConfig.GroundOrder + 4;
+        }
+
+        /// <summary>Sweet Citadel 2 castle hook: the castle-v4 base (flat, under every unit) and top (y-sorted at SortY) when their sprites exist in
+        /// Resources; then the fallback castle pieces (decor group "castle") are not drawn. False (fallback stays) while the art is missing.</summary>
+        static bool PlaceCastle(Transform parent, SweetCitadelPropData data)
+        {
+            bool any = false;
+            foreach (SweetCastleHook c in data.Castle)
+            {
+                Sprite b = HookSprite(c.Base), t = HookSprite(c.Top);
+                if (b == null && t == null) continue;
+                Vector2 p = SweetCitadelAmbience.World(c.X, c.Y);
+                float k = c.Scale > 0f ? c.Scale : 1f;
+                if (b != null) Put(parent, c.Base, b, p, k, GameConfig.GroundOrder + 3);
+                if (t != null) Put(parent, c.Top, t, p, k, GameConfig.OrderBase(GameConfig.MapH - (c.SortY > 0f ? c.SortY : c.Y) * GameConfig.TileUnits));
+                any = true;
+            }
+            return any;
+        }
+
+        /// <summary>The hook art, or null without the "missing prop art" warning while the castle-v4 sprite is not delivered yet.</summary>
+        static Sprite HookSprite(string name)
+        {
+            if (string.IsNullOrEmpty(name) || Resources.Load<Texture2D>("Sprites/village/props/" + name) == null) return null;
+            return MapScenery.PropSprite(name);
+        }
+
+        static void Put(Transform parent, string name, Sprite s, Vector2 p, float k, int order)
+        {
+            SpriteRenderer sr = ProceduralSprites.Child(parent, name, s);
+            sr.transform.position = new Vector3(p.x, p.y, 0f);
+            sr.transform.localScale = new Vector3(k, k, 1f);
+            sr.sortingOrder = order;
         }
 
         /// <summary>Shadow casters of the standing decor (bushes, flower bushes, jars...: the ones with a SunshoreShadowProfile row), for StaticPropShadows.
         /// Pieces on the tea table (SortY) and flat ones (rug, crumbs, small flowers: no row) throw none.</summary>
         public static void AddCasters(IGameMap map, List<StaticPropShadows.Caster> list)
         {
-            var sc = map as SweetCitadel1Map;
+            var sc = map as ISweetCitadelMap;
             if (sc == null) return;
             foreach (SweetDecor d in sc.Data.Decor)
             {
                 SunshoreShadowProfile.Spec spec;
                 PropDef def;
-                if (d.SortY > 0f || d.Flat || !SunshoreShadowProfile.TryGet(d.Type, out spec) || !VillagePropDefs.TryGet(d.Type, out def)) continue;
+                // 16/12/2026: standing decor (SortY: hedge bushes, fences, candy towers, the gate) now grounds too; only the pieces ON the tea table stay without
+                if (d.Flat || (d.SortY > 0f && OnTable(d.Type)) || !SunshoreShadowProfile.TryGet(d.Type, out spec) || !VillagePropDefs.TryGet(d.Type, out def)) continue;
                 list.Add(new StaticPropShadows.Caster
                 {
                     Shape = StaticPropShadows.Shape.Decor, Base = SweetCitadelAmbience.World(d.X, d.Y),
@@ -73,7 +109,49 @@ namespace ZenoniaProto
                     Hash = StaticPropShadows.Hash(Mathf.RoundToInt(d.X * 8f), Mathf.RoundToInt(d.Y * 8f)),
                 });
             }
+            if (SweetCitadel2Map.Is(map)) { AddCastleContacts(sc.Data, list); AddPropPads(map, list); }
         }
+
+        static bool OnTable(string t) { return t.IndexOf("Teacup", System.StringComparison.Ordinal) >= 0 || t.IndexOf("Teapot", System.StringComparison.Ordinal) >= 0 || t.IndexOf("TeaVase", System.StringComparison.Ordinal) >= 0; }
+
+        /// <summary>Castle foot (16/12/2026): a row of soft contact ellipses along the castle base baseline (no cast: the facade is huge and the painted
+        /// plaza has no shadow there), skipping the open stairs. Contact alpha 0.25 (user 16/12), tucked half a tile up under the wall foot.</summary>
+        static void AddCastleContacts(SweetCitadelPropData data, List<StaticPropShadows.Caster> list)
+        {
+            foreach (SweetCastleHook c in data.Castle)
+            {
+                if (string.IsNullOrEmpty(c.Base)) continue;
+                var spec = new SunshoreShadowProfile.Spec(0.25f, 0f, 0f);
+                for (float x = CastleX0; x <= CastleX1; x += 1.2f)   // overlapping ellipses = one continuous soft band (2.5 read as separate blobs, A/B 16/12)
+                {
+                    if (x > StairsX0 && x < StairsX1) continue;
+                    list.Add(new StaticPropShadows.Caster
+                    {
+                        Shape = StaticPropShadows.Shape.Decor, Base = SweetCitadelAmbience.World(x, c.Y - 0.55f), W = 3.2f * GameConfig.TileUnits, H = 3f * GameConfig.TileUnits,
+                        Scale = 1f, Sprite = "Sprites/village/props/" + c.Base, Sun = spec, HasSun = FakeSun.Sunshore, Hash = StaticPropShadows.Hash(Mathf.RoundToInt(x * 8f), 0),
+                    });
+                }
+            }
+        }
+        /// <summary>V6.4 (ChatGPT review 16/12: props feel flat on the floor): an extra wide soft contact pad (alpha 0.18, 1.3 x the sprite width) under every
+        /// blocking prop of map 2 (trees, lamps, lollipops, candy canes, cookie rocks), on top of their own contact + cast (max-blended, never stacked).</summary>
+        static void AddPropPads(IGameMap map, List<StaticPropShadows.Caster> list)
+        {
+            var spec = new SunshoreShadowProfile.Spec(0.18f, 0f, 0f);
+            foreach (MapProp p in map.Props)
+            {
+                PropDef d;
+                if (!VillagePropDefs.TryGet(p.Type, out d) || !p.Type.StartsWith("scp", System.StringComparison.Ordinal)) continue;
+                list.Add(new StaticPropShadows.Caster
+                {
+                    Shape = StaticPropShadows.Shape.Decor, Base = new Vector2((p.Tx + d.FootW * 0.5f) * GameConfig.TileUnits, GameConfig.MapH - (p.Ty + 1) * GameConfig.TileUnits),
+                    W = Mathf.Min(d.W, 4f) * 1.3f * GameConfig.TileUnits, H = d.H * GameConfig.TileUnits, Scale = 1f, Sprite = "Sprites/village/props/" + p.Type,
+                    Sun = spec, HasSun = FakeSun.Sunshore, Hash = StaticPropShadows.Hash(p.Tx * 3 + 1, p.Ty * 3 + 1),
+                });
+            }
+        }
+
+        const float CastleX0 = 25.5f, CastleX1 = 70.5f, StairsX0 = 43.5f, StairsX1 = 52.5f;   // castle-v4 base span / open stairs on map 2 (build log: x 24.11-72.11)
 
         /// <summary>Each swaying scp* sprite becomes a strip mesh with the same art, order and mirror, bent by SunshoreSway; the sprite is hidden.</summary>
         static void BuildSway(Transform owner, Transform mapRoot)
@@ -111,6 +189,7 @@ namespace ZenoniaProto
                 mpb.SetFloat("_Phase", Random.value);
                 mpb.SetFloat("_Pivot", w.Pivot);
                 mpb.SetFloat("_Gust", w.Gust);
+                mpb.SetColor("_Tint", sr.color);
                 mr.SetPropertyBlock(mpb);
                 sr.enabled = false;
             }

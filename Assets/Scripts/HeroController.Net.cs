@@ -174,7 +174,7 @@ namespace ZenoniaProto
             Vector2 fv = DirVec[facing & 3];
             if (cls.Id == HeroClass.Mechanic) RangedAimRules.MechanicBoltOrigin(step, facing & 3, x, y, fv.x, fv.y, out ox, out oy, out cut);
             else if (cls.Id == HeroClass.Cleric) RangedAimRules.ClericBoltOrigin(step, facing & 3, x, y, fv.x, fv.y, out ox, out oy, out cut); // staff crystal / shield
-            ComboProjectile shot = ComboProjectile.Fire(muzzle, dir, angle, h.Bolt, 0f, 0f, 0f, finisher, cls.FxFolder, pal, 0f, null, boltId, cut);
+            ComboProjectile shot = ComboProjectile.Fire(muzzle, dir, angle, h.Bolt, 0f, 0f, 0f, finisher, cls.FxFolder, pal, 0f, PracticeBot ? this : null, boltId, cut);
             if (cls.Id == HeroClass.Cleric && shot != null) shot.KeepBehindShooter(y, RangedAimRules.ClericBehindTop, RangedAimRules.ClericStartsBehind(step, facing & 3));
             bool painted = VfxSprites.For(h.Bolt.Style) != null || (h.Bolt.Style == BoltStyle.Plasma && MechanicLightLook.Active); // Mechanic shader flash (2026-11-21)
             int shotFacing = Mathf.Abs(dir.x) > Mathf.Abs(dir.y) ? (dir.x < 0f ? 2 : 3) : (dir.y > 0f ? 1 : 0);

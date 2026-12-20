@@ -7,7 +7,7 @@ namespace ZenoniaProto
     /// Per bone, channels a, x, y, sx, sy at phase - lag (HeroRigPose.SampleBone: same easings incl. 5 in-out, 6 back-out overshoot).
     /// FK: turn = parent turn + a; joint = parent affine(rest joint) + parent turn (x, y); affine of the bone
     ///   M(p) = joint + R(rest axis + turn) * S(sx, sy) * R(-rest axis) * (p - rest joint)
-    /// so `sy` foreshortens a limb along its own axis; scale is not inherited (no shear on the children, Sổ lỗi 15/11 Fighter rig).
+    /// so `sy` foreshortens a limb along its own axis; scale is not inherited (no shear on the children).
     /// Springs (cape, hair): turn and length chase the keyed target with a damped spring (2.6 Hz, damping 0.38: lag + overshoot +
     /// settle); the target leans against the joint's own velocity (cloth trails the body, shortens when it drops). dt-based, per hero.
     /// </summary>

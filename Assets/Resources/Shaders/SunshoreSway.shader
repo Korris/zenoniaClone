@@ -16,6 +16,7 @@ Shader "ZenoniaProto/SunshoreSway"
         _Pivot ("Bend starts at uv.y", Float) = 0
         _Gust ("Gust share", Float) = 1
         _Fade ("Opacity (Sweet Citadel: thinned while the hero is behind)", Float) = 1
+        _Tint ("Colour multiply (Sweet Citadel: the blocking hedge rows a little darker)", Color) = (1,1,1,1)
     }
     SubShader
     {
@@ -33,6 +34,7 @@ Shader "ZenoniaProto/SunshoreSway"
 
             sampler2D _MainTex;
             float _Amp, _Period, _Phase, _Pivot, _Gust, _Fade;
+            fixed4 _Tint;
             float _SunshoreGust;
 
             struct appdata { float4 vertex : POSITION; float2 uv : TEXCOORD0; };
@@ -58,7 +60,8 @@ Shader "ZenoniaProto/SunshoreSway"
             fixed4 frag(v2f i) : SV_Target
             {
                 fixed4 c = tex2D(_MainTex, i.uv);
-                c.rgb = UnitGradeApply(c.rgb, i.bounce);
+                c.rgb = SunshorePropInk(_MainTex, i.uv, c);
+                c.rgb = UnitGradeApply(c.rgb * _Tint.rgb, i.bounce);
                 c.a *= _Fade;
                 c.rgb *= c.a;
                 return c;

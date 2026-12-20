@@ -68,7 +68,6 @@ namespace ZenoniaProto
             placed.Clear();
             shownNow.Clear();
             Rect ring = me != null ? HeroRingRect(cam, me.Position) : Rect.zero;
-            if (RoHud.Active) DrawVillagerPills(cam); // RO Soft HUD: villager name pills (NameTags.RoSoft.cs)
             if (me != null && !me.IsDead && OwnName(me) != "") DrawOwnName(cam, me); // first, so the other names keep clear of it
             for (int i = 0; i < order.Count; i++)
             {

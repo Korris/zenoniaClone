@@ -3,7 +3,7 @@ namespace ZenoniaProto.Rpg
     public static partial class SkillTable
     {
         /// <summary>
-        /// Archer tree (Asteria Ranger, 2026-11-26, first cut): like the Fighter, every skill is built from the generic effects (Projectile / Rain /
+        /// Archer tree (Asteria Ranger, 2026-11-26, first cut): every skill is built from the generic effects (Projectile / Rain /
         /// Buff / Motion), so the executor, the server and the skill pane need nothing new. Piercing Arrow is the signature skill on L (slot 1 as the
         /// first learned skill). No painted skill art: FX are particles / shaders (CLAUDE.md), green like the class palette.
         /// Role split 2026-11-26 (ChatGPT "Ragnarok Và Đạo Chúa", user approved): Archer = mobile precision DPS, outranges the Mechanic (arrow skills

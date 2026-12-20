@@ -36,7 +36,7 @@ namespace ZenoniaProto
         /// aimed at the locked monster (`dist` = chest to it, 0 = none). `owner` = the swinging hero (crowd LOD), may be null.</summary>
         public static void LockSlash(HeroClassDef cls, Vector2 feet, float angle, float dist, float figureScale, HeroController owner = null, int step = 1)
         {
-            if (!NetMode.RendersFx) return;
+            if (!NetMode.RendersFx || DebugCapture.PoseOnly) return;
             if (cls.Id == HeroClass.Assassin && cls.Hits.Length > 0)
             {
                 // Assassin lock slash (2026-12-03): one dagger slash at the locked monster, the hit box centre of her old swing along the aim
@@ -47,10 +47,18 @@ namespace ZenoniaProto
                 DaggerFx.Swing(feet + new Vector2(0f, 6f) + dir * off, feet, angle, h, 1, true, false);
                 return;
             }
+            if (cls.Id == HeroClass.Warrior && owner != null && AstralKinDemo.DrawsAnimal(owner)) step = 1;
             ComboHit hit = step >= 1 && step <= cls.Hits.Length ? cls.Hits[step - 1] : null;
             bool last = step == cls.Hits.Length && cls.Hits.Length > 1;
             ClassSfx.Swing(cls.Id, cls.Hits.Length > 1 ? step : 4, false); // combo: slash1-4 per hit, the heavy one on the finisher (no shout)
-            if (WarriorLightLook.Ready) { WarriorSlashLightFx.Spawn(owner, feet, angle, dist, figureScale, hit, step, last); return; }
+            if (WarriorLightLook.Ready)
+            {
+                if (cls.Id == HeroClass.Warrior && owner != null && owner == GameSession.Hero && !AstralKinDemo.DrawsAnimal(owner))
+                    HumanGreatswordFx.Spawn(owner, feet, angle, dist, figureScale, hit, step, last);
+                else
+                    WarriorSlashLightFx.Spawn(owner, feet, angle, dist, figureScale, hit, step, last);
+                return;
+            }
             SlashEffect.Spawn(feet.x + Mathf.Cos(angle * Mathf.Deg2Rad) * 20f, feet.y + 6f + Mathf.Sin(angle * Mathf.Deg2Rad) * 20f, angle, 1.5f, false, false, FeelConfig.FxOrder); // art missing: the old slash
         }
 

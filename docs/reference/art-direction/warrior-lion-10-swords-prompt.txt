@@ -1,0 +1,15 @@
+Built-in image generation
+Create a polished 2D anime RPG equipment preview sheet, wide 5:3 landscape with EXACTLY TEN individual full-body figures arranged in a precise grid of FIVE columns and TWO rows on clean warm ivory. Use the SECOND figure from the left of the supplied image as the exact reference for EVERY character. This is a controlled equipment try-on comparison. Duplicate the SAME warrior-lion IDLE RIGHT pose ten times, all looking RIGHT in strict side profile. Each is standing relaxed, both boots planted, right fist low at hip, sword carried diagonally DOWN and RIGHT tip near ground beyond toes. Preserve this sprite's proportions, original warm hand-painted shading, crisp plum outer linework, enormous tousled blue mane, round honey lion ears, blue eyes, ivory fur collar, royal blue gold-trimmed cape, crossed leather straps, brown glove, charcoal trousers, boots, slim curled lion tail with blue tuft on left. No costume or color changes, no action poses. ONLY the fantasy sword design changes from figure to figure. Give each design an easily readable distinct blade silhouette AND jewel color, beautiful clean chunky low-detail motifs readable at game scale. Match the reference's moderate blade length and compact guard, do not enlarge the swords to cover the outfit. Keep the arm and wrist visible. No floating weapons. Exactly ONE sword in each hand of the ten characters (other hand empty). Each weapon tip stops inside its cell. All ten figures equal height, no overlap, all ears, tail, feet and blade tips in frame. Very small neat dark warm brown numbers under each figure from 01 through 10 in reading order, no other words, no UI, no borders.
+Top row, left to right:
+01 Original lion: silver faceted broad blade and old gold sculpted lion guard with a blue gem, like reference.
+02 Frost crystal: angular translucent icy cyan diamond blade, little white crystal wings.
+03 Ember fang: jagged dark charcoal fantasy sword with an orange glowing magma core and copper guard.
+04 Verdant: curved emerald leaf shaped blade with little gold vine and ivory ornament.
+05 Violet night: tapered amethyst deep purple sword with a cutout crescent moon guard.
+Bottom row, left to right:
+06 Dawn feather: elegant luminous white and champagne gold blade with small feathered guard and golden sunstone.
+07 Scarlet rose: vivid ruby red rapier-like slim sword with a dark thorn rose guard.
+08 Ancient clockwork: chunky squared blue steel blade, brass cog motif, tiny turquoise glowing inlay.
+09 Ocean spirit: sinuous teal wave-shaped crystal sword with royal blue fin guard and a pearl.
+10 Celestial lion: regal midnight sapphire blade inset with a glittering star constellation, golden beveled edges, petite gold four-point star guard. 
+Make all ten fantasy items individually distinctive and collectible. No background scenery, no magic effects outside blades, generous separation. This is a beautiful character sprite art sheet, not a diagram.

@@ -104,6 +104,7 @@ namespace ZenoniaProto
         /// <summary>Art of the "back" part (class.json weapons[].item of part "back": a back cannon skin); 0 until back gear becomes an equipment pick.</summary>
         public int backItem;
         /// <summary>Swappable held arts (class.json weapons[].item): the equipped weapon's / offhand's art tier, wrapped to what the set has.</summary>
+        internal SpriteRenderer MainHand => weaponFront.sprite != null ? weaponFront : weaponBack;
         public void SetItems(int weapon, int offhand) { weaponItem = Mathf.Max(0, weapon); offhandItem = Mathf.Max(0, offhand); }
 
         Color32[] eyeRamp;

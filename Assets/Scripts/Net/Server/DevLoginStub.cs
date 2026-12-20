@@ -37,7 +37,7 @@ namespace ZenoniaProto
 
         public static bool TryClass(byte index, out HeroClassDef def)
         {
-            def = index < HeroClassDef.All.Length ? HeroClassDef.All[index] : null;
+            def = index < HeroClassDef.ById.Length ? HeroClassDef.ById[index] : null;
             return def != null;
         }
     }

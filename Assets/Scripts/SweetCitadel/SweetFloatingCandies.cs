@@ -49,9 +49,8 @@ namespace ZenoniaProto
         /// <summary>A mask over one bridge's rows, as wide as the river + 3 tiles each side: candies under it are hidden (they swim under the deck).</summary>
         void BridgeMask(Transform root, Vector2Int rows)
         {
-            float c = 0f, half = 0f;
-            for (int r = rows.x; r <= rows.y; r++) { c += lanes.Centre[r]; half = Mathf.Max(half, lanes.Half[r]); }
-            c /= rows.y - rows.x + 1;
+            Vector2 section = lanes.At((rows.x + rows.y + 1) * .5f);
+            float c = section.x, half = section.y;
             var go = new GameObject("SC_BridgeMask");
             go.transform.SetParent(root, false);
             var m = go.AddComponent<SpriteMask>();
@@ -76,14 +75,16 @@ namespace ZenoniaProto
         {
             if (pool.Count == 0) return;
             float topRow = (GameConfig.MapH - (cam.y + halfH)) / T, bottomRow = (GameConfig.MapH - (cam.y - halfH)) / T;
-            float midCentre = SweetChocolateRiver.CentreAt(lanes, (topRow + bottomRow) * 0.5f) * T;
-            bool inView = Mathf.Abs(midCentre - cam.x) < halfW + 6f * T && bottomRow > lanes.FirstRow && topRow < lanes.LastRow;
+            bool inView = false;
+            for (float r = Mathf.Max(topRow - 1, 0); r <= Mathf.Min(bottomRow + 1, lanes.LastRow + 1); r++)
+                if (Mathf.Abs(lanes.At(r).x * T - cam.x) < halfW + 6 * T) { inView = true; break; }
             lastInView = inView;
             int visible = 0;
             foreach (Candy k in pool)
             {
                 if (!k.Live) continue;
-                k.Row += k.Speed * dt; k.Age += dt;
+                float slope = (lanes.At(k.Row + .25f).x - lanes.At(k.Row - .25f).x) * 2;
+                k.Row += k.Speed * dt / Mathf.Sqrt(1 + slope * slope); k.Age += dt;
                 if (k.Row > Mathf.Min(bottomRow + 2f, lanes.LastRow + 0.5f) || !inView) { k.Live = false; k.Sr.enabled = false; continue; }
                 visible++;
                 Place(k, t);
@@ -127,9 +128,10 @@ namespace ZenoniaProto
 
         void Place(Candy k, float t)
         {
-            float half = Mathf.Max(0.8f, lanes.Half[Mathf.Clamp(Mathf.FloorToInt(k.Row), lanes.FirstRow, lanes.LastRow)] - 0.9f);   // keep off the bank
+            Vector2 section = lanes.At(k.Row);
+            float half = section.y - .9f;
             float side = k.Lane * half + k.Wander * Mathf.Sin((t / k.WanderPeriod + k.Phase) * Mathf.PI * 2f);
-            float x = SweetChocolateRiver.CentreAt(lanes, k.Row) + side;
+            float x = section.x + Mathf.Clamp(side, -half, half);
             Vector2 p = SweetCitadelAmbience.World(x, k.Row);
             p.y += k.Bob * Mathf.Sin((t / k.BobPeriod + k.Phase) * Mathf.PI * 2f);
             k.Sr.transform.position = new Vector3(p.x, p.y, 0f);

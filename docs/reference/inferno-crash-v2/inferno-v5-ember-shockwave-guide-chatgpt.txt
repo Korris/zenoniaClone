@@ -1,0 +1,22 @@
+Inferno Crash V5 "Ember Shockwave" - ChatGPT (tai khoan 이은상, 20/12/2026), chat: https://chatgpt.com/c/6b27558c-af98-83ec-9436-09475b4cf329
+Concept: inferno-v5-concept-chatgpt.png (4 khung: nhay len / dap dat / chuoi chem / ket lieu)
+
+Cham V4 (8 khung trong game): 4.6/10. Bo cuc 5, luc 4, nhip 4.5, mau 5, chieu sau 4, hoa vao tuyet 3.5, doc nhan vat 6.
+7 loi:
+1. Lua qua day: vanh lua cao/day gan bang nhan vat -> buc tuong, khong phai song nang luong.
+2. Thieu cao trao: dap dat va ket lieu cung la vong lua lon.
+3. Lap hinh: cum lua chu S nhan ban, lo texture.
+4. Vet chem khong noi voi kiem (huong vung, nguon, quan tinh).
+5. Thieu phan cap mau: qua nhieu vang sang + do bao hoa; loi sang chi o diem va cham va canh dan nhat chem.
+6. Moi truong khong phan ung: thieu phan quang am tren tuyet, bui tuyet hat ra, hoi nuoc, tan lua nguoi.
+7. Thieu khoang tho: can tich tu -> bung no -> lang xuong.
+
+4 pha moi:
+1. Nhay len: nang luong tu vao kiem, 1 vet lua thuon dai theo huong lao; bong tren tuyet nhat, rong dan; tuyet bung o cho nhay.
+2. Dap dat: chop sang ngan o diem cham, song xung kich ellipse sat dat, hat bui tuyet + hat lua ra ngoai.
+3. 13 nhat: vet kiem lua dai/goc/do cong khac nhau, chi 2-3 nhat ro cung luc, nhat cu tan thanh tan lua.
+4. Ket lieu: vanh song lua rong, KHONG doi xung, bung ra ngoai roi vo thanh tan lua + hoi nuoc; giua thoang thay ro Warrior; lon hon pha dap dat.
+
+Bang mau: loi #FFF0C4, nong #FFC078, than #E98A46, duoi #C85C39, khoi/hoi #836D80. Khong neon dien rong, khong phu vang man hinh, anh sang lua chi cuc bo.
+Unity: vet kiem = trail / flipbook luoi liem; song xung kich = sprite ellipse neo mat dat; lua bung = particle + texture sheet; tan lua = particle bay ra; bui tuyet + hoi nuoc = particle rieng theo biome; phan quang = sprite sang mem duoi nhan vat.
+3 luat: khong phat ca 13 vet cung luc; khong Additive toan bo lua (chi loi + hat nang luong); ket lieu lon hon dap dat nhung khong che Warrior.

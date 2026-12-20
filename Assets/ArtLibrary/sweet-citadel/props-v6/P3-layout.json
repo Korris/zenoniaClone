@@ -1,0 +1,49 @@
+{
+ "key": [
+  255,
+  0,
+  255
+ ],
+ "items": [
+  {
+   "prop": "scpLollipopBlue",
+   "scale": 2.6,
+   "x": 40,
+   "y": 40,
+   "w": 263,
+   "h": 445
+  },
+  {
+   "prop": "scpLeafyBush",
+   "scale": 3.0,
+   "x": 343,
+   "y": 40,
+   "w": 273,
+   "h": 213
+  },
+  {
+   "prop": "scpBushWhiteFlower",
+   "scale": 3.0,
+   "x": 656,
+   "y": 40,
+   "w": 282,
+   "h": 213
+  },
+  {
+   "prop": "scpClump06",
+   "scale": 3.0,
+   "x": 978,
+   "y": 40,
+   "w": 291,
+   "h": 225
+  },
+  {
+   "prop": "scpFlowerBushYellow",
+   "scale": 2.6,
+   "x": 40,
+   "y": 525,
+   "w": 317,
+   "h": 203
+  }
+ ]
+}

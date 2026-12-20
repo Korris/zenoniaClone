@@ -1,0 +1,10 @@
+down  F  bboxH  neck->sole(target 235.5)  mantleW  capeW
+     F1    252    243.0      178    233
+     F2    246    237.0      178    233
+     F3    246    237.0      179    233
+     F4    252    243.0      178    233
+     F5    251    242.0      178    232
+     F6    245    236.0      178    232
+     F7    245    236.0      178    232
+     F8    251    242.0      178    232
+wrote strips to plans/261214-astral-kin-walk/check/final2

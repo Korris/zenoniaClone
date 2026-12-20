@@ -7,8 +7,8 @@ public class SkillTableTests
     [Fact]
     public void EightSkillsPerClassWithUniqueIndicesAndIds()
     {
-        int expected = RpgClasses.Ids.Length * SkillDef.PerClass; // 7 classes x 8 since the Archer (2026-11-26)
-        Assert.Equal(56, expected);
+        int expected = RpgClasses.Ids.Length * SkillDef.PerClass; // 6 classes x 8 since the Archer (2026-11-26)
+        Assert.Equal(48, expected);
         Assert.Equal(expected, SkillTable.All.Count);
         Assert.Equal(expected, SkillTable.All.Select(s => s.Id).Distinct().Count());
         foreach (string c in RpgClasses.Ids)
@@ -57,7 +57,7 @@ public class SkillTableTests
         Assert.Equal(LegacySkill.EarthBreak, SkillTable.Get("warrior", 2).Legacy);
         SkillDef cyclone = SkillTable.Get("warrior", 5);
         Assert.Equal("warrior.blade-cyclone", cyclone.Id); Assert.Equal(40, cyclone.Mp); Assert.Equal(12000, cyclone.BaseCooldownMs); Assert.Equal(LegacySkill.BladeCyclone, cyclone.Legacy);
-        Assert.Contains("18 hits, 1080% ATK in total, within 2.5 tiles", SkillDescribe.Description(cyclone, 1));
+        Assert.Contains("18 hits, 1080% ATK in total, within 3.5 tiles", SkillDescribe.Description(cyclone, 1));
         Assert.Contains("KNOCKBACK", SkillDescribe.StatusLines(cyclone));
         SkillDef plasma = SkillTable.Get("mechanic", 1);
         Assert.Equal("mechanic.plasma-barrage", plasma.Id); Assert.Equal(8, plasma.UnlockLevel); Assert.Equal(22, plasma.Mp); Assert.Equal(9000, plasma.BaseCooldownMs); Assert.Equal(6, plasma.Effects[0].Count);
@@ -71,9 +71,9 @@ public class SkillTableTests
         SkillDef step = SkillTable.Get("assassin", 1);
         Assert.Equal(SkillTargeting.NearestEnemy, step.Targeting); Assert.Equal(30f, step.Effects[1].BehindBonusPct);
         Assert.Equal(220f, SkillTable.Get("cleric", 0).Effects[0].Pct);
-        SkillDef dashPunch = SkillTable.Get("fighter", 0);
-        Assert.Equal("fighter.dash-punch", dashPunch.Id); Assert.Equal(EffectKind.Motion, dashPunch.Effects[0].Kind); Assert.Equal(180f, dashPunch.Effects[1].Pct);
-        Assert.Equal(StatusKind.Stun, SkillTable.Get("fighter", 7).Effects[1].Status.Kind);
+        Assert.Equal(6, RpgClasses.WireId("archer"));
+        Assert.Equal("archer", RpgClasses.FromWire(6));
+        Assert.Null(RpgClasses.FromWire(5));
     }
 
     [Fact]
@@ -109,9 +109,17 @@ public class SkillTableTests
     }
 
     [Fact]
+    public void AfterCastDelayRunsUntilTheBuffFxEnds()
+    {
+        Assert.Equal(2850, SkillTable.Get("cleric", 1).AfterCastMs);  // Spirit Blessing: cast FX length
+        Assert.Equal(2850, SkillTable.Get("cleric", 2).AfterCastMs);  // Divine Aegis
+        Assert.Equal(SkillTable.Get("warrior", 2).BaseCastLockMs, SkillTable.Get("warrior", 2).AfterCastMs); // default: the designed lock
+    }
+
+    [Fact]
     public void CastLockIsCappedButMovesFinish()
     {
-        foreach (string cls in new[] { "warrior", "wizard", "mechanic", "assassin", "cleric", "fighter", "archer" })
+        foreach (string cls in new[] { "warrior", "wizard", "mechanic", "assassin", "cleric", "archer" })
             for (int i = 0; i < SkillDef.PerClass; i++)
             {
                 SkillDef s = SkillTable.Get(cls, i);

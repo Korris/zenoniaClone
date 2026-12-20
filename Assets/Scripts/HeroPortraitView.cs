@@ -18,7 +18,7 @@ namespace ZenoniaProto
         const int PortraitDir = 0; // HeroRenderer.DirNames: down
         static readonly Vector3 Stage = new Vector3(-34000f, -30000f, 0f); // far outside every map, apart from HeroSelectPreview's stage
 
-        readonly HeroRenderer[] views = new HeroRenderer[HeroClassDef.All.Length];
+        readonly HeroRenderer[] views = new HeroRenderer[HeroClassDef.ById.Length];
         RenderTexture texture;
         Camera cam;
         HeroRenderer view;

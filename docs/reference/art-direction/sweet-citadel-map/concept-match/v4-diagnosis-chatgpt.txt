@@ -1,0 +1,23 @@
+Sweet Citadel V4.0 "giống concept người dùng" — chẩn đoán ChatGPT (tài khoản 이은창, 15/12/2026 18:15)
+Chat: https://chatgpt.com/c/6b2120ac-df20-83ee-8dbb-f3d1b57b0976
+Gửi: user-concept-target.png (concept người dùng D:\4f80d2d7-...webp), ingame-before-vista.png, ingame-before-plaza.png
+
+A. Vì sao trong game không giống concept (P0 -> P1)
+P0-01 Bố cục: concept nhiều khu liên kết tự nhiên có điểm nhấn / game quảng trường quá rộng, nhiều khoảng trống
+P0-02 Tỉ lệ camera: concept hero ~9,3 % chiều cao khung / game 17,6 % (zoom gần, mất cảm giác khám phá)
+P0-03 Sàn bàn cờ: concept góc nhìn chéo, kem + hồng đào, mềm / game ô vuông ngang dọc vàng cam lặp đơn điệu
+P0-04 Mật độ vật: concept cây, hoa, đá thành cụm tự nhiên / game thưa, rời rạc
+P0-05 Đường: concept đường lát uốn cong chia khu rõ / game thiếu hệ thống đường có chủ đích
+P0-06 Sông: concept uốn lượn, bờ bánh quy dày, có chiều sâu / game như dải sô-cô-la chạy xuyên map
+P0-07 Cỏ, bãi đất: concept biên hữu cơ, nhiều lớp thực vật / game texture lặp, chuyển tiếp không tự nhiên
+P1-01 Công trình thiếu nổi khối; P1-02 màu vàng cam chiếm ưu thế (concept hồng dâu, kem, xanh lá, nâu cân bằng); P1-03 quái dồn đông, môi trường thiếu sống
+Kết luận: chỉ thêm sprite không đủ, phải thiết kế lại nền + bố cục.
+
+B. Quy trình V4.0 (như Sunshore)
+1. Nền: giữ map 120 x 96 (7680 x 6144 px), khung 1536 x 1024 = 24 x 16 ô, 30 khung (5 cột x 6 hàng), khớp biên tuyệt đối. Vẽ lại sông nhiều khúc cong, giữ 3 cầu; bố trí lại quảng trường, lâu đài, bàn trà, tiệm bánh, vườn kẹo, bãi đánh. Nền chỉ đất / đường / bàn cờ / cỏ / bãi / lòng sông / bờ / bậc. Camera thử ~22-24 ô chiều cao (hero ~10 %).
+2. Sơ đồ đặt sprite: đánh số + màu tại CHÂN vật, gom cụm ven đường / sông / công trình / mép bãi, chừa chỗ đánh.
+3. CSV: id,sprite_id,x,y,scale,flip_x,rotation,layer,collision (toạ độ toàn map, pivot chân).
+4. Sprite #FF00FF (H = hero ~140 px): 01 cây kẹo bông 1,5-2,2H (3-6/khung), 02 kẹo gậy 0,9-1,5H (3-6), 03 kẹo mút 0,7-1,2H (3-7), 04 bụi hoa 0,2-0,5H (15-25), 05 đá pastel 0,3-0,7H (5-10), 06 đèn 1,2-1,6H (2-4), 07 cụm bàn trà 3-4H (1), 08 bụi cỏ lá lớn 0,2-0,5H (10-20), 09 rào bánh kẹo 0,6-1H, 10 tiệm bánh 2,5-3,5H, 11 lâu đài 5-7H (1), 12 cầu wafer vòm 0,5-0,9H (3), 13 tượng quân cờ 1-1,5H, 14 bánh vụn / hoa nhỏ 0,05-0,2H (15-30). Mỗi loại thực vật 3-5 biến thể.
+5. Code: tách Ground / Decal / Y-sort / FX / Collision, va chạm chỉ ở chân, cầu có lớp hiển thị + vùng đi riêng.
+
+C. Bước đầu: (1) V4.0 Master Layout 120 x 96 lấy ảnh concept làm chuẩn; (2) Ground Pilot 1 khung khu Mad Tea Party (sông, đường cong, quảng trường bàn cờ, cỏ, bãi); (3) Placement Pilot trên khung đó; (4) lắp vào Unity, chỉnh camera, chấm so concept; >= 9/10 mới nhân ra 30 khung.

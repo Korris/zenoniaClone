@@ -24,7 +24,31 @@ namespace ZenoniaProto
     public static class FakeSun
     {
         /// <summary>Shadow direction on screen: from the upper-left sun toward the lower right, (0.75, 0.66) down = ~41 degrees under the horizontal. World y is up.</summary>
-        public static Vector2 Direction { get { return Sunshore ? SunshoreDirection : direction2D; } }
+        public static Vector2 Direction
+        {
+            get
+            {
+                MapEnvironmentProfile p = Profile;
+                if (p != null) return new Vector2(p.DirX, p.DirY).normalized;
+                return Sunshore ? SunshoreDirection : direction2D;
+            }
+        }
+
+        /// <summary>World Integration V1.1 (16/12/2026, rules 1a / 4): the MapEnvironmentProfile of the 2D map on screen (shadow colour, sun, unit
+        /// contact + cast), null on maps without one (they keep their old look), on RO3 2.5D maps and with `--env-profile off` (A/B).</summary>
+        public static MapEnvironmentProfile Profile
+        {
+            get
+            {
+                Parse();
+                if (profileOff || Ro3) return null;
+                string id = MapRegistry.Current != null ? MapRegistry.Current.Id : null;
+                if (id != profileMap) { profileMap = id; profile = MapEnvironmentProfile.For(id); }
+                return profile;
+            }
+        }
+        static string profileMap;
+        static MapEnvironmentProfile profile;
         static readonly Vector2 direction2D = new Vector2(0.75f, -0.66f).normalized;
         /// <summary>Sunshore (ChatGPT in-game reviews 13/12, V2.1): shadows go screen-right and 8 deg UP (round 1 said 15 deg; round 2 moved it to
         /// match the shadows painted into the 80 px/tile repaint, which run right, close to horizontal; +-12 deg tolerated).</summary>
@@ -49,7 +73,7 @@ namespace ZenoniaProto
             }
         }
 
-        public static float AlphaCap { get { return Ro3 ? 0.36f : Sunshore ? (SoftCelDemo.Active ? 0.47f : 0.60f) : AlphaCap2D; } }   // `--soft-cel` demo: Shadow & Grounding V3.1 cap 0.47 (ChatGPT in-game R1)   // Sunshore V2.0: max-combined, capped ~0.60 on sand
+        public static float AlphaCap { get { MapEnvironmentProfile p = Profile; if (p != null) return p.AlphaCap; return Ro3 ? 0.36f : Sunshore ? (SoftCelDemo.Active ? 0.47f : 0.60f) : AlphaCap2D; } }   // `--soft-cel` demo: Shadow & Grounding V3.1 cap 0.47 (ChatGPT in-game R1)   // Sunshore V2.0: max-combined, capped ~0.60 on sand
 
         /// <summary>Clover Meadows V3.4 "Layered Meadow" (27/11/2026, ChatGPT review of the in-game shots): the only map with its own 2D shadow
         /// look so far: olive shade #344B32, tree crowns 0.27 (2D default 0.18), casts 0.42 x the drawn height (2D default 0.3). Every other map
@@ -62,7 +86,7 @@ namespace ZenoniaProto
         /// docs/reference/art-direction/beach-tone/sunshore-beach/sunshore-sticker-verdict-chatgpt.txt section 5 P1): warm sand shade #947454, firm narrow
         /// contact ellipse under units (alpha 0.32, depth 0.26 x width, 1-2 px rim) plus a directional cast toward the painted sun (down-right like the
         /// rocks in the picture, 0.42 H long, alpha 0.21) for heroes, monsters, palms and props alike. `--beach-harmony off` = the shared 2D values (A/B).</summary>
-        public static bool Sunshore { get { Parse(); return !Ro3 && !beachOff && (SunshoreBeachMap.Is(MapRegistry.Current) || SweetCitadel1Map.Is(MapRegistry.Current)); } }   // + Sweet Citadel map 1 (14/12/2026, living world plan 4: "bóng đổ dùng hệ thống Beach 1"; its own rows in SunshoreShadowProfile.TryGetSweet)
+        public static bool Sunshore { get { Parse(); return !Ro3 && !beachOff && (SunshoreBeachMap.Is(MapRegistry.Current) || SweetCitadelMaps.Is(MapRegistry.Current)); } }   // + Sweet Citadel map 1 (14/12/2026, living world plan 4: "bóng đổ dùng hệ thống Beach 1"; its own rows in SunshoreShadowProfile.TryGetSweet)
         public static Color SunshoreTint { get { return SoftCelDemo.Active ? SoftCelTint : SunshoreTintV2; } }   // `--soft-cel` demo: V3.0 cast #795361
         static readonly Color SunshoreTintV2 = Hex(0x68, 0x4B, 0x58), SoftCelTint = Hex(0x79, 0x53, 0x61);   // V2.0 (13/12): purple-brown multiply like tong-mau; #947454 at 0.28 darkened sand only 12-19 %
         // casts at the top of the verdict's range (0.50 H, alpha 0.24): at 0.42 / 0.21 the unit cast hid under the sprite (debug shots 12/12, `--shadow-debug 2`)
@@ -99,7 +123,7 @@ namespace ZenoniaProto
         /// <summary>Call after editing Direction / LengthFactor / tint rules at runtime: static prop shadows are rebuilt from the same rules.</summary>
         public static void Changed() { version++; }
 
-        static bool parsed, off, beachOff;
+        static bool parsed, off, beachOff, profileOff;
         static void Parse()
         {
             if (parsed) return;
@@ -109,6 +133,8 @@ namespace ZenoniaProto
             off = i >= 0 && i + 1 < a.Length && a[i + 1] == "off";
             int b = Array.IndexOf(a, "--beach-harmony");
             beachOff = b >= 0 && b + 1 < a.Length && a[b + 1] == "off";
+            int e = Array.IndexOf(a, "--env-profile");
+            profileOff = e >= 0 && e + 1 < a.Length && a[e + 1] == "off";
         }
 
         /// <summary>Not switched off by `--shadows off`, and this window draws.</summary>
@@ -125,13 +151,25 @@ namespace ZenoniaProto
             get
             {
                 if (Ro3) return View25D.Profile.ShadeColor; // RO3 2.5D map: one cool shade #596F61 for ground, canopy and units
+                MapEnvironmentProfile p = Profile;
+                if (p != null) return new Color(p.ContactR, p.ContactG, p.ContactB, 1f);
                 string id = MapRegistry.Current != null ? MapRegistry.Current.Id : "";
-                if (id == FrostHollowLayout.MapId || id == FrostfangDenMap.MapId) return SnowTint;
+                if (id == FrostHollowLayout.MapId || id == FrostHollowLayout.ChristmasId || id == FrostfangDenMap.MapId) return SnowTint;
                 if (id == AmberDunesMap.MapId || id == SunspireOasisMap.MapId || id == ScorpionGorgeMap.MapId) return DirtTint;
                 if (id == WillowbrookMeadowsMap.MapId) return ForestTint; // 2.5D forest: cool dark olive (ChatGPT forest spec, 21/11/2026)
                 if (id == TauCloverMeadowsMap.MapId) return CloverTint;   // V3.4 Layered Meadow (ChatGPT shadow spec #344B32)
                 if (Sunshore) return SunshoreTint;                         // beach sand shade (integration pass 12/12)
                 return DefaultTint;
+            }
+        }
+
+        /// <summary>Colour of directional casts (mask green): the profile's cast colour, else the same as <see cref="Tint"/> (old single-colour look).</summary>
+        public static Color CastTint
+        {
+            get
+            {
+                MapEnvironmentProfile p = Profile;
+                return p != null ? new Color(p.CastR, p.CastG, p.CastB, 1f) : Tint;
             }
         }
 

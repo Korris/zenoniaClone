@@ -110,8 +110,13 @@ namespace ZenoniaProto
             return area / boxArea;
         }
 
+        /// <summary>16/12/2026, user: "cây che nhân vật nha chứ ko cho mờ như hiện tại": painted pieces now simply cover the hero behind them
+        /// (sort key unchanged), no thinning. Kept behind this switch only for an A/B.</summary>
+        public static bool Enabled = false;
+
         void Update()
         {
+            if (!Enabled) return;
             HeroController hero = LocalPlayer.Hero;
             Vector2 feet = hero != null ? hero.Position : new Vector2(-9999f, -9999f);
             float k = MapUnitScale.Current;

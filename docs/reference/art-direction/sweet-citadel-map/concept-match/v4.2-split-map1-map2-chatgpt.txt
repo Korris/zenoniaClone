@@ -1,0 +1,651 @@
+ChatGPT 답변:
+SWEET CITADEL V4.2 — SPLIT MAP DESIGN
+
+Tôi đề xuất tách thành hai map theo chiều tây–đông, giống quy trình Sunshore Beach. Giữ tổng diện tích 120 × 96 ô nhưng điều chỉnh một số khu vực để mỗi map có bản sắc và mục tiêu khám phá riêng.
+
+1. Đường cắt Master Layout
+
+Chốt cắt tại x = 72, đúng mép giữa cột khung C2 và C3.
+
+Thông số
+
+	
+
+Sweet Citadel 1
+
+	
+
+Sweet Citadel 2
+
+
+
+
+Tên phụ
+
+	
+
+Mad Tea Party
+
+	
+
+Royal Sugar Palace
+
+
+
+
+Tọa độ master
+
+	
+
+X0–71, Y0–95
+
+	
+
+X72–119, Y0–95
+
+
+
+
+Kích thước
+
+	
+
+72 × 96 ô
+
+	
+
+48 × 96 ô
+
+
+
+
+Số khung 24 × 16
+
+	
+
+18
+
+	
+
+12
+
+
+
+
+Cấp quái
+
+	
+
+Lv19–21
+
+	
+
+Lv22–25
+
+
+
+
+Điểm nhấn
+
+	
+
+Bàn trà, sông, tiệm bánh
+
+	
+
+Lâu đài, vườn hoàng gia, boss
+
+
+
+
+Hướng khám phá
+
+	
+
+Nam → Bắc và Đông
+
+	
+
+Nam → Bắc
+
+Lý do chọn x72:
+
+Không phải cắt ngang sông sô-cô-la hay ba cây cầu.
+
+Không phải chia đôi lâu đài hoặc sân boss.
+
+Trùng mép khung sản xuất hiện tại.
+
+Map 1 rộng hơn, thiên về khám phá; map 2 tập trung vào hành trình tiến đến lâu đài.
+
+Chỉ cần di chuyển khu bàn trà và bãi F5 để phân cấp quái hợp lý.
+
+2. Phân bổ nội dung từng map
+Sweet Citadel 1
+Mad Tea Party
+
+F1 Pudding Puff — Lv19
+
+F2 Gingerbread Guard — Lv20
+
+F3 Teacup Mimic — Lv21
+
+3 cầu, Sugar Gate, Bakery, Chess Garden, Giant Tea Party, D01–D03.
+Sweet Citadel 2
+Royal Sugar Palace
+
+F4 Macaron Hopper — Lv22
+
+F5 Sugar Knight — Lv23
+
+F6 Royal Cake Golem — Lv24
+
+Duchess Marzipan — Lv25
+
+Royal Castle, sân boss, D04–D07, portal sang Archbaker Chronos.
+3. Portal nối map
+
+Tất cả tọa độ bên dưới sử dụng hệ master, trừ khi ghi rõ local.
+
+Portal
+
+	
+
+Vị trí
+
+	
+
+Điểm đến
+
+
+
+
+Nam → Map 1
+
+	
+
+X41–45, Y92
+
+	
+
+Spawn (43,85)
+
+
+
+
+Map 1 → Map 2
+
+	
+
+X71, Y68–71
+
+	
+
+Map 2 local (3,70)
+
+
+
+
+Map 2 → Map 1
+
+	
+
+Local X0, Y68–71
+
+	
+
+Map 1 (68,70)
+
+
+
+
+Map 2 → Archbaker Chronos
+
+	
+
+Local X46–47, Y37–42
+
+	
+
+Theo spawn của map tiếp theo
+
+Hai portal nối Citadel 1 và Citadel 2 rộng 4 ô, nằm trên mép map mở, không vẽ công trình cổng, giống Sunshore Beach.
+
+Giữ Sugar Gate ở lối vào phía nam. Cổng đông chuyển thành portal tiêu chuẩn, giữ sân lát nhưng bỏ công trình L13.
+
+4. Các tọa độ thay đổi — V4.2
+4.1. Sweet Citadel 1
+
+Di chuyển bàn trà vào quảng trường trung tâm, biến nơi này thành điểm nhấn chính của map 1.
+
+ID
+
+	
+
+Tọa độ mới
+
+
+
+
+L03 — Giant Tea Party
+
+	
+
+Tâm (62.5,42)
+
+
+
+
+L04 — Tea Rug
+
+	
+
+Rect(55,38,70,46)
+
+
+
+
+Chân bàn trà
+
+	
+
+Rect(60,40,65,43)
+
+
+
+
+Chân 4 ghế
+
+	
+
+Rect(57,39,59,41); (66,39,68,41); (57,43,59,45); (66,43,68,45)
+
+
+
+
+L11 — Decal hoa
+
+	
+
+Tâm (55,49), rộng 5 ô
+
+
+
+
+D08 — Cotton Candy Garden
+
+	
+
+Thay toàn bộ vị trí F5 cũ
+
+
+
+
+F1
+
+	
+
+Giảm tọa độ X lớn nhất từ 72 xuống 70
+
+일반 텍스트
+G01 — Quảng trường:
+(50,49),(57,41),(65,38),(69,38),
+(70,43),(69,51),(63,55),(53,54)
+
+G02 — Sân bàn trà:
+(54,39),(58,36),(67,36),(70,40),
+(70,46),(66,49),(57,49),(54,46)
+
+ID
+
+	
+
+Polyline thay đổi
+
+	
+
+Rộng
+
+
+
+
+R01
+
+	
+
+Giữ đoạn từ cổng nam đến (58,48), nối tiếp (54,44) → (58,37) → (65,33) → (69,26) → (63,26)
+
+	
+
+4
+
+
+
+
+R04
+
+	
+
+Giữ đoạn phía tây qua B3, kết thúc tại (69,26)
+
+	
+
+4
+
+
+
+
+R13
+
+	
+
+(58,48) → (59,47)
+
+	
+
+3
+
+
+
+
+R14
+
+	
+
+(53,62) → (62,67) → (68,70) → (72,70)
+
+	
+
+4
+
+Bỏ R08 và R05 khỏi map 1. R09 dẫn vào vườn D08 thay vì bãi quái F5.
+
+4.2. Sweet Citadel 2
+
+Giữ lâu đài và sân boss 28 × 24 ô. Di chuyển F5 sang phía đông để hoàn thiện hành trình Lv22 → Lv23 → Lv24 → Boss.
+
+ID
+
+	
+
+Tọa độ master mới
+
+
+
+
+F5 — Sugar Knight
+
+	
+
+Tâm (107,55)
+
+
+
+
+D06 — Royal Candy Grove
+
+	
+
+Polygon(99,62),(105,62),(107,65),(104,68),(98,66)
+
+
+
+
+D09 — Royal Flower Garden
+
+	
+
+Polygon(80,41),(94,41),(96,45),(94,49),(82,49)
+
+
+
+
+F6
+
+	
+
+Tăng tọa độ X nhỏ nhất từ 72 lên 74
+
+일반 텍스트
+F5 — Bãi Sugar Knight:
+(101,50),(104,48),(111,48),(114,51),
+(114,58),(111,61),(104,61),(101,58)
+
+ID
+
+	
+
+Polyline thay đổi hoặc bổ sung
+
+	
+
+Rộng
+
+
+
+
+R14
+
+	
+
+(72,70) → (76,70) → (84,70) → (96,73) → (106,70) → (117,63) → (117,48) → (115,40)
+
+	
+
+4
+
+
+
+
+R08 — F4
+
+	
+
+(84,70) → (86,64)
+
+	
+
+3
+
+
+
+
+R19 — F5
+
+	
+
+(117,55) → (114,55)
+
+	
+
+3
+
+
+
+
+R04
+
+	
+
+(75,26) → (79,28) → (75,38) → (84,38) → (92,38)
+
+	
+
+4
+
+
+
+
+R20 — Sân boss
+
+	
+
+(92,38) → (99,36)
+
+	
+
+4
+
+Giữ R05, R10, R18 và các khu D04, D05, D07. Bỏ công trình L13 và khu bàn trà cũ, thay bằng vườn D09.
+
+Quy tắc chuyển tọa độ map 2: X_local = X_master − 72; Y_local = Y_master.
+
+5. Quy cách vẽ FULL MAP riêng
+
+Không kéo giãn hai map thành cùng một khung ảnh 1536 × 1024, vì sẽ làm sai tỉ lệ đồ vật và phối cảnh.
+
+Thông số
+
+	
+
+Map 1
+
+	
+
+Map 2
+
+
+
+
+Tỉ lệ ảnh
+
+	
+
+3:4
+
+	
+
+1:2
+
+
+
+
+Overview mục tiêu, ~42,7 px/ô
+
+	
+
+3072 × 4096
+
+	
+
+2048 × 4096
+
+
+
+
+Preview, 16 px/ô
+
+	
+
+1152 × 1536
+
+	
+
+768 × 1536
+
+
+
+
+Nền production, 64 px/ô
+
+	
+
+4608 × 6144
+
+	
+
+3072 × 6144
+
+Tại độ phân giải overview mục tiêu:
+
+Đối tượng
+
+	
+
+Chiều cao hình ảnh
+
+
+
+
+Hero chuẩn H
+
+	
+
+94 px
+
+
+
+
+Quái thường
+
+	
+
+55–113 px
+
+
+
+
+Boss
+
+	
+
+169–235 px
+
+
+
+
+Cây kẹo bông
+
+	
+
+141–207 px
+
+
+
+
+Đèn đường
+
+	
+
+113–150 px
+
+
+
+
+Cụm bàn trà
+
+	
+
+282–376 px
+
+Các kích thước overview là mục tiêu thiết kế. Nếu công cụ tạo ảnh giới hạn độ phân giải, sử dụng preview cùng tỉ lệ. Ảnh AI cũng chỉ dùng để duyệt mỹ thuật; khi triển khai phải lắp đúng sprite gốc của game.
+
+6. Quy trình sản xuất mới — V4.2
+
+Dựng hai layout màu riêng, kiểm tra flood fill từng map, portal hai chiều, lối rộng tối thiểu 2 ô và khoảng cách bãi quái. Chặn Y93–95.
+
+Vẽ FULL MAP Sweet Citadel 1 có đầy đủ đồ vật và quái từ bộ sprite hiện có.
+
+Duyệt Map 1.
+
+Vẽ FULL MAP Sweet Citadel 2 cùng phong cách và tỉ lệ.
+
+Duyệt Map 2.
+
+Vẽ nền không có vật đứng theo hai bản full map đã duyệt.
+
+Chia thành 18 + 12 khung nền, lập CSV vị trí sprite và lắp ráp trong Unity.
+
+Chốt: MASTER LAYOUT V4.2 — Dual Map Edition.
+
+Giữ STYLE LOCK V1.0 và toàn bộ bộ 75 sprite bánh kẹo, 7 loại quái hiện có. Không sản xuất sprite mới ở giai đoạn này.
+
+Các tọa độ V4.2 trên là thiết kế đề xuất, chưa chạy kiểm tra collision bằng code. Bước tiếp theo là dựng hai layout placeholder và kiểm tra trước khi vẽ FULL MAP Sweet Citadel 1 — Mad Tea Party.
+
+ChatGPT는 실수할 수 있습니다. 중요한 정보는 확인하세요.
+최신 응답
+
+
+
+
+High

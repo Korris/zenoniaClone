@@ -1,0 +1,30 @@
+{
+ "raw": "fun-B3-raw.png",
+ "scale": 1.005,
+ "offset": [
+  -5.02,
+  -6.03
+ ],
+ "reg": 0.909,
+ "bootsShift": [
+  0,
+  0,
+  0.946
+ ],
+ "bootDiff": 32.9,
+ "neck": [
+  198.0,
+  168.0
+ ],
+ "neckMatch": 0.519,
+ "hip": [
+  184.0,
+  261.0
+ ],
+ "hipMatch": 0.944,
+ "grip": [
+  133.7,
+  235.0
+ ],
+ "gripMatch": 0.366
+}

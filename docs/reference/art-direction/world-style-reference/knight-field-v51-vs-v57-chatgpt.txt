@@ -1,0 +1,406 @@
+Ảnh 2 đẹp hơn ảnh 1 rõ rệt, và quan trọng hơn là đang đi đúng hướng art style của game tham chiếu. Tôi sẽ không quay lại bảng màu V5.1 nữa.
+
+Ảnh 1 có cảm giác game mobile chibi màu sắc rực rỡ nhưng khá phổ thông. Ảnh 2 bắt đầu có chất minh họa fantasy, màu sắc dễ chịu, nhân vật nổi lên một cách tự nhiên thay vì phải cạnh tranh với màu nền.
+
+Tuy nhiên, ảnh 2 vẫn chưa đạt được độ có hồn và sự đồng nhất của ảnh 4.
+
+1. Chấm điểm Before / After
+Điểm tổng hợp
++1,38 điểm
+TRƯỚC — V5.1
+6,60/10
+SAU — V5.7
+7,98/10
+
+Tổng thể đẹp
+
+7.2
+
+8.3
+
+Có hồn / Fantasy
+
+6.5
+
+7.6
+
+Hero hòa vào nền
+
+6.8
+
+8.7
+
+Chất lượng nền
+
+7.0
+
+8.2
+
+Giống game tham chiếu
+
+6.0
+
+7.5
+
+Giống cảnh mẫu đã duyệt
+
+6.1
+
+7.6
+
+Điểm cải thiện lớn nhất:
+
+Màu cát: từ vàng cam gắt sang màu kem mật ong, tạo không gian cho nhân vật nổi bật.
+
+Hero V2.3: nét vẽ, màu tóc, áo giáp và cách chuyển sáng tối hòa hợp với thế giới hơn hẳn.
+
+Bóng đổ: nhân vật có cảm giác đứng trên mặt đất thay vì là sprite dán lên nền.
+
+Phân cấp thị giác: nền lùi xuống, nhân vật tiến lên. Đây là đặc điểm rất quan trọng của game tham chiếu.
+
+Ảnh 2 có thể trông ít bắt mắt hơn ảnh 1 trong vài giây đầu, nhưng nhìn lâu sẽ thấy dễ chịu và có chất lượng mỹ thuật cao hơn.
+
+2. Trong ảnh 2, cái gì còn lệch nhất?
+
+Thành phần
+
+	
+
+Điểm hòa hợp
+
+	
+
+Vấn đề
+
+
+
+
+Cát mới
+
+	
+
+8,5
+
+	
+
+Đúng họ màu nhưng hơi phẳng, thiếu biến thiên ánh sáng tự nhiên.
+
+
+
+
+Hero V2.3
+
+	
+
+8,8
+
+	
+
+Khá tốt, vẫn hơi nhiều chi tiết nhỏ so với game tham chiếu.
+
+
+
+
+Bóng đổ
+
+	
+
+8,4
+
+	
+
+Tiến bộ rõ, cần tinh chỉnh bóng tiếp xúc.
+
+
+
+
+Sugar Knight cũ
+
+	
+
+7,6
+
+	
+
+Vàng và hồng còn rực, kim loại bóng, đường viền tương đối cứng.
+
+
+
+
+Đường bánh quy
+
+	
+
+7,2
+
+	
+
+Mép lặp đều, dài như một dải texture, mặt đường thiếu chất liệu tự nhiên.
+
+
+
+
+Cây, đèn, hàng rào cũ
+
+	
+
+6,8
+
+	
+
+Quá bóng, màu xanh và hồng còn gắt, chưa cùng cách tô với nền.
+
+
+
+
+Bố trí môi trường
+
+	
+
+6,5
+
+	
+
+Khoảng trống quá lớn, thiếu các cụm thực vật và chi tiết kể chuyện.
+
+
+
+
+HUD hiện tại
+
+	
+
+6,0
+
+	
+
+Xanh dương bóng kiểu kính, lệch hẳn tông kem ấm của cảnh mẫu.
+
+Vấn đề lớn nhất thực ra không phải con quái
+
+Nếu chỉ tính thế giới game, vấn đề lớn nhất là môi trường chưa có sự liên kết tự nhiên giữa các vật thể và mặt đất.
+
+Ảnh 3 và ảnh 4 đều có đặc điểm chung:
+
+Cỏ mọc thành những mảng hữu cơ, không phải đường viền đều đặn.
+
+Cây, hoa, đá nhỏ tạo thành từng cụm có chủ đích.
+
+Vật thể có bóng tiếp xúc và màu sắc liên kết với nền.
+
+Ánh sáng thay đổi nhẹ theo từng khu vực.
+
+Có vùng nghỉ thị giác nhưng không tạo cảm giác trống trải.
+
+Trong khi đó, ảnh 2 vẫn giống một mặt sân lớn được trải texture, đặt nhân vật và một số vật thể lên trên.
+
+Bạn đã sửa được màu và style, nhưng chưa sửa xong cách xây dựng thế giới. Đây là khoảng cách lớn nhất giữa ảnh 2 và ảnh 4.
+
+3. Năm việc nên làm tiếp theo, đúng thứ tự
+1
+
+Hoàn thành repaint nền và đường đi
+
+Ưu tiên P0
+
+Giữ bảng màu cát hiện tại.
+
+Giảm tương phản viền đường bánh quy thêm khoảng 10–15%.
+
+Giảm cảm giác lặp lại của mép đường.
+
+Thêm biến thiên sáng tối diện rộng khoảng 4–7%, không dùng blur toàn nền.
+
+Gom một số viên sỏi thành cụm thay vì rải tương đối đều.
+
+2
+
+Restyle toàn bộ quái Sugar Knight
+
+Ưu tiên P0
+
+Giảm độ rực khoảng 15–20%.
+
+Giảm highlight kim loại 20–25%.
+
+Viền theo màu vật liệu, mềm hơn nhưng không nhòe.
+
+Giảm nét nhỏ bên trong khoảng 15–20%.
+
+Giữ thiết kế, kích thước và animation hiện tại.
+
+3
+
+Restyle prop và xây dựng lại lớp thực vật
+
+Ưu tiên P0 — tác động thị giác rất lớn
+
+Cây, đèn, hàng rào, bụi cỏ chuyển sang palette mới.
+
+Bớt bóng nhựa trên vật liệu kẹo.
+
+Thêm cụm cỏ, hoa và lá nhỏ quanh chân prop.
+
+Mép cỏ tự nhiên, không đều như hàng rào.
+
+Tăng mật độ trang trí ở rìa bãi quái, giữ trung tâm thông thoáng để combat.
+
+4
+
+Hoàn thiện ánh sáng và atmosphere
+
+Ưu tiên P1
+
+Ánh sáng ấm nhẹ theo từng vùng.
+
+Bóng tiếp xúc cho cây, hàng rào, đèn và đá.
+
+Hạt sáng nhỏ, thưa, chuyển động chậm.
+
+Cây và hoa đung đưa nhẹ.
+
+Không phủ bloom, sương mờ hoặc filter vàng lên toàn màn hình.
+
+5
+
+Đổi HUD sang style của ảnh 4
+
+Ưu tiên P1
+
+Khung màu kem ngà, viền vàng beige.
+
+Giảm hiệu ứng kính bóng khoảng 50–60%.
+
+Xanh slate dịu cho các thành phần thông tin.
+
+Thanh HP/MP mềm màu hơn.
+
+Giữ layout và chức năng, chỉ thay đổi visual skin.
+
+4. Điểm dự kiến sau từng giai đoạn
+Mức độ giống cảnh mẫu ảnh 4 — dự kiến
+
+V5.1 trước khi sửa
+
+6.1
+
+V5.7 hiện tại
+
+7.6
+
+Hoàn thành nền
+
+8.0
+
+Restyle quái
+
+8.3
+
+Prop + thực vật
+
+8.8
+
+Ánh sáng + atmosphere
+
+9.1
+
+HUD mới
+
+9.3
+
+Điểm đánh giá thị giác và dự báo chuyên môn, chưa phải kết quả kiểm chứng trong game sau khi sửa. Hai ảnh cũng khác số lượng và vị trí quái nên không phải phép so sánh A/B tuyệt đối.
+5. Quyết định với vai trò Art Director
+
+Hạng mục
+
+	
+
+Quyết định
+
+
+
+
+Hướng art style mới
+
+	
+
+DUYỆT
+
+
+
+
+Palette nền mới
+
+	
+
+DUYỆT
+
+
+
+
+Warrior V2.3
+
+	
+
+GIỮ NGUYÊN
+
+
+
+
+Thiết kế Sugar Knight
+
+	
+
+Giữ, chỉ restyle
+
+
+
+
+Đường bánh quy
+
+	
+
+Tinh chỉnh
+
+
+
+
+Prop cũ
+
+	
+
+Restyle
+
+
+
+
+Bố cục map
+
+	
+
+Giữ, bổ sung trang trí môi trường
+
+
+
+
+HUD cũ
+
+	
+
+Thay visual skin
+
+
+
+
+Sweet Citadel 2 tổng thể
+
+	
+
+Chưa duyệt final
+
+Tôi không khuyến nghị vẽ lại hero thêm một vòng nữa. Công sức lúc này nên tập trung vào môi trường.
+
+Ảnh 1 giống một map game được xây dựng. Ảnh 2 bắt đầu giống một thế giới được vẽ. Ảnh 4 là một thế giới có sức sống.
+
+Bước tiếp theo cần thu hẹp khoảng cách đó bằng sự đồng nhất vật liệu, thực vật, ánh sáng và cách bố trí cảnh quan, chứ không phải tiếp tục giảm saturation toàn game.
+

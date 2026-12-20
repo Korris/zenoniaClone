@@ -13,7 +13,7 @@ namespace ZenoniaProto.Rpg
 
         public static byte Pack(string classId, int skillIndex)
         {
-            int c = Array.IndexOf(RpgClasses.Ids, classId);
+            int c = RpgClasses.WireId(classId);
             return c < 0 || skillIndex < 0 || skillIndex >= SkillDef.PerClass ? None : (byte)((c << 3) | skillIndex);
         }
 
@@ -21,7 +21,8 @@ namespace ZenoniaProto.Rpg
         public static SkillDef Def(byte source)
         {
             int c = source >> 3;
-            return source == None || c >= RpgClasses.Ids.Length ? null : SkillTable.Get(RpgClasses.Ids[c], source & 7);
+            string id = RpgClasses.FromWire(c);
+            return source == None || id == null ? null : SkillTable.Get(id, source & 7);
         }
     }
 

@@ -23,9 +23,9 @@ namespace ZenoniaProto.EditorTools
                 // Step 0 of an around-self strike lands on the cast frame, so the slime beside the hero is hurt even without a running scene.
                 Monster hurt = Monster.Create(root.transform, MonsterDef.FrostSlime, hero.Position + new Vector2(0f, 10f), -1);
                 float hp = hurt.Hp;
-                int strike = cls == "warrior" ? 1 : cls == "cleric" ? 6 : cls == "wizard" ? 5 : cls == "assassin" ? 2 : 6; // Whirlwind, Purification, Frost Nova, Blade Dance, EMP Burst
-                SkillExecutor.Cast(hero, strike, 3);
-                expect(hurt.Hp < hp || hurt.IsDying, cls + ": around-self skill strike damages a monster beside the hero (" + hp + " -> " + hurt.Hp + ")");
+                int strike = cls == "warrior" ? 1 : cls == "cleric" ? -1 : cls == "wizard" ? 5 : cls == "assassin" ? 2 : 6; // Whirlwind, (Cleric: none, Purification no longer strikes), Frost Nova, Blade Dance, EMP Burst
+                if (strike >= 0) SkillExecutor.Cast(hero, strike, 3);
+                if (strike >= 0) expect(hurt.Hp < hp || hurt.IsDying, cls + ": around-self skill strike damages a monster beside the hero (" + hp + " -> " + hurt.Hp + ")");
                 UnityEngine.Object.DestroyImmediate(hurt.gameObject);
                 Zone.Main.Monsters.Remove(hurt);
                 if (cls == "wizard")

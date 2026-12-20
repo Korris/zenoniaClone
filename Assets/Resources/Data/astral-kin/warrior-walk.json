@@ -5,7 +5,7 @@
  "feetX": 210.0,
  "soleRow": 460,
  "ppu": 12.901788617886181,
- "frameMs": 80,
+ "frameMs": 66.66666666666667,
  "bodyScaleVsIdle": 0.6962,
  "dirs": {
   "down": {
@@ -1442,7 +1442,7 @@
    {
     "dir": "left",
     "front": false,
-    "idleAngle": 150,
+    "idleAngle": 110,
     "angles": [
      160,
      157,
@@ -1476,7 +1476,7 @@
    {
     "dir": "right",
     "front": true,
-    "idleAngle": 235,
+    "idleAngle": 250,
     "angles": [
      245,
      242,
@@ -1541,6 +1541,1064 @@
     "handOverlay": "Sprites/astral-kin/walk/hand/warrior-hand-idle-fox",
     "spriteW": 355,
     "spriteH": 421
+   }
+  ]
+ },
+ "idleDown": {
+  "note": "Layered idle down V1.3 (Tools/build-astral-kin-idle-down.py, AstralKinWalkFigure.Idle.cs): shared body frames + race head / tail; idle-frame px (372 x 401, top-left origin, figure pivot bottom centre)",
+  "frameW": 372,
+  "frameH": 401,
+  "frames": [
+   {
+    "body": "Sprites/astral-kin/idle/warrior-idle-down-body-f0",
+    "fingers": "Sprites/astral-kin/idle/warrior-idle-down-fingers-f0",
+    "front": "",
+    "mask": "Sprites/astral-kin/idle/warrior-idle-down-mask-f0",
+    "head": "",
+    "neck": [
+     192.0,
+     166.0
+    ],
+    "hip": [
+     186.0,
+     262.0
+    ],
+    "hand": [
+     135.7,
+     275.0
+    ],
+    "swordAngle": 235.0,
+    "headRot": -0.0,
+    "tailRot": -0.0,
+    "lean": -0.0,
+    "squash": [
+     1.0,
+     1.0
+    ],
+    "ease": "",
+    "ms": 1000,
+    "fx": ""
+   },
+   {
+    "body": "Sprites/astral-kin/idle/warrior-idle-down-body-f0",
+    "fingers": "Sprites/astral-kin/idle/warrior-idle-down-fingers-f0",
+    "front": "",
+    "mask": "Sprites/astral-kin/idle/warrior-idle-down-mask-f0",
+    "head": "",
+    "neck": [
+     192.0,
+     166.0
+    ],
+    "hip": [
+     186.0,
+     262.0
+    ],
+    "hand": [
+     135.7,
+     275.0
+    ],
+    "swordAngle": 235.0,
+    "headRot": -0.0,
+    "tailRot": -0.0,
+    "lean": -0.0,
+    "squash": [
+     1.0,
+     1.0
+    ],
+    "ease": "",
+    "ms": 1000,
+    "fx": ""
+   },
+   {
+    "body": "Sprites/astral-kin/idle/warrior-idle-down-body-f0",
+    "fingers": "Sprites/astral-kin/idle/warrior-idle-down-fingers-f0",
+    "front": "",
+    "mask": "Sprites/astral-kin/idle/warrior-idle-down-mask-f0",
+    "head": "",
+    "neck": [
+     192.0,
+     166.0
+    ],
+    "hip": [
+     186.0,
+     262.0
+    ],
+    "hand": [
+     135.7,
+     275.0
+    ],
+    "swordAngle": 235.0,
+    "headRot": -0.0,
+    "tailRot": -0.0,
+    "lean": -0.0,
+    "squash": [
+     1.0,
+     0.97
+    ],
+    "ease": "in",
+    "ms": 180,
+    "fx": ""
+   },
+   {
+    "body": "Sprites/astral-kin/idle/warrior-idle-down-body-f5",
+    "fingers": "Sprites/astral-kin/idle/warrior-idle-down-fingers-f5",
+    "front": "",
+    "mask": "Sprites/astral-kin/idle/warrior-idle-down-mask-f5",
+    "head": "",
+    "neck": [
+     198.0,
+     166.0
+    ],
+    "hip": [
+     187.0,
+     259.38427947598257
+    ],
+    "hand": [
+     140.0,
+     227.5720524017467
+    ],
+    "swordAngle": 300.0,
+    "headRot": -0.0,
+    "tailRot": -0.0,
+    "lean": -0.0,
+    "squash": [
+     1.0,
+     0.99
+    ],
+    "ease": "",
+    "ms": 190,
+    "fx": ""
+   },
+   {
+    "body": "Sprites/astral-kin/idle/warrior-idle-down-body-f2",
+    "fingers": "Sprites/astral-kin/idle/warrior-idle-down-fingers-f2",
+    "front": "",
+    "mask": "Sprites/astral-kin/idle/warrior-idle-down-mask-f2",
+    "head": "",
+    "neck": [
+     198.0,
+     166.0
+    ],
+    "hip": [
+     184.0,
+     259.79828326180257
+    ],
+    "hand": [
+     107.0,
+     210.37768240343348
+    ],
+    "swordAngle": 330.0,
+    "headRot": -0.0,
+    "tailRot": 8,
+    "lean": -2,
+    "squash": [
+     1.0,
+     1.0
+    ],
+    "ease": "out",
+    "ms": 300,
+    "fx": ""
+   },
+   {
+    "body": "Sprites/astral-kin/idle/warrior-idle-down-body-f2",
+    "fingers": "Sprites/astral-kin/idle/warrior-idle-down-fingers-f2",
+    "front": "",
+    "mask": "Sprites/astral-kin/idle/warrior-idle-down-mask-f2",
+    "head": "",
+    "neck": [
+     198.0,
+     166.0
+    ],
+    "hip": [
+     184.0,
+     259.79828326180257
+    ],
+    "hand": [
+     107.0,
+     210.37768240343348
+    ],
+    "swordAngle": 336,
+    "headRot": -0.0,
+    "tailRot": 8,
+    "lean": -2.5,
+    "squash": [
+     1.0,
+     1.0
+    ],
+    "ease": "",
+    "ms": 80,
+    "fx": ""
+   },
+   {
+    "body": "Sprites/astral-kin/idle/warrior-idle-down-body-f2",
+    "fingers": "Sprites/astral-kin/idle/warrior-idle-down-fingers-f2",
+    "front": "",
+    "mask": "Sprites/astral-kin/idle/warrior-idle-down-mask-f2",
+    "head": "",
+    "neck": [
+     198.0,
+     166.0
+    ],
+    "hip": [
+     184.0,
+     259.79828326180257
+    ],
+    "hand": [
+     107.0,
+     210.37768240343348
+    ],
+    "swordAngle": 327,
+    "headRot": -0.0,
+    "tailRot": 6,
+    "lean": -1,
+    "squash": [
+     1.0,
+     1.0
+    ],
+    "ease": "",
+    "ms": 60,
+    "fx": ""
+   },
+   {
+    "body": "Sprites/astral-kin/idle/warrior-idle-down-body-f5",
+    "fingers": "Sprites/astral-kin/idle/warrior-idle-down-fingers-f5",
+    "front": "",
+    "mask": "Sprites/astral-kin/idle/warrior-idle-down-mask-f5",
+    "head": "E2",
+    "neck": [
+     198.0,
+     166.0
+    ],
+    "hip": [
+     187.0,
+     259.38427947598257
+    ],
+    "hand": [
+     140.0,
+     227.5720524017467
+    ],
+    "swordAngle": 300,
+    "headRot": -0.0,
+    "tailRot": -0.0,
+    "lean": -0.0,
+    "squash": [
+     1.0,
+     1.0
+    ],
+    "ease": "in",
+    "ms": 70,
+    "fx": ""
+   },
+   {
+    "body": "Sprites/astral-kin/idle/warrior-idle-down-body-f8",
+    "fingers": "Sprites/astral-kin/idle/warrior-idle-down-fingers-f8",
+    "front": "",
+    "mask": "Sprites/astral-kin/idle/warrior-idle-down-mask-f8",
+    "head": "E2",
+    "neck": [
+     179.0,
+     165.99999999999997
+    ],
+    "hip": [
+     182.0,
+     260.0
+    ],
+    "hand": [
+     101.0,
+     287.5869565217391
+    ],
+    "swordAngle": 240,
+    "headRot": 7.0,
+    "tailRot": -0.0,
+    "lean": 1,
+    "squash": [
+     1.0,
+     1.0
+    ],
+    "ease": "in",
+    "ms": 70,
+    "fx": ""
+   },
+   {
+    "body": "Sprites/astral-kin/idle/warrior-idle-down-body-f6",
+    "fingers": "Sprites/astral-kin/idle/warrior-idle-down-fingers-f6",
+    "front": "",
+    "mask": "Sprites/astral-kin/idle/warrior-idle-down-mask-f6",
+    "head": "E2",
+    "neck": [
+     159.0,
+     166.0
+    ],
+    "hip": [
+     186.0,
+     258.78969957081546
+    ],
+    "hand": [
+     95.0,
+     297.1158798283262
+    ],
+    "swordAngle": 203,
+    "headRot": 16.0,
+    "tailRot": 25,
+    "lean": -0.0,
+    "squash": [
+     1.0,
+     0.98
+    ],
+    "ease": "out",
+    "ms": 150,
+    "fx": "swordImpact"
+   },
+   {
+    "body": "Sprites/astral-kin/idle/warrior-idle-down-body-f6",
+    "fingers": "Sprites/astral-kin/idle/warrior-idle-down-fingers-f6",
+    "front": "",
+    "mask": "Sprites/astral-kin/idle/warrior-idle-down-mask-f6",
+    "head": "E2",
+    "neck": [
+     159.0,
+     166.0
+    ],
+    "hip": [
+     186.0,
+     258.78969957081546
+    ],
+    "hand": [
+     95.0,
+     297.1158798283262
+    ],
+    "swordAngle": 203,
+    "headRot": 16.0,
+    "tailRot": 20,
+    "lean": -0.0,
+    "squash": [
+     1.0,
+     1.0
+    ],
+    "ease": "back",
+    "ms": 200,
+    "fx": ""
+   },
+   {
+    "body": "Sprites/astral-kin/idle/warrior-idle-down-body-f8",
+    "fingers": "Sprites/astral-kin/idle/warrior-idle-down-fingers-f8",
+    "front": "",
+    "mask": "Sprites/astral-kin/idle/warrior-idle-down-mask-f8",
+    "head": "E2",
+    "neck": [
+     179.0,
+     165.99999999999997
+    ],
+    "hip": [
+     182.0,
+     260.0
+    ],
+    "hand": [
+     101.0,
+     287.5869565217391
+    ],
+    "swordAngle": 218,
+    "headRot": 7.0,
+    "tailRot": -4,
+    "lean": -0.0,
+    "squash": [
+     1.0,
+     1.015
+    ],
+    "ease": "",
+    "ms": 120,
+    "fx": ""
+   },
+   {
+    "body": "Sprites/astral-kin/idle/warrior-idle-down-body-f0",
+    "fingers": "Sprites/astral-kin/idle/warrior-idle-down-fingers-f0",
+    "front": "",
+    "mask": "Sprites/astral-kin/idle/warrior-idle-down-mask-f0",
+    "head": "E2",
+    "neck": [
+     192.0,
+     166.0
+    ],
+    "hip": [
+     186.0,
+     262.0
+    ],
+    "hand": [
+     135.7,
+     275.0
+    ],
+    "swordAngle": 235.0,
+    "headRot": -0.0,
+    "tailRot": -10,
+    "lean": -0.0,
+    "squash": [
+     1.0,
+     1.02
+    ],
+    "ease": "",
+    "ms": 120,
+    "fx": ""
+   },
+   {
+    "body": "Sprites/astral-kin/idle/warrior-idle-down-body-f4",
+    "fingers": "Sprites/astral-kin/idle/warrior-idle-down-fingers-f4",
+    "front": "",
+    "mask": "Sprites/astral-kin/idle/warrior-idle-down-mask-f4",
+    "head": "",
+    "neck": [
+     192.0,
+     166.0
+    ],
+    "hip": [
+     186.0,
+     262.0
+    ],
+    "hand": [
+     135.7,
+     275.0
+    ],
+    "swordAngle": 235.0,
+    "headRot": -0.0,
+    "tailRot": 4,
+    "lean": -0.0,
+    "squash": [
+     1.0,
+     1.0
+    ],
+    "ease": "",
+    "ms": 130,
+    "fx": ""
+   },
+   {
+    "body": "Sprites/astral-kin/idle/warrior-idle-down-body-f1",
+    "fingers": "Sprites/astral-kin/idle/warrior-idle-down-fingers-f1",
+    "front": "",
+    "mask": "Sprites/astral-kin/idle/warrior-idle-down-mask-f1",
+    "head": "",
+    "neck": [
+     185.0,
+     165.99999999999997
+    ],
+    "hip": [
+     186.0,
+     260.6103896103896
+    ],
+    "hand": [
+     132.7,
+     274.8528138528138
+    ],
+    "swordAngle": 235.0,
+    "headRot": 3.0,
+    "tailRot": 10,
+    "lean": -0.0,
+    "squash": [
+     1.0,
+     1.0
+    ],
+    "ease": "",
+    "ms": 450,
+    "fx": ""
+   },
+   {
+    "body": "Sprites/astral-kin/idle/warrior-idle-down-body-f4",
+    "fingers": "Sprites/astral-kin/idle/warrior-idle-down-fingers-f4",
+    "front": "",
+    "mask": "Sprites/astral-kin/idle/warrior-idle-down-mask-f4",
+    "head": "",
+    "neck": [
+     192.0,
+     166.0
+    ],
+    "hip": [
+     186.0,
+     262.0
+    ],
+    "hand": [
+     135.7,
+     275.0
+    ],
+    "swordAngle": 235.0,
+    "headRot": -0.0,
+    "tailRot": -0.0,
+    "lean": -0.0,
+    "squash": [
+     1.0,
+     1.0
+    ],
+    "ease": "",
+    "ms": 150,
+    "fx": ""
+   },
+   {
+    "body": "Sprites/astral-kin/idle/warrior-idle-down-body-f0",
+    "fingers": "Sprites/astral-kin/idle/warrior-idle-down-fingers-f0",
+    "front": "",
+    "mask": "Sprites/astral-kin/idle/warrior-idle-down-mask-f0",
+    "head": "",
+    "neck": [
+     192.0,
+     166.0
+    ],
+    "hip": [
+     186.0,
+     262.0
+    ],
+    "hand": [
+     135.7,
+     275.0
+    ],
+    "swordAngle": 235.0,
+    "headRot": -0.0,
+    "tailRot": -0.0,
+    "lean": -0.0,
+    "squash": [
+     1.0,
+     1.0
+    ],
+    "ease": "",
+    "ms": 150,
+    "fx": ""
+   },
+   {
+    "body": "Sprites/astral-kin/idle/warrior-idle-down-body-f7",
+    "fingers": "Sprites/astral-kin/idle/warrior-idle-down-fingers-f7",
+    "front": "Sprites/astral-kin/idle/warrior-idle-down-front-f7",
+    "mask": "Sprites/astral-kin/idle/warrior-idle-down-mask-f7",
+    "head": "E3",
+    "neck": [
+     191.0,
+     166.0
+    ],
+    "hip": [
+     186.0,
+     262.4102564102564
+    ],
+    "hand": [
+     135.7,
+     275.46581196581195
+    ],
+    "swordAngle": 235.0,
+    "headRot": -0.0,
+    "tailRot": -0.0,
+    "lean": -0.0,
+    "squash": [
+     1.0,
+     1.0
+    ],
+    "ease": "",
+    "ms": 130,
+    "fx": ""
+   },
+   {
+    "body": "Sprites/astral-kin/idle/warrior-idle-down-body-f3",
+    "fingers": "Sprites/astral-kin/idle/warrior-idle-down-fingers-f3",
+    "front": "Sprites/astral-kin/idle/warrior-idle-down-front-f3",
+    "mask": "Sprites/astral-kin/idle/warrior-idle-down-mask-f3",
+    "head": "E3",
+    "neck": [
+     191.0,
+     166.0
+    ],
+    "hip": [
+     186.0,
+     262.4102564102564
+    ],
+    "hand": [
+     135.7,
+     275.46581196581195
+    ],
+    "swordAngle": 235.0,
+    "headRot": 6.0,
+    "tailRot": -0.0,
+    "lean": -0.0,
+    "squash": [
+     1.0,
+     1.02
+    ],
+    "ease": "in",
+    "ms": 230,
+    "fx": ""
+   },
+   {
+    "body": "Sprites/astral-kin/idle/warrior-idle-down-body-f3",
+    "fingers": "Sprites/astral-kin/idle/warrior-idle-down-fingers-f3",
+    "front": "Sprites/astral-kin/idle/warrior-idle-down-front-f3",
+    "mask": "Sprites/astral-kin/idle/warrior-idle-down-mask-f3",
+    "head": "E3",
+    "neck": [
+     191.0,
+     166.0
+    ],
+    "hip": [
+     186.0,
+     262.4102564102564
+    ],
+    "hand": [
+     135.7,
+     275.46581196581195
+    ],
+    "swordAngle": 235.0,
+    "headRot": 7.0,
+    "tailRot": -0.0,
+    "lean": -0.0,
+    "squash": [
+     1.0,
+     1.025
+    ],
+    "ease": "",
+    "ms": 70,
+    "fx": ""
+   },
+   {
+    "body": "Sprites/astral-kin/idle/warrior-idle-down-body-f3",
+    "fingers": "Sprites/astral-kin/idle/warrior-idle-down-fingers-f3",
+    "front": "Sprites/astral-kin/idle/warrior-idle-down-front-f3",
+    "mask": "Sprites/astral-kin/idle/warrior-idle-down-mask-f3",
+    "head": "E4",
+    "neck": [
+     191.0,
+     166.0
+    ],
+    "hip": [
+     186.0,
+     262.4102564102564
+    ],
+    "hand": [
+     135.7,
+     275.46581196581195
+    ],
+    "swordAngle": 235.0,
+    "headRot": -8.0,
+    "tailRot": -22,
+    "lean": -0.0,
+    "squash": [
+     1.0,
+     0.97
+    ],
+    "ease": "in",
+    "ms": 80,
+    "fx": "sneeze"
+   },
+   {
+    "body": "Sprites/astral-kin/idle/warrior-idle-down-body-f3",
+    "fingers": "Sprites/astral-kin/idle/warrior-idle-down-fingers-f3",
+    "front": "Sprites/astral-kin/idle/warrior-idle-down-front-f3",
+    "mask": "Sprites/astral-kin/idle/warrior-idle-down-mask-f3",
+    "head": "E4",
+    "neck": [
+     191.0,
+     166.0
+    ],
+    "hip": [
+     186.0,
+     262.4102564102564
+    ],
+    "hand": [
+     135.7,
+     275.46581196581195
+    ],
+    "swordAngle": 235.0,
+    "headRot": -4.0,
+    "tailRot": -10,
+    "lean": -0.0,
+    "squash": [
+     1.0,
+     1.01
+    ],
+    "ease": "back",
+    "ms": 160,
+    "fx": ""
+   },
+   {
+    "body": "Sprites/astral-kin/idle/warrior-idle-down-body-f7",
+    "fingers": "Sprites/astral-kin/idle/warrior-idle-down-fingers-f7",
+    "front": "Sprites/astral-kin/idle/warrior-idle-down-front-f7",
+    "mask": "Sprites/astral-kin/idle/warrior-idle-down-mask-f7",
+    "head": "E2",
+    "neck": [
+     191.0,
+     166.0
+    ],
+    "hip": [
+     186.0,
+     262.4102564102564
+    ],
+    "hand": [
+     135.7,
+     275.46581196581195
+    ],
+    "swordAngle": 235.0,
+    "headRot": -0.0,
+    "tailRot": 6,
+    "lean": -0.0,
+    "squash": [
+     1.0,
+     1.0
+    ],
+    "ease": "",
+    "ms": 140,
+    "fx": ""
+   },
+   {
+    "body": "Sprites/astral-kin/idle/warrior-idle-down-body-f0",
+    "fingers": "Sprites/astral-kin/idle/warrior-idle-down-fingers-f0",
+    "front": "",
+    "mask": "Sprites/astral-kin/idle/warrior-idle-down-mask-f0",
+    "head": "E2",
+    "neck": [
+     192.0,
+     166.0
+    ],
+    "hip": [
+     186.0,
+     262.0
+    ],
+    "hand": [
+     135.7,
+     275.0
+    ],
+    "swordAngle": 235.0,
+    "headRot": -0.0,
+    "tailRot": -0.0,
+    "lean": -0.0,
+    "squash": [
+     1.0,
+     1.0
+    ],
+    "ease": "",
+    "ms": 350,
+    "fx": ""
+   },
+   {
+    "body": "Sprites/astral-kin/idle/warrior-idle-down-body-f0",
+    "fingers": "Sprites/astral-kin/idle/warrior-idle-down-fingers-f0",
+    "front": "",
+    "mask": "Sprites/astral-kin/idle/warrior-idle-down-mask-f0",
+    "head": "",
+    "neck": [
+     192.0,
+     166.0
+    ],
+    "hip": [
+     186.0,
+     262.0
+    ],
+    "hand": [
+     135.7,
+     275.0
+    ],
+    "swordAngle": 235.0,
+    "headRot": -0.0,
+    "tailRot": -0.0,
+    "lean": -0.0,
+    "squash": [
+     1.0,
+     1.0
+    ],
+    "ease": "",
+    "ms": 250,
+    "fx": ""
+   }
+  ],
+  "races": [
+   {
+    "race": "lion",
+    "heads": [
+     {
+      "name": "",
+      "sprite": "Sprites/astral-kin/idle/warrior-lion-idle-down-head",
+      "pivot": [
+       150.0,
+       166.0
+      ]
+     },
+     {
+      "name": "E1",
+      "sprite": "Sprites/astral-kin/idle/warrior-lion-idle-down-head-E1",
+      "pivot": [
+       148.0,
+       166.0
+      ]
+     },
+     {
+      "name": "E2",
+      "sprite": "Sprites/astral-kin/idle/warrior-lion-idle-down-head-E2",
+      "pivot": [
+       148.0,
+       166.0
+      ]
+     },
+     {
+      "name": "E3",
+      "sprite": "Sprites/astral-kin/idle/warrior-lion-idle-down-head-E3",
+      "pivot": [
+       148.0,
+       166.0
+      ]
+     },
+     {
+      "name": "E4",
+      "sprite": "Sprites/astral-kin/idle/warrior-lion-idle-down-head-E4",
+      "pivot": [
+       149.0,
+       166.0
+      ]
+     }
+    ],
+    "blinkSprite": "Sprites/astral-kin/idle/warrior-lion-idle-down-head-blink",
+    "blinkPivot": [
+     150.0,
+     166.0
+    ],
+    "tailSprite": "Sprites/astral-kin/idle/warrior-lion-idle-down-tail",
+    "tailPivot": [
+     186.0,
+     102.0
+    ],
+    "tailFront": false
+   },
+   {
+    "race": "rabbit",
+    "heads": [
+     {
+      "name": "",
+      "sprite": "Sprites/astral-kin/idle/warrior-rabbit-idle-down-head",
+      "pivot": [
+       98.58,
+       212.0
+      ]
+     },
+     {
+      "name": "E1",
+      "sprite": "Sprites/astral-kin/idle/warrior-rabbit-idle-down-head-E1",
+      "pivot": [
+       99.64,
+       210.94
+      ]
+     },
+     {
+      "name": "E2",
+      "sprite": "Sprites/astral-kin/idle/warrior-rabbit-idle-down-head-E2",
+      "pivot": [
+       99.64,
+       210.94
+      ]
+     },
+     {
+      "name": "E3",
+      "sprite": "Sprites/astral-kin/idle/warrior-rabbit-idle-down-head-E3",
+      "pivot": [
+       98.58,
+       210.94
+      ]
+     },
+     {
+      "name": "E4",
+      "sprite": "Sprites/astral-kin/idle/warrior-rabbit-idle-down-head-E4",
+      "pivot": [
+       99.64,
+       210.94
+      ]
+     }
+    ],
+    "blinkSprite": "Sprites/astral-kin/idle/warrior-rabbit-idle-down-head-blink",
+    "blinkPivot": [
+     96.46,
+     210.94
+    ],
+    "tailSprite": "Sprites/astral-kin/idle/warrior-rabbit-idle-down-tail",
+    "tailPivot": [
+     -50.96,
+     -18.2
+    ],
+    "tailFront": true
+   },
+   {
+    "race": "fox",
+    "heads": [
+     {
+      "name": "",
+      "sprite": "Sprites/astral-kin/idle/warrior-fox-idle-down-head",
+      "pivot": [
+       113.0,
+       185.0
+      ]
+     },
+     {
+      "name": "E1",
+      "sprite": "Sprites/astral-kin/idle/warrior-fox-idle-down-head-E1",
+      "pivot": [
+       113.0,
+       185.0
+      ]
+     },
+     {
+      "name": "E2",
+      "sprite": "Sprites/astral-kin/idle/warrior-fox-idle-down-head-E2",
+      "pivot": [
+       113.0,
+       185.0
+      ]
+     },
+     {
+      "name": "E3",
+      "sprite": "Sprites/astral-kin/idle/warrior-fox-idle-down-head-E3",
+      "pivot": [
+       113.0,
+       185.0
+      ]
+     },
+     {
+      "name": "E4",
+      "sprite": "Sprites/astral-kin/idle/warrior-fox-idle-down-head-E4",
+      "pivot": [
+       113.0,
+       185.0
+      ]
+     }
+    ],
+    "blinkSprite": "Sprites/astral-kin/idle/warrior-fox-idle-down-head-blink",
+    "blinkPivot": [
+     113.0,
+     185.0
+    ],
+    "tailSprite": "Sprites/astral-kin/idle/warrior-fox-idle-down-tail",
+    "tailPivot": [
+     -49.0,
+     94.0
+    ],
+    "tailFront": false
+   }
+  ],
+  "loop": [
+   0,
+   1
+  ],
+  "specials": [
+   {
+    "frames": [
+     2,
+     3,
+     4,
+     5,
+     6,
+     7,
+     8,
+     9,
+     10,
+     11,
+     12,
+     13,
+     14,
+     15,
+     16
+    ],
+    "weight": 0.6
+   },
+   {
+    "frames": [
+     17,
+     18,
+     19,
+     20,
+     21,
+     22,
+     23,
+     24
+    ],
+    "weight": 0.4
+   }
+  ],
+  "specialEveryMin": 6.0,
+  "specialEveryMax": 12.0
+ },
+ "idleUp": {
+  "frameW": 372,
+  "frameH": 401,
+  "loop": [
+   0
+  ],
+  "frames": [
+   {
+    "body": "Sprites/astral-kin/walk/body/warrior-walk-up",
+    "rearWalkAtlas": true,
+    "neck": [
+     186,
+     166
+    ],
+    "hip": [
+     186,
+     262
+    ],
+    "hand": [
+     291,
+     266
+    ],
+    "swordAngle": 125,
+    "squash": [
+     1,
+     1
+    ],
+    "ms": 1000
+   }
+  ],
+  "races": [
+   {
+    "race": "lion",
+    "heads": [
+     {
+      "name": "",
+      "sprite": "Sprites/astral-kin/walk/heads/warrior-lion-up",
+      "pivot": [
+       108.81,
+       183.94
+      ]
+     }
+    ],
+    "tailSprite": "Sprites/astral-kin/walk/tails/warrior-lion-up",
+    "tailPivot": [
+     28.22,
+     91.15
+    ],
+    "tailFront": true
+   },
+   {
+    "race": "rabbit",
+    "heads": [
+     {
+      "name": "",
+      "sprite": "Sprites/astral-kin/walk/heads/warrior-rabbit-up",
+      "pivot": [
+       108.5,
+       232.16
+      ]
+     }
+    ],
+    "tailSprite": "Sprites/astral-kin/walk/tails/warrior-rabbit-up",
+    "tailPivot": [
+     44.83,
+     76.21
+    ],
+    "tailFront": true
+   },
+   {
+    "race": "fox",
+    "heads": [
+     {
+      "name": "",
+      "sprite": "Sprites/astral-kin/walk/heads/warrior-fox-up",
+      "pivot": [
+       99.12,
+       181.69
+      ]
+     }
+    ],
+    "tailSprite": "Sprites/astral-kin/walk/tails/warrior-fox-up",
+    "tailPivot": [
+     42.29,
+     146.93
+    ],
+    "tailFront": true
    }
   ]
  }

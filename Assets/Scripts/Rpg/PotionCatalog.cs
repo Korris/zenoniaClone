@@ -40,6 +40,7 @@ namespace ZenoniaProto.Rpg
         {
             switch (npcId)
             {
+                case "harborNoelle": return "christmasHarbor";
                 case "healerNina":
                 case "merchantDale": return Oakhaven;
                 case "tauMira": return TauWillowbrook;
@@ -61,6 +62,7 @@ namespace ZenoniaProto.Rpg
         /// <summary>Null when this hero may buy: the seller stocks the size, works on the hero's map and stands in reach.</summary>
         public static string Refusal(string npcId, string mapId, int size, float distance)
         {
+            if ((mapId == "christmasHarbor2" || mapId == "christmasHarbor3") && npcId == "harborNoelle") mapId = "christmasHarbor";
             if (!IsSeller(npcId) || MapOf(npcId) != mapId) return "Nobody sells that here";
             if (!Sells(npcId, size)) return "Not sold here";
             if (distance > ReachUnits) return "Too far from the shop";

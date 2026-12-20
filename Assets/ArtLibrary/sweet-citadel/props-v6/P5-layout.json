@@ -1,0 +1,97 @@
+{
+ "key": [
+  0,
+  255,
+  255
+ ],
+ "items": [
+  {
+   "prop": "scpCandyFenceV",
+   "scale": 2.0,
+   "x": 40,
+   "y": 40,
+   "w": 140,
+   "h": 600
+  },
+  {
+   "prop": "scpCandyTower",
+   "scale": 2.0,
+   "x": 220,
+   "y": 40,
+   "w": 308,
+   "h": 504
+  },
+  {
+   "prop": "scpCreamBulbPlant",
+   "scale": 3.0,
+   "x": 568,
+   "y": 40,
+   "w": 249,
+   "h": 258
+  },
+  {
+   "prop": "scpGumdropPlantPink",
+   "scale": 3.0,
+   "x": 857,
+   "y": 40,
+   "w": 231,
+   "h": 258
+  },
+  {
+   "prop": "scpGumdropPlantPurple",
+   "scale": 3.0,
+   "x": 1128,
+   "y": 40,
+   "w": 255,
+   "h": 258
+  },
+  {
+   "prop": "scpFlowerBushPink",
+   "scale": 3.0,
+   "x": 40,
+   "y": 680,
+   "w": 327,
+   "h": 234
+  },
+  {
+   "prop": "scpFlowerSmallYellow",
+   "scale": 3.0,
+   "x": 407,
+   "y": 680,
+   "w": 171,
+   "h": 129
+  },
+  {
+   "prop": "scpFlowerSmallWhite",
+   "scale": 3.0,
+   "x": 618,
+   "y": 680,
+   "w": 192,
+   "h": 129
+  },
+  {
+   "prop": "scpFlowerSmallPink",
+   "scale": 3.0,
+   "x": 850,
+   "y": 680,
+   "w": 180,
+   "h": 129
+  },
+  {
+   "prop": "scpFlowerPatchPink",
+   "scale": 3.0,
+   "x": 1070,
+   "y": 680,
+   "w": 177,
+   "h": 108
+  },
+  {
+   "prop": "scpFlowerPatchWhite",
+   "scale": 3.0,
+   "x": 1287,
+   "y": 680,
+   "w": 177,
+   "h": 108
+  }
+ ]
+}

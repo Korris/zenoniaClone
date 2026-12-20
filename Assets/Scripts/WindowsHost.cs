@@ -51,6 +51,7 @@ namespace ZenoniaProto
             TradeRequestWindow.Create(canvas);
             TradeWindow.Create(canvas);
             SettingsWindow.Create(canvas);
+            ReturnToTownPrompt.Create(canvas); // dead local hero: "Return to town" (19/12/2026)
             PetWindow.Create(canvas);
             PetGachaWindow.Create(canvas);
             CaptureMarker.Create(canvas);

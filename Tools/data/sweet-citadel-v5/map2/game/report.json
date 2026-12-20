@@ -1,0 +1,119 @@
+{
+ "walkable": 5458,
+ "closed": 12,
+ "checks": {
+  "westToBoss": 209,
+  "bossToEastPad": 56,
+  "castleDoor": 13,
+  "westToBossFields": [
+   "F4A",
+   "F5A",
+   "F5B",
+   "F6A"
+  ],
+  "density": {
+   "counts": {
+    "trees": 49,
+    "hedgeBushes": 642,
+    "fences": 30,
+    "meadowFlowers": 670
+   },
+   "decorTotal": 1354,
+   "blockingProps": 69,
+   "openGrassPct": 69.0,
+   "bushPct": 12.2,
+   "treePct": 18.8,
+   "areas": {
+    "bossPlazaCastle": 86.4,
+    "rewardGarden": 91.3,
+    "golemFieldsW": 64.5,
+    "macaronS": 73.1,
+    "knightFields": 70.2,
+    "mainRoadCorridor": 70.4,
+    "restClearings": 97.0
+   }
+  }
+ },
+ "zones": [
+  {
+   "type": "sweetMacaronHopper",
+   "field": "F4A",
+   "lv": 22,
+   "count": 8,
+   "x": 18,
+   "y": 66,
+   "w": 16,
+   "h": 16
+  },
+  {
+   "type": "sweetMacaronHopper",
+   "field": "F4B",
+   "lv": 22,
+   "count": 4,
+   "x": 2,
+   "y": 77,
+   "w": 12,
+   "h": 10
+  },
+  {
+   "type": "sweetSugarKnight",
+   "field": "F5A",
+   "lv": 23,
+   "count": 8,
+   "x": 63,
+   "y": 61,
+   "w": 19,
+   "h": 19
+  },
+  {
+   "type": "sweetSugarKnight",
+   "field": "F5B-1",
+   "lv": 23,
+   "count": 3,
+   "x": 52,
+   "y": 65,
+   "w": 6,
+   "h": 11
+  },
+  {
+   "type": "sweetSugarKnight",
+   "field": "F5B-2",
+   "lv": 23,
+   "count": 3,
+   "x": 43,
+   "y": 62,
+   "w": 5,
+   "h": 13
+  },
+  {
+   "type": "sweetRoyalCakeGolem",
+   "field": "F6A",
+   "lv": 24,
+   "count": 8,
+   "x": 6,
+   "y": 25,
+   "w": 16,
+   "h": 17
+  },
+  {
+   "type": "sweetRoyalCakeGolem",
+   "field": "F6B",
+   "lv": 24,
+   "count": 4,
+   "x": 8,
+   "y": 9,
+   "w": 11,
+   "h": 11
+  }
+ ],
+ "props": 69,
+ "decor": 1354,
+ "castle": {
+  "base": "scc2CastleBase",
+  "top": "scc2CastleTop",
+  "x": 48.106,
+  "y": 18.432,
+  "scale": 2.0729,
+  "sortY": 15.258
+ }
+}

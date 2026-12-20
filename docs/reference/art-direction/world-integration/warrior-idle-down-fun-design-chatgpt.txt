@@ -1,0 +1,247 @@
+Chat Tan Pham "Thiết kế idle chiến binh" https://chatgpt.com/c/6b221849-54ec-83ec-a779-8a3f35a95156 (16/12/2026). Người dùng chê idle v1 (chỉ xoay lớp) là chán; ChatGPT tự thiết kế idle vui nhộn.
+Đã đọc world-art-direction-rules.md. Tôi sẽ giữ nguyên thiết kế Warrior V2.3 đã duyệt, tuân thủ Cozy Fantasy Painterly Cel — Soft World-Integrated Edition, không đổi màu nhận diện, tỉ lệ đầu/thân, trang phục hay cách tô. Chỉ sáng tạo lại diễn xuất của nhân vật. 
+world-art-direction-rules(2).md
+Warrior Idle V3 — Little Hero, Big Sword
+Ý tưởng chủ đạo: một chiến binh tí hon rất thích tỏ ra oai phong, nhưng bản tính thú con nghịch ngợm luôn lộ ra.
+Tôi không chọn kiểu idle nghiêm túc đứng thở, cũng không chọn nhảy liên tục như mascot. Warrior cần có cá tính, có những tình huống gây cười nhỏ và bất ngờ.
+Idle chính — Nhún vai ra oai
+2,6 giây. Nhún gối nhẹ, ưỡn ngực, chống nắm tay trái lên hông, hất cằm tự tin rồi thả lỏng. Áo choàng, tai và đuôi chuyển động trễ theo thân.
+Nghịch 1 — Kiếm nặng quá!
+1,8 giây. Thử nâng kiếm lên ra oai nhưng bị sức nặng của kiếm kéo chúi người xuống, giật mình, lấy lại thăng bằng rồi cười ngượng như chưa có chuyện gì xảy ra.
+Nghịch 2 — Hắt xì thú con
+1,4 giây. Bất chợt nhăn mũi, ngửa đầu lấy hơi, hắt xì mạnh làm cả người nhún xuống, tai và đuôi nảy lên. Sau đó chớp mắt ngơ ngác.
+Cái vui nằm ở sự đối lập giữa bộ trang phục chiến binh hoàng gia rất oai và hành vi đáng yêu của một thú con.
+1. Danh sách 8 khung thân dùng chung
+Tính cả thân idle V2.3 hiện tại, chỉ cần 8 khung thân tổng cộng, tức vẽ mới 7 khung cho hướng xuống.
+Quy ước: H = chiều cao nhân vật chuẩn 160 px trên màn hình, không tính phần tai thỏ nhô cao.
+Khung
+Tên
+Tư thế cần vẽ
+Vị trí kiếm
+B0
+Neutral
+Giữ nguyên thân V2.3 đã duyệt.
+Chéo xuống trái ảnh như hiện tại.
+B1
+Crouch
+Hai gối khuỵu nhẹ, vai hạ 3% H, thân hơi thu lại, áo choàng chùng xuống.
+Hạ thấp theo tay.
+B2
+Proud
+Ưỡn ngực, vai mở rộng, tay trái chống hông, thân vươn cao 2% H. Áo choàng hơi bung.
+Tay phải giữ kiếm thấp cạnh thân.
+B3
+Lift
+Tay phải co khuỷu nâng kiếm lên, thân hơi ngả về phía đối diện để cân bằng.
+Lưỡi kiếm chéo lên bên trái ảnh, không che mặt.
+B4
+Too Heavy
+Thân chúi về phía kiếm khoảng 10°, gối khuỵu, tay trái dang ra giữ thăng bằng.
+Kiếm chúc xuống sát đất.
+B5
+Recover
+Giật thân ngược lại khoảng 7°, tay trái giơ ngang, vai và áo choàng hất theo quán tính.
+Kiếm trở về góc idle nhưng cao hơn một chút.
+B6
+Sneeze Windup
+Ngực phồng, vai nâng, thân ngả sau, tay trái đưa lên gần miệng nhưng không che vùng ghép cổ.
+Giữ thấp bên trái ảnh.
+B7
+Achoo
+Thân gập tới trước 10–12°, gối khuỵu sâu, tay trái trước miệng, áo choàng bật ra sau.
+Chúc xuống theo chuyển động thân.
+Không cần vẽ kiếm dính vào bất kỳ khung thân nào. Cả ba động tác đều dùng kiếm rời hiện có, không đổi tay, không thả kiếm.
+2. Timeline idle chính — Nhún vai ra oai
+2.600 ms
+4 đoạn · 3 khung thân
+B0
+B1
+B2
+B0
+Đường cong độ cao của thân: nhún xuống, bật lên hơi quá đích, giữ dáng tự tin rồi thả lỏng.
+Thời gian
+Khung
+Diễn xuất và easing
+0–800 ms
+B0
+Đứng thư giãn, thở nhẹ.
+800–1.000 ms
+B1
+Nhún lấy đà, EaseInQuad.
+1.000–1.220 ms
+B2
+Ưỡn ngực nhanh, EaseOutBack, vượt đích 10%.
+1.220–2.000 ms
+B2
+Giữ dáng oai, cằm nâng 4°, cười tự tin.
+2.000–2.600 ms
+B0
+Thả lỏng, EaseInOutSine.
+Chân không rời mặt đất. Không phóng to thu nhỏ toàn bộ nhân vật để giả chuyển động thở.
+3. Timeline động tác nghịch 1 — Kiếm nặng quá!
+1.800 ms
+Heavy Sword Surprise
+B1
+B3
+B4
+B5
+B2
+B0
+Lấy đà → Nâng kiếm → Chúi người → Chống chới → Giả vờ ra oai → Idle
+Thời gian
+Khung
+Diễn xuất
+0–180 ms
+B1
+Nhún lấy sức.
+180–600 ms
+B3
+Nâng kiếm 35–45° so với góc idle, EaseInOutQuad.
+600–980 ms
+B4
+Kiếm tụt nhanh, thân chúi theo, EaseInCubic. Giữ vẻ mặt hoảng khoảng 250 ms.
+980–1.280 ms
+B5
+Giật người lấy thăng bằng, EaseOutBack.
+1.280–1.600 ms
+B2
+Cười ngượng, cố tạo dáng oai phong.
+1.600–1.800 ms
+B0
+Trở về idle.
+Điểm gây cười quan trọng nhất là sau khi suýt mất thăng bằng, nhân vật lập tức chống hông làm như mình vừa biểu diễn thành công.
+Động tác này phải giống đang nghịch kiếm, không giống animation tấn công. Không có trail, hitbox, sát thương hay hiệu ứng chém.
+4. Timeline động tác nghịch 2 — Hắt xì thú con
+1.400 ms
+Little Achoo!
+B6
+B7
+B5
+B0
+Nhăn mũi, lấy hơi → Hắt xì → Nảy ngược → Ngơ ngác
+Thời gian
+Khung
+Diễn xuất
+0–500 ms
+B6
+Ngửa đầu 8°, nhắm mắt, hơi run hai nhịp khi lấy hơi.
+500–720 ms
+B7
+Hắt xì đột ngột, đầu gật tới 12°, thân hạ 5% H. EaseInExpo ở nhịp đầu.
+720–900 ms
+B5
+Nảy người lên, vượt đích 10–12%, EaseOutBack.
+900–1.400 ms
+B0
+Mắt mở tròn ngơ ngác rồi trở lại bình thường.
+Có thể thêm âm thanh hắt xì rất nhỏ, dễ thương. Không cần VFX để động tác vẫn đọc rõ.
+5. Biến thể đầu cho cả ba loài
+Mỗi loài cần 4 biến thể đầu mới, ngoài đầu V2.3 hiện có.
+ID
+Biểu cảm
+Sử dụng
+E0
+Mặt nguyên bản V2.3
+Idle mặc định
+E1
+Mắt cong nhẹ, cười tự tin
+Ra oai, cười ngượng
+E2
+Mắt mở to, miệng chữ O
+Kiếm nặng, ngơ ngác
+E3
+Mắt nhắm, mũi hơi nhăn
+Lấy hơi hắt xì, chớp mắt
+E4
+Mắt nhắm tít, miệng hắt xì
+Cao trào hắt xì
+Tổng cộng 12 biến thể đầu mới cho 3 loài. Chỉ sửa vùng biểu cảm trên đầu đã duyệt, không vẽ lại tóc, đổi màu mắt, thay hình tai hoặc kích thước đầu.
+6. Diễn xuất riêng theo loài
+Đây là phần giúp cùng một animation thân nhưng mỗi loài vẫn có cá tính khác nhau.
+Sư tử — Oai phong nhưng vụng về
+Khi ra oai, đuôi cong lên 12°. Khi kiếm kéo chúi người, đuôi giật lên 25° để cân bằng. Khi hắt xì, bờm và đuôi nảy nhẹ, trễ 100 ms so với thân.
+Thỏ — Ngây thơ và lanh lợi
+Khi ra oai, tai dựng cao hơn. Khi giật mình, hai tai bật dựng. Khi hắt xì, tai cụp về phía trước rồi bật ngược lại. Đuôi tròn nảy 2–3 px, không xoay qua lại như đuôi sư tử.
+Cáo — Tinh nghịch và láu lỉnh
+Khi ra oai, đuôi xòe nhẹ sang bên. Khi kiếm kéo chúi người, đuôi vểnh ngược để cân bằng. Khi hắt xì, tai cụp và đuôi quất nhẹ một nhịp rồi hồi về.
+Loài
+Biến thể bổ sung cần vẽ
+Sư tử
+Không cần thêm, dùng transform đầu và đuôi.
+Thỏ
+2 biến thể tai: dựng giật mình và cụp khi hắt xì.
+Cáo
+1 biến thể tai cụp, 1 biến thể đuôi vểnh cong.
+Tai thỏ và cáo có thể sửa trực tiếp trên lớp đầu tương ứng thay vì tách thêm hệ thống layer mới.
+7. Quy tắc ghép lớp trong Unity
+Thông số
+Giá trị đề xuất
+NeckAnchor
+Riêng từng khung B0–B7
+TailAnchor
+Riêng từng khung B0–B7
+WeaponAnchor
+Theo tâm nắm tay phải từng khung
+Head pivot
+Tâm cằm / cổ
+Tail pivot
+Gốc đuôi
+Độ trễ đầu
+50–70 ms
+Độ trễ đuôi
+90–130 ms
+Biên độ nhún thường
+3–5 px ở cỡ game
+Biên độ nhún hắt xì
+8 px ở cỡ game
+Ground pivot
+Cố định
+Root motion
+Không
+Easing áp dụng cho các lớp rời và offset chuyển động; thân raster chuyển theo keyframe đã vẽ, không dùng crossfade gây bóng ma.
+Bóng tiếp xúc luôn bám chân, lấy màu theo profile map. Giữ hướng sáng trên trái, không thêm shader chỉnh màu hay làm mềm sprite, đúng luật Asset-First. 
+world-art-direction-rules(2).md
+8. Quy tắc ngẫu nhiên
+Idle chính lặp mỗi 2,6 giây.
+Sau mỗi động tác nghịch, random khoảng nghỉ 6–12 giây.
+Xác suất nghịch kiếm: 60%.
+Xác suất hắt xì: 40%.
+Không thực hiện cùng một động tác nghịch quá hai lần liên tiếp.
+Các nhân vật online lệch pha nhau.
+Khi người chơi di chuyển hoặc dùng skill, ngắt idle nghịch ngay, không khóa điều khiển.
+9. Khối lượng sản xuất
+Khung thân dùng chung
+8
+1 có sẵn + 7 mới
+Biến thể biểu cảm mới
+12
+4 × 3 loài
+Biến thể tai / đuôi mới
+4
+Kiếm cần vẽ mới
+0
+10. Đánh giá thiết kế dự kiến
+Tiêu chí
+Điểm dự kiến
+Sáng tạo
+9,5
+Vui nhộn
+9,6
+Dễ thương
+9,5
+Cá tính Warrior
+9,4
+Đọc rõ ở cỡ 160 px
+9,3
+Khả năng tái sử dụng cho 3 loài
+9,8
+Chi phí sản xuất
+9,4
+Tổng
+9,50/10
+Đây là điểm đánh giá ý tưởng, chưa phải điểm nghiệm thu animation thực tế. Phạm vi hiện tại là idle hướng xuống; nên hoàn thiện hướng này và kiểm trong game trước khi nhân rộng sang ba hướng còn lại.
+Chốt phương án Idle V3 — Little Hero, Big Sword. Tôi đặc biệt ưu tiên động tác nghịch kiếm, vì nó tạo ra cá tính riêng cho class Warrior thay vì chỉ là một animation dễ thương mà class nào cũng có thể sử dụng.
+Cho đến nay, cuộc hội thoại này có hữu ích với bạn không?
+ChatGPT có thể mắc lỗi. Hãy kiểm tra thông tin quan trọng.
+Phản hồi mới nhất
+Medium

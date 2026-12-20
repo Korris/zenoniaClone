@@ -28,8 +28,21 @@ namespace ZenoniaProto
             loaded = true;
             try
             {
-                musicOn = PlayerPrefs.GetInt(MusicKey, 1) != 0;
+                // Preview music for this launch only, without changing the saved toggle.
+                musicOn = PlayerPrefs.GetInt(MusicKey, 1) != 0 ||
+                    (!ReleaseBuild.IsRelease && System.Array.IndexOf(System.Environment.GetCommandLineArgs(), "--preview-music") >= 0);
                 sfxOn = PlayerPrefs.GetInt(SfxKey, 1) != 0;
+                // Isolated, non-interactive SFX review. Never write these flags to the player's settings.
+                if (!ReleaseBuild.IsRelease)
+                {
+                    var args = System.Environment.GetCommandLineArgs();
+                    int capture = System.Array.IndexOf(args, "--record-compare");
+                    if (capture >= 0 && capture+1 < args.Length && args[capture+1] == "inferno")
+                    {
+                        musicOn = false;
+                        sfxOn = true;
+                    }
+                }
             }
             catch (System.Exception e) { Debug.LogWarning("[ZenoniaProto] could not read the sound settings: " + e.Message); } // keep both on
         }

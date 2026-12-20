@@ -116,7 +116,7 @@ namespace ZenoniaProto
         {
             if (!string.IsNullOrEmpty(name))
                 for (int i = 0; i < HeroClassDef.All.Length; i++)
-                    if (string.Equals(HeroClassDef.All[i].Name, name, StringComparison.OrdinalIgnoreCase)) return i;
+                    if (string.Equals(HeroClassDef.All[i].Name, name, StringComparison.OrdinalIgnoreCase)) return (int)HeroClassDef.All[i].Id;
             return 0;
         }
     }

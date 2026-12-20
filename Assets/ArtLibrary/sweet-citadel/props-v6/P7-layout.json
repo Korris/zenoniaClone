@@ -1,0 +1,25 @@
+{
+ "key": [
+  0,
+  255,
+  255
+ ],
+ "items": [
+  {
+   "prop": "scc2PinkPillar",
+   "scale": 1.0,
+   "x": 40,
+   "y": 40,
+   "w": 455,
+   "h": 933
+  },
+  {
+   "prop": "scpPlazaDecalFlower",
+   "scale": 2.5,
+   "x": 535,
+   "y": 40,
+   "w": 960,
+   "h": 652
+  }
+ ]
+}

@@ -2,7 +2,7 @@
 holding pose, chat https://chatgpt.com/c/6b1ff256-51f0-83e8-bb24-6290d9727857, spec plans/261214-astral-kin-sword/raw/akw-sword-spec-v1.1.txt).
 
 Spec V1.1 (ChatGPT, locked): right hand always; held low at the side, tip diagonally down; screen angle of grip -> tip (0 up, 90 right,
-180 down, 270 left): idle down 235 FRONT, up 125 BEHIND, left 125 BEHIND, right 235 FRONT; walk F1-F8 swing +-10 deg (table WALK);
+180 down, 270 left): idle down 235 FRONT, up 125 BEHIND, left 110 FRONT (idle override), right 250 FRONT; walk F1-F8 swing +-10 deg (table WALK);
 length 50 % H = 192 cell px; grip point 40 % down the grip from the guard. Front: fingers drawn over the grip (hand overlay cut from the
 body's own fist pixels); behind: the body covers the grip. No flip: left is its own direction.
 
@@ -26,7 +26,8 @@ DATA = os.path.join(RES, "Data", "astral-kin", "warrior-walk.json")
 CW, CH, SOLE = 420, 470, 460
 LENGTH = 192.0                      # spec: 50 % H (H 384)
 GRIP_SRC_Y = 308.0                  # source rows: guard ends ~280, grip leather 280-350 -> 40 % from the guard
-IDLE_ANGLE = {"down": 235, "up": 125, "left": 150, "right": 235}  # left: Spec V1.3 (blade down under the cape hem)
+IDLE_ANGLE = {"down": 235, "up": 125, "right": 250}
+IDLE_ANGLE["left"] = 360 - IDLE_ANGLE["right"]  # Mirror the idle tilt.
 FRONT = {"down": True, "up": False, "left": False, "right": True}
 WALK = {"down": [245, 242, 235, 228, 225, 228, 235, 242], "right": [245, 242, 235, 228, 225, 228, 235, 242],
         "up": [115, 118, 125, 132, 135, 132, 125, 118], "left": [160, 157, 153, 147, 143, 147, 153, 157]}  # left: Spec V1.3

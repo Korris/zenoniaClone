@@ -217,7 +217,7 @@ namespace ZenoniaProto
         {
             HeroController hero = FindHero(info.PlayerId);
             bool dead = info.Hp == 0, otherMap = info.MapId != myMap, away = otherMap || hero == null;
-            HeroClassDef cls = info.HeroClass < HeroClassDef.All.Length ? HeroClassDef.All[info.HeroClass] : null;
+            HeroClassDef cls = info.HeroClass < HeroClassDef.ById.Length ? HeroClassDef.ById[info.HeroClass] : null;
             if (hero != null) r.Portrait.Show(hero); else r.Portrait.ShowPainted(cls); // out of sight: this client has no look for them
             r.Portrait.SetTint(dead ? Dim : Color.white);
             r.Skull.enabled = dead;

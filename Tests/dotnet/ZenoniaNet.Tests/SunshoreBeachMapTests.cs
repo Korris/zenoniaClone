@@ -101,7 +101,7 @@ public class SunshoreBeachMapTests
         Assert.Contains("case SunshoreBeach2Id: return SunshoreBeach2;", src);
         Assert.Contains("case SunshoreBeach2Id: return MonsterDef.SunSuncrestColossus;", src);
         Assert.Contains("case SunshoreBeach2Id: return SuncrestColossusTile;", src);
-        Assert.Contains("|| mapId == SunshoreBeach2Id; }", src);
+        Assert.Contains("|| mapId == SunshoreBeach2Id || mapId == SweetCitadel1Id || mapId == SweetCitadel2Id; }", src);
         Assert.Contains("SunshoreBeach1Id = \"" + SunshoreBeach1Map.MapId + "\"", src);
         Assert.Contains("SunshoreBeach2Id = \"" + SunshoreBeach2Map.MapId + "\"", src);
         Match bm = Regex.Match(src, @"SuncrestColossusTile = new Vector2Int\((\d+), (\d+)\)");

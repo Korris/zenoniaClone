@@ -122,6 +122,8 @@ namespace ZenoniaProto
             return GameSession.Hero == null;
         }
 
+        static bool IsHarborOverview => MapRegistry.Current is ChristmasHarbor2Map || MapRegistry.Current is ChristmasHarbor3Map;
+
         void Update()
         {
             if (cam == null) return;
@@ -131,8 +133,9 @@ namespace ZenoniaProto
             pinch = 1f;
             if (notches != 0f || pinched != 1f)
             {
-                target = Mathf.Clamp(target * Mathf.Pow(1f - NotchStep, notches) * pinched, RangeMin(minimum), RangeMax(MaxFactor)); // wheel up = smaller view = closer
-                if (savePreference)
+                float limit = IsHarborOverview ? MaxFactorForMap(DevStartConfig.CameraViewHeight()*.5f) : RangeMax(MaxFactor);
+                target = Mathf.Clamp(Mathf.Min(target,limit) * Mathf.Pow(1f - NotchStep, notches) * pinched, RangeMin(minimum), limit);
+                if (savePreference && !IsHarborOverview)
                     try { PlayerPrefs.SetFloat(PrefKey, target); PlayerPrefs.Save(); } catch (Exception) { /* prefs are a convenience */ }
             }
             float defaultHalf = DevStartConfig.CameraViewHeight() * 0.5f;
@@ -175,6 +178,7 @@ namespace ZenoniaProto
             // 13/12/2026 (user: "sao lần nào cũng khóa zoom"): FitToMap caps at the half-height it is given, so fit was always <= 1 and zoom-out stopped
             // at the default view on every flat map. The uncapped map fit lets the wheel zoom out up to MaxFactor or the map edge.
             float fit = CameraFollow.MapFitHalf(cam.aspect) / defaultHalf;
+            if (IsHarborOverview) return fit;
             return Mathf.Max(minimum, Mathf.Min(MaxFactor * UnitZoomOutBoost, fit));
         }
     }

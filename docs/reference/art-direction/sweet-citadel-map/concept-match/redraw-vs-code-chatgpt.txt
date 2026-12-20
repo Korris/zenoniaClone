@@ -1,0 +1,604 @@
+ghi đúng mục cần sửa).
+2m 27s 동안 처리함
+ChatGPT 답변:
+ASTRAL KIN – Asset-First World Integration
+Tôi đã đọc toàn bộ world-art-direction-rules.md, bao gồm 14 phần từ mục 0 đến mục 13 và Sổ lỗi mỹ thuật.
+Tôi đồng ý với hướng xử lý của người chơi: ưu tiên sửa trực tiếp sprite và texture nếu vấn đề nằm ở bản thân hình vẽ. Không dùng shader, ambient tint hoặc color grading để bù đắp lỗi mỹ thuật của asset.
+Trong file hiện tại, mục 6 và mục 10 đang ưu tiên chỉnh ánh sáng, shader và màu toàn cảnh trước khi sửa sprite gốc. Tôi đề xuất đảo lại thứ tự này. Cách cũ có thể cải thiện Sweet Citadel nhưng đồng thời làm mất cân bằng màu sắc của Sunshore, Frost Hollow và những map phát triển sau này.
+world-art-direction-rules.md
+world-art-direction-rules.md
+Nguyên tắc mới cho Astral Kin nên là:
+Asset-First: Chất lượng nét vẽ, màu sắc, chất liệu và đổ khối phải được giải quyết ngay trên asset gốc.
+Map-Specific Environment: Mỗi map có ánh sáng, không khí và hiệu ứng môi trường riêng.
+Shared Technology: Dùng chung hệ thống kỹ thuật, nhưng không áp đặt cùng một công thức màu lên mọi map.
+Vẫn giữ nguyên phong cách chính thức Vivid Chibi Soft Cel — World-Integrated Edition, không đổi sang pixel art, không làm nhạt toàn cảnh, không thiết kế lại hero.
+1. Phân loại thành ba nhóm A, B, C
+A
+ASSET – Vẽ và sửa asset gốc
+Nét vẽ, màu, chất liệu, đổ khối, texture nền, HUD.
+ChatGPT / Art Production
+B
+MAP LOCAL – Code và thiết lập riêng từng map
+Ánh sáng môi trường, màu nguồn sáng, không khí, mật độ particle, bóng theo biome.
+Claude / Unity Environment
+C
+CORE – Hệ thống kỹ thuật dùng chung
+Hệ thống bóng, sorting, particle engine, animation, HUD logic và khả năng đọc chiến đấu.
+Claude / Unity Core
+Nhóm A – Những thứ NÊN VẼ LẠI hoặc sửa trực tiếp asset
+Đây là nhóm cần ưu tiên nhất. Những lỗi này không nên được xử lý bằng chỉnh màu runtime.
+Hạng mục
+Asset cần sửa
+Nội dung
+Ưu tiên
+Hero trông như sticker
+Hero Warrior sư tử
+Nét, shading, mật độ chi tiết
+P0
+Vùng tối hero quá lạnh
+Sprite hero
+Vẽ lại màu bóng theo vật liệu
+P0
+Hero quá nhiều chi tiết
+Sprite hero
+Gộp chi tiết nhỏ thành khối lớn
+P0
+Cỏ quá rực
+Ground texture Sweet Citadel
+Giảm xanh vàng gắt, tăng biến thiên tự nhiên
+P0
+Bãi đất đều màu
+Texture các bãi quái
+Thêm mảng sáng tối mềm
+P0
+Boss lẫn vào sân hồng
+Duchess và texture sân
+Tách màu, tương phản cục bộ
+P0
+Mối nối, bóng ma
+Ground texture
+Vá trực tiếp vùng lỗi
+P0
+Viền quái
+Sugar Knight và quái khác
+Chỉnh nét có chọn lọc nếu còn lệch
+P1
+HUD quá glossy
+UI sprite / UI atlas
+Vẽ lại khung và chất liệu
+P1
+Prop
+Cây, bụi, đá, đèn
+Giữ nguyên, chỉ sửa asset thực sự lệch
+P2
+A01. Hero Warrior sư tử
+Điểm hiện tại: 7,6/10 · Mục tiêu: ≥ 9/10
+Đây là asset cần sửa trước tiên vì hero sẽ xuất hiện trong tất cả các map. Nếu sprite hero chưa đạt chuẩn, việc chỉnh shader cho từng map sẽ trở thành công việc kéo dài mãi.
+Thuộc tính
+Cách sửa trên sprite gốc
+Thiết kế
+Giữ 100% nhận diện đã duyệt
+Tóc xanh
+Giữ màu xanh, gom highlight thành mảng lớn
+Vùng bóng tóc
+Xanh tím có độ ấm vừa phải, không chuyển sang hồng
+Da và lông
+Dùng bóng ấm nhẹ theo vật liệu
+Giáp
+Giảm các đường khắc và chi tiết quá nhỏ
+Phụ kiện
+Giảm chi tiết phụ 15–25%, giữ biểu tượng nhận diện
+Nét trong
+Giảm khoảng 20%
+Highlight kim loại
+Thu nhỏ 15–20%
+Đổ khối
+3–4 tầng sáng tối rõ ràng
+Cạnh sắc / mềm
+60% / 40%
+Viền ngoài
+1,2–1,8 px ở kích thước hiển thị 720p
+Ánh sáng vẽ sẵn
+Trên trái màn hình
+Kích thước, pivot
+Giữ đúng chuẩn V6.2 và thiết lập đã duyệt
+Các thông số này bám theo mục 3, 4 và 6 của file luật.
+world-art-direction-rules.md
+world-art-direction-rules.md
+Lưu ý quan trọng: Hero dùng chung nhiều biome nên không được vẽ hero ám vàng như ánh sáng riêng của Sweet Citadel. Vùng tối cần có màu theo chất liệu, hơi ấm hoặc trung tính, đủ linh hoạt để đặt trên tuyết, bãi biển, làng và lâu đài.
+Không sửa bằng cách giảm alpha, blur sprite, đổi màu tóc hay tô nâu tím đồng loạt toàn nhân vật.
+A02. Ground texture – Cỏ Sweet Citadel
+Ưu tiên P0 – Sửa texture, không dùng material tint
+Qua ảnh chơi thực tế, cỏ vẫn có cảm giác xanh vàng khá gắt và những họa tiết lá hình sao lặp lại quá rõ.
+Nội dung
+Mức điều chỉnh thử nghiệm
+Độ rực nền cỏ
+Giảm khoảng 10–15% về cảm nhận thị giác
+Highlight vàng chanh
+Giảm 15–25% cường độ tương phản
+Họa tiết lá hình sao
+Giảm khoảng 20–30% mật độ
+Nét cỏ
+Nhỏ hơn, bất quy tắc hơn
+Biến thiên màu
+Xanh trung tính xen xanh vàng ấm
+Bóng cỏ
+Mềm, tự nhiên, không tạo vệt tối cứng
+Hoa nhỏ đã vẽ trên nền
+Giữ ở mật độ vừa phải
+Bố cục và mép đường
+Giữ nguyên
+Bảng màu thử nghiệm dành riêng cho Sweet Citadel:
+Bóng cỏ
+#5C8B3F
+Midtone tối
+#739F42
+Màu chính
+#88B54A
+Midtone sáng
+#A2C455
+Highlight
+#B7CE63
+Đây là bảng màu định hướng, không phải yêu cầu thay thế toàn bộ pixel cỏ bằng năm mã màu cố định.
+Không được tô tối bụi dùng làm vách chặn. Mật độ cây, hàng bụi thấp và bố cục Open Landscape V5.1 tiếp tục được giữ theo mục 8.
+world-art-direction-rules.md
+A03. Ground texture – Bãi đất cát
+Các bãi Macaron, Sugar Knight và Golem hiện có nhiều khoảng vàng cam khá đồng đều. Chúng dễ đọc gameplay nhưng chưa có chất liệu và chiều sâu như ảnh tham chiếu bãi biển.
+Cần vẽ trực tiếp trên texture:
+Nội dung
+Điều chỉnh
+Màu vàng cam
+Dịu hơn khoảng 8–12%
+Mảng sáng tối
+Thêm biến thiên mềm, biên độ khoảng 5–8%
+Vết cọ
+Nhẹ, bất quy tắc
+Vụn bánh
+Nhỏ, thưa, không cạnh tranh với quái
+Viền cỏ
+Tự nhiên, rõ ranh giới
+Đường đất xuyên bãi
+Giữ đường đi, giảm cảm giác nổi cao như bánh đặt lên cát
+Mối nối
+Xóa toàn bộ bóng ma, vệt cắt và vệt sáng bất thường
+Sáng
+#FFE9B5
+Cát chính
+#F8D38D
+Midtone
+#E8B16B
+Đường đất
+#DCA36B
+Bóng mép
+#BD884D
+Không áp dụng bảng màu này cho cát Sunshore. Sunshore có bảng màu riêng.
+A04. Duchess Marzipan và sân boss
+Điểm hiện tại: 7,9/10 (tạm tính) · Mục tiêu: ≥ 9/10
+Vấn đề không chỉ nằm ở sprite Duchess mà còn nằm ở hoa văn lớn và độ rực của sàn hồng.
+Asset
+Cần sửa
+Váy Duchess
+Tăng phân cấp sáng tối giữa các lớp vải
+Đường bao boss
+Tím mận hoặc hồng nâu theo vật liệu
+Trang trí vàng
+Giữ nhận diện, highlight nhỏ và có chủ đích
+Khuôn mặt
+Giữ rõ nét, tránh chìm vào tóc và trang phục
+Sân cẩm thạch hồng
+Giảm độ rực khoảng 5–10%
+Hoa văn trung tâm
+Giảm tương phản khoảng 10–20%
+Viền vàng hoa văn
+Dịu hơn trang sức của boss
+Không đổi Duchess sang màu khác hoàn toàn. Không thêm viền đen hoặc aura phát sáng liên tục để cưỡng ép tách boss khỏi nền.
+Nên thử sửa sân trước, sau đó kiểm tra lại Duchess trong game. Nếu boss đã nổi bật thì chỉ cần chỉnh sprite rất ít.
+A05. Sugar Knight và các quái khác
+Sugar Knight đang có mức hòa nhập 8,3/10, tốt hơn hero đáng kể.
+Chưa cần vẽ lại hàng loạt quái. Sau khi sửa hero, ground và hệ thống bóng, mới đánh giá lại.
+Nếu vẫn chưa đạt 9/10, chỉ chỉnh vùng bóng, nét trong, highlight và mật độ chi tiết. Giữ thiết kế, tỷ lệ, kích thước, vũ khí và animation đã duyệt.
+Mục 7 hiện ghi quái làm lại phải là thiết kế mới. Cần phân biệt rõ việc thiết kế quái mới với việc sửa kỹ thuật mỹ thuật trên quái đã duyệt.
+A06. HUD
+HUD cần được vẽ lại dưới dạng UI sprite hoặc UI atlas, không sử dụng shader giảm glossy.
+Thành phần
+Điều chỉnh trực tiếp asset
+Khung HP/MP/EXP
+Bớt hiệu ứng kính bóng
+Khung minimap
+Viền kem xanh dịu, giảm độ dày thị giác
+Khung nút skill
+Giảm highlight trắng lớn
+Khung menu
+Xanh navy, kem ngà, vàng dịu
+Icon skill
+Giữ màu nhận diện, không làm nhạt
+Khung boss HP
+Mỏng, rõ, trang trí vừa đủ
+Nút tương tác
+Giữ cùng chất liệu với bộ HUD
+Dùng chung một HUD theo nhận diện thương hiệu Astral Kin trên mọi map, không làm riêng HUD màu hồng cho Sweet Citadel hay HUD trắng xanh cho Frost Hollow.
+File hiện tại cũng quy định rõ UI phải được ChatGPT vẽ hoặc cắt từ mockup, không tự vẽ giao diện bằng code.
+world-art-direction-rules.md
+Nhóm B – Làm bằng code nhưng chỉ áp dụng riêng từng map
+Nhóm này không có nhiệm vụ sửa lỗi màu sắc của asset. Nó có nhiệm vụ mô phỏng ánh sáng, thời tiết và không khí đặc trưng của từng biome.
+B01. Xây dựng Map Environment Profile
+Đề xuất Claude tạo một hệ thống MapEnvironmentProfile bằng ScriptableObject, mỗi map có một file cấu hình riêng.
+일반 텍스트
+MapEnvironmentProfiles/
+├── DefaultNeutral.asset
+├── SweetCitadel.asset
+├── Sunshore.asset
+├── FrostHollow.asset
+└── Village.asset
+Các file này chỉ chứa dữ liệu môi trường. Không sửa trực tiếp material gốc hoặc thiết lập render dùng chung khi chuyển map.
+B02. Thông số môi trường riêng từng map
+Thông số
+Sweet Citadel
+Sunshore
+Frost Hollow
+Village
+Không khí
+Cổ tích bánh kẹo
+Biển, nắng, gió
+Lạnh, tuyết, sương
+Bình yên, ấm áp
+Global Light khởi điểm
+1.0
+1.0
+1.0
+1.0
+Global Light Color
+#FFFFFF
+#FFFFFF
+#FFFFFF
+#FFFFFF
+Ám màu hero bằng shader
+Tắt
+Tắt
+Tắt
+Tắt
+Color Grading
+Tắt
+Tắt
+Tắt
+Tắt
+Hướng bóng mặc định
+Xuống phải
+Xuống phải
+Xuống phải
+Xuống phải
+Màu bóng tiếp xúc thử nghiệm
+#684B58
+#947454
+#74849B
+#756052
+Ánh sáng cục bộ
+Đèn vàng, cổng phép
+Phản sáng mặt nước
+Pha lê, đèn ấm
+Đèn nhà, lửa
+Hạt môi trường
+Bụi sáng, cánh hoa
+Hơi nước, bụi sáng
+Tuyết, tinh thể băng
+Lá bay, bụi sáng
+Bloom toàn cảnh
+Tắt mặc định
+Tắt mặc định
+Tắt mặc định
+Tắt mặc định
+Vignette
+Tắt
+Tắt
+Tắt
+Tắt
+Các thông số trên là baseline trung tính để kiểm tra chất lượng asset. Không tự động áp dụng profile đề xuất lên những map đã duyệt.
+B03. Ánh sáng cục bộ
+Ánh sáng vẫn nên thực hiện bằng Unity 2D vì đây là thành phần động của thế giới.
+Map
+Khu vực
+Hiệu ứng đề xuất
+Sweet Citadel
+Đèn cung điện
+Vàng ấm, bán kính 2–3 ô
+Sweet Citadel
+Cổng dịch chuyển
+Xanh lam, bán kính 2–4 ô
+Sweet Citadel
+Boss dùng phép
+Ánh sáng hồng vàng ngắn hạn
+Sunshore
+Mép nước
+Phản sáng xanh ngọc nhẹ
+Sunshore
+Bãi biển
+Hạt nắng, vùng sáng khuếch tán
+Frost Hollow
+Pha lê băng
+Ánh sáng xanh lạnh cục bộ
+Frost Hollow
+Đuốc
+Ánh sáng vàng ấm tương phản
+Village
+Cửa sổ, đèn đường
+Ánh sáng vàng dịu
+Sử dụng Light 2D và giới hạn Target Sorting Layers phù hợp nếu project đang sử dụng URP 2D Renderer. Unity hỗ trợ phân phạm vi tác động của ánh sáng theo sorting layer.
+Unity Editor
++1
+Không dùng ánh sáng cục bộ để ép hero đổi màu thường xuyên. Chỉ để hero phản ứng với nguồn sáng thực sự có trong cảnh.
+B04. Particle và không khí theo map
+Hiệu ứng
+Sweet Citadel
+Sunshore
+Frost Hollow
+Village
+Bụi sáng/màn hình
+12–20
+15–25
+5–10
+8–15
+Cánh hoa
+3–6
+0
+0
+0–3
+Hạt tuyết
+0
+0
+20–40
+0
+Lá bay
+0–2
+0–2
+0
+3–6
+Vùng nắng mềm
+1–2
+1–2
+0–1
+1
+Hiệu ứng nước
+Theo vị trí
+Có
+Nếu có nước
+Theo vị trí
+Đây là số lượng hạt nhìn thấy đồng thời trên màn hình, không phải số hạt phát mỗi giây.
+Hạt cần có alpha thấp, chuyển động chậm, không che hero hoặc vùng báo đòn của quái. Các map có thể dùng chung Particle System nhưng không dùng chung cấu hình phát hạt.
+B05. Cơ chế bảo vệ các map khác
+Claude cần triển khai những điều kiện sau:
+Khi vào map, chỉ nạp profile của map đó.
+Khi rời map, tắt và giải phóng các hiệu ứng, ánh sáng và Volume thuộc map cũ.
+Không ghi đè dữ liệu sharedMaterial hoặc cấu hình asset dùng chung trong runtime.
+Không sử dụng biến màu shader toàn cục để lưu màu của biome.
+Map chưa có profile mới phải giữ nguyên thiết lập đã duyệt, không tự động bị áp dụng profile Sweet Citadel.
+Nếu dùng scene additive, phải bảo đảm ánh sáng và hiệu ứng của hai biome không vô tình cùng tác động lên camera.
+Việc sửa thuộc tính của shared asset có thể ảnh hưởng đến những đối tượng khác đang sử dụng asset đó. Đây là lý do cần tách cấu hình và trạng thái runtime.
+Unity Editor
+Nhóm C – Code toàn cục có thể dùng chung cho mọi map
+Điểm quan trọng là dùng chung công nghệ, không dùng chung màu sắc và thông số mỹ thuật một cách cứng nhắc.
+Hệ thống
+Dùng chung toàn game
+Vì sao tương đối an toàn
+Ưu tiên
+Contact Shadow
+Prefab bóng sát chân
+Áp dụng đúng vị trí tiếp xúc đất
+P0
+Cast Shadow
+Hệ thống bóng đổ
+Màu và hướng lấy từ profile
+P0
+Y-Sorting
+Sắp xếp theo tọa độ chân
+Không thay đổi màu sprite
+P0
+Sorting Group
+Gom các lớp nhân vật
+Bảo đảm thứ tự vẽ đúng
+P0
+Sprite Import
+Kiểm alpha edge, filter, atlas
+Khắc phục lỗi kỹ thuật
+P0
+Particle Pool
+Quản lý và tái sử dụng hạt
+Không quyết định màu, loại hạt
+P1
+Wind Controller
+Điều khiển chuyển động cây
+Biên độ do từng asset/map quy định
+P1
+Footstep VFX
+Bụi chân, dấu chân
+Chọn hiệu ứng theo chất liệu nền
+P1
+Occlusion
+Xử lý hero bị cây che
+Tăng khả năng quan sát
+P1
+Combat Readability
+Hit flash, telegraph, slot quái
+Hỗ trợ gameplay
+P1
+HUD Controller
+HP, MP, skill, minimap
+Không chỉnh màu thế giới
+P1
+Camera Culling
+Chỉ xử lý vật thể cần thiết
+Tối ưu hiệu năng
+P1
+Các hệ thống này chỉ an toàn khi có kiểm thử hồi quy. Ví dụ, thay đổi Y-Sorting toàn game vẫn có thể làm sai thứ tự hiển thị ở map cũ nếu pivot của prop chưa đúng.
+C01. Hệ thống bóng đổ – Ưu tiên cao nhất về kỹ thuật
+Giữ các quy chuẩn ở mục 4 của file luật.
+world-art-direction-rules.md
+Thông số chung
+Giá trị
+Contact Shadow alpha
+30–45%
+Cast Shadow alpha
+15–25%
+Rộng bóng tiếp xúc
+50–70% bề rộng thân
+Cao bóng tiếp xúc
+10–16% chiều cao nhân vật
+Chiều dài bóng đổ
+35–50% chiều cao
+Pivot
+Bàn chân
+Màu bóng
+Lấy theo map hoặc chất liệu mặt đất
+Vòng chọn hero
+Lớp riêng, không thay thế bóng
+Không vẽ bóng dính vào từng frame của hero. Khi nhân vật nhảy, bóng vẫn bám mặt đất; khi đi trên tuyết, cát hoặc sân cẩm thạch, có thể dùng màu bóng khác nhau.
+C02. Shader – Cái nào được phép dùng chung?
+Loại shader
+Quyết định
+Shader sửa màu tóc hero
+KHÔNG
+Shader làm ấm toàn bộ sprite
+KHÔNG
+Shader giảm saturation cỏ
+KHÔNG
+Shader làm mềm nét vẽ
+KHÔNG
+Shader thêm viền đen
+KHÔNG
+Shader nước chảy
+ĐƯỢC
+Shader cây đung đưa
+ĐƯỢC
+Shader cờ bay
+ĐƯỢC
+Shader cổng phép
+ĐƯỢC
+Shader hiệu ứng trúng đòn
+ĐƯỢC
+Shader hòa tan khi quái chết
+ĐƯỢC
+Shader phản ứng với nguồn sáng thực tế
+ĐƯỢC, có kiểm soát
+Không cần cấm Shader Graph. Chỉ cần cấm dùng shader như một công cụ thay thế cho việc hoàn thiện mỹ thuật asset.
+2. Chỉnh màu toàn cục có làm hỏng các map khác không?
+Có. Nguy cơ này hoàn toàn thực tế nếu dùng cùng một color grading hoặc ambient tint cho mọi map.
+Giả sử áp dụng công thức trước đây ở mục 10:
+Saturation −8.
+Contrast −5.
+Temperature +4.
+Ambient #FFF3E0.
+Hero tint 5–12%.
+Kết quả có thể như sau:
+Map
+Ảnh hưởng có thể xảy ra
+Sweet Citadel
+Dịu hơn, bớt xanh vàng gắt
+Sunshore
+Nước biển mất màu xanh ngọc, cát dễ bị ám vàng
+Frost Hollow
+Tuyết ngả kem, mất cảm giác lạnh
+Village
+Có thể ấm hơn mức cần thiết
+Map dung nham tương lai
+Màu nóng dễ bị bệt, mất phân cấp
+Map hang động tương lai
+Giảm độ tương phản cần thiết
+Hero dùng chung
+Màu class và vật liệu bị thay đổi tùy môi trường
+Đặc biệt, mục 5 của file đã xác định mỗi biome có tông màu riêng và không được ép mọi map thành màu bãi biển. Vì vậy, quy định chỉnh màu toàn cảnh ở mục 10 hiện chưa hoàn toàn nhất quán với mục 5.
+world-art-direction-rules.md
+Khi nào nên và không nên dùng Color Grading?
+Trường hợp
+Quyết định
+Hero vẽ sai màu
+Sửa sprite
+Cỏ quá rực
+Sửa ground texture
+Cát thiếu chiều sâu
+Sửa ground texture
+Boss chìm vào nền
+Sửa boss và sàn
+HUD quá bóng
+Sửa UI atlas
+Nét sprite quá sắc
+Sửa nét vẽ
+Map có mối nối
+Sửa texture
+Hoàng hôn hoặc ban đêm
+Có thể dùng profile riêng
+Cinematic
+Có thể dùng tạm thời
+Hiệu ứng bị đóng băng
+Có thể dùng VFX tạm thời
+Chuyển cảnh đặc biệt
+Có thể dùng hiệu ứng riêng
+Tất cả map dùng chung một bộ lọc màu
+Không nên
+Color Grading không phải công nghệ xấu. Nhưng với Astral Kin, nó không nên được dùng để sửa các asset chưa đạt chuẩn.
+Quyết định đề xuất: mặc định tắt Color Grading, Ambient Tint và Character Color Correction. Chỉ bật hiệu ứng màu đặc biệt theo từng map hoặc sự kiện sau khi được duyệt.
+3. Thứ tự thực hiện – 10 bước
+Tôi đề xuất gọi đợt nâng cấp này là World Integration V1.1 – Asset-First Pass thay vì thay đổi phiên bản bố cục map. Sweet Citadel V5.1 Open Landscape vẫn được giữ nguyên.
+Bước
+Công việc
+Thực hiện
+Độ khó
+Hiệu quả
+1
+Cập nhật luật mỹ thuật và baseline
+Claude
+Thấp
+Rất cao
+2
+Vẽ lại mẫu hero Warrior
+ChatGPT
+Cao
+Rất cao
+3
+Chuẩn hóa bóng đổ và sorting
+Claude
+Trung bình
+Rất cao
+4
+Vẽ lại mẫu nền cỏ và cát
+ChatGPT
+Trung bình
+Rất cao
+5
+Áp dụng ground mới và vá mối nối
+ChatGPT + Claude
+Cao
+Cao
+6
+Sửa sân boss và Duchess nếu cần
+ChatGPT
+Trung bình
+Cao
+7
+Hoàn thiện sprite hero, kiểm lại quái
+ChatGPT + Claude
+Cao
+Cao
+8
+Vẽ lại HUD
+ChatGPT
+Trung bình
+Cao
+9
+Environment Profile, particle, ánh sáng
+Claude
+Trung bình – Cao
+Rất cao
+10
+Kiểm thử tất cả map và nghiệm thu
+ChatGPT + Claude
+Trung bình
+Bắt buộc
+Bước 1 – Khóa baseline
+Lưu nguyên phiên bản hiện tại của hero, quái, ground, HUD và material. Chụp ảnh ở cùng camera, cùng kích thước chơi thật tại Sweet Citadel, Sunshore, Frost Hollow và các map làng đã có.
+Không thay đồng thời nhiều nhóm asset vì sẽ khó xác định nguyên nhân cải thiện hoặc xuống cấp.
+Bước 2 – Vẽ lại mẫu hero Warrior sư tử
+Chỉ làm một pose Idle mẫu trước. Không vẽ toàn bộ sheet WALK, IDLE, ATTACK khi mẫu nét và màu chưa được duyệt.
+Prompt ý chính dành cho ChatGPT:
+제목 없음
+Đọc và tuân thủ world-art-direction-rules.md trước khi làm.
+ASTRAL KIN — WARRIOR LION — WORLD-INTEGRATED SPRITE V1.1.
+Giữ 100% thiết kế nhân vật Warrior sư tử đã duyệt: tóc xanh, tai thú, đuôi, khuôn mặt, áo choàng xanh hoàng gia

@@ -30,3 +30,12 @@ crashlytics-build.session.json
 /Build/
 
 __pycache__/
+
+# Node dependencies (server-api, tools)
+node_modules/
+# Local secrets written by `elevenlabs onboard`
+/.env
+*.slnx
+
+# Unity .meta: project loads assets by path and sets import settings in code (Assets/Editor/ResourceTextureImportSettings.cs); already-tracked .meta stay tracked
+*.meta

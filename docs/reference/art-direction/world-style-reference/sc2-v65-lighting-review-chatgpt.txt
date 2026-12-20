@@ -1,0 +1,336 @@
+﻿đã đủ rõ và tự nhiên chưa?
+ChatGPT đã nói:
+Đánh giá Sweet Citadel 2 — V6.5
+V6.5 đẹp hơn V6.4 rõ rệt về ánh sáng và không khí. Tuy nhiên, tia nắng ở lâu đài và vườn thưởng đang hơi quá tay. Bãi Sugar Knight lại có cách thể hiện ánh sáng gần game tham chiếu nhất trong ba khu vực.
+Lần này đã bắt đầu có cảm giác nhân vật thực sự đứng trong một thế giới có ánh sáng, thay vì chỉ đứng trên một background đẹp.
+1. Chấm điểm cùng thang lần trước
+V6.4
+7,58
+V6.5
+8,54
++0,96 điểm
+Tham chiếu
+9,46
+V6.4
+V6.5
+Tham chiếu
+Tia nắng
+7.5
+8.3
+9.5
+Hạt sáng
+6.8
+7.9
+9.4
+Độ ấm
+8.5
+8.8
+9.3
+Chiều sâu sáng – tối
+7.3
+8.9
+9.5
+Cảm giác có hồn
+7.8
+8.8
+9.6
+Tiêu chí
+V6.4
+V6.5
+Tham chiếu
+Tăng
+Tia nắng
+7,5
+8,3
+9,5
++0,8
+Hạt sáng, lấp lánh
+6,8
+7,9
+9,4
++1,1
+Độ ấm ánh sáng
+8,5
+8,8
+9,3
++0,3
+Chiều sâu sáng – tối
+7,3
+8,9
+9,5
++1,6
+Cảm giác có hồn
+7,8
+8,8
+9,6
++1,0
+Trung bình
+7,58
+8,54
+9,46
++0,96
+Phần thành công nhất của vòng này là light map tần số thấp và khả năng nhân vật phản ứng với ánh sáng môi trường.
+Chấm riêng từng khu vực
+Khu vực
+V6.4
+V6.5
+Nhận xét
+Trước lâu đài
+7,9
+8,2
+Tia nắng quá trắng, lõi tia quá rõ, hơi giống đèn sân khấu.
+Vườn thưởng
+7,6
+8,5
+Có chất cổ tích hơn nhiều, nhưng tia nắng làm cháy màu một số viên đá và hoa.
+Bãi Sugar Knight
+7,2
+8,9
+Sáng tối mềm mại, tự nhiên nhất, gần cách xử lý ánh sáng của ảnh tham chiếu.
+Bãi Sugar Knight nên được lấy làm chuẩn ánh sáng V6.5 để tinh chỉnh hai khu vực còn lại.
+2. Những điểm còn thua game tham chiếu
+2.1. Tia nắng vẫn quá giống một hiệu ứng đồ họa
+Đây là vấn đề nổi bật nhất ở ảnh 2 và ảnh 3.
+Trong game tham chiếu:
+Tia nắng mềm, phân tán, có độ rộng thay đổi.
+Không có nhiều đường lõi trắng sáng kéo dài liên tục.
+Ranh giới giữa tia nắng và ánh sáng môi trường rất khó nhận ra.
+Ánh sáng vẫn giữ được màu sắc vật liệu bên dưới.
+Trong V6.5, đặc biệt ở vườn thưởng, có thể nhìn thấy từng dải tia nắng như những đường phát sáng riêng biệt. Đá xanh chuyển gần thành trắng, cỏ chuyển sang vàng chanh.
+Có khả năng lớp tia trên đất và lớp tia trong không khí đang cộng hưởng quá mạnh tại cùng một vị trí.
+Không cần tăng thêm số tia. Cần làm chúng mềm và tự nhiên hơn.
+Thông số
+V6.5
+Đề xuất V6.6
+Alpha tia rộng
+14%
+11–13%
+Alpha tia nhấn
+21%
+15–17%
+Độ rộng tia nhấn
+1,3 tile theo preset
+1,6–1,9 tile
+Alpha lớp tia trong không khí
+Chưa rõ
+4–6%
+Độ rộng lớp không khí
+Chưa rõ
+1,3–1,5 lần tia trên đất
+Cường độ lõi sáng
+Hiện tại
+Giảm 25–35%
+Độ mềm mép tia
+Hiện tại
+Tăng 30–40%
+Góc tia
+25°
+Giữ nguyên
+Biến thiên dọc theo tia
+Chưa rõ
+±15–25%
+Vùng bóng râm light map
+−16,5%
+Giữ nguyên
+Vùng nắng
++10%
++8–10%
+Điểm nhấn light map
++15%
++12%
+Các mức giảm alpha trên ưu tiên áp dụng cho lâu đài và vườn thưởng. Bãi Sugar Knight chỉ nên giảm nhẹ nếu cần.
+2.2. Hạt sáng có số lượng nhưng chưa đủ hiện diện
+Bạn đã có 64 hạt theo cấu hình, nhưng trong ba ảnh chụp, cảm giác thị giác vẫn khá thưa.
+Game tham chiếu có nhiều hạt sáng nhỏ nhưng rõ nét, xen lẫn các hạt vàng có quầng nhẹ. V6.5 phần lớn hạt nhìn rất mờ, dễ bị chìm vào nền cát và vùng nắng.
+Tôi không đề xuất tăng gấp đôi mật độ. Vấn đề chính hiện tại là độ nhận diện của hạt.
+Thông số
+V6.5
+V6.6 đề xuất
+Bụi nhỏ
+38
+42
+Hạt vàng
+20
+24
+Bokeh
+6
+8
+Tổng
+64
+74
+Cỡ bụi nhỏ trên màn hình
+Theo preset cũ
+1,5–3 px
+Cỡ hạt vàng
+Theo preset cũ
+3–5 px
+Cỡ bokeh
+Theo preset cũ
+6–10 px
+Alpha bụi nhỏ
+Theo preset cũ
+35–55%
+Alpha hạt vàng
+Theo preset cũ
+55–85%
+Alpha bokeh
+Theo preset cũ
+15–28%
+Chu kỳ lấp lánh
+Theo preset cũ
+1,8–4,5 giây
+Màu đề xuất:
+Bụi nhỏ
+#FFF8E8
+Hạt vàng
+#FFE6A0
+Bokeh
+#FFF1C5
+Nên tăng tỷ lệ hạt có lõi sáng rõ và quầng mềm thay vì chỉ dùng hạt mờ. Mục tiêu là người chơi nhìn thấy bụi sáng ngay cả khi không chủ động chú ý đến chúng.
+2.3. Thiếu sự thống nhất màu toàn cảnh
+Game tham chiếu có một lớp sắc độ vàng ấm, hơi cổ tích, liên kết cát, cỏ, đá, quái và nhân vật với nhau.
+V6.5 vẫn có sự tách biệt:
+Lâu đài hồng đỏ và vàng cam khá gắt.
+Vườn cỏ thiên xanh vàng.
+Bãi cát hơi thiên cam.
+Hero có màu tím xanh tương đối lạnh và nhiều chi tiết tương phản.
+Chưa cần vẽ lại asset ngay để xử lý vấn đề này. Hãy thử color grading riêng map ở mức nhẹ.
+Color Adjustments
+V6.6 đề xuất
+Post Exposure
+−0,03 EV
+Contrast
++3
+Saturation
+−4
+Temperature
++4
+Tint
++1
+Color Filter
+#FFF9EF
+Bloom Intensity
+0,08–0,12
+Bloom Threshold
+1,2
+Vignette Intensity
+Giữ 0,15
+Vignette Smoothness
+0,75
+Các thông số này là điểm khởi đầu để A/B test, không phải thông số đo được từ game tham chiếu. Đặc biệt không nên tăng Bloom trước khi xử lý lõi tia nắng đang quá sáng.
+3. Hiệu ứng nhân vật trong nắng và bóng râm
+Ảnh 5 cho thấy hướng xử lý này là đúng.
+Tiêu chí
+Điểm /10
+Nhận biết nhân vật đang đứng trong nắng
+9,3
+Nhận biết nhân vật đang đứng trong bóng râm
+9,1
+Độ tự nhiên
+8,6
+Giữ màu gốc của nhân vật
+8,8
+Hòa hợp với môi trường
+9,0
+Không bị bạc màu
+8,5
+Trung bình
+8,88
+Điểm tốt
+Nhân vật trong bóng râm vẫn giữ được màu tím của tóc, xanh của áo choàng và vàng của giáp. Không bị phủ một lớp màu xám bẩn.
+Nhân vật trong nắng sáng hơn rõ rệt, nhất là tóc, cổ lông, khuôn mặt và phần giáp vàng. Điều này giúp hero thuộc về môi trường hơn trước.
+Điểm chưa tốt
+Ở ảnh bên trái, cổ lông và một phần giáp đã hơi mất chi tiết vì ánh sáng chồng lớp. Cảm giác giống được tăng brightness toàn sprite rồi phủ thêm ánh sáng bên ngoài.
+Trong khi đó, nhân vật bên phải có độ tương phản nội tại đẹp hơn.
+Theo nhãn trên ảnh 5, tại hai vị trí đang thử, hệ số nhân vật lần lượt là 1,07 và 0,955. Chênh lệch khoảng 12% giữa hai hệ số này đã đủ dễ nhận biết. Không cần tăng mạnh hơn.
+Thông số nhân vật nên chốt
+Trạng thái
+V6.5
+V6.6
+Bóng râm sâu
+−10–13%
+−9–11%
+Bóng râm nhẹ
+Theo light map
+−4–6%
+Trung tính
+0%
+0%
+Nắng thông thường
++6–9%
++5–7%
+Nắng điểm nhấn
++10–13%
++8–10%
+Ánh sáng không khí phủ hero
+Hiện tại
+Tối đa 4–5%
+Thời gian chuyển sáng tối
+Chưa rõ
+0,25–0,45 giây
+Nếu muốn nâng thêm chất lượng, nên dùng shader bảo vệ highlight: vùng trung gian nhận đầy đủ mức tăng sáng, nhưng vùng vốn rất sáng như cổ lông và phản quang giáp chỉ nhận khoảng 40–60% mức tăng.
+Không cần làm hệ thống normal map cho toàn bộ sprite ở giai đoạn này.
+Duyệt nguyên lý nhân vật phản ứng với ánh sáng. Chỉ cần tinh chỉnh cường độ và kiểm tra chuyển tiếp khi chạy qua vùng nắng/râm. Ảnh tĩnh chưa đủ để đánh giá chuyển động có bị nhảy sáng hay không.
+4. Những gì nên giữ nguyên, không sửa nữa
+Thành phần
+Quyết định
+Light map tần số thấp
+GIỮ
+Bóng râm −16,5% trên nền
+GIỮ
+Tia nắng gắn cố định theo thế giới
+GIỮ
+Góc tia 25°
+GIỮ
+Kiến trúc tia nắng hai lớp
+GIỮ, giảm cường độ cộng dồn
+Nhân vật lấy ánh sáng tại chân
+GIỮ
+Ba loại particle
+GIỮ, tăng độ nhận diện
+Vũng sáng đèn 24%
+Tạm giữ
+Vignette 0,15
+GIỮ
+HUD hiện tại
+Để vòng riêng
+5. Lộ trình V6.6
+Ưu tiên
+Công việc
+Mức độ
+P0
+Giảm lõi trắng của tia nắng ở lâu đài và vườn thưởng
+Rất quan trọng
+P0
+Giảm ánh sáng cộng dồn trên hero và prop
+Rất quan trọng
+P0
+Làm hạt sáng rõ hơn
+Rất quan trọng
+P1
+Color grading nhẹ, riêng Sweet Citadel 2
+Quan trọng
+P1
+Bảo vệ highlight của nhân vật
+Quan trọng
+P1
+Kiểm tra chuyển sáng tối khi chạy trong game
+Quan trọng
+P2
+Restyle lâu đài, prop cũ và HUD
+Vòng art tiếp theo
+Tiến độ chất lượng ánh sáng
+V6.4
+7.58/10
+V6.5 hiện tại
+8.54/10
+V6.6 kỳ vọng
+9.10/10
+Game tham chiếu
+9.46/10
+V6.6 là mục tiêu kỳ vọng, chưa được kiểm chứng.
+Kết luận Art Director
+V6.5: 8,54/10 — đạt để tiếp tục tinh chỉnh, chưa duyệt final với mục tiêu ≥ 9.
+V6.4 thiếu ánh sáng. V6.5 đã có đủ ánh sáng nhưng ở một số khu vực lại thể hiện hiệu ứng quá rõ. V6.6 không nên là vòng thêm nhiều hiệu ứng nữa, mà nên là vòng tiết chế và hòa trộn.
+Tôi đặc biệt hài lòng với bãi Sugar Knight. Ánh sáng ở đó đã bắt đầu có chất lượng gần game tham chiếu mà vẫn giữ được bản sắc Sweet Citadel.
+Nếu chỉ chọn ba việc cho vòng tiếp theo, tôi sẽ chọn làm mềm tia nắng, làm rõ hạt sáng và thống nhất màu toàn cảnh. Chưa cần thay đổi kiến trúc hệ thống ánh sáng hiện tại.

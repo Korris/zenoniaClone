@@ -51,7 +51,7 @@ namespace ZenoniaProto
         {
             SaveData save = SaveStore.Load(slot);
             int i = save != null ? ClassIndex(save.classId) : -1;
-            if (i < 0 || i >= HeroClassDef.All.Length) return false;
+            if (!HeroClassDef.ValidId(i) || RpgSession.ClassId((HeroClass)i) != save.classId) return false;
             SpawnInSlot((HeroClass)i, slot, null, null);
             return true;
         }
@@ -146,8 +146,8 @@ namespace ZenoniaProto
         }
 
         /// <summary>Class select / in-game switch key per HeroClass index (the GameKey enum grew in steps, so no arithmetic on it).</summary>
-        static readonly GameKey[] ClassKeys = { GameKey.Class1, GameKey.Class2, GameKey.Class3, GameKey.Class4, GameKey.Class5, GameKey.Class6, GameKey.Class7 };
-        static readonly GameKey[] SwitchKeys = { GameKey.Switch1, GameKey.Switch2, GameKey.Switch3, GameKey.Switch4, GameKey.Switch5, GameKey.Switch6, GameKey.Switch7 };
+        static readonly GameKey[] ClassKeys = { GameKey.Class1, GameKey.Class2, GameKey.Class3, GameKey.Class4, GameKey.Class5, GameKey.Class7 };
+        static readonly GameKey[] SwitchKeys = { GameKey.Switch1, GameKey.Switch2, GameKey.Switch3, GameKey.Switch4, GameKey.Switch5, GameKey.Switch7 };
 
         bool devStartClassDone;
 
@@ -163,12 +163,19 @@ namespace ZenoniaProto
                     if (DevStartConfig.StartClass(out dc)) { Spawn(dc); return; } // the character list hides itself once a hero exists (CharacterListScreen.Wanted)
                 }
                 if (ConnectScreenGui.Visible || HeroSelectScreen.Creating || CharacterListScreen.IsShown || CharacterCustomizeScreen.OfflineOpen || NetMode.IsClient) return; // typing a name / waiting for the server: the digit keys must not pick a class
-                for (int i = 0; i < HeroClassDef.All.Length && i < ClassKeys.Length; i++) if (InputAdapter.Pressed(ClassKeys[i])) { Spawn((HeroClass)i); return; }
+                for (int i = 0; i < HeroClassDef.All.Length && i < ClassKeys.Length; i++) if (InputAdapter.Pressed(ClassKeys[i])) { Spawn(HeroClassDef.All[i].Id); return; }
                 return;
             }
             if (InventoryPanel.IsOpen) return;
             if (NetMode.IsOffline)
-                for (int i = 0; i < HeroClassDef.All.Length && i < SwitchKeys.Length; i++) if (InputAdapter.Pressed(SwitchKeys[i])) { Spawn((HeroClass)i); return; }
+                for (int i = 0; i < SwitchKeys.Length; i++)
+                {
+                    if (!InputAdapter.Pressed(SwitchKeys[i])) continue;
+                    AstralKinDemo.SelectHuman();
+                    HeroClass id = HeroClassDef.All[i].Id;
+                    if (hero.Class.Id != id) Spawn(id);
+                    return;
+                }
             bool ctrl = Input.GetKey(KeyCode.LeftControl) || Input.GetKey(KeyCode.RightControl);
             if (ctrl && CollisionEditor.Allowed && Input.GetKeyDown(KeyCode.F9)) CollisionEditor.Toggle(); // Ctrl+F9: hand collision edit mode (test builds, offline)
             else if (InputAdapter.Pressed(GameKey.SolidDebug)) WorldBuilder.ToggleSolidOverlay();

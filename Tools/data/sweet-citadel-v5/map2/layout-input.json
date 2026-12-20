@@ -1,0 +1,1394 @@
+{
+ "version": "M2 Layout V5.0",
+ "map": {
+  "name": "Royal Sugar Palace",
+  "width": 96,
+  "height": 96,
+  "tile_px": 64,
+  "hero_height_tiles": 2.2,
+  "origin": "top-left; x right, y down; continuous tile coordinates; cells 0..95"
+ },
+ "style": "Vivid Chibi Fantasy — Hand-Painted Cel V1.0",
+ "roads": [
+  {
+   "id": "R01",
+   "kind": "main",
+   "width": 4,
+   "polyline": [
+    [
+     0,
+     70
+    ],
+    [
+     9,
+     70
+    ],
+    [
+     15,
+     73
+    ],
+    [
+     20,
+     76
+    ]
+   ]
+  },
+  {
+   "id": "R02",
+   "kind": "main",
+   "width": 4.5,
+   "polyline": [
+    [
+     40,
+     78
+    ],
+    [
+     46,
+     85
+    ],
+    [
+     56,
+     89
+    ],
+    [
+     69,
+     89
+    ],
+    [
+     75,
+     83
+    ]
+   ]
+  },
+  {
+   "id": "R03",
+   "kind": "main",
+   "width": 4.5,
+   "polyline": [
+    [
+     66,
+     65
+    ],
+    [
+     62,
+     59
+    ],
+    [
+     53,
+     56
+    ],
+    [
+     44,
+     56
+    ],
+    [
+     35,
+     61
+    ],
+    [
+     25,
+     61
+    ],
+    [
+     16,
+     55
+    ],
+    [
+     13,
+     47
+    ]
+   ]
+  },
+  {
+   "id": "R04",
+   "kind": "main",
+   "width": 4.5,
+   "polyline": [
+    [
+     28,
+     34
+    ],
+    [
+     34,
+     41
+    ],
+    [
+     40,
+     44
+    ],
+    [
+     48,
+     39
+    ],
+    [
+     48,
+     35
+    ]
+   ]
+  },
+  {
+   "id": "R05",
+   "kind": "exit",
+   "width": 4.5,
+   "polyline": [
+    [
+     66,
+     30
+    ],
+    [
+     73,
+     32
+    ],
+    [
+     79,
+     39
+    ],
+    [
+     88,
+     40
+    ],
+    [
+     96,
+     40
+    ]
+   ]
+  },
+  {
+   "id": "S01",
+   "kind": "optional",
+   "width": 3,
+   "polyline": [
+    [
+     9,
+     70
+    ],
+    [
+     9,
+     75
+    ],
+    [
+     9,
+     79
+    ]
+   ]
+  },
+  {
+   "id": "S02",
+   "kind": "optional",
+   "width": 3,
+   "polyline": [
+    [
+     53,
+     56
+    ],
+    [
+     51,
+     62
+    ],
+    [
+     51,
+     66
+    ]
+   ]
+  },
+  {
+   "id": "S03",
+   "kind": "optional",
+   "width": 3,
+   "polyline": [
+    [
+     23,
+     36
+    ],
+    [
+     23,
+     26
+    ],
+    [
+     23,
+     23
+    ],
+    [
+     20,
+     20
+    ]
+   ]
+  },
+  {
+   "id": "S04",
+   "kind": "optional_postboss",
+   "width": 3.5,
+   "polyline": [
+    [
+     73,
+     32
+    ],
+    [
+     78,
+     27
+    ],
+    [
+     81,
+     23
+    ]
+   ]
+  },
+  {
+   "id": "S05",
+   "kind": "optional",
+   "width": 3,
+   "polyline": [
+    [
+     16,
+     55
+    ],
+    [
+     20,
+     53
+    ]
+   ]
+  },
+  {
+   "id": "S06",
+   "kind": "optional",
+   "width": 3,
+   "polyline": [
+    [
+     53,
+     56
+    ],
+    [
+     58,
+     52
+    ],
+    [
+     59,
+     48
+    ]
+   ]
+  }
+ ],
+ "zones": [
+  {
+   "id": "Z01",
+   "name": "Arrival / staging",
+   "kind": "safe",
+   "polygon": [
+    [
+     0,
+     65
+    ],
+    [
+     9,
+     65
+    ],
+    [
+     12,
+     68
+    ],
+    [
+     12,
+     72
+    ],
+    [
+     9,
+     75
+    ],
+    [
+     0,
+     75
+    ]
+   ]
+  },
+  {
+   "id": "Z02",
+   "name": "Royal reward garden",
+   "kind": "reward",
+   "polygon": [
+    [
+     75,
+     13
+    ],
+    [
+     85,
+     11
+    ],
+    [
+     91,
+     16
+    ],
+    [
+     91,
+     23
+    ],
+    [
+     85,
+     27
+    ],
+    [
+     77,
+     26
+    ],
+    [
+     74,
+     21
+    ]
+   ]
+  },
+  {
+   "id": "Z03",
+   "name": "Duchess arena",
+   "kind": "boss",
+   "polygon": [
+    [
+     33,
+     18
+    ],
+    [
+     63,
+     18
+    ],
+    [
+     66,
+     22
+    ],
+    [
+     66,
+     31
+    ],
+    [
+     62,
+     35
+    ],
+    [
+     34,
+     35
+    ],
+    [
+     30,
+     31
+    ],
+    [
+     30,
+     22
+    ]
+   ]
+  },
+  {
+   "id": "Z04",
+   "name": "East portal staging",
+   "kind": "safe",
+   "polygon": [
+    [
+     88,
+     36
+    ],
+    [
+     96,
+     36
+    ],
+    [
+     96,
+     44
+    ],
+    [
+     88,
+     44
+    ]
+   ]
+  },
+  {
+   "id": "W01",
+   "name": "Southern rest clearing",
+   "kind": "walkable_grass",
+   "polygon": [
+    [
+     55,
+     90
+    ],
+    [
+     67,
+     90
+    ],
+    [
+     69,
+     94
+    ],
+    [
+     66,
+     96
+    ],
+    [
+     56,
+     96
+    ],
+    [
+     54,
+     94
+    ]
+   ]
+  },
+  {
+   "id": "W02",
+   "name": "West exploration clearing",
+   "kind": "walkable_grass",
+   "polygon": [
+    [
+     18,
+     50
+    ],
+    [
+     23,
+     49
+    ],
+    [
+     27,
+     51
+    ],
+    [
+     26,
+     55
+    ],
+    [
+     21,
+     56
+    ],
+    [
+     18,
+     54
+    ]
+   ]
+  },
+  {
+   "id": "W03",
+   "name": "Central exploration grove",
+   "kind": "walkable_grass",
+   "polygon": [
+    [
+     56,
+     43
+    ],
+    [
+     64,
+     41
+    ],
+    [
+     68,
+     44
+    ],
+    [
+     67,
+     49
+    ],
+    [
+     62,
+     51
+    ],
+    [
+     57,
+     50
+    ]
+   ]
+  },
+  {
+   "id": "D01",
+   "name": "Western candy thicket",
+   "kind": "decor",
+   "polygon": [
+    [
+     0,
+     1
+    ],
+    [
+     5,
+     1
+    ],
+    [
+     5,
+     25
+    ],
+    [
+     0,
+     28
+    ]
+   ]
+  },
+  {
+   "id": "D02",
+   "name": "North palace grounds",
+   "kind": "decor",
+   "polygon": [
+    [
+     25,
+     1
+    ],
+    [
+     72,
+     1
+    ],
+    [
+     72,
+     4
+    ],
+    [
+     25,
+     4
+    ]
+   ]
+  },
+  {
+   "id": "D03",
+   "name": "Central royal hedge",
+   "kind": "decor",
+   "polygon": [
+    [
+     33,
+     48
+    ],
+    [
+     46,
+     48
+    ],
+    [
+     50,
+     49
+    ],
+    [
+     50,
+     52
+    ],
+    [
+     37,
+     53
+    ]
+   ]
+  },
+  {
+   "id": "D04",
+   "name": "Southern candy grove",
+   "kind": "decor",
+   "polygon": [
+    [
+     18,
+     92
+    ],
+    [
+     48,
+     91
+    ],
+    [
+     54,
+     94
+    ],
+    [
+     54,
+     96
+    ],
+    [
+     18,
+     96
+    ]
+   ]
+  },
+  {
+   "id": "D05",
+   "name": "Eastern boundary grove",
+   "kind": "decor",
+   "polygon": [
+    [
+     90,
+     48
+    ],
+    [
+     96,
+     48
+    ],
+    [
+     96,
+     95
+    ],
+    [
+     88,
+     95
+    ],
+    [
+     88,
+     84
+    ],
+    [
+     89,
+     64
+    ]
+   ]
+  },
+  {
+   "id": "D06",
+   "name": "Western middle grove",
+   "kind": "decor",
+   "polygon": [
+    [
+     0,
+     30
+    ],
+    [
+     6,
+     29
+    ],
+    [
+     6,
+     46
+    ],
+    [
+     10,
+     54
+    ],
+    [
+     9,
+     63
+    ],
+    [
+     0,
+     63
+    ]
+   ]
+  },
+  {
+   "id": "D07",
+   "name": "Northeast outer hedge",
+   "kind": "decor",
+   "polygon": [
+    [
+     92,
+     0
+    ],
+    [
+     96,
+     0
+    ],
+    [
+     96,
+     34
+    ],
+    [
+     92,
+     32
+    ]
+   ]
+  },
+  {
+   "id": "D08",
+   "name": "Royal orchard buffer",
+   "kind": "decor",
+   "polygon": [
+    [
+     70,
+     45
+    ],
+    [
+     84,
+     46
+    ],
+    [
+     87,
+     53
+    ],
+    [
+     84,
+     60
+    ],
+    [
+     73,
+     59
+    ],
+    [
+     69,
+     53
+    ]
+   ]
+  }
+ ],
+ "fields": [
+  {
+   "id": "F4A",
+   "monster": "MacaronHopper",
+   "lv": 22,
+   "count": 8,
+   "polygon": [
+    [
+     20,
+     72
+    ],
+    [
+     25,
+     67
+    ],
+    [
+     35,
+     67
+    ],
+    [
+     41,
+     72
+    ],
+    [
+     40,
+     81
+    ],
+    [
+     34,
+     84
+    ],
+    [
+     23,
+     83
+    ],
+    [
+     19,
+     78
+    ]
+   ],
+   "spawn": [
+    [
+     25,
+     71
+    ],
+    [
+     31,
+     70
+    ],
+    [
+     36,
+     72
+    ],
+    [
+     23,
+     76
+    ],
+    [
+     29,
+     76
+    ],
+    [
+     35,
+     77
+    ],
+    [
+     27,
+     80
+    ],
+    [
+     35,
+     81
+    ]
+   ]
+  },
+  {
+   "id": "F4B",
+   "monster": "MacaronHopper",
+   "lv": 22,
+   "count": 4,
+   "polygon": [
+    [
+     4,
+     80
+    ],
+    [
+     9,
+     78
+    ],
+    [
+     13,
+     82
+    ],
+    [
+     13,
+     89
+    ],
+    [
+     9,
+     93
+    ],
+    [
+     4,
+     91
+    ],
+    [
+     3,
+     85
+    ]
+   ],
+   "spawn": [
+    [
+     7,
+     82
+    ],
+    [
+     10,
+     85
+    ],
+    [
+     6,
+     87
+    ],
+    [
+     9,
+     89
+    ]
+   ]
+  },
+  {
+   "id": "F5A",
+   "monster": "SugarKnight",
+   "lv": 23,
+   "count": 8,
+   "polygon": [
+    [
+     63,
+     67
+    ],
+    [
+     68,
+     63
+    ],
+    [
+     79,
+     64
+    ],
+    [
+     84,
+     70
+    ],
+    [
+     83,
+     79
+    ],
+    [
+     78,
+     84
+    ],
+    [
+     68,
+     83
+    ],
+    [
+     63,
+     78
+    ]
+   ],
+   "spawn": [
+    [
+     69,
+     67
+    ],
+    [
+     75,
+     67
+    ],
+    [
+     80,
+     71
+    ],
+    [
+     67,
+     72
+    ],
+    [
+     74,
+     73
+    ],
+    [
+     80,
+     77
+    ],
+    [
+     68,
+     79
+    ],
+    [
+     75,
+     80
+    ]
+   ]
+  },
+  {
+   "id": "F5B",
+   "monster": "SugarKnight",
+   "lv": 23,
+   "count": 6,
+   "polygon": [
+    [
+     46,
+     68
+    ],
+    [
+     50,
+     65
+    ],
+    [
+     56,
+     65
+    ],
+    [
+     59,
+     69
+    ],
+    [
+     58,
+     76
+    ],
+    [
+     52,
+     79
+    ],
+    [
+     46,
+     75
+    ]
+   ],
+   "spawn": [
+    [
+     50,
+     68
+    ],
+    [
+     55,
+     68
+    ],
+    [
+     49,
+     72
+    ],
+    [
+     54,
+     72
+    ],
+    [
+     51,
+     75
+    ],
+    [
+     56,
+     75
+    ]
+   ]
+  },
+  {
+   "id": "F6A",
+   "monster": "RoyalCakeGolem",
+   "lv": 24,
+   "count": 8,
+   "polygon": [
+    [
+     8,
+     32
+    ],
+    [
+     13,
+     27
+    ],
+    [
+     22,
+     27
+    ],
+    [
+     28,
+     32
+    ],
+    [
+     28,
+     40
+    ],
+    [
+     21,
+     46
+    ],
+    [
+     13,
+     47
+    ],
+    [
+     8,
+     42
+    ]
+   ],
+   "spawn": [
+    [
+     14,
+     30
+    ],
+    [
+     20,
+     30
+    ],
+    [
+     24,
+     33
+    ],
+    [
+     11,
+     35
+    ],
+    [
+     17,
+     36
+    ],
+    [
+     24,
+     39
+    ],
+    [
+     13,
+     41
+    ],
+    [
+     19,
+     43
+    ]
+   ]
+  },
+  {
+   "id": "F6B",
+   "monster": "RoyalCakeGolem",
+   "lv": 24,
+   "count": 4,
+   "polygon": [
+    [
+     6,
+     12
+    ],
+    [
+     10,
+     7
+    ],
+    [
+     19,
+     7
+    ],
+    [
+     23,
+     12
+    ],
+    [
+     22,
+     19
+    ],
+    [
+     17,
+     22
+    ],
+    [
+     9,
+     21
+    ],
+    [
+     6,
+     17
+    ]
+   ],
+   "spawn": [
+    [
+     11,
+     11
+    ],
+    [
+     18,
+     11
+    ],
+    [
+     10,
+     17
+    ],
+    [
+     17,
+     17
+    ]
+   ]
+  }
+ ],
+ "field_traversals": [
+  {
+   "id": "T04",
+   "kind": "dirt_main",
+   "width": 4,
+   "polyline": [
+    [
+     20,
+     76
+    ],
+    [
+     29,
+     75
+    ],
+    [
+     40,
+     78
+    ]
+   ]
+  },
+  {
+   "id": "T05",
+   "kind": "dirt_main",
+   "width": 4,
+   "polyline": [
+    [
+     75,
+     83
+    ],
+    [
+     74,
+     76
+    ],
+    [
+     72,
+     70
+    ],
+    [
+     66,
+     65
+    ]
+   ]
+  },
+  {
+   "id": "T06",
+   "kind": "dirt_main",
+   "width": 4,
+   "polyline": [
+    [
+     13,
+     47
+    ],
+    [
+     16,
+     40
+    ],
+    [
+     23,
+     36
+    ],
+    [
+     28,
+     34
+    ]
+   ]
+  }
+ ],
+ "landmarks": [
+  {
+   "id": "L01",
+   "name": "Castle V5.0",
+   "sprite": "20 replacement: approved Castle V5.0 incl walls and stairs",
+   "visual_rect": [
+    27,
+    4,
+    69,
+    18
+   ],
+   "solid_rect": [
+    27,
+    12,
+    69,
+    15
+   ],
+   "stairs_walkable_rect": [
+    44,
+    15,
+    52,
+    18
+   ],
+   "door": [
+    48,
+    15
+   ]
+  },
+  {
+   "id": "L02",
+   "name": "Royal court lamps",
+   "sprite": 16,
+   "positions": [
+    [
+     32,
+     20
+    ],
+    [
+     64,
+     20
+    ],
+    [
+     32,
+     33
+    ],
+    [
+     64,
+     33
+    ]
+   ]
+  },
+  {
+   "id": "L07",
+   "name": "Royal reward garden medallion",
+   "sprite": 62,
+   "position": [
+    81,
+    21
+   ],
+   "flat": true
+  },
+  {
+   "id": "L08",
+   "name": "Watchpost pair",
+   "sprite": 17,
+   "positions": [
+    [
+     42,
+     89
+    ],
+    [
+     48,
+     93
+    ]
+   ]
+  },
+  {
+   "id": "L09",
+   "name": "Candy sentinels",
+   "sprite": 60,
+   "positions": [
+    [
+     37,
+     49
+    ],
+    [
+     46,
+     49
+    ]
+   ]
+  },
+  {
+   "id": "L10",
+   "name": "East checker portal pad",
+   "sprite": null,
+   "terrain": "checkerboard",
+   "center": [
+    92,
+    40
+   ],
+   "radius": 4
+  },
+  {
+   "id": "L11",
+   "name": "Royal floral medallion",
+   "sprite": 61,
+   "position": [
+    48,
+    25
+   ],
+   "flat": true
+  }
+ ],
+ "boss": {
+  "id": "B01",
+  "monster": "DuchessMarzipan",
+  "lv": 25,
+  "count": 1,
+  "spawn": [
+   48,
+   25
+  ],
+  "zone": "Z03"
+ },
+ "portals": [
+  {
+   "id": "PW",
+   "edge": "west",
+   "tile_range": {
+    "x": [
+     0,
+     0
+    ],
+    "y": [
+     68,
+     71
+    ]
+   },
+   "arrival": [
+    6,
+    70
+   ],
+   "target": "Sweet Citadel 1 east portal",
+   "clearance_tiles": 5
+  },
+  {
+   "id": "PE",
+   "edge": "east",
+   "tile_range": {
+    "x": [
+     95,
+     95
+    ],
+    "y": [
+     37,
+     42
+    ]
+   },
+   "arrival": [
+    89,
+    40
+   ],
+   "target": "Archbaker Chronos west portal",
+   "clearance_tiles": 5,
+   "requires": "B01 defeated"
+  }
+ ],
+ "gates": [
+  {
+   "id": "G01",
+   "road": "R05",
+   "center": [
+    70,
+    31.14
+   ],
+   "block_radius": 3.5,
+   "rule": "block exit branch until B01 defeated",
+   "physical_gate": false
+  }
+ ],
+ "elevation": {
+  "default": 0,
+  "cliffs": [],
+  "transitions": [],
+  "castle_stairs": "walkable decorative stairs; door interaction only; no second elevation"
+ },
+ "navigation": {
+  "walkable": "union of roads, fields, safe/reward/boss zones and castle stairs; subtract solid landmark footprints; all other grass decorative collision; no global grass shortcut",
+  "spawn_min_distance_tiles": 2,
+  "portal_clearance_tiles": 5,
+  "main_path_order": [
+   "R01",
+   "T04",
+   "R02",
+   "T05",
+   "R03",
+   "T06",
+   "R04",
+   "Z03",
+   "R05"
+  ],
+  "side_paths": [
+   "S01",
+   "S02",
+   "S03",
+   "S04",
+   "S05",
+   "S06"
+  ],
+  "boundary": "all edges blocked except PW and PE; avoid collision in safe zones",
+  "grass_clearings": "W01-W03 walkable; props at perimeter only",
+  "field_route_not_paved": true,
+  "props_allowed": "decorative grass, field rims outside spawn and path clearances; no blocking in arena or roads; flat decals allowed",
+  "boss_leash": "Z03",
+  "mob_leash": "own field; runtime separation and attack slots required"
+ },
+ "changes": [
+  "16/12/2026 user: \"ko cần rương cũng được\" -> chests L03-L06 removed; side paths kept as nooks pending ChatGPT decision"
+ ]
+}

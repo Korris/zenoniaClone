@@ -6,7 +6,7 @@ namespace ZenoniaProto
     /// <summary>
     /// Hair tiles and swatches of the Customize screen, built from the same art and dye code the hero uses in the world (HeroHairLayers.LoadCell + HairDye.Apply), so a tile shows exactly
     /// the head the hero will get. Layered classes (heads/face + heads/hair/N, dyeable) give four stacked cells per tile; full-head classes (heads/N, not dyeable) give one.
-    /// A class without head art (the Fighter) has no Look at all. Cells are 192 px frames with the head wherever the body frame has it, so each Look also carries the head's bounds
+    /// A class without head art has no Look at all. Cells are 192 px frames with the head wherever the body frame has it, so each Look also carries the head's bounds
     /// (normalised, y up) for the screen to crop the tile around the head.
     /// </summary>
     public static class HairPreviewSprites

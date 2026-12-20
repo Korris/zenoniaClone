@@ -18,7 +18,7 @@ namespace ZenoniaProto
 
         static Set[] Build()
         {
-            var s = new Set[HeroClassDef.All.Length];
+            var s = new Set[HeroClassDef.ById.Length];
             s[(int)HeroClass.Warrior] = new Set
             {
                 Folder = "warrior", StepSlashes = true, Shout = new[] { "warrior/shout4-a" },
@@ -35,15 +35,15 @@ namespace ZenoniaProto
                 Shout = new[] { "mechanic/shout4-a", "mechanic/shout4-b" },
                 Impact = new[] { "mechanic/hit-a" }, Burst = new[] { "mechanic/explosion-a", "mechanic/explosion-b" },
             };
+            // Battlemage gauntlet combo (18/12/2026, ElevenLabs, server-api/scripts/generate-battlemage-combo-voice.mjs): hits 1-3 punch + ice blast,
+            // one shared sound, no voice (user: shouts on every punch tire fast; "đòn ko phải combo lắp cùng 1 âm thanh"); hit 4 Glacial Breakwave rush +
+            // one female shout (itsuki, Japanese).
+            const string Bm = "wizard/battlemage/";
             s[(int)HeroClass.Wizard] = new Set
             {
-                Shot = new[] { "wizard/cast-a", "wizard/cast-b" }, Shout = new[] { "wizard/shout4-a", "wizard/shout4-b" },
-                Impact = new[] { "wizard/hit-a", "wizard/hit-b" }, Burst = new[] { "wizard/burst-a", "wizard/burst-b" },
-            };
-            s[(int)HeroClass.Fighter] = new Set // no fighter recordings yet: the warrior's whooshes and impacts, the assassin's finisher shout (TODO: own ElevenLabs clips under Audio/sfx/fighter)
-            {
-                Folder = "warrior", StepSlashes = true, Shout = new[] { "assassin/shout4-a" },
-                Hit = new[] { "warrior/hit-a", "warrior/hit-b" }, Crit = new[] { "warrior/crit-a", "warrior/crit-b" },
+                Shot = new[] { Bm + "launch-a", Bm + "launch-b" },
+                Finisher = new[] { Bm + "breakwave-a", Bm + "breakwave-b" }, Shout = new[] { Bm + "shout4-a", Bm + "shout4-b" },
+                Impact = new[] { Bm + "hit-a", Bm + "hit-b" }, Burst = new[] { "wizard/burst-a", "wizard/burst-b" },
             };
             s[(int)HeroClass.Cleric] = new Set // female voice; casts low-passed (the raw chimes were shrill), no per-orb impact sound (too noisy)
             {

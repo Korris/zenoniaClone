@@ -25,11 +25,15 @@ namespace ZenoniaProto
         SweetTeaSteam steam;
         SweetAmbientLife life;
         SweetPropFade fade;
+        SweetCitadel2Atmosphere atmo;   // map 2 only (16/12/2026)
         readonly List<Renderer> all = new List<Renderer>();
         bool visible = true;
         float nextLog = 3f;
 
-        public static bool AppliesTo(IGameMap map) { return SweetCitadel1Map.Is(map); }
+        /// <summary>Map 2 (V5.0 96 x 96): petals over the flower meadows between the plaza and the south fields (tiles: x, y from the top, w, h).</summary>
+        static readonly Rect Map2Gardens = new Rect(6f, 34f, 84f, 30f);
+
+        public static bool AppliesTo(IGameMap map) { return SweetCitadelMaps.Is(map); }
 
         /// <summary>Adds the living layer under the map root (WorldBuilder.Rebuild, after MapScenery built the props). 2D only.</summary>
         public static void Build(Transform mapRoot, IGameMap map)
@@ -39,14 +43,20 @@ namespace ZenoniaProto
             go.transform.SetParent(mapRoot, false);
             var a = go.AddComponent<SweetCitadelAmbience>();
             a.tiles = map as TileMapBase;
-            var sc = map as SweetCitadel1Map;
+            var sc = map as ISweetCitadelMap;
             SweetCitadelPropData data = sc != null ? sc.Data : new SweetCitadelPropData();
             SweetCitadelDecor.Build(go.transform, mapRoot, data, a.all);
             SweetChocolateRiver.Lanes lanes = SweetChocolateRiver.Build(go.transform, a.tiles, a.all);
             if (lanes != null) a.candies = new SweetFloatingCandies(go.transform, lanes, a.all);
             a.steam = new SweetTeaSteam(go.transform, data.Emitters, a.all);
-            a.life = new SweetAmbientLife(go.transform, a.all);
+            a.life = new SweetAmbientLife(go.transform, a.all, SweetCitadel2Map.Is(map) ? Map2Gardens : SweetAmbientLife.Map1Garden);
             a.fade = new SweetPropFade(mapRoot);
+            if (SweetCitadel2Map.Is(map))
+            {
+                a.atmo = new SweetCitadel2Atmosphere(go.transform, map, a.all);
+                a.life.SparkleCap = 4;
+                a.life.AirOrder = GameConfig.GroundOrder + 11;
+            }
         }
 
         /// <summary>World point of a tile coordinate (x from the west, y from the top, both in tiles, sub-tile allowed).</summary>
@@ -75,6 +85,9 @@ namespace ZenoniaProto
             return list.ToArray();
         }
 
+        /// <summary>Leaving the map: units (the hero survives the map change) get their neutral colour back.</summary>
+        void OnDestroy() { if (atmo != null && atmo.unitLight != null) atmo.unitLight.ResetAll(); }
+
         void Update()
         {
             SharedWindGust.Tick(Time.deltaTime);
@@ -93,6 +106,7 @@ namespace ZenoniaProto
             if (steam != null) steam.Tick(t, dt, c, halfW, halfH, lod);
             if (life != null) life.Tick(t, dt, c, halfW, halfH, lod);
             if (fade != null) fade.Tick(dt, c, halfW, halfH);
+            if (atmo != null) atmo.Tick(t, dt, c, halfW, halfH, lod);
             if (t >= nextLog)   // test-build diagnostics (14/12, first in-game run showed no candies / steam): one line every 5 s
             {
                 nextLog = t + 5f;

@@ -1,0 +1,118 @@
+nay áp cho THỎ (ảnh 1–3: vòng chính, Kiếm nặng quá!, Hắt xì) và CÁO (ảnh 4–6, cùng thứ tự); cùng thân, cùng chuyển động, chỉ khác đầu / đuôi + đầu chớp mắt mới vẽ. Ghi trong game, 33 ms / ô. Chấm nghiêm cùng thang: tự nhiên /10 và vui /10 cho từng loài (từng phần + trung bình), lỗi riêng của loài theo khung # (đầu / tai / bím / đuôi bám thân, chớp mắt, cổ). Mục tiêu: tự nhiên ≥ 9,2, vui ≥ 9; ghi "DUYỆT" từng loài nếu đạt.
+ChatGPT đã nói:
+Đã đối chiếu với world-art-direction-rules.md và chuẩn idle V3.2 của sư tử. Cả thỏ và cáo giữ được chất lượng thân chung, biểu cảm riêng và phong cách V2.3. Tuy nhiên, chuyển động tai thỏ và bím tóc cáo vẫn còn hơi cứng.
+1. Chấm điểm tổng hợp
+Động tác
+Thỏ: tự nhiên
+Thỏ: vui
+Cáo: tự nhiên
+Cáo: vui
+Nhún ra oai
+9,20
+9,30
+9,20
+9,20
+Kiếm nặng quá!
+9,30
+9,65
+9,25
+9,55
+Hắt xì
+9,15
+9,60
+9,20
+9,50
+Trung bình
+9,22
+9,52
+9,22
+9,42
+Mục tiêu
+≥ 9,20
+≥ 9,00
+≥ 9,20
+≥ 9,00
+2. Kiểm tra lỗi riêng — Thỏ
+Hạng mục
+Điểm
+Khung và nhận xét
+Đầu bám thân
+9,4
+Ổn định qua cả ba động tác.
+Nối cổ
+9,5
+Không thấy khe hở rõ rệt.
+Tai
+8,9
+Ảnh 3, #13–23: tai cụp chưa thể hiện đủ quán tính khi hắt xì.
+Đuôi
+9,2
+Ảnh 2, #29–43: đuôi hơi cứng khi thân mất thăng bằng.
+Chớp mắt
+9,4
+Biểu cảm nhắm mắt nhẹ phù hợp thiết kế.
+Biểu cảm
+9,6
+Rất dễ thương, đặc biệt khi nâng kiếm và giật mình.
+Giữ style V2.3
+9,4
+Đồng nhất với sư tử.
+P0: Không phát hiện.
+P1: Tai cụp nên nảy thêm 5–8°, trễ 60–90 ms khi hắt xì. Đuôi nhún thêm 1–2 px khi kiếm rơi.
+3. Kiểm tra lỗi riêng — Cáo
+Hạng mục
+Điểm
+Khung và nhận xét
+Đầu bám thân
+9,4
+Không thấy lệch đầu đáng kể.
+Nối cổ
+9,5
+Tốt.
+Tai
+9,1
+Ảnh 3, #13–23: có thể phản ứng mạnh hơn khi hắt xì.
+Bím tóc
+8,8
+Ảnh 2, #29–43: bím tóc còn hơi dính cứng vào đầu khi thân nghiêng.
+Đuôi
+9,1
+Ảnh 2, #27–44: đuôi và áo choàng có lúc chồng hình, nhưng không thấy lỗi tách lớp nghiêm trọng.
+Chớp mắt
+9,4
+Giữ được vẻ tinh nghịch.
+Biểu cảm
+9,5
+Cười tự tin và giật mình rất rõ.
+Giữ style V2.3
+9,4
+Đồng nhất tốt.
+P0: Không phát hiện.
+P1: Bím tóc lắc thêm 2–3 px, trễ 80–120 ms. Ngọn đuôi nên có quán tính riêng, không xoay nguyên khối quá nhiều.
+4. Nghiệm thu cả ba loài
+Loài
+Tự nhiên
+Vui nhộn
+Kết quả
+Sư tử
+9,32
+9,38
+DUYỆT
+Thỏ
+9,22
+9,52
+DUYỆT
+Cáo
+9,22
+9,42
+DUYỆT
+Trung bình
+9,25
+9,44
+ĐẠT
+CHỐT WARRIOR IDLE V3.2 — LITTLE HERO, BIG SWORD.
+Không cần vẽ thêm hoặc vẽ lại sprite. Các chỉnh sửa P1 chỉ là tinh chỉnh tùy chọn bằng code.
+Kết quả duyệt dựa trên chuỗi ảnh lấy mẫu 33 ms, chưa phải kiểm tra video đủ 60 fps. Nếu chơi thực tế đã thấy tự nhiên thì nên kết thúc công đoạn idle hướng xuống và chuyển sang công đoạn tiếp theo.
+ChatGPT có thể mắc lỗi. Hãy kiểm tra thông tin quan trọng.
+Phản hồi mới nhất
+Vừa

@@ -1,0 +1,39 @@
+Sweet Citadel map 2 V5.0 - mật độ cây / bụi: nhận xét ChatGPT (16/12/2026, lead chuyển lại; người dùng: "hien tai mật độ cây cối đang nhiều quá")
+
+Chấm: bản 1 (ảnh ghép offline bản thưa, 1.428 decor) 7,6/10; bản dày trong game (4.182 decor) 5,9/10. Cả hai vẫn quá dày.
+Mục tiêu: "V5.1 Open Landscape", mọi tiêu chí >= 9.
+
+P0 Rào chắn
+- Thay dải bụi nhiều hàng / rừng bằng MỘT hàng rào bụi thấp dày 1-1,5 ô (va chạm liền) + hàng rào kẹo (scpCandyFenceH ...).
+- Tỉ lệ chiều dài rào: ~50 % rào bụi thấp, 25 % rào kẹo, 15 % cụm cây + bụi (2-3 cây + bụi thấp, dày 2-3 ô, chỉ ở góc / ranh giới lớn), 10 % mép sân / lâu đài.
+- Thực vật viền map 2-3 ô. Khu thường tối đa 1 hàng bụi liền.
+- Tách trang trí khỏi va chạm: khoảng cỏ bị rào bao kín có thể chặn mà không cần trang trí, nhưng không bao giờ có tường vô hình trên cỏ mà người chơi thấy rõ là đi được.
+- Giữ 0 đường tắt tới boss (đường >= ~190 ô, phải qua các bãi).
+
+P0 Giảm bụi
+- scpLeafyBush giảm thêm 40-50 % (nhất là phía nam, hai bên đường chính, ranh giữa các bãi); bụi hoa -30-40 %; đá -30-40 %; cân nhắc thu scpLeafyBush còn 65-80 %.
+
+P0 Khoảng thở
+- 1,5-2 ô cỏ trống giữa mép đường và cây lớn; 2-3 ô giữa bãi quái và cây lớn; không cây lớn ở ngã ba, khúc cua, điểm xuất hiện quái.
+
+P1 Cây
+- Giảm thêm 15-25 %; cụm tự nhiên; cây lẻ cách nhau 5-7 ô, trong cụm 2-3 ô, giữa các cụm 6-10 ô; dồn ở viền map, góc, điểm nhấn.
+
+P1 Bản sắc
+- Dùng rào kẹo, đèn, trụ tim, kẹo mút, kẹo gậy, hoa nhỏ thay vì lấp bằng bụi (giữ số đèn / trụ / kẹo mút).
+
+Tỉ lệ cỏ trống (chỉ tính diện tích cỏ)
+- Quanh sân boss / lâu đài 75-85 %; vườn thưởng 80-90 %; bãi Golem (tây) 65-75 %; bãi Macaron (nam) 70-80 %; bãi Knight 70-80 %;
+  hành lang đường chính 75-85 %; khoảng nghỉ W01-W03 85-95 %.
+- Toàn map ~65 % cỏ trống, 20 % bụi, 10 % cây, 5 % rào / đèn / kẹo.
+
+--- Vòng 2 (16/12/2026): ChatGPT chấm V5.1 (1.218 decor, 49 cây) ---
+Trung bình 8,9/10: dễ nhìn 9,0; giống concept 8,8; đường 9,3; quái 9,0; không gian trống 9,1; tự nhiên 8,5; ARPG 8,8.
+Mật độ đã đúng: KHÔNG giảm thêm, giữ ~45-55 cây. Vấn đề lớn nhất: rào đọc không rõ 7,5/10 (hàng bụi mảnh trông như trang trí -> cảm giác tường vô hình).
+P0-01 Rào rõ hơn: bụi chặn scale 0,85-0,95 (bụi trang trí 0,65-0,75), rào dày 0,8-1,2 ô, một hàng nhưng KHÔNG có khe nhìn như lối đi, va chạm khớp đúng đường nhìn thấy;
+       bụi chặn tô tối hơn bụi trang trí một chút (nhân màu ~0,85). Không trộn hoa nhỏ vào hàng rào. Chỗ dễ lỗi: dải cỏ giữa hai bãi Sugar Knight (hai thùy F5B / F5B-F5A),
+       dải giữa Macaron F4A và Knight, các hàng bụi ngang giữa map, vùng dưới / phải sân boss. Mép cỏ cạnh bãi cát trông như đi được: nếu chỗ đó chặn thì đặt rào ngay trên mép.
+P0-02 Rào kẹo: không để mảnh rào ngắn đứng lẻ giữa cỏ; nối rào vào hàng bụi hoặc chỉ đặt ở chỗ thật sự chặn đường tắt.
+P1-01 Vết trên nền: vệt mờ ở ngã tư giữa map, vết đất nâu lạc trong bãi Sugar Knight, mối nối không tự nhiên: vá bằng pixel kề bên (clone) khi xử lý canvas, hoặc che bằng prop nhỏ hợp cảnh.
+P1-02 Boss: giảm tương phản huy chương hoa dưới boss 10-15 % chỉ khi FX khó đọc (bỏ qua nếu không đơn giản).
+P1-03 Vườn thưởng + khoảng nghỉ: hoa nhỏ thành cụm tự nhiên, thêm 1 điểm nhấn bằng sprite có sẵn, không tăng mật độ nhiều.

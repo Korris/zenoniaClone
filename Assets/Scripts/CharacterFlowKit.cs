@@ -20,8 +20,7 @@ namespace ZenoniaProto
 
         public static Sprite Art(string name) { return UiArt.Get("character-flow/" + name); }
 
-        /// <summary>Art names of the hero select (banner-wizard, hero-boxing ...): the Fighter keeps the old "boxing" file names.</summary>
-        public static string ClassArtName(HeroClass id) { return id == HeroClass.Fighter ? "boxing" : HeroClassDef.Get(id).Name.ToLowerInvariant(); }
+        public static string ClassArtName(HeroClass id) { return HeroClassDef.Get(id).Name.ToLowerInvariant(); }
 
         /// <summary>
         /// Full-screen root: black (also stops every touch reaching the game below) and the bright RO Soft Fantasy courtyard (character-select/slot-screen-background)

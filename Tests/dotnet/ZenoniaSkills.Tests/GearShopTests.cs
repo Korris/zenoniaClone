@@ -4,6 +4,19 @@ using ZenoniaProto.Rpg;
 
 public class GearShopTests
 {
+    [Fact]
+    public void HarborSellersUseSeparateCatalogs()
+    {
+        Assert.Null(GearShops.Refusal("harborFinn", "christmasHarbor", GearShops.Encode(1, 0), 8f));
+        Assert.Null(PotionShops.Refusal("harborNoelle", "christmasHarbor", PotionCatalog.Small, 8f));
+        Assert.Null(GearShops.Refusal("harborFinn", "christmasHarbor2", GearShops.Encode(1, 0), 8f));
+        Assert.Null(PotionShops.Refusal("harborNoelle", "christmasHarbor2", PotionCatalog.Small, 8f));
+        Assert.Null(GearShops.Refusal("harborFinn", "christmasHarbor3", GearShops.Encode(1, 0), 8f));
+        Assert.Null(PotionShops.Refusal("harborNoelle", "christmasHarbor3", PotionCatalog.Small, 8f));
+        Assert.False(PotionShops.IsSeller("harborFinn"));
+        Assert.False(GearShops.IsSeller("harborNoelle"));
+    }
+
     // ---- catalog shape ----
 
     [Fact]

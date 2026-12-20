@@ -1,0 +1,2 @@
+01-walk-left / 02-idle
+Upload the PNGs in one folder at a time and paste its gui-chatgpt.txt.

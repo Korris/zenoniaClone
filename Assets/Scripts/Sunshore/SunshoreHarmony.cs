@@ -20,7 +20,8 @@ namespace ZenoniaProto
         static float nextSwap;
 
         // 12/12 A/B: the verdict's 8 % ambient / 5 % bounce changed the hero by 1-2 levels of 255 (invisible); coordinator: 15-20 % / up to 8 %
-        public const float AmbientAmount = 0.18f, Saturation = 0.97f, Contrast = 0.98f, BounceMax = 0.08f;
+        public const float AmbientAmount = 0.13f, Saturation = 0.94f, Contrast = 0.90f, BounceMax = 0.06f;
+        static string bounceMap;
         public static readonly Color Ambient = new Color(0xF2 / 255f, 0xD7 / 255f, 0xA6 / 255f), Bounce = new Color(0xA8 / 255f, 0xDC / 255f, 0xE5 / 255f);
 
         /// <summary>The grade runs on this map (Sunshore, flat 2D, drawing window, not switched off).</summary>
@@ -37,7 +38,12 @@ namespace ZenoniaProto
                 Shader.SetGlobalVector(GradeId, Vector4.zero);
                 return;
             }
-            if (bounceTex == null) bounceTex = BuildBounce(tiles);
+            if (bounceTex == null || bounceMap != map.Id)
+            {
+                if (bounceTex != null) Object.Destroy(bounceTex);
+                bounceTex = BuildBounce(tiles);
+                bounceMap = map.Id;
+            }
             Shader.SetGlobalTexture(BounceTexId, bounceTex);
             Shader.SetGlobalVector(MapId, new Vector4(GameConfig.MapW, GameConfig.MapH, 0f, 0f));
             Shader.SetGlobalVector(AmbientId, Ambient);
@@ -95,7 +101,9 @@ namespace ZenoniaProto
             foreach (SpriteRenderer sr in Object.FindObjectsByType<SpriteRenderer>(FindObjectsSortMode.None))
             {
                 Material m = sr.sharedMaterial;
-                if (m == null || !sr.name.StartsWith("L_", System.StringComparison.Ordinal)) continue;
+                if (m == null || m.shader == null || m.shader.name != "Sprites/Default") continue;
+                if (!sr.name.StartsWith("L_", System.StringComparison.Ordinal) &&
+                    !(sr.transform.parent != null && sr.transform.parent.name.StartsWith("AstralKinHero_", System.StringComparison.Ordinal) && sr.name != "Shadow")) continue;
                 if (m.shader != null && m.shader.name == "Sprites/Default") sr.sharedMaterial = flash;
             }
         }

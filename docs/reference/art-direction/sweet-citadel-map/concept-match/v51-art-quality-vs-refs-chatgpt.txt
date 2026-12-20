@@ -1,0 +1,474 @@
+chỉ học cách làm không khí và đồng bộ.
+1m 48s 동안 처리함
+ChatGPT 답변:
+ASTRAL KIN – Đánh giá chất lượng đồ họa In-game V5.1
+Game của bạn đã có bản sắc mỹ thuật riêng khá rõ, nhưng chưa đạt độ hòa quyện giữa nhân vật và môi trường như hai game tham chiếu ở ảnh 4–5.
+Nếu xét riêng từng asset như lâu đài, boss, hero, quái và cây kẹo bông, chất lượng hình ảnh tương đối cao. Tuy nhiên, khi đưa tất cả vào Unity, chúng vẫn có cảm giác được lắp ghép từ nhiều lớp đồ họa khác nhau, thay vì cùng tồn tại trong một thế giới có chung ánh sáng, không khí và chiều sâu.
+Ở giai đoạn này, tôi không đề xuất làm lại map hay thiết kế lại toàn bộ nhân vật. Phần cần đầu tư nhất là World Integration, Lighting & Atmosphere.
+1. Nhân vật có còn giống sticker dán lên nền không?
+Thang điểm: 10/10 nghĩa là nhân vật hòa vào thế giới một cách tự nhiên, không còn cảm giác sticker.
+Tiêu chí
+Hero sư tử
+Sugar Knight
+Duchess
+Viền nhân vật
+8.0
+8.5
+8.0
+Độ sáng
+7.5
+8.0
+7.5
+Bóng đổ và tiếp xúc mặt đất
+6.5
+8.0
+7.0
+Đồng nhất nguồn sáng
+7.0
+7.5
+7.0
+Độ nét so với môi trường
+7.5
+8.0
+8.0
+Kích thước và tỷ lệ
+9.0
+9.0
+8.5
+Màu sắc và chất liệu
+8.0
+9.0
+9.0
+Trung bình
+7.6
+8.3
+7.9
+Điểm Duchess là tạm tính vì ảnh 1 chỉ cho thấy một phần boss ở mép dưới màn hình.
+Hero Warrior sư tử – 7.6/10
+Hero vẫn là nhân vật có cảm giác sticker rõ nhất trong ba đối tượng, đặc biệt ở ảnh 1 và ảnh 2.
+Viền: Không quá dày, nhưng tóc, giáp và kiếm có nhiều đường nét nhỏ, sắc và tương phản hơn môi trường.
+Ánh sáng: Hero có cách shading giống một nhân vật minh họa anime, trong khi lâu đài và mặt đất có ánh sáng mềm, khối lớn và chất liệu giống bánh kẹo.
+Bóng đổ: Vòng tròn dưới chân chủ yếu tạo cảm giác marker của game, chưa đủ tạo cảm giác bàn chân thực sự đứng trên mặt đất.
+Màu sắc: Tóc xanh và áo choàng xanh tạo nhận diện gameplay tốt, nhưng màu vùng tối trên hero hơi lạnh so với ánh sáng vàng ấm của Sweet Citadel.
+Độ chi tiết: Tóc, giáp và phụ kiện có mật độ chi tiết cao hơn nhiều so với những vật thể cùng kích thước trong môi trường.
+Không nên đổi màu tóc hoặc đơn giản hóa mạnh thiết kế hero. Cần xử lý ánh sáng, bóng và độ tương phản cục bộ trước.
+Sugar Knight – 8.3/10
+Sugar Knight ở ảnh 3 hòa vào thế giới tốt hơn hero.
+Màu vàng, hồng, kem và chất liệu giáp phù hợp trực tiếp với phong cách lâu đài. Bóng đổ lệch sang phải cũng giúp quái có cảm giác đứng trong không gian thật.
+Điểm yếu là bóng của hero và quái chưa đồng nhất. Khi ba quái bao quanh hero, các silhouette chồng lên nhau khiến việc nhận diện nhân vật và vị trí bàn chân khó hơn.
+Boss Duchess Marzipan – 7.9/10 (tạm tính)
+Boss có ngôn ngữ thiết kế rất phù hợp với Sweet Citadel: vương miện, váy hồng, trang trí vàng, họa tiết bánh kẹo.
+Tuy nhiên, màu của boss gần với màu sân hồng và hoa văn lớn bên dưới. Điều này làm giảm khả năng tách boss khỏi nền khi chiến đấu. Cần tăng tương phản có chọn lọc ở silhouette và vùng tiếp xúc mặt đất, không phải thêm viền đen dày.
+Sự khác biệt quan trọng so với hai game tham chiếu
+Yếu tố
+Astral Kin
+Ảnh 4 – Bãi biển
+Ảnh 5 – Thư viện
+Viền
+Hero nhiều nét sắc, chi tiết nhỏ
+Viền mềm, cùng ngôn ngữ với nền
+Viền chịu ảnh hưởng màu ánh sáng
+Bóng đổ
+Chưa thống nhất giữa các asset
+Cùng hướng, tiếp xúc đất tốt
+Bóng tạo chiều sâu rõ
+Ánh sáng
+Tương đối đồng đều trên màn hình
+Ánh nắng khuếch tán tự nhiên
+Nhiều vùng sáng tối có chủ đích
+Màu sắc
+Mỗi asset có màu riêng khá mạnh
+Chung tông pastel ấm
+Chung tông tím nâu và vàng ấm
+Không khí
+Sạch, sáng nhưng hơi tĩnh
+Có cảm giác nắng, gió và biển
+Huyền bí, có không gian và độ sâu
+Chất liệu
+Đẹp nhưng chưa hoàn toàn đồng nhất
+Nhân vật và nền cùng chất liệu
+Nhân vật, đồ vật và kiến trúc hòa quyện
+Hai game tham chiếu không nhất thiết có sprite đẹp hơn Astral Kin khi xét riêng lẻ. Điểm mạnh của chúng là cách kết hợp tất cả các thành phần trong cùng một khung cảnh.
+2. Map, nhân vật, quái, prop và HUD đã thành một thế giới đồng bộ chưa?
+7.8/10
+World Integration
+Đã có bản sắc riêng, nhưng chưa hoàn toàn đồng bộ.
+Lâu đài và kiến trúc
+9.0
+Prop và môi trường
+8.6
+Quái và môi trường
+8.3
+Mặt đất và đường đi
+8.0
+Boss và môi trường
+7.9
+Hero và môi trường
+7.6
+HUD và thế giới game
+7.0
+Hệ thống ánh sáng chung
+6.5
+Những chỗ chưa đồng bộ
+Thành phần
+Vấn đề quan sát được
+Hero
+Chi tiết giáp, tóc và kiếm mang chất minh họa anime nhiều hơn môi trường
+Cỏ
+Xanh vàng quá rực, họa tiết lá hình sao lặp lại khá rõ
+Bãi đất
+Màu vàng cam mạnh và hơi đồng đều, thiếu biến thiên ánh sáng
+Đường lát
+Một số mép gạch bị lệch, còn bóng ma tại các mối nối ground
+Sân boss
+Màu hồng, vàng và đường hoa văn đều nổi bật, cạnh tranh với Duchess
+Bóng đổ
+Hero, quái, cây và kiến trúc chưa có quy chuẩn bóng thống nhất
+HUD
+Màu xanh, trắng và hiệu ứng glossy hơi mạnh so với phong cách hand-painted
+Hiệu ứng
+Chưa thấy nhiều hiệu ứng không khí trong các ảnh chụp
+HUD không xấu, nhưng hiện tại chiếm nhiều sự chú ý ở cả phía trên lẫn phía dưới màn hình. Dòng chữ tên khu vực mờ chồng lên HUD cũng cần xử lý nếu tình trạng này xuất hiện thường xuyên, thay vì chỉ trong lúc chuyển vùng.
+Astral Kin đã có ngôn ngữ thiết kế riêng, nhưng chưa có một ngôn ngữ ánh sáng chung.
+3. Game của mình đã đẹp bằng ảnh 4 và ảnh 5 chưa?
+Chưa. Xét chất lượng hình ảnh tổng thể trong game, hai ảnh tham chiếu vẫn nhỉnh hơn rõ rệt, đặc biệt về không khí và chiều sâu.
+Bảng so sánh chất lượng đồ họa
+Tiêu chí
+Astral Kin V5.1
+Game bãi biển
+Game thư viện
+Không khí và ánh sáng
+7.0
+9.2
+9.5
+Chiều sâu không gian
+7.0
+8.8
+9.5
+Độ đồng bộ mỹ thuật
+7.8
+9.3
+9.2
+Độ sống động, hiệu ứng
+6.5
+9.0
+9.0
+Độ chi tiết nền
+8.0
+8.7
+9.2
+Độ dễ đọc gameplay
+8.5
+8.8
+8.2
+Trung bình
+7.5
+9.0
+9.1
+So sánh điểm chất lượng đồ họa tổng thể
+Astral Kin V5.1
+7.5/10
+Game bãi biển
+9.0/10
+Game thư viện
+9.1/10
+Đây là điểm đánh giá mỹ thuật dựa trên năm ảnh chụp, không phải kết quả kiểm thử animation, FPS hoặc trải nghiệm chiến đấu thực tế. Điểm hiệu ứng và gameplay của hai game tham chiếu cũng chỉ phản ánh những gì nhìn thấy trong ảnh.
+Điểm đáng học nhất từ ảnh 4 – Game bãi biển
+Game này tạo cảm giác dễ chịu và tự nhiên nhờ ánh sáng khuếch tán, bóng đổ cùng hướng, bảng màu thống nhất, vùng sáng tối trên mặt đất và các hạt sáng nhỏ.
+Nền không cần quá nhiều vật thể nhưng vẫn không có cảm giác trống trải.
+Đây nên là tham chiếu chính về không khí cho Sweet Citadel ngoài trời.
+Điểm đáng học nhất từ ảnh 5 – Game thư viện
+Game này rất mạnh về phân cấp ánh sáng. Có vùng sáng, vùng tối, nguồn sáng nhìn thấy được, bóng đổ, đồ vật ở tiền cảnh và hậu cảnh.
+Người chơi có cảm giác đang bước vào một không gian thực sự chứ không phải di chuyển trên một bức tranh phẳng.
+Đây nên là tham chiếu về chiều sâu, ánh sáng cục bộ và không khí huyền ảo cho Astral Kin. Không nên sao chép độ tối của thư viện vào Sweet Citadel.
+4. Tám việc cần thực hiện trong Unity 2D theo thứ tự ưu tiên
+Tôi đề xuất phiên bản tiếp theo mang tên V5.2 – World Integration & Atmosphere Edition.
+Các thông số dưới đây là giá trị khởi điểm để thử nghiệm A/B trong game, không phải giá trị đã được kiểm chứng trên project Unity của bạn. Phần kỹ thuật giả định project sử dụng URP 2D Renderer.
+P0-01. Xây dựng hệ thống bóng đổ thống nhất
+Hiệu quả rất cao
+Độ khó: Thấp – Trung bình
+Đây là việc nên làm đầu tiên để loại bỏ cảm giác sticker.
+Tạo prefab WorldShadow dùng chung cho hero, quái, boss và các prop phù hợp. Tách bóng thành hai lớp: Contact Shadow sát chân và Cast Shadow đổ theo hướng ánh sáng.
+Thông số
+Giá trị thử nghiệm
+Nguồn sáng chính
+Phía trên trái màn hình
+Hướng bóng
+Xuống phải
+Màu bóng
+Nâu tím xám, không dùng đen thuần
+Contact Shadow opacity
+30–45%
+Cast Shadow opacity
+15–25%
+Bề rộng bóng tiếp xúc
+50–70% bề rộng thân
+Chiều cao bóng tiếp xúc
+10–16% chiều cao nhân vật
+Mép bóng
+Mềm, giảm alpha dần
+Pivot
+Chính xác tại bàn chân
+Dùng sprite alpha mềm và SpriteRenderer, đặt phía dưới nhân vật nhưng trên ground. Giữ vòng chọn nhân vật thành một lớp gameplay riêng biệt.
+Đối với cây, trụ và lâu đài đã có bóng vẽ sẵn, chỉ bổ sung nếu cần để tránh bóng kép.
+Kỳ vọng: Hero có trọng lượng hơn, quái và nhân vật cùng đứng trên một mặt đất.
+P0-02. Thiết lập hệ thống URP 2D Lighting chung
+Hiệu quả rất cao
+Độ khó: Trung bình – Cao
+Sử dụng Global Light 2D, Light 2D và material Sprite-Lit-Default hoặc Sprite Lit Shader Graph tùy asset. Unity hỗ trợ ánh sáng 2D, normal map, mask map và Shadow Caster 2D trong URP.
+Unity Editor
++2
+Thành phần
+Thiết lập đề xuất
+Global Light 2D
+Intensity 0.85–1.0
+Ambient Tint
+Kem trắng ấm, ví dụ #FFF3E0
+Ánh sáng môi trường
+Vùng sáng mềm, biến thiên nhẹ
+Ánh sáng đèn
+Vàng ấm, bán kính khoảng 2–3 ô
+Ánh sáng cổng dịch chuyển
+Xanh lam nhẹ, lan xuống ground
+Ánh sáng boss
+Hồng vàng dịu, chỉ nhấn cục bộ
+Normal map
+Thử trước trên hero, boss và prop lớn
+Không sử dụng ánh sáng mạnh phủ toàn map. Ground hiện tại đã được vẽ ánh sáng sẵn, nên cần giữ cường độ điều biến thấp để không phá chất liệu hand-painted.
+Normal map cũng không nên tạo tự động hàng loạt rồi áp dụng ngay vì dễ làm sprite có cảm giác nhựa hoặc giả 3D.
+Kỳ vọng: Hero, quái và prop phản ứng với cùng một môi trường ánh sáng.
+P0-03. Sửa màu và độ tương phản toàn cảnh bằng Color Grading
+Hiệu quả rất cao
+Độ khó: Thấp – Trung bình
+Màu sắc hiện tại hơi rực theo kiểu mobile casual game. Cỏ xanh vàng, bãi đất vàng cam và sân boss hồng đều có độ bão hòa cao.
+Tạo Global Volume trong URP, bật Post Processing trên camera. Sử dụng Color Adjustments, White Balance, Bloom và Vignette ở mức nhẹ.
+Unity Editor
++1
+Thông số
+Giá trị khởi điểm
+Post Exposure
+-0.05 EV
+Contrast
+-5
+Saturation
+-8
+Temperature
++4
+Bloom Threshold
+1.1
+Bloom Intensity
+0.08–0.15
+Vignette Intensity
+0.06–0.12
+Vignette Smoothness
+0.7
+Riêng ground cỏ có thể thử giảm saturation thêm 5–10% bằng material riêng. Không giảm mạnh độ bão hòa của hero xanh hoặc quái hồng vàng vì chúng cần nổi bật khi chiến đấu.
+HUD nên được giữ ngoài hiệu ứng color grading của thế giới, chẳng hạn dùng Canvas ở Screen Space – Overlay.
+Kỳ vọng: Cảnh game mềm hơn, cao cấp hơn, nhưng vẫn giữ màu sắc đặc trưng của Sweet Citadel.
+P0-04. Tinh chỉnh shader hòa nhập nhân vật
+Hiệu quả cao
+Độ khó: Trung bình – Cao
+Tạo material dùng chung AstralKin_WorldIntegratedSprite.
+Trong Sprite Lit Shader Graph, bổ sung khả năng điều chỉnh nhẹ ambient tint, màu vùng tối và độ tương phản. Hero cần được thử nghiệm đầu tiên.
+Thuộc tính
+Đề xuất
+Ambient Tint Strength
+5–12%
+Shadow Tint
+Nâu tím ấm nhẹ
+Contrast
+Giảm khoảng 5% nếu cần
+Viền hero
+Giảm tương phản ở những đoạn quá đậm
+Edge Softness
+Rất nhẹ, không làm mờ sprite
+Texture Filter
+Bilinear cho sprite hand-painted
+Alpha Edge
+Kiểm tra viền trắng/đen do texture atlas
+Rim Light
+Chỉ dùng nhẹ hoặc khi có nguồn sáng phù hợp
+Không thêm viền trắng xung quanh hero, không dùng Gaussian Blur cho toàn sprite, không biến nhân vật thành pixel art.
+Nếu sau khi sửa bóng, ánh sáng và shader mà hero vẫn lệch, lúc đó mới chỉnh trực tiếp phần shading tóc, áo giáp và kiếm trên sprite gốc.
+Kỳ vọng: Giảm cảm giác hero là một hình minh họa riêng được đặt lên map.
+P1-05. Thêm chiều sâu cho môi trường và sửa ground
+Hiệu quả cao
+Độ khó: Trung bình
+Ảnh 2 cho thấy bệ xanh ở cổng Tây có mối nối lệch khá rõ. Ảnh 1 có đường hoa văn mờ chồng lên nhau ở một số vị trí sân boss. Ảnh 3 cũng còn đường bóng ma và vệt nối trên nền cát.
+Cần sửa trực tiếp texture ở những vị trí này, không dùng post-processing để che lỗi.
+Đồng thời chuẩn hóa hệ thống Sorting Layer và sắp xếp theo tọa độ Y.
+Sorting Layer
+Nội dung
+Ground
+Cỏ, đất, đường lát
+GroundDecal
+Hoa nhỏ, hoa văn phẳng, vụn bánh
+WorldShadow
+Bóng đổ
+WorldObjects
+Cây, bụi, trụ, hero, quái; sắp xếp theo chân/Y
+Foreground
+Các phần tán cây hoặc kiến trúc che phía trước có chủ đích
+WorldVFX
+Hiệu ứng môi trường và chiến đấu
+UI
+HUD
+Sử dụng Sorting Group cho các nhân vật hoặc prop nhiều sprite. Kiểm tra Transparency Sort Axis và pivot tại chân. Không đặt toàn bộ prop ở một layer luôn nằm dưới hero.
+Unity Editor
+Thêm các decal bóng mềm dưới chân lâu đài, chân trụ và mép tán cây nếu bóng vẽ sẵn chưa đủ.
+Kỳ vọng: Tạo cảm giác các vật thể thực sự nằm trong cùng một không gian có trước và sau.
+P1-06. Thêm hiệu ứng không khí bằng Particle System
+Hiệu quả cao
+Độ khó: Thấp – Trung bình
+Đây là phần nên học nhiều nhất từ ảnh bãi biển.
+Tạo một hệ thống SweetCitadel_Ambience gồm bụi sáng, cánh hoa và những đốm sáng nhẹ.
+Particle
+Mật độ đề xuất
+Alpha
+Bụi sáng vàng
+15–30 hạt trên màn hình
+10–25%
+Cánh hoa hồng
+3–8 cánh
+20–45%
+Hạt phép thuật
+5–12 hạt quanh vùng đặc biệt
+15–35%
+Ánh nắng khuếch tán
+1–2 vùng lớn, rất mềm
+3–8%
+Bụi dưới chân khi chạy
+2–4 hạt mỗi lần phát
+20–35%
+Sparkle quanh cổng
+Tập trung gần cổng
+20–50%
+Hạt môi trường nên di chuyển chậm, khoảng 0,1–0,3 ô/giây. Không nên dùng hàng trăm hạt, hiệu ứng additive quá sáng hoặc tia nắng che nhân vật.
+Tận dụng particle pooling và giới hạn hiệu ứng trong vùng camera.
+Kỳ vọng: Map vẫn thoáng như V5.1 nhưng không còn cảm giác tĩnh.
+P1-07. Tạo chuyển động nhỏ cho môi trường
+Hiệu quả trung bình – cao
+Độ khó: Trung bình
+Dùng Shader Graph hoặc animation loop cho những sprite có sẵn.
+Asset
+Chuyển động
+Cây kẹo bông
+Đung đưa 1–2°
+Bụi lá
+Biến dạng phần ngọn 1–3%
+Cờ lâu đài
+Bay nhẹ theo gió
+Hoa nhỏ
+Chuyển động rất nhẹ, ngẫu nhiên
+Đèn
+Dao động cường độ sáng ±5–8%
+Cổng dịch chuyển
+Chuyển động ánh sáng và hạt
+Boss
+Idle breathing, phụ kiện và váy chuyển động nhẹ
+Dùng noise và phase khác nhau giữa các sprite để tránh tất cả cây chuyển động đồng loạt. Với cây và bụi, shader cần giữ cố định phần gốc.
+Không cần animate toàn bộ 1.218 decor trên map.
+Kỳ vọng: Thế giới có sức sống ngay cả khi người chơi đứng yên.
+P1-08. Đồng bộ HUD và tăng khả năng đọc chiến đấu
+Hiệu quả trung bình – cao
+Độ khó: Trung bình
+HUD hiện tại tương đối đẹp nhưng hơi bóng, sáng và dày. Ảnh thư viện có HUD mang cùng ngôn ngữ chất liệu với thế giới bên dưới, đây là điều Astral Kin có thể học hỏi.
+Đề xuất giảm bớt gradient glossy, giữ màu xanh nhận diện của Astral Kin nhưng phối thêm kem nhạt, vàng dịu và xanh navy.
+Thành phần
+Thay đổi
+HUD trên cùng
+Giảm kích thước hoặc khoảng chiếm chỗ khoảng 10–15%
+Thanh skill
+Giảm độ sáng viền, tăng khoảng cách thị giác với nền
+Minimap
+Giữ vị trí, giảm viền trắng quá nổi
+Zone notification
+Không chồng lên HUD, fade rõ ràng
+Boss HP
+Bảo đảm không che điểm nhìn chính của trận đấu
+Hero selection
+Vòng chân mảnh, rõ nhưng không thay thế bóng đổ
+Quái bao quanh hero
+Dùng silhouette highlight nhẹ khi hero bị che
+Hiệu ứng chiến đấu
+Ưu tiên telegraph, hit flash, damage text dễ đọc
+Không nên thêm quá nhiều hiệu ứng chiến đấu cùng lúc. Trong ảnh 3, hero đã bắt đầu bị che khi Sugar Knight áp sát; khi bổ sung skill VFX, vấn đề này có thể nghiêm trọng hơn.
+5. Mục tiêu chất lượng sau V5.2
+Tiêu chí
+V5.1 hiện tại
+Mục tiêu V5.2
+Hero hòa vào nền
+7.6
+9.0
+Sugar Knight hòa vào nền
+8.3
+9.2
+Boss hòa vào nền
+7.9
+9.0
+Không khí và ánh sáng
+7.0
+9.1
+Chiều sâu
+7.0
+9.0
+Đồng bộ mỹ thuật
+7.8
+9.2
+Độ sống động
+6.5
+9.0
+Chi tiết nền
+8.0
+8.8
+Dễ đọc gameplay
+8.5
+9.2
+Mục tiêu đồ họa Astral Kin
+Hiện tại
+7.5
+V5.1
+Mục tiêu
+9.0
+V5.2
+Tiềm năng tăng
++1.5
+Điểm mỹ thuật
+Đây là mục tiêu nghiệm thu đề xuất, không phải mức tăng được bảo đảm chỉ bằng việc bật các hiệu ứng Unity.
+6. Kết luận và định hướng Art Style
+Tôi sẽ giữ nguyên định hướng Vivid Chibi Soft Cel — World-Integrated Edition.
+Thành phần
+Quyết định
+Map 96 × 96
+GIỮ NGUYÊN
+Mật độ cây V5.1
+DUYỆT
+Thiết kế hero sư tử
+GIỮ NGUYÊN
+Royal Astral Sword
+GIỮ NGUYÊN
+Thiết kế Sugar Knight
+GIỮ NGUYÊN
+Thiết kế Duchess
+GIỮ NGUYÊN
+Lâu đài và sân boss
+GIỮ NGUYÊN
+Ground
+Sửa lỗi nối cục bộ
+Bóng đổ
+Nâng cấp
+Lighting 2D
+Nâng cấp
+Shader nhân vật
+Nâng cấp
+Không khí và particle
+Bổ sung
+HUD
+Tinh chỉnh
+Chuyển sang pixel art
+KHÔNG
+Điều quan trọng nhất: Không phải vẽ thêm nhiều asset đẹp mà là làm cho những asset đã đẹp cùng tồn tại trong một thế giới thống nhất.
+Nếu tôi phụ trách Art Direction của Astral Kin, tôi sẽ tạm dừng việc sản xuất thêm sprite để hoàn thành bốn mục P0 trước. Sau đó chụp lại đúng ba vị trí trong ảnh 1–3, cùng camera, cùng kích thước nhân vật, cùng trạng thái HUD để so sánh A/B.
+Phong cách cần hướng tới không phải pixel art hay thư viện tối, mà là:
+Vivid Chibi Soft Cel + Soft Cinematic Lighting + Cozy Fantasy Atmosphere.
+Một thế giới bánh kẹo rực rỡ, có ánh sáng, không khí, chiều sâu và sức sống, nhưng hero vẫn luôn là trung tâm của gameplay.

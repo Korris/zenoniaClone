@@ -6,7 +6,11 @@
 // shadow that drift slowly, a touch of warm light inside them) and shadows thinning with the distance fog (_Fog25D), so far shadows sit in the haze.
 Shader "Hidden/ZenoniaProto/GroundShadowComposite"
 {
-    Properties { }
+    Properties
+    {
+        _GroundShadowTint ("Contact tint (rgb) + alpha cap (a), set per map on the renderer's material instance", Vector) = (0.4, 0.4, 0.4, 0.4)
+        _GroundShadowCastTint ("Cast tint (rgb), set per map on the renderer's material instance", Vector) = (0.4, 0.4, 0.4, 1)
+    }
     SubShader
     {
         Tags { "Queue"="Transparent" "IgnoreProjector"="True" "RenderType"="Transparent" }
@@ -21,7 +25,8 @@ Shader "Hidden/ZenoniaProto/GroundShadowComposite"
             #include "UnityCG.cginc"
             sampler2D _GroundShadowMask;
             float4 _GroundShadowRect;   // xy = world min of the mask, zw = 1 / world size
-            float4 _GroundShadowTint;   // rgb = shadow colour, a = alpha cap
+            float4 _GroundShadowTint;   // rgb = contact shadow colour (mask red), a = alpha cap
+            float4 _GroundShadowCastTint; // rgb = cast shadow colour (mask green: unit / prop casts on profiled maps)
             float4 _Dapple25D;          // x = strength (0 = off), y = 1 / spot size (world units), z = drift speed, w = warm boost inside a fleck
             float4 _Fog25D;             // x = fog start distance, y = 1 / (end - start), z = max fog, w = desaturation
             float4 _Sun25D;             // rgb = sun tint of lit things
@@ -47,7 +52,9 @@ Shader "Hidden/ZenoniaProto/GroundShadowComposite"
             half4 frag(v2f i) : SV_Target
             {
                 float inside = step(0.0, i.uv.x) * step(i.uv.x, 1.0) * step(0.0, i.uv.y) * step(i.uv.y, 1.0);
-                float a = min(tex2D(_GroundShadowMask, i.uv).r, _GroundShadowTint.a) * inside;
+                float2 m = tex2D(_GroundShadowMask, i.uv).rg;
+                float a1 = min(m.x, _GroundShadowTint.a) * inside, a2 = min(m.y, _GroundShadowTint.a) * inside;
+                float a = max(a1, a2);
                 if (_ShadowDebug > 2.5) return half4(lerp(float3(1, 1, 1), _GroundShadowTint.rgb, max(a, 0.5)), 1); // 3: the tint itself at >= 50 %
                 if (_ShadowDebug > 0.5) return _ShadowDebug > 1.5 ? half4(1, 1 - a * 2.5, 1 - a * 2.5, 1) : half4(1, 0.55, 0.55, 1); // `--shadow-debug 1|2`: composite reach / mask content
                 clip(a - 0.002); // most of the screen has no shadow: skip the blend there (27/11 perf: a full-screen multiply at 3440x1440 on an iGPU)
@@ -63,7 +70,11 @@ Shader "Hidden/ZenoniaProto/GroundShadowComposite"
                     boost = lerp(float3(1, 1, 1), _Sun25D.rgb * (1.0 + _Dapple25D.w), fleck);
                 }
                 if (_Fog25D.z > 0.0) a *= 1.0 - saturate((distance(i.world, _WorldSpaceCameraPos) - _Fog25D.x) * _Fog25D.y) * _Fog25D.z;
-                return half4(lerp(float3(1, 1, 1), _GroundShadowTint.rgb, a) * boost, 1); // multiply: ground x (1 - a + a * tint)
+                float scale = a / max(max(a1, a2), 0.0001); // dapple / fog thin both channels alike
+                a1 *= scale; a2 *= scale;
+                // cast first (its own colour), then the contact core on top: never stacked past the darker of the two tints
+                float3 castF = lerp(float3(1, 1, 1), _GroundShadowCastTint.rgb, a2);
+                return half4(lerp(castF, _GroundShadowTint.rgb, a1) * boost, 1); // multiply: ground x factor
             }
             ENDCG
         }

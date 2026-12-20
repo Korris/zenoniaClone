@@ -84,9 +84,49 @@ namespace ZenoniaProto
                 case State.Chase:
                     if (homeDist > def.LeashRange) { Enter(State.Return, 0f); break; }
                     if (def.UsesSkills && TryBeginWantedSkill()) break; // telegraph started: stands still until it lands
-                    if (def.Ranged != null ? CanShoot(hero) : dist <= def.AttackRange || TouchesHero(hero, BodyCollisionRules.TouchStrikeSlack)) { Enter(State.Windup, def.WindupMs); break; } // ranged (Monster.Ranged.cs): stops at its range with a clear line
-                    if (dist > 0.001f) dir = ApproachDir(toHero, dist);
-                    factor = ChaseSpeedFactor;
+                    if (def.Ranged != null) // ranged (Monster.Ranged.cs): stops at its range with a clear line
+                    {
+                        if (CanShoot(hero)) { Enter(State.Windup, def.WindupMs); break; }
+                        if (dist > 0.001f) dir = toHero / dist;
+                        factor = ChaseSpeedFactor;
+                        break;
+                    }
+                    {
+                        // 16/12/2026 crowd (Monster.Crowd.cs, Rpg/MonsterCrowdRules.cs): a melee monster walks to its own attack slot round the hero
+                        // and strikes from there, so a pack surrounds the hero instead of piling onto its feet.
+                        Vector2 slot, seek;
+                        bool hasSlot = CrowdSlot(out slot, out seek);
+                        float slotDist = hasSlot ? (slot - here).magnitude : dist;
+                        Vector2 toSlot = hasSlot ? seek - here : toHero;
+                        float seekDist = toSlot.magnitude;
+                        float ring = UsesSpacing ? StandOff : def.AttackRange;
+                        bool inReach = UsesSpacing ? dist <= ring + (holdingSlot ? MonsterCrowdRules.HoldSlack : .5f)
+                            : dist <= def.AttackRange || TouchesHero(hero, BodyCollisionRules.TouchStrikeSlack);
+                        bool onSlot = !hasSlot || slotDist <= Mathf.Max(4f, CrowdRadius);
+                        bool waitedOut = slotWaitMs >= MaxSlotWaitMs && !MonsterCrowdRules.InFrontWedge(-toHero.x, -toHero.y); // never settles in front of the hero
+                        bool settled = !UsesSpacing || MonsterCrowdRules.CanSettle(dist, ring, holdingSlot);
+                        // The chest-to-body gap can be larger on the vertical axis.
+                        // Do not retreat from a hero already at the limit of a sword hit.
+                        if (!settled && inReach && hero.LockTarget == this && !hero.InLockReach(this, 3f)) settled = true;
+                        // A blocked backstep must not prevent a close-range attack forever.
+                        if (inReach && ((onSlot && settled) || waitedOut || (onSlot && slotWaitMs >= MaxSlotWaitMs)))
+                        {
+                            slotWaitMs = 0f;
+                            holdingSlot = true;
+                            FaceTowards(toHero);
+                            Enter(State.Windup, def.WindupMs);
+                            break;
+                        }
+                        holdingSlot = false;
+                        slotWaitMs = inReach ? slotWaitMs + dtMs : 0f;
+                        if (hasSlot && slotDist <= MonsterCrowdRules.SlotArrive && (slot - hero.Position).magnitude > ring + MonsterCrowdRules.SlotArrive)
+                        { FaceTowards(toHero); break; } // waiting on an outer ring
+                        if (!hasSlot && UsesSpacing && inReach) { FaceTowards(toHero); break; }
+                        if (seekDist > 0.001f) dir = toSlot / seekDist;
+                        factor = ChaseSpeedFactor;
+                        if (hasSlot && dtMs > 0f)
+                            factor = Mathf.Min(factor, seekDist * 1000f / Mathf.Max(.001f,dtMs * def.Speed * SpeedScale * MapUnitScale.Current));
+                    }
                     break;
                 case State.Windup:
                     FaceTowards(toHero); // telegraph: stand still facing the hero, strike when the timer runs out
@@ -123,6 +163,8 @@ namespace ZenoniaProto
 
         void Enter(State next, float ms)
         {
+            if (next == State.Return || next == State.Idle || next == State.Wander)
+            { holdingSlot = false; slotWaitMs = 0f; }
             if (next == State.Return && state != State.Return && BossFacingLog.On && def.IsWanted) facingLog.Returns++;
             state = next; timer = ms;
         }
@@ -144,40 +186,6 @@ namespace ZenoniaProto
             if (!def.UsesSkills) return;
             facingHoldMs = MonsterFacingRule.WantedHoldMs;
             if (BossFacingLog.On) facingLog.Turns++;
-        }
-
-        /// <summary>Sweet Citadel map 1 (14/12/2026, ChatGPT in-game review P0-04: "the hero vanished in the crowd"): monsters keep ~0.55 H (20 units) between
-        /// their feet and approach from spread spots round the hero. Every other map keeps the old spacing (0 = no extra).</summary>
-        static float CrowdSpacing { get { return SweetCitadel1Map.Is(MapRegistry.Current) ? 20f : 0f; } }
-
-        /// <summary>Chase heading. Sweet Citadel: while farther than 1.2 x its reach, a monster heads for its own spot on a ring round the hero (golden-angle
-        /// slot from its net id, radius 0.8 x its reach) instead of the hero's feet, so a pack fans out round the hero; close in, straight at the hero.</summary>
-        Vector2 ApproachDir(Vector2 toHero, float dist)
-        {
-            if (CrowdSpacing <= 0f || dist <= def.AttackRange * 1.2f) return toHero / dist;
-            float a = NetId * 2.39996f;
-            Vector2 aim = toHero + new Vector2(Mathf.Cos(a), Mathf.Sin(a)) * (def.AttackRange * 0.8f);
-            float m = aim.magnitude;
-            return m > 0.001f ? aim / m : toHero / dist;
-        }
-
-        /// <summary>Gentle push so monsters do not stack on one pixel. The radius grows with the hit boxes of the pair (05/12/2026, Clockwork Outskirts V2: the big Ironfang Hounds
-        /// piled into one blob round the hero; ChatGPT review: ~25-35 % more spacing): 0.3 x (hitW + hitW), never under the old 10 units, so small monsters keep the old feel.</summary>
-        Vector2 Separation()
-        {
-            float spacing = CrowdSpacing;
-            Vector2 push = Vector2.zero;
-            IReadOnlyList<Monster> all = All;
-            for (int i = 0; i < all.Count; i++)
-            {
-                Monster o = all[i];
-                if (o == this || o.IsDying) continue;
-                Vector2 d = new Vector2(x - o.x, y - o.y);
-                float m = d.magnitude;
-                float r = Mathf.Max(Mathf.Max(10f, 0.3f * (def.HitW + o.def.HitW)), spacing);
-                if (m < r && m > 0.001f) push += d / m * 30f;
-            }
-            return push;
         }
     }
 }

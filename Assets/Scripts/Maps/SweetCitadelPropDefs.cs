@@ -83,6 +83,8 @@ namespace ZenoniaProto
             { "scpLollipopBlue", new PropDef(1.58f, 2.67f, 1, 1) },
             { "scpLollipopPink", new PropDef(1.67f, 2.67f, 1, 1) },
             { "scpLollipopStar", new PropDef(1.59f, 2.67f, 1, 1) },
+            { "scpPlazaDecalFlower", new PropDef(6.00f, 4.08f, 6, 0) },
+            { "scpPlazaDecalStar", new PropDef(8.00f, 4.38f, 8, 0) },
             { "scpRoyalBakery", new PropDef(7.34f, 5.92f, 7, 7) },
             { "scpSugarGate", new PropDef(16.00f, 7.59f, 16, 0) },
             { "scpTeaChairBackL", new PropDef(3.56f, 4.91f, 2, 2) },

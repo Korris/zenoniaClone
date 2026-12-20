@@ -1,0 +1,59 @@
+{
+  "character": "warrior-lion",
+  "frameSize": [512, 512],
+  "sheetGrid": [3, 2],
+  "frameOrder": "row-major",
+  "coordinateOrigin": "top-left of each frame",
+  "sequence": ["guard", "draw-back", "wind-up", "slash", "follow-through", "recover"],
+  "anchorMeaning": "Approximate visual center of the gripping right hand / sword grip and sword tip. These guide full-figure artwork review; they are not runtime pivots.",
+  "directions": {
+    "left": {
+      "faceDirection": "screen-left",
+      "swordHand": "anatomical right; far hand in this view",
+      "frames": [
+        { "frame": 0, "grip": [344, 278], "tip": [414, 112] },
+        { "frame": 1, "grip": [341, 231], "tip": [468, 126] },
+        { "frame": 2, "grip": [404, 151], "tip": [469, 10] },
+        { "frame": 3, "grip": [252, 291], "tip": [109, 371] },
+        { "frame": 4, "grip": [193, 310], "tip": [12, 374] },
+        { "frame": 5, "grip": [329, 281], "tip": [395, 111] }
+      ]
+    },
+    "right": {
+      "faceDirection": "screen-right",
+      "swordHand": "anatomical right",
+      "frames": [
+        { "frame": 0, "grip": [251, 301], "tip": [435, 247] },
+        { "frame": 1, "grip": [139, 269], "tip": [60, 211] },
+        { "frame": 2, "grip": [116, 215], "tip": [33, 87] },
+        { "frame": 3, "grip": [229, 300], "tip": [434, 370] },
+        { "frame": 4, "grip": [277, 291], "tip": [480, 315] },
+        { "frame": 5, "grip": [275, 305], "tip": [440, 263] }
+      ]
+    },
+    "down": {
+      "faceDirection": "toward camera",
+      "swordHand": "anatomical right; screen-left in this view",
+      "frames": [
+        { "frame": 0, "grip": [177, 312], "tip": [94, 193] },
+        { "frame": 1, "grip": [151, 270], "tip": [130, 112] },
+        { "frame": 2, "grip": [165, 185], "tip": [167, 15] },
+        { "frame": 3, "grip": [278, 299], "tip": [346, 381] },
+        { "frame": 4, "grip": [345, 344], "tip": [459, 362] },
+        { "frame": 5, "grip": [177, 315], "tip": [78, 197] }
+      ]
+    },
+    "up": {
+      "faceDirection": "away from camera; back visible",
+      "swordHand": "anatomical right; screen-right in this view",
+      "frames": [
+        { "frame": 0, "grip": [398, 337], "tip": [482, 414] },
+        { "frame": 1, "grip": [389, 186], "tip": [429, 89] },
+        { "frame": 2, "grip": [440, 151], "tip": [387, 8] },
+        { "frame": 3, "grip": [164, 276], "tip": [39, 230] },
+        { "frame": 4, "grip": [169, 356], "tip": [39, 421] },
+        { "frame": 5, "grip": [157, 390], "tip": [40, 451] }
+      ]
+    }
+  }
+}

@@ -1,4 +1,4 @@
-"""Gender hair sets (29/11/2026, user: "hair by gender, not by class"): 6 male styles shared by Warrior / Archer / Mechanic (+ Fighter),
+"""Gender hair sets (29/11/2026, user: "hair by gender, not by class"): 6 male styles shared by Warrior / Archer / Mechanic,
 6 female styles shared by Wizard / Assassin / Cleric. Designs = ChatGPT "Asteria Hair Collection V1" (chat Tay "Thiết kế tóc nhân vật",
 docs/reference/character-trickster-style/hair-gender/). Asteria Paper Doll V3: ChatGPT draws ONLY the grey hollow wig on flat #FF00FF over
 the flat #00FF00 silhouette of the SHARED head master (Warrior trickster-modular bald body, every class uses this head); long styles have a
@@ -25,7 +25,7 @@ RES = os.path.join(core.ROOT, "Assets/Resources")
 ALIGN = os.path.join(ART, "alignment.json")
 DATA = "Data/hair/hair-styles.json"
 SPRITES = "Sprites/hair/%s/%s/"
-CLASS_GENDER = {"warrior": "male", "archer": "male", "mechanic": "male", "fighter": "male",
+CLASS_GENDER = {"warrior": "male", "archer": "male", "mechanic": "male", 
                 "wizard": "female", "assassin": "female", "cleric": "female"}
 # layer cell per ref kind: (cellW, cellH, ax, ay); "long" cells reach the upper back (crop bottom +175 px under the anchor)
 CELL = {"hair": (hairmod.HCW, hairmod.HCH, hairmod.HAX, hairmod.HAY), "long": (320, 390, 160, 170)}

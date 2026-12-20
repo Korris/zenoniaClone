@@ -1,0 +1,1875 @@
+Nguồn: ChatGPT (Tan Pham), chat https://chatgpt.com/c/6b221c19-ab78-83ec-96ef-d406f4530ade, 16/12/2026
+
+SWEET CITADEL — BIOME PALETTE V2.0
+
+Astral Kin · World Art Direction · 16/12/2026
+Style: Cozy Fantasy Painterly Cel — Soft World-Integrated Edition
+Phạm vi: Sweet Citadel Map 1 & Map 2, ưu tiên cải thiện Map 2 V5.1.
+Trạng thái: Đề xuất palette chuẩn trước khi vẽ cảnh mẫu và nghiệm thu trong game.
+
+1. Định hướng mỹ thuật
+
+Theo World Art Direction Rules và Style Bible V2.0, Sweet Citadel phải giữ bản sắc thế giới bánh kẹo, nhưng chuyển từ màu sắc rực gắt, bóng bẩy sang màu pastel ấm, có chất hội họa và ánh sáng tự nhiên. 
+world-art-direction-rules(3).md
+ 
+world-style-bible-v2-chatgpt.txt
+
+Qua hai ảnh Sweet Citadel hiện tại, vấn đề chính là:
+
+Cỏ quá xanh vàng, tạo cảm giác huỳnh quang.
+
+Bãi quái quá vàng cam, thiếu biến thiên màu tự nhiên.
+
+Sân boss quá hồng, hoa văn vàng quá nổi, cạnh tranh với Duchess.
+
+Kiến trúc và prop có độ bóng cao, giống đồ chơi nhựa hơn vật liệu bánh kẹo.
+
+Nhân vật, quái và môi trường chưa có sự phân cấp màu sắc rõ như game tham chiếu.
+
+Định hướng V2.0: Warm Patisserie Fantasy — xanh lá tự nhiên, hồng dâu dịu, kem vanilla, vàng mật ong, bánh quy nướng và nâu sô-cô-la. Vẫn ngọt ngào, sáng sủa, giàu màu sắc nhưng không neon, không bạc màu.
+
+2. Bảng màu vật liệu — Biome Palette V2.0
+
+Quy ước: Sáng / Chính / Bóng là ba tầng màu Painterly Cel. Highlight chỉ dùng tại những điểm nhận sáng cần thiết. Viền luôn theo màu vật liệu.
+
+Các mã màu cỏ, cát, vàng được kế thừa từ Color Bible V2.0; các màu bánh kẹo là phần mở rộng riêng cho Sweet Citadel.
+
+Vật liệu
+
+	
+
+Sáng
+
+	
+
+Chính
+
+	
+
+Bóng
+
+	
+
+Viền
+
+	
+
+Highlight
+
+
+
+
+Cỏ nền
+
+	
+
+#B4CB89
+
+	
+
+#91AE70
+
+	
+
+#718C58
+
+	
+
+#566D48
+
+	
+—
+
+
+
+Tán cây kẹo bông hồng
+
+	
+
+#F6D8D7
+
+	
+
+#DFA6B6
+
+	
+
+#B77F9D
+
+	
+
+#93677F
+
+	
+
+#FFE9DE
+
+
+
+
+Tán cây kẹo bông kem
+
+	
+
+#F9E8C9
+
+	
+
+#E6CAA0
+
+	
+
+#C1A17E
+
+	
+
+#9C806B
+
+	
+
+#FFF2D8
+
+
+
+
+Bụi lá xanh
+
+	
+
+#CADB91
+
+	
+
+#82A762
+
+	
+
+#577C4D
+
+	
+
+#465F42
+
+	
+—
+
+
+
+Bãi cát / đất bãi quái
+
+	
+
+#F9E9BB
+
+	
+
+#EBD2A0
+
+	
+
+#C5AA80
+
+	
+
+#9D8467
+
+	
+—
+
+
+
+Đường đất bánh quy
+
+	
+
+#E9CD9F
+
+	
+
+#CDA777
+
+	
+
+#AD8863
+
+	
+
+#8F7057
+
+	
+—
+
+
+
+Đường lát kem
+
+	
+
+#F5E7CF
+
+	
+
+#E3CEB0
+
+	
+
+#C3AB94
+
+	
+
+#A08A78
+
+	
+—
+
+
+
+Sân cẩm thạch hồng
+
+	
+
+#F1D7D3
+
+	
+
+#DDB6B9
+
+	
+
+#BD969F
+
+	
+
+#A48690
+
+	
+—
+
+
+
+Hoa văn sân — vàng
+
+	
+
+#EBD8AF
+
+	
+
+#D5BD95
+
+	
+
+#BDA181
+
+	
+
+#AD947B
+
+	
+—
+
+
+
+Hoa văn sân — kem
+
+	
+
+#F2DFD4
+
+	
+
+#E7CFC5
+
+	
+
+#CDB0AA
+
+	
+
+#B99B98
+
+	
+—
+
+
+
+Tường lâu đài hồng
+
+	
+
+#F5C8C7
+
+	
+
+#DFA0AB
+
+	
+
+#B7788C
+
+	
+
+#965E73
+
+	
+
+#FFE2D8
+
+
+
+
+Mái lâu đài vàng mật ong
+
+	
+
+#F5DEA4
+
+	
+
+#DDB66F
+
+	
+
+#B18B50
+
+	
+
+#937142
+
+	
+
+#FFF0B9
+
+
+
+
+Viền vàng kiến trúc
+
+	
+
+#EBD19B
+
+	
+
+#D1AD72
+
+	
+
+#AA8657
+
+	
+
+#92734F
+
+	
+
+#F9E6BA
+
+
+
+
+Kem vanilla
+
+	
+
+#FFF1D8
+
+	
+
+#E7D4B6
+
+	
+
+#C7AD94
+
+	
+
+#A58B78
+
+	
+
+#FFF7E9
+
+
+
+
+Kem dâu
+
+	
+
+#F8D6D3
+
+	
+
+#E8AFB9
+
+	
+
+#C38A9F
+
+	
+
+#A47389
+
+	
+
+#FFEAE0
+
+
+
+
+Đá bánh quy
+
+	
+
+#EFD5A5
+
+	
+
+#D3B181
+
+	
+
+#AD8964
+
+	
+
+#8B7058
+
+	
+—
+
+
+
+Sô-cô-la rắn
+
+	
+
+#B88E70
+
+	
+
+#92664F
+
+	
+
+#6E4B42
+
+	
+
+#594039
+
+	
+
+#D0A98B
+
+
+
+
+Sông sô-cô-la
+
+	
+
+#BE9475
+
+	
+
+#986E55
+
+	
+
+#755247
+
+	
+
+#60453F
+
+	
+
+#D5AE8B
+
+
+
+
+Kẹo mút hồng
+
+	
+
+#F8CCCD
+
+	
+
+#E6A1AF
+
+	
+
+#BF748F
+
+	
+
+#9F6079
+
+	
+
+#FFE5DE
+
+
+
+
+Kẹo mút xanh bạc hà
+
+	
+
+#D5E8C2
+
+	
+
+#A4C89E
+
+	
+
+#79A58C
+
+	
+
+#608575
+
+	
+
+#EDF4D7
+
+
+
+
+Kẹo gậy — sọc đỏ
+
+	
+
+#EFB7AE
+
+	
+
+#D88C8C
+
+	
+
+#B56A78
+
+	
+
+#945864
+
+	
+—
+
+
+
+Kẹo gậy — sọc kem
+
+	
+
+#FFF0D8
+
+	
+
+#E8D5BD
+
+	
+
+#C9AF9B
+
+	
+
+#AA8D7F
+
+	
+—
+
+
+
+Đèn kẹo
+
+	
+
+#F5DDA6
+
+	
+
+#DDB779
+
+	
+
+#B28B57
+
+	
+
+#94704E
+
+	
+
+#FFF1C4
+
+
+
+
+Rào kẹo hồng
+
+	
+
+#F1C8C6
+
+	
+
+#DCA4AD
+
+	
+
+#B98292
+
+	
+
+#9B6C80
+
+	
+—
+
+
+
+Rào kẹo kem
+
+	
+
+#F5E5CB
+
+	
+
+#DECAA8
+
+	
+
+#BCA185
+
+	
+
+#9F846F
+
+	
+—
+
+
+
+Nước / sông thường
+
+	
+
+#C0E9DF
+
+	
+
+#83C4C5
+
+	
+
+#599BAA
+
+	
+
+#457D8D
+
+	
+
+#E5F5E9
+
+
+
+
+Pha lê đường hồng
+
+	
+
+#F9D8DF
+
+	
+
+#E2ADC9
+
+	
+
+#BA8FB7
+
+	
+
+#90749C
+
+	
+
+#FFF2E8
+
+
+
+
+Pha lê đường xanh
+
+	
+
+#D7EFEB
+
+	
+
+#ABD8DB
+
+	
+
+#79AEC3
+
+	
+
+#608AA5
+
+	
+
+#F1FAF1
+
+Sao chép bảng mã màu
+Quy tắc sử dụng palette
+
+Cỏ, cát, đất, nước: không vẽ outline bao quanh nền. Mã viền chỉ dùng cho khe, ranh giới vật liệu và vùng khuất.
+
+Không dùng màu bóng làm màu chính của bụi vách.
+
+Sân hồng thiên về hồng phấn ấm, hơi ngả be; lâu đài thiên về hồng dâu rõ hơn.
+
+Vàng kiến trúc phải dịu hơn vàng trên giáp Sugar Knight và vương miện Duchess.
+
+Sô-cô-la có độ bóng vừa phải, không bóng như nhựa.
+
+Pha lê đường được phép sắc cạnh hơn các vật liệu khác.
+
+3. Bảng màu chủ đạo theo khu vực
+
+Bãi quái — Sugar Cookie Fields
+
+#EBD2A0
+
+#CDA777
+
+#91AE70
+
+#82A762
+
+#D3B181
+
+Ấm tự nhiên, vàng bánh quy thay cho vàng cam rực.
+
+Sân boss — Royal Sugar Palace
+
+#DDB6B9
+
+#E3CEB0
+
+#D5BD95
+
+#DFA0AB
+
+#DDB66F
+
+Hồng phấn, kem và vàng cổ tích; ưu tiên Duchess nổi bật.
+
+Vườn kẹo — Cotton Candy Garden
+
+#91AE70
+
+#82A762
+
+#DFA6B6
+
+#E6CAA0
+
+#A4C89E
+
+Xanh tự nhiên cân bằng màu hồng của cây kẹo.
+
+Sông sô-cô-la — Chocolate River
+
+#986E55
+
+#755247
+
+#D3B181
+
+#E7D4B6
+
+#91AE70
+
+Nâu sữa, bánh quy và kem; tạo chiều sâu bằng tương phản vật liệu.
+
+Tất cả khu vực sử dụng chung một ngôn ngữ mỹ thuật, nhưng không được đồng nhất thành một tông vàng kem.
+
+4. Màu bóng tiếp xúc và bóng đổ
+
+Kế thừa quy chuẩn ánh sáng mục 4, với màu bóng được mở rộng riêng theo vật liệu Sweet Citadel. 
+world-art-direction-rules(3).md
+
+Mặt đất
+
+	
+
+Bóng tiếp xúc
+
+	
+
+Bóng đổ
+
+
+Cỏ	
+
+#50634B
+
+	
+
+#667F58
+
+
+Cát / đất	
+
+#826951
+
+	
+
+#B39A76
+
+
+Đá cẩm thạch hồng	
+
+#684B58
+
+	
+
+#9F7F88
+
+
+Đường lát kem	
+
+#80695E
+
+	
+
+#B39B89
+
+
+Đường bánh quy	
+
+#79604D
+
+	
+
+#A38A6F
+
+Thông số
+
+	
+
+Bóng tiếp xúc
+
+	
+
+Bóng đổ
+
+
+
+
+Alpha
+
+	
+
+30–45%
+
+	
+
+15–25%
+
+
+
+
+Chiều rộng
+
+	
+
+50–70% thân
+
+	
+
+Theo silhouette
+
+
+
+
+Chiều cao / dài
+
+	
+
+10–16% H
+
+	
+
+35–50% H
+
+
+
+
+Mép
+
+	
+
+Mềm
+
+	
+
+Mép xa mềm 6–10 px
+
+
+
+
+Hướng
+
+	
+
+Sát bàn chân
+
+	
+
+Xuống phải
+
+Lõi bóng chuẩn toàn game: #684F59.
+
+Lõi bóng đặc trưng Sweet Citadel: #684B58.
+
+Tổng alpha tại vùng chồng bóng tối đa 60%.
+
+Hướng nắng từ trên trái màn hình.
+
+Không vẽ bóng nhân vật dính vào sprite; không dùng vòng chọn mục tiêu thay bóng.
+
+5. Ánh sáng và không khí — Sweet Citadel Environment Profile V2.0
+
+Nắng chính
+
+Nắng kem vàng ấm
+
+#FFE6B3
+
+Không khí khuếch tán
+
+Sáng, thoáng, không phủ vàng toàn cảnh
+
+#FFF0D3
+
+Tia nắng nhẹ
+
+Alpha 3–8%
+
+#FFEBC8
+
+Bụi sáng
+
+Alpha 10–25%
+
+#FFF2C9
+
+Hạt sáng phụ
+
+Vàng mật ong nhẹ
+
+#FFE3A6
+
+Ánh sáng đèn kẹo
+
+Bán kính 2–3 ô
+
+#FFD18A
+
+Lõi đèn
+
+Điểm phát sáng nhỏ
+
+#FFF1C4
+
+Ánh sáng pha lê
+
+Xanh bạc hà nhạt
+
+#E2F1E8
+
+Phản quang nước
+
+Chỉ quanh vùng nước
+
+#D0E9E3
+
+Cánh hoa bay
+
+Hồng dâu dịu
+
+#E8B7C1
+
+Bụi chân trên đất
+
+Cùng chất liệu mặt đất
+
+#D8BC91
+
+Bụi chân trên sân hồng
+
+Nhẹ, không che chân
+
+#E2C7C3
+
+Hiệu ứng môi trường
+
+	
+
+Thông số
+
+
+
+
+Bụi sáng trong camera
+
+	
+
+15–30 hạt
+
+
+
+
+Cánh hoa bay
+
+	
+
+3–8 hạt
+
+
+
+
+Hạt phép tại vị trí đặc biệt
+
+	
+
+5–12 hạt
+
+
+
+
+Vùng nắng khuếch tán
+
+	
+
+1–2 vùng
+
+
+
+
+Tốc độ hạt trôi
+
+	
+
+0,1–0,3 ô/s
+
+
+
+
+Bụi chân khi chạy
+
+	
+
+2–4 hạt
+
+
+
+
+Dao động sáng đèn kẹo
+
+	
+
+±5–8%
+
+
+
+
+Cây kẹo bông đung đưa
+
+	
+
+1–2°
+
+
+
+
+Biến dạng ngọn bụi
+
+	
+
+1–3%
+
+Học từ ảnh bãi biển cách tạo không khí bằng nắng và bụi sáng; học từ ảnh thư viện cách phân cấp nguồn sáng cục bộ. Không sao chép độ tối của thư viện cho map ngoài trời.
+
+6. Thứ bậc độ rực V2.0
+
+Giữ đúng thứ bậc tại mục 5 của World Art Direction Rules. 
+world-art-direction-rules(3).md
+
+Chỉ số độ rực thị giác tương đối
+
+Nền đất, cát, cỏ
+
+50–60%
+
+Cây, bụi, đá
+
+60–70%
+
+Công trình, prop
+
+60–75%
+
+Quái thường
+
+75–85%
+
+Boss
+
+80–90%
+
+Hero
+
+85–95%
+
+VFX
+
+95–100%
+
+Đây là phân cấp thị giác, không phải thông số Saturation để nhập vào Unity.
+
+Hero nổi bật nhờ màu class, khuôn mặt và silhouette. Boss nổi bật nhờ hình khối, kích thước và tương phản cục bộ. VFX chỉ được rực mạnh ở điểm tác động.
+
+7. Mức điều chỉnh so với Sweet Citadel hiện tại
+
+Thành phần
+
+	
+
+Độ rực cần giảm
+
+	
+
+Điều chỉnh bổ sung
+
+
+
+
+Cỏ nền
+
+	
+
+10–15%
+
+	
+
+Bớt vàng, họa tiết lá sao −20–30%
+
+
+
+
+Bụi lá
+
+	
+
+10–15%
+
+	
+
+Không làm tối bụi vách
+
+
+
+
+Tán cây kẹo
+
+	
+
+10–15%
+
+	
+
+Highlight −20%
+
+
+
+
+Đất bãi quái
+
+	
+
+8–12%
+
+	
+
+Biến thiên sáng tối 5–8%, bỏ cam gắt
+
+
+
+
+Đường đất
+
+	
+
+10–15%
+
+	
+
+Tương phản mép −15–20%
+
+
+
+
+Đường lát kem
+
+	
+
+5–8%
+
+	
+
+Nét mối nối −20%
+
+
+
+
+Sân boss hồng
+
+	
+
+5–10%
+
+	
+
+Chuyển hue sang hồng be
+
+
+
+
+Hoa văn sân boss
+
+	
+
+10–15%
+
+	
+
+Tương phản −10–20%
+
+
+
+
+Tường lâu đài
+
+	
+
+12–18%
+
+	
+
+Highlight −20–25%
+
+
+
+
+Mái / viền vàng
+
+	
+
+15–20%
+
+	
+
+Độ bóng −25–30%
+
+
+
+
+Đá bánh quy
+
+	
+
+5–10%
+
+	
+
+Viền −10–15%
+
+
+
+
+Kẹo mút / kẹo gậy
+
+	
+
+8–12%
+
+	
+
+Highlight −20–25%
+
+
+
+
+Rào kẹo
+
+	
+
+10–15%
+
+	
+
+Tương phản viền −15%
+
+
+
+
+Sông sô-cô-la
+
+	
+
+5–10% nếu quá cam
+
+	
+
+Highlight −15–20%
+
+
+
+
+Pha lê đường
+
+	
+
+0–5%
+
+	
+
+Giữ điểm sáng, giảm diện tích glow
+
+Các mức cỏ, đất, sân boss và hoa văn kế thừa mục 10 của rules. Những mức còn lại là đề xuất art direction, cần kiểm tra A/B trên asset thực tế. 
+world-art-direction-rules(3).md
+
+Không cộng dồn các mức giảm này lên palette mới. Chúng là mục tiêu chuyển đổi từ asset hiện tại sang V2.0, không phải thêm một bước desaturation sau khi vẽ.
+
+8. Tách Duchess Marzipan khỏi sân boss
+
+Ưu tiên sửa sân trước, chưa sửa Duchess.
+
+Hiện tại
+
+Hồng rực trên hồng rực, hoa văn vàng cạnh tranh.
+
+V2.0
+
+Sân hồng be dịu, vàng lì, boss giữ nguyên màu.
+Minh họa phân cấp màu bằng sơ đồ đơn giản, không phải sprite Duchess mới.
+
+Hạng mục
+
+	
+
+Quyết định
+
+
+
+
+Màu chính sân
+
+	
+
+#DDB6B9
+
+
+
+
+Hoa văn vàng
+
+	
+
+#D5BD95
+
+
+
+
+Hoa văn kem
+
+	
+
+#E7CFC5
+
+
+
+
+Bóng sát chân boss
+
+	
+
+#684B58
+
+
+
+
+Bóng đổ boss
+
+	
+
+#9F7F88
+
+
+
+
+Độ rực boss
+
+	
+
+Giữ 80–90%
+
+
+
+
+Chi tiết sàn quanh chân
+
+	
+
+Giảm 20–30%
+
+
+
+
+Thiết kế Duchess
+
+	
+
+Giữ nguyên
+
+Nếu sau khi sửa sân mà Duchess vẫn chìm, mới sửa trực tiếp sprite:
+
+Tăng tương phản vùng khuất của váy khoảng 8–12%.
+
+Bóng váy thiên về hồng mận, đề xuất #A66D88.
+
+Giữ vùng kem sáng, vàng vương miện và màu tóc.
+
+Không thêm outline đen, không viền phát sáng quanh boss.
+
+9. Tách Sugar Knight và quái thường khỏi nền
+Nền vàng gắt: cạnh tranh với giáp vàng.
+Nền bánh quy dịu: giáp, khiên và áo choàng dễ phân biệt hơn.
+
+Thành phần
+
+	
+
+Xử lý
+
+
+
+
+Sugar Knight
+
+	
+
+Giữ vàng giáp, khiên hồng và áo choàng tím
+
+
+
+
+Gingerbread Guard
+
+	
+
+Giữ thân bánh quy, ưu tiên tương phản vùng áo choàng
+
+
+
+
+Pudding Puff
+
+	
+
+Giữ thân kem, bóng caramel rõ hơn nền
+
+
+
+
+Macaron Hopper
+
+	
+
+Giữ màu vỏ, phân biệt rõ tai và thân
+
+
+
+
+Teacup Mimic
+
+	
+
+Giữ sứ kem, viền theo vật liệu
+
+
+
+
+Royal Cake Golem
+
+	
+
+Giữ các lớp bánh, nhấn vùng khuất giữa các tầng
+
+Mục tiêu là quái cùng thuộc thế giới bánh kẹo nhưng không hòa lẫn vào mặt đất. Hòa hợp không đồng nghĩa với hòa tan.
+
+Chưa cần vẽ lại thiết kế quái ở bước palette. Chỉ sửa kỹ thuật tô màu nếu kiểm tra trên nền mới vẫn không đạt.
+
+10. Quy chuẩn nét đi kèm Palette V2.0
+
+Thành phần
+
+	
+
+Cạnh sắc / mềm
+
+	
+
+Viền ngoài ở 720p
+
+
+
+
+Nền đất, cỏ, nước
+
+	
+
+15 / 85
+
+	
+
+Không viền
+
+
+
+
+Cây, bụi, prop
+
+	
+
+40 / 60
+
+	
+
+0,8–1,4 px
+
+
+
+
+Kiến trúc
+
+	
+
+50 / 50
+
+	
+
+0,7–1,3 px
+
+
+
+
+Quái và boss
+
+	
+
+30 / 70
+
+	
+
+0,8–1,3 px
+
+
+
+
+Hero
+
+	
+
+35 / 65
+
+	
+
+0,8–1,4 px
+
+
+
+
+Pha lê, kim loại, vũ khí
+
+	
+
+80 / 20
+
+	
+
+0,8–1,5 px
+
+Áp dụng bảng Painterly Edge Control V1.1 của Style Bible V2.0. 
+world-style-bible-v2-chatgpt.txt
+
+Lost Edge ở phía nhận sáng, giữ cạnh rõ ở phía khuất sáng. Không blur, không làm mờ toàn bộ asset, không chép lưới pixel của game tham chiếu.
+
+11. Quyết định triển khai — Asset-First
+
+Ưu tiên
+
+	
+
+Công việc
+
+	
+
+Phương pháp
+
+
+
+
+P0.1
+
+	
+
+Cỏ nền và đất bãi quái
+
+	
+
+Vẽ lại texture gốc
+
+
+
+
+P0.2
+
+	
+
+Sân boss và hoa văn
+
+	
+
+Vẽ lại texture gốc
+
+
+
+
+P0.3
+
+	
+
+Bóng hero, quái, boss
+
+	
+
+MapEnvironmentProfile
+
+
+
+
+P1.1
+
+	
+
+Tường lâu đài, mái, viền vàng
+
+	
+
+Sửa asset gốc
+
+
+
+
+P1.2
+
+	
+
+Cây, bụi, rào, prop kẹo
+
+	
+
+Sửa sprite gốc
+
+
+
+
+P1.3
+
+	
+
+Kiểm Duchess và quái
+
+	
+
+Sửa cục bộ nếu chưa đạt
+
+
+
+
+P2.1
+
+	
+
+Nắng, hạt sáng, không khí
+
+	
+
+Profile riêng Sweet Citadel
+
+
+
+
+P2.2
+
+	
+
+Nghiệm thu tổng thể
+
+	
+
+A/B trong game
+
+Tuân thủ Asset-First ở mục 1a: 
+world-art-direction-rules(3).md
+
+Global Color Grading: OFF.
+
+Global Ambient Tint: OFF.
+
+Character Color Shader: OFF.
+
+Global Bloom / Vignette: OFF.
+
+Giữ nguyên màu nhận diện hero và class.
+
+Giữ bố cục, mật độ cây và prop V5.1 đã duyệt.
+
+Không làm ảnh hưởng Sunshore, Frost Hollow hay biome khác.
+
+12. Tổng kết phiên bản
+
+Thuộc tính
+
+	
+
+Sweet Citadel Biome Palette V2.0
+
+
+
+
+Tên palette
+
+	
+
+Warm Patisserie Fantasy
+
+
+
+
+Style chính
+
+	
+
+Cozy Fantasy Painterly Cel
+
+
+
+
+Tông chủ đạo
+
+	
+
+Hồng dâu, kem vanilla, vàng mật ong
+
+
+
+
+Tông cân bằng
+
+	
+
+Xanh lá tự nhiên
+
+
+
+
+Tông tạo chiều sâu
+
+	
+
+Nâu sô-cô-la, hồng mận dịu
+
+
+
+
+Ánh sáng
+
+	
+
+Nắng ấm khuếch tán
+
+
+
+
+Bản sắc bánh kẹo
+
+	
+
+Giữ nguyên
+
+
+
+
+Thiết kế hero / quái
+
+	
+
+Giữ nguyên
+
+
+
+
+Mục tiêu giống style tham chiếu
+
+	
+
+≥ 9/10
+
+
+
+
+Mục tiêu hòa nhập thế giới
+
+	
+
+≥ 9/10
+
+
+
+
+Trạng thái
+
+	
+
+Chờ kiểm chứng bằng cảnh mẫu
+
+Bước tiếp theo tôi đề xuất: vẽ cảnh mẫu Sweet Citadel V2.0 tại hai vị trí: sân Royal Sugar Palace và bãi quái Sugar Knight, cùng bố cục và camera hiện tại. Chấm màu sắc, nét vẽ, ánh sáng, khả năng đọc gameplay và độ hòa nhập trước khi triển khai hàng loạt.
+
+Các mã hex mở rộng trong tài liệu này là lựa chọn mỹ thuật đề xuất, chưa phải kết quả lấy mẫu pixel hay palette đã nghiệm thu trong Unity.
+
+Tên file nên lưu: sweet-citadel-biome-palette-v2.0.md.

@@ -1,0 +1,546 @@
+Art Director Review — Sweet Citadel 2 V6.3
+
+V6.3 đã tiến bộ rõ rệt so với cả V5.1 và bản 7,98 điểm lần trước. Game đang chuyển từ cảm giác đồ họa chibi nhiều màu, ghép từ các asset riêng lẻ sang một thế giới Cozy Fantasy có định hướng mỹ thuật thống nhất.
+
+Hero và Sugar Knight hiện không còn là điểm yếu chính. Khoảng cách lớn nhất với cảnh mẫu bây giờ nằm ở môi trường, cách bố trí prop, sự chuyển tiếp giữa các vật liệu và ánh sáng tổng thể.
+
+Tuy nhiên, chưa đạt mức 9/10 cho toàn cảnh.
+
+1. Chấm điểm so sánh ba phiên bản
+
+Tiêu chí
+
+	
+
+V5.1 cũ
+
+	
+
+Bản lần trước
+
+	
+
+V6.3 mới
+
+
+
+
+Tổng thể đẹp
+
+	
+
+7,20
+
+	
+
+8,00
+
+	
+
+8,65
+
+
+
+
+Có hồn, cảm giác fantasy
+
+	
+
+6,80
+
+	
+
+7,65
+
+	
+
+8,55
+
+
+
+
+Hero hòa vào nền
+
+	
+
+7,20
+
+	
+
+8,75
+
+	
+
+9,05
+
+
+
+
+Chất lượng nền
+
+	
+
+6,90
+
+	
+
+8,20
+
+	
+
+8,65
+
+
+
+
+Giống game tham chiếu
+
+	
+
+7,00
+
+	
+
+7,65
+
+	
+
+8,40
+
+
+
+
+Giống cảnh mẫu đã duyệt
+
+	
+
+6,70
+
+	
+
+7,63
+
+	
+
+8,35
+
+
+
+
+Trung bình
+
+	
+
+6,97
+
+	
+
+7,98
+
+	
+
+8,61
+
+Tiến trình chất lượng mỹ thuật Sweet Citadel 2
+
+V5.1 — Bản cũ
+
+6.97
+
+Bản lần trước
+
+7.98
+
+V6.3 — Hiện tại
+
+8.61
+
+Mục tiêu production
+
+9.20
+
+Cảnh mẫu — Đích
+
+10.00
+Tiến bộ so với V5.1
++1,64
+Tiến bộ so với lần trước
++0,63
+
+Điểm V6.3 được đánh giá tổng hợp từ ảnh 3–5. Điểm thành phần của hai bản trước được chấm lại để đối chiếu, giữ mốc tổng 7,98 mà bạn cung cấp. Tiêu chí giống game tham chiếu là ước lượng theo định hướng mỹ thuật đã chốt, vì bộ ảnh lần này không kèm ảnh game tham chiếu gốc.
+
+Chấm riêng từng khu vực V6.3
+
+Khu vực
+
+	
+
+Điểm
+
+	
+
+Nhận xét
+
+
+
+
+Bãi Sugar Knight – ảnh 3
+
+	
+
+8,65
+
+	
+
+Nhân vật và quái rất đồng nhất, nhưng môi trường còn trống.
+
+
+
+
+Trước lâu đài – ảnh 4
+
+	
+
+8,15
+
+	
+
+Nền đẹp nhưng kiến trúc cũ lệch style rõ.
+
+
+
+
+Vườn thưởng – ảnh 5
+
+	
+
+8,60
+
+	
+
+Có sức sống, màu dễ chịu nhưng cách rải prop còn cơ học.
+
+2. V6.3 đã tiến bộ ở đâu?
+
+A. Hero và quái đã cùng một ngôn ngữ mỹ thuật — 9,15/10
+
+Sugar Knight mới đứng cạnh Warrior V2.3 rất hợp. Màu vàng mật ong, hồng và tím không còn lấn át hero. Viền theo màu vật liệu cũng giúp cả hai hòa vào nền tốt hơn.
+
+Kể cả khi nhiều quái vây quanh hero ở ảnh 3, tổng thể vẫn dễ nhìn. Không cần tiếp tục chỉnh màu Sugar Knight.
+
+B. Nền cát đã thay đổi về chất — 8,85/10
+
+V5.1 có cảm giác vàng cam gắt, giống một tấm texture game mobile cũ. V6.3 có màu bánh quy kem ấm, mềm mại và gần cảnh mẫu hơn nhiều.
+
+Sỏi nhỏ cũng không còn giống các viên kẹo nhựa nổi trên mặt đất. Đây là cải thiện rất đáng giá vì nền chiếm phần lớn diện tích màn hình.
+
+C. Ánh sáng bắt đầu có không khí — 8,50/10
+
+Vệt nắng, hạt sáng và bóng đổ khiến thế giới có cảm giác đang tồn tại trong một môi trường thực sự, thay vì chỉ là tập hợp sprite 2D.
+
+D. Màu sắc đã có phân cấp — 8,80/10
+
+Nền dịu hơn, hero và quái nổi bật hơn. Đây là cách phân cấp thị giác đúng cho game ARPG chibi, vừa đẹp vừa dễ đọc gameplay.
+
+3. Những thứ còn lệch nhất so với cảnh mẫu
+
+Lâu đài — 7,20/10
+
+Điểm yếu lớn nhất về cách tô. Hồng quá rực, vàng quá bóng, viền quá đậm. Nhìn riêng thì đẹp nhưng đặt cạnh hero mới lại giống asset thuộc một game khác.
+
+Bố cục môi trường — 7,80/10
+
+Cảnh mẫu có cỏ, cây, đá và hoa tạo thành các cụm tự nhiên. Game hiện tại vẫn thiên về các vùng hình học, hàng cây thẳng, đường viền đều và prop rải rời rạc.
+
+Bụi hoa, kẹo mút và đá — 7,90/10
+
+Vườn thưởng vẫn có cảm giác đồ chơi nhựa. Đặc biệt vòng đá xanh quá đều, quá bóng và quá đồng nhất về hình dáng. Bụi hoa còn nhiều viền đậm và highlight nhỏ.
+
+HUD — 7,40/10
+
+HUD xanh bạc lạnh, bóng và nhiều đường viền đang xung đột với thế giới fantasy ấm áp. HUD màu kem của cảnh mẫu phù hợp hơn hẳn.
+
+Đường bánh quy — 8,00/10
+
+Màu đã tốt nhưng đường bao dạng răng cưa lặp đều, độ rộng cố định và vân lặp vẫn làm nó giống tile ghép bằng code hơn là địa hình vẽ tay.
+
+Điểm khác biệt quan trọng nhất giữa V6.3 và ảnh 6 không còn đơn thuần là màu sắc nữa, mà là tính tự nhiên của toàn cảnh.
+
+Ảnh 6 tạo cảm giác mọi thứ được sinh ra từ cùng một thế giới. V6.3 vẫn còn cảm giác các vật thể được đặt lên một mặt nền đẹp.
+
+4. Vệt nắng, hạt sáng và quầng đèn đã đủ chưa?
+
+Hiệu ứng
+
+	
+
+Điểm
+
+	
+
+Đánh giá
+
+	
+
+Điều chỉnh đề xuất
+
+
+
+
+Vệt nắng chéo
+
+	
+
+8,20
+
+	
+
+Hơi nhạt
+
+	
+
+Opacity 10–12% → 13–15% tại một số vùng
+
+
+
+
+Hạt sáng
+
+	
+
+8,80
+
+	
+
+Vừa đủ
+
+	
+
+Giữ số lượng hiện tại
+
+
+
+
+Quầng sáng đèn
+
+	
+
+—
+
+	
+
+Chưa thấy rõ để chấm chính xác
+
+	
+
+Kiểm tra riêng ở khu có đèn
+
+
+
+
+Bóng chân hero
+
+	
+
+9,00
+
+	
+
+Tốt
+
+	
+
+Giữ nguyên
+
+
+
+
+Bóng chân quái
+
+	
+
+8,50
+
+	
+
+Hơi dài ở một số vị trí
+
+	
+
+Giảm chiều dài 10–15% nếu cần
+
+
+
+
+Bóng prop/lâu đài
+
+	
+
+8,10
+
+	
+
+Có tác dụng nhưng còn hơi phẳng
+
+	
+
+Tăng nhẹ bóng tiếp xúc sát chân
+
+Thông số ánh sáng đề xuất cho V6.4
+Thông số định hướng để thử trong Unity
+
+Vệt nắng thông thường
+
+11%
+
+Vệt nắng tại điểm nhấn
+
+15%
+
+Opacity quầng đèn thử nghiệm
+
+13%
+
+Bóng tiếp xúc bổ sung
+
+18%
+
+Không nên tăng đồng loạt hiệu ứng ánh sáng toàn map. Vệt nắng cần xuất hiện có chọn lọc ở những nơi hợp lý như cạnh cây lớn, vườn hoa và lối vào cung điện.
+
+Bãi quái nên giữ tương đối sạch để người chơi nhìn rõ các hiệu ứng skill khi chiến đấu. Cũng không nên dùng bloom hoặc lớp sương vàng toàn màn hình để cố đạt màu của cảnh mẫu.
+
+Các thông số trên là mức đề xuất thử nghiệm từ ảnh tĩnh, chưa phải thông số đã được kiểm chứng trong game chuyển động.
+
+5. Năm việc tiếp theo theo đúng thứ tự
+1
+
+Restyle toàn bộ lâu đài
+
+Ưu tiên cao nhất
+
+Giảm độ rực 15–20%, highlight 25–35%, độ tương phản viền 20–30%. Hồng chuyển về hồng dâu dịu, vàng chuyển về vàng kem mật ong. Giữ thiết kế và kích thước.
+
+Điểm tổng kỳ vọng sau bước này: 8,75–8,80.
+
+2
+
+Restyle toàn bộ prop cũ còn lại
+
+Bụi hoa, bụi lá, kẹo mút, đá xanh, cột kẹo. Dùng đúng Palette V2.0, viền vật liệu, lost edge và soft cel. Không thay đổi thiết kế hoặc kích thước đã cài vào game.
+
+Điểm tổng kỳ vọng: 8,85–8,95.
+
+3
+
+Phá cảm giác bố trí môi trường bằng code
+
+Tạo cụm hoa lớn – vừa – nhỏ, để lại khoảng trống có chủ đích. Thêm lớp cỏ chuyển tiếp sát chân prop, phá độ đều của mép đường và hàng đá, dùng 3–4 biến thể hình dáng.
+
+Không cần vẽ lại toàn bộ nền một lần nữa. Có thể thực hiện phần lớn bằng overlay và điều chỉnh vị trí prop.
+
+Điểm tổng kỳ vọng: 9,00–9,10.
+
+4
+
+Hoàn thành restyle quái và boss
+
+Royal Cake Golem, Macaron Hopper, Duchess Marzipan và các quái cũ còn lại. Lấy Sugar Knight đã duyệt làm chuẩn về độ rực, nét, độ mềm và phân cấp highlight. Đồng bộ bóng chân giữa các loài.
+
+Điểm tổng kỳ vọng: 9,10–9,20.
+
+5
+
+Đổi HUD và tinh chỉnh atmosphere cuối cùng
+
+Chuyển HUD xanh bạc sang cream fantasy như cảnh mẫu, giảm bóng nhựa và độ dày viền. Sau đó mới tinh chỉnh ánh sáng, hạt bụi, chuyển động lá cây, quầng đèn và kiểm tra toàn map khi chơi thực tế.
+
+Điểm tổng kỳ vọng: 9,25–9,40.
+
+Các mốc điểm sau từng bước là dự báo về tiềm năng cải thiện, không phải điểm duyệt trước.
+
+6. Chốt Art Direction V6.3
+
+Hạng mục
+
+	
+
+Quyết định
+
+
+
+
+Hero Warrior V2.3
+
+	
+
+DUYỆT – khóa style
+
+
+
+
+Sugar Knight mới
+
+	
+
+DUYỆT – khóa style
+
+
+
+
+Palette nền cát
+
+	
+
+DUYỆT
+
+
+
+
+Phong cách tô nền
+
+	
+
+DUYỆT
+
+
+
+
+Bố trí môi trường
+
+	
+
+Cần cải thiện
+
+
+
+
+Atmosphere
+
+	
+
+Duyệt hướng hiện tại, tinh chỉnh cuối
+
+
+
+
+Lâu đài và prop cũ
+
+	
+
+Cần restyle
+
+
+
+
+Toàn map V6.3
+
+	
+
+8,61/10 – chưa duyệt final
+
+Đừng đổi Art Direction nữa. Hướng hiện tại của Astral Kin là đúng. Không cần làm nền nhạt hơn toàn bộ, không cần giảm độ rực của hero hay Sugar Knight, cũng không cần thêm hàng loạt hiệu ứng phép thuật.
+
+Việc còn lại là đưa những asset cũ về cùng chuẩn mới, đồng thời làm cho môi trường bớt cảm giác sắp đặt.
+
+Nếu V5.1 mang cảm giác game mobile chibi phổ thông, thì V6.3 đã bắt đầu có bản sắc của một game Hand-Painted Cozy Fantasy ARPG. Mục tiêu 9,2–9,4 hoàn toàn khả thi mà không cần thay đổi thiết kế cốt lõi của map.
+

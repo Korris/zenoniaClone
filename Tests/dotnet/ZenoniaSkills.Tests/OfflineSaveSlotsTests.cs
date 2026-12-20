@@ -164,11 +164,11 @@ public class OfflineSaveSlotsTests : IDisposable
     [Fact]
     public void TheNameSurvivesASaveRoundTripAndABrokenOneFallsBack()
     {
-        SaveData d = SaveSerializer.Parse(SaveSerializer.ToJson(Hero("fighter", 4, "Kalen")));
+        SaveData d = SaveSerializer.Parse(SaveSerializer.ToJson(Hero("archer", 4, "Kalen")));
         Assert.Equal("Kalen", d.name);
-        SaveData bad = SaveSerializer.Parse(SaveSerializer.ToJson(Hero("fighter", 4, "<b>x</b>")));
+        SaveData bad = SaveSerializer.Parse(SaveSerializer.ToJson(Hero("archer", 4, "<b>x</b>")));
         Assert.Equal("", bad.name);
-        Assert.Equal("Fighter", SaveStore.DisplayName(bad));
+        Assert.Equal("Archer", SaveStore.DisplayName(bad));
     }
 
     [Fact]

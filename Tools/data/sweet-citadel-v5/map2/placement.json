@@ -1,0 +1,683 @@
+{
+ "note": "Sweet Citadel map 2 V5.0 (96 x 96) prop plan, read off the approved overview Assets/ArtLibrary/sweet-citadel/full-map-v5/map2/sc-v5-M2-overview-4.png on a tile grid, fitted to the painted ground canvas (ground-v5/map2/canvas.png). Tiles from the top-left; feet = foot point (x = centre, y = foot line). masses = the dense tree / hedge masses (their grass becomes solid, trees + bushes fill them); props = standalone landmarks. Read by Tools/build-sweet-citadel2-map.py. open = grass kept walkable away from the roads (garden interior, clearings); every other grass tile beyond 1 tile of the painted ground is solid and covered with bushes / trees. hedges = grass kept solid even on a road verge (route control).",
+ "castle": {
+  "centerX": 48.3,
+  "widthTiles": 48.0,
+  "top": 2.4
+ },
+ "masses": [
+  {
+   "id": "stray-dirt-nw",
+   "anyGround": true,
+   "poly": [
+    [
+     22,
+     2
+    ],
+    [
+     31,
+     2
+    ],
+    [
+     31,
+     8.5
+    ],
+    [
+     22,
+     8.5
+    ]
+   ]
+  },
+  {
+   "id": "stray-checker-ne",
+   "anyGround": true,
+   "poly": [
+    [
+     72.3,
+     6
+    ],
+    [
+     77,
+     6
+    ],
+    [
+     77,
+     15
+    ],
+    [
+     72.3,
+     15
+    ]
+   ]
+  }
+ ],
+ "props": [
+  {
+   "type": "scpCottonTreeLargeLilac",
+   "feet": [
+    [
+     4.5,
+     6.5
+    ],
+    [
+     21.5,
+     6
+    ],
+    [
+     4,
+     25.5
+    ],
+    [
+     78.5,
+     5
+    ],
+    [
+     92.5,
+     29.5
+    ],
+    [
+     71,
+     53.5
+    ],
+    [
+     89.5,
+     61.5
+    ],
+    [
+     84.5,
+     92
+    ],
+    [
+     14.5,
+     94.5
+    ],
+    [
+     4.5,
+     53.5
+    ]
+   ]
+  },
+  {
+   "type": "scpCottonTreeLargePink",
+   "feet": [
+    [
+     1.5,
+     9
+    ],
+    [
+     1.5,
+     22.5
+    ],
+    [
+     1.5,
+     34.5
+    ],
+    [
+     2.5,
+     47
+    ],
+    [
+     75,
+     7.5
+    ],
+    [
+     89.5,
+     8.5
+    ],
+    [
+     76.5,
+     51
+    ],
+    [
+     92.5,
+     58.5
+    ],
+    [
+     91.5,
+     68.5
+    ],
+    [
+     91.5,
+     79.5
+    ],
+    [
+     88,
+     88.5
+    ],
+    [
+     77.5,
+     93
+    ],
+    [
+     19.5,
+     93.5
+    ]
+   ]
+  },
+  {
+   "type": "scpCottonTreeSmallLilac",
+   "feet": [
+    [
+     27.5,
+     8.2
+    ],
+    [
+     17,
+     62.8
+    ],
+    [
+     81,
+     95
+    ]
+   ]
+  },
+  {
+   "type": "scpCandyLampTall",
+   "feet": [
+    [
+     35.5,
+     24.6
+    ],
+    [
+     62.5,
+     24.6
+    ],
+    [
+     38.5,
+     32.9
+    ],
+    [
+     62.5,
+     32.8
+    ]
+   ]
+  },
+  {
+   "type": "scpCandyLampShort",
+   "feet": [
+    [
+     59.5,
+     81.8
+    ]
+   ]
+  },
+  {
+   "type": "scpCandyCaneLilac",
+   "feet": [
+    [
+     29.5,
+     46.9
+    ]
+   ]
+  },
+  {
+   "type": "scpCandyCanePink",
+   "feet": [
+    [
+     85.5,
+     32.8
+    ],
+    [
+     8.5,
+     55.9
+    ]
+   ]
+  },
+  {
+   "type": "scpLollipopBlue",
+   "feet": [
+    [
+     4.5,
+     12.9
+    ],
+    [
+     82.5,
+     33.8
+    ]
+   ]
+  },
+  {
+   "type": "scpLollipopPink",
+   "feet": [
+    [
+     80.5,
+     54.6
+    ],
+    [
+     52.5,
+     42.9
+    ]
+   ]
+  },
+  {
+   "type": "scpCookieRockLarge",
+   "feet": [
+    [
+     85.5,
+     6.6
+    ],
+    [
+     89.5,
+     30.9
+    ],
+    [
+     76.5,
+     54
+    ],
+    [
+     11.5,
+     94.8
+    ],
+    [
+     80,
+     94.8
+    ],
+    [
+     35.5,
+     44.6
+    ],
+    [
+     41.5,
+     60.9
+    ]
+   ]
+  },
+  {
+   "type": "scpLollipopStar",
+   "feet": [
+    [
+     83.5,
+     17.6
+    ]
+   ],
+   "note": "reward garden accent"
+  }
+ ],
+ "pillars": [
+  {
+   "type": "scpCandyTower",
+   "scale": 1.0,
+   "feet": [
+    [
+     69,
+     39.8
+    ]
+   ]
+  },
+  {
+   "type": "scpCandyTower",
+   "scale": 1.2,
+   "note": "covers the stray gold medallion fragment painted at canvas px 2110-2310 x 1770-2025",
+   "feet": [
+    [
+     34.7,
+     31.8
+    ]
+   ]
+  },
+  {
+   "type": "scpCandyTower",
+   "scale": 1.0,
+   "feet": [
+    [
+     31.3,
+     52.2
+    ],
+    [
+     13,
+     63.8
+    ],
+    [
+     91.6,
+     39.6
+    ]
+   ]
+  },
+  {
+   "type": "scpCandyTower",
+   "scale": 0.45,
+   "feet": [
+    [
+     29.8,
+     18.4
+    ],
+    [
+     66.4,
+     18.4
+    ],
+    [
+     29.4,
+     31.6
+    ],
+    [
+     66.4,
+     31.8
+    ]
+   ]
+  },
+  {
+   "type": "scpCandyTower",
+   "scale": 0.6,
+   "note": "posts where the south road leaves the boss plaza; the east one hides the painted window seam at canvas x 3072 (road end / brick lip)",
+   "feet": [
+    [
+     43.7,
+     35.3
+    ],
+    [
+     48.7,
+     35.3
+    ]
+   ]
+  }
+ ],
+ "open": [
+  {
+   "id": "reward-garden",
+   "poly": [
+    [
+     75.5,
+     12.5
+    ],
+    [
+     80,
+     10.8
+    ],
+    [
+     87,
+     10.8
+    ],
+    [
+     91.5,
+     13
+    ],
+    [
+     92,
+     18
+    ],
+    [
+     89,
+     21.8
+    ],
+    [
+     81,
+     22.8
+    ],
+    [
+     76,
+     21
+    ],
+    [
+     74.8,
+     17
+    ]
+   ]
+  },
+  {
+   "id": "clearing-center",
+   "poly": [
+    [
+     53.5,
+     41
+    ],
+    [
+     58,
+     39.8
+    ],
+    [
+     64,
+     40.2
+    ],
+    [
+     66,
+     43
+    ],
+    [
+     64.5,
+     47.5
+    ],
+    [
+     58,
+     48.3
+    ],
+    [
+     54,
+     46.5
+    ]
+   ]
+  },
+  {
+   "id": "clearing-west",
+   "poly": [
+    [
+     18.5,
+     52
+    ],
+    [
+     22,
+     51
+    ],
+    [
+     25.5,
+     52.5
+    ],
+    [
+     25,
+     56
+    ],
+    [
+     20,
+     56.3
+    ]
+   ]
+  },
+  {
+   "id": "clearing-south",
+   "poly": [
+    [
+     49,
+     88
+    ],
+    [
+     56,
+     86.8
+    ],
+    [
+     64,
+     87
+    ],
+    [
+     69,
+     89
+    ],
+    [
+     69,
+     93
+    ],
+    [
+     49,
+     93
+    ]
+   ]
+  }
+ ],
+ "gate": {
+  "type": "scpSugarGate",
+  "scale": 0.5,
+  "feet": [
+   92.2,
+   33.9
+  ],
+  "note": "east checker pad arch (dead end until Archbaker Chronos exists): stands behind the pad, feet on the grass row 33"
+ },
+ "hedges": [
+  {
+   "id": "f4a-f5b-gap",
+   "note": "grass strip between the Macaron and Knight fields: no field-to-field shortcut, go round by the road",
+   "poly": [
+    [
+     35.5,
+     59.5
+    ],
+    [
+     42,
+     59.5
+    ],
+    [
+     42,
+     70.5
+    ],
+    [
+     35.5,
+     70.5
+    ]
+   ]
+  },
+  {
+   "id": "f6a-south-east",
+   "note": "the Golem field is entered from the R03 road end and left by its dirt road (layout T06), not skirted",
+   "poly": [
+    [
+     14.6,
+     42.5
+    ],
+    [
+     31,
+     42.5
+    ],
+    [
+     31,
+     50.5
+    ],
+    [
+     14.6,
+     50.5
+    ]
+   ]
+  },
+  {
+   "id": "f5b-f5a-gap",
+   "note": "painted grass strip between the two Knight fields: walk round by the R02 road, not across",
+   "poly": [
+    [
+     55.5,
+     59.5
+    ],
+    [
+     61.6,
+     59.5
+    ],
+    [
+     61.6,
+     80.5
+    ],
+    [
+     57.6,
+     80.5
+    ],
+    [
+     57.6,
+     63.5
+    ],
+    [
+     55.5,
+     63.5
+    ]
+   ]
+  },
+  {
+   "id": "south-of-r03",
+   "note": "grass strip between the R03 road (north) and the west pad / F4A / F5B (south): the route goes through the fields and round by R02, never straight up to R03",
+   "poly": [
+    [
+     1,
+     58.3
+    ],
+    [
+     57.5,
+     58.3
+    ],
+    [
+     57.5,
+     61.95
+    ],
+    [
+     1,
+     61.95
+    ]
+   ]
+  }
+ ],
+ "fences": [
+  {
+   "type": "scpCandyFenceH",
+   "scale": 1.0,
+   "feet": [
+    49.9,
+    59.95
+   ],
+   "note": "closes the S02 side path between R03 and the Knight field F5B (route control: the road south goes round through F5A)"
+  }
+ ],
+ "groundPatches": [
+  {
+   "note": "brown scratch inside the Sugar Knight field F5B (east lobe)",
+   "rect": [
+    51.0,
+    73.0,
+    54.4,
+    76.4
+   ],
+   "from": [
+    4.0,
+    0
+   ]
+  },
+  {
+   "note": "blurry streak under the F5B grass strip tip",
+   "rect": [
+    48.3,
+    76.0,
+    52.8,
+    78.0
+   ],
+   "from": [
+    3.0,
+    -4.0
+   ]
+  }
+ ],
+ "accents": [
+  {
+   "type": "scpPlazaDecalFlower",
+   "x": 51.3,
+   "y": 55.9,
+   "scale": 0.75,
+   "note": "flat medallion over the blurred central crossroads (painted window seam)"
+  },
+  {
+   "type": "scpGumdropPlantPink",
+   "x": 59.5,
+   "y": 90.6,
+   "scale": 0.9
+  },
+  {
+   "type": "scpCreamBulbPlant",
+   "x": 62.3,
+   "y": 91.2,
+   "scale": 0.85
+  },
+  {
+   "type": "scpCreamBulbPlant",
+   "x": 21.6,
+   "y": 54.8,
+   "scale": 0.85
+  },
+  {
+   "type": "scpGumdropPlantPurple",
+   "x": 60.5,
+   "y": 44.8,
+   "scale": 0.85
+  }
+ ]
+}

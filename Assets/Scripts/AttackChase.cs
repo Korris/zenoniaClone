@@ -83,7 +83,11 @@ namespace ZenoniaProto
             if ((at - lastPos).sqrMagnitude > 0.25f || hero.IsBasicAttacking) { lastPos = at; movedAt = now; } // a swing in progress is not being stuck
             Vector2 chest = hero.ChestPoint, edge = HeroController.ContactPoint(target, chest); // nearest point of its body: big bosses are reached at their edge
             if (!LockTargetRules.KeepChasing((edge - chest).magnitude, now - startedAt, now - movedAt)) { Stop(); return; }
-            if (hero.InLockReach(target, LockTargetRules.ChaseReachMargin))
+            // Stop on the outer part of the existing reach. Never chase through
+            // a planted cut if the target moves between windup and recovery.
+            bool planted = AstralKinDemo.UsesLionStance(hero);
+            if (planted && hero.IsBasicAttacking) return;
+            if (hero.InLockReach(target, planted ? 1f : LockTargetRules.ChaseReachMargin))
             {
                 // In reach: keep swinging at it until it dies, the player moves, Auto turns on or it runs off (then the walk resumes).
                 hero.SetLockTarget(target);

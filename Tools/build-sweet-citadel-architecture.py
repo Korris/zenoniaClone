@@ -44,21 +44,22 @@ def fence_box(x0, y0, x1, y1, door):
 
 
 # castle (Sweet Crown Throne)
-add('scpCastleFacade', 85, 3)
-run_v('scpCandyWallV', 85, 5, 28, 4); run_v('scpCandyWallV', 116, 5, 28, 4)
-add('scpCandyTower', 85, 30); add('scpCandyTower', 115, 30)
-run_h('scpCandyWallH', 87, 103, 30, 7)
-add('scpCandyTower', 104, 30); add('scpCandyTower', 112, 30)
-add('scpCastleTerraceStairs', 106, 33)
-# bridges over the chocolate canal (deck rows y18-22, y48-53, y78-83)
-for y in (22, 53, 83): add('scpWaferBridge', 42, y)
-# south gate (pillars x70-73 / x82-85, opening x74-81 on row 92)
-add('scpSugarGate', 70, 92)
-# side rooms
-fence_box(20, 5, 34, 14, ('S', 25, 29)); fence_box(52, 23, 65, 29, ('S', 57, 61))
-fence_box(53, 34, 69, 45, ('S', 58, 62)); fence_box(24, 85, 35, 91, ('N', 28, 32))
-# Royal Bakery house (footprint x2-8, y30-36; its door step row 37 stays open) + chess statues
-add('scpRoyalBakery', 2, 36); add('scpChessHorseWhite', 55, 37); add('scpChessHorseDark', 66, 37)
+add('scpCastleFacade', 67, 3)
+run_v('scpCandyWallV', 67, 5, 28, 4); run_v('scpCandyWallV', 98, 5, 28, 4)
+for x in (67, 70, 78, 97):
+    add('scpCandyTower', x, 30)
+run_h('scpCandyWallH', 80, 96, 30, 7)
+add('scpCastleTerraceStairs', 72, 33)
+layout = json.load(open(os.path.join(REPO, 'Tools/data/sweet-citadel/sweet-citadel-1-layout.json')))
+for left, top, right, bottom in layout['bridges']:
+    add('scpWaferBridge', left, bottom)
+# south gate (pillars flank the 8-tile opening x27-34 on row 92)
+add('scpSugarGate', 23, 92)
+for room in layout['rooms']:
+    fence_box(*room)
+add('scpRoyalBakery', 13, 39)
+for kind, rect in zip(('White', 'Dark'), layout['footprints']['chessStatues']):
+    add('scpChessHorse' + kind, rect[0], rect[3])
 
 
 def main():
@@ -69,7 +70,7 @@ def main():
             for xx in range(p['x'], p['x'] + fw):
                 if fh > 0 and rows[yy][xx] != 'R': bad.append((p['type'], xx, yy, rows[yy][xx]))
     json.dump({'props': P}, open(os.path.join(REPO, 'Tools/data/sweet-citadel1/architecture.json'), 'w'), indent=1)
-    print(len(P), 'pieces;', 'non-R footprint tiles (the Sugar Gate opening x74-81 is expected):', len(bad), bad[:12])
+    print(len(P), 'pieces;', 'non-R footprint tiles (the Sugar Gate opening x27-34 is expected):', len(bad), bad[:12])
 
 
 if __name__ == '__main__':

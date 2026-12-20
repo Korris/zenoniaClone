@@ -6,7 +6,7 @@ namespace ZenoniaProto
     /// <summary>
     /// Draws every ground shadow of FakeSun in two steps, on the gameplay camera:
     /// 1. Before the camera culls (after every Update / LateUpdate moved units and the camera), a command buffer clears a low-res R8 mask over the
-    ///    visible world rect (half screen resolution) and draws, with BlendOp Max, the map's baked prop-shadow cache (StaticPropShadows) and the
+    ///    visible world rect (half screen resolution; red = contacts, green = casts) and draws, with BlendOp Max, the map's baked prop-shadow cache (StaticPropShadows) and the
     ///    shared blob mesh (GroundShadowBlobs). Overlaps keep the darkest shadow, they never stack.
     /// 2. One quad over the map at sortingOrder GroundOrder + 8 (above the painting and flat decor at + 4, below ground FX at -31000 and every
     ///    y-sorted unit, ring and telegraph) reads the mask by world position and multiplies the ground toward FakeSun.Tint, capped at FakeSun.AlphaCap.
@@ -22,7 +22,7 @@ namespace ZenoniaProto
         const float MaskResolution2D = 0.5f;  // mask texels per screen pixel
         /// <summary>Sunshore draws its static shadows straight into the mask (SunshoreShadowMeshes): full resolution for a 1-2 px edge (ChatGPT V2.1).</summary>
         static float MaskResolution { get { float o = PerfToggles.MaskRes; return o > 0f ? o : (FakeSun.Sunshore ? 1f : MaskResolution2D); } }
-        static readonly int MaskId = Shader.PropertyToID("_GroundShadowMask"), RectId = Shader.PropertyToID("_GroundShadowRect"), TintId = Shader.PropertyToID("_GroundShadowTint");
+        static readonly int MaskId = Shader.PropertyToID("_GroundShadowMask"), RectId = Shader.PropertyToID("_GroundShadowRect"), TintId = Shader.PropertyToID("_GroundShadowTint"), CastTintId = Shader.PropertyToID("_GroundShadowCastTint");
 
         Camera cam;
         Material maskMat, staticMat, compositeMat, sunCastMat;
@@ -127,12 +127,15 @@ namespace ZenoniaProto
                     }
             }
             if (blobs > 0) cb.DrawMesh(GroundShadowBlobs.Mesh, Matrix4x4.identity, maskMat, 0, 0);
+            GroundShadowBlobs.DrawSilhouettes(cb, maskMat);
             Graphics.ExecuteCommandBuffer(cb);
 
             Shader.SetGlobalTexture(MaskId, rt);
             Shader.SetGlobalVector(RectId, new Vector4(view.xMin, view.yMin, 1f / view.width, 1f / view.height));
             Color t = FakeSun.Tint;
-            Shader.SetGlobalVector(TintId, new Vector4(t.r, t.g, t.b, FakeSun.AlphaCap));
+            compositeMat.SetVector(TintId, new Vector4(t.r, t.g, t.b, FakeSun.AlphaCap)); // per-map colours on this renderer's own material instance, never a global (rules 1a)
+            Color ct = FakeSun.CastTint;
+            compositeMat.SetVector(CastTintId, new Vector4(ct.r, ct.g, ct.b, 1f));
             if (!composite.activeSelf) composite.SetActive(true);
             DebugTick(blobs, view);
         }
@@ -156,7 +159,7 @@ namespace ZenoniaProto
             Debug.Log("[ZenoniaProto] ShadowDebug blobs=" + blobs + " view=" + view + " rt=" + (rt != null ? rt.width + "x" + rt.height + " " + rt.format : "null")
                 + " composite active=" + composite.activeInHierarchy + " enabled=" + mr.enabled + " order=" + mr.sortingOrder + " layer=" + composite.layer
                 + " camMask=" + cam.cullingMask + " bounds=" + mr.bounds + " static=" + (propTex != null) + " cap=" + FakeSun.AlphaCap
-                + " tint=" + FakeSun.Tint + " ro3=" + FakeSun.Ro3 + " sunshore=" + FakeSun.Sunshore + " globalTint=" + Shader.GetGlobalVector(TintId)
+                + " tint=" + FakeSun.Tint + " ro3=" + FakeSun.Ro3 + " sunshore=" + FakeSun.Sunshore + " matTint=" + compositeMat.GetVector(TintId) + " profile=" + (FakeSun.Profile != null ? FakeSun.Profile.Name : "none")
                 + " fog=" + Shader.GetGlobalVector("_Fog25D") + " dapple=" + Shader.GetGlobalVector("_Dapple25D"));
         }
 
@@ -235,7 +238,8 @@ namespace ZenoniaProto
             w = Mathf.Clamp(w, 32, 2048); h = Mathf.Clamp(h, 32, 2048);
             if (rt != null && Mathf.Abs(rt.width - w) <= 8 && Mathf.Abs(rt.height - h) <= 8) return;
             if (rt != null) { rt.Release(); Destroy(rt); }
-            RenderTextureFormat f = SystemInfo.SupportsRenderTextureFormat(RenderTextureFormat.R8) ? RenderTextureFormat.R8 : RenderTextureFormat.ARGB32;
+            // red = contacts, green = casts (coloured apart on profiled maps, 16/12/2026)
+            RenderTextureFormat f = SystemInfo.SupportsRenderTextureFormat(RenderTextureFormat.RG16) ? RenderTextureFormat.RG16 : RenderTextureFormat.ARGB32;
             rt = new RenderTexture(w, h, 0, f) { name = "GroundShadowMask", filterMode = FilterMode.Bilinear, wrapMode = TextureWrapMode.Clamp, hideFlags = HideFlags.DontSave };
             rt.Create();
         }

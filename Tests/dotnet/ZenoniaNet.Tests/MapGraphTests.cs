@@ -70,17 +70,24 @@ public class MapGraphTests
         foreach (IGameMap map in MapRegistry.Live) Assert.All(map.Portals, p => Assert.Contains(MapRegistry.Live, m => m.Id == p.TargetMapId)); // a live map never leads into the old world
     }
 
-    [Fact]
-    public void EveryLegacyMapIsReachableFromFrostHollow()
+    [Theory]
+    [InlineData(FrostHollowLayout.MapId, false)]
+    [InlineData(FrostHollowLayout.ChristmasId, true)]
+    public void FrostHollowLaunchesKeepTheOriginalRouteAndIsolateTheFestival(string start, bool festival)
     {
         var seen = new HashSet<string>();
         var open = new Queue<IGameMap>();
-        open.Enqueue(MapRegistry.Get(FrostHollowLayout.MapId));
-        seen.Add(FrostHollowLayout.MapId);
+        open.Enqueue(MapRegistry.Get(start));
+        seen.Add(start);
         while (open.Count > 0)
             foreach (MapPortal p in open.Dequeue().PortalsFor(true))
                 if (seen.Add(p.TargetMapId)) open.Enqueue(MapRegistry.Get(p.TargetMapId));
-        foreach (IGameMap map in MapRegistry.Legacy) Assert.True(seen.Contains(map.Id), map.Id + " cannot be reached through any portal");
+        foreach (IGameMap map in MapRegistry.Legacy)
+        {
+            if (map.Id == ChristmasHarbor2Map.MapId || map.Id == ChristmasHarbor3Map.MapId) { Assert.DoesNotContain(map.Id, seen); continue; }
+            bool seasonal = map.Id == FrostHollowLayout.ChristmasId || map.Id == ChristmasHarborMap.MapId;
+            Assert.True(seen.Contains(map.Id) == (!seasonal || festival), start + " has unexpected connectivity to " + map.Id);
+        }
     }
 
     [Fact]

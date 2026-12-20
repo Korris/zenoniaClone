@@ -157,7 +157,7 @@ namespace ZenoniaProto
                 if (!near) continue;
                 float u = (t / f.Period + f.Phase) % 1f;
                 float wash = Mathf.Sin(u * Mathf.PI * 2f) * 0.5f + 0.5f;                             // 0 = drawn back, 1 = up the sand
-                f.Sr.transform.position = f.Base + f.Normal * ((wash - 0.5f) * 2.2f);              // +-~2 units = 6-12 px of the 64 px tile art
+                f.Sr.transform.position = f.Base + f.Normal * ((wash - 0.5f) * (VisualPresetManager.SoftWorld ? 3.4f : 2.2f));
                 Color col = Color.white; col.a = f.Peak * (0.45f + 0.55f * wash);
                 f.Sr.color = col;
             }

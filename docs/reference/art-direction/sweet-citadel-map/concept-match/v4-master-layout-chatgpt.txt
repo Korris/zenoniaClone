@@ -1,0 +1,1341 @@
+Chat https://chatgpt.com/c/6b2120ac-df20-83ee-8dbb-f3d1b57b0976 (이은창, 15/12/2026)
+
+SWEET CITADEL — MASTER LAYOUT V4.0
+
+Chốt Art Direction: Giữ map 120 × 96 ô, quy hoạch lại bố cục theo concept, giảm diện tích quảng trường, tăng mật độ cảnh quan theo cụm và tạo hành trình khám phá từ cổng nam lên lâu đài.
+
+1. Quy ước kỹ thuật
+
+Thông số
+
+	
+
+Giá trị
+
+
+
+
+Kích thước map
+
+	
+
+120 × 96 ô
+
+
+
+
+Kích thước ô
+
+	
+
+64 × 64 px
+
+
+
+
+Kích thước nền
+
+	
+
+7680 × 6144 px
+
+
+
+
+Khung sản xuất
+
+	
+
+24 × 16 ô — 1536 × 1024 px
+
+
+
+
+Số khung
+
+	
+
+5 cột × 6 hàng = 30
+
+
+
+
+Hướng X
+
+	
+
+Tây → Đông
+
+
+
+
+Hướng Y
+
+	
+
+Bắc → Nam
+
+
+
+
+Chiều cao hero H
+
+	
+
+2,2 ô ≈ 140 px
+
+
+
+
+Rect(x1,y1,x2,y2)
+
+	
+
+Bao gồm mép đầu, không bao gồm mép cuối
+
+
+
+
+Polygon / Polyline
+
+	
+
+Tọa độ đỉnh trên lưới ô
+
+
+
+
+Lối đi thông thủy tối thiểu
+
+	
+
+2 ô
+
+Tọa độ đỉnh có thể đến x=120, y=96; chỉ số ô thực tế vẫn là x=0–119, y=0–95.
+
+2. Sông sô-cô-la và cầu
+2.1. Sông Chocolate River
+
+Polyline tâm sông, từ bắc xuống nam:
+
+일반 텍스트
+(66,0), (66,8), (63,15), (57,21),
+(57,30), (54,34), (47,38), (42,43),
+(42,51), (40,54), (33,59), (27,65),
+(27,74), (24,78), (16,82), (10,88),
+(8,96)
+
+Thuộc tính
+
+	
+
+Quy định
+
+
+
+
+Lòng sông
+
+	
+
+Rộng 6 ô
+
+
+
+
+Bờ bánh quy
+
+	
+
+1 ô mỗi bên
+
+
+
+
+Tổng hành lang sông
+
+	
+
+8 ô
+
+
+
+
+Bán kính bo khúc cong đề xuất
+
+	
+
+2–3 ô
+
+
+
+
+Vật liệu
+
+	
+
+Sô-cô-la nâu bóng, highlight caramel
+
+
+
+
+Bờ
+
+	
+
+Bánh quy kem, kích thước biến thiên
+
+
+
+
+Collision
+
+	
+
+Chặn toàn bộ sông và bờ, ngoại trừ cầu
+
+Giữ shader dòng chảy và kẹo trôi hiện tại. Không bo cong đoạn sông ngay dưới cầu.
+
+2.2. Ba cầu wafer
+
+ID
+
+	
+
+Rect mặt cầu
+
+	
+
+Dài × rộng
+
+	
+
+Hướng
+
+
+
+
+B1 — South Bridge
+
+	
+
+(21,68,33,72)
+
+	
+
+12 × 4
+
+	
+
+Tây–Đông
+
+
+
+
+B2 — Tea Party Bridge
+
+	
+
+(36,46,48,50)
+
+	
+
+12 × 4
+
+	
+
+Tây–Đông
+
+
+
+
+B3 — Royal Bridge
+
+	
+
+(51,24,63,28)
+
+	
+
+12 × 4
+
+	
+
+Tây–Đông
+
+Cả ba cầu thẳng theo lưới, vượt qua lòng sông và bờ, có phần tiếp đất hai đầu. Hình ảnh cầu dạng vòm như concept nhưng mặt đi bộ không có vật cản.
+
+3. Hệ thống đường đi
+
+ID
+
+	
+
+Polyline
+
+	
+
+Rộng
+
+	
+
+Vật liệu
+
+
+
+
+R01 — Trục chính
+
+	
+
+(43,93) → (43,86) → (46,86) → (46,82) → (47,78) → (47,70) → (53,62) → (58,54) → (58,48) → (68,44) → (75,38) → (92,35) → (99,32)
+
+	
+
+4
+
+	
+
+Gạch kem
+
+
+
+
+R02 — Qua B1
+
+	
+
+(19,70) → (21,70) → (33,70) → (40,70) → (47,70)
+
+	
+
+4
+
+	
+
+Gạch kem
+
+
+
+
+R03 — Trục tây qua B2
+
+	
+
+(21,70) → (20,60) → (22,55) → (30,50) → (36,48) → (48,48) → (58,48)
+
+	
+
+4
+
+	
+
+Gạch kem
+
+
+
+
+R04 — Trục bắc qua B3
+
+	
+
+(36,48) → (35,38) → (42,30) → (49,26) → (51,26) → (63,26) → (70,26) → (79,28) → (75,38)
+
+	
+
+4
+
+	
+
+Gạch kem
+
+
+
+
+R05 — Cổng đông
+
+	
+
+(92,35) → (105,39) → (113,40) → (120,40)
+
+	
+
+4–6
+
+	
+
+Gạch kem
+
+
+
+
+R06 — F1
+
+	
+
+(47,78) → (51,81) → (57,81)
+
+	
+
+3
+
+	
+
+Đường đất
+
+
+
+
+R07 — F3
+
+	
+
+(30,50) → (26,50)
+
+	
+
+3
+
+	
+
+Đường đất
+
+
+
+
+R08 — F4
+
+	
+
+(58,54) → (68,56) → (81,57)
+
+	
+
+3
+
+	
+
+Đường đất
+
+
+
+
+R09 — F5
+
+	
+
+(49,26) → (47,22) → (42,22)
+
+	
+
+3
+
+	
+
+Đường đất
+
+
+
+
+R10 — F6
+
+	
+
+(79,28) → (78,25) → (78,22)
+
+	
+
+3
+
+	
+
+Đường đất
+
+
+
+
+R11 — Bakery
+
+	
+
+(35,38) → (27,40) → (18,40) → (18,37)
+
+	
+
+3
+
+	
+
+Gạch kem
+
+
+
+
+R12 — Chess Garden
+
+	
+
+(43,85) → (38,86) → (37.5,83)
+
+	
+
+3
+
+	
+
+Gạch kem
+
+
+
+
+R13 — Tea Party
+
+	
+
+(75,38) → (79,40) → (81,45)
+
+	
+
+3
+
+	
+
+Gạch kem
+
+Quy chuẩn mỹ thuật đường: Gạch nhỏ 0,6–0,9 ô, lát so le, màu kem và hồng đào, mép cong hữu cơ. Tại quảng trường, đường hòa vào sàn bàn cờ thay vì đè thêm một lớp texture.
+
+4. Phân vùng vật liệu nền
+4.1. Sàn bàn cờ và đá lát đặc biệt
+
+ID
+
+	
+
+Khu vực
+
+	
+
+Polygon / Rect
+
+
+
+
+G01
+
+	
+
+Quảng trường trung tâm
+
+	
+
+(50,49), (57,41), (65,38), (75,38), (78,43), (74,51), (63,55), (53,54)
+
+
+
+
+G02
+
+	
+
+Quảng trường bàn trà
+
+	
+
+(78,42), (82,39), (94,39), (98,43), (96,49), (82,50), (78,47)
+
+
+
+
+G03
+
+	
+
+Vườn quân cờ
+
+	
+
+Rect(32,77,42,83)
+
+
+
+
+G04
+
+	
+
+Sân trước tiệm bánh
+
+	
+
+(12,37), (22,37), (25,40), (21,42), (12,41)
+
+
+
+
+G05
+
+	
+
+Sân boss — đá marble hồng
+
+	
+
+Rect(85,8,113,32)
+
+
+
+
+G06
+
+	
+
+Sân cổng Sugar Gate
+
+	
+
+(39,86), (48,86), (51,89), (49,93), (37,93), (36,89)
+
+Quy chuẩn sàn bàn cờ: kem–hồng đào, góc lát chéo theo phối cảnh concept, tương phản thấp, kích thước viên khoảng 1 ô.
+
+4.2. Bãi đất chiến đấu
+
+Sử dụng đa giác tại mục 6 làm biên bãi đất butter-biscuit, bo mềm khoảng 0,5–1 ô. Không sử dụng các bãi đất hình chữ nhật cứng như V3.
+
+4.3. Cỏ
+
+Toàn bộ diện tích còn lại là cỏ, ngoại trừ lòng sông, công trình và các vùng nền đã định nghĩa.
+
+Cỏ có nhiều sắc độ xanh, giảm texture lặp.
+
+Rìa đường và bãi đất có bụi cỏ, hoa nhỏ, bánh vụn.
+
+Không rải cây và đá đều khắp mặt đất.
+
+5. Công trình và điểm nhấn
+
+ID
+
+	
+
+Công trình
+
+	
+
+Tọa độ
+
+	
+
+Quy định
+
+
+
+
+L01
+
+	
+
+Royal Castle
+
+	
+
+Rect(91,0,107,5)
+
+	
+
+Mặt tiền hướng nam
+
+
+
+
+L02
+
+	
+
+Cầu thang lâu đài
+
+	
+
+Rect(96,5,102,8)
+
+	
+
+Lối vào chính diện duy nhất
+
+
+
+
+L03
+
+	
+
+Giant Tea Party
+
+	
+
+Tâm (87.5,45)
+
+	
+
+Cao khoảng 3–4H
+
+
+
+
+L04
+
+	
+
+Thảm bàn trà
+
+	
+
+Rect(80,41,95,49)
+
+	
+
+Elip, không collision
+
+
+
+
+L05
+
+	
+
+Bakery
+
+	
+
+Rect(13,31,21,37)
+
+	
+
+Cao 2,5–3,5H
+
+
+
+
+L06
+
+	
+
+Chess Garden
+
+	
+
+Rect(31,76,43,84)
+
+	
+
+Rào dày 1 ô
+
+
+
+
+L07
+
+	
+
+Cổng vòm vườn quân cờ
+
+	
+
+Rect(36,83,39,84)
+
+	
+
+Lối vào hướng nam
+
+
+
+
+L08
+
+	
+
+Tượng quân cờ kem
+
+	
+
+Rect(35,79,36,81)
+
+	
+
+Cao 1–1,5H
+
+
+
+
+L09
+
+	
+
+Tượng quân cờ chocolate
+
+	
+
+Rect(39,79,40,81)
+
+	
+
+Cao 1–1,5H
+
+
+
+
+L10
+
+	
+
+Sugar Gate
+
+	
+
+Rect(39,88,48,91)
+
+	
+
+Khoảng mở giữa rộng 5 ô
+
+
+
+
+L11
+
+	
+
+Decal hoa quảng trường
+
+	
+
+Tâm (65,46)
+
+	
+
+Rộng 6 ô
+
+
+
+
+L12
+
+	
+
+Decal sao hoàng gia
+
+	
+
+Tâm (99,12)
+
+	
+
+Rộng 8 ô
+
+Footprint collision chi tiết:
+
+Thành phần
+
+	
+
+Rect collision / lối mở
+
+
+
+
+Cửa lâu đài
+
+	
+
+Mở Rect(98,4,100,5)
+
+
+
+
+Cửa Bakery
+
+	
+
+Mở Rect(16,36,19,37)
+
+
+
+
+Chân bàn trà
+
+	
+
+Rect(85,43,90,46)
+
+
+
+
+4 ghế bàn trà
+
+	
+
+(82,42,84,44); (91,42,93,44); (82,46,84,48); (91,46,93,48)
+
+
+
+
+Trụ trái Sugar Gate
+
+	
+
+Rect(39,88,41,91)
+
+
+
+
+Trụ phải Sugar Gate
+
+	
+
+Rect(46,88,48,91)
+
+Vật thể cao có thể vươn ra ngoài footprint hiển thị, nhưng collision chỉ tính ở chân.
+
+6. Sáu bãi quái và sân boss
+
+ID
+
+	
+
+Quái
+
+	
+
+Level
+
+	
+
+Tâm gần đúng
+
+	
+
+Ô đi được ban đầu
+
+	
+
+Số quái đề xuất
+
+
+
+
+F1
+
+	
+
+Pudding Puff
+
+	
+
+19
+
+	
+
+(63,82)
+
+	
+
+206
+
+	
+
+6
+
+
+
+
+F2
+
+	
+
+Gingerbread Guard
+
+	
+
+20
+
+	
+
+(12,70)
+
+	
+
+156
+
+	
+
+8
+
+
+
+
+F3
+
+	
+
+Teacup Mimic
+
+	
+
+21
+
+	
+
+(20,49)
+
+	
+
+196
+
+	
+
+8
+
+
+
+
+F4
+
+	
+
+Macaron Hopper
+
+	
+
+22
+
+	
+
+(87,58)
+
+	
+
+180
+
+	
+
+8
+
+
+
+
+F5
+
+	
+
+Sugar Knight
+
+	
+
+23
+
+	
+
+(35,17)
+
+	
+
+258
+
+	
+
+10
+
+
+
+
+F6
+
+	
+
+Royal Cake Golem
+
+	
+
+24
+
+	
+
+(77,15)
+
+	
+
+153
+
+	
+
+8
+
+
+
+
+BOSS
+
+	
+
+Duchess Marzipan
+
+	
+
+25
+
+	
+
+(99,20)
+
+	
+
+672
+
+	
+
+1
+
+Tọa độ đa giác
+일반 텍스트
+F1:
+(55,78),(58,76),(68,76),(72,79),
+(72,86),(69,89),(58,89),(55,86)
+
+F2:
+(6,67),(9,64),(16,64),(19,67),
+(19,75),(15,77),(9,77),(6,75)
+
+F3:
+(12,46),(15,43),(25,43),(28,46),
+(28,53),(25,56),(15,56),(12,53)
+
+F4:
+(79,55),(82,52),(92,52),(95,55),
+(95,61),(92,64),(82,64),(79,61)
+
+F5:
+(26,13),(29,10),(41,10),(44,13),
+(44,22),(41,25),(29,25),(26,22)
+
+F6:
+(72,11),(75,8),(80,8),(83,11),
+(83,20),(80,23),(75,23),(72,20)
+
+BOSS:
+Rect(85,8,113,32)
+
+Sân boss đúng kích thước 28 × 24 ô, sử dụng marble hồng hoàng gia, không đặt vật cản bên trong.
+
+Khoảng cách đi bộ ngắn nhất từ spawn tới mép từng bãi đã được kiểm tra trên lưới collision cơ bản:
+
+F1 — Lv19
+
+12 ô
+
+F2 — Lv20
+
+39 ô
+
+F3 — Lv21
+
+51 ô
+
+F4 — Lv22
+
+60 ô
+
+F5 — Lv23
+
+73 ô
+
+F6 — Lv24
+
+94 ô
+
+Cấp quái tăng đúng theo khoảng cách khám phá từ cổng nam. Số quái là đề xuất ban đầu; không cần thay đổi hệ thống quái hiện tại nếu số lượng thực tế vẫn đáp ứng diện tích trống.
+
+7. Spawn và cổng chuyển map
+
+ID
+
+	
+
+Chức năng
+
+	
+
+Tọa độ
+
+
+
+
+S01
+
+	
+
+Hero Spawn
+
+	
+
+(43,85)
+
+
+
+
+S02
+
+	
+
+Cổng nam — map trước
+
+	
+
+Rect(41,92,46,93)
+
+
+
+
+S03
+
+	
+
+Cổng đông — map 2
+
+	
+
+Rect(118,37,120,43)
+
+
+
+
+S04
+
+	
+
+Vùng tiếp cận cổng đông
+
+	
+
+Rect(114,37,120,43)
+
+
+
+
+S05
+
+	
+
+Vùng chặn dưới HUD
+
+	
+
+Rect(0,93,120,96)
+
+Không đặt quái trong bán kính 5 ô quanh spawn và cổng chuyển map. Ba hàng y93–95 chặn di chuyển hoàn toàn.
+
+8. Quy chuẩn mật độ trang trí
+
+Khu vực
+
+	
+
+Tỉ lệ phủ trang trí đề xuất
+
+
+
+
+Ven sông
+
+	
+
+45–60%
+
+
+
+
+Ven đường
+
+	
+
+30–45%
+
+
+
+
+Chân công trình
+
+	
+
+40–60%
+
+
+
+
+Góc map
+
+	
+
+60–75%
+
+
+
+
+Quảng trường
+
+	
+
+10–15%, chủ yếu ở rìa
+
+
+
+
+Bãi quái
+
+	
+
+0% vật cản
+
+
+
+
+Đường, cầu, cầu thang
+
+	
+
+0% vật cản
+
+
+
+
+Sân boss
+
+	
+
+0% vật cản
+
+Tập trung cây kẹo bông, kẹo gậy, kẹo mút, đá và bụi hoa thành cụm 3–7 vật thể. Tỉ lệ phủ trang trí tính theo hình ảnh hiển thị, không phải diện tích collision.
+
+9. Chốt thông số V4.0
+Tổng diện tích
+11.520 ô
+Ô đi được trước trang trí
+87,8%
+Ô đi được mục tiêu sau trang trí
+82–85%
+Camera mặc định
+24 ô cao
+Hero / chiều cao màn hình
+9,17%
+Concept tham chiếu
+9,28%
+
+Kiểm tra kết nối collision cơ bản: đạt
+
+10.114 ô đi được thuộc cùng một vùng liên thông trên mô hình lưới 4 hướng. Chưa tính collision trang trí, bo cong cuối cùng và kích thước collider thực tế của hero trong Unity.
+10. Bước tiếp theo
+
+MASTER LAYOUT V4.0 — V1.0: đề xuất duyệt.
+
+Code dựng toàn bộ nền placeholder theo tọa độ trên trước, chưa thêm sprite. Sau khi kiểm tra đường đi và collision, chọn cụm bốn khung R2C2, R2C3, R3C2, R3C3 để làm Ground Pilot cho khu Mad Tea Party.
+
+Bốn khung này sẽ giúp kiểm tra đồng thời sông, cầu B2, quảng trường, khu bàn trà, đường cong và bãi quái trước khi sản xuất đủ 30 khung nền.
+

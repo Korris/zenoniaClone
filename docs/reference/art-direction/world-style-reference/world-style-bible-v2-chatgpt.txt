@@ -1,0 +1,716 @@
+Chat 이은창 "Viết style bible V2.0" https://chatgpt.com/c/6b220601-9c2c-83ee-bd7a-44fb8ddbb1b7 (16/12/2026). Gửi: world-art-direction-rules.md, 2 ảnh game tham chiếu, line-style-soft-edges-chatgpt.txt, Warrior sư tử V1.3.
+Tôi đã đọc world-art-direction-rules.md và line-style-soft-edges-chatgpt.txt (Painterly Edge Control V1.1).
+Theo quyết định mới ngày 16/12/2026, thay hoàn toàn chuẩn màu Vivid cũ bằng phong cách của game tham chiếu bãi biển và thư viện. Giữ lại quy định Asset-First, thiết kế nhân vật, màu nhận diện class, tỷ lệ V6.2 và hướng ánh sáng đã chốt. Các quy định mâu thuẫn trong hai tài liệu cũ sẽ được thay thế bằng V2.0. 
+world-art-direction-rules(1).md
+line-style-soft-edges-chatgpt.txt
+ASTRAL KIN — STYLE BIBLE V2.0
+World Art Direction · 16/12/2026 · Phạm vi: toàn bộ game
+1. Tên và định hướng phong cách
+Cozy Fantasy Painterly Cel — Soft World-Integrated Edition
+Hand-Painted Chibi Fantasy · Soft Selective Edges · Diffused Cinematic Lighting
+Thuộc tính
+Quy chuẩn V2.0
+Phong cách
+Fantasy chibi vẽ tay, có chất hội họa
+Màu sắc
+Pastel ấm, hài hòa, có chiều sâu, không bạc màu
+Nét vẽ
+Painterly Edge Control V1.1
+Đường viền
+Mảnh, màu theo vật liệu, đậm nhạt có chọn lọc
+Đổ khối
+Soft Cel kết hợp chuyển sắc mềm
+Ánh sáng
+Khuếch tán, tự nhiên, có không khí
+Nhân vật
+Rõ ràng nhưng hòa nhập với môi trường
+Ngoài trời
+Sáng, trong trẻo, ấm áp như ảnh bãi biển
+Trong nhà
+Ấm, có vùng sáng tối và chiều sâu như ảnh thư viện
+Chuẩn tham chiếu
+reference-game-beach + reference-game-library
+Chuẩn bị loại bỏ
+tong-mau.png và Color Bible Vivid V1.0
+Triết lý mỹ thuật:
+Nền mềm, vật thể mềm có chọn lọc, nhân vật rõ nhưng không gắt. Mọi thành phần phải có cảm giác được vẽ trong cùng một thế giới.
+2. Color Bible V2.0 — Warm Painterly Fantasy
+Bảng hex dưới đây là palette đề xuất dựa trên cảm nhận màu sắc của hai ảnh tham chiếu, có mở rộng cho các vật liệu Astral Kin; không phải bảng màu trích xuất chính xác từng pixel.
+2.1. Môi trường
+Đất tự nhiên
+Sáng
+#E9D5AC
+Chính
+#CDB18A
+Bóng
+#A78B6F
+Viền
+#806B58
+Cát biển
+Sáng
+#F9E9BB
+Chính
+#EBD2A0
+Bóng
+#C5AA80
+Viền
+#9D8467
+Cỏ nền
+Sáng
+#B4CB89
+Chính
+#91AE70
+Bóng
+#718C58
+Viền
+#566D48
+Tán lá
+Sáng
+#CADB91
+Chính
+#82A762
+Bóng
+#577C4D
+Viền
+#465F42
+Nước biển
+Sáng
+#C0E9DF
+Chính
+#72BDCF
+Bóng
+#448DB3
+Viền
+#386D91
+Đá tự nhiên
+Sáng
+#E5D8AB
+Chính
+#C6B58E
+Bóng
+#9B896F
+Viền
+#796B5C
+Kiến trúc sáng
+Sáng
+#EFE0C6
+Chính
+#CFB79A
+Bóng
+#A58B7C
+Viền
+#79655E
+Kiến trúc tối
+Sáng
+#A28B79
+Chính
+#796375
+Bóng
+#50434D
+Viền
+#392F3A
+Gỗ sáng
+Sáng
+#D9BA89
+Chính
+#B38C64
+Bóng
+#89664F
+Viền
+#694D41
+Gỗ tối
+Sáng
+#AD896C
+Chính
+#80604D
+Bóng
+#59434A
+Viền
+#423238
+2.2. Nhân vật, quái và trang bị
+Da dạng người — sáng
+Sáng
+#FFF0D8
+Chính
+#F0C8A7
+Bóng
+#CD987E
+Viền
+#A67568
+Da dạng người — trung bình
+Sáng
+#EBC6A2
+Chính
+#D3A17C
+Bóng
+#AC795F
+Viền
+#80594C
+Da dạng người — sẫm
+Sáng
+#C89A78
+Chính
+#A8795D
+Bóng
+#805849
+Viền
+#61443C
+Lông kem
+Sáng
+#FFF1D8
+Chính
+#E7CEAE
+Bóng
+#C4A18B
+Viền
+#A28B75
+Lông sư tử
+Sáng
+#F6D69C
+Chính
+#DDB17D
+Bóng
+#B8875F
+Viền
+#8F684F
+Lông cáo
+Sáng
+#F7C89E
+Chính
+#D99A72
+Bóng
+#B4755E
+Viền
+#915D50
+Lông thỏ
+Sáng
+#F5E9E1
+Chính
+#DCCFD1
+Bóng
+#B7A4B2
+Viền
+#95818F
+Tóc xanh Warrior
+Sáng
+#A5B8E0
+Chính
+#718FC5
+Bóng
+#566B9D
+Viền
+#495B83
+Da thuộc
+Sáng
+#D4AD8C
+Chính
+#AF8265
+Bóng
+#89604E
+Viền
+#6C4D43
+Kim loại vàng
+Sáng
+#FFF0B9
+Chính
+#DDB66F
+Bóng
+#B18B50
+Viền
+#937142
+Kim loại bạc
+Sáng
+#F3F0E9
+Chính
+#C7CBD4
+Bóng
+#949DAD
+Viền
+#707A8C
+Vải kem
+Sáng
+#FFF1D8
+Chính
+#E7D4B6
+Bóng
+#BDA58E
+Viền
+#A08A79
+Vải xanh
+Sáng
+#8FB6DB
+Chính
+#3989D4
+Bóng
+#426DA0
+Viền
+#354F78
+Vải đỏ
+Sáng
+#E5ABA0
+Chính
+#C97E79
+Bóng
+#9E5C60
+Viền
+#79494F
+Vải tím
+Sáng
+#D0B2DB
+Chính
+#AA8BBE
+Bóng
+#816B9C
+Viền
+#645275
+Lưu ý: màu tóc, da, lông và vải của hero đã duyệt vẫn ưu tiên theo thiết kế gốc. Bảng trên định hướng cách phối màu, đổ bóng và xử lý viền, không phải lệnh đổi màu hero.
+2.3. Bảng màu ánh sáng và bóng
+Nắng ngoài trời
+Ánh sáng chính
+#FFE6B3
+Ánh sáng khuếch tán
+Không khí ngoài trời
+#FFF0D3
+Ánh sáng phản chiếu từ nước
+Phản quang nhẹ
+#D0E9E3
+Đèn trong nhà
+Đèn, nến
+#FFD18A
+Lõi ánh sáng đèn
+Điểm phát sáng
+#FFF1C4
+Ánh sáng môi trường trong nhà
+Tím ấm dịu
+#B3A0B5
+Bóng trên cát
+Sunshore
+#A38A6F
+Bóng trên cỏ
+Đồng cỏ
+#667F58
+Bóng trên nền bánh kẹo
+Sweet Citadel
+#9F7F88
+Bóng trên tuyết
+Frost Hollow
+#8C9CB5
+Bóng trong nhà
+Thư viện, lâu đài
+#544450
+Lõi bóng tiếp xúc
+Chân nhân vật, khe khuất
+#684F59
+2.4. Quy định sử dụng màu
+Được phép
+Không được phép
+Pastel ấm nhưng vẫn giàu màu sắc
+Pastel bạc màu toàn cảnh
+Vùng tối nâu tím, xanh rêu, xanh tím
+Bóng đen hoặc xám chết
+Màu viền thay đổi theo chất liệu
+Một màu viền cho toàn sprite
+Mỗi biome có bảng màu riêng
+Ép mọi map thành màu vàng kem
+Sửa màu trực tiếp trên asset
+Dùng shader sửa màu toàn game
+3. Thứ bậc độ rực và điểm tập trung
+V2.0 giảm cảm giác rực gắt của Color Bible V1.0 nhưng vẫn đảm bảo hero nổi bật.
+Chỉ số độ rực thị giác tương đối — không phải thông số Saturation trong Unity
+Nền đất, cát, cỏ
+50–60%
+Cây, bụi, đá
+60–70%
+Công trình, prop
+60–75%
+Quái thường
+75–85%
+Boss
+80–90%
+Hero
+85–95%
+VFX, điểm phát sáng
+95–100%
+Quy tắc
+Yêu cầu
+Nền
+Không cạnh tranh thị giác với hero
+Cây, prop
+Có màu sắc tự nhiên, không quá tối
+Quái
+Đủ rõ để nhận biết và chiến đấu
+Boss
+Tách khỏi màu sàn, không chìm vào hoa văn
+Hero
+Nổi bật bằng hình khối, màu class và khuôn mặt
+VFX
+Chỉ rực mạnh tại điểm tác động, không phủ màn hình
+Hero chìm vào nền thì ưu tiên tăng tương phản cục bộ, không tăng saturation toàn thân.
+4. Painterly Edge Control V1.1
+4.1. Quy chuẩn nét và cạnh chính thức
+Thay thế toàn bộ bảng nét cũ tại mục 3 của world-art-direction-rules.md.
+Thành phần
+Cạnh sắc / mềm
+Viền ngoài ở 720p
+Tương phản viền
+Lost Edge
+Ghi chú
+Đất, cát, cỏ nền, nước
+15/85
+Không viền
+—
+Tự nhiên
+Nét cọ mềm
+Vách đá, kiến trúc
+50/50
+0,7–1,3 px
+15–25%
+Có
+Giữ cạnh kết cấu
+Cây, bụi, prop
+40/60
+0,8–1,4 px
+12–22%
+Có
+Khối lớn, ít nét nhỏ
+Quái, boss
+30/70
+0,8–1,3 px
+12–22%
+Có
+Thân mềm, biểu cảm rõ
+Hero, NPC
+35/65
+0,8–1,4 px
+15–25%
+Bắt buộc
+Mắt, silhouette, class rõ
+Vũ khí, mắt, pha lê, kim loại
+80/20
+0,8–1,5 px
+20–35%
+Hạn chế
+Sắc tại điểm quan trọng
+Các tỷ lệ giữ theo Painterly Edge Control V1.1, là mục tiêu thị giác cần kiểm chứng ở kích thước chơi thật. 
+line-style-soft-edges-chatgpt.txt
+4.2. Độ dày nét trên sprite nguồn 406 × 510 px
+Vật liệu
+Viền ngoài
+Nét trong
+Vùng chuyển mềm
+Da
+2–4 px
+1–2 px
+5–8 px
+Tóc, lông
+3–5 px
+1–2 px
+4–7 px
+Vải
+2–4 px
+1–2 px
+5–8 px
+Da thuộc
+2–4 px
+1–2 px
+3–5 px
+Kim loại
+3–5 px
+1–2 px
+1–3 px
+Quy đổi theo kích thước thực của nhân vật trong canvas, không áp dụng máy móc theo độ phân giải ảnh.
+4.3. Lost and Found Edges
+Vị trí
+Cách xử lý
+Cạnh phía nhận sáng
+Viền mảnh, nhạt, gần màu thân
+Cạnh phía khuất sáng
+Viền rõ và đậm hơn
+Tóc, lông, áo choàng
+Một số đoạn viền hòa vào màu sáng
+Khe giữa các vật liệu
+Giữ cạnh rõ để phân biệt lớp
+Mắt, tay cầm vũ khí, bàn chân
+Giữ độ rõ phục vụ gameplay
+Đường bao hero và quái
+Thử Lost Edge trên 15–25% chiều dài
+4.4. Mật độ chi tiết
+Thành phần
+Quy chuẩn
+Tóc
+Giảm 30–40% nét nhỏ dư thừa, gom lọn tóc
+Lông
+Gom thành cụm lớn, hạn chế răng cưa
+Giáp
+Dùng mảng sáng tối thay nét phân chia
+Vải
+Ít nếp gấp, chuyển bóng mềm
+Kim loại
+Highlight nhỏ, có chọn lọc
+Mặt đất
+Mảng màu lớn, texture vẽ tay nhẹ
+Kiến trúc
+Có chi tiết nhưng phân cấp tương phản
+Soft không có nghĩa là blur. Làm mềm bằng kỹ thuật kiểm soát cạnh, màu viền, mảng màu và chuyển sắc trực tiếp trên asset.
+5. Ánh sáng và bóng đổ
+5.1. Hướng ánh sáng chung
+Thuộc tính
+Quy chuẩn
+Nguồn sáng chính
+Trên trái màn hình
+Hướng bóng đổ
+Xuống phải
+Đổ khối môi trường
+3 tầng màu chính
+Đổ khối hero
+3–4 tầng màu
+Chuyển sáng tối
+Mềm có chọn lọc
+Vùng tối
+Nâu tím, xanh tím hoặc màu tối của vật liệu
+Highlight
+Ánh kem ấm, không trắng lạnh gắt
+Rim light
+Không có hoặc rất nhẹ, do nguồn sáng thực
+5.2. Ngoài trời và trong nhà
+Thuộc tính
+Ngoài trời — Beach
+Trong nhà — Library
+Độ sáng
+Sáng và thoáng
+Trung bình đến tối
+Tông chủ đạo
+Kem, vàng cát, xanh tự nhiên
+Nâu gỗ, tím nâu, vàng ấm
+Nguồn sáng
+Nắng khuếch tán
+Đèn, nến, cửa sổ
+Bóng
+Mềm, nhẹ
+Sâu hơn, có màu
+Không khí
+Tia nắng nhẹ, bụi sáng
+Vùng sáng cục bộ, bụi phép
+Tương phản
+Thấp đến trung bình
+Trung bình đến cao có chọn lọc
+Chiều sâu
+Thông qua biến thiên màu
+Thông qua lớp sáng tối
+Hero
+Tự nhiên trên nền sáng
+Đọc rõ trong vùng tối
+Nguồn sáng cục bộ trong nhà có thể tạo ánh sáng và bóng phụ hợp lý, nhưng không được làm mất tính thống nhất của nguồn sáng chính.
+5.3. Bóng nhân vật và vật thể
+Thuộc tính
+Bóng tiếp xúc
+Bóng đổ
+Alpha
+30–45%
+15–25%
+Chiều rộng
+50–70% thân
+Theo silhouette
+Chiều cao / dài
+10–16% chiều cao hero
+35–50% chiều cao hero
+Mép bóng
+Mềm
+Mép xa mềm 6–10 px
+Vị trí
+Sát bàn chân
+Xuống phải
+Màu
+Theo profile map
+Theo vật liệu mặt đất
+Tổng alpha tối đa 60%. Bóng là layer riêng trong Unity, không vẽ dính vào sprite và không thay bằng vòng chọn mục tiêu. Giữ quy chuẩn bóng từ file luật hiện hành. 
+world-art-direction-rules(1).md
+5.4. Asset-First
+Xử lý trên asset gốc
+Xử lý trong Unity
+Màu sắc
+Bóng động
+Nét vẽ
+Ánh sáng cục bộ
+Lost Edge
+Hạt không khí
+Chất liệu
+Thời tiết
+Đổ khối
+Nước chảy, cây lắc
+Mật độ chi tiết
+Sorting, hiệu ứng chiến đấu
+Color grading, ambient tint, shader đổi màu nhân vật và bloom toàn cảnh mặc định TẮT. Mọi hiệu ứng môi trường phải quản lý bằng MapEnvironmentProfile riêng của từng map.
+6. Bản sắc riêng của Astral Kin
+6.1. Màu nhận diện class — giữ nguyên 100%
+Warrior
+#3989D4
+Archer
+#91BF32
+Battlemage
+#A250C2
+Assassin
+#CF4543
+Mechanic
+#EEA333
+Cleric
+#E7799C
+Màu class không chịu sự thay đổi của Color Bible V2.0. 
+world-art-direction-rules(1).md
+6.2. Quy chuẩn nhận diện
+Thành phần
+Quyết định V2.0
+Thiết kế hero của người dùng
+Giữ 100%
+Chủng tộc
+100% Astral Kin — tộc thú
+Tai và đuôi
+Đúng đặc điểm từng loài
+Tóc và lông
+Nhuộm độc lập
+Tỷ lệ chibi
+V6.2
+Chiều cao
+2,3–2,5 đầu
+Tỷ lệ đầu
+40–44% chiều cao
+Dáng người
+Lùn nhưng không mập, tay chân thon
+Chiều cao trong game
+1,6–1,8 ô, với 64 px/ô
+Trang phục
+Fantasy, họa tiết tinh tú
+Vũ khí
+Giữ thiết kế và tỷ lệ đã duyệt
+Animation
+Giữ luật 4 hướng và sprite tách lớp
+Map
+Giữ bản sắc riêng từng biome
+6.3. Áp dụng riêng cho Warrior Lion V1.3
+Bộ phận
+Điều chỉnh sang V2.0
+Tóc xanh
+Giữ kiểu tóc, gom highlight và giảm nét phụ
+Tai sư tử
+Giữ hình dáng, làm dịu viền phía sáng
+Khuôn mặt
+Giữ nguyên nhận diện và biểu cảm
+Cổ lông kem
+Gom các cụm lông nhọn thành mảng mềm
+Giáp ngực
+Giảm nét nhỏ, tăng độ rõ của khối lớn
+Dây đai
+Giữ bố cục, giảm chi tiết nét phụ
+Áo choàng
+Giữ xanh hoàng gia và họa tiết vàng
+Găng tay, giày
+Giảm nét chia lớp không cần thiết
+Đuôi
+Giữ hình dáng, bổ sung Lost Edge
+Không thiết kế lại Warrior. Chỉ thay kỹ thuật thể hiện từ Soft Cel tương đối sắc sang Painterly Cel mềm có chọn lọc.
+7. Checklist nghiệm thu V2.0
+Điểm nghiệm thu trung bình
+— / 10
+Chưa chấm
+1. Màu sắc và tông màu
+Mục tiêu ≥ 9
+2. Độ mềm của nét vẽ
+Mục tiêu ≥ 9
+3. Phân cấp cạnh sắc/mềm
+Mục tiêu ≥ 9
+4. Lost Edge tự nhiên
+Mục tiêu ≥ 9
+5. Ánh sáng khuếch tán
+Mục tiêu ≥ 9
+6. Bóng đổ và hướng sáng thống nhất
+Mục tiêu ≥ 9
+7. Hero hòa vào nền — không sticker
+Mục tiêu ≥ 9
+8. Quái và boss hòa vào cảnh
+Mục tiêu ≥ 9
+9. Giữ nhận diện và thiết kế Astral Kin
+Mục tiêu ≥ 9
+10. Mật độ chi tiết hợp lý
+Mục tiêu ≥ 9
+11. Chiều sâu và không khí
+Mục tiêu ≥ 9
+12. Khả năng đọc gameplay
+Mục tiêu ≥ 9
+13. Giống game tham chiếu về kỹ thuật mỹ thuật
+Mục tiêu ≥ 9
+Trọng số các mục bằng nhau
+Chấm lại
+Điều kiện kiểm tra bắt buộc
+Kiểm tra trong game
+0/9
+Kiểm tra ở độ phân giải 1280 × 720, đúng cỡ gameplay.
+Kiểm tra trên sân hồng, đất vàng và cỏ Sweet Citadel.
+Kiểm tra trên bãi biển Sunshore.
+Kiểm tra trên tuyết Frost Hollow.
+Kiểm tra trong nhà hoặc dungeon tối.
+Kiểm tra khi idle, walk và attack.
+So sánh A/B cùng camera, vị trí và tỷ lệ.
+Không sử dụng shader hoặc blur để che lỗi asset.
+Không sao chép pixel art và thiết kế của game tham chiếu.
+Điều kiện DUYỆT: tất cả tiêu chí đạt từ 9/10 trở lên và hoàn thành kiểm tra trong game. Mục giống game tham chiếu chỉ đánh giá màu, nét, ánh sáng, chiều sâu và khả năng hòa nhập — không đánh giá độ giống thiết kế nhân vật.
+8. Prompt mẫu dùng chung khi sản xuất asset
+제목 없음
+Đọc và tuân thủ world-art-direction-rules.md và ASTRAL KIN STYLE BIBLE V2.0 trước khi làm.
+STYLE: Cozy Fantasy Painterly Cel — Soft World-Integrated Edition.
+Chỉ sử dụng reference-game-beach và reference-game-library làm chuẩn mỹ thuật. Học màu pastel ấm, ánh sáng khuếch tán, bóng có màu, nét vẽ tay mềm có chọn lọc, material-colored outlines, lost and found edges, large readable color masses và soft painterly cel shading.
+Áp dụng cạnh sắc: nền 15%, kiến trúc 50%, cây và prop 40%, quái 30%, hero 35%, vũ khí và mắt 80%.
+Nguồn sáng trên trái, bóng đổ xuống phải. Giảm nét nhỏ, giảm viền gắt, giữ silhouette và khả năng đọc gameplay. Mọi asset phải hòa nhập tự nhiên trong cùng thế giới.
+Giữ thiết kế hero đã duyệt, màu class, tỷ lệ V6.2 và bản sắc từng biome.
+NO pixel art, NO black outlines, NO uniform hard outlines, NO anime over-detail, NO blur, NO washed-out colors, NO global tint, NO sticker effect.
+Không sử dụng tong-mau.png hoặc Color Bible Vivid cũ. Sửa trực tiếp trên asset gốc. Mục tiêu nghiệm thu ≥ 9/10.
+9. Tổng kết thay đổi V1.0 → V2.0
+Thuộc tính
+V1.0 — Cũ
+V2.0 — Mới
+Style
+Vivid Chibi Soft Cel
+Cozy Fantasy Painterly Cel
+Chuẩn màu
+tong-mau.png
+Hai ảnh game tham chiếu
+Độ rực
+Cao
+Dịu, hài hòa
+Cạnh sắc hero
+60%
+35%
+Cạnh sắc quái
+35%
+30%
+Cạnh sắc cây, prop
+70–80%
+40%
+Cạnh sắc kiến trúc
+60–70%
+50%
+Viền hero
+1,2–1,8 px
+0,8–1,4 px
+Lost Edge
+Chưa bắt buộc
+Bắt buộc có chọn lọc
+Ánh sáng
+Soft Cel
+Diffused Painterly Lighting
+Bản sắc hero
+Giữ nguyên
+Giữ nguyên
+Tỷ lệ V6.2
+Giữ nguyên
+Giữ nguyên
+Màu class
+Giữ nguyên
+Giữ nguyên
+Chuẩn nghiệm thu
+Giống tong-mau.png
+Giống kỹ thuật mỹ thuật game tham chiếu ≥ 9
+Hướng sản xuất tiếp theo: vẽ một mẫu Warrior Lion V1.4 theo Style Bible V2.0, kiểm tra trên các biome và nghiệm thu trước khi áp dụng cho toàn bộ hero, quái và map.
+Bản V2.0 trên là nội dung quy chuẩn đề xuất hoàn chỉnh. Các mã hex và ngưỡng độ rực mới cần được kiểm chứng trong game; tôi chưa ghi đè file world-art-direction-rules.md gốc.
+ChatGPT는 실수할 수 있습니다. 중요한 정보는 확인하세요.
+최신 응답
+High

@@ -1,0 +1,209 @@
+ASTRAL KIN — Warrior Sword Specification V1.1 — CHỐT
+Đúng, design sheet V1.0 chưa tuân thủ hoàn toàn bảng thông số ở hai hướng ngang. Với vai trò Art Director, tôi chốt lấy bảng thông số V1.1 dưới đây làm chuẩn triển khai Unity, thay vì sao chép tư thế kiếm trong design sheet.
+Giữ nguyên thiết kế mỹ thuật thanh kiếm, nhưng điều chỉnh góc cầm, kích thước và thứ tự layer.
+1. Nguyên tắc thiết kế chính thức
+Warrior luôn cầm kiếm bằng tay phải.
+Cầm thuận, thả thấp bên hông, mũi kiếm hướng chéo xuống.
+Khi đi ngang, mũi kiếm luôn hướng về phía sau hướng di chuyển.
+Hướng trái: kiếm sau thân, tay phải xa camera.
+Hướng phải: kiếm trước thân, tay phải gần camera.
+Không dùng Flip X để tạo animation hướng đối diện.
+2. Góc kiếm Idle — 4 hướng
+↓ DOWN
+235°
+TRƯỚC thân
+↑ UP
+125°
+SAU thân
+← LEFT
+125°
+SAU thân
+→ RIGHT
+235°
+TRƯỚC thân
+Hướng
+Góc Idle
+Mũi kiếm trên màn hình
+Layer kiếm
+DOWN ↓
+235°
+Chéo xuống trái ↙
+TRƯỚC
+UP ↑
+125°
+Chéo xuống phải ↘
+SAU
+LEFT ←
+125°
+Chéo xuống phải ↘, về sau lưng
+SAU
+RIGHT →
+235°
+Chéo xuống trái ↙, về sau lưng
+TRƯỚC
+Tôi điều chỉnh góc Idle từ 245°/115° của V1.0 thành 235°/125° để kiếm trông tự nhiên hơn khi thả thấp bên hông, giảm cảm giác cầm kiếm gần như nằm ngang.
+3. Góc kiếm Walk — 8 frame
+Biên độ đung đưa: ±10°, tổng biên độ 20°. Chuyển động kiếm đồng bộ với tay phải, ngược nhịp với chân phải.
+Frame
+DOWN ↓
+UP ↑
+LEFT ←
+RIGHT →
+F1
+245°
+115°
+135°
+245°
+F2
+242°
+118°
+132°
+242°
+F3
+235°
+125°
+125°
+235°
+F4
+228°
+132°
+118°
+228°
+F5
+225°
+135°
+115°
+225°
+F6
+228°
+132°
+118°
+228°
+F7
+235°
+125°
+125°
+235°
+F8
+242°
+118°
+132°
+242°
+Layer
+TRƯỚC
+SAU
+SAU
+TRƯỚC
+DOWN / RIGHT
+UP
+LEFT
+90°
+135°
+180°
+225°
+270°
+F1
+F2
+F3
+F4
+F5
+F6
+F7
+F8
+F1
+F1: DOWN / RIGHT 245°, UP 115°, LEFT 135°
+F2: DOWN / RIGHT 242°, UP 118°, LEFT 132°
+F3: DOWN / RIGHT 235°, UP 125°, LEFT 125°
+F4: DOWN / RIGHT 228°, UP 132°, LEFT 118°
+F5: DOWN / RIGHT 225°, UP 135°, LEFT 115°
+F6: DOWN / RIGHT 228°, UP 132°, LEFT 118°
+F7: DOWN / RIGHT 235°, UP 125°, LEFT 125°
+F8: DOWN / RIGHT 242°, UP 118°, LEFT 132°
+F1: DOWN / RIGHT 245°, UP 115°, LEFT 135°
+Quy ước đồng bộ chân:
+Hướng
+F1 — chân bước tới
+F5 — chân bước tới
+DOWN
+Chân phải nhân vật
+Chân trái
+UP
+Chân trái nhân vật
+Chân phải
+LEFT
+Chân trái — gần camera
+Chân phải
+RIGHT
+Chân phải — gần camera
+Chân trái
+F8 chuyển tiếp về F1 liên tục. Không thay đổi layer kiếm trong suốt tám frame của cùng một hướng.
+4. Kích thước kiếm: chỉnh từ 62% xuống 50% H
+Tôi đề xuất không giữ kích thước 238 px. Với tỷ lệ chibi hiện tại, kiếm dài 62% H sẽ hơi lớn đối với Warrior cầm một tay ở trạng thái Idle và Walk.
+Chiều cao nhân vật
+384 px
+Kiếm V1.0 — 62% H
+238 px
+Kiếm V1.1 — 50% H
+192 px
+Giảm khoảng 19,3% chiều dài kiếm so với thiết kế V1.0.
+Thành phần
+Tỷ lệ theo H
+Kích thước chốt
+Chiều dài tổng thể
+50%
+192 px
+Lưỡi kiếm
+34,4%
+132 px
+Chiều rộng lưỡi tối đa
+7,8%
+30 px
+Chiều rộng chắn tay
+14,6%
+56 px
+Chiều cao chắn tay
+3,6%
+14 px
+Chiều dài chuôi
+8,3%
+32 px
+Chiều dài đốc kiếm
+3,6%
+14 px
+Kích thước này giữ được silhouette của thanh kiếm, đồng thời giúp nhân vật không bị vũ khí lấn át khi hiển thị ở kích thước game thực tế.
+Giữ nguyên tỷ lệ kiếm cho cả ba tộc sư tử, thỏ và cáo, không tính chiều cao tai vào H.
+5. Điểm nắm và thứ tự layer
+Điểm nắm GripPoint đặt tại 40% chiều dài chuôi, tính từ chắn tay về phía đốc kiếm.
+Thuộc tính
+Giá trị
+Từ chắn tay đến GripPoint
+13 px
+Từ mũi kiếm đến GripPoint
+159 px
+Từ GripPoint đến cuối đốc kiếm
+33 px
+Hand socket
+Hand_R
+Grip overlay
+Hand_R_GripOverlay
+Unity Rotation Z
+Âm góc quy ước màn hình
+DOWN / RIGHT
+Gần camera nhất
+Ngón tay nắm chuôi
+Sword
+Body + Arm
+Cape / Tail phía sau
+Xa camera nhất
+UP / LEFT
+Gần camera nhất
+Body / Cape che phía trước
+Ngón tay nắm chuôi
+Sword
+Cánh tay phải phía xa
+Xa camera nhất
+Lưu
+ChatGPT는 실수할 수 있습니다. 중요한 정보는 확인하세요.
+최신 응답
+High
+F2

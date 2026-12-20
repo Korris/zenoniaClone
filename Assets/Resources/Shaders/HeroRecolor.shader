@@ -114,6 +114,7 @@ Shader "ZenoniaProto/HeroRecolor"
             #endif
                 fixed4 c = fixed4(rgb, src.a) * i.color;
                 c.rgb = UnitGradeApply(c.rgb, i.bounce);
+                c.rgb = BeachRim(c.rgb, _MainTex, i.uv);
                 c.rgb *= c.a; // premultiplied alpha (matches Blend One OneMinusSrcAlpha)
                 return c;
             }

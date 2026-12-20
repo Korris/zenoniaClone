@@ -48,6 +48,7 @@ Shader "ZenoniaProto/SpriteFlash"
             {
                 fixed4 c = tex2D(_MainTex, i.uv) * i.color;
                 c.rgb = UnitGradeApply(c.rgb, i.bounce);
+                c.rgb = BeachRim(c.rgb, _MainTex, i.uv);
                 c.rgb *= c.a;                                   // premultiplied alpha (matches Blend One OneMinusSrcAlpha)
                 c.rgb = lerp(c.rgb, _FlashColor.rgb * c.a, _FlashAmount);
                 return c;

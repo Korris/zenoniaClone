@@ -37,6 +37,7 @@ namespace ZenoniaProto
         HeroController hero;
         ISkillBody body; // the zone pump finds a skill object's caster through this field: a portal transfer ends the cyclone with its hero
         float age, atk;
+        internal float PoseMs => age;
         int waves;
         bool local;
         AudioSource loop;
@@ -61,7 +62,7 @@ namespace ZenoniaProto
             atk = owner.SkillAtkStat * damageScale;
             local = body.IsLocal;
             if (!NetMode.RendersFx) return; // headless server: damage timeline only, no picture
-            owner.PlaySpinPose(PeakToMs); // the cast lock's pose shows first, then the hero turns inside the rings until the finish
+            owner.PlayCyclonePose(this);
             WarriorCycloneLightFx.Build(owner, Radius, WaveAt, CastMs, SpinFromMs, SpinToMs, PeakFromMs, PeakToMs, TotalMs);
             AudioClip clip = Resources.Load<AudioClip>(LoopClip);
             if (clip != null && AudioPrefs.SfxOn) // sound effects switched off in Settings: no loop

@@ -54,7 +54,7 @@ namespace ZenoniaProto
             if (AccountFlow.Characters.Count == 0)
             {
                 string cls = string.IsNullOrEmpty(NetLaunchArgs.ClassName) ? "warrior" : NetLaunchArgs.ClassName;
-                AccountFlow.Create(account, HeroClassDef.All[GameSession.ClassIndex(cls)].Id, null);
+                AccountFlow.Create(account, HeroClassDef.ById[GameSession.ClassIndex(cls)].Id, null);
                 yield return new WaitForSeconds(0.1f);
                 while (AccountFlow.Busy) yield return null;
                 P((AccountFlow.Characters.Count == 1 ? "PASS" : "FAIL") + " created a hero: " + AccountFlow.Status);
@@ -146,7 +146,7 @@ namespace ZenoniaProto
             CharacterListScreen.TestSelect(account + "_x2");
             yield return new WaitForSeconds(0.8f);
             yield return Shot(dir, "7d-characters-full-six");
-            AccountFlow.Create(account + "_x9", HeroClass.Fighter, null);
+            AccountFlow.Create(account + "_x9", HeroClass.Archer, null);
             yield return new WaitForSeconds(0.1f);
             while (AccountFlow.Busy) yield return null;
             P((AccountFlow.Characters.Count == AccountFlow.MaxCharacters && AccountFlow.StatusBad ? "PASS" : "FAIL") + " the seventh hero is refused: " + AccountFlow.Status);

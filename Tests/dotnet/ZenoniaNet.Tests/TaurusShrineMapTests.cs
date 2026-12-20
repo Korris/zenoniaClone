@@ -83,7 +83,7 @@ public class TaurusShrineMapTests
         Assert.Equal(TauAncientRootShrineMap.ArrivalTy, TaurusMapTests.StartTile(Shrine).y);
         string spawn = Src("Assets/Scripts/MapSpawnTable.cs");
         Assert.Contains("case TauAncientRootShrineId: return MonsterDef.TauElderRootGuardian;", spawn);
-        Assert.Contains("mapId == TauCloverMeadowsId || mapId == TauAncientRootShrineId || mapId == ClockworkOutskirtsId || mapId == HallOfJudgementId || mapId == GalecrestFrontierId || mapId == CelestialArcheryGroundsId || mapId == LunarReefTempleId || mapId == NullstarWastesId || mapId == GildedDunesId || mapId == EmbermawCalderaId || mapId == SunshoreBeach2Id; }", spawn); // HasOwnBoss: the Elder's kill is saved per map
+        Assert.Contains("mapId == TauCloverMeadowsId || mapId == TauAncientRootShrineId || mapId == ClockworkOutskirtsId || mapId == HallOfJudgementId || mapId == GalecrestFrontierId || mapId == CelestialArcheryGroundsId || mapId == LunarReefTempleId || mapId == NullstarWastesId || mapId == GildedDunesId || mapId == EmbermawCalderaId || mapId == SunshoreBeach2Id || mapId == SweetCitadel1Id || mapId == SweetCitadel2Id; }", spawn); // HasOwnBoss: the Elder's kill is saved per map
     }
 
     [Fact]

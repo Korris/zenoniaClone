@@ -20,27 +20,14 @@ C = {
     'crystal': (200, 222, 228), 'castle': (236, 180, 190), 'wall': (205, 110, 135), 'river': (130, 80, 58), 'bridge': (226, 176, 100),
     'stair': (240, 150, 170), 'border': (120, 160, 90), 'gate': (130, 190, 230), 'portal': (170, 130, 230), 'hud': (40, 34, 40),
 }
-ROADS = [(74, 8, 81, 92), (10, 8, 17, 83), (10, 78, 115, 83), (10, 48, 115, 53), (10, 18, 81, 22), (110, 48, 115, 83), (106, 30, 111, 53), (112, 37, 117, 42)]
-CHECKER = ['Biscuit Courtyard', 'Mad Tea Plaza', 'Royal Chess Hall', 'Sugar Gate']
-GRASSY = ['Royal Bakery', 'Candy Rose Garden']
 
 
 def main():
     os.makedirs(OUT, exist_ok=True)
     mat = [['grass'] * W for _ in range(H)]
-    for name, (x0, y0, x1, y1) in L['zones'].items():
-        for y in range(y0, y1 + 1):
-            for x in range(x0, x1 + 1):
-                if name in CHECKER: mat[y][x] = 'checker'
-                elif name == 'Sugar Crystal Gallery': mat[y][x] = 'crystal'
-                elif name == 'Sweet Crown Throne': mat[y][x] = 'castle'
-    for x0, y0, x1, y1 in ROADS:
-        for y in range(y0, y1 + 1):
-            for x in range(x0, x1 + 1): mat[y][x] = 'road'
-    for f in L['fields']:
-        x0, y0, x1, y1 = f['rect']
-        for y in range(y0, y1 + 1):
-            for x in range(x0, x1 + 1): mat[y][x] = 'butter'
+    from sweet_citadel_terrain import terrain
+    for x, y, material in terrain(L):
+        mat[y][x] = material
     im = Image.new('RGB', (W * T, H * T)); d = ImageDraw.Draw(im)
     for y in range(H):
         for x in range(W):

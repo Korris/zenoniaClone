@@ -7,6 +7,8 @@ namespace ZenoniaProto
 {
     public partial class DebugCapture
     {
+        internal static readonly bool PoseOnly = Array.IndexOf(Environment.GetCommandLineArgs(), "--record-attack8") >= 0
+            && Array.IndexOf(Environment.GetCommandLineArgs(), "--pose-only") >= 0;
         /// <summary>
         /// --record-attack8 (with --class CLS, --shot-path FOLDER, optional --zoom N): fixed 60 fps, the hero faces each of the 8 view
         /// directions in turn (FaceDir8), stands 20 frames, then presses attack once (no monster: the slash whiffs) and the next 40 frames are
@@ -23,12 +25,32 @@ namespace ZenoniaProto
             Camera.main.orthographicSize = zoom > 0f ? zoom : 30f;
             int pressAt = -1, frame = 0;
             InputAdapter.BotPressed = k => k == GameKey.Attack && frame == pressAt;
-            for (int d = 0; d < 8; d++)
+            bool rightOnly = faceArg == "right" && PoseOnly;
+            if (rightOnly)
+            {
+                Hud.CaptureClean = true;
+                HideCanvases();
+            }
+            for (int d = rightOnly ? 2 : 0; d < (rightOnly ? 3 : 8); d++)
             {
                 // nothing to lock on or turn towards, nothing in the shot (like DebugCapture.Compare.cs)
                 foreach (Monster m in new System.Collections.Generic.List<Monster>(Monster.All)) Destroy(m.gameObject);
-                for (int i = 0; i < 20; i++) { hero.FaceDir8(d); frame++; yield return new WaitForEndOfFrame(); }
+                for (int i = 0; i < (rightOnly ? 100 : 20); i++) { hero.FaceDir8(d); frame++; yield return new WaitForEndOfFrame(); }
                 Save(Path.Combine(shotPath, "d" + d + "_idle.png"));
+                if (rightOnly && dummies == 1)
+                {
+                    SpawnDummies(hero);
+                    yield return null;
+                    AttackChase.Engage(Monster.All[Monster.All.Count-1]);
+                    for (int n=0;n<180;n++)
+                    {
+                        yield return new WaitForEndOfFrame();
+                        if (n%6==0) Debug.Log("[Stance] "+n+" "+hero.SimPosition+" attacking="+hero.IsBasicAttacking);
+                        Save(Path.Combine(shotPath,"right_"+n.ToString("D3")+".png"));
+                    }
+                    Application.Quit();
+                    yield break;
+                }
                 pressAt = frame + 1;
                 for (int i = 0; i < 40; i++)
                 {

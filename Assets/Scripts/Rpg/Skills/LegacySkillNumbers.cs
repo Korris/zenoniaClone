@@ -31,7 +31,7 @@ namespace ZenoniaProto.Rpg
 
         // Multi-Hit Barrage (ChatGPT V3, docs/reference/warrior-skill-redesign-v2-chatgpt.md): 16 small hits, a stronger one, then the knock-back finisher.
         // 16 x 45 + 100 + 260 = 1080 % per cast; DEF is subtracted once per cast, split by each hit's share.
-        public const float BladeCycloneRadius = 40f, BladeCycloneSmallMult = 0.45f, BladeCyclonePenultMult = 1.0f, BladeCycloneFinishMult = 2.6f, BladeCycloneKnockback = 45f;
+        public const float BladeCycloneRadius = 3.5f * TileUnits, BladeCycloneSmallMult = 0.45f, BladeCyclonePenultMult = 1.0f, BladeCycloneFinishMult = 2.6f, BladeCycloneKnockback = 45f;
         public const int BladeCycloneSmallHits = 16, BladeCycloneHits = BladeCycloneSmallHits + 2;
         public const float BladeCycloneTotalMult = BladeCycloneSmallHits * BladeCycloneSmallMult + BladeCyclonePenultMult + BladeCycloneFinishMult;
     }

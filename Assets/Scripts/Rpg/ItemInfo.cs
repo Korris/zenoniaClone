@@ -34,7 +34,7 @@ namespace ZenoniaProto.Rpg
         /// <summary>
         /// Class-specific icon name of an armour piece, "armor-wizard-4" (the piece of that class's tier set), or null when the slot has no class icons / no valid class.
         /// Armour carries no classId, so the class is the item's own tag when present, else `viewerClassId` (the player looking at it).
-        /// Callers fall back to <see cref="IconName"/> when this PNG is missing (e.g. the fighter has no set icons).
+        /// Callers fall back to <see cref="IconName"/> when this PNG is missing.
         /// </summary>
         public static string ClassIconName(Item item, string viewerClassId)
         {

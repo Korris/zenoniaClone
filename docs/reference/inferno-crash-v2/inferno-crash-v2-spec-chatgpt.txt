@@ -1,0 +1,1321 @@
+Chốt V2.0. Giờ áp dụng V2.0 thiết kế lại skill Warrior "Inferno Crash" (ultimate lửa của Warrior). Ảnh kèm: hiệu ứng hiện tại trong game (chỉ có vòng vàng mỏng + vài tia, quá nhạt, không ra chất ultimate). Số liệu gameplay cố định, hiệu ứng phải khớp: chọn điểm trên mặt đất (tầm tối đa 4 ô), Warrior nhảy vồng lên và đáp xuống lúc 400 ms; từ 450 ms đánh 13 nhát nhỏ cách nhau 35 ms trong vòng tròn bán kính 3 ô (gây bỏng); 940 ms nổ thêm 1 lần (140 %); 1100 ms nổ kết liễu (350 %), sau đó tan. Camera: hero cao ~2,23 ô, màn hình thấy 12,5 ô chiều dọc. Bạn tự thiết kế lại toàn bộ (silhouette chính, lúc cất cánh, trên không, lúc đáp, chuỗi 13 nhát, 940, kết liễu, dư âm, đọc rõ trong đánh nhóm, lửa đúng chất Warrior chứ không phải Wizard), viết đặc tả theo mốc ms (lớp nào, hình gì, cỡ theo ô, màu hex, particle / mesh / shader gì, độ trong) để mình code bằng Unity, kèm âm thanh cần cho từng mốc. Sau đó vẽ 1 bảng concept các khoảnh khắc chính + 1 bảng nguyên liệu hình (các mảnh cần cắt ra làm sprite / texture), nền trong suốt.
+Đã xử lý trong 5m 54s
+Chỉnh sửa
+ChatGPT đã nói:
+INFERNO CRASH — Warrior Ultimate V2.0
+1. Đánh giá hiệu ứng hiện tại
+
+Qua sáu ảnh gameplay bạn gửi, hiệu ứng hiện tại có những hạn chế chính:
+
+Vòng vàng quá mỏng, không thể hiện được phạm vi và sức mạnh của Ultimate.
+
+Tia sáng dọc giống hiệu ứng buff hơn là một đòn tấn công lửa.
+
+Chưa thể hiện được trọng lượng khi Warrior đáp xuống.
+
+Chưa phân biệt rõ chuỗi 13 hit nhỏ, hit 140% và hit kết liễu 350%.
+
+Trên nền tuyết sáng, vàng nhạt bị hòa vào môi trường.
+
+Vấn đề không chỉ là thiếu particle. Skill đang thiếu hình dạng chủ đạo, nhịp chuyển động và sự tăng tiến về sức mạnh.
+
+2. Concept mới: Infernal Forge Crash
+
+Cú nện đại kiếm tạo vành lửa rèn thần.
+
+Một Warrior nhảy lên, đại kiếm nung đỏ, đập xuống mặt đất. Lửa và các vệt chém phát sinh từ chính lực nện của đại kiếm. Năng lượng dần tích tụ qua 13 hit trước khi nổ tung thành một vành lửa lớn.
+
+Không triệu hồi thần, linh thú, thiên thạch hay vòng phép của Wizard.
+
+Sơ đồ silhouette kết liễu: vành lửa vỡ đoạn, trống ở giữa để Warrior vẫn là trung tâm thị giác.
+Ba hình dạng nhận diện
+
+Vệt chém lửa dày: nhận diện Warrior.
+
+Sóng xung kích sát đất: thể hiện trọng lượng cú đáp.
+
+Vành lửa rèn vỡ đoạn: nhận diện Ultimate và giới hạn khu vực tác động.
+
+So với Wizard, lửa của Inferno Crash không bay lơ lửng theo quỹ đạo phép. Nó có cảm giác bị nén, đập xuống, bật lên và lan ra từ mặt đất.
+
+3. Bảng màu chính thức
+
+Lõi lửa
+
+#FFF0C7
+
+Lửa nóng
+
+#F8BD69
+
+Cam lửa
+
+#EE803E
+
+Lửa chính
+
+#D85832
+
+Rìa đỏ nung
+
+#A83A32
+
+Tro ấm
+
+#75534E
+
+Không sử dụng trắng lạnh, vàng thuần quá gắt hay đỏ neon. Phần đỏ nung rất quan trọng để lửa có silhouette rõ trên tuyết Frost Hollow.
+
+Chỉ dùng lõi kem sáng trong vài frame tác động. Phần lửa còn lại giữ chất Painterly Cel và cạnh mềm có chọn lọc theo World Art Direction Rules.
+
+4. Timeline gameplay và VFX chính xác
+Toàn bộ skill: 0–1.650 ms
+Gameplay kết liễu tại 1.100 ms. Phần sau đó chỉ là hiệu ứng tan, không gây thêm sát thương.
+
+Thời điểm
+
+	
+
+Sự kiện
+
+
+
+
+0 ms
+
+	
+
+Chốt điểm đích, tối đa 4 ô
+
+
+
+
+0–400 ms
+
+	
+
+Hero nhảy
+
+
+
+
+400 ms
+
+	
+
+Đáp xuống
+
+
+
+
+450–870 ms
+
+	
+
+13 hit nhỏ, nhịp 35 ms
+
+
+
+
+940 ms
+
+	
+
+Hit nổ 140%
+
+
+
+
+1100 ms
+
+	
+
+Hit nổ kết liễu 350%
+
+
+
+
+1100–1650 ms
+
+	
+
+VFX tan dần, không phát sinh hit
+
+Mốc 1.650 ms là thời lượng visual tail đề xuất, không thay đổi thời gian hồi chiêu, khóa điều khiển hay animation lock của gameplay.
+
+5. Đặc tả VFX theo từng giai đoạn
+
+Các thông số kích thước dưới đây tính theo tile trong world-space. Vùng sát thương bán kính 3 ô, đường kính 6 ô tương đương 96 world units theo hệ thống 1 tile = 16 units của Astral Kin.
+
+Ở camera mặc định 1536×864, vùng này rộng khoảng 415 px theo trục ngang.
+
+Giai đoạn A — Cất cánh
+
+0–100 ms
+
+Hình chính: luồng lửa nhỏ bật ngược xuống dưới, đại kiếm bắt đầu nung sáng.
+
+Tác dụng là báo cho người chơi rằng một chuyển động mạnh sắp xảy ra, chưa phải sự kiện gây sát thương.
+
+Layer
+
+	
+
+Thiết lập
+
+
+
+
+Ground
+
+	
+
+2–3 dải bụi nóng quanh chân, đường kính 1,3–1,7 ô
+
+
+
+
+Sword attached FX
+
+	
+
+Ánh đỏ nung chạy từ chuôi đến mũi, bám transform vũ khí
+
+
+
+
+Particle
+
+	
+
+6–10 hạt than nhỏ, tỏa xuống hai bên
+
+
+
+
+Alpha
+
+	
+
+Bụi 20–35%; mép lửa 70–85%
+
+
+
+
+Màu
+
+	
+
+#D85832, #EE803E, #F8BD69
+
+Điểm đích hiển thị 4 đoạn vòng biên ngay khi chốt skill, bán kính 3 ô, alpha khoảng 28–40%. Vòng này bám tọa độ mặt đất, không di chuyển theo camera.
+
+Giai đoạn B — Trên không
+
+100–399 ms
+
+Hình chính: vệt lửa dài cong theo đại kiếm, không bọc kín toàn thân Warrior.
+
+Càng gần thời điểm đáp, trail càng thuôn và tập trung về điểm đích.
+
+Layer
+
+	
+
+Thiết lập
+
+
+
+
+Mesh Trail
+
+	
+
+Theo quỹ đạo vũ khí và animation thực tế
+
+
+
+
+Chiều rộng đầu trail
+
+	
+
+0,55–0,75 ô
+
+
+
+
+Độ dài nhìn thấy
+
+	
+
+1,6–2,8 ô
+
+
+
+
+Trail lifetime
+
+	
+
+100–160 ms
+
+
+
+
+Particle
+
+	
+
+8–12 hạt lửa nhỏ, không phát liên tục quá dày
+
+
+
+
+Alpha
+
+	
+
+Lõi 85–95%; viền đỏ cam 60–80%; đuôi giảm về 0
+
+
+
+
+Màu
+
+	
+
+#FFF0C7 → #F8BD69 → #D85832
+
+Không thay quỹ đạo nhảy đã có. Hình ảnh chỉ bám vào motion curve của nhân vật, nếu cần lấy mẫu transform vũ khí theo từng frame để tạo mesh.
+
+Giai đoạn C — Impact đáp đất
+
+400 ms
+
+Hình chính: cú nện phát ra một sóng xung kích sát đất, làm bật lửa và những mảng vụn phép ra hai bên.
+
+Đây là nhấn mạnh chuyển động, chưa hiển thị damage 140% hoặc 350%.
+
+Layer
+
+	
+
+Thiết lập
+
+
+
+
+Ground fracture
+
+	
+
+Vết nứt năng lượng cách điệu, tỏa từ tâm ra tối đa 2,2 ô
+
+
+
+
+Mesh Shockwave
+
+	
+
+Bán kính 0,4 → 3 ô trong khoảng 140 ms
+
+
+
+
+Impact Sprite
+
+	
+
+Chớp lửa sát đất rộng 1,8–2,4 ô, cao 0,9–1,2 ô
+
+
+
+
+Particle
+
+	
+
+12–18 hạt đỏ cam, mảnh than phép và bụi
+
+
+
+
+Alpha
+
+	
+
+Vết nứt 40–55%; sóng 80% → 0; lõi impact 90–100% trong khoảng 45 ms
+
+
+
+
+Màu
+
+	
+
+#A83A32, #D85832, #F8BD69, #FFF0C7
+
+Camera shake chỉ trên camera của người thi triển: rung nhẹ khoảng 1–2 px ở độ phân giải mặc định, 80–100 ms.
+
+Không vẽ hố sâu thật, không sửa địa hình, không tạo bóng đen phủ mặt đất.
+
+Giai đoạn D — Chuỗi 13 hit nhỏ
+
+450–870 ms
+
+Đây là phần tạo bản sắc riêng cho Inferno Crash.
+
+Không tạo 13 vòng nổ đầy đủ. Từng hit sử dụng một vệt chém lửa ngắn, đặt vào từng phần khác nhau của vùng tác động. Quanh tâm tạo cảm giác năng lượng liên tục được nung lên.
+
+Sơ đồ phân bố hình ảnh 13 nhịp chém. Đây là bố trí VFX, không phải vị trí hitbox của từng đòn.
+
+Hit
+
+	
+
+Thời gian
+
+	
+
+Hit
+
+	
+
+Thời gian
+
+
+
+
+1
+
+	
+
+450 ms
+
+	
+
+8
+
+	
+
+695 ms
+
+
+
+
+2
+
+	
+
+485 ms
+
+	
+
+9
+
+	
+
+730 ms
+
+
+
+
+3
+
+	
+
+520 ms
+
+	
+
+10
+
+	
+
+765 ms
+
+
+
+
+4
+
+	
+
+555 ms
+
+	
+
+11
+
+	
+
+800 ms
+
+
+
+
+5
+
+	
+
+590 ms
+
+	
+
+12
+
+	
+
+835 ms
+
+
+
+
+6
+
+	
+
+625 ms
+
+	
+
+13
+
+	
+
+870 ms
+
+
+
+
+7
+
+	
+
+660 ms
+
+		
+Quy tắc hình ảnh mỗi hit
+
+Thuộc tính
+
+	
+
+Giá trị khởi điểm
+
+
+
+
+Số vệt chính
+
+	
+
+1 vệt/hit
+
+
+
+
+Chiều dài
+
+	
+
+0,95–1,45 ô
+
+
+
+
+Độ rộng
+
+	
+
+0,25–0,4 ô
+
+
+
+
+Lifetime
+
+	
+
+95–125 ms
+
+
+
+
+Góc
+
+	
+
+Thay đổi theo từng hit, không lặp đơn điệu
+
+
+
+
+Particle
+
+	
+
+2–3 tia lửa nhỏ/hit
+
+
+
+
+Alpha
+
+	
+
+Đầu vệt 70–85%, đuôi 0%
+
+
+
+
+Màu
+
+	
+
+Đỏ nung, cam, vàng kem
+
+Với khoảng cách giữa các hit là 35 ms, lifetime khoảng 110 ms sẽ có khoảng 3–4 vệt cùng tồn tại. Đủ tạo cảm giác liên hoàn nhưng không lấp toàn bộ vùng chiến đấu.
+
+Tích tụ năng lượng theo ba nhịp
+
+Nhóm
+
+	
+
+Thay đổi
+
+
+
+
+Hit 1–4
+
+	
+
+Vệt nhỏ, vùng mặt đất bắt đầu nung sáng
+
+
+
+
+Hit 5–9
+
+	
+
+Vệt dài hơn khoảng 10%, mảnh lửa ở rìa nhiều hơn
+
+
+
+
+Hit 10–13
+
+	
+
+Tăng lên khoảng 20%, vành lửa bắt đầu hình thành
+
+Giữ các mảnh vỡ và hạt cháy nhỏ. Tất cả lượng tăng cường độ là visual, không thay đổi phạm vi hay hệ số sát thương.
+
+Giai đoạn E — Nổ 140%
+
+940 ms
+
+Hình chính: lửa bật lên thành nhiều đợt ngắn từ bề mặt trong vùng chiến đấu, tạo cảm giác áp lực tích tụ đã bị giải phóng lần đầu.
+
+5–7 cụm lửa sát đất, nằm trong bán kính 2,0–2,8 ô.
+
+Cụm lớn cao khoảng 0,85–1,1 ô, không vượt cao hơn hero.
+
+Một sóng xung kích thứ hai lan đến mép vùng 3 ô.
+
+Alpha đỉnh 85–90%, giảm nhanh sau khoảng 90 ms.
+
+Màu chủ đạo cam #EE803E, mép đỏ #D85832.
+
+Duy trì áp lực hình ảnh đến gần 1.100 ms nhưng không có thêm flash trước hit cuối.
+
+Hit này phải mạnh hơn từng nhát nhỏ nhưng yếu hơn rõ ràng so với kết liễu.
+
+Giai đoạn F — Nổ kết liễu 350%
+
+1100 ms
+
+Silhouette đắt giá nhất: một vành lửa vỡ đoạn bùng lên theo ngoại vi, xen kẽ các vệt chém rộng và sóng xung kích màu vàng kem.
+
+Không sử dụng quả cầu lửa khổng lồ che hết nhân vật.
+
+Layer
+
+	
+
+Thiết lập
+
+
+
+
+Final impact core
+
+	
+
+Rộng 1,6–2 ô, lóe ngắn rồi tắt
+
+
+
+
+Final ground wave
+
+	
+
+Bán kính 0,6 → 3 ô trong 120–160 ms
+
+
+
+
+Flame crown
+
+	
+
+7–9 cụm lửa theo cung tròn tại bán kính 2,3–2,85 ô
+
+
+
+
+Chiều cao lửa
+
+	
+
+Khoảng 1,3–1,8 ô
+
+
+
+
+Độ dày vành lửa
+
+	
+
+0,45–0,7 ô
+
+
+
+
+Alpha
+
+	
+
+Lõi chớp 95–100% trong 35–50 ms; ngọn lửa 75–90%
+
+
+
+
+Particle
+
+	
+
+18–26 hạt lửa, 6–10 vụn than sáng
+
+
+
+
+Màu
+
+	
+
+Lõi #FFF0C7, thân #F8BD69, cam #EE803E, chân đỏ #A83A32
+
+Điểm khác biệt quan trọng: Ultimate lớn nhờ mở rộng và tăng chiều cao ở rìa, không phải vì giữa màn hình bị phủ sáng.
+
+Camera shake trên caster khoảng 2–3 px, giảm dần trong 100–140 ms. Không rung tất cả camera của người chơi trong party.
+
+Giai đoạn G — Dư âm
+
+1100–1650 ms
+
+Thời gian
+
+	
+
+Visual
+
+
+
+
+1100–1220 ms
+
+	
+
+Lửa đạt đỉnh và bắt đầu hạ thấp
+
+
+
+
+1220–1370 ms
+
+	
+
+Vành lửa vỡ thành những đoạn nhỏ
+
+
+
+
+1370–1500 ms
+
+	
+
+Vụn than tàn, hạt lửa rơi và tro
+
+
+
+
+1500–1650 ms
+
+	
+
+Toàn bộ hiệu ứng mặt đất tan hết
+
+Sau 1100 ms, tuyệt đối không phát thêm impact, hit flash hay âm thanh nổ mạnh.
+
+Nếu mục tiêu thực sự đang bị trạng thái bỏng, một lượng rất nhỏ ember có thể bám theo debuff riêng của mục tiêu và tồn tại đúng theo thời lượng gameplay của trạng thái bỏng.
+
+6. Âm thanh theo mốc thời gian
+
+Mốc
+
+	
+
+Âm thanh
+
+	
+
+Đặc tính
+
+
+
+
+0–100 ms
+
+	
+
+Ignite
+
+	
+
+Lửa bén nhanh, kết hợp tiếng chuyển động giáp
+
+
+
+
+100–399 ms
+
+	
+
+Air whoosh
+
+	
+
+Đại kiếm kéo gió, âm cao tăng nhẹ rồi hạ
+
+
+
+
+400 ms
+
+	
+
+Heavy forge impact
+
+	
+
+Tiếng đập nặng và chắc, có lớp âm kim loại trầm
+
+
+
+
+450–870 ms
+
+	
+
+Rapid flame cuts
+
+	
+
+Chuỗi tiếng cháy và chém ngắn, liên kết thành một nhịp tăng tiến
+
+
+
+
+940 ms
+
+	
+
+Forge flare
+
+	
+
+Tiếng bùng lửa trung bình, sắc hơn chuỗi hit
+
+
+
+
+1100 ms
+
+	
+
+Infernal finale
+
+	
+
+Tiếng nổ fantasy trầm ấm kết hợp lửa bung và một nhấn kim loại
+
+
+
+
+1200–1650 ms
+
+	
+
+Ember decay
+
+	
+
+Lửa tí tách nhỏ, tan vào âm nền
+
+Cách xử lý riêng 13 hit liên tục
+
+Không nên phát 13 clip impact đầy đủ và giống hệt nhau cách nhau 35 ms. Chúng sẽ chồng âm, dễ chói và mất chi tiết.
+
+Mình đề xuất một clip âm thanh liên hoàn dài khoảng 450 ms bám theo nhịp skill, kết hợp tối đa 3–5 âm nhấn nhẹ được kích hoạt có chọn lọc. Hit gameplay vẫn đủ 13 lần.
+
+Hit 140% có âm sắc vừa, hit 350% có lớp bass fantasy và độ dày lớn nhất. Tránh tiếng súng, chất EDM hoặc tiếng nổ hiện đại; giữ thẩm mỹ âm thanh của lò rèn ma thuật và đại kiếm.
+
+7. Đặc tả triển khai trong Unity
+Prefab hierarchy
+Văn bản thuần túy
+FX_Warrior_InfernoCrash
+├── CastRoot
+│   ├── LaunchFlame
+│   ├── LaunchEmbers
+│   └── WeaponHeat
+├── TargetRoot
+│   ├── GroundTelegraph
+│   ├── LandingShockwave
+│   ├── GroundFissures
+│   ├── SmallHitPool
+│   ├── Eruption140
+│   ├── Finale350
+│   │   ├── GroundWave
+│   │   ├── RearFlameClusters
+│   │   ├── FrontFlameClusters
+│   │   └── FinalImpact
+│   └── EmberDecay
+├── WeaponTrail
+└── Audio
+
+CastRoot bám hero trong lúc bắt đầu nhảy.
+
+WeaponTrail bám điểm đầu và cuối trên sprite đại kiếm đang chuyển động.
+
+TargetRoot khóa ở điểm đích.
+
+Dùng chung một mốc thời gian được đồng bộ với gameplay, tránh coroutine độc lập tích lũy sai số giữa 13 hit.
+
+Sorting layer
+
+Combat UI / Telegraph quan trọng
+
+Final impact và particle phía trước
+
+Flame clusters phía trước
+
+Hero / Quái / World Objects
+
+Flame clusters phía sau
+
+Ground shockwave / Fissures
+
+World Ground
+
+Vành lửa chia trước và sau theo vị trí tương đối với hero và camera. Các ngọn lửa trước chỉ được che chân hoặc phần nhỏ thân nhân vật, không che đầu và đại kiếm.
+
+Shader và blending
+
+Thành phần
+
+	
+
+Phương pháp
+
+	
+
+Blending
+
+
+
+
+Weapon trail
+
+	
+
+Mesh ribbon + scroll UV
+
+	
+
+Alpha blend
+
+
+
+
+Lõi sáng của trail
+
+	
+
+Mesh phụ nhỏ
+
+	
+
+Additive có kiểm soát
+
+
+
+
+Vòng shockwave
+
+	
+
+Mesh ring + gradient
+
+	
+
+Alpha blend
+
+
+
+
+Ground fissures
+
+	
+
+Sprite/decal
+
+	
+
+Alpha blend
+
+
+
+
+Ngọn lửa
+
+	
+
+Sprite hoặc flipbook
+
+	
+
+Alpha blend
+
+
+
+
+Ember
+
+	
+
+Particle System
+
+	
+
+Alpha / additive chọn lọc
+
+
+
+
+Tro
+
+	
+
+Particle System
+
+	
+
+Alpha blend
+
+
+
+
+Tan biến
+
+	
+
+Alpha fade hoặc dissolve mềm
+
+	
+
+Alpha blend
+
+Không dùng additive cho toàn bộ ngọn lửa. Trên map tuyết, additive rất dễ khiến màu cam và vàng bị mất, chỉ còn trắng.
+
+Nếu thêm heat distortion bằng shader, chỉ áp dụng cục bộ tại các cụm lửa lớn ở 940 ms và 1100 ms. Đây là tùy chọn, không phải thành phần bắt buộc.
+
+Đồng bộ gameplay và VFX
+C#
+const int LandTimeMs = 400;
+const int FirstHitMs = 450;
+const int HitIntervalMs = 35;
+const int SmallHitCount = 13;
+const int EruptionTimeMs = 940;
+const int FinaleTimeMs = 1100;
+const int VisualEndMs = 1650;
+
+const float RadiusTiles = 3f;
+const float MaxRangeTiles = 4f;
+
+Các hằng số trên có thể nằm trong InfernoCrashVfxProfile.
+
+Trong dự án online của bạn, VFX nên dùng chung timeline với skill gameplay đã được xác nhận thay vì tự phát sinh sát thương từ animation particle. Nếu frame rate thấp làm vượt qua hai mốc cùng lúc, hệ thống scheduler cần xử lý cả hai event gameplay đúng thứ tự; visual phụ có thể gom hoặc giảm bớt.
+
+Chế độ đánh nhóm
+
+Thành phần
+
+	
+
+Skill của mình
+
+	
+
+Skill đồng đội
+
+
+
+
+Vành lửa chính
+
+	
+
+100%
+
+	
+
+75–85% cường độ thị giác
+
+
+
+
+Particle phụ
+
+	
+
+100%
+
+	
+
+40–60% số lượng
+
+
+
+
+Glow phụ
+
+	
+
+100%
+
+	
+
+40–60%
+
+
+
+
+Camera shake
+
+	
+
+Có
+
+	
+
+Không
+
+
+
+
+Biên vùng tác động cần thiết
+
+	
+
+Giữ rõ
+
+	
+
+Giữ rõ
+
+Ưu tiên giảm hạt và glow trước, không giảm đồng loạt alpha của toàn sprite.
+
+8. Hai bảng hình ảnh
+Bảng 01 — Inferno Crash Key Moments
+
+Bố cục 4×2, thứ tự đọc:
+
+			
+
+
+Cất cánh
+
+	
+
+Trên không
+
+	
+
+Đáp 400 ms
+
+	
+
+Hit nhỏ đầu
+
+
+
+
+Hit nhỏ cuối
+
+	
+
+Nổ 940 ms
+
+	
+
+Kết liễu 1100 ms
+
+	
+
+Dư âm
+
+Hero trong bảng là mẫu minh họa tỷ lệ và vị trí hiệu ứng, không dùng thay sprite Warrior đã duyệt.
+
+Bảng 02 — Inferno Crash VFX Ingredients
+
+Bố cục 4×3, tổng cộng 12 nguyên liệu có thể tách ra để triển khai:
+
+			
+
+
+Lửa cất cánh
+
+	
+
+Trail đại kiếm
+
+	
+
+Vệt chém nhỏ
+
+	
+
+Impact sát đất
+
+
+
+
+Đoạn sóng lửa
+
+	
+
+Vết nứt năng lượng
+
+	
+
+Ngọn lửa đơn
+
+	
+
+Cụm lửa nổ 140%
+
+
+
+
+Cụm lửa kết liễu
+
+	
+
+Hạt ember
+
+	
+
+Vụn than
+
+	
+
+Khói tro
+
+Cụm lửa kết liễu là module lắp ghép để có thể điều chỉnh đúng bán kính và phối sorting trong Unity, thay vì dùng một ảnh vành lửa đã vẽ chết.
+
+9. Nghiệm thu Inferno Crash V2.0
+
+Cả hai bảng đã vẽ xong, định dạng PNG RGBA 1536×1024, nền trong suốt.
+
+Tiêu chí concept
+
+	
+
+Điểm tự đánh giá
+
+
+
+
+Cảm giác Ultimate
+
+	
+
+9,3/10
+
+
+
+
+Bản sắc Warrior
+
+	
+
+9,4/10
+
+
+
+
+Phù hợp cozy fantasy
+
+	
+
+9,1/10
+
+
+
+
+Mức độ phân biệt các giai đoạn
+
+	
+
+9,2/10
+
+
+
+
+Khả năng triển khai bằng Unity
+
+	
+
+9,2/10
+
+Đây là điểm concept, chưa phải điểm nghiệm thu animation trong game.
+
+Lưu ý khi ghép: bảng concept có phần lửa kết liễu phía trước hơi dày. Mình sẽ giảm chiều cao các cụm lửa tiền cảnh khoảng 20–25% nếu chúng che hero hoặc quái khi chạy ở camera thật.
+
+Nên test trên Frost Hollow trước, sau đó kiểm tra trên Sweet Citadel và The Living Library để bảo đảm lửa vẫn có chiều sâu trên cả nền sáng lẫn nền tối.
+
+Hướng chốt: Inferno Crash là một Ultimate võ kỹ hệ lửa, lấy sức nặng của đại kiếm, chuỗi chém liên hoàn và vành lửa bùng nổ làm bản sắc, hoàn toàn không cần triệu hồi linh thú hay thần linh.
+
+Phản hồi mới nhất
+
+
+
+
+6.2 Sol Medium

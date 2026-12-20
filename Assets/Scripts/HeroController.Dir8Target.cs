@@ -15,7 +15,7 @@ namespace ZenoniaProto
         const float Dir8TargetReach = 150f; // world units from the hero to the monster's hit box: a ranged bolt (60-82) or a skill reach, with room to spare
 
         /// <summary>True while this hero swings or casts (proxy: the replicated pose).</summary>
-        bool FightingPose()
+        internal bool FightingPose()
         {
             if (proxy) return proxyPose == HeroPose.Attack || proxyPose == HeroPose.Cast;
             return combo.IsAttacking || castLeft > 0f;

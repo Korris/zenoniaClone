@@ -9,9 +9,11 @@ Writes Assets/Resources/Data/maps/sweet-citadel1-props.json  placements read by 
 Rules (docs/map-design-rules.md): roads, bridges, stairs, fields, boss court, spawn and gate stay clear (1-2 tile margin); decor at road edges,
 zone edges and corners; trees / lollipops / canes / lamps block only their foot tile (ellipse, PropCollisionShapeOverrides), every walkable tile
 stays connected to the spawn (each blocking prop is rejected when it would cut any tile off). The tea set follows the layout footprints.
-Deterministic (fixed seed). Usage: python Tools/place-sweet-citadel1-props.py [--check]
+Deterministic (fixed seed). Usage: python Tools/place-sweet-citadel1-props.py [--check | --preview]
 """
 import json
+import math
+import numpy as np
 import os
 import random
 import sys
@@ -25,24 +27,35 @@ OUT_CS = os.path.join(REPO, 'Assets/Scripts/Maps/SweetCitadelPropDefs.cs')
 PREVIEW = os.path.join(REPO, 'Tools/data/sweet-citadel1/props-preview.png')
 ARCH = os.path.join(REPO, 'Tools/data/sweet-citadel1/architecture.json')
 W, H = 120, 96
-SPAWN = (77, 88)
+from sweet_citadel_terrain import road_tiles
 
-# Master Layout V1.0 (docs/reference/art-direction/sweet-citadel-map/sweet-citadel-master-layout-chatgpt.txt), inclusive rects x0, y0, x1, y1
-ROADS = [(74, 8, 81, 92), (10, 8, 17, 83), (10, 78, 115, 83), (10, 48, 115, 53), (10, 18, 81, 22), (110, 48, 115, 83), (106, 30, 111, 53),
-         (18, 15, 29, 17), (25, 14, 29, 17), (57, 29, 61, 33), (57, 30, 73, 33), (58, 45, 62, 47), (28, 84, 32, 85), (4, 38, 9, 42),
-         (112, 37, 119, 42)]
-FIELDS = [(54, 64, 71, 75), (92, 64, 107, 75), (83, 35, 100, 46), (20, 64, 37, 75), (54, 6, 69, 17), (20, 32, 37, 43)]
-KEEP_CLEAR = [(87, 4, 114, 27), (42, 16, 49, 24), (42, 46, 49, 55), (42, 76, 49, 85), (104, 24, 113, 37), (68, 84, 87, 92),
-              (20, 5, 34, 14), (52, 23, 65, 29), (24, 85, 35, 91), (53, 34, 69, 45),   # chest rooms, chess garden: their own dressing later
-              (88, 54, 109, 63)]                                                       # the tea set (placed by hand below)
-ZONES = {'garden': (0, 55, 41, 92), 'bakery': (0, 0, 41, 54), 'courtyard': (50, 55, 85, 92), 'tea': (86, 55, 119, 92),
-         'chess': (50, 31, 119, 54), 'gallery': (50, 0, 84, 30), 'throne': (85, 0, 119, 30)}
+LAYOUT = json.load(open(os.path.join(REPO, 'Tools/data/sweet-citadel/sweet-citadel-1-layout.json')))
+SPAWN = LAYOUT['spawn']
+ROADS = road_tiles(LAYOUT)
+PROFILE = LAYOUT['riverQuarterRows']
+FIELDS = [f['rect'] for f in LAYOUT['fields']] + [LAYOUT['boss']['rect']]
+KEEP_CLEAR = [LAYOUT['boss']['rect']] + [[a-3,b-1,c+3,d+1] for a,b,c,d in LAYOUT['bridges']]
+KEEP_CLEAR += [(82,36,104,49), (21,84,40,92)] + [r[:4] for r in LAYOUT['rooms']] + [(48,35,67,54)]
+ZONES = dict(zip(('garden','bakery','courtyard','tea','chess','gallery','throne'),
+                 [LAYOUT['zones'][name] for name in ('Candy Rose Garden','Royal Bakery','Biscuit Courtyard',
+                  'Mad Tea Plaza','Royal Chess Hall','Sugar Crystal Gallery','Sweet Crown Throne')]))
+
+
+def near_path(x, y, margin=0):
+    px, py, rx, ry = LAYOUT['plaza']
+    if ((x-px)/(rx+margin))**2 + ((y-py)/(ry+margin))**2 <= 1:
+        return True
+    centre, half = PROFILE[y*4+2]
+    if abs(x+.5-centre) < half+1.6+margin:
+        return True
+    return any((x+i,y+j) in ROADS for i in range(-margin,margin+1) for j in range(-margin,margin+1))
+
 
 # type -> (FootW, FootH); everything else is walk-through (FootH 0). Footprints are 1 tile: the shape (ellipse) sits inside.
 BLOCKING = {'scpCottonTreeLargePink': (1, 1), 'scpCottonTreeLargeLilac': (1, 1), 'scpCottonTreeSmallPink': (1, 1), 'scpCottonTreeSmallLilac': (1, 1),
             'scpLollipopPink': (1, 1), 'scpLollipopBlue': (1, 1), 'scpLollipopStar': (1, 1), 'scpCandyCanePink': (1, 1), 'scpCandyCaneLilac': (1, 1),
             'scpCandyLampTall': (1, 1), 'scpCandyLampShort': (1, 1), 'scpCookieRockLarge': (1, 1), 'scpBreadCart': (2, 1),
-            'scpSugarGate': (16, 0),   # walk-through: its 16-wide footprint covers the gate lane (x 74-81, row 92); the rows block the pillars
+            'scpSugarGate': (16, 0),   # walk-through: its 16-wide footprint covers the gate lane (x 27-34, row 92); the rows block the pillars
             'scpTeaTable': (12, 5), 'scpTeaChairBackL': (2, 2), 'scpTeaChairBackR': (2, 2), 'scpTeaChairFrontL': (2, 1), 'scpTeaChairFrontR': (2, 1)}
 
 # per zone: (blocking set, count, min spacing), (decor set, count)
@@ -81,6 +94,37 @@ def reach(solid):
     return sum(r.count(True) for r in seen)
 
 
+def composite_preview(props, decor, sizes):
+    """Overview at 16 px/tile, before runtime shadows and ambient effects."""
+    from PIL import Image
+    preview = os.path.join(REPO, 'Tools/data/sweet-citadel/ground-preview.jpg')
+    painted = os.path.join(REPO, 'Assets/ArtLibrary/sweet-citadel/ground-v3-painted/joined-7680.png')
+    layout_source = os.path.join(REPO, 'Tools/data/sweet-citadel/sweet-citadel-1-layout.json')
+    source = painted if os.path.exists(painted) and os.path.getmtime(painted) >= os.path.getmtime(layout_source) else preview
+    canvas = Image.open(source).convert('RGBA')
+    if canvas.size != (W * 16, H * 16):
+        canvas = canvas.resize((W * 16, H * 16), Image.Resampling.LANCZOS)
+    objects = []
+    for p in props:
+        size = sizes[p['type']]
+        foot = p['y'] + 1
+        order = 0 if 'Bridge' in p['type'] else foot
+        objects.append((order, p['x'] + size.get('footW',1)/2, foot, p))
+    for d in decor:
+        order = d.get('sortY',0) + d.get('layer',0)*.1
+        objects.append((order, d['x'], d['y'], d))
+    for _, x, y, p in sorted(objects, key=lambda item: item[0]):
+        size = sizes[p['type']]
+        k = 16*p.get('scale',1)
+        path = os.path.join(REPO, 'Assets/Resources/Sprites/village/props', p['type']+'.png')
+        sprite = Image.open(path).convert('RGBA').resize(
+            (round(size['tilesW']*k), round(size['tilesH']*k)), Image.Resampling.LANCZOS)
+        if p.get('flip'):
+            sprite = sprite.transpose(Image.Transpose.FLIP_LEFT_RIGHT)
+        canvas.alpha_composite(sprite, (round(x*16-sprite.width/2), round(y*16-sprite.height)))
+    canvas.convert('RGB').save(os.path.join(os.path.dirname(PREVIEW), 'props-composite-preview.jpg'), quality=94)
+
+
 def main():
     rows = [l.rstrip('\n') for l in open(ROWS) if l.strip()]
     assert len(rows) == H and all(len(r) == W for r in rows), 'rows.txt must be 120 x 96'
@@ -90,7 +134,7 @@ def main():
     rnd = random.Random(1412)
 
     def clear_of_roads(x, y, m):
-        return not any(inside(r, x, y, m) for r in ROADS + FIELDS + KEEP_CLEAR) and (x - SPAWN[0]) ** 2 + (y - SPAWN[1]) ** 2 > 49
+        return not near_path(x, y, m) and not any(inside(r, x, y, m) for r in FIELDS + KEEP_CLEAR) and (x - SPAWN[0]) ** 2 + (y - SPAWN[1]) ** 2 > 49
 
     def open_around(x, y, rad):
         return all(0 <= x + dx < W and 0 <= y + dy < H and not solid[y + dy][x + dx] for dy in range(-rad, rad + 1) for dx in range(-rad, rad + 1))
@@ -111,6 +155,15 @@ def main():
     emitters = [dict(kind='steam', x=100.7, y=53.2, rate=4.0, size=1.0, sortY=61.0), dict(kind='steam', x=94.8, y=58.0, rate=0.9, size=0.45, sortY=61.0),
                 dict(kind='steam', x=103.4, y=58.1, rate=0.7, size=0.45, sortY=61.0)]
 
+    # Move the approved tea arrangement as a single group, including steam and sorting.
+    left, _, _, bottom = LAYOUT['footprints']['teaTable']
+    for item in props + decor + emitters:
+        item['x'] = round(item['x'] + left - 93, 2)
+        item['y'] = round(item['y'] + bottom - 60, 2)
+        if 'sortY' in item:
+            item['sortY'] += bottom - 60
+    decor.append(dict(type='scpPlazaDecalFlower', x=57, y=44, flat=1))
+
     # architecture modules from the art agent (walls, gate, stair, bridges, fences): Tools/data/sweet-citadel1/architecture.json
     # {"props": [{"type", "x", "y"}]} with x, y = bottom-left footprint tile; footW / footH per type in prop-sizes.json. They stand on the
     # layout's R tiles (walls) or lie flat on the walkable deck ("Bridge" in the name, footH 0), so rows and reachability do not change.
@@ -119,28 +172,31 @@ def main():
             props.append(dict(type=a['type'], x=int(a['x']), y=int(a['y'])))
     # map edges: cotton-candy trees and lollipops on the solid border (x 0-1, 118-119, y 0-1), never under the HUD rows or by the east corridor
     edge = ['scpCottonTreeLargePink', 'scpCottonTreeSmallLilac', 'scpCottonTreeLargeLilac', 'scpCottonTreeSmallPink', 'scpLollipopPink']
-    spots = [(x, 1) for x in range(3, W - 3, 4) if not 83 <= x <= 118]   # not along the castle facade + [(0, y) for y in range(5, H - 5, 4)] + [(W - 2, y) for y in range(5, H - 5, 4) if not 35 <= y <= 44]
+    spots = [(x, 1) for x in range(3, W - 3, 4) if not 65 <= x <= 100]   # not along the castle facade + [(0, y) for y in range(5, H - 5, 4)] + [(W - 2, y) for y in range(5, H - 5, 4) if not 35 <= y <= 44]
     for i, (x, y) in enumerate(spots):
-        if not solid[y][x] or any(inside(r, x, y, 2) for r in KEEP_CLEAR[:1]): continue
+        if near_path(x, y) or not solid[y][x] or any(inside(r, x, y, 2) for r in KEEP_CLEAR[:1]): continue
         props.append(dict(type=edge[(i * 7) % len(edge)], x=x, y=y))
 
     # lamps along the main roads, both sides, every ~11 tiles, on the first tile outside the road
     lamp_kinds = ['scpCandyLampTall', 'scpCandyLampShort']
-    for (x0, y0, x1, y1) in ROADS[:7]:
-        vertical = (y1 - y0) > (x1 - x0)
-        span = range(y0 + 3, y1 - 2, 11) if vertical else range(x0 + 3, x1 - 2, 11)
-        for i, s in enumerate(span):
-            for side in (0, 1):
-                x, y = ((x0 - 1, s) if side == 0 else (x1 + 1, s)) if vertical else ((s, y0 - 1) if side == 0 else (s, y1 + 1))
-                if not (0 < x < W - 1 and 0 < y < H - 4) or solid[y][x]: continue
-                if any(inside(r, x, y) for r in ROADS + FIELDS + KEEP_CLEAR): continue
-                if any(abs(x - fx) + abs(y - fy) < 4 for fx, fy, _ in feet): continue
+    for road in LAYOUT['roads'][:4]:
+        points = road['points']
+        for i in range(12, len(points)-1, 44):
+            a, b = points[i-1], points[i+1]
+            angle = math.atan2(b[1]-a[1], b[0]-a[0])
+            for side in (-1, 1):
+                radius = side * (road['width']/2+1)
+                x = int(points[i][0]-radius*math.sin(angle))
+                y = int(points[i][1]+radius*math.cos(angle))
+                if not (1 < x < W-2 and 1 < y < H-4) or solid[y][x] or not clear_of_roads(x,y,0): continue
+                if any(abs(x-fx)+abs(y-fy)<4 for fx,fy,_ in feet): continue
                 solid[y][x] = True
-                r = reach(solid)
-                if r != cur[0] - 1: solid[y][x] = False; continue
-                cur[0] = r
-                t = lamp_kinds[(i + side) % 2]
-                props.append(dict(type=t, x=x, y=y)); feet.append((x, y, t))
+                if reach(solid) != cur[0]-1:
+                    solid[y][x] = False
+                    continue
+                cur[0] -= 1
+                t = lamp_kinds[(i//44 + (side>0)) % 2]
+                props.append(dict(type=t, x=x, y=y)); feet.append((x,y,t))
 
     for zone, (bset, bcount, dset, dcount) in THEMES.items():
         z = ZONES[zone]
@@ -170,7 +226,7 @@ def main():
             if not clear_of_roads(x, y, 0): continue
             # decor hugs edges: near a wall / river / blocking prop, or near a road edge (within 2 tiles of a road but not on it)
             near_solid = any(solid[y + dy][x + dx] for dy in (-2, -1, 0, 1, 2) for dx in (-2, -1, 0, 1, 2) if 0 <= x + dx < W and 0 <= y + dy < H)
-            near_road = any(inside(r, x, y, 2) for r in ROADS)
+            near_road = near_path(x,y,2)
             if not (near_solid or near_road) and rnd.random() > 0.15: continue
             if any(abs(fx - d['x']) < 1.2 and abs(fy - d['y']) < 0.9 for d in decor): continue
             decor.append(dict(type=rnd.choice(dset), x=round(fx, 2), y=round(fy, 2), flip=rnd.random() < 0.5)); placed += 1
@@ -184,7 +240,6 @@ def main():
                  'floor': crumbs * 2 + ['scpCookieCrumbs', 'scpCrumbStar', 'scpCrumbHeart', 'scpFlowerPatchPink'] + clumps[:2]}
     def zone_of(x, y):
         return 'grass' if inside(ZONES['garden'], x, y) or inside(ZONES['bakery'], x, y) else 'floor'
-    grounded = 0
     for p in props:
         t = p['type']
         if not any(k in t for k in ('Tree', 'Lollipop', 'CandyCane', 'Lamp', 'Fence', 'CandyWall', 'CandyTower', 'TeaTable', 'TeaChair', 'RoyalBakery', 'ChessHorse')): continue
@@ -196,29 +251,62 @@ def main():
             fy = p['y'] + 1 + rnd.uniform(-0.15, 0.55)
             x, y = int(fx), int(fy - 0.5)
             if not (1 <= x < W - 1 and 1 <= y < H - 4) or rows[y][x] == 'w': continue
-            if any(inside(r, x, y) for r in ROADS + FIELDS + KEEP_CLEAR[1:4] + KEEP_CLEAR[5:6]): continue
-            decor.append(dict(type=rnd.choice(foot_sets[zone_of(x, y)]), x=round(fx, 2), y=round(fy, 2), flip=rnd.random() < 0.5)); grounded += 1
-    # river banks (ChatGPT P0-04): cookie bank stones half over the 'w' edge (they hide the straight tile border) + clumps / gumdrops on the land side
-    for y in range(3, H - 4):
-        for x in range(1, W - 1):
-            if rows[y][x] != 'w': continue
-            for dx in (-1, 1):
-                nx = x + dx
-                if rows[y][nx] != 'g' or any(inside(r, nx, y) for r in ROADS + KEEP_CLEAR[1:4]): continue
-                if stones and rnd.random() < 0.8:   # a stone on the edge line (x between the tiles), most rows
-                    decor.append(dict(type=rnd.choice(stones), x=round(nx + (0.5 - dx * 0.5) + rnd.uniform(-0.2, 0.2), 2), y=round(y + rnd.uniform(0.5, 1.0), 2),
-                                      flip=rnd.random() < 0.5)); grounded += 1
-                if rnd.random() < 0.45:
-                    decor.append(dict(type=rnd.choice((clumps or ['scpFlowerPatchPink']) + ['scpGumdropPlantPink', 'scpCreamBulbPlant']),
-                                      x=round(nx + 0.5 + dx * rnd.uniform(0.1, 0.45), 2), y=round(y + rnd.uniform(0.6, 1.0), 2), flip=rnd.random() < 0.5)); grounded += 1
-    print('grounding decor', grounded)
-
+            if near_path(x,y) or any(inside(r, x, y) for r in FIELDS + KEEP_CLEAR[1:4] + KEEP_CLEAR[5:6]): continue
+            decor.append(dict(type=rnd.choice(foot_sets[zone_of(x, y)]), x=round(fx, 2), y=round(fy, 2), flip=rnd.random() < 0.5))
+    # Both the foot line and the centre of its tile must stay clear of arenas.
+    decor = [d for d in decor if not any(inside(r,int(d['x']),int(d['y']-off)) for r in FIELDS for off in (0,.5))]
+    # Measure the union of covered intervals along each bank, excluding mouths.
+    for side in (-1,1):
+        yy = np.arange(len(PROFILE)) / 4
+        xx = np.array([x + side*h for x,h in PROFILE])
+        arc = np.r_[0, np.cumsum(np.hypot(np.diff(xx), .25))]
+        slopes = np.gradient(xx,arc)
+        samples = np.arange(0,arc[-1],.02)
+        ys = np.interp(samples,arc,yy)
+        usable = (ys >= 2) & (ys < 92)
+        for _, top, _, bottom in LAYOUT['bridges']:
+            usable &= (ys < top-1) | (ys >= bottom+2)
+        for plants, target in [(False,.90),(True,.37)]:
+            covered = np.zeros(len(samples),bool)
+            candidates = list(np.flatnonzero(usable)[::5])
+            rnd.shuffle(candidates)
+            for i in candidates:
+                if covered[i]: continue
+                name = rnd.choice(clumps if plants else stones)
+                scale = rnd.uniform(.75,1.0)
+                size = sizes[name]
+                h, w = size['tilesH']*scale, size['tilesW']*scale
+                y = ys[i]
+                x = np.interp(samples[i],arc,xx)
+                x += side*(rnd.uniform(.7,1.12) if plants else rnd.uniform(-.08,.12))
+                foot = y+h*.5
+                if any(inside(r,int(x),int(v)) for r in FIELDS for v in (foot,foot-.5,y)): continue
+                if plants and ((int(x),int(y)) in ROADS or solid[int(y)][int(x)]): continue
+                tangent = np.interp(samples[i],arc,slopes)
+                span = math.hypot(w*tangent,h*math.sqrt(max(0,1-tangent*tangent)))
+                lo, hi = max(0,i-round(span*25)), min(len(samples),i+round(span*25))
+                if not usable[lo:hi].all() or covered[lo:hi].mean() > .42: continue
+                covered[lo:hi] = True
+                decor.append(dict(type=name,x=round(x,3),y=round(foot,3),scale=round(scale,3),flip=rnd.random()<.5))
+                if covered.sum() >= target*usable.sum(): break
+            ratio = covered.sum()/usable.sum()
+            print('bank',side,'plants' if plants else 'stones',round(ratio,3))
+            assert (.30 <= ratio <= .45 if plants else .85 <= ratio <= .95)
     final = reach(solid)
+    for d in decor:
+        assert not any(inside(r,int(d['x']),int(d['y'])) for r in FIELDS)
+    assert final == sum(r.count(False) for r in solid)
+    for a,b,c,d in FIELDS + LAYOUT['bridges'] + [LAYOUT['eastPortal']]:
+        assert all(not solid[y][x] for y in range(b,d+1) for x in range(a,c+1))
     print('blocking props', len(props), 'decor', len(decor), 'emitters', len(emitters), 'reach', final, 'of', base_reach, '- blocked feet', base_reach - final)
+    if '--preview' in sys.argv:
+        composite_preview(props, decor, sizes)
+        return
     if '--check' in sys.argv: return
 
     with open(OUT_JSON, 'w', encoding='utf-8') as f:
         f.write('{\n"note": "GENERATED by Tools/place-sweet-citadel1-props.py. props: blocking MapProp (x, y = bottom-left footprint tile); decor: render only (x = foot centre, y = foot line, tiles from the top-left); emitters: steam (x, y = source point)",\n')
+        f.write('"river": ' + json.dumps([dict(x=x,half=h) for x,h in PROFILE]) + ',\n')
         f.write('"props": [\n' + ',\n'.join(json.dumps(p) for p in props) + '\n],\n')
         f.write('"decor": [\n' + ',\n'.join(json.dumps(d) for d in decor) + '\n],\n')
         f.write('"emitters": [\n' + ',\n'.join(json.dumps(e) for e in emitters) + '\n]\n}\n')

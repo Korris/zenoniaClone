@@ -104,8 +104,8 @@ namespace ZenoniaProto
             for (int i = 0; i < HeroClassDef.All.Length; i++)
             {
                 HeroClassDef d = HeroClassDef.All[i];
-                if (string.Equals(d.Name, s, System.StringComparison.OrdinalIgnoreCase) || string.Equals(((HeroClass)i).ToString(), s, System.StringComparison.OrdinalIgnoreCase))
-                { id = (HeroClass)i; return true; }
+                if (string.Equals(d.Name, s, System.StringComparison.OrdinalIgnoreCase) || string.Equals(d.Id.ToString(), s, System.StringComparison.OrdinalIgnoreCase))
+                { id = d.Id; return true; }
             }
             Debug.LogWarning("[ZenoniaProto] dev-start startClass '" + s + "' is not a class");
             return false;

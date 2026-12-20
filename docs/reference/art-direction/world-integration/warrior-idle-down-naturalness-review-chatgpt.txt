@@ -1,0 +1,369 @@
+Chat Tan Pham "Thiết kế idle chiến binh" https://chatgpt.com/c/6b221849-54ec-83ec-a779-8a3f35a95156 (16/12/2026). Soát từng khung idle sư tử trong game (plans/reports/warrior-lion-v20/idle-review/lion-{main,heavy,sneeze}-sheet.png).
+Đã đọc bản mới nhất của world-art-direction-rules.md và đối chiếu ba chuỗi khung hình cách nhau 33 ms. Tôi đồng ý với nhận xét của người dùng: idle hiện tại có ý tưởng vui, nhưng cách thực hiện chuyển động chưa tự nhiên.
+Lỗi lớn nhất không phải thiết kế sprite V2.3, mà là đang kết hợp thân đổi tư thế tức thời với đầu, kiếm, đuôi chuyển động liên tục. Hai phương pháp hoạt hình không đồng bộ khiến nhân vật giống các mảnh hình được điều khiển riêng biệt, thay vì một sinh vật có cơ thể, trọng lượng và quán tính.
+Tôi rút lại mức đánh giá cao về độ mượt ở lần duyệt trước, vì lần đó ảnh lấy mẫu thưa hơn, chưa bộc lộ rõ các điểm chuyển tư thế.
+1. Chấm lại nghiêm khắc
+Động tác
+Tự nhiên /10
+Vui /10
+Vấn đề chính
+Nhún ra oai
+6,7
+7,8
+Tay đổi vị trí đột ngột, nhún thiếu giải phẫu.
+Kiếm nặng quá!
+6,4
+8,8
+Kiếm chuyển động nhưng thân không thể hiện đủ trọng lượng.
+Hắt xì
+7,2
+9,0
+Biểu cảm tốt, cơ thể và chuyển động phụ chưa thuyết phục.
+Trung bình
+6,77
+8,53
+Chưa đạt chuẩn nghiệm thu.
+CHƯA DUYỆT animation. Giữ nguyên mỹ thuật V2.3 và ý tưởng Little Hero, Big Sword.
+Không tính lỗi màu đen của hạt bụi và hơi hắt xì vào điểm.
+2. Phân tích từng cụm khung bị lỗi
+A. Vòng chính — Nhún ra oai (48 ảnh)
+Khung
+Thời gian
+Lỗi quan sát được
+#0–4
+0–133 ms
+Giữ dáng chống hông hơi cứng, vai và áo choàng gần như đứng yên.
+#4 → 5
+133–167 ms
+P0: Tay trái từ chống hông chuyển thẳng xuống cạnh thân. Không có đường đi của khuỷu tay. Áo choàng cũng đổi hình tức thời.
+#6–23
+200–767 ms
+Thân quá tĩnh, chủ yếu đầu và đuôi chuyển động.
+#24–33
+800–1.100 ms
+Nhịp nghỉ kéo dài nhưng thiếu chuyển động thở tự nhiên ở ngực và vai.
+#34–39
+1.133–1.300 ms
+Bắt đầu nhún, cảm giác toàn bộ nhân vật bị nén thay vì khuỵu gối.
+#40–44
+1.333–1.467 ms
+Bật lên và chuyển sang chống hông thiếu tư thế trung gian.
+#45–47
+1.500–1.567 ms
+Đã ra oai nhưng tóc, cổ lông và áo choàng chưa thể hiện quán tính đủ rõ.
+Nguyên nhân: Nhân vật đang đổi giữa hai hình minh họa đẹp, chưa thực sự diễn xuất bằng cơ thể.
+B. Kiếm nặng quá! (65 ảnh)
+Khung
+Thời gian
+Lỗi quan sát được
+#0–5
+0–167 ms
+Lấy đà chưa rõ lực ở vai và cánh tay.
+#6–7
+200–233 ms
+Kiếm bắt đầu nâng nhưng cánh tay chưa phối hợp tương xứng.
+#7 → 8
+233–267 ms
+P0: Nắm tay và khuỷu tay nhảy từ vị trí thấp lên ngang ngực khi đổi B0 sang B3.
+#9–19
+300–633 ms
+Giữ kiếm trên cao quá cứng. Vai, cổ lông và áo choàng giống bị đóng băng.
+#20–21
+667–700 ms
+Kiếm bắt đầu rơi nhưng cánh tay chưa thể hiện rõ đang bị kéo xuống.
+#21–23
+700–767 ms
+P0: Chuyển từ tư thế nâng kiếm về thân đứng quá nhanh, làm mất cảm giác trọng lượng.
+#24–29
+800–967 ms
+Kiếm chúc xuống nhưng người chủ yếu nghiêng và co lại. Thiếu dáng mất thăng bằng thực sự.
+#30–35
+1.000–1.167 ms
+Kiếm hồi về tương đối mượt, nhưng thân hồi chưa đủ quán tính.
+#36–44
+1.200–1.467 ms
+Mặt ngơ ngác tốt, phần thân quá tĩnh.
+#45–51
+1.500–1.700 ms
+Nhịp hồi phục chưa tạo được điểm nhấn cười ngượng.
+#52–64
+1.733–2.133 ms
+Chuỗi bắt đầu lặp lại động tác. Nếu đây chỉ là chế độ ghi hình thử thì không có vấn đề.
+Đây là động tác cần sửa nhiều nhất. Kiếm có vẻ đang được điều khiển bởi animation riêng, thay vì được nâng và kéo xuống bởi bàn tay Warrior.
+C. Hắt xì (42 ảnh)
+Khung
+Thời gian
+Lỗi quan sát được
+#0–6
+0–200 ms
+Tay đã lên miệng ngay từ đầu. Thiếu chuyển động đưa tay lên.
+#7–9
+233–300 ms
+Lấy hơi chưa rõ ở lồng ngực, vai và cổ.
+#10–15
+333–500 ms
+Cao trào hắt xì có biểu cảm tốt nhưng thiếu khung thân gập về trước thật sự.
+#15 → 16
+500–533 ms
+P0: Tay từ gần miệng trở về vị trí thấp quá đột ngột.
+#17–22
+567–733 ms
+Mặt ngơ ngác tốt, nhưng cơ thể hồi phục hơi giống lò xo.
+#23–34
+767–1.133 ms
+Nhịp nghỉ khá ổn, tóc và cổ lông chưa có chuyển động dư.
+#35–41
+1.167–1.367 ms
+Quay lại tư thế chuẩn bị hắt xì, cần bảo đảm không lặp ngay trong gameplay thật.
+Các số khung trên là vị trí quan sát từ contact sheet 33 ms, không phải kết quả đo từng tick 16,7 ms trong Unity.
+3. Bắt buộc vẽ thêm 4 khung thân
+Không cần bỏ bốn khung đã có. Tôi đề xuất nâng tổng số lên đúng 8 khung thân dùng chung cho cả ba loài.
+ID
+Tên
+Tư thế cần vẽ
+B0
+Neutral
+Giữ nguyên.
+B2
+Proud
+Giữ nguyên.
+B3
+Lift
+Giữ nguyên.
+B6
+Sneeze Windup
+Giữ nguyên.
+T1 — MỚI
+Half Proud
+Tay trái nâng được nửa đường từ cạnh thân lên hông, khuỷu hơi mở, ngực bắt đầu ưỡn.
+T2 — MỚI
+Half Lift
+Tay phải nâng kiếm nửa đường, khuỷu gập khoảng 45°, nắm tay ngang thắt lưng trên. Vai phải nhấc nhẹ.
+T3 — MỚI
+Heavy Drop
+Thân trên nghiêng về phía kiếm 6–8°, vai phải hạ thấp, tay phải bị kéo xuống, tay trái dang nhẹ giữ thăng bằng.
+T4 — MỚI
+Half Sneeze
+Tay trái nằm giữa vị trí idle và miệng, khuỷu gập, vai hơi nâng.
+T1, T2 và T4 dùng được cả chiều đi lẫn chiều về. Tư thế hắt xì cực đại có thể dùng B6 kết hợp biến dạng cục bộ thân trên để tiết kiệm một khung.
+Luật vẽ: giữ nguyên chân, giáp gối, ủng, đường đế, cỡ nhân vật, thiết kế và cách tô V2.3. Chỉ sửa các vùng cần chuyển động. Không vẽ kiếm dính vào thân.
+4. Timeline mới — Idle V3.1 Natural Motion
+Nhún ra oai — 2.600 ms
+Thời gian
+Khung thân
+Chuyển động
+0–950 ms
+B0
+Thở nhẹ, ngực nâng hạ 1 px.
+950–1.100 ms
+B0
+Nhún lấy đà 2–3 px, EaseInQuad.
+1.100–1.200 ms
+T1
+Tay bắt đầu nâng, vai mở.
+1.200–1.400 ms
+B2
+Ưỡn ngực, vượt đích nhẹ rồi ổn định.
+1.400–1.950 ms
+B2
+Giữ dáng tự tin.
+1.950–2.100 ms
+T1
+Tay từ từ hạ xuống.
+2.100–2.600 ms
+B0
+Thả lỏng, EaseOutSine.
+Không bắt buộc chống hông ở mọi vòng idle. Chỉ thực hiện khoảng 40–50% số vòng; các vòng còn lại thở, chớp mắt và chuyển trọng tâm nhẹ. Như vậy bớt cảm giác máy móc.
+Kiếm nặng quá! — 2.200 ms
+Thời gian
+Khung thân
+Chuyển động
+0–180 ms
+B0
+Lấy đà.
+180–330 ms
+T2
+Nhấc kiếm chậm, thể hiện sức nặng.
+330–650 ms
+B3
+Nâng tới ngực, giảm tốc khi gần đích.
+650–830 ms
+B3
+Giữ kiếm, tay run nhẹ 1 px.
+830–900 ms
+T2
+Kiếm bắt đầu tụt, EaseInCubic.
+900–1.070 ms
+T3
+Kiếm kéo vai xuống, mặt giật mình.
+1.070–1.270 ms
+T3 → B0
+Hồi phục, vượt đích 5–8%.
+1.270–1.400 ms
+T1
+Đưa tay lên hông.
+1.400–1.900 ms
+B2
+Cười ngượng, giả vờ ra oai.
+1.900–2.050 ms
+T1
+Hạ tay.
+2.050–2.200 ms
+B0
+Ổn định.
+Hắt xì — 1.600 ms
+Thời gian
+Khung thân
+Chuyển động
+0–130 ms
+T4
+Đưa tay lên.
+130–450 ms
+B6
+Lấy hơi, ngực nâng, đầu ngửa nhẹ.
+450–520 ms
+B6
+Nín một nhịp trước cao trào.
+520–600 ms
+B6
+Hắt xì nhanh, thân trên gập tới, đầu gật.
+600–760 ms
+B6
+Nảy nhẹ rồi hồi phục.
+760–900 ms
+T4
+Hạ tay khỏi miệng.
+900–1.350 ms
+B0
+Mở mắt ngơ ngác.
+1.350–1.600 ms
+B0
+Trở về biểu cảm mặc định.
+5. Chuyển động phụ — Cách làm rẻ mà đẹp
+Không cần chuyển toàn bộ hệ thống sang Spine. Có thể dùng Unity 2D Animation, Sprite Skin và mesh biến dạng cục bộ.
+Bộ phận
+Kỹ thuật
+Biên độ ở hero 160 px
+Độ trễ
+Áo choàng
+Mesh 3–4 bone, khóa vùng vai, chỉ uốn phần vải dưới
+Mép áo 3–5 px
+80–120 ms
+Tóc / bờm sư tử
+Mesh 2–3 bone ở cụm tóc ngoài, khóa vùng mặt
+1,5–3 px
+50–80 ms
+Cổ lông
+Mesh biến dạng nhẹ hai bên vai
+1–2 px
+30–60 ms
+Đuôi sư tử
+3 bone từ gốc tới chùm lông
+Gốc 5–8°, ngọn 15–25°
+90–140 ms
+Tai thỏ
+2 bone mỗi tai
+8–15°
+60–100 ms
+Tai cáo
+1–2 bone mỗi tai
+4–8°
+50–80 ms
+Đuôi cáo
+3 bone
+8–18°
+100–150 ms
+Bím tóc cáo
+2–3 bone
+2–4 px
+80–120 ms
+Các chuyển động phụ phải xuất phát từ chuyển động chính, rồi giảm dần. Không dùng cùng một hàm sine cho tất cả bộ phận.
+6. Sửa hệ thống transform
+Hiện tại
+Thay bằng
+Scale toàn bộ nhân vật khi nhún
+Khóa chân và biến dạng vùng gối, hông, thân trên bằng mesh.
+Xoay cả người quanh đế chân
+Xoay thân trên quanh hông, giữ hai bàn chân cố định.
+Đầu nội suy độc lập
+Đầu bám NeckAnchor đã biến dạng của thân, chỉ nội suy góc và chuyển động phụ.
+Kiếm nội suy vị trí riêng
+Kiếm bám GripAnchor của tay, chỉ nội suy góc xoay quanh chuôi.
+Đuôi xoay nguyên khối
+Giữ gốc đuôi cố định, uốn dần từ gốc tới ngọn.
+Đổi ngay B0 → B2/B3/B6
+Chèn T1/T2/T4, đồng bộ các anchor với khung và mesh hiện hành.
+Giới hạn kỹ thuật
+Thông số
+Mục tiêu
+Scale toàn nhân vật
+1,00 cố định
+Co giãn cục bộ thân
+97–103%
+Nhún bình thường
+2–3 px
+Nhún đặc biệt
+4–6 px
+Xoay thân trên
+3–8°
+Sai lệch kiếm khỏi tâm nắm tay
+≤ 1 px
+Sai lệch điểm nối cổ
+≤ 0,5 px
+Trượt chân
+≤ 0,5 px
+Không dùng crossfade hai sprite thân để giả khung chuyển động vì dễ tạo tay kép, viền kép và bóng ma.
+7. Thứ tự sửa ưu tiên
+Ưu tiên
+Công việc
+Mức độ cần thiết
+P0
+Vẽ T1, T2, T3, T4
+Bắt buộc
+P0
+Bỏ co giãn và xoay toàn bộ nhân vật
+Bắt buộc
+P0
+Đồng bộ WeaponAnchor và NeckAnchor
+Bắt buộc
+P0
+Áp dụng timeline mới
+Bắt buộc
+P1
+Mesh biến dạng áo choàng
+Rất quan trọng
+P1
+Chuyển động dư tóc, cổ lông, đuôi
+Rất quan trọng
+P1
+Ngẫu nhiên nhịp thở, chớp mắt, vòng ra oai
+Nên làm
+P2
+Chuyển động riêng tai thỏ, tai cáo, bím tóc
+Hoàn thiện
+P2
+Âm thanh nhỏ cho nghịch kiếm và hắt xì
+Hoàn thiện
+8. Mục tiêu sau khi sửa
+Động tác
+Tự nhiên hiện tại
+Mục tiêu
+Vui mục tiêu
+Nhún ra oai
+6,7
+9,2
+9,0
+Kiếm nặng quá!
+6,4
+9,3
+9,5
+Hắt xì
+7,2
+9,3
+9,5
+Quyết định của art director: Không tăng thêm hiệu ứng, không tăng biên độ lắc đầu, không đổi style. Ưu tiên bốn khung thân mới và sửa cách chuyển động cơ thể trước.
+Bản hiện tại giống animated illustration — tranh minh họa có chuyển động. Bản V3.1 phải hướng tới character animation — nhân vật thực sự có sức sống, trọng lượng, cơ thể và cá tính.
+Chưa nhân rộng sang các class khác cho đến khi Warrior đạt độ tự nhiên ≥ 9 qua video chạy thực tế.
+ChatGPT có thể mắc lỗi. Hãy kiểm tra thông tin quan trọng.
+Phản hồi mới nhất
+Vừa

@@ -1,0 +1,33 @@
+{
+ "key": [
+  0,
+  255,
+  255
+ ],
+ "items": [
+  {
+   "prop": "scpCottonTreeLargeLilac",
+   "scale": 2.0,
+   "x": 40,
+   "y": 40,
+   "w": 636,
+   "h": 784
+  },
+  {
+   "prop": "scpCottonTreeSmallPink",
+   "scale": 1.8,
+   "x": 716,
+   "y": 40,
+   "w": 346,
+   "h": 410
+  },
+  {
+   "prop": "scpCottonTreeSmallLilac",
+   "scale": 1.8,
+   "x": 1102,
+   "y": 40,
+   "w": 349,
+   "h": 410
+  }
+ ]
+}

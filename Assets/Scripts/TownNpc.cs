@@ -22,6 +22,8 @@ namespace ZenoniaProto
         SpriteRenderer body;
         Sprite[] idle;
         float phase;
+        Sprite[] gestures;
+        bool potionVendor;
 
         /// <summary>Creates every villager of the map (web: x = (tx + .5) * 16, y = (ty + 1) * 16 - 2).</summary>
         public static void CreateAll(Transform parent, IGameMap map)
@@ -48,10 +50,20 @@ namespace ZenoniaProto
             shadow.sortingOrder = order;
             GroundShadowBlobs.Attach(shadow, ShadowKind.Npc, null, 0.45f);
             // 4 frames x 3 facings, cell = texture / grid at 8 px per unit: old sheets 192 px cells (~20 units tall), Taurus V5 256 px cells (27 units, hero's height on screen)
-            Sprite[][] sheet = SpriteSheet.GridByCount("Sprites/village/npcs/" + def.Art, 4, 3, GameConfig.FramePpu, new Vector2(0.5f, 0f));
-            if (sheet != null && sheet.Length > 0)
+            if (def.Id == "harborNoelle" || def.Id == "harborFinn")
             {
-                idle = sheet[Mathf.Min(def.Facing, sheet.Length - 1)];
+                var tex = Resources.Load<Texture2D>("Sprites/harbor-shops");
+                potionVendor = def.Id == "harborNoelle";
+                idle = ShopFrames(tex,potionVendor);
+                gestures = ShopFrames(Resources.Load<Texture2D>("Sprites/harbor-gestures"),potionVendor);
+            }
+            else
+            {
+                var sheet = SpriteSheet.GridByCount("Sprites/village/npcs/" + def.Art, 4, 3, GameConfig.FramePpu, new Vector2(0.5f, 0f));
+                if (sheet != null && sheet.Length > 0) idle = sheet[Mathf.Min(def.Facing, sheet.Length - 1)];
+            }
+            if (idle != null)
+            {
                 body = ProceduralSprites.Child(transform, "Body", idle[0]);
                 body.sortingOrder = order + 3;
             }
@@ -61,8 +73,31 @@ namespace ZenoniaProto
 
         void OnDestroy() { All.Remove(this); }
 
+        static Sprite[] ShopFrames(Texture2D tex,bool top)
+        {
+            int w=tex.width/4, h=tex.height/2;
+            var frames=new Sprite[4];
+            for(int i=0;i<4;i++)
+                frames[i]=Sprite.Create(tex,new Rect(i*w,top?h:0,w,h),new Vector2(.5f,0),h/22f,0,SpriteMeshType.FullRect);
+            return frames;
+        }
+
         void Update()
         {
+            if (gestures != null)
+            {
+                float t=Mathf.Repeat(Time.time+phase,potionVendor?5.6f:8.3f);
+                if (potionVendor)
+                {
+                    body.sprite=t<1.7f ? idle[0] : t<1.85f ? idle[2] : t<2.5f ? idle[1] :
+                        t<2.85f ? gestures[1] : t<4.1f ? gestures[2] : t<4.8f ? gestures[3] : t<5.1f ? gestures[1] : idle[0];
+                    body.flipX=body.sprite==gestures[2];
+                }
+                else
+                    body.sprite=t<2 ? gestures[1] : t<2.35f ? idle[0] : t<4 ? gestures[0] :
+                        t<4.75f ? gestures[2] : t<5.8f ? gestures[3] : t<7.3f ? gestures[0] : t<7.5f ? idle[2] : idle[1];
+                return;
+            }
             if (body != null) body.sprite = idle[(int)((Time.time + phase) / IdleFrameSeconds) % idle.Length];
         }
 

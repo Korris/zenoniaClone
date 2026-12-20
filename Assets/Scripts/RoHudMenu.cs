@@ -27,6 +27,7 @@ namespace ZenoniaProto
         {
             root = UiKit.Fill(safe, "RoHudMenu");
             root.pivot = RoHud.TopRight; // Fit() moves its right edge and scales it towards that corner
+            Button("Mounts", 5, "hud-icon-mounts", () => { CloseMore(); MountShopWindow.Open(); }, null);
             RectTransform bag = Button("Bag", 4, "hud-icon-bag", () => TouchControls.Press(GameKey.Inventory), GameKey.Inventory);
             RectTransform skills = Button("Skills", 3, "hud-icon-skills", () => TouchControls.Press(GameKey.SkillTree), GameKey.SkillTree);
             Button("Pet", 2, "hud-icon-pet", () => TouchControls.Press(GameKey.PetWindow), GameKey.PetWindow);
@@ -90,7 +91,7 @@ namespace ZenoniaProto
         /// </summary>
         public void Fit(float rowRight, float safeW)
         {
-            float leftLimit = RoHud.StatusRight + 8f, rowW = CellX(4) + Pitch * 0.5f;
+            float leftLimit = RoHud.StatusRight + 8f, rowW = CellX(5) + Pitch * 0.5f;
             float s = Mathf.Clamp((safeW - leftLimit - rowRight) / rowW, 0.7f, 1f) * RoHud.PcScale; // PC profile: 7 % smaller (RO3 review)
             if (Mathf.Abs(root.offsetMax.x + rowRight) > 0.5f) root.offsetMax = new Vector2(-rowRight, root.offsetMax.y);
             if (Mathf.Abs(root.localScale.x - s) > 0.005f) root.localScale = new Vector3(s, s, 1f);

@@ -1,0 +1,61 @@
+Kiếm vẫn SAU thân, tay phải.
+ChatGPT 답변:
+Chốt phương án (a) = ĐỔI GÓC LEFT, không dời điểm nắm.
+Vì sao chọn (a), không chọn (b)
+Với LEFT hiện tại, vấn đề chính là áo choàng xoè ra sau che đường đi của lưỡi kiếm.
+Nếu chỉ dời điểm nắm (dx, dy), kiếm vẫn đi vào cùng vùng bị áo choàng che, trong khi lại dễ làm:
+lệch quan hệ tay–chuôi,
+tay phải bị “rời socket”,
+nhịp vung của chu kỳ walk nhìn kém tự nhiên.
+Vì vậy cách ổn nhất là giữ tay phải + grip point hiện tại, nhưng đổi góc kiếm LEFT để lưỡi chúc xuống nhiều hơn, đi vào vùng giữa hai chân / dưới gấu áo choàng, từ đó lộ ra khoảng 25–35% lưỡi.
+LEFT V1.3 — CHỐT
+Tay: tay phải
+Layer: SAU thân
+Grip point: giữ nguyên
+theo mô tả của bạn: dx = +22 px từ cột cổ, dy = +100 px dưới cổ (ô game)
+Mục tiêu hình: chỉ thấy chắn tay + một phần đầu lưỡi, phần lưỡi còn lại ló ra dưới gấu áo choàng / giữa hai chân, không ló ngang ra sau đuôi áo.
+Góc LEFT mới
+Quy ước: 0° lên, 90° phải, 180° xuống, 270° trái
+Idle LEFT
+Idle: 150°
+Walk LEFT — F1 đến F8
+Frame	Góc
+F1	160°
+F2	157°
+F3	153°
+F4	147°
+F5	143°
+F6	147°
+F7	153°
+F8	157°
+Giải thích nhịp góc
+Tôi chọn idle 150° làm trung tâm.
+Walk dao động ±10° quanh tâm này:
+cực đại ở F1 = 160°
+cực tiểu ở F5 = 143°
+Như vậy vẫn giữ đúng tinh thần nhịp nhẹ của V1.2, nhưng đẩy lưỡi kiếm xuống thấp hơn, giúp thoát khỏi vùng áo choàng.
+Kỳ vọng silhouette sau khi lắp
+Với bộ góc này, ở LEFT bạn nên thấy:
+F1–F3: thấy chắn tay + 25–35% lưỡi ló dưới áo choàng
+F4–F6: lưỡi chúc xuống sâu nhất, vẫn không chạm đất
+F7–F8: quay lại mức lộ tương đương F2–F3
+Điều kiện nghiệm thu
+LEFT được xem là đạt nếu:
+Kiếm vẫn SAU thân
+Tay phải vẫn ở hông sau
+Không đổi grip point
+Mỗi frame thấy khoảng 25–35% lưỡi
+Mũi kiếm không chạm đất
+Không xuyên qua ống chân trước / sau
+Không tạo cảm giác kiếm mọc ra từ áo choàng
+Kết luận chốt
+Chọn (a) đổi góc LEFT.
+Spec chốt để lắp: Idle 150°, Walk F1–F8 = 160 / 157 / 153 / 147 / 143 / 147 / 153 / 157, kiếm SAU thân, grip point giữ nguyên.
+Disclosure / điểm cần bạn kiểm tra lại
+Đây là quyết định tôi chốt dựa trên ảnh F1–F2 bạn gửi, không phải xem toàn bộ 8 frame đã lắp trong chuyển động thật.
+Tôi chủ động chọn phương án (a) vì nó ít phá cấu trúc thân hơn phương án dời grip.
+Nếu sau khi lắp thật mà F5 vẫn bị áo choàng che quá mạnh, khi đó mới nên làm tinh chỉnh nhỏ sau cùng; nhưng ở bước này tôi không khuyên dời grip point.
+ChatGPT는 실수할 수 있습니다. 중요한 정보는 확인하세요.
+최신 응답
+High
+F2

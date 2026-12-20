@@ -20,7 +20,7 @@ namespace ZenoniaProto
 
         struct Step { public string Anim; public int Dir; public int Loops; public float Fps; }
 
-        readonly HeroRenderer[] views = new HeroRenderer[HeroClassDef.All.Length];
+        readonly HeroRenderer[] views = new HeroRenderer[HeroClassDef.ById.Length];
         readonly System.Collections.Generic.List<Step> steps = new System.Collections.Generic.List<Step>();
         RawImage target;
         RenderTexture texture;

@@ -19,7 +19,7 @@ namespace ZenoniaProto
         public static float For(string mapId) { return IsVivid(mapId) ? SunshoreUnits : 1f; }   // both Sunshore halves (13/12 split)
 
         /// <summary>Maps painted at the Vivid / Astral Kin scale (hero 2.23 tiles): both Sunshore halves and Sweet Citadel map 1 (14/12/2026, "camera like Sunshore").</summary>
-        public static bool IsVivid(string mapId) { return SunshoreBeachMap.Is(mapId) || SweetCitadel1Map.Is(mapId); }
+        public static bool IsVivid(string mapId) { return SunshoreBeachMap.Is(mapId) || SweetCitadelMaps.Is(mapId); }
 
         /// <summary>Drawing scale of units on the current map.</summary>
         public static float Current { get { return MapRegistry.Current != null ? For(MapRegistry.Current.Id) : 1f; } }

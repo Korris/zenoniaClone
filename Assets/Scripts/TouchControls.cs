@@ -11,13 +11,12 @@ namespace ZenoniaProto
     /// to its right, bottom-right the big attack disc (one fixed crossed-swords icon) with the 3-slot skill magazine on an arc around it (SkillMagazineView:
     /// Dash [K], class skill [L] with the cooldown sweep and MP cost, locked slots; swipe up / down or Tab changes the page); top-right the Bag [B] and Settings (hero change) buttons (TouchControls.Menu.cs). Works with touch and mouse (multi-touch: move + attack at once).
     /// It only feeds GameKeys into InputAdapter, so the game logic is the same as the keyboard. Holding attack keeps the combo going.
-    /// Shown while a hero plays and no menu is open (and, on the mobile HUD, not while the chat keyboard is up); F7 hides / shows it (remembered in PlayerPrefs).
+    /// Shown while a hero plays and no menu is open (and, on the mobile HUD, not while the chat keyboard is up); F11 toggles the complete HUD.
     /// The web HUD (HudLayout.IsWeb) builds the bottom hotbar instead of the joystick / potions / attack disc / arc (TouchControls.WebHotbar.cs).
     /// </summary>
     [DefaultExecutionOrder(-900)] // after GameClock, before the hero: latches this frame's button presses
     public partial class TouchControls : MonoBehaviour
     {
-        const string PrefKey = "zenonia.touchControls";
         static readonly int KeyCount = Enum.GetValues(typeof(GameKey)).Length;
         static readonly bool[] held = new bool[KeyCount], pending = new bool[KeyCount], pressed = new bool[KeyCount];
         static TouchControls instance;
@@ -48,7 +47,6 @@ namespace ZenoniaProto
             var go = new GameObject("TouchControls");
             go.transform.SetParent(parent, false);
             instance = go.AddComponent<TouchControls>();
-            try { instance.visible = PlayerPrefs.GetInt(PrefKey, 1) == 1; } catch (Exception) { instance.visible = true; }
             instance.Build(UiKit.Canvas(parent).transform);
             HeroChangeScreen.Create(parent); // the Settings button opens it
             return instance;
@@ -66,16 +64,20 @@ namespace ZenoniaProto
             for (int i = 0; i < KeyCount; i++) { held[i] = false; pending[i] = false; pressed[i] = false; }
         }
 
+        internal static void RestoreButtons()
+        {
+            if (instance != null) instance.visible = true;
+        }
+
         void Update()
         {
             for (int i = 0; i < KeyCount; i++) { pressed[i] = pending[i]; pending[i] = false; }
             if (InputAdapter.Pressed(GameKey.TouchToggle))
             {
                 visible = !visible;
-                try { PlayerPrefs.SetInt(PrefKey, visible ? 1 : 0); } catch (Exception) { /* prefs are a convenience */ }
             }
             HeroController hero = GameSession.Hero;
-            bool show = visible && hero != null && !InventoryPanel.IsOpen && !HeroChangeScreen.IsOpen && !AccountScreenGui.MenuOpen && !UiWindows.ModalOpen && !Hud.CaptureClean
+            bool show = !Hud.Hidden && (visible || VisualPresetManager.Available) && hero != null && !InventoryPanel.IsOpen && !HeroChangeScreen.IsOpen && !AccountScreenGui.MenuOpen && !UiWindows.ModalOpen && !Hud.CaptureClean
                 && (HudLayout.IsWeb || !UiWindows.ChatTyping); // phone: the keyboard is up, nothing to press under it
             bool paperOn = UsePaper(), roOn = !paperOn && UseRo(), showOld = show && !paperOn && !roOn; // Adventure Paper (TouchControls.Paper.cs) / RO Soft (TouchControls.RoSoft.cs): their own layer instead of this one
             if (layer.gameObject.activeSelf != showOld)

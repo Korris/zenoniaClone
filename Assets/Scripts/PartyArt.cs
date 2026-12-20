@@ -84,7 +84,7 @@ namespace ZenoniaProto
         /// <summary>Round class icon by hero class index (null for one this build does not know).</summary>
         public static Sprite ClassIcon(int heroClass)
         {
-            return heroClass >= 0 && heroClass < HeroClassDef.All.Length ? Get("class-" + RpgSession.ClassId(HeroClassDef.All[heroClass].Id)) : null;
+            return HeroClassDef.ValidId(heroClass) ? Get("class-" + RpgSession.ClassId(HeroClassDef.ById[heroClass].Id)) : null;
         }
     }
 }

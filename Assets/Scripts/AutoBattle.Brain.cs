@@ -140,6 +140,7 @@ namespace ZenoniaProto
                     int rank = hero.Rpg.Skills[i];
                     if (def == null || rank <= 0 || hero.SkillCdLeftMs(i) > 0f) continue;
                     if (!SkillCooldowns.DevFreeMp && hero.Mp < def.MpAt(rank)) continue;
+                    if (HasEffect(def, EffectKind.Revive) || HasEffect(def, EffectKind.Cleanse)) continue; // Divine Ascension / Purification do no damage: Auto-battle would only waste their long cooldown
                     bool heal = HasEffect(def, EffectKind.Heal);
                     if (heal && hero.Hp >= hero.MaxHp * 0.5f) continue;
                     bool selfish = def.Targeting == SkillTargeting.Self || PlacedSupport(def); // Deploy Turret / Sanctuary became Ground skills (26/11): still cast first

@@ -321,7 +321,7 @@ def write(d="down"):
     data = json.load(open(path, encoding="utf-8")) if os.path.exists(path) else {}
     data.update({"note": "Astral Kin Warrior walk layers (Tools/build-astral-kin-walk.py). Pixel units = cell px, y down. Draw order: tail (unless front), body, head, tail if front. "
                  "Head: put the head pivot (its chin / neck point) on the frame neck (+ race dx). Tail: put its pivot on the frame hip; sway by code around the pivot.",
-                 "cellW": CW, "cellH": CH, "feetX": CW / 2, "soleRow": SOLE_ROW, "ppu": PPU, "frameMs": 80, "strideCellPx": 370.0})
+                 "cellW": CW, "cellH": CH, "feetX": CW / 2, "soleRow": SOLE_ROW, "ppu": PPU, "frameMs": 1000 / 15, "strideCellPx": 370.0})
     data.setdefault("dirs", {})[d] = dict(body="Sprites/astral-kin/walk/body/warrior-walk-%s" % d, bodyScaleVsIdle=round(s, 4), frames=frames, races=races)
     with open(path, "w", encoding="utf-8") as fh:
         json.dump(data, fh, indent=1)

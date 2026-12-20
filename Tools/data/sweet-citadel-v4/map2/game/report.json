@@ -1,0 +1,49 @@
+{
+ "walkable": 3595,
+ "closed": 0,
+ "zones": [
+  {
+   "type": "sweetRoyalCakeGolem",
+   "field": "F6",
+   "count": 8,
+   "x": 5,
+   "y": 16,
+   "w": 7,
+   "h": 10,
+   "dirt": 1.0
+  },
+  {
+   "type": "sweetMacaronHopper",
+   "field": "F4",
+   "count": 8,
+   "x": 4,
+   "y": 51,
+   "w": 10,
+   "h": 11,
+   "dirt": 1.0
+  },
+  {
+   "type": "sweetSugarKnight",
+   "field": "F5",
+   "count": 10,
+   "x": 29,
+   "y": 53,
+   "w": 12,
+   "h": 11,
+   "dirt": 1.0
+  },
+  {
+   "type": "sweetDuchessMarzipan",
+   "field": "boss",
+   "count": 1,
+   "x": 24,
+   "y": 27,
+   "w": 3,
+   "h": 2,
+   "dirt": 0.3333333333333333
+  }
+ ],
+ "props": 24,
+ "decor": 885,
+ "castleArt": true
+}

@@ -1,0 +1,698 @@
+Đổi hướng: có thể không dùng linh thú nữa. Hãy học theo cách Ragnarok 3 (RO3 / RO Mobile) và Trickster Online thiết kế hiệu ứng kỹ năng (skill đọc rõ bằng hình dạng, màu, chuyển động, ký hiệu phép, vật thể nguyên tố...), không nhất thiết phải triệu hồi linh thú hay thần. Phân tích 2 game đó làm skill thế nào (cấu trúc 1 skill: lúc cast, lúc trúng, dư âm, cỡ, thời lượng, cách phân biệt class / nguyên tố, cái gì làm nó dễ đọc trong đánh nhóm), rồi đề xuất lại Mythic Skill Art Direction V2.0 cho game mình: cổ vật / thần thánh dùng ở mức nào, khi nào mới dùng hình con vật (nếu có). Sau đó gen bảng mẫu mới phục vụ làm skill theo hướng này; số bảng do bạn quyết, nói trước rồi gen lần lượt.
+Đã xử lý trong 6m 19s
+Chỉnh sửa
+ChatGPT đã nói:
+Astral Kin — Mythic Skill Art Direction V2.0
+
+Mình đồng ý đổi hướng. V1.0 có giá trị về xây dựng thần thoại, nhưng nếu áp dụng linh thú, thần linh và cổ vật cho quá nhiều kỹ năng, giao tranh sẽ giống một màn trình diễn triệu hồi hơn là một game RPG.
+
+V2.0 nên lấy triết lý sau làm trung tâm:
+
+Gameplay First, Mythology Second.
+Người chơi nhận biết chức năng của skill trước, cảm nhận chất thần thoại sau.
+
+I. Học cách thiết kế skill từ Ragnarok và Trickster Online
+1. Ragnarok Online 3 / Ragnarok Mobile
+11
+
+Khi khảo sát, mình phân biệt RO3 và Ragnarok Mobile là hai phiên bản khác nhau của cùng dòng game, không mặc định chúng có chung thông số kỹ năng.
+
+Các nguồn tham khảo bao gồm showcase Wizard, Archer và Priest của RO3 CBT, cùng dữ liệu skill Ragnarok M: Eternal Love. Phần timing VFX bên dưới là phân tích thiết kế và đề xuất cho Astral Kin, không phải số liệu đo từng frame từ video RO3. 
+CBT - YouTube
++2
+
+Điều đáng học nhất từ Ragnarok
+
+Hình dạng hiệu ứng diễn đạt trực tiếp chức năng kỹ năng.
+
+Dạng kỹ năng
+
+	
+
+Ngôn ngữ hình ảnh
+
+
+
+
+Sát thương cận chiến
+
+	
+
+Vệt chém, tia va chạm
+
+
+
+
+Đạn phép
+
+	
+
+Luồng năng lượng, hình khối nguyên tố
+
+
+
+
+Sát thương diện rộng
+
+	
+
+Vòng tròn, mưa thiên thạch, cột năng lượng
+
+
+
+
+Phòng thủ
+
+	
+
+Khiên, tường, mái vòm
+
+
+
+
+Hồi máu
+
+	
+
+Ánh sáng nâng lên, hạt sáng
+
+
+
+
+Khống chế
+
+	
+
+Băng, trói buộc, vật thể giam giữ
+
+
+
+
+Buff
+
+	
+
+Ký hiệu nhỏ xuất hiện quanh hoặc trên nhân vật
+
+Chẳng hạn, Meteor Storm trong Ragnarok Mobile tạo mưa thiên thạch trên một khu vực, còn Safety Wall tạo vùng phòng thủ dành cho đồng đội. Bản thân vật thể và hình học của chúng đã có mối liên hệ rõ ràng với chức năng skill. 
+Ragnarok Mobile: Eternal Love » Poring.gg
++1
+
+Điểm cần học không phải là sao chép hình của Ragnarok, mà là biến cơ chế gameplay thành hình ảnh dễ hiểu.
+
+2. Trickster Online
+7
+
+Trickster đặc biệt đáng tham khảo vì cũng là RPG có nhân vật chibi 2D và chủng tộc thú.
+
+Hệ phép của game có những kỹ năng như Mana Arrow, Mana Ring, Whirlwind, Light Wave, cùng các nhánh phép theo nguyên tố, ánh sáng và bóng tối. 
+Trickster Wiki
++2
+
+Điều đáng học từ Trickster
+
+Ưu tiên biểu tượng phép đơn giản, dễ nhận diện ở kích thước sprite nhỏ.
+
+Có thể tạo skill đẹp bằng một số ít hình ảnh 2D kết hợp chuyển động.
+
+Mỗi nguyên tố mang hình dáng đặc trưng, không chỉ đổi màu.
+
+Không cần nhân vật thần thoại xuất hiện thì người chơi mới cảm thấy đang sử dụng ma thuật.
+
+Phân biệt skill đánh một mục tiêu, skill quanh bản thân và skill diện rộng.
+
+Một số thông số gameplay tham khảo từ wiki cộng đồng:
+
+Skill
+
+	
+
+Cast
+
+	
+
+Thời lượng
+
+
+
+
+Mana Arrow
+
+	
+
+1,5 s
+
+	
+
+Đánh mục tiêu
+
+
+
+
+Light Wave
+
+	
+
+2 s
+
+	
+
+Sát thương nhiều mục tiêu
+
+
+
+
+Whirlwind
+
+	
+
+2,5 s
+
+	
+
+5–18 s tùy cấp
+
+Các con số này là thời gian thi triển và thời lượng cơ chế được ghi trong dữ liệu cộng đồng, không đồng nghĩa với thời lượng clip animation. 
+Trickster Wiki
++2
+
+3. Kết hợp ưu điểm của hai game
+	
+
+Ragnarok
+
+	
+
+Trickster
+
+
+
+
+Điểm mạnh cần học
+
+	
+
+Phân cấp hiệu ứng, chuyển động năng lượng, cảm giác va chạm
+
+	
+
+Biểu tượng gọn, tương thích sprite 2D
+
+
+
+
+Công nghệ phù hợp
+
+	
+
+Particle, mesh trail, shader
+
+	
+
+Sprite vẽ tay, flipbook, ký hiệu
+
+
+
+
+Áp dụng Astral Kin
+
+	
+
+Chuyển động và sức nặng của skill
+
+	
+
+Nét vẽ cozy fantasy, silhouette dễ đọc
+
+Công thức mình chọn: ngữ pháp hình ảnh gọn của RPG 2D cổ điển kết hợp công nghệ VFX chuyển động hiện đại.
+
+II. Cấu trúc chuẩn của một skill Astral Kin
+Ví dụ cấu trúc skill phép đánh tức thời: chuẩn bị, giải phóng, tác động và tan dần.
+
+Giai đoạn
+
+	
+
+Vai trò
+
+
+
+
+Anticipation / Cast
+
+	
+
+Nhân vật lấy đà, vòng phép xuất hiện hoặc năng lượng hội tụ
+
+
+
+
+Release / Travel
+
+	
+
+Năng lượng rời caster, hình dạng di chuyển về mục tiêu
+
+
+
+
+Impact
+
+	
+
+Điểm nhấn mạnh nhất, đúng thời điểm gameplay nhận hiệu lực
+
+
+
+
+Aftermath
+
+	
+
+Hạt, vệt sáng, vụn nguyên tố tan dần
+
+
+
+
+Persistent state
+
+	
+
+Dấu hiệu nhỏ nếu hiệu lực buff, debuff hoặc vùng phép vẫn còn
+
+Không bắt buộc mọi skill phải có đủ năm giai đoạn. Skill tức thời không cần projectile; buff kéo dài không cần liên tục phát lại impact.
+
+Timing đề xuất
+Ví dụ skill dài 0,76 giây
+
+Cast
+
+Release
+
+Impact
+
+Fade
+
+0 ms
+180
+320
+440
+760 ms
+
+0–180 ms: lấy đà.
+
+180–320 ms: giải phóng.
+
+320–440 ms: điểm tác động.
+
+440–760 ms: dư âm giảm dần.
+
+Loại skill
+
+	
+
+Thời lượng VFX khởi điểm đề xuất
+
+
+
+
+Đánh thường
+
+	
+
+0,18–0,35 s
+
+
+
+
+Skill nhanh
+
+	
+
+0,35–0,65 s
+
+
+
+
+Skill thường
+
+	
+
+0,6–1,0 s
+
+
+
+
+Skill mạnh
+
+	
+
+0,9–1,5 s
+
+
+
+
+Ultimate
+
+	
+
+1,3–2,2 s
+
+
+
+
+Aura và buff
+
+	
+
+Duy trì dấu hiệu nhẹ theo thời gian hiệu lực
+
+Các thông số này cần điều chỉnh theo animation của hero và logic combat thực tế.
+
+Kích thước theo camera Astral Kin
+
+Dựa trên thông số đã chốt của game: hero chuẩn cao khoảng 2,23 tile, camera mặc định thấy 12,5 tile theo chiều dọc.
+
+Hiệu ứng
+
+	
+
+Kích thước khởi điểm
+
+	
+
+Tại 1536×864
+
+
+
+
+Hạt va chạm
+
+	
+
+0,3–0,7 tile
+
+	
+
+21–48 px
+
+
+
+
+Dấu hiệu buff
+
+	
+
+0,4–0,7 tile
+
+	
+
+28–48 px
+
+
+
+
+Vệt chém
+
+	
+
+1,5–3 tile
+
+	
+
+104–207 px
+
+
+
+
+Vụ nổ một mục tiêu
+
+	
+
+1–1,8 tile
+
+	
+
+69–124 px
+
+
+
+
+AoE bán kính 3 tile
+
+	
+
+Đường kính 6 tile
+
+	
+
+415 px
+
+Ranh giới gây sát thương hoặc hồi máu phải theo đúng thông số gameplay, không theo kích thước ngẫu nhiên của tranh vẽ.
+
+III. Ngôn ngữ VFX chính thức cho sáu class
+
+Warrior — Force & Guard
+
+Vệt chém rộng, sóng xung kích, khiên, mảng đá, tia va chạm xanh lam vàng kem. Chuyển động nặng, mạnh và kết thúc dứt khoát.
+
+Wizard — Arcane & Elements
+
+Quỹ đạo phép, rune tím, mảnh nguyên tố, thiên thạch, băng, lửa, sét. Mỗi nguyên tố mang màu riêng, không ép tất cả thành tím.
+
+Archer — Wind & Precision
+
+Vệt tên, đường gió, lông vũ, lá, vòng khóa mục tiêu. Đường nét thuôn dài, tập trung theo một hướng.
+
+Assassin — Shadow & Swift Cuts
+
+Vệt chém mảnh, dư ảnh, mảnh trăng khuyết và khói tím đỏ. Chớp nhanh, ít dư âm, không kinh dị.
+
+Mechanic — Runic Engineering
+
+Bánh răng, tinh thể năng lượng, piston, hơi phép, cấu kiện lắp ghép. Cơ khí cổ đại vận hành bằng ma thuật, không cyberpunk.
+
+Cleric — Light & Grace
+
+Vòm bảo hộ, cánh hoa, ánh sáng đi lên, sóng thanh tẩy, ký hiệu chữa lành. Trắng kem, hồng và vàng ấm.
+
+Wizard cần phân biệt hai hệ màu
+
+Màu class tím #A250C2 được dùng cho vòng cast, rune, HUD và các skill arcane thuần túy. Các skill nguyên tố có bảng màu riêng.
+
+Lửa
+
+Băng
+
+Sét
+
+Gió
+
+Đất
+
+Nước
+
+Arcane
+
+Bóng tối
+
+Màu chỉ là một phần. Lửa có hướng bốc lên; băng có kết tinh; sét có đường gấp khúc; nước chảy thành dải; đất tạo mảng khối; gió tạo dòng xoáy. Người chơi vẫn có thể phân biệt khi chỉ nhìn silhouette.
+
+IV. Thần thoại nên xuất hiện ở mức nào?
+
+Mình đề xuất tỷ trọng concept như sau:
+
+Năng lượng, nguyên tố, chuyển động, rune
+
+75%
+
+Cổ vật và biểu tượng thiêng
+
+20%
+
+Thần linh hoặc linh thú
+
+5%
+
+Tỷ trọng định hướng sáng tạo, không phải quota bắt buộc.
+
+Cổ vật: chỉ dùng khi vật thể diễn đạt tốt chức năng. Khiên bảo hộ, chuông thanh tẩy, tinh thể nguyên tố, lõi cơ khí, quyển sách phép.
+
+Thần thánh: ưu tiên biểu tượng gián tiếp như thánh ấn, vòm kính, ánh sáng, vương miện hoặc hình khắc.
+
+Linh thú: tùy chọn, chỉ dùng khi skill thực sự cần đến hình tượng đó, chẳng hạn triệu hồi, chuyển dạng, hồi sinh hoặc Ultimate có cốt truyện riêng.
+
+Không có yêu cầu mỗi class phải sở hữu một linh thú đại diện nữa.
+
+Với năm skill Cleric đã làm
+
+Skill
+
+	
+
+Hướng V2.0
+
+
+
+
+Sanctuary
+
+	
+
+Có thể giữ hươu vì đã là concept đẹp, nhưng trọng tâm vẫn là vùng hồi máu
+
+
+
+
+Divine Aegis
+
+	
+
+Giữ vòm kính màu vì thể hiện bảo hộ rõ
+
+
+
+
+Spirit Blessing
+
+	
+
+Giữ kiếm vàng như biểu tượng buff
+
+
+
+
+Divine Ascension
+
+	
+
+Giữ phượng hoàng cho kỹ năng cấp cao
+
+
+
+
+Purification
+
+	
+
+Giữ chuông pha lê và xích đứt vì diễn đạt đúng chức năng thanh tẩy
+
+Không cần vứt bỏ các asset đã duyệt. Chỉ không biến cách thiết kế đó thành công thức bắt buộc cho toàn bộ skill mới.
+
+V. Độ dễ đọc trong đánh nhóm
+
+Đây là phần mình ưu tiên hơn độ đẹp khi xem hiệu ứng đứng riêng.
+
+Một silhouette chính mỗi skill. Những chi tiết phụ phải hỗ trợ hình chính, không tranh sự chú ý.
+
+Một điểm sáng mạnh nhất. Ánh sáng cực đại chỉ xuất hiện ngắn ở thời điểm tác động.
+
+Giữ vùng chiến đấu thoáng. Vòng phép mặt đất nên có lòng trống, không tô kín thành một mảng sáng.
+
+Đồng bộ với hit event từ combat. Không xảy ra tình trạng hiệu ứng nổ trước nhưng sát thương xuất hiện muộn.
+
+Skill của đồng đội giảm hiệu ứng phụ. Có thể giảm số particle và glow khoảng 40–60%, nhưng không giảm khả năng đọc vùng buff, vùng sát thương hoặc telegraph.
+
+Buff kéo dài chỉ giữ visual nhẹ. Không phát lại toàn bộ animation cast trong suốt thời gian buff.
+
+Không phụ thuộc vào màu. Vùng nguy hiểm, vùng an toàn, buff và debuff phải có hình dạng hoặc ký hiệu riêng.
+
+Shader chỉ hỗ trợ chuyển động, không sửa lỗi mỹ thuật. Theo World Art Direction Rules, không blur toàn asset hoặc chỉnh màu toàn màn hình.
+
+Mục tiêu nghiệm thu vẫn là tối thiểu 9/10 về đồng bộ mỹ thuật và dễ đọc gameplay, kiểm tra thực tế trên nền sáng, nền tối và khi nhiều class cùng tung skill.
+
+VI. Bộ atlas mới sẽ vẽ
+
+Mình chọn 3 bảng mới, tổng cộng 22 mẫu, không vẽ thần linh hay linh thú trong đợt này.
+
+Atlas V2-01 — Class VFX Grammar
+6 ô — 3×2
+
+Những hình dạng hiệu ứng tiêu biểu của sáu class: Warrior, Wizard, Archer, Assassin, Mechanic, Cleric.
+
+Atlas V2-02 — Elemental Magic
+8 ô — 4×2
+
+Lửa, băng, sét, gió, đất, nước, arcane và bóng tối. Đây là mẫu nguyên liệu phát triển các skill nguyên tố.
+
+Atlas V2-03 — Arcane Symbols & Utility
+8 ô — 4×2
+
+Vòng cast, tâm va chạm, vòng xung kích, barrier, dấu hồi máu, thánh ấn, dấu khống chế, vòng buff.
+
+Cả ba bảng sẽ là thiết kế nguyên bản dành cho Astral Kin, không sao chép asset Ragnarok hay Trickster Online. Nền trong suốt, không chữ, các ô tách rời để có thể làm mẫu cho sprite, particle texture, mesh và shader.
+
+VII. Hoàn thành bộ atlas V2.0
+
+Atlas
+
+	
+
+Số mẫu
+
+	
+
+Ứng dụng
+
+
+
+
+V2-01 Class VFX Grammar
+
+	
+
+6
+
+	
+
+Nhận diện class
+
+
+
+
+V2-02 Elemental Magic
+
+	
+
+8
+
+	
+
+Hiệu ứng nguyên tố
+
+
+
+
+V2-03 Arcane Symbols & Utility
+
+	
+
+8
+
+	
+
+Thành phần VFX dùng chung
+
+
+
+
+Tổng cộng
+
+	
+
+22
+
+	
+
+Cả ba ảnh đã được kiểm tra định dạng PNG RGBA 1536 × 1024, có kênh alpha trong suốt.
+
+Đánh giá: mình thấy V2.0 phù hợp với gameplay lâu dài hơn V1.0. Tuy nhiên, các atlas hiện là bản tham chiếu hình ảnh tĩnh. Khi triển khai cần tách riêng lõi sáng, vệt chuyển động và particle, đồng thời kiểm tra độ tương phản trên map thật. Chưa thể nghiệm thu đạt 9/10 khi chưa xem chúng chuyển động trong game.
+
+Đề xuất chốt V2.0 làm hướng thiết kế skill chính thức. Bộ cổ vật và thần thoại V1.0 vẫn giữ làm thư viện ý tưởng cho những kỹ năng đặc biệt, không còn là yêu cầu bắt buộc.
+
+Phản hồi mới nhất
+
+
+
+
+6.2 Sol Medium

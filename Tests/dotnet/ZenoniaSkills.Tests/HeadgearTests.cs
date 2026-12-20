@@ -35,7 +35,6 @@ public class HeadgearTests
     [InlineData("mechanic", "copper-goggles")]
     [InlineData("assassin", "ninja-headband")]
     [InlineData("cleric", "nun-veil")]
-    [InlineData("fighter", "cloth-headband")]
     public void EveryClassHasAStarterHat(string cls, string key) { Assert.Equal(key, HeadgearCatalog.StarterFor(cls).Key); }
 
     [Fact]

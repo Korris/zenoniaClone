@@ -1,0 +1,334 @@
+id,prop_number_or_monster,tile_x,tile_y,scale_hint,sway,notes
+P01,20,25.8,14.3,1.0,no,CastleFacade facade composite incl central dome and four attached towers
+P02,17,4.7,15.0,1.2,no,CandyTower left outer tower variant
+P03,18,6.5,13.8,1.0,no,CandyWallH left wall section
+P04,18,9.0,13.7,1.0,no,CandyWallH left wall section
+P05,18,11.5,13.8,1.0,no,CandyWallH left wall section
+P06,17,13.5,15.0,1.2,no,CandyTower left inner wall tower variant
+P07,17,38.3,15.4,1.2,no,CandyTower right inner wall tower variant
+P08,18,39.8,14.4,1.0,no,CandyWallH right wall section
+P09,18,42.4,14.6,1.0,no,CandyWallH right wall section
+P10,18,43.8,14.6,0.8,no,CandyWallH right wall section
+P11,17,44.5,15.4,1.2,no,CandyTower right outer tower variant
+P12,21,25.8,19.9,1.0,no,CastleTerraceStairs main staircase
+P13,16,17.2,22.0,1.0,no,CandyLampTall upper left lamp
+P14,16,34.5,22.0,1.0,no,CandyLampTall upper right lamp
+P15,16,15.0,29.8,1.0,no,CandyLampTall lower left lamp
+P16,16,36.5,29.8,1.0,no,CandyLampTall lower right lamp
+P17,17,17.1,34.0,0.6,no,CandyTower low left arena pillar variant
+P18,17,34.5,34.0,0.6,no,CandyTower low right arena pillar variant
+P19,NONE,19.5,35.9,1.0,no,left arena curb end post
+P20,NONE,31.9,35.9,1.0,no,right arena curb end post
+P21,NONE,15.0,31.2,1.0,no,left low curved arena trim baked ground
+P22,NONE,36.5,31.2,1.0,no,right low curved arena trim baked ground
+P23,NONE,18.4,34.4,1.0,no,left front curved arena trim baked ground
+P24,NONE,33.2,34.4,1.0,no,right front curved arena trim baked ground
+P25,NONE,25.7,35.9,1.0,no,low front arena trim baked ground
+P26,57,2.0,2.8,0.8,yes,LeafyBush
+P27,54,3.3,4.2,0.6,yes,FlowerSmallYellow
+P28,53,4.6,1.8,0.8,yes,FlowerSmallWhite
+P29,57,7.0,1.8,0.8,yes,LeafyBush
+P30,52,9.2,2.9,0.9,yes,FlowerSmallPink
+P31,31,11.6,4.0,1.0,yes,Clump06
+P32,57,15.0,3.4,1.0,yes,LeafyBush
+P33,57,0.6,2.0,0.8,yes,LeafyBush
+P34,57,0.9,7.6,1.0,yes,LeafyBush
+P35,54,0.6,8.7,0.5,yes,FlowerSmallYellow
+P36,52,4.6,7.4,0.7,yes,FlowerSmallPink
+P37,53,4.0,8.7,0.7,yes,FlowerSmallWhite
+P38,39,6.7,8.8,1.0,yes,CottonTreeLargePink
+P39,35,11.0,7.2,1.0,no,CookieRockLarge
+P40,36,9.9,8.1,0.8,no,CookieRockMedium
+P41,36,11.8,8.1,0.8,no,CookieRockMedium
+P42,54,8.5,9.0,0.6,yes,FlowerSmallYellow
+P43,54,12.0,7.9,0.5,yes,FlowerSmallYellow
+P44,57,35.8,2.8,0.8,yes,LeafyBush
+P45,47,37.6,2.8,1.0,yes,FlowerBushPink
+P46,54,39.0,3.1,0.7,yes,FlowerSmallYellow
+P47,57,40.0,2.4,0.8,yes,LeafyBush
+P48,52,42.5,2.4,0.8,yes,FlowerSmallPink
+P49,39,41.3,8.3,1.0,yes,CottonTreeLargePink
+P50,40,43.9,10.1,0.9,yes,CottonTreeSmallLilac
+P51,57,46.2,2.4,0.9,yes,LeafyBush
+P52,52,45.6,4.9,0.8,yes,FlowerSmallPink
+P53,57,47.8,4.1,0.8,yes,LeafyBush edge clipped
+P54,57,47.3,7.5,1.0,yes,LeafyBush
+P55,52,39.6,7.6,0.7,yes,FlowerSmallPink
+P56,52,40.4,9.1,0.6,yes,FlowerSmallPink
+P57,54,42.4,9.5,0.5,yes,FlowerSmallYellow
+P58,57,47.3,12.0,1.0,yes,LeafyBush
+P59,57,0.4,13.1,0.9,yes,LeafyBush edge clipped
+P60,57,0.8,16.4,1.0,yes,LeafyBush
+P61,57,2.0,14.2,0.8,yes,LeafyBush
+P62,57,3.0,15.2,0.8,yes,LeafyBush
+P63,52,3.7,16.6,0.8,yes,FlowerSmallPink
+P64,53,2.9,17.4,0.7,yes,FlowerSmallWhite
+P65,54,2.2,18.0,0.7,yes,FlowerSmallYellow
+P66,54,1.1,18.9,0.6,yes,FlowerSmallYellow
+P67,57,0.7,21.1,0.9,yes,LeafyBush
+P68,57,2.1,23.1,0.8,yes,LeafyBush
+P69,47,4.0,26.8,1.0,yes,FlowerBushPink
+P70,57,13.2,16.4,0.8,yes,LeafyBush
+P71,31,15.2,16.9,1.0,yes,Clump06
+P72,57,16.4,17.7,0.7,yes,LeafyBush
+P73,47,14.4,20.1,0.9,yes,FlowerBushPink
+P74,54,13.3,21.4,0.7,yes,FlowerSmallYellow
+P75,57,13.0,22.1,0.7,yes,LeafyBush
+P76,53,13.0,24.5,0.8,yes,FlowerSmallWhite
+P77,54,12.7,23.2,0.6,yes,FlowerSmallYellow
+P78,57,12.2,24.3,0.8,yes,LeafyBush
+P79,57,18.9,17.8,0.8,yes,LeafyBush
+P80,57,32.6,17.6,0.8,yes,LeafyBush
+P81,47,35.8,16.3,0.7,yes,FlowerBushPink
+P82,57,40.9,15.7,0.9,yes,LeafyBush
+P83,54,40.5,16.5,0.6,yes,FlowerSmallYellow
+P84,47,44.9,17.1,0.9,yes,FlowerBushPink
+P85,57,46.6,17.4,1.0,yes,LeafyBush
+P86,57,47.8,19.8,0.9,yes,LeafyBush edge clipped
+P87,54,47.4,20.6,0.6,yes,FlowerSmallYellow
+P88,52,45.6,19.3,0.7,yes,FlowerSmallPink
+P89,53,36.5,18.1,0.8,yes,FlowerSmallWhite
+P90,54,39.0,18.1,0.8,yes,FlowerSmallYellow
+P91,52,37.7,20.2,0.8,yes,FlowerSmallPink
+P92,47,38.8,21.9,0.9,yes,FlowerBushPink
+P93,54,36.1,20.4,0.6,yes,FlowerSmallYellow
+P94,39,41.9,24.2,1.0,yes,CottonTreeLargePink
+P95,57,47.3,23.2,1.0,yes,LeafyBush
+P96,58,44.3,26.7,1.0,yes,LollipopBlue
+P97,35,40.2,25.8,1.0,no,CookieRockLarge
+P98,36,41.3,25.9,0.8,no,CookieRockMedium
+P99,57,0.4,27.4,1.0,yes,LeafyBush
+P100,57,1.9,28.5,0.8,yes,LeafyBush
+P101,57,7.7,29.4,0.9,yes,LeafyBush
+P102,54,5.9,28.6,0.9,yes,FlowerSmallYellow
+P103,40,3.5,35.4,0.8,yes,CottonTreeSmallLilac
+P104,53,5.6,34.3,0.8,yes,FlowerSmallWhite
+P105,57,0.4,32.0,0.9,yes,LeafyBush
+P106,57,0.6,35.9,0.9,yes,LeafyBush
+P107,52,2.7,38.1,0.8,yes,FlowerSmallPink
+P108,54,4.5,38.4,0.7,yes,FlowerSmallYellow
+P109,52,3.2,40.4,0.7,yes,FlowerSmallPink
+P110,57,0.6,42.2,0.9,yes,LeafyBush
+P111,57,4.0,45.6,1.0,yes,LeafyBush
+P112,53,3.6,47.1,0.8,yes,FlowerSmallWhite
+P113,52,1.3,47.9,0.7,yes,FlowerSmallPink
+P114,54,0.1,47.1,0.8,yes,FlowerSmallYellow edge clipped
+P115,54,12.4,32.8,0.9,yes,FlowerSmallYellow
+P116,47,14.8,33.4,1.0,yes,FlowerBushPink
+P117,57,10.7,36.9,1.0,yes,LeafyBush
+P118,52,13.3,35.1,0.7,yes,FlowerSmallPink
+P119,52,16.9,35.9,0.7,yes,FlowerSmallPink
+P120,52,17.6,37.6,0.8,yes,FlowerSmallPink
+P121,54,11.2,38.1,0.8,yes,FlowerSmallYellow
+P122,57,9.9,39.9,0.8,yes,LeafyBush
+P123,47,10.5,41.6,0.9,yes,FlowerBushPink
+P124,9,14.4,41.1,1.0,yes,CandyCanePink rear candy cane
+P125,9,13.0,45.4,0.9,yes,CandyCanePink front candy cane
+P126,31,16.4,41.2,1.0,yes,Clump06
+P127,54,14.9,39.7,0.6,yes,FlowerSmallYellow
+P128,57,17.3,42.9,0.8,yes,LeafyBush
+P129,52,10.6,43.6,0.8,yes,FlowerSmallPink
+P130,31,14.8,45.9,1.0,yes,Clump06
+P131,47,18.3,46.1,0.9,yes,FlowerBushPink
+P132,58,19.5,43.8,1.0,yes,LollipopBlue
+P133,57,22.8,39.3,1.0,yes,LeafyBush
+P134,54,24.7,40.6,0.9,yes,FlowerSmallYellow
+P135,35,22.7,43.2,1.0,no,CookieRockLarge
+P136,36,21.4,44.3,0.8,no,CookieRockMedium
+P137,47,25.7,43.1,0.9,yes,FlowerBushPink
+P138,54,22.7,44.8,0.6,yes,FlowerSmallYellow
+P139,53,31.1,37.0,0.8,yes,FlowerSmallWhite
+P140,57,32.0,36.5,0.9,yes,LeafyBush
+P141,54,36.1,34.5,0.6,yes,FlowerSmallYellow
+P142,31,37.7,33.9,1.0,yes,Clump06
+P143,52,38.9,32.2,0.8,yes,FlowerSmallPink
+P144,57,40.6,34.2,0.8,yes,LeafyBush
+P145,54,40.2,31.8,0.5,yes,FlowerSmallYellow
+P146,53,43.6,26.5,0.8,yes,FlowerSmallWhite
+P147,53,44.8,28.3,0.7,yes,FlowerSmallWhite
+P148,57,47.0,28.3,0.9,yes,LeafyBush
+P149,52,45.7,30.9,0.7,yes,FlowerSmallPink
+P159,57,42.9,47.8,0.8,yes,LeafyBush
+P160,57,37.0,46.8,1.0,yes,LeafyBush
+P161,31,34.9,47.3,0.9,yes,Clump06
+P162,31,30.8,46.7,1.0,yes,Clump06
+P163,54,32.9,45.3,0.8,yes,FlowerSmallYellow
+P164,57,27.9,47.8,0.8,yes,LeafyBush
+P165,47,6.3,47.7,0.9,yes,FlowerBushPink
+P166,57,0.5,50.3,0.9,yes,LeafyBush
+P167,52,3.6,49.2,0.7,yes,FlowerSmallPink
+P168,52,5.3,49.3,0.7,yes,FlowerSmallPink
+P169,53,3.0,52.2,0.8,yes,FlowerSmallWhite
+P170,57,0.4,53.2,0.9,yes,LeafyBush
+P171,57,0.4,57.8,0.9,yes,LeafyBush
+P172,57,0.3,62.4,0.9,yes,LeafyBush
+P175,54,5.7,66.1,0.8,yes,FlowerSmallYellow
+P176,52,13.1,65.0,0.9,yes,FlowerSmallPink
+P177,31,14.5,63.7,1.0,yes,Clump06
+P178,54,14.4,49.9,0.9,yes,FlowerSmallYellow
+P179,53,16.2,52.4,0.8,yes,FlowerSmallWhite
+P180,54,16.6,53.9,0.5,yes,FlowerSmallYellow
+P181,47,20.9,51.0,1.0,yes,FlowerBushPink
+P182,52,26.3,48.8,0.7,yes,FlowerSmallPink
+P183,39,24.6,56.1,1.0,yes,CottonTreeLargePink
+P184,52,27.9,51.9,0.7,yes,FlowerSmallPink
+P185,53,22.2,55.0,0.9,yes,FlowerSmallWhite
+P186,53,27.1,54.9,0.9,yes,FlowerSmallWhite
+P187,57,25.9,56.2,0.8,yes,LeafyBush
+P188,47,27.7,56.7,0.8,yes,FlowerBushPink
+P189,35,22.7,58.8,1.0,no,CookieRockLarge
+P190,57,25.2,60.4,1.0,yes,LeafyBush
+P191,54,20.0,59.2,0.9,yes,FlowerSmallYellow
+P192,31,21.3,62.1,1.0,yes,Clump06
+P193,53,23.1,61.6,0.9,yes,FlowerSmallWhite
+P194,52,24.9,61.7,0.8,yes,FlowerSmallPink
+P195,54,24.1,63.4,0.8,yes,FlowerSmallYellow
+P196,52,28.5,59.9,0.7,yes,FlowerSmallPink
+P197,52,27.9,61.9,0.7,yes,FlowerSmallPink
+P198,54,26.1,63.8,0.6,yes,FlowerSmallYellow
+P199,54,20.3,64.1,0.6,yes,FlowerSmallYellow
+P200,57,45.5,49.9,0.8,yes,LeafyBush
+P201,57,47.1,50.2,0.9,yes,LeafyBush
+P202,57,47.1,54.9,0.9,yes,LeafyBush
+P203,54,46.9,54.4,0.6,yes,FlowerSmallYellow
+P204,57,47.2,59.6,0.9,yes,LeafyBush
+P205,57,47.1,64.7,0.9,yes,LeafyBush
+P206,52,41.9,60.6,0.7,yes,FlowerSmallPink
+P207,52,41.7,63.0,0.7,yes,FlowerSmallPink
+P208,31,40.0,65.1,1.0,yes,Clump06
+P209,47,39.0,66.3,0.9,yes,FlowerBushPink
+P210,36,37.3,67.9,0.9,no,CookieRockMedium
+P211,31,30.5,66.5,1.0,yes,Clump06
+P212,52,31.8,65.5,0.8,yes,FlowerSmallPink
+P213,54,33.8,67.2,0.9,yes,FlowerSmallYellow
+P214,54,18.9,69.4,0.8,yes,FlowerSmallYellow
+P215,53,21.3,70.2,0.8,yes,FlowerSmallWhite
+P216,57,20.3,71.6,0.8,yes,LeafyBush
+P217,52,12.3,70.8,0.7,yes,FlowerSmallPink
+P218,47,9.0,71.9,1.0,yes,FlowerBushPink
+P219,53,16.5,71.3,0.8,yes,FlowerSmallWhite
+P223,53,44.3,70.3,0.8,yes,FlowerSmallWhite
+P224,52,45.1,68.8,0.7,yes,FlowerSmallPink
+P225,57,47.0,70.0,0.9,yes,LeafyBush
+P228,52,8.5,73.0,0.7,yes,FlowerSmallPink
+P229,52,7.5,74.2,0.8,yes,FlowerSmallPink
+P230,54,11.0,74.2,0.8,yes,FlowerSmallYellow
+P231,35,10.7,77.9,1.0,no,CookieRockLarge
+P232,36,11.9,79.2,0.8,no,CookieRockMedium
+P233,38,14.4,79.0,1.0,yes,CottonTreeLargeLilac
+P234,9,17.3,80.9,1.0,yes,CandyCanePink spiral cane variant
+P235,52,19.0,73.2,0.7,yes,FlowerSmallPink
+P236,53,19.6,74.4,0.8,yes,FlowerSmallWhite
+P237,54,19.0,75.8,0.8,yes,FlowerSmallYellow
+P238,53,19.8,76.2,0.8,yes,FlowerSmallWhite
+P239,54,19.1,77.6,0.7,yes,FlowerSmallYellow
+P240,57,8.0,79.1,1.0,yes,LeafyBush
+P241,53,9.1,80.6,0.8,yes,FlowerSmallWhite
+P242,52,10.3,81.8,0.8,yes,FlowerSmallPink
+P243,52,13.0,79.9,0.8,yes,FlowerSmallPink
+P244,57,15.1,80.1,0.8,yes,LeafyBush
+P245,31,13.4,82.8,1.0,yes,Clump06
+P246,54,15.0,82.2,0.8,yes,FlowerSmallYellow
+P247,53,16.3,82.8,0.8,yes,FlowerSmallWhite
+P248,52,18.9,81.2,0.6,yes,FlowerSmallPink
+P249,57,15.9,81.8,0.7,yes,LeafyBush
+P250,57,0.8,79.4,0.9,yes,LeafyBush
+P251,52,2.8,80.8,0.7,yes,FlowerSmallPink
+P252,54,2.8,84.2,0.7,yes,FlowerSmallYellow
+P253,31,4.2,85.1,1.0,yes,Clump06
+P254,57,0.8,86.6,0.9,yes,LeafyBush
+P255,54,6.0,87.6,0.8,yes,FlowerSmallYellow
+P256,47,4.8,89.4,1.0,yes,FlowerBushPink
+P257,54,7.8,88.9,0.8,yes,FlowerSmallYellow
+P258,57,9.3,91.0,0.8,yes,LeafyBush
+P259,53,10.3,89.6,0.8,yes,FlowerSmallWhite
+P260,53,11.3,90.8,0.8,yes,FlowerSmallWhite
+P261,36,13.6,89.4,0.9,no,CookieRockMedium
+P262,37,14.4,89.0,0.6,no,CookieRockSmall
+P263,47,16.3,89.8,0.9,yes,FlowerBushPink
+P264,52,18.0,87.7,0.8,yes,FlowerSmallPink
+P265,54,18.6,89.5,0.8,yes,FlowerSmallYellow
+P266,53,20.5,89.9,0.8,yes,FlowerSmallWhite
+P267,57,19.8,91.9,0.8,yes,LeafyBush
+P268,52,21.6,92.2,0.8,yes,FlowerSmallPink
+P269,54,22.9,92.8,0.7,yes,FlowerSmallYellow
+P270,57,24.2,92.9,0.7,yes,LeafyBush
+P271,53,26.3,92.9,0.5,yes,FlowerSmallWhite
+P272,54,13.3,92.9,0.7,yes,FlowerSmallYellow
+P273,53,16.7,92.8,0.8,yes,FlowerSmallWhite
+P274,57,14.9,93.3,0.8,yes,LeafyBush
+P275,57,7.7,93.2,0.8,yes,LeafyBush
+P276,52,3.6,93.1,0.6,yes,FlowerSmallPink
+P277,57,1.8,94.4,1.0,yes,LeafyBush
+P278,57,0.3,95.7,0.8,yes,LeafyBush edge clipped
+P279,57,24.3,76.9,0.7,yes,LeafyBush
+P280,53,27.5,74.8,0.8,yes,FlowerSmallWhite
+P281,54,28.3,73.6,0.7,yes,FlowerSmallYellow
+P282,36,29.3,75.6,0.9,no,CookieRockMedium
+P283,36,30.5,75.5,0.8,no,CookieRockMedium
+P284,52,32.0,73.6,0.7,yes,FlowerSmallPink
+P285,58,26.4,82.1,1.0,yes,LollipopBlue
+P286,54,29.6,78.4,0.9,yes,FlowerSmallYellow
+P287,52,30.6,80.0,0.7,yes,FlowerSmallPink
+P288,53,31.8,81.2,0.9,yes,FlowerSmallWhite
+P289,57,38.7,75.0,1.0,yes,LeafyBush
+P290,52,40.5,77.5,0.8,yes,FlowerSmallPink
+P291,54,39.8,79.4,0.9,yes,FlowerSmallYellow
+P292,39,35.6,82.2,1.0,yes,CottonTreeLargePink
+P293,47,39.9,82.6,1.0,yes,FlowerBushPink
+P294,31,40.8,83.8,0.9,yes,Clump06
+P295,35,28.6,83.9,1.0,no,CookieRockLarge
+P296,36,30.1,84.6,0.9,no,CookieRockMedium
+P297,31,25.5,84.4,1.0,yes,Clump06
+P298,54,27.7,85.5,0.8,yes,FlowerSmallYellow
+P299,31,30.5,87.1,1.0,yes,Clump06
+P300,53,36.1,83.7,0.8,yes,FlowerSmallWhite
+P301,53,37.0,84.2,0.8,yes,FlowerSmallWhite
+P302,47,35.2,85.4,0.9,yes,FlowerBushPink
+P303,52,37.4,86.1,0.8,yes,FlowerSmallPink
+P304,54,39.4,86.1,0.8,yes,FlowerSmallYellow
+P305,52,38.3,86.9,0.8,yes,FlowerSmallPink
+P306,54,28.2,87.2,0.6,yes,FlowerSmallYellow
+P307,57,26.4,87.5,0.8,yes,LeafyBush
+P308,57,34.1,87.8,0.8,yes,LeafyBush
+P309,57,46.8,74.4,1.0,yes,LeafyBush
+P310,52,45.8,75.6,0.7,yes,FlowerSmallPink
+P311,54,46.9,77.4,0.7,yes,FlowerSmallYellow
+P312,52,45.8,79.4,0.7,yes,FlowerSmallPink
+P313,54,46.0,81.5,0.6,yes,FlowerSmallYellow
+P314,47,46.1,83.9,0.8,yes,FlowerBushPink
+P315,57,47.1,86.4,0.9,yes,LeafyBush
+P316,52,45.1,87.5,0.7,yes,FlowerSmallPink
+P317,47,43.3,91.2,1.0,yes,FlowerBushPink
+P318,57,41.1,93.2,1.0,yes,LeafyBush
+P319,57,44.3,93.0,0.9,yes,LeafyBush
+P320,57,46.7,94.6,1.0,yes,LeafyBush
+P321,57,47.8,95.7,0.8,yes,LeafyBush edge clipped
+P322,54,47.1,90.0,0.7,yes,FlowerSmallYellow
+M01,RoyalCakeGolem,9.6,19.9,1.0,no,F6
+M02,RoyalCakeGolem,5.7,23.4,1.0,no,F6
+M03,RoyalCakeGolem,10.0,26.8,1.0,no,F6
+M04,MacaronHopper,8.6,55.0,1.0,no,F4
+M05,MacaronHopper,5.1,61.1,1.0,no,F4
+M06,MacaronHopper,13.5,58.6,1.0,no,F4
+M07,MacaronHopper,9.9,63.6,1.0,no,F4
+M08,SugarKnight,33.2,55.9,1.0,no,F5
+M09,SugarKnight,39.5,58.4,1.0,no,F5
+M10,SugarKnight,35.3,62.9,1.0,no,F5
+M11,RoyalCakeGolem,5.7,18.5,1.0,no,F6 added spawn
+M12,RoyalCakeGolem,10.8,16.9,1.0,no,F6 added spawn
+M13,RoyalCakeGolem,11.3,22.4,1.0,no,F6 added spawn
+M14,RoyalCakeGolem,8.1,23.8,1.0,no,F6 added spawn
+M15,RoyalCakeGolem,6.7,26.4,1.0,no,F6 added spawn
+M16,MacaronHopper,5.4,53.4,1.0,no,F4 added spawn
+M17,MacaronHopper,12.1,52.7,1.0,no,F4 added spawn
+M18,MacaronHopper,9.1,59.0,1.0,no,F4 added spawn
+M19,MacaronHopper,12.7,61.0,1.0,no,F4 added spawn
+M20,SugarKnight,31.2,51.8,1.0,no,F5 added spawn
+M21,SugarKnight,36.2,51.3,1.0,no,F5 added spawn
+M22,SugarKnight,39.8,53.8,1.0,no,F5 added spawn
+M23,SugarKnight,30.5,56.6,1.0,no,F5 added spawn
+M24,SugarKnight,35.8,57.8,1.0,no,F5 added spawn
+M25,SugarKnight,30.8,61.4,1.0,no,F5 added spawn
+M26,SugarKnight,38.5,62.6,1.0,no,F5 added spawn
+B01,DuchessMarzipan,25.8,28.5,1.0,no,boss arena

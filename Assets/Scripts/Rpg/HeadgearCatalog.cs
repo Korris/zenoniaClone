@@ -60,7 +60,7 @@ namespace ZenoniaProto.Rpg
         /// <summary>Highest id (server-api HEADGEAR_COUNT; ids are 1..Count, 0 = bare head).</summary>
         public static int Count { get { return All.Length; } }
 
-        /// <summary>Class without a starter hat of its own (the Fighter) gets this one from the newbie quest.</summary>
+
         public const int FallbackStarterId = 7;
 
         /// <summary>Hats drawn over the whole hair (hoods, caps the hair would poke out under): the hair layer is hidden. Same as hidesHair in headgear.json.</summary>

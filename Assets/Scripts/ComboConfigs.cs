@@ -4,7 +4,7 @@ namespace ZenoniaProto
     public static class ComboConfigs
     {
         // Knockback (7th number) 2026-11-15, chosen with ChatGPT (docs/reference/combo-knockback-chatgpt.md; user: every hit shoved the monster so it
-        // never hit back): hits 1-3 never push (0), only the finisher does. Finisher push = knockback x 1.35 x 0.17 s, about Warrior 25, Fighter 22,
+        // never hit back): hits 1-3 never push (0), only the finisher does. Finisher push = knockback x 1.35 x 0.17 s, about Warrior 25,
         // Assassin 14, Wizard 18, Mechanic 20, Cleric 16 units; a crit no longer doubles it. Shared with the server: rebuild it.
         // Warrior 2026-11-20 .. 12-06: one 400 ms lock slash, 1.75x on one monster (4.375x per second).
         // Warrior 2026-12-07 (ChatGPT "Thiết kế combo RPG 2D", docs/reference/combat/basic-combo-design-chatgpt.txt, user approved Warrior first): a
@@ -99,16 +99,6 @@ namespace ZenoniaProto
         public static readonly ComboHit[] AssassinHits =
         {
             new ComboHit(80f, 60f, 180f, 1.66f, 10f, 28f, 0f, 0f, 1.2f, null, 1),
-        };
-
-        // Fighter: jab, cross, hook, then an uppercut finisher. Shorter reach than the daggers (fists), each punch 200-210 ms, the uppercut 2.2x with a
-        // heavy knockback; the hero steps into every punch (StepPx) so the combo closes the distance. Damage per second close to the Assassin's.
-        public static readonly ComboHit[] FighterHits =
-        {
-            new ComboHit(40f, 70f, 90f, 0.95f, 20f, 22f, 0f, 7f, 0.75f),
-            new ComboHit(40f, 70f, 90f, 1.05f, 22f, 24f, 0f, 8f, 0.8f),
-            new ComboHit(45f, 75f, 90f, 1.2f, 24f, 28f, 0f, 8f, 0.9f),
-            new ComboHit(70f, 100f, 170f, 2.2f, 26f, 28f, 95f, 12f, 1.1f),
         };
 
         // Cleric: light arrows (HolyArrow) with a gold pillar impact; three quick shots then a bursting one (AoE r26).

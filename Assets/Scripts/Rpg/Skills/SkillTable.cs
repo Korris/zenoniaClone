@@ -11,7 +11,7 @@ namespace ZenoniaProto.Rpg
         static readonly Dictionary<string, SkillDef[]> byClass = new Dictionary<string, SkillDef[]>
         {
             { "warrior", WarriorSkills() }, { "wizard", WizardSkills() }, { "mechanic", MechanicSkills() },
-            { "cleric", ClericSkills() }, { "assassin", AssassinSkills() }, { "fighter", FighterSkills() }, { "archer", ArcherSkills() },
+            { "cleric", ClericSkills() }, { "assassin", AssassinSkills() }, { "archer", ArcherSkills() },
         };
         static readonly Dictionary<string, SkillDef> byId = BuildIndex();
         static readonly SkillDef[] none = new SkillDef[0];

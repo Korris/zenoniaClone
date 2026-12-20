@@ -89,20 +89,28 @@ namespace ZenoniaProto
         /// <summary>Rows of the map; SaveSerializer.Parse derives the Frost Hollow save migration from it (24 rows before the map grew; SaveVersion 3 and 48 rows ship together, FrostHollowLargeMapTests guards it).</summary>
         public static int RowCount { get { return Rows.Length; } }
 
-        public FrostHollowLayout() : base(Rows, "TCw")
+        public const string ChristmasId = "frostHollowChristmas";
+        readonly bool christmas;
+        readonly MapPortal[] portals;
+
+        public FrostHollowLayout(bool christmas = false) : base(Rows, "TCw")
         {
+            this.christmas = christmas;
+            portals = new MapPortal[PortalList.Length + (christmas ? 1 : 0)];
+            PortalList.CopyTo(portals, 0);
+            if (christmas) portals[PortalList.Length] = new MapPortal(5, 18, ChristmasHarborMap.MapId, 3, 12);
             BlockPropFootprints(FrostHollowProps.All); // sub-tile prop shapes (TileMapBase)
         }
 
-        public override string Id { get { return MapId; } }
-        public override string Name { get { return "Frost Hollow"; } }
+        public override string Id => christmas ? ChristmasId : MapId;
+        public override string Name => christmas ? "Frost Hollow Christmas" : "Frost Hollow";
         public override string GroundTexture { get { return "Sprites/tiles/frost-hollow-large-ground"; } }
         public override int GroundChunkCols { get { return 2; } }
         public override int GroundChunkRows { get { return 2; } }
         public override string Music { get { return "frost-hollow"; } }
         public override bool Hostile { get { return true; } }
         public override Vector2 PlayerStart { get { return FrostHollowMap.TileFeet(PlayerStartTile.x, PlayerStartTile.y, 2f); } }
-        public override MapPortal[] Portals { get { return PortalList; } }
+        public override MapPortal[] Portals => portals;
         public override MapProp[] Props { get { return FrostHollowProps.All; } }
     }
 }

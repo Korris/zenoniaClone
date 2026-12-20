@@ -63,8 +63,7 @@ public class SkillHitSplitTests
     public void SingleStrongHitSkillsPopSeveralNumbersAndUltimatesTheMost()
     {
         Assert.InRange(SkillHitSplit.For("warrior.flame-cleave").Hits, 3, 5);
-        Assert.InRange(SkillHitSplit.For("fighter.dragon-fist").Hits, 6, 8);
-        Assert.InRange(SkillHitSplit.For("cleric.divine-ascension").Hits, 6, 8);
+        Assert.InRange(SkillHitSplit.For("wizard.absolute-frost").Hits, 4, 6);
         Assert.Equal(1, SkillHitSplit.Basic.Hits);
         Assert.Equal(2, SkillHitSplit.Basic.PartsFor(true));
         Assert.True(SkillHitSplit.For("warrior.inferno-crash").PartsFor(true) > SkillHitSplit.For("warrior.inferno-crash").PartsFor(false));

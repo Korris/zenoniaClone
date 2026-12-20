@@ -9,7 +9,7 @@ namespace ZenoniaProto
     /// Hero select (class step of a new hero), ChatGPT's 26/11/2026 layout (docs/reference/hero-select-ro-adventure/), reskinned to RO Soft Fantasy on 06/12/2026
     /// (docs/reference/ui/hero-select-fantasy/, kit Sprites/ui/hero-select-fantasy, see UiFantasyKit): six classes on pedestals over the courtyard
     /// (the real layered in-game heroes) and, below, the picked class's portrait, real stats, skills and a live in-game preview (HeroSelectPreview). A tap picks a hero, the gold button goes on.
-    /// The Archer took the old Boxing (Fighter) slot: the Fighter is no longer offered (its enum value stays for old saves). Since the character select screen (CharacterListScreen, 19/11/2026) it is only the class step of a NEW hero:
+    /// Since the character select screen (CharacterListScreen, 19/11/2026) it is only the class step of a NEW hero:
     /// create mode (OpenCreate), opened from that list online and offline (also over the running game), with BACK to the list and NEXT to the look / name step; a class the
     /// `taken` test refuses cannot be picked (none today: offline a device may hold several heroes of one class). A dev host still picks its hero here directly (no saves, no list).
     /// </summary>
@@ -19,7 +19,7 @@ namespace ZenoniaProto
 
         sealed class Slot
         {
-            public int ClassIndex;     // into HeroClassDef.All
+            public int ClassIndex;     // into HeroClassDef.ById
             public string Art;
             public float HeroScale = 1f;
             public RectTransform Banner, Pedestal;
@@ -139,7 +139,7 @@ namespace ZenoniaProto
         int SlotOfClass(int classIndex)
         {
             for (int i = 0; i < slots.Count; i++) if (slots[i].ClassIndex == classIndex) return i;
-            return 1; // a class the picker no longer offers (the Fighter): the Wizard
+            return 1;
         }
 
         /// <summary>Picked look: a slightly bigger hero and banner, the glowing ring at its feet, the selected name plate.</summary>
@@ -165,7 +165,7 @@ namespace ZenoniaProto
             portrait.sprite = Art("portrait-" + s.Art);
             portrait.enabled = portrait.sprite != null;
             infoIcon.sprite = Art("class-" + s.Art);
-            HeroClassDef c = HeroClassDef.All[s.ClassIndex];
+            HeroClassDef c = HeroClassDef.ById[s.ClassIndex];
             infoName.text = c.Title;
             tagline.text = c.Tagline;
             for (int i = 0; i < StatCount; i++) ShowStat(c, i);
