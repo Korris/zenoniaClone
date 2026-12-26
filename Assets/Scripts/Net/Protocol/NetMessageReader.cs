@@ -131,7 +131,6 @@ namespace ZenoniaProto.Net
                 if (buffs > NetProtocol.MaxSelfBuffs) return false;
                 m.Buffs = new NetBuff[buffs];
                 for (int i = 0; i < buffs; i++) m.Buffs[i] = new NetBuff { Source = r.GetByte(), Kind = r.GetByte(), LeftMs = r.GetUShort(), TotalMs = r.GetUShort() };
-                m.PetDurability = r.GetUShort();
                 return true;
             }
             catch (Exception) { return false; }

@@ -14,7 +14,7 @@ namespace ZenoniaProto
     /// shrinks (never under MinBarW) when that span is narrow (4:3), so it never covers either. PC (RoHud.Pc, no joystick): bottom-left at
     /// level with the RO3 hotbar and left of it (RoHud.PcBottomRow), bar 60 % opaque; the open panel (RoHudChatPanel) sits above it.
     /// </summary>
-    public sealed class RoHudChatBar : ChatFeed
+    public sealed partial class RoHudChatBar : ChatFeed
     {
         const int PadX = 14, PadY = 4, Gap = 8;
         const float BubbleGap = 6f, MinBarW = 170f, MaxBarW = 400f;
@@ -54,6 +54,7 @@ namespace ZenoniaProto
 
         public static RoHudChatBar Build(Transform layer, Action open)
         {
+            if (AstralHud.On) return BuildAstral(layer, open); // Astral Compass: RoHudChatBar.Astral.cs
             var v = new RoHudChatBar();
             v.root = UiKit.Fill(layer, "RoChat");
             RectTransform group = RoHud.Box(v.root, "Group", RoHud.BottomLeft, 0f, RoHud.Pc ? RoHud.PcChatY : RoHud.ChatY, RoHud.ChatBubbleSize + BubbleGap + RoHud.ChatBarW, RoHud.ChatBarH);
@@ -100,12 +101,14 @@ namespace ZenoniaProto
 
         public override void SetUnread(int n)
         {
+            if (badge == null) return; // flat PC kit: the chat panel is always open, this bar is an empty stand-in
             badge.SetActive(n > 0);
             badgeText.text = n > 99 ? "99+" : n.ToString();
         }
 
         public override void Refresh(IList<ChatMessage> history)
         {
+            if (channel == null) { RefreshAstral(history); return; }
             if (history.Count == 0) { channel.text = "World"; line.text = ""; shownTime = -1f; return; }
             ChatMessage m = history[history.Count - 1];
             if (m.Time == shownTime) return; // the bar has no fading: only a new line changes it

@@ -25,7 +25,7 @@ namespace ZenoniaProto
         void LatchSkill()
         {
             if (InputBits.SkillIndex(latched) >= 0) return;
-            for (int i = 0; i < 8; i++)
+            for (int i = 0; i < 9; i++)
                 if (InputAdapter.Pressed(GameKey.Skill1 + i)) { latched = InputBits.WithSkill(latched, i); LatchAim(i); return; }
             HeroController hero = LocalPlayer.Hero;
             if (hero != null && InputAdapter.Pressed(GameKey.Skill)) { latched = InputBits.WithSkill(latched, hero.PrimarySkillIndex); LatchAim(hero.PrimarySkillIndex); } // L / bots: the primary skill

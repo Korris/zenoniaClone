@@ -65,8 +65,7 @@ namespace ZenoniaProto
             detailType.text = d.Tier + "  •  " + (d.Legacy != LegacySkill.None || d.Effects.Length > 0 ? "Active" : "Passive");
             rankText.text = "Rank " + r + "/" + SkillDef.MaxRank;
             rankArrow.enabled = rankArrow.sprite != null;
-            StarJournalArt.Set(maxCrest, max ? "max-crest" : "pill-count");
-            maxCrest.preserveAspect = false;
+            if (!AstralJournalArt.MusicBox) { StarJournalArt.Set(maxCrest, max ? "max-crest" : "pill-count"); maxCrest.preserveAspect = false; } // music box: a fixed cream pill
             nextText.text = max ? "MAX" : (r + 1) + "/" + SkillDef.MaxRank;
             description.text = Headline(StripColor(SkillDescribe.Description(d, Mathf.Max(1, r)))); // the numbers are in the table below
             int now = Mathf.Max(1, r), next = Mathf.Min(SkillDef.MaxRank, now + 1);
@@ -85,18 +84,19 @@ namespace ZenoniaProto
             else { extra.text = Tagline(FirstLine(StripColor(SkillDescribe.StatusLines(d)))); extra.color = U.Extra; }
 
             bool canLearn = why == null;
+            bool box = AstralJournalArt.MusicBox; // Assign (left) + Upgrade (right) stay where the mockup has them: no moving, no keyboard icon
             if (max)
             {
-                learn.Set(false);
-                SetRect(assign.Back.rectTransform, 685f, 296f); // alone, centred on the page (R1 S06)
+                if (box) learn.Set(true, "Max rank", true);
+                else { learn.Set(false); SetRect(assign.Back.rectTransform, 685f, 296f); } // alone, centred on the page (R1 S06)
             }
             else
             {
-                learn.Set(true, r > 0 ? "Rank Up · 1 SP" : "Learn · 1 SP", !canLearn);
-                SetRect(assign.Back.rectTransform, 830f, 196f);
+                learn.Set(true, r > 0 ? (box ? "Upgrade · 1 SP" : "Rank Up · 1 SP") : "Learn · 1 SP", !canLearn);
+                if (!box) SetRect(assign.Back.rectTransform, 830f, 196f);
             }
-            assign.Set(true, assignMode ? "Pick a slot..." : "Assign Key", r <= 0);
-            CentreIconAndLabel(assign, keyboard, 12f);
+            assign.Set(true, assignMode ? "Pick a slot..." : box ? "Assign" : "Assign Key", r <= 0);
+            if (!box) CentreIconAndLabel(assign, keyboard, 12f);
         }
 
         /// <summary>Value at this rank; the next rank's value follows in green when it changes.</summary>

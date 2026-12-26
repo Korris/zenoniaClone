@@ -11,7 +11,7 @@ namespace ZenoniaProto
     {
         public static bool Predicts(SkillDef def)
         {
-            if (def == null) return false;
+            if (def == null || def.Id==FortuneMachine.Id) return false;
             if (def.Targeting == SkillTargeting.NearestEnemy || def.Targeting == SkillTargeting.LowestAlly) return false;
             for (int i = 0; i < def.Effects.Length; i++) if (def.Effects[i].Kind == EffectKind.Motion) return false;
             return true;

@@ -14,9 +14,12 @@ public class InputTests
     [Fact]
     public void SkillIndexHelpersRoundTripAndIgnoreBadIndexes()
     {
-        for (int i = 0; i < 8; i++) { ushort b = InputBits.WithSkill(InputBits.Left, i); Assert.Equal(i, InputBits.SkillIndex(b)); Assert.True((b & InputBits.Left) != 0); Assert.True(b <= InputBits.AllMask); }
+        for (int i = 0; i < 9; i++) { ushort b = InputBits.WithSkill(InputBits.Left, i); Assert.Equal(i, InputBits.SkillIndex(b)); Assert.True((b & InputBits.Left) != 0); Assert.True(b <= InputBits.AllMask); }
         Assert.Equal(-1, InputBits.SkillIndex(InputBits.Attack));
-        Assert.Equal(InputBits.Up, InputBits.WithSkill(InputBits.Up, 8));
+        Assert.Equal(InputBits.Up, InputBits.WithSkill(InputBits.Up, 9));
+        Assert.Equal(8, SkillCastCode.Index(SkillCastCode.Pack(8,1)));
+        Assert.Equal(1, SkillCastCode.Rank(SkillCastCode.Pack(8,1)));
+        Assert.Equal(8,InputBits.SkillIndex(InputBits.WithSkill(InputBits.Mounted,8)));
         Assert.Equal(InputBits.Up, InputBits.WithSkill(InputBits.Up, -1));
         Assert.Equal(3, InputBits.SkillIndex(InputBits.WithSkill(InputBits.WithSkill(0, 6), 3))); // replacing, never OR-ing
     }

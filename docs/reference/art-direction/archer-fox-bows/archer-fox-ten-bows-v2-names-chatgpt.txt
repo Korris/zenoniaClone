@@ -1,0 +1,6 @@
+ChatGPT (account 이은창) 22/12/2026, same chat https://chatgpt.com/c/6b29d0fb-4374-83ee-a1fa-21659982cfc5
+User: v1 was "designed the wrong way" -> sent the approved 10-weapon sheets of Cleric (docs/reference/cleric-ten.png) and Mechanic (docs/reference/art-direction/mechanic-rabbit-ten.png); ChatGPT worked out the method itself and redrew. Image: archer-fox-ten-bows-v2-chatgpt.png (not yet approved by the user).
+ChatGPT's diagnosis: both approved sets keep the class's grip, materials and colours the same; only the weapon head changes structure; 01 already has its own character; 10 gathers the strongest motifs into a royal emblem. The v1 bows changed both material and theme at every tier, so the set looked disjointed.
+Shared across the set: brown leather-wrapped grip, gold fittings, green enamel, amber gems; each bow has its own limb shape.
+01 Starwood Bow, 02 Laurel Bow, 03 Stagheart Bow, 04 Swallowtail Bow, 05 Crescent Hunt Bow,
+06 Sunpetal Bow, 07 Galecrest Bow, 08 Foxspirit Bow, 09 Astral Compass Bow, 10 Nine-Tail Sovereign Bow

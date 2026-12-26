@@ -51,7 +51,7 @@ namespace ZenoniaProto
             a.source = BuffSource.Pack(def.Class, def.Index);
             HeroController me = LocalPlayer.Hero;
             a.tier = me == null || hero == me ? 0 : PartyAllies.Are(me, hero) ? 1 : 2;
-            float h = HeroLayeredSet.BodyUnits, rx;
+            float h = HeroRenderer.BodyUnits, rx;
             switch (look)
             {
                 case Look.EagleEye: a.y = 0.32f * h; rx = 0.62f * HeroW; a.turnMs = 5200f; break;

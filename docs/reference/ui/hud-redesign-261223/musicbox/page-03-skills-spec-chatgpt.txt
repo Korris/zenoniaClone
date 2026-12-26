@@ -1,0 +1,333 @@
+ChatGPT đã nói:
+03 — Skills | Celestial Music Box
+
+Tôi muốn trang Skills có bản sắc thiên văn rõ nhất trong cả bảy mục. Thay vì danh sách kỹ năng thông thường, tám kỹ năng của mỗi class sẽ tạo thành một chòm sao kỹ năng (Astral Constellation).
+
+Giữ nguyên vỏ hộp nhạc, trục gai, bánh răng và bảy phím cơ khí. Phím Skills đang lún màu xanh ngọc.
+
+1. Thiết kế hai khay
+
+Khay trái — Skill Constellation
+
+Huy hiệu class Mechanic ở tâm chòm sao.
+
+Tám icon kỹ năng bố trí thành bốn cặp xung quanh tâm, nối bằng đường chòm sao mảnh.
+
+Kỹ năng đã học: icon đầy màu sắc.
+
+Kỹ năng chưa mở khóa: icon giảm bão hòa, có khóa nhỏ.
+
+Kỹ năng đang chọn: viền xanh ngọc.
+
+Kỹ năng có thể nâng cấp: dấu cộng nhỏ.
+
+Điểm kỹ năng còn lại hiển thị ngay dưới tiêu đề.
+
+Nút Reset Skills ở cuối khay.
+
+Khay phải — Skill Details
+
+Icon lớn, tên kỹ năng và cấp hiện tại.
+
+Khung preview hoạt ảnh kỹ năng trên nền giấy kem.
+
+Mô tả tác dụng.
+
+Sát thương, tiêu hao MP, hồi chiêu, phạm vi.
+
+So sánh chỉ số cấp hiện tại và cấp tiếp theo.
+
+Hai nút Assign và Upgrade.
+
+2. Bảng bố cục Unity — 1280×720
+
+Khu vực
+
+	
+
+X, Y
+
+	
+
+Rộng × Cao
+
+	
+
+Font size
+
+
+
+
+Tiêu đề Skills
+
+	
+
+340, 201
+
+	
+
+220 × 28
+
+	
+
+22 Bold
+
+
+
+
+Skill Points
+
+	
+
+285, 237
+
+	
+
+330 × 26
+
+	
+
+16 Bold
+
+
+
+
+Chòm sao kỹ năng
+
+	
+
+285, 273
+
+	
+
+330 × 220
+
+	
+
+—
+
+
+
+
+Huy hiệu Mechanic
+
+	
+
+420, 350
+
+	
+
+60 × 60
+
+	
+
+—
+
+
+
+
+8 icon kỹ năng
+
+	
+
+Quanh tâm
+
+	
+
+46 × 46/ô
+
+	
+
+12
+
+
+
+
+Reset Skills
+
+	
+
+380, 505
+
+	
+
+140 × 30
+
+	
+
+14 Bold
+
+
+
+
+Tiêu đề Skill Details
+
+	
+
+720, 201
+
+	
+
+220 × 28
+
+	
+
+22 Bold
+
+
+
+
+Icon kỹ năng lớn
+
+	
+
+665, 238
+
+	
+
+52 × 52
+
+	
+
+—
+
+
+
+
+Tên + cấp kỹ năng
+
+	
+
+727, 238
+
+	
+
+268 × 52
+
+	
+
+18–20 Bold
+
+
+
+
+Preview kỹ năng
+
+	
+
+665, 298
+
+	
+
+330 × 78
+
+	
+
+—
+
+
+
+
+Mô tả
+
+	
+
+665, 383
+
+	
+
+330 × 34
+
+	
+
+13–14
+
+
+
+
+Bảng thông số
+
+	
+
+665, 422
+
+	
+
+330 × 76
+
+	
+
+13–14
+
+
+
+
+Assign
+
+	
+
+665, 507
+
+	
+
+140 × 30
+
+	
+
+15 Bold
+
+
+
+
+Upgrade
+
+	
+
+815, 507
+
+	
+
+180 × 30
+
+	
+
+15 Bold
+
+3. Màu sắc và tương tác
+
+Giấy nền
+
+#FFF1D3
+
+Chữ chính
+
+#563522
+
+Đang chọn
+
+#279F9C
+
+Đường chòm sao
+
+#D9B47C
+
+Chưa mở khóa
+
+#B5A69A
+
+Chỉ số tăng
+
+#568B53
+
+Khi chọn skill, đường nối từ tâm đến icon sáng nhẹ trong 120 ms, đồng thời khay phải cập nhật nội dung ngay. Không bắt người chơi chờ hiệu ứng.
+
+PC và mobile dùng chung bố cục; mobile cho phép chạm trực tiếp icon để xem hoặc nâng cấp, không mở thêm cửa sổ trung gian.
+
+Tên và thông số skill trong mockup chỉ mang tính minh họa, khi triển khai sẽ lấy dữ liệu thật của từng class.
+
+4. Mockup Skills
+
+Ảnh tĩnh PNG, bố cục 16:9 hướng tới 1920×1080, trên cảnh Sunshore. Giữ đồng nhất vỏ hộp với Profile và Bag & Equipment, không GIF, không storyboard.
+
+Tự chấm: 6,5/10. Bố cục tám kỹ năng khá đẹp nhưng ảnh bị sai vỏ hộp nhạc, thiếu bảy phím cơ khí cạnh dưới và còn nền navy. Chưa duyệt production; cần giữ nguyên vỏ của mục Bag & Equipment khi vẽ lại.
+

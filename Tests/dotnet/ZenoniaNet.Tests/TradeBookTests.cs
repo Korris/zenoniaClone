@@ -324,17 +324,6 @@ public class TradeBookTests
     }
 
     [Fact]
-    public void APetGoesOverTheWireLikeOtherGear()
-    {
-        var msg = new TradeStateMsg { Mine = new TradeOfferView { Items = new[] { new TradeItemView { Uid = "pet-spirit-zzzzzz", TemplateId = "pet-spirit", Slot = "pet", Name = "Spirit", Rarity = "rare", ClassId = "", ItemLevel = 1, Durability = 73 } } }, Theirs = new TradeOfferView { Items = new TradeItemView[0] }, Name = "x" };
-        var w = new NetDataWriter();
-        msg.Write(w);
-        TradeStateMsg m;
-        Assert.True(TradeStateMsg.TryRead(Reader(w, NetOp.TradeState), out m));
-        Assert.Equal("pet", m.Mine.Items[0].Slot); Assert.Equal("pet-spirit", m.Mine.Items[0].TemplateId); Assert.Equal("pet-spirit-zzzzzz", m.Mine.Items[0].Uid); Assert.Equal(73, m.Mine.Items[0].Durability);
-    }
-
-    [Fact]
     public void ItemsThatCannotBeOfferedAreRefused()
     {
         World w = Trading();

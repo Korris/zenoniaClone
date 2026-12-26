@@ -34,8 +34,8 @@ public class EquipLevelTests
     public void GeneratedGearIsNamedByTierWithRarityOnlyAsPrefix()
     {
         Item epic = Gear("mechanic", Slots.Weapon, 95, "epic");
-        Assert.Equal("Legendary Dragonfire Twin", epic.name);
-        Assert.Equal("Scrap Repeater", Gear("mechanic", Slots.Weapon, 1).name);
+        Assert.Equal("Legendary Sunforge", epic.name);
+        Assert.Equal("Cogbreaker", Gear("mechanic", Slots.Weapon, 1).name);
         Assert.Equal("Dragon Maw Cannon", Gear("mechanic", Slots.Offhand, 90).name);
         Assert.Equal("Fine Skull Sickle", Gear("assassin", Slots.Weapon, 70, "uncommon").name);
         Assert.NotEqual(Gear("mechanic", Slots.Weapon, 30, "epic").name, Gear("mechanic", Slots.Weapon, 50, "epic").name);
@@ -55,7 +55,7 @@ public class EquipLevelTests
         Item old = Gear("mechanic", Slots.Weapon, 55, "epic");
         old.name = "Legendary Gun";
                 Item clean = ItemFactory.Sanitize(old);
-        Assert.Equal("Legendary Frost Shardgun", clean.name);
+        Assert.Equal("Legendary Clockwork Drill", clean.name);
     }
 
     [Theory]

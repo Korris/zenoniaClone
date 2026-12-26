@@ -46,7 +46,7 @@ public class NewbieQuestTests
         for (int i = 0; i < 3; i++) p.Quests.CountKill("hornRabbit");
         SaveData d = SaveSerializer.Capture(p, false, 0f, 0f, false);
         Assert.Contains(d.quests, e => e.id == Q.Id && e.state == (int)QuestState.Active && e.progress == 3);
-        PlayerState back = SaveSerializer.Restore(SaveSerializer.Parse(SaveSerializer.ToJson(d), 24));
+        PlayerState back = SaveSerializer.Restore(SaveSerializer.Parse(SaveSerializer.ToJson(d)));
         Assert.Equal(3, back.Quests.ProgressOf(Q));
         back.Quests.CountKill("hornRabbit"); back.Quests.CountKill("hornRabbit");
         Assert.Equal(QuestState.ReadyToTurnIn, back.Quests.StateOf(Q));
@@ -95,7 +95,7 @@ public class NewbieQuestTests
         Assert.Equal(stones, p.UpgradeStone); // RewardStones 0 pays no stone
         Assert.False(p.TurnInQuest(Q.Id).Ok);
         Assert.Single(p.Inventory.FindAll(i => i.slot == Slots.Headgear));
-        Assert.Equal(0, p.Appearance.equippedHeadgearId); // a gift goes to the bag; the player puts it on
+        Assert.Equal(0, HeadgearCatalog.IdOf(p.GetEquipped(Slots.Headgear))); // a gift goes to the bag; the player puts it on
     }
 
     [Fact]

@@ -74,9 +74,11 @@ namespace ZenoniaProto
             if (hero == null || hero.IsDead || map != mapId || UiWindows.BlocksGameplay || InputAdapter.KeyMoveHeld()) { Stop(); mapId = map; return; }
             ReadMouse(hero);
             if (mode == Mode.None) return;
+            // a skill cancels a walk to a clicked spot (user 22/12/2026: "sau khi dùng skill thì phải cancel vị trí đã định"); a clicked monster stays the target
+            if (hero.IsCasting && mode != Mode.Attack) { Stop(); return; }
             Vector2 at = hero.SimPosition;
             float now = Time.time;
-            if ((at - lastPos).sqrMagnitude > 0.25f || hero.IsBasicAttacking) { lastPos = at; movedAt = now; }
+            if ((at - lastPos).sqrMagnitude > 0.25f || hero.IsBasicAttacking || hero.IsCasting) { lastPos = at; movedAt = now; }
             switch (mode)
             {
                 case Mode.Ground:

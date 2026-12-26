@@ -22,7 +22,7 @@ namespace ZenoniaProto
         /// <summary>Like Get, without the missing-piece warning (optional pieces).</summary>
         public static Sprite TryGet(string piece)
         {
-            if (!cache.ContainsKey(piece) && Resources.Load<Texture2D>(Folder + piece) == null) { cache[piece] = null; return null; }
+            if (!cache.ContainsKey(piece) && !(AstralJournalArt.Active && (AstralJournalArt.IsKitId(piece) || AstralJournalArt.Resolve(piece) != null)) && Resources.Load<Texture2D>(Folder + piece) == null) { cache[piece] = null; return null; }
             return Get(piece);
         }
 
@@ -31,6 +31,11 @@ namespace ZenoniaProto
             if (string.IsNullOrEmpty(piece)) return null;
             Sprite s;
             if (cache.TryGetValue(piece, out s)) return s;
+            if (AstralJournalArt.Active) // Astral Compass Edition: the kit piece takes the place of the old one (AstralJournalArt table)
+            {
+                s = AstralJournalArt.IsKitId(piece) ? AstralCompassArt.Get(AstralJournalArt.Box(piece)) : AstralJournalArt.Resolve(piece); // "s10-01" = a kit piece by id
+                if (s != null) { cache[piece] = s; return s; }
+            }
             var tex = Resources.Load<Texture2D>(Folder + piece);
             if (tex == null) { Debug.LogWarning("[ZenoniaProto] Star Journal: missing piece " + piece); cache[piece] = null; return null; }
             tex.wrapMode = TextureWrapMode.Clamp;

@@ -27,11 +27,11 @@ namespace ZenoniaProto
         {
             root = UiKit.Fill(safe, "RoHudMenu");
             root.pivot = RoHud.TopRight; // Fit() moves its right edge and scales it towards that corner
-            Button("Mounts", 5, "hud-icon-mounts", () => { CloseMore(); MountShopWindow.Open(); }, null);
+            Button("Mounts", 5, "hud-icon-mounts", () => { CloseMore(); OpenMounts(); }, null);
             RectTransform bag = Button("Bag", 4, "hud-icon-bag", () => TouchControls.Press(GameKey.Inventory), GameKey.Inventory);
             RectTransform skills = Button("Skills", 3, "hud-icon-skills", () => TouchControls.Press(GameKey.SkillTree), GameKey.SkillTree);
             Button("Pet", 2, "hud-icon-pet", () => TouchControls.Press(GameKey.PetWindow), GameKey.PetWindow);
-            RectTransform quest = Button("Quest", 1, "hud-icon-quest", QuestLogWindow.Open, GameKey.Quests);
+            RectTransform quest = Button("Quest", 1, "hud-icon-quest", () => UiScreens.Open(UiScreen.Quest), GameKey.Quests);
             RectTransform moreBtn = Button("More", 0, "hud-icon-more", ToggleMore, null);
             itemBadge = Badge(bag, "hud-badge-alert", 16f);
             questBadge = Badge(quest, "hud-badge-alert", 18f);
@@ -45,11 +45,17 @@ namespace ZenoniaProto
             more.anchoredPosition = new Vector2(0f, -(RoHud.MenuTop + Plate + CaptionH + 6f)); // right-aligned under More
             MoreItem("Gacha", 0, "hud-icon-gacha", () => { CloseMore(); TouchControls.Press(GameKey.PetGacha); }); // G on PC
             MoreItem("Cards", 1, "hud-icon-cards", () => { CloseMore(); UiScreens.Toggle(UiScreen.Card); });
-            MoreItem("Mounts", 2, "hud-icon-mounts", () => { CloseMore(); MountShopWindow.Open(); }); // Mount Shop (06/12, ChatGPT: "HUD -> More -> Mounts")
+            MoreItem("Mounts", 2, "hud-icon-mounts", () => { CloseMore(); OpenMounts(); }); // Mount Shop (06/12, ChatGPT: "HUD -> More -> Mounts")
             MoreItem("Settings", 3, "hud-icon-settings", () => { CloseMore(); SettingsWindow.Open(); });
             more.gameObject.SetActive(false);
             moreBtn.SetAsLastSibling();
         }
+
+        /// <summary>Mounts is a Star Journal chapter now; the old window only with `--ui-book off`.</summary>
+        static void OpenMounts() { if (StarJournal.Enabled) StarJournal.Open(JournalTab.Mounts); else MountShopWindow.Open(); }
+
+        /// <summary>Astral Compass HUD: the menu row is gone (the Star Journal button replaces it); the object stays built for capture code only.</summary>
+        public void Hide() { root.gameObject.SetActive(false); }
 
         /// <summary>Centre of button `fromRight` (0 = More), units left of the right edge.</summary>
         static float CellX(int fromRight) { return Plate * 0.5f + fromRight * Pitch; }

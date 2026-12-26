@@ -1,0 +1,18 @@
+ChatGPT (account 이은창) 22/12/2026, chat https://chatgpt.com/c/6b29d32e-fb04-83ee-83f1-abed01538095
+Inputs: world-art-direction-rules.md, assassin-wolf-design-crop-x2.png (bottom-left of 6animal/designa6animal.png, x2), fox sheets as layout examples only.
+
+ChatGPT's direction (translated):
+- Row 4 holds both tricks, two frames each. He keeps one dagger in each hand.
+- Trick 1 "Peek-a-boo behind the scarf": F1 tucks his chin into the red scarf, only the eyes show. F2 pops out, winks and grins with one little fang.
+- Trick 2 "Tickled by his own tail": F3 the tail tip brushes his nose, he goes cross-eyed. F4 he sneezes, eyes squeezed shut, both ears flop down.
+- Basic attack, three beats: drops low and opens both arms to wind up -> lunges forward slashing the two blades into an X -> brakes the step, both daggers stop low on opposite sides.
+- Column 4 of rows 1-3 = a sneaky tiptoe / listening pose.
+Actions v1 -> v2: ChatGPT itself noticed both front-facing steps led with the same leg, redrew step B and added space above the ears in rows 3-4.
+
+Self review (after the attack sheet): ACTIONS v2 all 16 cells pass (min 29 px margin). ATTACK: figures ~25-30 % larger than ACTIONS
+(we measured 1.285 by head matching and normalise in code; ChatGPT's own 320 px re-scaled PNGs were NOT used, they lose resolution);
+cell (3,2) dagger tips 13 px from the cell top (harmless: we cut by figure). Face / hair / ears / scarf / outfit consistent; facing correct
+(row 2 faces right); one dagger per hand. Small belt / armour details not identical to the design.
+
+Files: assassin-wolf-actions-v1-chatgpt.png (first try), assassin-wolf-actions-v2-chatgpt.png (used), assassin-wolf-attack-v1-chatgpt.png (used).
+Game sheets (keyed #00FF00, despilled): Assets/Resources/Sprites/astral-kin/assassin-wolf-actions.png, assassin-wolf-attack.png, assassin-wolf.png (idle-down still).

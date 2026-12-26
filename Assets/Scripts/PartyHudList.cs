@@ -35,7 +35,7 @@ namespace ZenoniaProto
             public Image Face, Crown, Skull, DeadX, Pin;
             public Text Name, Status;
             public HudCompactBar Hp, Mp;
-            public HeroPortraitLayers Portrait;
+            public HeroAnimalPortrait Portrait;
             public GameObject[] Buffs = new GameObject[MaxBuffs];
             public Image[] BuffIcons = new Image[MaxBuffs];
             public Text PoisonSeconds; // seconds left, on slot 0 while it shows the poison icon
@@ -98,7 +98,7 @@ namespace ZenoniaProto
             Size(faceBox, Face, Face);
             Image ring;
             r.Face = HudCompact.Portrait(faceBox, "Portrait", 0f, 0f, Face, PaperPiece.HcPortraitRing, PaperPiece.HcPortraitPlate, RingHole, out ring);
-            r.Portrait = new HeroPortraitLayers(r.Face);
+            r.Portrait = new HeroAnimalPortrait(r.Face);
             r.Skull = Icon(faceBox, "Skull", PSkull, Face * 0.2f, Face * 0.2f, Face * 0.6f);
             r.DeadX = Icon(faceBox, "DeadX", PDeadX, Face - 10f, Face - 11f, 11f);
             r.Crown = Icon(r.Root, "Crown", PCrown, -3f, -5f, 13f);

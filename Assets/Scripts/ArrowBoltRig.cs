@@ -10,7 +10,7 @@ namespace ZenoniaProto
     /// </summary>
     public sealed class ArrowBoltRig
     {
-        const string ArrowSheet = "Sprites/hero-layered/weapons/archer-arrow";
+        const string ArrowSheet = "Sprites/classes/archer/weapons/archer-arrow"; // moved out of hero-layered/weapons 22/12/2026
         const float ArrowUnits = 9f; // arrow length on screen (the hero is ~20.5 units tall; the cell art is 38 % of the figure)
 
         static Sprite arrowSprite, diamond;

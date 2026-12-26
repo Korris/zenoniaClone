@@ -17,12 +17,15 @@ namespace ZenoniaProto
         public enum Mode { None, Online, Offline }
 
         static CharacterListScreen instance;
-        HeroPreviewStage preview;
+        const int Rows = 6;                                         // the journal's six slot cards
+        const float CornerW = 190f, CornerH = 46f, CornerGap = 10f; // the bottom-left corner buttons
+        RectTransform root;
+        static string ClassName(CharacterSummary c) { HeroClass id; return KnownClass(c, out id) ? HeroClassDef.Get(id).Title : c.classId; }
         readonly List<CharacterSummary> offlineHeroes = new List<CharacterSummary>();
         readonly List<CharacterSummary> bySlot = new List<CharacterSummary>(); // row order: slot i = row i (pages of six), null = an empty slot
         Mode mode;
         string selectedId, offlineStatus = "";
-        int page, builtVersion = -1, offlineVersion, dir8 = 0;
+        int page, builtVersion = -1, offlineVersion;
         bool dirty;
 
         public static bool IsShown { get { return instance != null && instance.root != null && instance.root.gameObject.activeSelf; } }
@@ -51,6 +54,8 @@ namespace ZenoniaProto
         public static string TestSelectedName { get { CharacterSummary c = instance != null ? instance.Selected() : null; return c != null ? c.name : null; } }
         public static void TestReload() { if (instance != null && instance.mode == Mode.Offline) { instance.ReloadOffline(); instance.dirty = true; } }
         public static bool TestDeleteConfirmOpen { get { return instance != null && instance.confirmRoot != null && instance.confirmRoot.gameObject.activeSelf; } }
+        /// <summary>Beach screen: how far the red delete button is held (0..1).</summary>
+        public static float TestDeleteHold { get { return instance != null && instance.beachHold != null ? instance.beachHold.Progress : 0f; } }
 
         static int offlineSlot = -1; // the empty slot the offline hero being made goes into
 
@@ -61,7 +66,7 @@ namespace ZenoniaProto
         public static void CreateOffline(HeroClass? start, int slot = -1)
         {
             if (slot >= 0) offlineSlot = slot;
-            HeroSelectScreen.OpenCreate(i => false, id => CharacterCustomizeScreen.OpenOffline(id, HeroChangeScreen.IsOpen, offlineSlot), () => { }, start, false);
+            CharacterCampScreen.OpenOffline(offlineSlot, HeroChangeScreen.IsOpen, start);
         }
 
         /// <summary>The heroes by slot: each in the slot it was made in, heroes without one (older saves / server) in the free slots in list order; null = empty.</summary>
@@ -93,7 +98,7 @@ namespace ZenoniaProto
         {
             if (ConnectScreenGui.Visible)
                 return !ConnectScreenGui.DevPageOpen && GameSession.Hero == null && AccountFlow.Page == AccountPage.Characters ? Mode.Online : Mode.None;
-            if (!NetMode.IsOffline || GameSession.Instance == null || HeroSelectScreen.Creating || CharacterCustomizeScreen.OfflineOpen) return Mode.None;
+            if (!NetMode.IsOffline || GameSession.Instance == null || CharacterCampScreen.OfflineOpen) return Mode.None;
             return GameSession.Hero == null || HeroChangeScreen.IsOpen ? Mode.Offline : Mode.None;
         }
 
@@ -109,21 +114,19 @@ namespace ZenoniaProto
                 else Close();
             }
             if (want == Mode.None) return;
-            Fit();
-            if (dirty || builtVersion != ListVersion) Redraw();
-            RefreshState();
+            FitBeach();
+            if (dirty || builtVersion != ListVersion) RedrawBeach();
+            RefreshBeach();
         }
 
         void Open(Mode m)
         {
-            if (root == null) Build();
+            if (root == null) BuildBeach();
             mode = m;
             root.SetAsLastSibling();
             root.gameObject.SetActive(true);
-            confirmRoot.gameObject.SetActive(false);
-            preview.SetActive(true);
+            if (confirmRoot != null) confirmRoot.gameObject.SetActive(false);
             offlineStatus = "";
-            dir8 = 0; // idle DOWN, facing the player (user 01/12; was the 3/4 view 1)
             if (m == Mode.Offline) ReloadOffline();
             if (m == Mode.Offline && GameSession.Hero != null) selectedId = PlayingId; // Change hero: starts on the one being played
             page = -1;
@@ -134,7 +137,6 @@ namespace ZenoniaProto
         {
             if (root == null) return;
             root.gameObject.SetActive(false);
-            preview.SetActive(false);
             mode = Mode.None;
         }
 
@@ -147,7 +149,7 @@ namespace ZenoniaProto
             if (h != null && NetMode.IsOffline && mode == Mode.Offline && offlineHeroes.Find(c => c.id == PlayingId) == null)
             {
                 Rpg.PlayerState p = RpgSession.Player;
-                offlineHeroes.Add(new CharacterSummary { id = PlayingId, name = RpgSession.CurrentName, classId = RpgSession.ClassId(h.Class.Id), level = p != null ? p.Level : 1, mapId = MapRegistry.Current.Id, appearance = p != null ? p.Appearance : null, slot = RpgSession.CurrentSlot });
+                offlineHeroes.Add(new CharacterSummary { id = PlayingId, name = RpgSession.CurrentName, classId = RpgSession.ClassId(h.Class.Id), level = p != null ? p.Level : 1, mapId = MapRegistry.Current.Id, slot = RpgSession.CurrentSlot });
             }
             offlineVersion++;
         }
@@ -205,8 +207,6 @@ namespace ZenoniaProto
             else CreateOffline(null, slot);
         }
 
-        void OnTurn(int step) { dir8 = ((dir8 + step) % 8 + 8) % 8; PoseBig(); }
-        void OnPage(int step) { page += step; dirty = true; }
 
         void OnLogout() { AccountFlow.Logout(); }
         void OnPlayOffline() { ConnectScreenGui.LeaveToOffline(GameSession.Instance); }

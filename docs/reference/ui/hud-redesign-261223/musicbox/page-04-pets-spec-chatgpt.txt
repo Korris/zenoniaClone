@@ -1,0 +1,282 @@
+ChatGPT đã nói:
+04 — Pets | Celestial Music Box
+
+Tôi thiết kế mục Pets theo hướng Companion Sanctuary — Góc nhỏ của bạn đồng hành, tạo cảm giác gần gũi với thú cưng thay vì chỉ quản lý một món trang bị.
+
+1. Bố cục hai khay
+
+Khay trái — My Companion
+
+Pet đang đồng hành được vẽ toàn thân, kích thước lớn, đứng trên vòng chòm sao màu vàng nhạt.
+
+Tên, độ hiếm, cấp độ và thanh EXP.
+
+Thanh Bond thể hiện mức độ gắn kết.
+
+Sáu chỉ số: HP, ATK, DEF, CRIT, HIT, EVA.
+
+Bốn ô kỹ năng pet.
+
+Nút Feed và Recall.
+
+Khay phải — Pet Collection
+
+Số lượng pet đã sở hữu.
+
+Ba bộ lọc: All, Owned, Locked.
+
+Bộ sưu tập dạng lưới 4×3, mỗi ô có chân dung pet, cấp độ và độ hiếm.
+
+Pet đang đồng hành có dấu tích xanh ngọc.
+
+Thẻ thông tin nhanh của pet đang chọn.
+
+Nút Summon và phân trang.
+
+2. Bảng bố cục Unity — 1280×720
+
+Khu vực
+
+	
+
+X, Y
+
+	
+
+Rộng × Cao
+
+	
+
+Font size
+
+
+
+
+Tiêu đề My Companion
+
+	
+
+340, 201
+
+	
+
+220 × 28
+
+	
+
+22 Bold
+
+
+
+
+Pet toàn thân
+
+	
+
+290, 240
+
+	
+
+150 × 145
+
+	
+
+—
+
+
+
+
+Tên, độ hiếm
+
+	
+
+450, 240
+
+	
+
+165 × 44
+
+	
+
+16–19
+
+
+
+
+Level + EXP
+
+	
+
+450, 290
+
+	
+
+165 × 22
+
+	
+
+13
+
+
+
+
+Bond
+
+	
+
+450, 320
+
+	
+
+165 × 22
+
+	
+
+13
+
+
+
+
+Chỉ số pet
+
+	
+
+285, 390
+
+	
+
+330 × 60
+
+	
+
+13–14
+
+
+
+
+Bốn ô kỹ năng
+
+	
+
+285, 456
+
+	
+
+330 × 42
+
+	
+
+12
+
+
+
+
+Feed / Recall
+
+	
+
+285, 505
+
+	
+
+330 × 30
+
+	
+
+15 Bold
+
+
+
+
+Tiêu đề Pet Collection
+
+	
+
+710, 201
+
+	
+
+240 × 28
+
+	
+
+22 Bold
+
+
+
+
+Bộ lọc
+
+	
+
+665, 237
+
+	
+
+330 × 26
+
+	
+
+13
+
+
+
+
+Lưới pet 4×3
+
+	
+
+680, 272
+
+	
+
+300 × 180
+
+	
+
+12
+
+
+
+
+Thông tin pet đang chọn
+
+	
+
+665, 460
+
+	
+
+330 × 36
+
+	
+
+13–16
+
+
+
+
+Phân trang + Summon
+
+	
+
+665, 505
+
+	
+
+330 × 30
+
+	
+
+15 Bold
+
+3. Hướng mỹ thuật
+
+Giữ giấy kem #FFF1D3, chữ nâu chocolate #563522, đồng ấm #D9B47C và xanh ngọc #279F9C. Dùng họa tiết dấu chân thú và ngôi sao nhỏ thay cho các hoa văn nặng nề.
+
+Pet có hoạt ảnh idle và phản ứng nhẹ khi được chọn. Không thêm hiệu ứng làm chậm thao tác. Tên pet, cấp độ và chỉ số trong mockup là dữ liệu minh họa.
+
+4. Mockup Pets
+
+Giữ nguyên vỏ gỗ của ảnh Skills, trục gai, hai bánh răng, sao Asteria và đủ bảy phím cơ khí cạnh dưới. Chỉ phím thứ tư — Pets — lún xuống và chuyển xanh ngọc. Ảnh tĩnh khổ 16:9, hướng tới 1920×1080, không GIF, không navy.
+

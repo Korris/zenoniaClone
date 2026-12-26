@@ -62,8 +62,9 @@ public class SkillHitSplitTests
     [Fact]
     public void SingleStrongHitSkillsPopSeveralNumbersAndUltimatesTheMost()
     {
-        Assert.InRange(SkillHitSplit.For("warrior.flame-cleave").Hits, 3, 5);
-        Assert.InRange(SkillHitSplit.For("wizard.absolute-frost").Hits, 4, 6);
+        Assert.InRange(SkillHitSplit.For("warrior.charging-strike").Hits, 3, 5);
+        Assert.InRange(SkillHitSplit.For("wizard.astral-lance").Hits, 3, 5);
+        Assert.True(SkillHitSplit.For("wizard.eclipse-cataclysm").PartsFor(true) >= 3); // Astral Kin BM08 launching first tick (4 more plain ticks follow)
         Assert.Equal(1, SkillHitSplit.Basic.Hits);
         Assert.Equal(2, SkillHitSplit.Basic.PartsFor(true));
         Assert.True(SkillHitSplit.For("warrior.inferno-crash").PartsFor(true) > SkillHitSplit.For("warrior.inferno-crash").PartsFor(false));

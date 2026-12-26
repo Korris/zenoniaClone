@@ -9,13 +9,13 @@ namespace ZenoniaProto.Rpg
     /// </summary>
     public static class TurretConfig
     {
-        public const int DurationMs = 12000, FireIntervalMs = 800, FirstShotMs = 400;
-        public const float RangeTiles = 6f, ShotPct = 65f;
+        public const int DurationMs = 6000, FireIntervalMs = 800, FirstShotMs = 400;
+        public const float RangeTiles = 4f, ShotPct = 65f;
 
         // Picture only.
-        public const float DrawHeightUnits = 15f, ShotSpeedUnitsPerSec = 340f; // hero is about 20 units tall; the speed of the mechanic's own bullet. The hit lands when the shot arrives.
+        public const float DrawHeightUnits = 19f, ShotSpeedUnitsPerSec = 340f; // hero is about 20 units tall; the speed of the mechanic's own bullet. The hit lands when the shot arrives.
         public const float ArtWidthPx = 241f, ArtHeightPx = 260f, ArtGripXPx = 125f, ArtGripYPx = 256f; // Tools/build-deploy-turret.py: middle of the base, on the ground row (y from the top)
-        public const float MuzzleX = -0.36f, MuzzleY = 0.813f; // from the grip, in art heights, barrel pointing left as painted
+        public const float MuzzleX = -0.36f, MuzzleY = .59f; // from the grip, in art heights, barrel pointing left as painted
         public const int DeployMs = 240, FadeMs = 220, BlinkLastMs = 2000;
     }
 

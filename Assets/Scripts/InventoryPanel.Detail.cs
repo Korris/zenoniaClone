@@ -136,8 +136,8 @@ namespace ZenoniaProto
             rarityText.text = BagText.RarityName(item);
             rarityPlaque.GetComponent<Image>().color = Color.Lerp(rarity, Color.white, 0.1f);
             itemTypeText.text = ItemInfo.SlotLabel(item.slot) + (string.IsNullOrEmpty(item.classId) || usable ? "" : "  <color=#d2483f>" + RpgClasses.Get(item.classId).Name + " only</color>");
-            bool isPet = item.slot == Slots.Pet, isHat = item.slot == Slots.Headgear;
-            itemLevelText.text = isPet || isHat ? "" : !EquipLevel.Applies(item) ? "Lv. " + item.itemLevel : worn || p.MeetsLevel(item) ? EquipLevel.Label(item) : "<color=#d2483f>" + EquipLevel.Label(item) + "</color>";
+            bool isHat = item.slot == Slots.Headgear;
+            itemLevelText.text = isHat ? "" : !EquipLevel.Applies(item) ? "Lv. " + item.itemLevel : worn || p.MeetsLevel(item) ? EquipLevel.Label(item) : "<color=#d2483f>" + EquipLevel.Label(item) + "</color>";
 
             compareGroup.gameObject.SetActive(true);
             Item wornItem = p.GetEquipped(item.slot);
@@ -149,8 +149,8 @@ namespace ZenoniaProto
 
             BagEnhanceView e = BagActions.Preview(p, item);
             bool enhanceable = EnhanceStats.IsEnhanceable(item);
-            effectTitle.text = isPet ? "Old Pet" : enhanceable ? "Enhance" : "Effect";
-            effectText.text = EffectLines(item, e, enhanceable, isPet, isHat);
+            effectTitle.text = enhanceable ? "Enhance" : "Effect";
+            effectText.text = EffectLines(item, e, enhanceable, isHat);
 
             equipButton.Set(true, worn ? "Unequip" : usable ? "Equip" : "Class only", !worn && !usable);
             enhanceButton.Set(true, null, !enhanceable || !e.Can);
@@ -192,9 +192,8 @@ namespace ZenoniaProto
             return 0.0;
         }
 
-        static string EffectLines(Item item, BagEnhanceView e, bool enhanceable, bool isPet, bool isHat)
+        static string EffectLines(Item item, BagEnhanceView e, bool enhanceable, bool isHat)
         {
-            if (isPet) return "Becomes an account pet when you next log in.\nPets: Pet window [P].";
             if (isHat) return "Cosmetic hat: changes your look only. No stats.\n" + BagText.HatSource(item);
             if (enhanceable)
             {

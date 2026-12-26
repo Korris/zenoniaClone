@@ -91,12 +91,8 @@ namespace ZenoniaProto
             return UiKit.Label(UiKit.Fill(bar.Root, "Value", 1f), "", 11, Color.white, TextAnchor.MiddleRight, true);
         }
 
-        /// <summary>The class's portrait from Resources/Sprites/ui/faces; null when the art is missing (the dark disc shows).</summary>
-        internal static Sprite FaceOf(HeroClassDef cls)
-        {
-            Texture2D tex = Resources.Load<Texture2D>("Sprites/ui/faces/" + RpgSession.ClassId(cls.Id));
-            return tex != null ? Sprite.Create(tex, new Rect(0, 0, tex.width, tex.height), new Vector2(0.5f, 0.5f), 100f) : null;
-        }
+        /// <summary>The class's portrait: the head of its Astral Kin animal (HeroAnimalPortrait); null when the art is missing (the dark disc shows).</summary>
+        internal static Sprite FaceOf(HeroClassDef cls) { return HeroAnimalPortrait.HeadOf(cls); }
 
         /// <summary>Short message banner at the top centre (pickups, "Inventory full", potion refused ...).</summary>
         public static void Toast(string text, Color color) { NotificationToast.ShowLine(text, color); }

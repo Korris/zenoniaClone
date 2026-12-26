@@ -143,16 +143,10 @@ public class MessageRoundTripTests
         NetMessageWriter.InvAction(w, new InvActionMsg { ReqId = 6, Op = InvOp.PotionBuy, ItemUid = "apothecaryNara", Slot = 5 });
         InvActionMsg buy; Assert.True(NetMessageReader.TryInvAction(Reader(w, NetOp.InvAction), out buy));
         Assert.Equal(InvOp.PotionBuy, buy.Op); Assert.Equal("apothecaryNara", buy.ItemUid); Assert.Equal((byte)5, buy.Slot);
-        NetMessageWriter.InvAction(w, new InvActionMsg { ReqId = 7, Op = InvOp.HairStyle, ItemUid = "", Slot = 3 });
-        InvActionMsg hair; Assert.True(NetMessageReader.TryInvAction(Reader(w, NetOp.InvAction), out hair));
-        Assert.Equal(InvOp.HairStyle, hair.Op); Assert.Equal((byte)3, hair.Slot);
         NetMessageWriter.InvAction(w, new InvActionMsg { ReqId = 8, Op = InvOp.GearBuy, ItemUid = "smithBram", Slot = 9 });
         InvActionMsg gear; Assert.True(NetMessageReader.TryInvAction(Reader(w, NetOp.InvAction), out gear));
         Assert.Equal(InvOp.GearBuy, gear.Op); Assert.Equal("smithBram", gear.ItemUid); Assert.Equal((byte)9, gear.Slot);
-        NetMessageWriter.InvAction(w, new InvActionMsg { ReqId = 8, Op = InvOp.Appearance, ItemUid = "255,-1,5", Slot = 0 }); // the longest look text fits the uid field
-        InvActionMsg look; Assert.True(NetMessageReader.TryInvAction(Reader(w, NetOp.InvAction), out look));
-        Assert.Equal(InvOp.Appearance, look.Op); Assert.Equal("255,-1,5", look.ItemUid);
-        foreach (InvOp op in new[] { InvOp.PetEquip, InvOp.PetStarUp, InvOp.GachaPull, InvOp.GachaExchange, InvOp.PetLevelUp, InvOp.PetConvertShards, InvOp.GachaBuyCoins, InvOp.BallBuy, InvOp.PetCapture, InvOp.Appearance }) // pets (protocol 20-21), look (23)
+        foreach (InvOp op in new[] { InvOp.PetEquip, InvOp.PetStarUp, InvOp.GachaPull, InvOp.GachaExchange, InvOp.PetLevelUp, InvOp.PetConvertShards, InvOp.GachaBuyCoins, InvOp.BallBuy, InvOp.PetCapture }) // pets (protocol 20-21)
         {
             NetMessageWriter.InvAction(w, new InvActionMsg { ReqId = 9, Op = op, ItemUid = "", Slot = 10 });
             InvActionMsg pet; Assert.True(NetMessageReader.TryInvAction(Reader(w, NetOp.InvAction), out pet));
@@ -174,7 +168,7 @@ public class MessageRoundTripTests
         Assert.True(InvOpInfo.IsAccountOp(InvOp.GachaPull) && InvOpInfo.IsAccountOp(InvOp.PetBuy) && InvOpInfo.IsAccountOp(InvOp.BallBuy) && InvOpInfo.IsAccountOp(InvOp.PetLevelUp) && !InvOpInfo.IsAccountOp(InvOp.PetEquip) && !InvOpInfo.IsAccountOp(InvOp.PetCapture));
         w.Reset(); w.Put(NetOp.InvAction); w.Put(1u); w.Put((byte)InvOpInfo.Last + 1); w.Put("x"); w.Put((byte)0);
         InvActionMsg bad; Assert.False(NetMessageReader.TryInvAction(Reader(w, NetOp.InvAction), out bad));
-        Assert.Equal(43, NetProtocol.Version); // 43: HeroRespawned.Other (reviving ally), NetOp.Revive = return to town. 42: equipment slot 8 = wings, GearBuy wings entries (200 + id), NetAppearance.Wings. 41: InputBits.Mounted + NetAppearance.MountId. 40: Star Gem + account mounts (InvOp MountBuy / GemShopBuy / MountPick, AccountJson mounts + gems). 39: NetAppearance FaceStyle + EyeColor. 38: Ground skill aim in Input frames + SkillCast ground centre. 37: NetOp.AimHint (AimHintMsg). 36: Taurus V4 world (no layout change). 35: DuelOp PlayNpc / SkipScript, DuelStateMsg Npc + ScriptStep, DuelFail NoQuest / TooFar / ScriptMove, cardHelp bit 2. 34: InvOp.CardHelp (Card Master first-time hint), DuelFail.NoStakes. 33: Ranked (DuelOp QueueRanked / LeaveQueue, NetOp.DuelRanked, DuelStateMsg Ranked flags + LpChange). 32: Card Duel v2 (no NPC, stakes + winner picks 1 card, DuelOp renumbered). 31: Card Duel PvP + Card Wager (DuelOp Challenge..LeaveLobby, DuelLobbyMsg, Place Turn / Card). 30: NetOp.DuelRequest / DuelNotice / DuelState (Card Duel), CardSell Slot 0 = all spare. 29: InvOp AlbumClaim / CardSell / CardLock. 28: InvOp GemConvert / GemSocket / GemRemove, TradeItemView.Sockets + TradeFail.Socketed, CardDrop flag bit1. 27: NetEventType.CardDrop (monster cards). 26: InvOp ChestOpen / WaypointTouch / WaypointWarp (Rootburrow V5). 25: NetEventType.HeroStatus (wanted boss poison). 24: headgear slot + hat shop entries. 23: NetAppearance hair / outfit colour + headgear, InvOp.Appearance. 22: NetOp.WantedStatus (WantedStatusTests)
+        Assert.Equal(45, NetProtocol.Version); // 45: human looks removed (NetAppearance = weapon / offhand tier, enhance band, pet, mount; InvOp 13 / 26 retired, no SelfState.PetDurability / TradeItemView.Durability). 44: wings removed (no NetAppearance.Wings). 43: HeroRespawned.Other (reviving ally), NetOp.Revive = return to town. 42: equipment slot 8 = wings, GearBuy wings entries (200 + id), NetAppearance.Wings. 41: InputBits.Mounted + NetAppearance.MountId. 40: Star Gem + account mounts (InvOp MountBuy / GemShopBuy / MountPick, AccountJson mounts + gems). 39: NetAppearance FaceStyle + EyeColor. 38: Ground skill aim in Input frames + SkillCast ground centre. 37: NetOp.AimHint (AimHintMsg). 36: Taurus V4 world (no layout change). 35: DuelOp PlayNpc / SkipScript, DuelStateMsg Npc + ScriptStep, DuelFail NoQuest / TooFar / ScriptMove, cardHelp bit 2. 34: InvOp.CardHelp (Card Master first-time hint), DuelFail.NoStakes. 33: Ranked (DuelOp QueueRanked / LeaveQueue, NetOp.DuelRanked, DuelStateMsg Ranked flags + LpChange). 32: Card Duel v2 (no NPC, stakes + winner picks 1 card, DuelOp renumbered). 31: Card Duel PvP + Card Wager (DuelOp Challenge..LeaveLobby, DuelLobbyMsg, Place Turn / Card). 30: NetOp.DuelRequest / DuelNotice / DuelState (Card Duel), CardSell Slot 0 = all spare. 29: InvOp AlbumClaim / CardSell / CardLock. 28: InvOp GemConvert / GemSocket / GemRemove, TradeItemView.Sockets + TradeFail.Socketed, CardDrop flag bit1. 27: NetEventType.CardDrop (monster cards). 26: InvOp ChestOpen / WaypointTouch / WaypointWarp (Rootburrow V5). 25: NetEventType.HeroStatus (wanted boss poison). 24: headgear slot + hat shop entries. 23: NetAppearance hair / outfit colour + headgear, InvOp.Appearance. 22: NetOp.WantedStatus (WantedStatusTests)
     }
 
     [Fact]
@@ -223,9 +217,8 @@ public class MessageRoundTripTests
         DespawnMsg dm; Assert.True(NetMessageReader.TryDespawn(Reader(w, NetOp.Despawn), out dm));
         Assert.Equal(55, dm.Id); Assert.Equal(DespawnCause.PickedUp, dm.Cause);
 
-        NetMessageWriter.SelfState(w, new SelfStateMsg { Hp = 120, MaxHp = 200, Mp = 30, MaxMp = 60, Exp = 4000, Level = 9, SkillCds = new ushort[] { 0, 1500, 0, 0, 0, 0, 0, 65535 }, PetDurability = 987 });
+        NetMessageWriter.SelfState(w, new SelfStateMsg { Hp = 120, MaxHp = 200, Mp = 30, MaxMp = 60, Exp = 4000, Level = 9, SkillCds = new ushort[] { 0, 1500, 0, 0, 0, 0, 0, 65535 } });
         SelfStateMsg sm; Assert.True(NetMessageReader.TrySelfState(Reader(w, NetOp.SelfState), out sm));
-        Assert.Equal(987, sm.PetDurability);
         Assert.Equal(120, sm.Hp); Assert.Equal(4000u, sm.Exp); Assert.Equal(8, sm.SkillCds.Length); Assert.Equal(1500, sm.SkillCds[1]); Assert.Equal(65535, sm.SkillCds[7]);
         Assert.Empty(sm.Buffs);
 
@@ -273,9 +266,9 @@ public class MessageRoundTripTests
     public void SpawnPayloadsPerKind()
     {
         var w = new NetDataWriter(); SpawnMsg m;
-        new SpawnMsg { Id = 1, Kind = EntityKind.Hero, Type = 2, X = NetQuantize.Pos(100.5f), Y = NetQuantize.Pos(50f), Facing = 3, PlayerId = 8, Name = "Bob", Level = 17, Look = new NetAppearance { WeaponTier = 3, OffTier = 2, EnhanceBand = 4, Flags = 1, PetId = 2, ArmorTier = 9, GlovesTier = 4, BootsTier = 255, HairStyle = 4, HairColor = 6, OutfitColor = 255, Headgear = 11, FaceStyle = 5, EyeColor = 255, MountId = 4 } }.Write(w);
+        new SpawnMsg { Id = 1, Kind = EntityKind.Hero, Type = 2, X = NetQuantize.Pos(100.5f), Y = NetQuantize.Pos(50f), Facing = 3, PlayerId = 8, Name = "Bob", Level = 17, Look = new NetAppearance { WeaponTier = 3, OffTier = 2, EnhanceBand = 4, PetId = 2, MountId = 4 } }.Write(w);
         Assert.True(SpawnMsg.TryRead(Reader(w, NetOp.Spawn), out m));
-        Assert.Equal("Bob", m.Name); Assert.Equal(17, m.Level); Assert.Equal(4, m.Look.EnhanceBand); Assert.Equal(2, m.Look.PetId); Assert.Equal(9, m.Look.ArmorTier); Assert.Equal(4, m.Look.GlovesTier); Assert.Equal(255, m.Look.BootsTier); Assert.Equal(4, m.Look.HairStyle); Assert.Equal(6, m.Look.HairColor); Assert.Equal(255, m.Look.OutfitColor); Assert.Equal(11, m.Look.Headgear); Assert.Equal(5, m.Look.FaceStyle); Assert.Equal(255, m.Look.EyeColor); Assert.Equal(4, m.Look.MountId); Assert.Equal(100.5f, NetQuantize.Pos(m.X));
+        Assert.Equal("Bob", m.Name); Assert.Equal(17, m.Level); Assert.Equal(4, m.Look.EnhanceBand); Assert.Equal(3, m.Look.WeaponTier); Assert.Equal(2, m.Look.OffTier); Assert.Equal(2, m.Look.PetId); Assert.Equal(4, m.Look.MountId); Assert.Equal(100.5f, NetQuantize.Pos(m.X));
 
         new SpawnMsg { Id = 2, Kind = EntityKind.Monster, Type = 5, Hp = 90, MaxHp = 120, State = 2 }.Write(w);
         Assert.True(SpawnMsg.TryRead(Reader(w, NetOp.Spawn), out m));
@@ -317,7 +310,7 @@ public class MessageRoundTripTests
             new NetEvent { Type = NetEventType.ExpGain, Value = 123456, Step = 2 },
             new NetEvent { Type = NetEventType.LevelUp, Id = 1, Step = 30 },
             new NetEvent { Type = NetEventType.PotionUsed, Id = 1, Step = 1 },
-            new NetEvent { Type = NetEventType.AppearanceChanged, Id = 1, Look = new NetAppearance { WeaponTier = 7, Flags = 1, PetId = 1, HairStyle = 2, HairColor = 3, OutfitColor = 5, Headgear = 1, FaceStyle = 3, EyeColor = 6, MountId = 7 } },
+            new NetEvent { Type = NetEventType.AppearanceChanged, Id = 1, Look = new NetAppearance { WeaponTier = 7, OffTier = 255, EnhanceBand = 0x21, PetId = 1, MountId = 7 } },
             new NetEvent { Type = NetEventType.Toast, Text = "Inventory full", Value = 0xFF8855FF },
             new NetEvent { Type = NetEventType.BossSpawned, Id = 400 },
             new NetEvent { Type = NetEventType.BossDied, Id = 400 },
@@ -335,7 +328,7 @@ public class MessageRoundTripTests
         Assert.Equal(2, got[7].Other); Assert.Equal(5, got[7].X); Assert.Equal(6, got[7].Y); // HeroRespawned carries the reviving ally (protocol 43)
         Assert.Equal(65000, got[3].Dmg); Assert.Equal(-30, got[3].KnockX); Assert.Equal(127, got[3].KnockY);
         Assert.Equal(123456u, got[8].Value); Assert.Equal("Inventory full", got[12].Text); Assert.Equal(0xFF8855FFu, got[12].Value);
-        Assert.Equal(7, got[11].Look.WeaponTier); Assert.Equal(1, got[11].Look.PetId); Assert.Equal(2, got[11].Look.HairStyle); Assert.Equal(3, got[11].Look.HairColor); Assert.Equal(5, got[11].Look.OutfitColor); Assert.Equal(1, got[11].Look.Headgear); Assert.Equal(3, got[11].Look.FaceStyle); Assert.Equal(6, got[11].Look.EyeColor); Assert.Equal(7, got[11].Look.MountId);
+        Assert.Equal(7, got[11].Look.WeaponTier); Assert.Equal(255, got[11].Look.OffTier); Assert.Equal(0x21, got[11].Look.EnhanceBand); Assert.Equal(1, got[11].Look.PetId); Assert.Equal(7, got[11].Look.MountId);
         Assert.Equal(6, SkillCastCode.Index(got[5].Step)); Assert.Equal(4, SkillCastCode.Rank(got[5].Step)); Assert.Equal(65001, got[5].Other); Assert.Equal(1, got[5].Facing);
         NetEvent monsterShot = got[got.Count - 1];
         Assert.Equal(700, monsterShot.Id); Assert.Equal(3210, monsterShot.X); Assert.Equal(-456, monsterShot.Y); Assert.Equal(200, monsterShot.Angle);

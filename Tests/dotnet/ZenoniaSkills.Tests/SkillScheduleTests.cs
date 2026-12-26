@@ -17,7 +17,8 @@ public class SkillScheduleTests
     [Fact]
     public void RainDropsAndOrderedMixedEffects()
     {
-        SkillStep[] rain = SkillSchedule.Build(Skill("mechanic", "orbital-cannon").Effects); // the Wizard rain (Astral Cataclysm) became Battlemage Stellar Zero (3 timed fists)
+        SkillStep[] rain = SkillSchedule.Build(new[] {new SkillEffect { Kind=EffectKind.Rain, Count=6, IntervalMs=250 }});
+        Assert.Equal(1420, SkillSchedule.LastStepMs(SkillSchedule.Build(Skill("mechanic","astral-gear-press").Effects)));
         Assert.Equal(6, rain.Length);
         Assert.Equal(1250, SkillSchedule.LastStepMs(rain));
         SkillStep[] rush = SkillSchedule.Build(Skill("assassin", "phantom-rush").Effects);
@@ -166,7 +167,7 @@ public class SkillCooldownsTests
         Assert.True(c.Ready(3));
         c.Restore(snap);
         Assert.Equal(1000f, c.LeftMs(3));
-        Assert.False(c.Ready(-1)); Assert.False(c.Ready(8)); Assert.Equal(0f, c.LeftMs(99));
+        Assert.False(c.Ready(-1)); Assert.True(c.Ready(8)); Assert.False(c.Ready(9)); Assert.Equal(0f, c.LeftMs(99));
     }
 }
 

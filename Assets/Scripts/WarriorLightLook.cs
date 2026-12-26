@@ -29,7 +29,7 @@ namespace ZenoniaProto
         static readonly string[] Own = { Sigil, Crack, FlameTongue, GreatSword, Shock, Scorch, Burst };
 
         /// <summary>Hero height in world units: every size below is a fraction of it (H in the RO rules).</summary>
-        public const float H = HeroLayeredSet.BodyUnits;
+        public const float H = HeroRenderer.BodyUnits;
 
         /// <summary>Main band of a ring mask as a fraction of the quad radius: war-sigil 0.955, burst-ring 0.78, war-shock front 0.89.</summary>
         public const float SigilBand = 0.955f, BandRing = 0.78f, ShockBand = 0.89f;

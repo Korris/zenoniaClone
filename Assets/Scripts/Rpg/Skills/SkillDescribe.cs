@@ -24,6 +24,14 @@ namespace ZenoniaProto.Rpg
         static string Core(SkillDef d, int rank)
         {
             rank = Math.Max(1, rank);
+            if (d.Id == "warrior.twin-fang") return "Two cuts tear space open (" + Math.Round(d.PctAt(d.Effects[0],rank)) + "% ATK each); space snaps shut, cutting every foe nearby for " + Math.Round(d.PctAt(d.Effects[2],rank)) + "% ATK.";
+            if (d.Id == "mechanic.arc-coil") return "Shock up to 3 targets for " + Math.Round(d.PctAt(d.Effects[0],rank)) + "% ATK each. Stuns for 0.65s.";
+            if (d.Id == "mechanic.repair-field") return "Heal allies within 3 m for " + Math.Round(d.PctAt(d.Effects[0],rank)) + "% ATK each second for 4s.";
+            if (d.Id == FortuneMachine.Id) return "Roll for 100 / 200 / 400 / 600 / 1000% ATK in 3.5m and along the whole laser. Jackpot 777: 2%.";
+            if (d.Id == "mechanic.magnet-vortex") return "Pull for 1.5s, then deal " + Math.Round(d.PctAt(d.Effects[0],rank)) + "% ATK, push and slow foes by 30% for 2s.";
+            if (d.Id == SkillTable.TripleGearMineId)
+                return "3 mines chain on contact. Each deals "
+                    + Math.Round(d.PctAt(d.Effects[0], rank)) + "% ATK within 1.2 m. Lasts 8s.";
             if (d.Legacy == LegacySkill.EarthBreak)
                 return "Charge, sweep and slam " + Where(d, LegacySkillNumbers.EarthBreakRange) + ": " + LegacySkillNumbers.EarthBreakHits + " hits, "
                     + Atk(LegacySkillNumbers.EarthBreakTotalMult * 100f * d.DamageMul(rank)) + " in total within " + Tiles(LegacySkillNumbers.EarthBreakRadius / LegacySkillNumbers.TileUnits)

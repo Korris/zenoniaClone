@@ -10,7 +10,7 @@ namespace ZenoniaProto
     /// buff / status icons (HudBuffRow; other status kinds such as poison add their icons to this anchor). Texts change only when their
     /// numbers change. Built and ticked by RpgHud while RoHud.Active.
     /// </summary>
-    public sealed class RoHudStatus
+    public sealed partial class RoHudStatus
     {
         // Layout measured on 02-hud.png (05/12, 1 mockup px = 0.68 units, origin = the portrait's top-left; Root sits at Margin, 4):
         // portrait 94.5 (mockup 90 + 5 %, ChatGPT review; ring art sheet L, docs/reference/ui-hud-fix-261205/), plate 20..93, Lv pill 83,8 69x22 overlapping the
@@ -26,17 +26,22 @@ namespace ZenoniaProto
         static readonly Color LabelInk = RoSoftTheme.Hex("#1E3562");
         /// <summary>Top of the status icon row, units below the top of the safe area (RoHudParty starts under it).</summary>
         public const float IconsTop = PlateTop + RoHud.StatusPlateH + 4f, IconSize = 20f;
-        public const float Bottom = IconsTop + IconSize + 4f; // the seconds badges hang 4 under the cells
+        const float ClassicBottom = IconsTop + IconSize + 4f; // the seconds badges hang 4 under the cells
+        /// <summary>Height of the block incl. the buff icon row (the party list starts under it); the Astral Compass block is a little taller.</summary>
+        public static float Bottom { get { return AstralHudFlat.On ? AstralHudFlat.StatusHeight : AstralHud.On ? AstralHud.StatusHeight : ClassicBottom; } }
 
-        public readonly RectTransform Root;
+        public RectTransform Root;
         /// <summary>Anchor of the status icons under the HP bar (buffs now; poison and other states append here).</summary>
-        public readonly RectTransform StatusIcons;
-        readonly Image face;
-        readonly HeroPortraitLayers portrait; // painted fallback (a class without layered art)
-        readonly RawImage live;               // the real layered hero (RoHudPortraits slot 0)
-        readonly Text level, hpText, mpText, expText;
-        readonly RoHud.Bar hp, mp, exp;
-        readonly HudBuffRow buffs;
+        public RectTransform StatusIcons;
+        Image face;
+        HeroAnimalPortrait portrait; // painted fallback (a class without layered art)
+        RawImage live;               // the real layered hero (RoHudPortraits slot 0)
+        Text level, hpText, mpText, expText;
+        Text heroName;      // flat PC kit only (RoHudStatus.Flat.cs): the hero's name on the plate's top row
+        string shownName;
+        System.Action<float> setHp, setMp, setExp; // the bar of either look (RoHud.Bar / AstralHudBar)
+        System.Action relayout;
+        HudBuffRow buffs;
         int lastLevel = -1, lastHp = -1, lastMaxHp = -1, lastMp = -1, lastMaxMp = -1, lastExp = -1, lastTenths = -1;
         HeroController lastHero;
         string lastLook;
@@ -44,6 +49,7 @@ namespace ZenoniaProto
 
         public RoHudStatus(RectTransform safe)
         {
+            if (AstralHud.On) { BuildAstral(safe); return; } // Astral Compass look: RoHudStatus.Astral.cs
             Root = UiKit.Rect(safe, "RoHudStatus", RoHud.Margin, 4f, RoHud.StatusPlateX + RoHud.StatusPlateW, Bottom);
             Root.localScale = new Vector3(RoHud.PcScale, RoHud.PcScale, 1f); // PC profile: 7 % smaller from the top-left pivot (RO3 review)
             RectTransform plate = RoHud.TopLeftBox(Root, "Plate", RoHud.StatusPlateX, PlateTop, RoHud.StatusPlateW, RoHud.StatusPlateH);
@@ -65,14 +71,16 @@ namespace ZenoniaProto
             face.raycastTarget = false;
             face.rectTransform.localScale = new Vector3(0.88f, 0.88f, 1f); // a bust like 02-hud.png, not a face crop
             face.rectTransform.anchoredPosition = new Vector2(0f, -5f);
-            portrait = new HeroPortraitLayers(face);
+            portrait = new HeroAnimalPortrait(face);
             live = RoHudPortraits.Make(m, 0);
             RoHud.Art(RoHud.TopLeftBox(ring, "Ring", c - RingCx * k, c - RingCy * k, RingArtW * k, RingArtH * k), "hud-status-ring");
             NameTags.Occlude(ring); NameTags.Occlude(plate); // a hero walking under the HUD: its IMGUI name tag / role shield stays off the portrait
 
-            hp = Row("Hp", 0, "HP", "hud-status-hp", new Color32(112, 18, 30, 235), out hpText);
-            mp = Row("Mp", 1, "MP", "hud-status-mp", new Color32(18, 52, 122, 235), out mpText);
-            exp = Row("Exp", 2, "EXP", "hud-status-exp", new Color32(14, 92, 90, 235), out expText);
+            RoHud.Bar hp = Row("Hp", 0, "HP", "hud-status-hp", new Color32(112, 18, 30, 235), out hpText);
+            RoHud.Bar mp = Row("Mp", 1, "MP", "hud-status-mp", new Color32(18, 52, 122, 235), out mpText);
+            RoHud.Bar exp = Row("Exp", 2, "EXP", "hud-status-exp", new Color32(14, 92, 90, 235), out expText);
+            setHp = hp.Set; setMp = mp.Set; setExp = exp.Set;
+            relayout = () => { hp.Relayout(); mp.Relayout(); exp.Relayout(); };
 
             StatusIcons = RoHud.TopLeftBox(Root, "StatusIcons", LabelX, IconsTop, BarX + BarW - LabelX, IconSize);
             buffs = new HudBuffRow(StatusIcons, 0f, 0f, IconSize, true); // RO cells, seconds in a corner badge (poison first)
@@ -100,22 +108,29 @@ namespace ZenoniaProto
 
         public void Refresh(HeroController hero, PlayerState p)
         {
-            if (!laidOut) { laidOut = true; hp.Relayout(); mp.Relayout(); exp.Relayout(); }
+            if (!laidOut) { laidOut = true; relayout(); }
             bool real = RoHudPortraits.Show(live, 0, hero); // follows hairstyle / colours / hat changes by itself
             if (face.gameObject.activeSelf == real) face.gameObject.SetActive(!real);
             string look = hero.Class.Name + hero.PlayerName; // a class switch or a new look
             if (!real && (hero != lastHero || look != lastLook)) { lastHero = hero; lastLook = look; portrait.Show(hero); }
             if (p.Level != lastLevel) { lastLevel = p.Level; level.text = "Lv. " + p.Level; lastExp = -1; }
             int h = Mathf.CeilToInt(p.Hp), m = Mathf.FloorToInt(p.Mp);
-            if (h != lastHp || p.MaxHp != lastMaxHp) { lastHp = h; lastMaxHp = p.MaxHp; hpText.text = h + " / " + p.MaxHp; }
-            if (m != lastMp || p.MaxMp != lastMaxMp) { lastMp = m; lastMaxMp = p.MaxMp; mpText.text = m + " / " + p.MaxMp; }
-            hp.Set(p.MaxHp > 0 ? p.Hp / p.MaxHp : 0f);
-            mp.Set(p.MaxMp > 0 ? p.Mp / p.MaxMp : 0f);
+            bool grouped = AstralHud.On; // the Astral mockup writes 12,860 / 12,860
+            string sep = heroName != null ? "/" : " / "; // flat PC mockup: "95/95"
+            if (heroName != null)
+            {
+                string n = string.IsNullOrEmpty(hero.PlayerName) ? hero.Class.Name : hero.PlayerName;
+                if (n != shownName) { shownName = n; heroName.text = n; }
+            }
+            if (h != lastHp || p.MaxHp != lastMaxHp) { lastHp = h; lastMaxHp = p.MaxHp; hpText.text = grouped ? Num(h) + sep + Num(p.MaxHp) : h + " / " + p.MaxHp; }
+            if (m != lastMp || p.MaxMp != lastMaxMp) { lastMp = m; lastMaxMp = p.MaxMp; mpText.text = grouped ? Num(m) + sep + Num(p.MaxMp) : m + " / " + p.MaxMp; }
+            setHp(p.MaxHp > 0 ? p.Hp / p.MaxHp : 0f);
+            setMp(p.MaxMp > 0 ? p.Mp / p.MaxMp : 0f);
             if (p.Exp != lastExp)
             {
                 lastExp = p.Exp;
                 float r = p.Level >= Leveling.MaxLevel ? 1f : Leveling.ProgressRatio(p.Level, p.Exp);
-                exp.Set(r);
+                setExp(r);
                 int tenths = Mathf.FloorToInt(r * 1000f);
                 if (tenths != lastTenths) { lastTenths = tenths; expText.text = p.Level >= Leveling.MaxLevel ? "MAX" : (tenths / 10) + "." + (tenths % 10) + "%"; }
             }

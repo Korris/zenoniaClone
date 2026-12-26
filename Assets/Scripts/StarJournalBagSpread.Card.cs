@@ -15,8 +15,10 @@ namespace ZenoniaProto
     public sealed partial class StarJournalBagSpread
     {
         static readonly string[] CardStats = { "ATK", "DEF", "HP", "Crit", "Speed", "MP" };
-        const float StatsX = 250f, StatsY = 538f, StatRow = 21f;
+        const float StatsX = 90f, StatsY = 76f, StatRow = 21f; // card-local (the card box is 395 x 148, top-left origin)
+        const float CardW = 395f, CardH = 148f, CardEquipX = 160f, CardEquipY = 462f;
 
+        RectTransform cardRoot;
         StarJournalCell cardIcon;
         Text cardName, cardInfo, cardCompare, cardHint;
         readonly Text[] statLabel = new Text[3], statValue = new Text[3], statDiff = new Text[3];
@@ -24,31 +26,48 @@ namespace ZenoniaProto
         U.ArtButton primary;
         Image enhanceBtn, discardBtn;
 
+        /// <summary>
+        /// The item card is ONE object that lives on whichever sub-page shows (Equipment: at the foot; Bag: under the grid), so the selected item's compare / Equip / Enhance / Discard
+        /// are always at hand (the portrait notebook never needs a trip to the Equipment page to equip). Built on the Left root, moved by PlaceCard.
+        /// </summary>
         void BuildCard(RectTransform left)
         {
-            U.Img(left, "Card", 160f, 462f, 395f, 148f, "card-compare", false, 0.5f);
-            U.Img(left, "Pin", 165f, 452f, 30f, 30f, "pin");
-            cardIcon = new StarJournalCell(left, "CardIcon", 174f, 490f, 72f, 72f, "slot-item", null);
+            cardRoot = UiKit.Rect(left, "ItemCard", CardEquipX, CardEquipY, CardW, CardH);
+            RectTransform c = cardRoot;
+            U.Img(c, "Card", 0f, 0f, CardW, CardH, "card-compare", false, 0.5f);
+            U.Img(c, "Pin", 5f, -10f, 30f, 30f, "pin");
+            cardIcon = new StarJournalCell(c, "CardIcon", 14f, 28f, 72f, 72f, "slot-item", null);
             cardIcon.Back.enabled = false; // R1 B04: the icon stands on the card itself, like Tide Star
-            cardName = U.Txt(left, "Name", StatsX, 470f, 292f, 27f, "", 25, U.RareInk, TextAnchor.MiddleLeft, RoSoftTheme.ExtraBold);
+            cardName = U.Txt(c, "Name", StatsX, 8f, 292f, 27f, "", 25, U.RareInk, TextAnchor.MiddleLeft, RoSoftTheme.ExtraBold);
             U.Fit(cardName, 16, 26);
-            cardInfo = U.Txt(left, "Info", StatsX, 498f, 292f, 19f, "", 16, U.TextSoft, TextAnchor.MiddleLeft, RoSoftTheme.Bold);
-            cardCompare = U.Txt(left, "Compare", StatsX, 518f, 178f, 18f, "", 15, U.TextSoft, TextAnchor.MiddleLeft, RoSoftTheme.Body, FontStyle.Italic);
+            cardInfo = U.Txt(c, "Info", StatsX, 36f, 292f, 19f, "", 16, U.TextSoft, TextAnchor.MiddleLeft, RoSoftTheme.Bold);
+            cardCompare = U.Txt(c, "Compare", StatsX, 56f, 178f, 18f, "", 15, U.TextSoft, TextAnchor.MiddleLeft, RoSoftTheme.Body, FontStyle.Italic);
             U.Fit(cardCompare, 11, 15); // stops before the Equip button
             for (int i = 0; i < 3; i++)
             {
                 float y = StatsY + i * StatRow;
-                statLabel[i] = U.Txt(left, "StatL" + i, StatsX, y, 178f, StatRow, "", 16, U.Text, TextAnchor.UpperLeft, RoSoftTheme.Bold);
+                statLabel[i] = U.Txt(c, "StatL" + i, StatsX, y, 178f, StatRow, "", 16, U.Text, TextAnchor.UpperLeft, RoSoftTheme.Bold);
                 statLabel[i].horizontalOverflow = HorizontalWrapMode.Wrap; // a potion blurb wraps over the three rows
-                statValue[i] = U.Txt(left, "StatV" + i, StatsX + 84f, y, 46f, StatRow, "", 18, U.Text, TextAnchor.MiddleRight, RoSoftTheme.ExtraBold);
-                statDiff[i] = U.Txt(left, "StatD" + i, StatsX + 138f, y, 50f, StatRow, "", 18, U.Positive, TextAnchor.MiddleLeft, RoSoftTheme.ExtraBold);
+                statValue[i] = U.Txt(c, "StatV" + i, StatsX + 84f, y, 46f, StatRow, "", 18, U.Text, TextAnchor.MiddleRight, RoSoftTheme.ExtraBold);
+                statDiff[i] = U.Txt(c, "StatD" + i, StatsX + 138f, y, 50f, StatRow, "", 18, U.Positive, TextAnchor.MiddleLeft, RoSoftTheme.ExtraBold);
             }
             for (int i = 0; i < totals.Length; i++)
-                totals[i] = U.Txt(left, "Total" + i, 190f + (i % 2) * 180f, 492f + (i / 2) * 32f, 170f, 28f, "", 17, U.Text, TextAnchor.MiddleLeft, RoSoftTheme.ExtraBold);
-            cardHint = U.Txt(left, "Hint", 190f, 470f, 350f, 22f, "", 16, U.TextSoft, TextAnchor.MiddleLeft, RoSoftTheme.Bold, FontStyle.Italic);
-            primary = new U.ArtButton(left, "Primary", 432f, 528f, 112f, 44f, "btn-primary", "btn-primary-disabled", "Equip", 22, Activate);
-            enhanceBtn = IconButton(left, "Enhance", 434f, 575f, "icon-enhance", Enhance);
-            discardBtn = IconButton(left, "Discard", 493f, 575f, "icon-discard", Discard);
+                totals[i] = U.Txt(c, "Total" + i, 30f + (i % 2) * 180f, 30f + (i / 2) * 32f, 170f, 28f, "", 17, U.Text, TextAnchor.MiddleLeft, RoSoftTheme.ExtraBold);
+            cardHint = U.Txt(c, "Hint", 30f, 8f, 350f, 22f, "", 16, U.TextSoft, TextAnchor.MiddleLeft, RoSoftTheme.Bold, FontStyle.Italic);
+            primary = new U.ArtButton(c, "Primary", 272f, 66f, 112f, 44f, "btn-primary", "btn-primary-disabled", "Equip", 22, Activate);
+            enhanceBtn = IconButton(c, "Enhance", 274f, 113f, "icon-enhance", Enhance);
+            discardBtn = IconButton(c, "Discard", 333f, 113f, "icon-discard", Discard);
+        }
+
+        /// <summary>Puts the item card on the Equipment page (`bag` false) or under the Bag grid; explorer style only, the two-page books keep it on the Left page.</summary>
+        void PlaceCard(bool bag)
+        {
+            if (cardRoot == null || !AstralJournalArt.Explorer) return;
+            RectTransform page = bag ? Right : Left;
+            if (cardRoot.parent != page) cardRoot.SetParent(page, false);
+            float x = bag ? BagPageX + (BagPageW - CardW) * 0.5f : CardEquipX, y = bag ? BagCardY : CardEquipY;
+            cardRoot.anchoredPosition = new Vector2(x, -y);
+            cardRoot.SetAsLastSibling();
         }
 
         static Image IconButton(RectTransform parent, string name, float x, float y, string icon, System.Action onClick)

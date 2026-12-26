@@ -76,7 +76,18 @@ namespace ZenoniaProto
             for (int i = 0; i < SwingAnims.Length; i++) if (SwingSheets[i] == null) SwingSheets[i] = Sheet(SwingAnims[i]);
         }
 
-        static Sprite[][] Sheet(string anim) { return SpriteSheet.Grid("Sprites/" + HeroClassDef.Assassin.SheetFolder + "/" + anim, GameConfig.FramePx, GameConfig.FramePx, GameConfig.FramePpu, new Vector2(0.5f, 0f)); }
+        /// <summary>The clone's body: the Assassin's Astral Kin wolf still (the human assassin sheets were removed 22/12/2026), one frame for
+        /// every facing row, at the hero's on-screen size. `anim` is kept for the callers (idle / walk / swing all show the still).</summary>
+        static Sprite[][] Sheet(string anim)
+        {
+            Texture2D t = Resources.Load<Texture2D>("Sprites/astral-kin/" + AstralKinDemo.FigureFor(HeroClassDef.Assassin));
+            if (t == null) return null;
+            float ppu = 19.35f * MapUnitScale.SunshoreUnits / Mathf.Max(0.01f, MapUnitScale.Current);
+            Sprite s = Sprite.Create(t, new Rect(0, 0, t.width, t.height), new Vector2(0.5f, 0f), ppu);
+            var rows = new Sprite[4][];
+            for (int r = 0; r < 4; r++) rows[r] = new[] { s };
+            return rows;
+        }
 
         void Begin(SkillContext ctx)
         {

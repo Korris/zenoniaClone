@@ -213,6 +213,21 @@ namespace ZenoniaProto
             return Mathf.Clamp(idleSeq[idleStep], 0, idleData.frames.Length - 1);
         }
 
+        /// <summary>Data frame index of the idle trick (special) playing now, -1 during the plain loop / walking. The R5 overlay
+        /// (MechanicV4IdleTest.Overlay) shows its repainted key poses on THIS timeline, so the sneeze cloud / sword-impact fx fired by
+        /// FireIdleFx land at the same moment and spot as the pose (25/12/2026, user: "2 cái trò vui bị lệch").</summary>
+        public int IdleTrickFrame
+        {
+            get { return idleData == null || idleSeq == null || idleSeq == idleData.loop || idleStep >= idleSeq.Length ? -1 : idleSeq[idleStep]; }
+        }
+
+        /// <summary>Layered idle motion of this frame, read by the R5 overlay: eased tween 0..1 to the next key, lean (deg CCW),
+        /// squash about the soles (x, y incl. breathing), the next key's data frame (-1 = back to the loop).</summary>
+        public float IdleTween { get; private set; }
+        public float IdleLean { get; private set; }
+        public Vector2 IdleSquash { get; private set; } = Vector2.one;
+        public int IdleNextTrickFrame { get; private set; } = -1;
+
         /// <summary>The frame after the current step (next in the sequence; the loop start after the last step).</summary>
         IdleFrame IdleNextFrame()
         {
@@ -432,6 +447,9 @@ namespace ZenoniaProto
             float swordAngle = Mathf.LerpUnclamped(cur.swordAngle, nxt.swordAngle, t);
             float headRot = Mathf.LerpUnclamped(cur.headRot, nxt.headRot, t), tailRot = Mathf.LerpUnclamped(cur.tailRot, nxt.tailRot, t);
             float lean = Mathf.LerpUnclamped(cur.lean, nxt.lean, t);
+            // for the R5 overlay (MechanicV4IdleTest): the same tween / squash / lean / breathing as these layers ("chuyển cảnh gượng gạo")
+            IdleTween = t; IdleLean = lean; IdleSquash = new Vector2(sq[0], sq[1] * (1f + (breathHeight - 1f) * 1.2f));
+            IdleNextTrickFrame = idleStep + 1 < idleSeq.Length ? idleSeq[idleStep + 1] : -1;
             float hipY = hip[1];
             dropPose = Vector4.zero;
             if (idleData.specials != null && idleData.specials.Length > 0 && idleSeq == idleData.specials[0].frames)

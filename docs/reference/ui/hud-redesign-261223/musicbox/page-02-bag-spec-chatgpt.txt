@@ -1,0 +1,193 @@
+ChatGPT đã nói:
+02 — Bag & Equipment | Celestial Music Box
+
+Tiếp theo là túi đồ và trang bị. Tôi giữ hai khay, ưu tiên thao tác nhanh và nhìn rõ vật phẩm.
+
+Khu vực
+
+	
+
+X, Y (1280×720)
+
+	
+
+Rộng × Cao
+
+	
+
+Font size
+
+
+
+
+Tiêu đề Equipment
+
+	
+
+340, 201
+
+	
+
+220 × 28
+
+	
+
+22 Bold
+
+
+
+
+Nhân vật toàn thân
+
+	
+
+370, 240
+
+	
+
+160 × 190
+
+	
+
+—
+
+
+
+
+8 ô trang bị
+
+	
+
+Hai bên nhân vật
+
+	
+
+44 × 44/ô
+
+	
+
+12
+
+
+
+
+Thẻ chi tiết item
+
+	
+
+285, 440
+
+	
+
+330 × 94
+
+	
+
+13–16
+
+
+
+
+Tiêu đề Bag
+
+	
+
+665, 201
+
+	
+
+200 × 28
+
+	
+
+22 Bold
+
+
+
+
+Số ô đã dùng + Sort
+
+	
+
+875, 205
+
+	
+
+120 × 24
+
+	
+
+13
+
+
+
+
+6 bộ lọc
+
+	
+
+665, 238
+
+	
+
+330 × 48
+
+	
+
+13
+
+
+
+
+Lưới đồ 7×5
+
+	
+
+680, 296
+
+	
+
+300 × 214
+
+	
+
+12
+
+
+
+
+Phân trang
+
+	
+
+780, 513
+
+	
+
+100 × 24
+
+	
+
+14
+
+
+
+
+Tiền tệ
+
+	
+
+665, 550
+
+	
+
+330 × 24
+
+	
+
+15 Bold
+
+Phím Bag màu xanh ngọc, sáu phím còn lại màu ngà. Giữ chất liệu gỗ, giấy kem và đồng thau của Profile. Các thông số trên là mục tiêu bố cục, cần căn lại theo kích thước khay thực tế trong Unity.
+
+Lưới đồ đã đúng 7×5 và đủ 8 ô trang bị. Khi dựng Unity cần bổ sung nút Sort và đồng nhất màu hai tiêu đề.
+

@@ -17,8 +17,8 @@ namespace ZenoniaProto
         /// <summary>Resting brightness of a small maintained sign (Guardian halo; RO3 rule 10: 15-30 % of the cast).</summary>
         public const float Rest = 0.28f;
         const float FadeInMs = 250f, DissolveMs = 300f, GraceMs = 1500f, HitFlashMs = 150f;
-        // World units: hero body 20.5 tall (HeroLayeredSet.BodyUnits), ~15 wide; ribbon 1.25 wide = ~4 px at 1280x720 (0.3 units / px)
-        const float HeroH = HeroLayeredSet.BodyUnits, HeroW = 15f, Depth = 0.42f;
+        // World units: hero body 20.5 tall (HeroRenderer.BodyUnits), ~15 wide; ribbon 1.25 wide = ~4 px at 1280x720 (0.3 units / px)
+        const float HeroH = HeroRenderer.BodyUnits, HeroW = 15f, Depth = 0.42f;
         const float AtkY = 0.42f * HeroH, AtkRx = 0.6f * HeroW, DefY = 0.56f * HeroH, DefRx = 0.65f * HeroW;
         const float AtkTurnsPerMs = -1f / 6000f, DefTurnsPerMs = 1f / 8000f;  // clockwise from above = the angle decreases
         const float MoteEveryMs = 650f;

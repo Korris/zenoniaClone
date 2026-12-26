@@ -23,6 +23,7 @@ namespace ZenoniaProto
             { "frostfang", new Info { Element = "Frost", Badge = "mount-el-ice", Aura = "Ice Shards", AuraLine = "Glittering ice shards swirl around its stride.", Tint = RoSoftTheme.Hex("#3F86D6") } },
             { "drake", new Info { Element = "Storm", Badge = "mount-el-storm", Aura = "Jagged Lightning", AuraLine = "Lightning crackles along its legs and spine.", Tint = RoSoftTheme.Hex("#2F7EC4") } },
             { "kirin", new Info { Element = "Void", Badge = "mount-el-void", Aura = "Void Swirl Trails", AuraLine = "Violet void trails spiral behind every step.", Tint = RoSoftTheme.Hex("#8A58C4") } },
+            { "aurora", new Info { Element = "Aurora", Badge = null, Aura = "No aura", AuraLine = "A shared star unicorn: every class can ride it. Nods off now and then.", Tint = RoSoftTheme.Hex("#9B7BD8") } },
             { "boar", new Info { Element = "Nature", Badge = null, Aura = "No aura", AuraLine = "A sturdy forest boar. Free, always yours.", Tint = RoSoftTheme.Hex("#648D56") } },
             { "galebeak", new Info { Element = "Wind", Badge = null, Aura = "No aura", AuraLine = "A swift highland runner. Bought once with gold, shared by your account.", Tint = RoSoftTheme.Hex("#2E9E8F") } },
             { "stag", new Info { Element = "Moonblossom", Badge = null, Aura = "No aura", AuraLine = "A gentle shrine stag. Bought once with gold, shared by your account.", Tint = RoSoftTheme.Hex("#B07FB8") } },

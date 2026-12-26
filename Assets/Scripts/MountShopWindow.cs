@@ -52,7 +52,7 @@ namespace ZenoniaProto
             instance.ToastsOnTop();
             instance.FitToCanvas();
             instance.minePage = false;
-            instance.selected = RpgSession.Player.PickedMount.IsPremium ? RpgSession.Player.PickedMount : MountRules.Get("leon");
+            instance.selected = RpgSession.Player.PickedMount; // 24/12: the unicorn is the only mount (MountRules.All)
             instance.shownState = -1;
             if (!NetMode.IsOffline) PetActions.Send(InvOp.GemShopBuy, PlayerRpg.RefreshSlot); // re-read the wallet: gems granted while online show up now
             instance.Refresh();

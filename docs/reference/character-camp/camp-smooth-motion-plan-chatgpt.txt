@@ -1,0 +1,886 @@
+chỉ trả lời kế hoạch.
+44s 동안 처리함
+ChatGPT 답변:
+CREATE CHARACTER — Animation Production Plan V2.0
+
+Mình đã xem kỹ hai sprite sheet Cleric và Warrior bạn gửi. Mình nghĩ đây là lúc nên thay đổi phương pháp sản xuất animation cho toàn bộ màn trại.
+
+Phần thiết kế nhân vật hiện tại rất đẹp, hoàn toàn có thể giữ lại. Vấn đề nằm ở cách tạo chuyển động.
+
+Trong sheet Cleric, khi nhân vật đưa tay lấy hoa, hình dáng bím tóc, đường viền tay áo, kích thước khuôn mặt và hoa văn trên váy cũng thay đổi theo. Warrior cũng gặp tình trạng tương tự với bờm tóc, cổ lông và áo choàng.
+
+Khi phát liên tục, mắt người chơi nhận ra những thay đổi này ngay cả khi chúng chỉ lệch vài pixel. Đây là hiện tượng line boiling và temporal inconsistency.
+
+Tăng FPS hay cross-fade sẽ không giải quyết được nguyên nhân gốc.
+
+1. Phương pháp mình lựa chọn
+Hybrid 2D Puppet Animation
+
+Kết hợp bốn kỹ thuật sau.
+
+Kỹ thuật	Ứng dụng
+Cut-out animation	Đầu, thân, cánh tay, bàn tay, đạo cụ
+Skeletal animation	Vai, khuỷu tay, cổ tay, cổ, chuỗi xương đuôi
+Mesh deformation	Tóc, tai, đuôi, áo choàng, võng
+Sprite swapping	Chớp mắt, biểu cảm miệng, ngón tay, trang sách
+
+Mỗi nhân vật chỉ có một bản vẽ gốc duy nhất, được tách thành nhiều bộ phận. Unity điều khiển các bộ phận đó liên tục theo thời gian.
+
+Tất cả hoa văn, đường nét, màu tóc, khuôn mặt đều lấy từ cùng bản vẽ gốc.
+
+So sánh các phương án
+Phương pháp	Độ mượt	Giữ thiết kế	Công sản xuất	Phù hợp
+Sprite sheet AI hiện tại	4/10	5/10	Thấp	4/10
+Sprite sheet vẽ tay 24 FPS	9/10	9/10	Rất cao	6/10
+Video loop	9/10	7/10	Trung bình	5/10
+Cut-out đơn thuần	8/10	10/10	Thấp	8/10
+Spine 2D	10/10	10/10	Trung bình	9/10
+Live2D Cubism	10/10	10/10	Cao	8/10
+Unity 2D Animation	9/10	10/10	Trung bình	8.5/10
+Hybrid Puppet bằng C# + UI Mesh	9.5/10	10/10	Trung bình	10/10
+
+Đây là đánh giá của mình cho riêng màn trại của bạn.
+
+Tại sao mình chọn C# + UI Mesh?
+
+Vì game của bạn có những đặc điểm rất thuận lợi.
+
+Sáu nhân vật luôn ngồi ở vị trí cố định.
+Không cần quay tám hướng.
+Không cần thay trang phục trong màn trại.
+Không cần animation chiến đấu phức tạp.
+Đã sử dụng Unity UI Canvas.
+Bạn có thể tự viết C#.
+Các chuyển động đều có biên độ tương đối nhỏ.
+
+Unity 2D Animation có hệ thống Sprite Skin và bone weighting rất phù hợp với nhân vật dùng SpriteRenderer. Tuy nhiên, màn hình hiện tại sử dụng uGUI Canvas nên mình ưu tiên điều khiển trực tiếp RectTransform và mesh của UI để giảm số thành phần cần tích hợp. 
+docs.unity3d.com
+
+Mình sẽ xây dựng một hệ thống animation nhỏ dùng chung cho sáu nhân vật, có những khả năng tương tự phần cần thiết của Spine và Live2D.
+
+Không cần mua plugin ở giai đoạn này.
+
+2. Quy chuẩn sản xuất asset mới
+2.1. Giữ lại những gì đã làm
+Asset hiện tại	Xử lý
+CC_Beach	Giữ nguyên
+CC_Hearth	Giữ nguyên
+CC_Flame	Giữ nguyên flipbook
+CC_Arrow	Giữ nguyên
+CC_Crab	Giữ tạm, nâng cấp sau
+CC_Journal và UI	Giữ nguyên
+6 hero sprite sheet	Dùng làm tham chiếu thiết kế và chuyển động
+6 hero đứng SC_Hero	Dùng đối chiếu thiết kế
+
+Lửa là hiệu ứng có hình dạng biến đổi tự nhiên nên vẫn rất phù hợp với flipbook.
+
+2.2. Quy chuẩn kích thước
+
+Mình đề xuất sản xuất asset ở độ phân giải gấp đôi kích thước sheet cũ.
+
+Thông số	Giá trị
+Reference Resolution	1670×941
+Khung thiết kế hero	768×768
+Khung Assassin	1024×640
+Hệ số hiển thị ban đầu	0.5
+Pivot gốc hero	(0.5, 0.1)
+Animation	Nội suy theo thời gian
+FPS mục tiêu	60 FPS
+FPS tối thiểu thiết kế	30 FPS
+Định dạng sản xuất	PNG RGB nền key
+Định dạng sau tách nền	PNG RGBA
+Filter Mode	Bilinear
+Mip Maps	Off
+Mesh Type cho sprite UI	Full Rect
+
+Khi ghép vào scene, giữ nguyên kích thước hiển thị thực tế của các hero hiện tại.
+
+Màu key
+Hero	Key
+Warrior	#00FF00
+Battlemage	#00FF00
+Archer	#FF00FF
+Assassin	#00FF00
+Cleric	#FF00FF
+Mechanic	#00FF00
+
+Riêng Mechanic mình chọn xanh lá để bảo vệ tóc hồng và tai thỏ. Phần trang phục xanh ngọc cần kiểm tra khi tách nền.
+
+Không tách nền bằng cách xoá toàn bộ pixel gần màu key theo một ngưỡng quá rộng.
+
+2.3. Quy tắc quan trọng nhất khi vẽ
+
+Mỗi hero cần một ảnh Master Pose hoàn chỉnh trước.
+
+Ví dụ Cleric sẽ được vẽ đúng một lần trong tư thế ngồi đan vòng hoa.
+
+Sau đó mới tiến hành tách lớp từ chính Master Pose.
+
+Tách đầu khỏi thân.
+Vẽ bù phần cổ bị đầu che.
+Tách cánh tay khỏi áo.
+Vẽ bù phần váy bị tay che.
+Tách tóc khỏi vai.
+Vẽ bù phần vai bên dưới tóc.
+Tách mắt và miệng thành lớp biểu cảm riêng.
+
+Tuyệt đối không yêu cầu AI vẽ lại độc lập từng bộ phận từ đầu. Đây chính là rủi ro lớn nhất dẫn tới sai thiết kế lần nữa.
+
+Các phần bị che phải được vẽ dư tại khớp nối.
+
+Khớp	Phần vẽ chồng ở độ phân giải 2×
+Đầu – cổ	24–36 px
+Vai – cánh tay	24–32 px
+Khuỷu tay	18–24 px
+Cổ tay	12–18 px
+Tóc – đầu	20–32 px
+Đuôi – thân	28–40 px
+Áo choàng – vai	24–36 px
+
+Nhờ vậy khi xoay tay hoặc nghiêng đầu sẽ không xuất hiện khe hở.
+
+3. Kiến trúc animation trong Unity
+
+Mỗi hero là một Prefab, có một controller riêng và sử dụng chung thư viện chuyển động.
+
+3.1. Cấu trúc xương
+
+Ví dụ cấu trúc logic của Warrior.
+
+Đây là quan hệ chuyển động. Thứ tự hiển thị các lớp sẽ được quản lý riêng để xử lý trường hợp tay đưa ra trước áo hoặc đạo cụ đi sau bàn tay.
+
+3.2. Các module C# dùng chung
+Module	Nhiệm vụ
+CampHeroRig	Quản lý toàn bộ bộ phận
+CampMotionPlayer	Chạy timeline và nội suy
+CampBreathing	Thở bằng chuyển động ngực, vai
+CampBlink	Chớp mắt
+CampLookAt	Điều khiển hướng nhìn
+CampHairDeformer	Tóc, tai, đuôi
+CampArmIK	Điều khiển tay theo điểm đích
+CampMeshImage	Biến dạng mesh UI
+CampPropAttachment	Gắn hoa, bánh, cờ lê, xiên
+CampActionDirector	Điều phối hành động sáu hero
+CampSelectionReaction	Phản ứng khi chọn class
+
+Phần mesh có thể sử dụng MaskableGraphic, OnPopulateMesh(VertexHelper) và cập nhật các đỉnh khi cần.
+
+3.3. Chuyển động sẽ chia thành ba tầng
+Tầng 1 — Sự sống
+
+Luôn hoạt động.
+
+Thở.
+Chớp mắt.
+Chuyển hướng nhìn nhẹ.
+Tóc và tai dao động.
+Tầng 2 — Hành động chính
+Warrior nướng xiên.
+Cleric đan hoa.
+Battlemage đọc sách.
+Mechanic sửa bánh răng.
+Assassin ngủ.
+Archer đưa bánh cho cua.
+Tầng 3 — Phản ứng đặc biệt
+
+Chỉ thỉnh thoảng xuất hiện hoặc khi người chơi chọn hero.
+
+Ví dụ Warrior mỉm cười, Archer vẫy tai, Assassin mở một mắt.
+
+Ba tầng này chạy độc lập với nhau để tránh cảm giác sáu nhân vật là sáu đoạn video lặp.
+
+4. Danh sách asset cần sản xuất
+
+Quy ước mã asset mới là CCP_ — Create Character Puppet.
+
+Mỗi dòng dưới đây là một PNG riêng, ngoại trừ các sheet biểu cảm.
+
+Quy ước pivot
+
+Tính theo chuẩn Unity, gốc dưới trái.
+(0.5, 0.5) là tâm.
+Kích thước là khung PNG sản xuất dự kiến, đã bao gồm khoảng đệm.
+Pivot là vị trí khớp xoay dự kiến trong khung PNG, có thể hiệu chỉnh sau khi tách Master Pose.
+Trái/phải được tính theo phía người xem.
+Các thông số chuyển động ở phần sau tính theo pixel hiển thị 1×.
+5. Hero 01 — Warrior 🦁
+Hành động
+
+Ngồi trên khúc gỗ, đưa xiên ra gần lửa, xoay nhẹ, nâng lên ngắm rồi mỉm cười.
+
+Mình chọn Warrior làm hero thử nghiệm đầu tiên vì có đủ tóc, tai, đuôi, áo choàng và tay cầm đạo cụ nhưng cấu trúc tương đối dễ kiểm soát.
+
+5.1. Asset
+
+Toàn bộ sử dụng key #00FF00.
+
+Mã CCP_WAR_	Nội dung	PNG	Pivot
+01_Base	Khúc gỗ và kiếm	576×384	.50,.10
+02_Legs	Hông, chân, ủng	384×288	.45,.78
+03_Torso	Thân và giáp	320×288	.50,.15
+04_Cape	Áo choàng xanh	448×384	.70,.85
+05_Collar	Cổ lông kem	352×160	.50,.42
+06_Head	Đầu, mặt nền, tóc chính	352×320	.52,.16
+07_Hair	Các lọn tóc chuyển động	352×288	.50,.55
+08_EarL	Tai trái	112×112	.65,.20
+09_EarR	Tai phải	112×112	.35,.20
+10_Eyes	4 trạng thái mắt	640×80	.50,.50
+11_Mouth	3 trạng thái miệng	192×48	.50,.50
+12_ArmBack	Tay phía sau	224×176	.22,.75
+13_UpperArm	Bắp tay cầm xiên	176×144	.18,.68
+14_Forearm	Cẳng tay	176×128	.16,.50
+15_Hand	Găng tay nắm xiên	96×96	.24,.46
+16_Skewer	Xiên và ba viên thức ăn	288×112	.10,.50
+17_Tail	Đuôi sư tử hoàn chỉnh	224×240	.82,.25
+
+Tổng 17 PNG.
+
+5.2. Chuyển động phụ
+Bộ phận	Chuyển động	Chu kỳ
+Thân	Nâng 1.6 px, nghiêng ±0.6°	3.5 s
+Đầu	Gật ±1.5°	4.2 s
+Tóc	Đầu lọn lệch 1.5–2.5 px	3.8 s
+Tai	Giật 4–7° rồi về	Ngẫu nhiên 5–10 s
+Đuôi	Gốc ±4°, chóp ±12°	4.6 s
+Áo choàng	Mép dưới lệch 2 px	5.2 s
+Cổ lông	Theo vai, trễ 0.08 s	Theo thân
+Chân, kiếm, gỗ	Đứng yên	—
+5.3. Timeline nướng xiên
+
+Thời lượng hành động 6.4 giây.
+
+Thời gian	Hành động
+0.00–0.80	Giữ xiên chếch lên khoảng 28°, nhìn vào thức ăn
+0.80–1.65	Hạ xiên xuống gần lửa, duỗi tay 28 px
+1.65–2.70	Giữ xiên gần ngang, xoay cổ tay ±5°
+2.70–3.40	Đưa xiên gần thêm 5 px, cúi đầu 3°
+3.40–4.30	Thu tay 24 px, nâng xiên lên 32°
+4.30–4.85	Nhắm mắt, nghiêng đầu gần thức ăn
+4.85–5.45	Mở miệng cười, tai nhấc nhẹ
+5.45–6.40	Trở về tư thế ban đầu
+
+Sau mỗi vòng, nghỉ ngẫu nhiên 1.5–4 giây.
+
+Tay và xiên phải được gắn với nhau. Khi thay đổi góc bàn tay, xiên luôn đi theo điểm nắm.
+
+6. Hero 02 — Cleric 🦌
+Hành động
+
+Ngồi đan vòng hoa, đưa tay lấy hoa từ giỏ, cài hoa vào vòng rồi nâng lên ngắm.
+
+Đây là hero khó nhất trong sáu nhân vật vì cần hai tay phối hợp chính xác.
+
+6.1. Asset
+
+Toàn bộ sử dụng key #FF00FF.
+
+Mã CCP_CLE_	Nội dung	PNG	Pivot
+01_DressBase	Váy, chân, phần tiếp đất	608×288	.50,.10
+02_Torso	Thân áo	288×272	.50,.15
+03_Cape	Áo choàng xanh ngọc	400×352	.72,.84
+04_Head	Mặt và tóc chính	352×288	.52,.15
+05_Antlers	Hai sừng vàng	320×192	.50,.18
+06_EarL	Tai trái	144×96	.85,.50
+07_EarR	Tai phải	112×96	.18,.50
+08_Braid	Bím tóc dài	240×416	.66,.90
+09_HairFront	Tóc mái, tóc mai	320×224	.50,.80
+10_Lily	Hoa lily trên tóc	128×128	.45,.40
+11_Eyes	4 trạng thái mắt	640×80	.50,.50
+12_Mouth	3 trạng thái miệng	192×48	.50,.50
+13_HoldUpper	Bắp tay giữ vòng	176×176	.30,.82
+14_HoldSleeve	Cẳng tay và tay áo giữ vòng	192×208	.32,.75
+15_HoldHand	Bàn tay giữ vòng	96×96	.23,.46
+16_PickUpper	Bắp tay lấy hoa	176×176	.22,.75
+17_PickSleeve	Cẳng tay và tay áo rộng	224×208	.20,.58
+18_PickHand	Tay mở, kẹp, giữ hoa	288×96	.22,.50
+19_Wreath	Vòng hoa	208×176	.50,.50
+20_BasketBack	Giỏ hoa phía sau	224×208	.50,.10
+21_BasketFront	Mép giỏ, hoa tiền cảnh	224×144	.50,.10
+22_Flower	Bông hoa được nhặt	80×112	.50,.15
+
+Tổng 22 PNG.
+
+6.2. Chuyển động phụ
+Bộ phận	Chuyển động	Chu kỳ
+Thân	Nâng 1.3 px, nghiêng ±0.5°	4.1 s
+Đầu	Gật ±1.6°	4.8 s
+Bím tóc	Gốc ±1°, giữa ±2°, đuôi ±3.5°	5.2 s
+Tai	Hạ 4° rồi nâng lại	7–13 s
+Sừng	Theo đầu tuyệt đối	—
+Hoa lily	Lắc ±1.2°, trễ 0.1 s	Theo đầu
+Tóc mái	Lệch tối đa 1.5 px	4.5 s
+Váy, chân, giỏ	Cố định	—
+
+Sừng không tự dao động độc lập vì sẽ tạo cảm giác sừng làm bằng cao su.
+
+6.3. Timeline đan hoa
+
+Thời lượng 9.2 giây.
+
+Thời gian	Hành động
+0.00–1.00	Nhìn xuống vòng hoa, hai tay giữ vòng
+1.00–1.45	Mắt chuyển sang giỏ, đầu theo sau
+1.45–2.35	Tay lấy hoa rời vòng, vươn về giỏ
+2.35–2.80	Ngón tay kẹp cuống hoa
+2.80–3.80	Nhấc hoa lên khoảng 55–70 px
+3.80–4.55	Đưa hoa tới vòng, đầu cúi 3°
+4.55–5.40	Cài hoa, cổ tay xoay 8°
+5.40–6.10	Hai tay chỉnh vòng, vòng nghiêng 4°
+6.10–7.20	Nâng vòng lên 24 px
+7.20–8.10	Mỉm cười, nhắm mắt nhẹ
+8.10–9.20	Hạ vòng về vị trí ban đầu
+
+Nghỉ 2–5 giây trước lần tiếp theo.
+
+6.4. Cách xử lý bông hoa
+
+Đây là chi tiết rất quan trọng.
+
+Bông hoa sẽ là một object riêng và thay đổi parent theo từng thời điểm.
+
+Thời điểm	Parent
+Trước khi nhặt	Basket
+Khi kẹp hoa	PickHand
+Khi cài hoa	Wreath
+Khi tay che vị trí cài	Đồng bộ lại với hoa đã vẽ trên vòng
+
+Khi đổi parent phải giữ nguyên vị trí hiển thị tại thời điểm chuyển.
+
+Không để hoa biến mất giữa không trung hoặc xuất hiện hai bông chồng nhau.
+
+7. Hero 03 — Battlemage 🐱
+Hành động
+
+Đọc sách, mắt di chuyển theo dòng chữ, lật trang, thỉnh thoảng tai mèo giật nhẹ.
+
+7.1. Asset
+
+Key #00FF00.
+
+Mã CCP_BAT_	Nội dung	PNG	Pivot
+01_Base	Chồng sách và trượng	352×640	.50,.10
+02_Legs	Chân, váy dưới	512×272	.50,.15
+03_Torso	Thân áo	304×272	.50,.15
+04_Cape	Áo choàng tím	544×352	.50,.85
+05_Head	Đầu và khuôn mặt	352×320	.50,.15
+06_Hair	Tóc mái và tóc bên	352×272	.50,.72
+07_EarL	Tai trái	144×160	.60,.15
+08_EarR	Tai phải	144×160	.40,.15
+09_StarPendant	Trang sức tóc	96×192	.50,.88
+10_Eyes	4 trạng thái mắt	640×80	.50,.50
+11_Mouth	3 trạng thái	192×48	.50,.50
+12_ArmHold	Tay đỡ sách	208×176	.18,.72
+13_ArmTurn	Bắp tay lật trang	176×160	.18,.70
+14_Forearm	Cẳng tay lật trang	176×128	.16,.50
+15_Hand	Tay lật trang	96×96	.20,.50
+16_Book	Bìa sách và thân sách	288×224	.50,.20
+17_Page	Trang giấy lật hai mặt	144×176	.05,.50
+18_Tail	Đuôi mèo	224×288	.75,.15
+
+Tổng 18 PNG.
+
+7.2. Chuyển động
+Bộ phận	Biên độ	Chu kỳ
+Thân	1.2 px	3.8 s
+Đầu	±1.3°	5.2 s
+Mắt đọc sách	Ngang 2 px, xuống 1 px	1.8–2.6 s
+Tai	Giật 6–9°	4–11 s
+Trang sức	±4°	3.8 s
+Đuôi	Gốc ±3°, ngọn ±15°	5.6 s
+Tóc	1.5–2 px	4.4 s
+Sách	Nâng 1 px, nghiêng ±0.6°	Theo tay
+7.3. Timeline lật sách
+Thời gian	Hành động
+0.0–3.8	Đọc sách
+3.8–4.3	Tay di chuyển tới góc trang
+4.3–4.6	Kẹp mép giấy
+4.6–5.35	Lật trang
+5.35–5.65	Giấy hạ xuống
+5.65–6.2	Tay về vị trí
+6.2–8.8	Đọc tiếp
+
+Thời gian giữa hai lần lật trang ngẫu nhiên 8–15 giây.
+
+Trang sách cần mesh riêng.
+
+Dùng lưới 8×4, cố định cạnh gáy sách, uốn phần giữa khi lật. Khi đi qua góc 90°, đổi UV sang mặt sau.
+
+Không thu nhỏ Scale X của cả cuốn sách.
+
+8. Hero 04 — Mechanic 🐰
+Hành động
+
+Cầm bánh răng, dùng cờ lê siết, kiểm tra thành quả, tai thỏ nảy nhẹ.
+
+8.1. Asset
+
+Key #00FF00.
+
+Mã CCP_MEC_	Nội dung	PNG	Pivot
+01_Toolbox	Hộp dụng cụ và bánh răng dưới đất	352×240	.50,.10
+02_Legs	Chân và trang phục dưới	432×256	.50,.10
+03_Torso	Thân áo	304×288	.50,.15
+04_Scarf	Khăn vàng	288×160	.50,.62
+05_Head	Khuôn mặt và tóc chính	352×288	.50,.15
+06_Hair	Tóc mái hồng	336×224	.50,.78
+07_Goggles	Kính bảo hộ	272×128	.50,.42
+08_EarUp	Tai dựng	176×288	.50,.12
+09_EarFold	Tai cụp	240×224	.18,.20
+10_Eyes	4 trạng thái	640×80	.50,.50
+11_Mouth	3 trạng thái	192×48	.50,.50
+12_HoldArm	Tay giữ bánh răng	224×208	.25,.75
+13_HoldHand	Bàn tay giữ	96×96	.20,.50
+14_ToolUpper	Bắp tay thao tác	176×160	.20,.72
+15_ToolForearm	Cẳng tay	176×128	.16,.50
+16_ToolHand	Bàn tay cầm cờ lê	96×96	.25,.50
+17_Wrench	Cờ lê	176×96	.22,.50
+18_Gear	Bánh răng	160×160	.50,.50
+19_Tail	Đuôi thỏ	144×144	.75,.45
+
+Tổng 19 PNG.
+
+8.2. Chuyển động
+Bộ phận	Biên độ	Chu kỳ
+Thân	1.8 px	3.1 s
+Đầu	±2°	3.6 s
+Tai dựng	±3.5°	3.4 s
+Chóp tai dựng	Thêm ±5°	Trễ 0.12 s
+Tai cụp	±5°	3.8 s
+Khăn vàng	Mép lệch 2 px	4.5 s
+Đuôi	Lệch 1–2 px	3.2 s
+Kính	Theo đầu	Cố định
+8.3. Timeline sửa bánh răng
+Thời gian	Hành động
+0.00–0.70	Nhìn bánh răng
+0.70–1.25	Đưa cờ lê vào trục
+1.25–1.65	Xoay cờ lê 24°
+1.65–1.95	Nhấc ra, đặt lại
+1.95–2.35	Siết lần hai 22°
+2.35–2.65	Đặt lại cờ lê
+2.65–3.00	Siết lần ba 28°
+3.00–3.45	Tai thỏ nảy nhẹ
+3.45–4.35	Nâng bánh răng 18 px
+4.35–5.10	Nghiêng đầu 5°, cười hài lòng
+5.10–5.80	Trở về tư thế ban đầu
+
+Nghỉ ngẫu nhiên 1.5–3.5 giây.
+
+Bánh răng chỉ xoay khi được nhân vật tác động. Cờ lê khi đang siết phải quay quanh tâm trục bánh răng, bàn tay sẽ được IK kéo theo cán cờ lê.
+
+9. Hero 05 — Assassin 🐺
+Hành động
+
+Ngủ trên võng, thở chậm, võng đung đưa nhẹ, đuôi thỉnh thoảng giật.
+
+Đây là hero cần mesh deformation nhiều nhất.
+
+9.1. Asset
+
+Key #00FF00.
+
+Mã CCP_ASS_	Nội dung	PNG	Pivot
+01_PostL	Cọc và dây trái	240×576	.50,.10
+02_PostR	Cọc và dây phải	240×576	.50,.10
+03_HammockBack	Mặt võng phía sau	800×352	.50,.50
+04_Legs	Chân và giày	384×240	.80,.55
+05_Torso	Thân nằm	352×224	.35,.42
+06_Arms	Hai tay khoanh	288×176	.50,.50
+07_Scarf	Khăn đỏ	336×160	.62,.55
+08_Head	Đầu sói	320×288	.38,.23
+09_Hair	Tóc bạc	320×240	.50,.60
+10_EarL	Tai trái	128×144	.50,.18
+11_EarR	Tai phải	128×144	.50,.18
+12_Eyes	Ngủ, hé mắt, mở mắt	480×80	.50,.50
+13_Tail	Đuôi sói	352×304	.80,.40
+14_HammockFront	Viền võng phía trước	800×288	.50,.50
+
+Tổng 14 PNG.
+
+9.2. Chuyển động
+Bộ phận	Biên độ	Chu kỳ
+Cọc trái/phải	0 px	Cố định
+Hai đầu võng	0 px	Cố định
+Giữa võng	Ngang ±4 px, dọc ±1.5 px	5.8 s
+Toàn thân nằm	Theo võng, nghiêng ±0.7°	5.8 s
+Lồng ngực	Nâng 2.2 px	4.5 s
+Tay khoanh	Nâng 1.8 px	Theo ngực
+Đầu	Gật ±0.6°	4.5 s
+Khăn đỏ	Lệch 1.5 px	Trễ 0.14 s
+Đuôi	Chóp lệch 3 px	6.5 s
+Tai	Giật 5°	10–22 s
+9.3. Mesh của võng
+
+Sử dụng lưới 16×4.
+
+Hai đầu neo có trọng số bằng 0, điểm giữa võng có trọng số bằng 1.
+
+Với u là vị trí ngang chuẩn hóa từ 0 đến 1.
+
+Mặt võng trước và sau phải dùng chung trường biến dạng.
+
+Thân Assassin được đặt theo vị trí biến dạng tại điểm tiếp xúc với võng. Không cộng thêm một chuyển động đung đưa độc lập lên toàn thân.
+
+9.4. Hành động đặc biệt
+
+Mỗi 18–35 giây chọn ngẫu nhiên một hành động.
+
+Giật tai rồi ngủ tiếp.
+Đuôi co nhẹ.
+Hé một mắt trong 0.8 giây.
+Rúc đầu vào khăn đỏ.
+
+Chữ Zzz nếu cần sẽ do Unity tạo riêng, không vẽ vào nhân vật.
+
+10. Hero 06 — Archer 🦊
+Hành động
+
+Quỳ ngồi, cầm bánh đưa cho cua, nhìn phản ứng của cua rồi cười.
+
+10.1. Asset
+
+Key #FF00FF.
+
+Mã CCP_ARC_	Nội dung	PNG	Pivot
+01_Bow	Cung vàng dưới đất	448×176	.50,.10
+02_Legs	Chân và phần ngồi	432×256	.50,.10
+03_Torso	Thân giáp	288×272	.50,.15
+04_Cape	Áo choàng xanh	384×352	.32,.83
+05_Quiver	Ống tên	176×256	.35,.20
+06_Head	Đầu và tóc chính	352×304	.50,.15
+07_Hair	Tóc mái cam	336×240	.50,.72
+08_EarL	Tai trái	144×176	.60,.15
+09_EarR	Tai phải	144×176	.40,.15
+10_Eyes	4 trạng thái mắt	640×80	.50,.50
+11_Mouth	3 trạng thái	192×48	.50,.50
+12_RestArm	Tay chống trên chân	224×192	.55,.80
+13_UpperArm	Bắp tay đưa bánh	176×176	.75,.75
+14_Forearm	Cẳng tay đưa bánh	192×128	.82,.50
+15_Hand	Tay cầm bánh	112×96	.75,.50
+16_Cookie	Bánh quy	96×80	.75,.48
+17_Tail	Đuôi cáo lớn	352×384	.25,.20
+
+Tổng 17 PNG.
+
+10.2. Chuyển động
+Bộ phận	Biên độ	Chu kỳ
+Thân	1.5 px	3.4 s
+Đầu	±1.8°	4.1 s
+Tai	±3°	3.8 s
+Tai giật nhanh	7°	6–12 s
+Đuôi	Gốc ±3°, chóp ±9°	4.6 s
+Lông đầu đuôi	Lệch 3–5 px	Trễ 0.16 s
+Áo choàng	Mép lệch 2 px	5.2 s
+Ống tên	Theo thân	—
+Cung và chân	Cố định	—
+10.3. Timeline đưa bánh
+
+Thời lượng 6.8 giây.
+
+Thời gian	Hành động
+0.00–0.80	Nhìn cua
+0.80–1.20	Cúi đầu 3°, tai hướng về trước
+1.20–2.40	Đưa bánh về phía cua 35–45 px
+2.40–2.80	Hạ bánh thêm 5 px
+2.80–3.50	Cua giơ càng, Archer giữ bánh
+3.50–3.90	Archer rút bánh lại 6 px để trêu cua
+3.90–4.40	Mỉm cười, đuôi vẫy
+4.40–5.50	Thu tay về
+5.50–6.80	Trở lại tư thế nghỉ
+10.4. Đồng bộ cua
+
+Mình đề xuất bỏ cách đồng bộ bằng số frame cố định trước đây.
+
+Dùng sự kiện từ Archer để điều khiển cua.
+
+Event	Thời điểm	Cua
+CookieApproaching	1.60 s	Nhìn lên
+CookieNear	2.20 s	Bắt đầu giơ càng
+CookieOfferPeak	2.80 s	Càng cao nhất
+CookieTease	3.50 s	Giật càng
+CookieWithdraw	4.40 s	Hạ càng
+
+Như vậy dù game chạy 30, 60 hay 120 FPS, hai nhân vật vẫn có thể giữ đúng nhịp tương tác.
+
+11. Cách làm chuyển động thực sự tự nhiên
+
+Đây là phần quyết định chất lượng cuối cùng.
+
+11.1. Không dùng cùng một hàm sin cho tất cả
+
+Nếu cùng lúc đầu nâng lên, tay nâng lên, tóc nâng lên, đuôi nâng lên, nhân vật sẽ trông như một tấm bìa đang lắc.
+
+Mỗi bộ phận cần độ trễ và biên độ khác nhau.
+
+Ví dụ chuỗi chuyển động của Warrior.
+
+Bộ phận	Độ trễ
+Ngực	0 ms
+Vai	30 ms
+Đầu	70 ms
+Tóc	130 ms
+Chóp tóc	190 ms
+Cổ lông	110 ms
+Mép áo choàng	220 ms
+
+Các bộ phận con chỉ nhận phần chuyển động bổ sung sau khi đã kế thừa chuyển động của cha, tránh cộng biên độ hai lần.
+
+11.2. Quy luật easing
+Chuyển động	Easing
+Thở	Sine hoặc AnimationCurve bất đối xứng
+Nghiêng đầu	EaseInOutSine
+Đưa tay	EaseInOutCubic
+Thu tay	EaseOutCubic
+Cầm và đặt vật	SmoothStep
+Tai giật	EaseOut nhanh + hồi chậm
+Tóc	Damped spring
+Đuôi	Sine có độ trễ theo chuỗi
+Trang sách	EaseInOutQuad
+Võng	Sine chậm
+Phản ứng bất ngờ	Anticipation + overshoot nhỏ
+
+Một số hành động nên có chuyển động chuẩn bị.
+
+Ví dụ trước khi Warrior đưa xiên ra phía trước, tay thu về khoảng 2–3 px trong 0.12 giây rồi mới bắt đầu đưa ra.
+
+Đây là nguyên tắc anticipation trong animation.
+
+11.3. Thở đúng cách
+
+Không scale toàn bộ hero.
+
+Thay vào đó, chia một nhịp thở thành bốn giai đoạn.
+
+Giai đoạn	Tỷ lệ thời gian
+Hít vào	35%
+Giữ nhẹ	8%
+Thở ra	45%
+Nghỉ	12%
+
+Với nhân vật cao khoảng 250–300 px trên màn hình, phần ngực chỉ cần di chuyển 1–2 px.
+
+Hông, chân, đạo cụ dưới đất phải đứng yên.
+
+11.4. Chớp mắt
+
+Mỗi nhân vật đang thức có bốn sprite mắt.
+
+Frame	Nội dung
+0	Mở bình thường
+1	Khép khoảng 50%
+2	Nhắm hoàn toàn
+3	Nhắm mắt cười
+
+Timeline chớp mắt bình thường.
+
+Thời gian	Trạng thái
+0 ms	Mở
+45 ms	Khép một nửa
+80 ms	Nhắm
+125 ms	Khép một nửa
+180 ms	Mở
+
+Khoảng cách giữa các lần chớp mắt ngẫu nhiên 2.8–7 giây.
+
+Khoảng 10% trường hợp có thể chớp hai lần liên tiếp.
+
+Không cross-fade hai sprite mắt. Thay sprite trực tiếp tại đúng thời điểm.
+
+Phần mắt mở nên tách thêm đồng tử nếu cần chuyển hướng nhìn tinh tế. Có thể bổ sung lớp này sau khi duyệt Master Pose.
+
+12. Mesh deformation cho tóc, tai, đuôi và áo
+
+Cut-out đơn thuần vẫn có nguy cơ tạo cảm giác con rối giấy nếu mọi bộ phận đều cứng.
+
+Vì vậy mình sẽ dùng mesh ở các chi tiết mềm.
+
+Bộ phận	Lưới mesh đề xuất	Điểm điều khiển
+Tóc mái	5×4	3
+Lọn tóc Warrior	5×5	3
+Bím tóc Cleric	4×10	5
+Tai thỏ	4×8	4
+Tai mèo/cáo	4×4	2
+Đuôi sư tử	6×8	4
+Đuôi cáo	7×9	5
+Đuôi sói	7×8	4
+Đuôi mèo	5×10	5
+Áo choàng	8×6	4
+Khăn đỏ	6×4	3
+Võng	16×4	5
+Trang sách	8×4	4
+
+Các lưới này là số phân đoạn ngang × dọc.
+
+Ví dụ tai thỏ Mechanic
+Vị trí	Trọng số biến dạng
+Gốc tai	0%
+25% chiều dài	10%
+50% chiều dài	35%
+75% chiều dài	70%
+Chóp tai	100%
+
+Khi đầu di chuyển, gốc tai đi theo đầu ngay lập tức, trong khi chóp tai chậm hơn một chút rồi trở lại.
+
+Tai sẽ có cảm giác mềm và có trọng lượng.
+
+Phần tuyệt đối không deform tùy tiện
+Khuôn mặt.
+Mắt và đồng tử.
+Sừng hươu.
+Kính bảo hộ.
+Kiếm.
+Cờ lê.
+Bánh răng.
+Giỏ hoa.
+Các chi tiết kim loại cứng.
+13. Không để sáu nhân vật hoạt động cùng lúc
+
+Đây là vấn đề mình đặc biệt muốn xử lý ở màn Create Character.
+
+Nếu tất cả cùng bắt đầu hành động sau mỗi 5 giây, màn hình sẽ rất bận và dễ lộ vòng lặp.
+
+CampActionDirector
+
+Mình đề xuất một bộ điều phối chung.
+
+Hero	Thời lượng hành động	Khoảng nghỉ
+Warrior	6.4 s	1.5–4 s
+Cleric	9.2 s	2–5 s
+Battlemage	8.8 s	0–6.2 s
+Mechanic	5.8 s	1.5–3.5 s
+Assassin	Liên tục	Phản ứng mỗi 18–35 s
+Archer	6.8 s	2–6 s
+Luật điều phối
+Tất cả hero luôn thở và có chuyển động phụ.
+Tối đa hai hero thực hiện động tác lớn cùng lúc.
+Các hành động nhẹ như đọc sách hoặc nhìn vòng hoa vẫn tiếp tục.
+Mỗi hero bắt đầu với một phase khác nhau khi mở màn hình.
+Không random vị trí mới mỗi frame.
+Mỗi chu kỳ chỉ thay đổi tốc độ khoảng ±5%.
+Hành động có tiếp xúc đạo cụ luôn giữ đúng điểm đích.
+
+Khoảng nghỉ có thể kéo dài thêm nếu hai hero khác đang thực hiện động tác lớn.
+
+Điều này tạo cảm giác người chơi đang quan sát một buổi cắm trại thực sự.
+
+14. Phản ứng khi người chơi chọn class
+
+Mình rất khuyến khích bổ sung phần này vì nó giúp màn hình có chất lượng gần với lobby của các game gacha.
+
+Không cần nhân vật đứng lên hay đi ra phía trước. Vẫn giữ đúng concept mũi tên vàng đã chốt.
+
+Hero	Phản ứng	Thời lượng
+Warrior	Nâng xiên, quay mắt về người chơi và cười	1.2 s
+Battlemage	Ngừng đọc, ngước mắt, tai giật	1.3 s
+Archer	Cười nhắm mắt, đuôi vẫy hai lần	1.1 s
+Assassin	Hé mắt, nhìn người chơi rồi ngủ tiếp	1.8 s
+Cleric	Nâng vòng hoa lên, mỉm cười	1.6 s
+Mechanic	Giơ cờ lê, tai thỏ nảy nhẹ	1.2 s
+
+Không cần vẽ thêm toàn bộ tư thế mới. Phần lớn có thể tái sử dụng các lớp và khớp hiện có.
+
+Nếu người chơi chọn hero khi tay đang cầm đạo cụ, controller cần chuyển động từ tư thế hiện tại sang phản ứng bằng nội suy thông số khớp. Không reset về tư thế gốc hoặc cross-fade hai hình nhân vật.
+
+15. Những lỗi kỹ thuật cần tránh trong Unity
+Lỗi	Hậu quả	Cách xử lý
+Scale toàn bộ nhân vật	Cảm giác phồng xẹp	Chỉ chuyển động phần thân trên
+Cross-fade nguyên hero	Bóng ma, hai khuôn mặt	Nội suy transform và mesh
+Vẽ lại đầu từng frame	Tóc và mặt bị sôi	Một đầu gốc duy nhất
+Đạo cụ không gắn vào tay	Vật trượt khỏi tay	Attachment và IK
+Tất cả cùng nhịp	Chuyển động máy móc	Phase offset
+Xoay quanh tâm PNG	Khớp tay bị trượt	Pivot đúng khớp
+Khớp không có vùng chồng	Hở da và nền	Vẽ bù phần bị che
+Tóc chỉ xoay nguyên khối	Cảm giác tóc nhựa	Mesh deformation
+Random mỗi frame	Rung và giật	Random theo chu kỳ
+Làm tròn vị trí từng frame	Chuyển động nhỏ bị khựng	Giữ tọa độ float
+Nén texture mạnh	Viền bẩn, mất chi tiết	Kiểm tra texture sau nén
+Chớp mắt quá chậm	Ánh mắt thiếu tự nhiên	Chớp trong 150–220 ms
+Xoay tay vượt giới hạn	Tay giống cao su	IK có giới hạn góc
+Tăng góc xoay tích lũy	Pose trôi dần	Tính từ rest pose
+Tất cả bộ phận đều chuyển động	Nhân vật mất trọng lượng	Giữ điểm tựa cố định
+16. Tối ưu hiệu năng mobile
+Cấu trúc Canvas đề xuất
+
+Có thể điều chỉnh thứ tự lớp của lửa và các hero theo bố cục thực tế.
+
+Unity cũng khuyến nghị tách UI tĩnh và UI thường xuyên thay đổi thành các Canvas hoặc sub-Canvas riêng để giới hạn chi phí rebuild. 
+unity.com
+
+Thiết lập đề xuất
+Tắt Raycast Target trên toàn bộ các mảnh hình.
+Mỗi hero chỉ dùng một vùng tương tác riêng.
+Dùng Sprite Atlas sau khi tách nền.
+Không tạo material riêng cho từng bộ phận.
+Không sử dụng Layout Group trong rig.
+Không tạo hoặc huỷ GameObject trong mỗi vòng animation.
+Dùng Time.unscaledDeltaTime nếu màn hình chạy khi game đang pause.
+Không dùng một Animator riêng cho từng mảnh tóc hoặc tay.
+Dùng chung một controller trên mỗi hero.
+Tạm dừng cập nhật khi màn hình bị ẩn.
+Không bật pixel snapping cho các chuyển động nhỏ nếu nó gây giật vị trí.
+Ngân sách kỹ thuật mục tiêu
+Hạng mục	Mục tiêu
+Hero	6
+PNG bộ phận	107
+Master Pose tham chiếu	6
+Mesh biến dạng đồng thời	Khoảng 20–30
+Texture atlas ban đầu	2–3 atlas 2048², điều chỉnh sau khi pack
+GC Allocation khi chạy ổn định	0 B/frame
+FPS mục tiêu	60
+CPU animation mục tiêu	Dưới 2 ms/frame trên thiết bị thử nghiệm
+
+Đây là ngân sách thiết kế, cần đo lại bằng Unity Profiler trên điện thoại thật.
+
+17. Thứ tự sản xuất mình đề xuất
+
+Mình không muốn bạn phải tách hơn 100 PNG rồi mới phát hiện phương pháp chưa đạt chất lượng.
+
+Chúng ta sẽ làm thử một hero hoàn chỉnh trước.
+
+Giai đoạn	Nội dung	Mục tiêu
+P0	Warrior Master Pose	Khoá thiết kế gốc
+P1	Warrior body, head, arm, skewer	Kiểm tra khớp và tay
+P2	Warrior hair, ear, tail, cape	Kiểm tra độ mềm
+P3	Warrior eyes, mouth	Kiểm tra biểu cảm
+P4	Warrior hoàn chỉnh trong Unity	Duyệt chất lượng
+P5	Cleric	Kiểm chứng IK hai tay
+P6	Mechanic	Tái sử dụng hệ thống IK
+P7	Battlemage	Mesh lật sách
+P8	Archer và cua	Đồng bộ tương tác
+P9	Assassin	Mesh võng
+P10	Cả sáu hero	Điều phối, tối ưu, kiểm thử
+Tiêu chí duyệt Warrior trước khi làm tiếp
+Tiêu chí	Yêu cầu
+Tóc, mặt, hoa văn	Không có hiện tượng sôi
+Khúc gỗ, kiếm, chân	Không trượt
+Tay cầm xiên	Sai lệch điểm nắm dưới 1 px hiển thị
+Khớp vai, khuỷu tay	Không hở ở mọi góc
+Chuyển động	Mượt ở cả 30 và 60 FPS
+Vòng lặp	Không giật khi quay lại
+Tỷ lệ nhân vật	Giữ đúng concept trại
+Xem liên tục 30 giây	Không tạo cảm giác khó chịu
+Chất lượng tổng thể	Mục tiêu ≥9/10
+18. Tổng kết kế hoạch V2.0
+Hero	PNG bộ phận	Độ khó
+Warrior	17	Trung bình
+Cleric	22	Rất cao
+Battlemage	18	Cao
+Mechanic	19	Cao
+Archer	17	Trung bình
+Assassin	14	Trung bình
+Tổng	107	
+
+107 PNG nghe khá nhiều nhưng chúng là các bộ phận tĩnh được sử dụng lại liên tục. Không cần sản xuất hàng trăm frame riêng cho từng hành động.
+
+Quyết định cuối cùng của mình với vai trò art director là chuyển toàn bộ sáu hero màn trại sang Hybrid 2D Puppet Animation.
+
+Mục tiêu là giữ nguyên chất lượng của một bức tranh đẹp, sau đó đưa sự sống vào chính bức tranh đó bằng chuyển động của khớp, mesh, ánh mắt và đạo cụ.
+
+Bước tiếp theo sẽ là CCP_WAR_Master.png — Warrior Master Pose 768×768, nền #00FF00, lấy đúng thiết kế Warrior ngồi nướng xiên đã duyệt làm chuẩn. Sau khi khoá Master Pose mới bắt đầu tách lớp. Chưa cần vẽ thêm bất kỳ sprite sheet chuyển động toàn thân nào nữa.
+
+최신 응답
+
+
+
+
+6.3 Astra Medium
+응답이 완료되었습니다

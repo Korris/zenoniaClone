@@ -247,7 +247,6 @@ namespace ZenoniaProto.Net
             if (!holder.TryGetBagItem(uid, out view)) return TradeFail.NotOwned;
             if (uid.StartsWith(StarterUidPrefix, StringComparison.Ordinal)) return TradeFail.Starter;
             if (view.Sockets > 0) return TradeFail.Socketed; // Soul Gems inside: trade-locked for good
-            if (view.Slot == "pet") return TradeFail.NotOwned; // an old durability pet waiting for its migration: pets belong to the account now and are never traded
             me.Items.Add(view);
             OfferChanged(s, id);
             return TradeFail.None;

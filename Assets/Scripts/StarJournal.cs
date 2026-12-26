@@ -6,7 +6,8 @@ using U = ZenoniaProto.StarJournalUi;
 
 namespace ZenoniaProto
 {
-    public enum JournalTab { Profile, Bag, Skills, Pet, Quests, Settings }
+    /// <summary>The seven chapters in book order (tabs top to bottom, page numbers 01-14). Mounts joined in the Astral Compass Edition.</summary>
+    public enum JournalTab { Profile, Bag, Skills, Pet, Mounts, Quests, Settings }
 
     /// <summary>
     /// The Asteria Star Journal: the book menu that replaces the bag and the skill window (ChatGPT design + implementation spec,
@@ -29,7 +30,7 @@ namespace ZenoniaProto
         CanvasGroup pagesGroup;
         JournalTab tab = JournalTab.Bag;
         StarJournalTabs tabs;
-        StarJournalFlip flip;
+        IJournalTurn flip; // StarJournalFlip (sideways curl, compass / old books) or StarJournalSheetFlip (flip-up sheet, explorer)
         HeroPortraitView heroView;
 
         public static bool IsOpen { get { return instance != null && instance.overlay.gameObject.activeSelf; } }
@@ -64,22 +65,43 @@ namespace ZenoniaProto
                 instance = go.AddComponent<StarJournal>();
                 instance.Build(UiKit.Canvas(root).transform);
             }
-            if (IsOpen) { instance.TurnTo(t); return; }
+            if (IsOpen)
+            {
+                if (instance.phase == AnimPhase.Closing) instance.FinishClose(); // reopened while the book was closing: start over
+                else { instance.SnapOpen(); instance.TurnTo(t); return; }
+            }
             instance.overlay.gameObject.SetActive(true);
             instance.overlay.SetAsLastSibling();
+            instance.Spread(t, true).EnterChapter(); // a fresh opening: the chapter's default sub-page (B = straight to the Bag grid)
             instance.ShowOnly(t);
             instance.HideHud();
             GameClock.Paused = NetMode.UsesLocalTimeBending;
+            instance.BeginOpenAnim();
         }
 
+        /// <summary>Closes with the cover animation (X, Esc, the HUD key). Pages that open another window use CloseNow.</summary>
         public static void Close()
         {
             if (instance == null || !IsOpen) return;
-            instance.flip.Stop();
-            foreach (StarJournalSpread s in instance.spreads) if (s != null) s.OnHidden();
-            instance.overlay.gameObject.SetActive(false);
-            instance.ShowHud();
-            instance.heroView.Stop();
+            instance.RequestClose(false);
+        }
+
+        /// <summary>Closes at once, no animation (a page hands the screen to another window).</summary>
+        public static void CloseNow()
+        {
+            if (instance == null || !IsOpen) return;
+            instance.RequestClose(true);
+        }
+
+        /// <summary>Hides the book for good: spreads, HUD, game clock (the end of Close / CloseNow).</summary>
+        void FinishClose()
+        {
+            ResetAnim();
+            flip.Stop();
+            foreach (StarJournalSpread s in spreads) if (s != null) s.OnHidden();
+            overlay.gameObject.SetActive(false);
+            ShowHud();
+            heroView.Stop();
             GameClock.Paused = false;
             if (EventSystem.current != null) EventSystem.current.SetSelectedGameObject(null);
         }
@@ -100,14 +122,18 @@ namespace ZenoniaProto
 
         void Update()
         {
+            if (music != null) StarJournalMusicSfx.Tick(Time.unscaledDeltaTime); // 25 ms fades also run while the book closes
             if (!IsOpen) return;
-            if (RpgSession.Player == null || GameSession.Hero == null) { Close(); return; }
+            if (RpgSession.Player == null || GameSession.Hero == null) { CloseNow(); return; }
             Fit();
             heroView.Tick(Time.unscaledDeltaTime);
+            AnimTick(Mathf.Min(Time.unscaledDeltaTime, 0.05f)); // a long first frame must not skip the cover animation
             flip.Tick(Time.unscaledDeltaTime);
-            pagesGroup.blocksRaycasts = !flip.Running;
+            bool still = phase == AnimPhase.None;
+            pagesGroup.blocksRaycasts = !flip.Running && still;
+            if (bookGroup != null) bookGroup.blocksRaycasts = still;
             StarJournalSpread s = Spread(tab);
-            if (!flip.Running && s != null) s.Tick();
+            if (!flip.Running && still && s != null) s.Tick();
         }
 
         void Fit()
@@ -121,6 +147,7 @@ namespace ZenoniaProto
         void TurnTo(JournalTab t)
         {
             if (t == flip.Target) return;
+            SnapOpen();
             flip.Begin(t);
         }
 
@@ -134,8 +161,9 @@ namespace ZenoniaProto
             s.SetVisible(true, true);
             s.OnShown();
             s.Refresh();
-            tabs.Select(t, true);
+            if (tabs != null) tabs.Select(t, true); // the music box has no StarJournalTabs: its Settle presses the key
             flip.Settle(t);
+            ShowSubBar(s);
         }
 
         RawImage heroFirst;

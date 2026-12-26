@@ -3,6 +3,15 @@ namespace ZenoniaProto
     /// <summary>Combo chains per class, copied from the web hero-stats-config.js (COMBO_CONFIG, WIZARD_COMBO_CONFIG, MECHANIC_COMBO_CONFIG).</summary>
     public static class ComboConfigs
     {
+        // Clockwork hammer: contact at 45% of each swing, no projectile or forward slide.
+        public static readonly ComboHit[] HammerHits =
+        {
+            new ComboHit(180f, 80f, 140f, 1.60f, 12f, 24f, 0f, 0f, 1f),
+            new ComboHit(180f, 80f, 140f, 1.65f, 12f, 24f, 0f, 0f, 1f),
+            new ComboHit(189f, 84f, 147f, 1.75f, 12f, 24f, 0f, 0f, 1f),
+            new ComboHit(252f, 112f, 196f, 2.15f, 12f, 24f, 0f, 0f, 1f),
+        };
+
         // Knockback (7th number) 2026-11-15, chosen with ChatGPT (docs/reference/combo-knockback-chatgpt.md; user: every hit shoved the monster so it
         // never hit back): hits 1-3 never push (0), only the finisher does. Finisher push = knockback x 1.35 x 0.17 s, about Warrior 25,
         // Assassin 14, Wizard 18, Mechanic 20, Cleric 16 units; a crit no longer doubles it. Shared with the server: rebuild it.

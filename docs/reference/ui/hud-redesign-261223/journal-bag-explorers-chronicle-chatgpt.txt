@@ -1,0 +1,360 @@
+icon item), 1920x1080.
+Chỉnh sửa
+ChatGPT đã nói:
+
+Tôi đồng ý đổi. Nên lấy màn Select Character của chính game mình làm chuẩn thiết kế cho toàn bộ HUD và Star Journal.
+
+Sau khi nhìn ảnh này, tôi thấy đây là hướng có bản sắc hơn Honey & Ivory. Màn chọn nhân vật đã có một ngôn ngữ thiết kế khá hoàn chỉnh: da thuộc, giấy cổ, gỗ ấm, kim loại đồng và xanh ngọc. Không cần tiếp tục tìm phong cách từ game khác khi chính Asteria đã có nền tảng mỹ thuật phù hợp.
+
+Tôi đặt tên hướng mới là Asteria — Explorer's Chronicle (Biên niên ký nhà thám hiểm).
+
+1. So sánh ba hướng thiết kế
+
+Tiêu chí
+
+	
+
+Astral Compass cũ
+
+	
+
+Honey & Ivory
+
+	
+
+Explorer's Chronicle
+
+
+
+
+Hòa hợp với map
+
+	
+
+6,9
+
+	
+
+9,3
+
+	
+
+9,5
+
+
+
+
+Hòa hợp với nhân vật
+
+	
+
+7,0
+
+	
+
+9,3
+
+	
+
+9,5
+
+
+
+
+Đồng bộ màn chọn nhân vật
+
+	
+
+6,0
+
+	
+
+8,0
+
+	
+
+9,8
+
+
+
+
+Bản sắc riêng của Asteria
+
+	
+
+8,5
+
+	
+
+7,5
+
+	
+
+9,5
+
+
+
+
+Cảm giác phiêu lưu
+
+	
+
+8,0
+
+	
+
+8,5
+
+	
+
+9,7
+
+Điểm của Explorer's Chronicle là đánh giá định hướng, chưa phải điểm nghiệm thu bản build.
+
+2. Bảng màu chính thức đề xuất
+
+Chất liệu chủ đạo
+
+#F5E4BD
+
+Giấy cổ màu kem
+
+#FFF1D3
+
+Giấy sáng
+
+#DDC298
+
+Bóng giấy
+
+#A66540
+
+Da thuộc nâu
+
+#74452F
+
+Bóng da
+
+#EAC38B
+
+Chỉ may
+
+#A86B38
+
+Gỗ ấm
+
+#D69B48
+
+Đồng thau
+
+#563522
+
+Chữ và viền tối
+
+Xanh ngọc — màu nhận diện tương tác
+
+#79D2C8
+
+Highlight
+
+#279F9C
+
+Màu chính
+
+#187A7C
+
+Bóng
+
+#20595A
+
+Viền
+
+Màu chức năng
+
+#D8797B
+
+HP
+
+#70A9D0
+
+MP
+
+#DAB36A
+
+EXP
+
+#279F9C
+
+Auto ON
+
+#A99B88
+
+Auto OFF
+
+#D77965
+
+Cảnh báo
+
+#F1CFA6
+
+Nút thường
+
+#FFF1D3
+
+Chữ nút chính
+
+Điểm khác biệt quan trọng với Honey & Ivory là da nâu đậm hơn, chất liệu rõ hơn và có xanh ngọc làm màu nhận diện riêng, thay vì toàn bộ UI chỉ có kem và caramel.
+
+3. Thay đổi Star Journal như thế nào?
+
+Thành phần
+
+	
+
+Thiết kế mới
+
+
+
+
+Bìa sổ
+
+	
+
+Da thuộc nâu, khâu chỉ, giống màn Select Character
+
+
+
+
+Hai mặt giấy
+
+	
+
+Giấy cổ kem ấm, mép giấy nhiều lớp
+
+
+
+
+Gáy sổ
+
+	
+
+Da nâu và khoen đồng thau
+
+
+
+
+Tiêu đề Equipment / Bag
+
+	
+
+Bảng gỗ nhỏ, chữ kem
+
+
+
+
+Huy hiệu đỉnh sổ
+
+	
+
+La bàn thiên văn phối xanh ngọc
+
+
+
+
+Tab 7 chương
+
+	
+
+Da và giấy kem, icon nâu vàng
+
+
+
+
+Tab đang chọn
+
+	
+
+Viền xanh ngọc, nền kem
+
+
+
+
+Nút Use
+
+	
+
+Xanh ngọc, đồng bộ nút Play
+
+
+
+
+Bộ lọc đang chọn
+
+	
+
+Xanh ngọc dịu
+
+
+
+
+Ô vật phẩm
+
+	
+
+Giấy kem, viền nâu mảnh
+
+
+
+
+Vòng thiên văn
+
+	
+
+Xanh ngọc nhạt
+
+
+
+
+Bookmark
+
+	
+
+Vải xanh ngọc
+
+
+
+
+Trang trí
+
+	
+
+Hoa dâm bụt, vỏ sò nhỏ ở góc bìa
+
+Riêng hoa dâm bụt và vỏ sò, tôi sẽ chỉ sử dụng làm điểm nhấn theo chủ đề Sunshore. Không biến toàn bộ UI thành giao diện bãi biển, vì Asteria còn nhiều vùng đất và dungeon khác.
+
+4. HUD bên ngoài cũng phải đổi theo
+
+Giữ nguyên bố cục Astral Compass đã duyệt cho PC và Mobile, chỉ thay ngôn ngữ vật liệu.
+
+Portrait và minimap: da nâu, đồng thau, la bàn.
+
+HP/MP/EXP và tiền tệ: giấy kem, chữ nâu.
+
+Khung skill: đồng thau mờ phối da thuộc, giữ nguyên icon.
+
+Star Journal: icon sổ da nâu, bookmark xanh ngọc.
+
+Auto-battle: xanh ngọc khi ON, xám nâu khi OFF.
+
+Chat và bình thuốc: giấy kem, viền da nâu.
+
+Không sử dụng lại nền navy. Không cần thay đổi logic, vị trí hay số lượng nút.
+
+5. Mockup Bag / Equipment — Explorer's Chronicle
+
+Giữ nguyên cấu trúc hai trang, 8 ô trang bị, lưới túi đồ 7×5, 6 bộ lọc, 7 tab chương và các icon vật phẩm. Lấy trực tiếp chất liệu, màu sắc và tinh thần của màn Select Character làm chuẩn.
+
+Mockup ngang 16:9, hướng tới 1920×1080.
+
+Tự chấm: 9,5/10 về hướng mỹ thuật. Tôi ưu tiên Explorer's Chronicle hơn Honey & Ivory; khi triển khai cần giữ lại sprite nhân vật và icon item gốc, giảm khoảng 30% kích thước hoa trang trí, đồng thời kiểm tra độ phân giải và mã màu chính xác.
+

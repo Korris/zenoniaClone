@@ -1,4 +1,4 @@
-﻿#if ENABLE_INPUT_SYSTEM && !ENABLE_LEGACY_INPUT_MANAGER
+#if ENABLE_INPUT_SYSTEM && !ENABLE_LEGACY_INPUT_MANAGER
 using UnityEngine.InputSystem;
 #endif
 using System;
@@ -24,7 +24,7 @@ namespace ZenoniaProto
         Chat,                      // Enter: focus the chat input / confirm a dialogue step (UiWindows)
         SkillPage,                 // Tab: next page of the touch skill magazine
         SkillTree,                 // T: skill tree window
-        Skill1, Skill2, Skill3, Skill4, Skill5, Skill6, Skill7, Skill8, // tree skill 1-8 (touch magazine taps, bots, resolved slot keys); no physical key
+        Skill1, Skill2, Skill3, Skill4, Skill5, Skill6, Skill7, Skill8, Skill9, // tree skill 1-8 (touch magazine taps, bots, resolved slot keys); no physical key
         SlotKey1, SlotKey2, SlotKey3, // U / I(L) / O: the three visible magazine slots of the current page (Dash or a skill)
         PetWindow, PetGacha,       // P: Pet Companion window, G: pet gacha window
         Quests,                    // N: quest list (read by the Adventure Paper HUD only, TouchControls.Paper.cs)
@@ -79,6 +79,7 @@ namespace ZenoniaProto
             new[] { KeyCode.Tab },
             new[] { KeyCode.T },
             new KeyCode[0], new KeyCode[0], new KeyCode[0], new KeyCode[0], new KeyCode[0], new KeyCode[0], new KeyCode[0], new KeyCode[0],
+            new[] { KeyCode.Alpha9, KeyCode.Keypad9 },
             new[] { KeyCode.U },
             new[] { KeyCode.I, KeyCode.L },
             new[] { KeyCode.O },
@@ -145,6 +146,7 @@ namespace ZenoniaProto
             new[] { Key.Tab },
             new[] { Key.T },
             new Key[0], new Key[0], new Key[0], new Key[0], new Key[0], new Key[0], new Key[0], new Key[0],
+            new[] { Key.Digit9, Key.Numpad9 },
             new[] { Key.U },
             new[] { Key.I, Key.L },
             new[] { Key.O },
@@ -220,7 +222,7 @@ namespace ZenoniaProto
         {
             if (VisualPresetManager.Reserves(k)) return false;
             if (Gated(k) || WebKeyBlocked(k) || (k == GameKey.TierUp && UiWindows.InteractPrompt)) return false; // E talks to the NPC instead of changing the weapon tier
-            if (k >= GameKey.Skill1 && k <= GameKey.Skill8 && GroundAimInput.IsAimed(k - GameKey.Skill1))
+            if (k >= GameKey.Skill1 && k <= GameKey.Skill9 && GroundAimInput.IsAimed(k - GameKey.Skill1))
             {
                 // Ground skill (26/11): the player's own press (key, hotbar click) opens the aim instead; the confirmed aim presses it (GroundAimInput.Pressed).
                 // Auto Battle / bots / a mobile tap go straight through and get the smart point.

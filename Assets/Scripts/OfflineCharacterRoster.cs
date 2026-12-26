@@ -29,7 +29,7 @@ namespace ZenoniaProto
             {
                 SaveData save = e.Value;
                 if (RpgClasses.WireId(save.classId) < 0) continue;
-                list.Add(new CharacterSummary { id = IdOf(e.Key), name = SaveStore.DisplayName(save), classId = save.classId, level = save.level, mapId = save.mapId, appearance = save.appearance, slot = e.Key });
+                list.Add(new CharacterSummary { id = IdOf(e.Key), name = SaveStore.DisplayName(save), classId = save.classId, level = save.level, mapId = save.mapId, slot = e.Key });
             }
             return list;
         }

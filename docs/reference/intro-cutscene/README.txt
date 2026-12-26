@@ -1,0 +1,1 @@
+﻿Higgsfield MAGI-2, 15 s, 1920x1080 25 fps, ~37.5 credits, job 9b1c7efa-5c15-449a-81a9-5442f697656d, ref = docs/reference/art-direction/human-heroes-test/six-animal-heroes.png. Played by Assets/Scripts/IntroCutscene.cs after a hero is created.

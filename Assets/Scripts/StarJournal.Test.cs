@@ -8,6 +8,7 @@ namespace ZenoniaProto
         {
             if (instance == null) return;
             var bag = instance.Spread(JournalTab.Bag, true) as StarJournalBagSpread;
+            if (AstralJournalArt.Explorer) instance.SetSubNow(bag, step.StartsWith("worn:") ? 0 : 1); // portrait notebook: the page that shows what the step touches
             if (step.StartsWith("item:")) bag.TestSelectBagItem(int.Parse(step.Substring(5)));
             else if (step.StartsWith("worn:")) bag.TestSelectWorn(step.Substring(5));
             else bag.TestUi(step);
@@ -20,6 +21,7 @@ namespace ZenoniaProto
             var skills = instance.Spread(JournalTab.Skills, true) as StarJournalSkillSpread;
             skills.Refresh();
             skills.TestStep(step);
+            if (AstralJournalArt.Explorer) instance.SetSubNow(skills, 1); // every step reads or edits the details page
         }
 
         /// <summary>Starts a turn to `t`; `holdMs` &gt;= 0 freezes it at that time of the 320 ms timeline.</summary>

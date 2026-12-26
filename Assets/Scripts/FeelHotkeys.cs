@@ -15,7 +15,9 @@ namespace ZenoniaProto
 
         void Update()
         {
-            if (InputAdapter.Pressed(GameKey.Bloom))
+            MechanicV4IdleTest.Tick();                                           // Delete: Mechanic V4 R3 idle art (24/12/2026 test)
+            InkOutlineTestKey.Tick();                                           // F12 / Shift+F12: new / old idle outline (24/12/2026 test)
+            if (InputAdapter.Pressed(GameKey.Bloom) && ShiftKey.CtrlHeld())      // bloom on Ctrl+F12 while the outline test owns F12
             {
                 FeelConfig.BloomOn = !FeelConfig.BloomOn;
                 if (bloom != null) bloom.enabled = FeelConfig.BloomOn;

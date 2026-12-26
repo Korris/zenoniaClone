@@ -13,6 +13,8 @@ namespace ZenoniaProto
         SkillStep[] steps;
         int cursor;
         float ageMs;
+        TripleGearMine mines;
+        ClockworkCast clockwork;
 
         public static SkillRun Begin(SkillContext ctx)
         {
@@ -22,7 +24,24 @@ namespace ZenoniaProto
             run.ctx = ctx;
             run.steps = SkillSchedule.Build(ctx.Def.Effects);
             SkillCaps.Add(ctx.Body.Hero, SkillCaps.MaxRuns, run);
-            if (ctx.View) { CastArt(ctx); SkillSfx.Loop(ctx, LoopSeconds(ctx.Def, run.steps)); }
+            if (ClockworkCast.Handles(ctx.Def))
+            {
+                run.clockwork = new ClockworkCast(ctx, go.transform);
+                return run;
+            }
+            if (ctx.Def.Id == "mechanic.clockwork-sentry")
+            {
+                DeployedTurret.Place(ctx,ctx.Def.Effects[0]);
+                Destroy(go);
+                return run;
+            }
+            if (ctx.Def.Id == SkillTable.TripleGearMineId)
+            {
+                run.mines = new TripleGearMine(ctx, go.transform);
+                return run;
+            }
+            if (ctx.View && ctx.Def.Id == SkillTable.GearbreakerId) GearbreakerFx.Begin(ctx);
+            else if (ctx.View) { CastArt(ctx); SkillSfx.Loop(ctx, LoopSeconds(ctx.Def, run.steps)); }
             run.Fire(); // step 0 lands on the cast frame, not one frame later
             return run;
         }
@@ -47,11 +66,15 @@ namespace ZenoniaProto
             return ms / 1000f;
         }
 
+        void OnDestroy() { clockwork?.Release(); }
+
         void Update()
         {
             ageMs += GameClock.Dt * 1000f;
             if (ctx.Body.IsDead) { Destroy(gameObject); return; } // a fallen caster ends the timeline
-            Fire();
+            if (clockwork != null) { if (clockwork.Tick((int)ageMs)) Destroy(gameObject); }
+            else if (mines == null) Fire();
+            else if (mines.Tick((int)ageMs)) Destroy(gameObject);
         }
 
         void Fire()

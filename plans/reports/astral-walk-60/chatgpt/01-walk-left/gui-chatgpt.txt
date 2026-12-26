@@ -1,7 +1,0 @@
-Hãy chỉnh riêng chân trong ảnh F3.png của nhân vật Warrior sư tử trong game 2D của tôi. Trả về MỘT ảnh PNG RGBA nền trong suốt 420 × 470 px, cùng khung và tỉ lệ với F3.png. Chỉ vẽ thân không đầu. Không trả về cả sheet.
-
-Lỗi cần sửa nằm ở tư thế thứ 3 hàng trên trong warrior-walk-left.png. F2 và F3 đều co chân về sau nên bước đi trái bị khựng. Hãy vẽ F3 đúng khoảnh khắc chân vung đi qua chân trụ. Nhân vật đi về bên TRÁI màn hình. Chân trụ đang lùi sang phải dưới hông, đế giày phẳng trên hàng y=458. Chân còn lại co nhẹ, đầu gối đưa ra trước về trái, giày vừa đi qua chân trụ, còn nhấc khỏi mặt đất. Tham khảo nhịp F2 → F3 → F4 ở warrior-walk-right.png theo chiều đối diện. Giữ đúng chân gần và chân xa theo hai khung trái liền kề.
-
-Giữ nguyên từng chi tiết từ đai lưng lên, bàn tay, găng, áo choàng, thân áo và giáp. Tay phải cầm kiếm nằm phía xa, kiếm là lớp riêng nên không vẽ kiếm. Không lật cả người. guide-F3.png là khuôn đối chiếu, tâm cổ x=192, mốc cằm y=222, hông y=310, đế y=458. Không đưa đường mốc, chữ, nền, đầu, đuôi, bóng đất hay ô caro vào PNG. Ảnh warrior-lion.png chỉ để đối chiếu thiết kế.
-
-Bám sát nét gốc và ảnh mẫu beach-tone-reference-user.png theo Vivid Chibi Fantasy — Hand-Painted Cel V1.0, Color Bible — Vivid Fantasy V1.0. Ưu tiên khớp với từng khung liền kề.

@@ -17,7 +17,7 @@ namespace ZenoniaProto
         {
             switch (e.Kind)
             {
-                case EffectKind.Strike: Strike(ctx, e); break;
+                case EffectKind.Strike: Strike(ctx, e, hit); break;
                 case EffectKind.Rain: Rain(ctx, e, hit); break;
                 case EffectKind.Motion: Motion(ctx, e); break;
                 case EffectKind.Projectile: SkillBolt.Launch(ctx, e); break;
@@ -53,12 +53,18 @@ namespace ZenoniaProto
             return SkillAim.PlacedCentre(ctx, e, from);
         }
 
-        static void Strike(SkillContext ctx, SkillEffect e)
+        static void Strike(SkillContext ctx, SkillEffect e, int hitIndex)
         {
             Vector2 center = Center(ctx, e);
+            if (BattlemageSkills.Handles(ctx.Def.Id)) { BattlemageSkills.Strike(ctx, e, center, hitIndex); return; } // damage + its own picture / sound
             int hits = 0;
             if (ctx.Authority) hits = SkillDamage.Area(ctx.Dmg, e, center, ctx.Dir, ctx.Def.DefShare(e)).Count;
             if (!ctx.View) return;
+            if (ctx.Def.Id == SkillTable.GearbreakerId)
+            {
+                GearbreakerFx.Impact(ctx, center);
+                return;
+            }
             StrikeArt(ctx, e, center);
             SkillSfx.Play(ctx, SkillSfx.Impact);
             // A choreography brings its own hit feel; trauma would stack with it.
@@ -91,6 +97,7 @@ namespace ZenoniaProto
             SkillScatter.InDisc(ctx.Seed, drop, e.Radius * u, out dx, out dy);
             Vector2 at = mid + new Vector2(dx, dy);
             SkillEffect blast = Derive(e, AreaShape.Circle, e.ImpactRadius);
+            if (BattlemageSkills.Handles(ctx.Def.Id)) { BattlemageSkills.RainDrop(ctx, blast, drop, at); return; } // Celestial Barrage stars
             if (ctx.Authority) SkillDamage.Area(ctx.Dmg, blast, at, ctx.Dir);
             if (!ctx.View) return;
             SkillVfx.Play(ctx, SkillVfxSet.Impact, at, 0f, 2f * e.ImpactRadius * u);
@@ -110,6 +117,7 @@ namespace ZenoniaProto
                 if (ctx.Authority) { if (!ctx.Body.TryBlink(dest)) return; ctx.Body.AddInvuln(300f); }
                 if (ctx.Target != null) ctx.Dir = (ctx.Target.Center - dest).normalized;
                 if (ctx.Authority) ctx.Body.Face(ctx.Dir);
+                if (BattlemageSkills.Handles(ctx.Def.Id)) { BattlemageSkills.Blink(ctx, from, dest); return; } // Phase Step draws its own portals
                 if (ctx.View) HeroFx.ShadowTrail(from, dest);
                 return;
             }

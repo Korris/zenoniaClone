@@ -30,11 +30,7 @@ namespace ZenoniaProto
             proxy = true;
             if (local) LocalPlayer.Set(this);
             view = renderer; // null on a -nographics bot client: the hero exists for the controls / bots, nothing is drawn
-            // The look picked at character creation (kept on this device). Only the local hero: other players' proxies get style from the snapshot, and the style then
-            // reaches them through SyncHairStyleOnline. AccountFlow.EnteredId is set before the zone join and cleared only by LeaveWorld, so it is still set here.
-            if (local && AccountFlow.EnteredId != null) CharacterLookPrefs.ApplyTo(view, AccountFlow.EnteredId);
             Setup(def, state, netId);
-            SetupLook(local); // the local hero's saved look comes with the first RpgState (OnOwnAppearance)
             RefreshGearLabel();
             Render();
         }
@@ -44,7 +40,6 @@ namespace ZenoniaProto
         {
             if (view == null) return;
             view.SetEquipmentGear(rpg.GetEquipped(Slots.Weapon), rpg.GetEquipped(Slots.Offhand));
-            ArmorLooks.FromWorn(view, rpg);
             view.SetPet(rpg.PetId);
             RefreshGearLabel();
         }
@@ -56,23 +51,8 @@ namespace ZenoniaProto
             Item w, o;
             NetEventBus.ItemsFromAppearance(look, RpgSession.ClassId(cls.Id), out w, out o);
             view.SetEquipmentGear(w, o);
-            view.SetOutfit(NetEventBus.TierOfWire(look.ArmorTier));
             view.SetPet(PetConfig.IdOfWire(look.PetId));
-            view.HairStyle = look.HairStyle; // the renderer wraps a style this build has no art for
-            ProxyAppearance(look); // colours + headgear (HeroController.Look.cs)
             ProxyMount(look.MountId); // the mount it rides (HeroController.Mount.cs)
-        }
-
-        /// <summary>Server side: the head layer style this hero shows to others (InvOp.HairStyle from its client; the host's own view directly).</summary>
-        [System.NonSerialized] public byte NetHairStyle;
-        int sentHairStyle = -1;
-
-        /// <summary>Local hero online: sends the chosen hairstyle (H key, --hairstyle) whenever it differs from what the server last got.</summary>
-        void SyncHairStyleOnline()
-        {
-            if (this != LocalPlayer.Hero || view == null || NetMode.IsOffline || view.HairStyle == sentHairStyle || !MaySendHairStyle) return;
-            if (NetMode.IsServerSide) { NetHairStyle = (byte)view.HairStyle; NetEventBus.Appearance(this); sentHairStyle = view.HairStyle; return; } // host: its own hero is the server's
-            if (NetClient.SendInvAction(InvOp.HairStyle, "", (byte)view.HairStyle)) sentHairStyle = view.HairStyle;
         }
 
         /// <summary>Client: swaps the mirrored RPG state for a fresh one from an RpgState push.</summary>
@@ -136,10 +116,6 @@ namespace ZenoniaProto
 
         void ProxyTick(float dtMs)
         {
-            if (this == LocalPlayer.Hero && view != null && HeroHeadLayer.CycleKeyPressed()) view.HairStyle = view.HairStyle + 1; // H online too, SyncHairStyleOnline sends it
-            if (this == LocalPlayer.Hero && view != null && HeroHeadLayer.DyeKeyPressed()) view.HairDye = view.HairDye + 1; // Shift+H: dye, local only for now
-            if (this == LocalPlayer.Hero && view != null && HeroHeadLayer.FaceKeyPressed()) view.FaceStyle = view.FaceStyle + 1; // Ctrl+H: face style, local only
-            if (this == LocalPlayer.Hero && view != null && HeroHeadLayer.EyeKeyPressed()) view.EyeColor = view.EyeColor + 1; // Ctrl+Shift+H: iris colour, local only
             idleTimer += dtMs;
             if (dashLeft > 0f || moving) animTimer += dtMs; else animTimer = 0f;
             if (dead) deathTimer += dtMs;
@@ -186,7 +162,12 @@ namespace ZenoniaProto
         }
 
         /// <summary>Another player's (or the server-confirmed own) skill cast: replays the skill with the server's rank and cast salt (view only, the server owns the effects).</summary>
-        public void PlaySkillFx(int index, int rank, int salt, Vector2? ground = null) { Vector2? used; SkillExecutor.Cast(this, index, rank, salt, ground, out used); }
+        public void PlaySkillFx(int index, int rank, int salt, Vector2? ground = null) {
+            if(index==ZenoniaProto.Rpg.FortuneMachine.Slot && IsPredicted && !ZenoniaProto.Rpg.SkillCooldowns.DevNone)
+                cds.Start(index,ZenoniaProto.Rpg.SkillTable.Fortune.CooldownMs);
+            Vector2? used;
+            SkillExecutor.Cast(this,index,rank,salt,ground,out used);
+        }
     }
 }
 

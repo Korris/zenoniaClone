@@ -1,0 +1,527 @@
+[Licensing::Module] Trying to connect to existing licensing client channel...
+Built from '6000.3/staging' branch; Version is '6000.3.9f1 (7a9955a4f2fa) revision 8034645'; Using compiler version '194234433'; Build Type 'Release'
+OS: 'Windows 11  (10.0.26300) Professional' Language: 'en' Physical Memory: 31861 MB
+BatchMode: 1, IsHumanControllingUs: 0, StartBugReporterOnCrash: 0, Is64bit: 1
+[Licensing::IpcConnector] Channel LicenseClient-korri doesn't exist
+System  architecture: x64
+Process architecture: x64
+Date: 2026-12-23T10:39:11Z
+[Licensing::Module] Successfully launched the LicensingClient (PId: 28436)
+
+COMMAND LINE ARGUMENTS:
+C:\Program Files\Unity\Hub\Editor\6000.3.9f1\Editor\Unity.exe
+-batchmode
+-quit
+-projectPath
+D:\zenoniaClone
+-logFile
+D:\zenoniaClone\plans\reports\musicbox-compile.log
+Successfully changed project path to: D:\zenoniaClone
+D:/zenoniaClone
+[UnityMemory] Configuration Parameters - Can be set up in boot.config
+    "memorysetup-temp-allocator-size-nav-mesh-worker=65536"
+    "memorysetup-temp-allocator-size-audio-worker=65536"
+    "memorysetup-temp-allocator-size-gfx=262144"
+    "memorysetup-allocator-temp-initial-block-size-main=262144"
+    "memorysetup-allocator-temp-initial-block-size-worker=262144"
+    "memorysetup-temp-allocator-size-background-worker=32768"
+    "memorysetup-temp-allocator-size-job-worker=262144"
+    "memorysetup-temp-allocator-size-preload-manager=33554432"
+    "memorysetup-temp-allocator-size-gi-baking-worker=262144"
+    "memorysetup-temp-allocator-size-gi-baking-worker=262144"
+    "memorysetup-temp-allocator-size-gi-baking-worker=262144"
+    "memorysetup-temp-allocator-size-gi-baking-worker=262144"
+    "memorysetup-temp-allocator-size-gi-baking-worker=262144"
+    "memorysetup-bucket-allocator-granularity=16"
+    "memorysetup-bucket-allocator-bucket-count=8"
+    "memorysetup-bucket-allocator-block-size=33554432"
+    "memorysetup-bucket-allocator-block-count=8"
+    "memorysetup-main-allocator-block-size=16777216"
+    "memorysetup-thread-allocator-block-size=16777216"
+    "memorysetup-gfx-main-allocator-block-size=16777216"
+    "memorysetup-gfx-thread-allocator-block-size=16777216"
+    "memorysetup-cache-allocator-block-size=4194304"
+    "memorysetup-typetree-allocator-block-size=2097152"
+    "memorysetup-profiler-bucket-allocator-granularity=16"
+    "memorysetup-profiler-bucket-allocator-bucket-count=8"
+    "memorysetup-profiler-bucket-allocator-block-size=33554432"
+    "memorysetup-profiler-bucket-allocator-block-count=8"
+    "memorysetup-profiler-allocator-block-size=16777216"
+    "memorysetup-profiler-editor-allocator-block-size=1048576"
+    "memorysetup-temp-allocator-size-main=16777216"
+    "memorysetup-job-temp-allocator-block-size=2097152"
+    "memorysetup-job-temp-allocator-block-size-background=1048576"
+    "memorysetup-job-temp-allocator-reduction-small-platforms=262144"
+    "memorysetup-temp-allocator-size-cloud-worker=32768"
+Player connection [15888]  Target information:
+
+Player connection [15888]  * "[IP] 192.168.56.1 [Port] 55504 [Flags] 2 [Guid] 1723135150 [EditorId] 1723135150 [Version] 1048832 [Id] WindowsEditor(7,KorrisPC) [Debug] 1 [PackageName] WindowsEditor [ProjectName] Editor" 
+
+Player connection [15888]  * "[IP] 26.255.95.255 [Port] 55504 [Flags] 2 [Guid] 1723135150 [EditorId] 1723135150 [Version] 1048832 [Id] WindowsEditor(7,KorrisPC) [Debug] 1 [PackageName] WindowsEditor [ProjectName] Editor" 
+
+Player connection [15888]  * "[IP] 172.28.128.1 [Port] 55504 [Flags] 2 [Guid] 1723135150 [EditorId] 1723135150 [Version] 1048832 [Id] WindowsEditor(7,KorrisPC) [Debug] 1 [PackageName] WindowsEditor [ProjectName] Editor" 
+
+Player connection [15888]  * "[IP] 192.168.1.7 [Port] 55504 [Flags] 2 [Guid] 1723135150 [EditorId] 1723135150 [Version] 1048832 [Id] WindowsEditor(7,KorrisPC) [Debug] 1 [PackageName] WindowsEditor [ProjectName] Editor" 
+
+Player connection [15888] Host joined multi-casting on [225.0.0.222:54997]...
+Player connection [15888] Host joined alternative multi-casting on [225.0.0.222:34997]...
+Input System module state changed to: Initialized.
+[Physics::Module] Initialized fallback backend.
+[Physics::Module] Id: 0xdecafbad
+[Licensing::IpcConnector] Successfully connected to: "LicenseClient-korri" at "2026-12-23T10:39:12.1265604Z"
+[Package Manager] Connected to IPC stream "Upm-28308" after 0.3 seconds.
+[Licensing::Module] Licensing is not yet initialized.
+[Licensing::Client] Handshaking with LicensingClient:
+  Version:                 1.17.4+4293ba1
+  Session Id:              116759e35c6f4bedb2f1dea98c84a09f
+  Correlation Id:          25c7547f6a08a8bf1fa35178201f891a
+  External correlation Id: 5205738225236765627
+  Machine Id:              sxZO7hsB+j5vGo1bHBBTfvjwfUQ=
+[Licensing::Module] Successfully connected to LicensingClient on channel: "LicenseClient-korri" (connect: 0.37s, validation: 0.05s, handshake: 1.47s)
+[Licensing::IpcConnector] Successfully connected to: "LicenseClient-korri-notifications" at "2026-12-23T10:39:13.6445708Z"
+[Licensing::Module] Connected to LicensingClient (PId: 28436, launch time: 0.00, total connection time: 1.89s)
+[Licensing::Module] Error: Access token is unavailable; failed to update
+[Licensing::Client] Successfully resolved entitlement details
+[Licensing::Module] License group:
+  Id: 18968271238659-UnityPersXXXX
+  Product: Unity Personal
+  Type: Assigned
+  Expiration: Unlimited
+[Licensing::Client] Successfully updated license, isAsync: True, time: 0.01
+[Licensing::Client] Successfully resolved entitlement details
+[Licensing::Module] Licensing Background thread has ended after 1.92s
+[Licensing::Module] Licensing is initialized (took 1.47s).
+[Licensing::Client] Successfully resolved entitlement details
+Library Redirect Path: Library/
+[Physics::Module] Selected backend.
+[Physics::Module] Name: PhysX
+[Physics::Module] Id: 0xf2b8ea05
+[Physics::Module] SDK Version: 4.1.2
+[Physics::Module] Integration Version: 1.0.0
+[Physics::Module] Threading Mode: Multi-Threaded
+Artifact Garbage Collection - Removed 2 unused hashed content files
+Refreshing native plugins compatible for Editor in 0.20 ms, found 0 plugins.
+Preloading 0 native plugins for Editor in 0.00 ms.
+Initialize engine version: 6000.3.9f1 (7a9955a4f2fa)
+[Subsystems] Discovering subsystems at path C:/Program Files/Unity/Hub/Editor/6000.3.9f1/Editor/Data/Resources/UnitySubsystems
+[Subsystems] Discovering subsystems at path D:/zenoniaClone/Assets
+GfxDevice: creating device client; kGfxThreadingModeNonThreaded
+Direct3D:
+    Version:  Direct3D 11.0 [level 11.1]
+    Renderer: AMD Radeon(TM) Graphics (ID=0x164e)
+    Vendor:   ATI
+    VRAM:     15930 MB
+    Driver:   32.0.13018.6
+Initialize mono
+Mono path[0] = 'C:/Program Files/Unity/Hub/Editor/6000.3.9f1/Editor/Data/Managed'
+Mono path[1] = 'C:/Program Files/Unity/Hub/Editor/6000.3.9f1/Editor/Data/MonoBleedingEdge/lib/mono/unityjit-win32'
+Mono config path = 'C:/Program Files/Unity/Hub/Editor/6000.3.9f1/Editor/Data/MonoBleedingEdge/etc'
+Using monoOptions --debugger-agent=transport=dt_socket,embedding=1,server=y,suspend=n,address=127.0.0.1:56308
+Using cacheserver namespaces - metadata:defaultmetadata, artifacts:defaultartifacts
+Using cacheserver namespaces - metadata:defaultmetadata, artifacts:defaultartifacts
+ImportWorker Server TCP listen port: 0
+AcceleratorClientConnectionCallback - disconnected - :0
+Begin MonoManager ReloadAssembly
+Registering precompiled unity dll's ...
+Register platform support module: C:/Program Files/Unity/Hub/Editor/6000.3.9f1/Editor/Data/PlaybackEngines/WindowsStandaloneSupport/UnityEditor.WindowsStandalone.Extensions.dll
+[Licensing::Client] Successfully resolved entitlement details
+Register platform support module: C:/Program Files/Unity/Hub/Editor/6000.3.9f1/Editor/Data/PlaybackEngines/AndroidPlayer/UnityEditor.Android.Extensions.dll
+Registered in 0.009764 seconds.
+- Loaded All Assemblies, in  0.462 seconds
+Native extension for Android target not found
+Android Extension - Scanning For ADB Devices 2218 ms
+Native extension for WindowsStandalone target not found
+ScheduleIndexationOnStartup MainProcess:False IndexOnStartup:True
+Mono: successfully reloaded assembly
+- Finished resetting the current domain, in  2.596 seconds
+Domain Reload Profiling: 3028ms
+	BeginReloadAssembly (179ms)
+		ExecutionOrderSort (0ms)
+		DisableScriptedObjects (0ms)
+		BackupInstance (0ms)
+		ReleaseScriptingObjects (0ms)
+		CreateAndSetChildDomain (9ms)
+	RebuildCommonClasses (29ms)
+	RebuildNativeTypeToScriptingClass (9ms)
+	initialDomainReloadingComplete (77ms)
+	LoadAllAssembliesAndSetupDomain (138ms)
+		LoadAssemblies (146ms)
+		RebuildTransferFunctionScriptingTraits (0ms)
+		AnalyzeDomain (133ms)
+			TypeCache.Refresh (132ms)
+				TypeCache.ScanAssembly (119ms)
+			BuildScriptInfoCaches (0ms)
+			ResolveRequiredComponents (0ms)
+	FinalizeReload (2596ms)
+		ReleaseScriptCaches (0ms)
+		RebuildScriptCaches (0ms)
+		SetupLoadedEditorAssemblies (2571ms)
+			LogAssemblyErrors (0ms)
+			InitializePlatformSupportModulesInManaged (2288ms)
+			SetLoadedEditorAssemblies (3ms)
+			BeforeProcessingInitializeOnLoad (66ms)
+			ProcessInitializeOnLoadAttributes (145ms)
+			ProcessInitializeOnLoadMethodAttributes (68ms)
+			AfterProcessingInitializeOnLoad (0ms)
+			EditorAssembliesLoaded (0ms)
+		ExecutionOrderSort2 (0ms)
+		AwakeInstancesAfterBackupRestoration (0ms)
+[Licensing::Client] Successfully resolved entitlement details
+Application.AssetDatabase Initial Refresh Start
+Package Manager log level set to [2]
+[Package Manager] Restoring resolved packages state from cache
+[Licensing::Client] Successfully resolved entitlement details
+[Package Manager] Registered 35 packages:
+  Packages from [https://packages.unity.com]:
+    com.unity.ide.rider@3.0.39 (location: D:\zenoniaClone\Library\PackageCache\com.unity.ide.rider@4504839d03f7)
+    com.unity.ide.visualstudio@2.0.27 (location: D:\zenoniaClone\Library\PackageCache\com.unity.ide.visualstudio@dc1ddd4f09b6)
+    com.unity.2d.animation@13.0.6 (location: D:\zenoniaClone\Library\PackageCache\com.unity.2d.animation@cd6c3841e39a)
+    com.unity.2d.pixel-perfect@5.1.1 (location: D:\zenoniaClone\Library\PackageCache\com.unity.2d.pixel-perfect@09d99455b901)
+    com.unity.2d.psdimporter@12.0.2 (location: D:\zenoniaClone\Library\PackageCache\com.unity.2d.psdimporter@f207d91d598d)
+    com.unity.2d.spriteshape@13.0.0 (location: D:\zenoniaClone\Library\PackageCache\com.unity.2d.spriteshape@0738bab11647)
+    com.unity.2d.tilemap.extras@6.0.3 (location: D:\zenoniaClone\Library\PackageCache\com.unity.2d.tilemap.extras@58739e072909)
+    com.unity.2d.aseprite@3.0.2 (location: D:\zenoniaClone\Library\PackageCache\com.unity.2d.aseprite@20edb5643ab5)
+    com.unity.2d.tooling@1.0.4 (location: D:\zenoniaClone\Library\PackageCache\com.unity.2d.tooling@04422e023209)
+    com.unity.2d.common@12.0.4 (location: D:\zenoniaClone\Library\PackageCache\com.unity.2d.common@3e42aeccb30d)
+    com.unity.mathematics@1.3.3 (location: D:\zenoniaClone\Library\PackageCache\com.unity.mathematics@19a9377c4ffa)
+    com.unity.collections@2.6.2 (location: D:\zenoniaClone\Library\PackageCache\com.unity.collections@aea9d3bd5e19)
+    com.unity.burst@1.8.28 (location: D:\zenoniaClone\Library\PackageCache\com.unity.burst@07790c2d06d9)
+    com.unity.nuget.mono-cecil@1.11.6 (location: D:\zenoniaClone\Library\PackageCache\com.unity.nuget.mono-cecil@ecb9724e46ff)
+    com.unity.test-framework.performance@3.2.0 (location: D:\zenoniaClone\Library\PackageCache\com.unity.test-framework.performance@0840f58e4562)
+  Built-in packages:
+    com.unity.feature.2d@2.0.2 (location: D:\zenoniaClone\Library\PackageCache\com.unity.feature.2d@0309d34ea7f2)
+    com.unity.modules.animation@1.0.0 (location: D:\zenoniaClone\Library\PackageCache\com.unity.modules.animation)
+    com.unity.modules.audio@1.0.0 (location: D:\zenoniaClone\Library\PackageCache\com.unity.modules.audio)
+    com.unity.modules.imageconversion@1.0.0 (location: D:\zenoniaClone\Library\PackageCache\com.unity.modules.imageconversion)
+    com.unity.modules.imgui@1.0.0 (location: D:\zenoniaClone\Library\PackageCache\com.unity.modules.imgui)
+    com.unity.modules.jsonserialize@1.0.0 (location: D:\zenoniaClone\Library\PackageCache\com.unity.modules.jsonserialize)
+    com.unity.modules.particlesystem@1.0.0 (location: D:\zenoniaClone\Library\PackageCache\com.unity.modules.particlesystem)
+    com.unity.modules.ui@1.0.0 (location: D:\zenoniaClone\Library\PackageCache\com.unity.modules.ui)
+    com.unity.modules.video@1.0.0 (location: D:\zenoniaClone\Library\PackageCache\com.unity.modules.video)
+    com.unity.modules.unitywebrequest@1.0.0 (location: D:\zenoniaClone\Library\PackageCache\com.unity.modules.unitywebrequest)
+    com.unity.ugui@2.0.0 (location: D:\zenoniaClone\Library\PackageCache\com.unity.ugui@bb329a87fcdc)
+    com.unity.test-framework@1.6.0 (location: D:\zenoniaClone\Library\PackageCache\com.unity.test-framework@0b7a23ab2e1d)
+    com.unity.ext.nunit@2.0.5 (location: D:\zenoniaClone\Library\PackageCache\com.unity.ext.nunit@d8c07649098d)
+    com.unity.2d.sprite@1.0.0 (location: D:\zenoniaClone\Library\PackageCache\com.unity.2d.sprite@d14b9d497a24)
+    com.unity.2d.tilemap@1.0.0 (location: D:\zenoniaClone\Library\PackageCache\com.unity.2d.tilemap@f011712243ad)
+    com.unity.modules.uielements@1.0.0 (location: D:\zenoniaClone\Library\PackageCache\com.unity.modules.uielements)
+    com.unity.modules.tilemap@1.0.0 (location: D:\zenoniaClone\Library\PackageCache\com.unity.modules.tilemap)
+    com.unity.modules.physics2d@1.0.0 (location: D:\zenoniaClone\Library\PackageCache\com.unity.modules.physics2d)
+    com.unity.modules.hierarchycore@1.0.0 (location: D:\zenoniaClone\Library\PackageCache\com.unity.modules.hierarchycore)
+    com.unity.modules.physics@1.0.0 (location: D:\zenoniaClone\Library\PackageCache\com.unity.modules.physics)
+[Subsystems] No new subsystems found in resolved package list.
+[Package Manager] Done registering packages in 0.01 seconds
+The .meta file Assets/ArtLibrary/custom/settings-ui/settings-mockup-1.png.meta does not have a valid GUID and its corresponding Asset file will be ignored. If this file is not malformed, please add a GUID, or delete the .meta file and it will be recreated correctly
+The .meta file Assets/ArtLibrary/custom/wanted-boss/skills/boss-warning-assets-chatgpt-1.png.meta does not have a valid GUID and its corresponding Asset file will be ignored. If this file is not malformed, please add a GUID, or delete the .meta file and it will be recreated correctly
+The .meta file Assets/ArtLibrary/custom/wanted-boss/skills/rimeclaw-tyrant-skill-fx-chatgpt-1.png.meta does not have a valid GUID and its corresponding Asset file will be ignored. If this file is not malformed, please add a GUID, or delete the .meta file and it will be recreated correctly
+The .meta file Assets/ArtLibrary/fx/light-skill/holy-wings-procedural.png.meta does not have a valid GUID and its corresponding Asset file will be ignored. If this file is not malformed, please add a GUID, or delete the .meta file and it will be recreated correctly
+The .meta file Assets/ArtLibrary/maps/aquarius/aetherhaven/aetherhaven-w1-layout.png.meta does not have a valid GUID and its corresponding Asset file will be ignored. If this file is not malformed, please add a GUID, or delete the .meta file and it will be recreated correctly
+The .meta file Assets/ArtLibrary/maps/asteria-ground-masters/rejected-v1-center-medallion/05-v1.png.meta does not have a valid GUID and its corresponding Asset file will be ignored. If this file is not malformed, please add a GUID, or delete the .meta file and it will be recreated correctly
+The .meta file Assets/ArtLibrary/maps/aurelith/capital/aurelith-capital-layout-ground.png.meta does not have a valid GUID and its corresponding Asset file will be ignored. If this file is not malformed, please add a GUID, or delete the .meta file and it will be recreated correctly
+The .meta file Assets/ArtLibrary/maps/aurelith/capital/rejected/aurelith-capital-w6-chatgpt-2-layout-shifted.png.meta does not have a valid GUID and its corresponding Asset file will be ignored. If this file is not malformed, please add a GUID, or delete the .meta file and it will be recreated correctly
+The .meta file Assets/ArtLibrary/maps/cancer/lunar-reef-temple/superseded-v3/lunar-reef-temple-w1-chatgpt-1.png.meta does not have a valid GUID and its corresponding Asset file will be ignored. If this file is not malformed, please add a GUID, or delete the .meta file and it will be recreated correctly
+The .meta file Assets/ArtLibrary/maps/cancer/nacreveil-palace/nacreveil-palace-w1-chatgpt-1.png.meta does not have a valid GUID and its corresponding Asset file will be ignored. If this file is not malformed, please add a GUID, or delete the .meta file and it will be recreated correctly
+The .meta file Assets/ArtLibrary/maps/clover-meadows/ro-soft-redraw/clover-meadows-w8-chatgpt-1.png.meta does not have a valid GUID and its corresponding Asset file will be ignored. If this file is not malformed, please add a GUID, or delete the .meta file and it will be recreated correctly
+The .meta file Assets/ArtLibrary/maps/clover-meadows/ro-soft-redraw/upload/w0-layout.jpg.meta does not have a valid GUID and its corresponding Asset file will be ignored. If this file is not malformed, please add a GUID, or delete the .meta file and it will be recreated correctly
+The .meta file Assets/ArtLibrary/maps/frost-hollow/redraw/frost-hollow-large-r1c0-redraw-chatgpt-1.png.meta does not have a valid GUID and its corresponding Asset file will be ignored. If this file is not malformed, please add a GUID, or delete the .meta file and it will be recreated correctly
+The .meta file Assets/ArtLibrary/maps/frost-hollow/redraw/frost-hollow-large-r1c1-redraw-chatgpt-1.png.meta does not have a valid GUID and its corresponding Asset file will be ignored. If this file is not malformed, please add a GUID, or delete the .meta file and it will be recreated correctly
+The .meta file Assets/ArtLibrary/maps/frost-hollow/ro-soft-redraw/frost-hollow-w1-chatgpt-1.png.meta does not have a valid GUID and its corresponding Asset file will be ignored. If this file is not malformed, please add a GUID, or delete the .meta file and it will be recreated correctly
+The .meta file Assets/ArtLibrary/maps/leo/gilded-dunes/backup-pre-egypt/resources/gilded-dunes-ground-r0c0.png.meta does not have a valid GUID and its corresponding Asset file will be ignored. If this file is not malformed, please add a GUID, or delete the .meta file and it will be recreated correctly
+The .meta file Assets/ArtLibrary/maps/ophiuchus/nullstar-wastes/nullstar-wastes-w2-chatgpt-2.png.meta does not have a valid GUID and its corresponding Asset file will be ignored. If this file is not malformed, please add a GUID, or delete the .meta file and it will be recreated correctly
+The .meta file Assets/ArtLibrary/maps/rootburrow/dark-25d/rootburrow3-ground-preview.jpg.meta does not have a valid GUID and its corresponding Asset file will be ignored. If this file is not malformed, please add a GUID, or delete the .meta file and it will be recreated correctly
+The .meta file Assets/ArtLibrary/maps/sagittarius/celestial-archery-grounds/celestial-archery-grounds-master-chatgpt-1.png.meta does not have a valid GUID and its corresponding Asset file will be ignored. If this file is not malformed, please add a GUID, or delete the .meta file and it will be recreated correctly
+The .meta file Assets/ArtLibrary/maps/sunshore-beach/sand-decals/ssdPebblesD.png.meta does not have a valid GUID and its corresponding Asset file will be ignored. If this file is not malformed, please add a GUID, or delete the .meta file and it will be recreated correctly
+The .meta file Assets/ArtLibrary/maps/taurus/props/cut/tauCardShopHouse.png.meta does not have a valid GUID and its corresponding Asset file will be ignored. If this file is not malformed, please add a GUID, or delete the .meta file and it will be recreated correctly
+The .meta file Assets/ArtLibrary/maps/taurus/props/cut/tauCloverA2MushroomRootRampInlay.png.meta does not have a valid GUID and its corresponding Asset file will be ignored. If this file is not malformed, please add a GUID, or delete the .meta file and it will be recreated correctly
+The .meta file Assets/ArtLibrary/maps/taurus/props/cut/tauCloverA4OldRoadStairInlay.png.meta does not have a valid GUID and its corresponding Asset file will be ignored. If this file is not malformed, please add a GUID, or delete the .meta file and it will be recreated correctly
+The .meta file Assets/ArtLibrary/maps/taurus/props/cut/tauCottageHouseD.png.meta does not have a valid GUID and its corresponding Asset file will be ignored. If this file is not malformed, please add a GUID, or delete the .meta file and it will be recreated correctly
+The .meta file Assets/ArtLibrary/maps/taurus/props/cut/tauGoodsStall.png.meta does not have a valid GUID and its corresponding Asset file will be ignored. If this file is not malformed, please add a GUID, or delete the .meta file and it will be recreated correctly
+The .meta file Assets/ArtLibrary/maps/taurus/props/cut/tauInnHouse.png.meta does not have a valid GUID and its corresponding Asset file will be ignored. If this file is not malformed, please add a GUID, or delete the .meta file and it will be recreated correctly
+The .meta file Assets/ArtLibrary/maps/taurus/props/cut/tauQuestBoardSign.png.meta does not have a valid GUID and its corresponding Asset file will be ignored. If this file is not malformed, please add a GUID, or delete the .meta file and it will be recreated correctly
+The .meta file Assets/ArtLibrary/maps/taurus/props/cut/tauSheep.png.meta does not have a valid GUID and its corresponding Asset file will be ignored. If this file is not malformed, please add a GUID, or delete the .meta file and it will be recreated correctly
+The .meta file Assets/ArtLibrary/maps/taurus/props/cut/tauShrineEntrance.png.meta does not have a valid GUID and its corresponding Asset file will be ignored. If this file is not malformed, please add a GUID, or delete the .meta file and it will be recreated correctly
+The .meta file Assets/ArtLibrary/monsters/aries/ariCindercoilPangolin/ariCindercoilPangolin-lineup-ref.png.meta does not have a valid GUID and its corresponding Asset file will be ignored. If this file is not malformed, please add a GUID, or delete the .meta file and it will be recreated correctly
+The .meta file Assets/ArtLibrary/monsters/leo/leoSunfangRavager/old-lion/leoSunfangRavager-walk-chatgpt-1.png.meta does not have a valid GUID and its corresponding Asset file will be ignored. If this file is not malformed, please add a GUID, or delete the .meta file and it will be recreated correctly
+The .meta file Assets/ArtLibrary/monsters/ophiuchus/concepts/ophForgottenSoldier-concept-crop.png.meta does not have a valid GUID and its corresponding Asset file will be ignored. If this file is not malformed, please add a GUID, or delete the .meta file and it will be recreated correctly
+The .meta file Assets/ArtLibrary/monsters/ophiuchus/ophWorldbreaker/old-v1/ophWorldbreaker-walk-chatgpt-1.png.meta does not have a valid GUID and its corresponding Asset file will be ignored. If this file is not malformed, please add a GUID, or delete the .meta file and it will be recreated correctly
+The .meta file Assets/ArtLibrary/monsters/ro-soft/cliffHarpy-attack-chatgpt-1.png.meta does not have a valid GUID and its corresponding Asset file will be ignored. If this file is not malformed, please add a GUID, or delete the .meta file and it will be recreated correctly
+The .meta file Assets/ArtLibrary/monsters/ro-soft/duneGolem-attack-chatgpt-1.png.meta does not have a valid GUID and its corresponding Asset file will be ignored. If this file is not malformed, please add a GUID, or delete the .meta file and it will be recreated correctly
+The .meta file Assets/ArtLibrary/monsters/ro-soft/giantScorpion-attack-chatgpt-1.png.meta does not have a valid GUID and its corresponding Asset file will be ignored. If this file is not malformed, please add a GUID, or delete the .meta file and it will be recreated correctly
+The .meta file Assets/ArtLibrary/monsters/ro-soft/old/bogSlime.png.meta does not have a valid GUID and its corresponding Asset file will be ignored. If this file is not malformed, please add a GUID, or delete the .meta file and it will be recreated correctly
+The .meta file Assets/ArtLibrary/monsters/ro-soft/old/cliffHarpy.png.meta does not have a valid GUID and its corresponding Asset file will be ignored. If this file is not malformed, please add a GUID, or delete the .meta file and it will be recreated correctly
+The .meta file Assets/ArtLibrary/monsters/ro-soft/old/hornRabbit.png.meta does not have a valid GUID and its corresponding Asset file will be ignored. If this file is not malformed, please add a GUID, or delete the .meta file and it will be recreated correctly
+The .meta file Assets/ArtLibrary/monsters/ro-soft/ref/amberWisp-attack-ref.png.meta does not have a valid GUID and its corresponding Asset file will be ignored. If this file is not malformed, please add a GUID, or delete the .meta file and it will be recreated correctly
+The .meta file Assets/ArtLibrary/monsters/ro-soft/ref/mirefangHydra-walk-ref.png.meta does not have a valid GUID and its corresponding Asset file will be ignored. If this file is not malformed, please add a GUID, or delete the .meta file and it will be recreated correctly
+The .meta file Assets/ArtLibrary/monsters/ro-soft/ref/thornSprite-walk-ref.png.meta does not have a valid GUID and its corresponding Asset file will be ignored. If this file is not malformed, please add a GUID, or delete the .meta file and it will be recreated correctly
+The .meta file Assets/ArtLibrary/monsters/sagittarius/concepts/celestial-lineup-crop-asterion.png.meta does not have a valid GUID and its corresponding Asset file will be ignored. If this file is not malformed, please add a GUID, or delete the .meta file and it will be recreated correctly
+The .meta file Assets/ArtLibrary/monsters/sagittarius/sagGalefangRavager/check/sagGalefangRavager-frames.png.meta does not have a valid GUID and its corresponding Asset file will be ignored. If this file is not malformed, please add a GUID, or delete the .meta file and it will be recreated correctly
+The .meta file Assets/ArtLibrary/monsters/sagittarius/sagIvoryHalberdSentinel/sagIvoryHalberdSentinel-walk-chatgpt-1.png.meta does not have a valid GUID and its corresponding Asset file will be ignored. If this file is not malformed, please add a GUID, or delete the .meta file and it will be recreated correctly
+The .meta file Assets/ArtLibrary/monsters/scorpion-gorge/dune-devourer-attack-chatgpt.png.meta does not have a valid GUID and its corresponding Asset file will be ignored. If this file is not malformed, please add a GUID, or delete the .meta file and it will be recreated correctly
+The .meta file Assets/ArtLibrary/monsters/snowcrest/crystal-golem-king-walk-chatgpt.png.meta does not have a valid GUID and its corresponding Asset file will be ignored. If this file is not malformed, please add a GUID, or delete the .meta file and it will be recreated correctly
+The .meta file Assets/ArtLibrary/monsters/sunbreak/stoneback-guardian-walk-chatgpt.png.meta does not have a valid GUID and its corresponding Asset file will be ignored. If this file is not malformed, please add a GUID, or delete the .meta file and it will be recreated correctly
+The .meta file Assets/ArtLibrary/monsters/sunshore/sunReefShaman/sunReefShaman-walk-chatgpt-1.png.meta does not have a valid GUID and its corresponding Asset file will be ignored. If this file is not malformed, please add a GUID, or delete the .meta file and it will be recreated correctly
+The .meta file Assets/ArtLibrary/monsters/sunshore/sunSuncrestColossus/check/sunSuncrestColossus-frames.png.meta does not have a valid GUID and its corresponding Asset file will be ignored. If this file is not malformed, please add a GUID, or delete the .meta file and it will be recreated correctly
+The .meta file Assets/ArtLibrary/monsters/sunshore/sunSuncrestColossus/sunSuncrestColossus-attack-chatgpt-1.png.meta does not have a valid GUID and its corresponding Asset file will be ignored. If this file is not malformed, please add a GUID, or delete the .meta file and it will be recreated correctly
+The .meta file Assets/ArtLibrary/monsters/sunshore/sunTideJelly/sunTideJelly-attack-chatgpt-3.png.meta does not have a valid GUID and its corresponding Asset file will be ignored. If this file is not malformed, please add a GUID, or delete the .meta file and it will be recreated correctly
+The .meta file Assets/ArtLibrary/monsters/taurus/tauThornSprite/tauThornSprite-attack-chatgpt-1.png.meta does not have a valid GUID and its corresponding Asset file will be ignored. If this file is not malformed, please add a GUID, or delete the .meta file and it will be recreated correctly
+The .meta file Assets/ArtLibrary/monsters/wanted/aetherglyph-owl-attack-down-up-chatgpt-1.png.meta does not have a valid GUID and its corresponding Asset file will be ignored. If this file is not malformed, please add a GUID, or delete the .meta file and it will be recreated correctly
+The .meta file Assets/ArtLibrary/monsters/wanted/ambercap-warden-attack-down-up-chatgpt-1.png.meta does not have a valid GUID and its corresponding Asset file will be ignored. If this file is not malformed, please add a GUID, or delete the .meta file and it will be recreated correctly
+The .meta file Assets/ArtLibrary/mounts/brambleback-boar/check/brambleback-boar-rider-warrior.png.meta does not have a valid GUID and its corresponding Asset file will be ignored. If this file is not malformed, please add a GUID, or delete the .meta file and it will be recreated correctly
+The .meta file Assets/ArtLibrary/mounts/frostfang-sovereign/check/frostfang-sovereign-rider-warrior.png.meta does not have a valid GUID and its corresponding Asset file will be ignored. If this file is not malformed, please add a GUID, or delete the .meta file and it will be recreated correctly
+The .meta file Assets/ArtLibrary/mounts/rider-seated/archer/src/rider-archer-seated-headless-chatgpt-1.png.meta does not have a valid GUID and its corresponding Asset file will be ignored. If this file is not malformed, please add a GUID, or delete the .meta file and it will be recreated correctly
+The .meta file Assets/ArtLibrary/mounts/stormwing-drake/drake-run-chatgpt-2.png.meta does not have a valid GUID and its corresponding Asset file will be ignored. If this file is not malformed, please add a GUID, or delete the .meta file and it will be recreated correctly
+The .meta file Assets/ArtLibrary/soft-cel-demo/ground-before-line-pilot/sunshore-beach1-ground-r5c2.png.meta does not have a valid GUID and its corresponding Asset file will be ignored. If this file is not malformed, please add a GUID, or delete the .meta file and it will be recreated correctly
+The .meta file Assets/ArtLibrary/soft-cel-demo/src/softcel-plants-sheet-chatgpt-1.png.meta does not have a valid GUID and its corresponding Asset file will be ignored. If this file is not malformed, please add a GUID, or delete the .meta file and it will be recreated correctly
+The .meta file Assets/ArtLibrary/sweet-citadel/ground-v1-composed/sweet-citadel1-ground-r1c0.png.meta does not have a valid GUID and its corresponding Asset file will be ignored. If this file is not malformed, please add a GUID, or delete the .meta file and it will be recreated correctly
+The .meta file Assets/ArtLibrary/sweet-citadel/ground-v1-composed/sweet-citadel1-ground-r1c4.png.meta does not have a valid GUID and its corresponding Asset file will be ignored. If this file is not malformed, please add a GUID, or delete the .meta file and it will be recreated correctly
+The .meta file Assets/ArtLibrary/ui/adventure-paper/g1-gacha/g1-gacha-parts-a-chatgpt-1.png.meta does not have a valid GUID and its corresponding Asset file will be ignored. If this file is not malformed, please add a GUID, or delete the .meta file and it will be recreated correctly
+The .meta file Assets/ArtLibrary/ui/damage-font/damage-font-sheet-a-chatgpt-1.png.meta does not have a valid GUID and its corresponding Asset file will be ignored. If this file is not malformed, please add a GUID, or delete the .meta file and it will be recreated correctly
+The .meta file Assets/ArtLibrary/ui/hero-select-ro/src/hero-select-ro-kit-b-icons-chatgpt-1.png.meta does not have a valid GUID and its corresponding Asset file will be ignored. If this file is not malformed, please add a GUID, or delete the .meta file and it will be recreated correctly
+The .meta file Assets/ArtLibrary/ui/ro-soft-gacha/src/ro-soft-gacha-stage-chatgpt-1.png.meta does not have a valid GUID and its corresponding Asset file will be ignored. If this file is not malformed, please add a GUID, or delete the .meta file and it will be recreated correctly
+The .meta file Assets/ArtLibrary/ui/star-journal/src/sj-sheet14-turn-shadow.png.meta does not have a valid GUID and its corresponding Asset file will be ignored. If this file is not malformed, please add a GUID, or delete the .meta file and it will be recreated correctly
+The .meta file Assets/Resources/SoftCel/Sprites/props/beach-b/moonPearlAqua.png.meta does not have a valid GUID and its corresponding Asset file will be ignored. If this file is not malformed, please add a GUID, or delete the .meta file and it will be recreated correctly
+The .meta file Assets/Resources/SoftCel/Sprites/village/props/ssdUmbrellaBlueA.png.meta does not have a valid GUID and its corresponding Asset file will be ignored. If this file is not malformed, please add a GUID, or delete the .meta file and it will be recreated correctly
+The .meta file Assets/Resources/Sprites/fx/sweet-citadel/river-flow.png.meta does not have a valid GUID and its corresponding Asset file will be ignored. If this file is not malformed, please add a GUID, or delete the .meta file and it will be recreated correctly
+The .meta file Assets/Resources/Sprites/monsters/duneDevourer-attack.png.meta does not have a valid GUID and its corresponding Asset file will be ignored. If this file is not malformed, please add a GUID, or delete the .meta file and it will be recreated correctly
+The .meta file Assets/Resources/Sprites/monsters/sagittarius/sagZephyrBastion/sagZephyrBastion-attack.png.meta does not have a valid GUID and its corresponding Asset file will be ignored. If this file is not malformed, please add a GUID, or delete the .meta file and it will be recreated correctly
+The .meta file Assets/Resources/Sprites/monsters/sweet-citadel/sweetRoyalCakeGolem/sweetRoyalCakeGolem-idle.png.meta does not have a valid GUID and its corresponding Asset file will be ignored. If this file is not malformed, please add a GUID, or delete the .meta file and it will be recreated correctly
+The .meta file Assets/Resources/Sprites/ui/paper/gacha/egg-ice-large.png.meta does not have a valid GUID and its corresponding Asset file will be ignored. If this file is not malformed, please add a GUID, or delete the .meta file and it will be recreated correctly
+The .meta file Assets/Resources/Sprites/ui/paper/hud/btn-attack-pressed.png.meta does not have a valid GUID and its corresponding Asset file will be ignored. If this file is not malformed, please add a GUID, or delete the .meta file and it will be recreated correctly
+The .meta file Assets/Resources/Sprites/ui/paper/hudc/badge-alert.png.meta does not have a valid GUID and its corresponding Asset file will be ignored. If this file is not malformed, please add a GUID, or delete the .meta file and it will be recreated correctly
+The .meta file Assets/Resources/Sprites/ui/paper/hudc/hotbar-slot.png.meta does not have a valid GUID and its corresponding Asset file will be ignored. If this file is not malformed, please add a GUID, or delete the .meta file and it will be recreated correctly
+The .meta file Assets/Resources/Sprites/ui/paper/hudc/menu-icon-more.png.meta does not have a valid GUID and its corresponding Asset file will be ignored. If this file is not malformed, please add a GUID, or delete the .meta file and it will be recreated correctly
+The .meta file Assets/Resources/Sprites/ui/paper/hudc/skill-cost-pill.png.meta does not have a valid GUID and its corresponding Asset file will be ignored. If this file is not malformed, please add a GUID, or delete the .meta file and it will be recreated correctly
+The .meta file Assets/Resources/Sprites/ui/paper/kit/btn-gold-pressed.png.meta does not have a valid GUID and its corresponding Asset file will be ignored. If this file is not malformed, please add a GUID, or delete the .meta file and it will be recreated correctly
+The .meta file Assets/Resources/Sprites/ui/paper/kit/page-dot-gold.png.meta does not have a valid GUID and its corresponding Asset file will be ignored. If this file is not malformed, please add a GUID, or delete the .meta file and it will be recreated correctly
+The .meta file Assets/Resources/Sprites/ui/paper/kit/star-full.png.meta does not have a valid GUID and its corresponding Asset file will be ignored. If this file is not malformed, please add a GUID, or delete the .meta file and it will be recreated correctly
+The .meta file Assets/Resources/Sprites/ui/paper/wanted/banner-respawn-portrait-plate.png.meta does not have a valid GUID and its corresponding Asset file will be ignored. If this file is not malformed, please add a GUID, or delete the .meta file and it will be recreated correctly
+The .meta file Assets/Resources/Sprites/ui/paper/wanted/dodge-fan.png.meta does not have a valid GUID and its corresponding Asset file will be ignored. If this file is not malformed, please add a GUID, or delete the .meta file and it will be recreated correctly
+The .meta file Assets/Resources/Sprites/ui/star-journal/chip.png.meta does not have a valid GUID and its corresponding Asset file will be ignored. If this file is not malformed, please add a GUID, or delete the .meta file and it will be recreated correctly
+The .meta file Assets/Resources/Sprites/ui/star-journal/rank-arrow.png.meta does not have a valid GUID and its corresponding Asset file will be ignored. If this file is not malformed, please add a GUID, or delete the .meta file and it will be recreated correctly
+The .meta file Assets/Resources/Sprites/ui/star-journal/skill-warrior-4.png.meta does not have a valid GUID and its corresponding Asset file will be ignored. If this file is not malformed, please add a GUID, or delete the .meta file and it will be recreated correctly
+The .meta file Assets/Resources/Sprites/ui/star-journal/skill-warrior-5.png.meta does not have a valid GUID and its corresponding Asset file will be ignored. If this file is not malformed, please add a GUID, or delete the .meta file and it will be recreated correctly
+The .meta file Assets/Resources/Sprites/village/props/bwLogHollow.png.meta does not have a valid GUID and its corresponding Asset file will be ignored. If this file is not malformed, please add a GUID, or delete the .meta file and it will be recreated correctly
+The .meta file Assets/Resources/Sprites/village/props/sbRocks.png.meta does not have a valid GUID and its corresponding Asset file will be ignored. If this file is not malformed, please add a GUID, or delete the .meta file and it will be recreated correctly
+The .meta file Assets/Resources/Sprites/village/props/scpCandyTower.png.meta does not have a valid GUID and its corresponding Asset file will be ignored. If this file is not malformed, please add a GUID, or delete the .meta file and it will be recreated correctly
+The .meta file Assets/Resources/Sprites/village/props/scpFlowerBushPink.png.meta does not have a valid GUID and its corresponding Asset file will be ignored. If this file is not malformed, please add a GUID, or delete the .meta file and it will be recreated correctly
+The .meta file Assets/Resources/Sprites/village/props/scpTeapot.png.meta does not have a valid GUID and its corresponding Asset file will be ignored. If this file is not malformed, please add a GUID, or delete the .meta file and it will be recreated correctly
+The .meta file Assets/Resources/Sprites/village/props/sgCactusSmall.png.meta does not have a valid GUID and its corresponding Asset file will be ignored. If this file is not malformed, please add a GUID, or delete the .meta file and it will be recreated correctly
+The .meta file Assets/Resources/Sprites/village/tiles/aetherhaven-ground-r0c0.png.meta does not have a valid GUID and its corresponding Asset file will be ignored. If this file is not malformed, please add a GUID, or delete the .meta file and it will be recreated correctly
+The .meta file Assets/Resources/Sprites/village/tiles/aurelith-capital-ground-r1c3.png.meta does not have a valid GUID and its corresponding Asset file will be ignored. If this file is not malformed, please add a GUID, or delete the .meta file and it will be recreated correctly
+The .meta file Assets/Resources/Sprites/village/tiles/celestial-archery-grounds-ground-r0c0.png.meta does not have a valid GUID and its corresponding Asset file will be ignored. If this file is not malformed, please add a GUID, or delete the .meta file and it will be recreated correctly
+The .meta file Assets/Resources/Sprites/village/tiles/galecrest-frontier-ground-r1c0.png.meta does not have a valid GUID and its corresponding Asset file will be ignored. If this file is not malformed, please add a GUID, or delete the .meta file and it will be recreated correctly
+The .meta file Assets/Resources/Sprites/village/tiles/solara-oasis-ground-r1c1.png.meta does not have a valid GUID and its corresponding Asset file will be ignored. If this file is not malformed, please add a GUID, or delete the .meta file and it will be recreated correctly
+The .meta file Assets/Resources/Sprites/village/tiles/tau-ancient-root-shrine-ground-border.png.meta does not have a valid GUID and its corresponding Asset file will be ignored. If this file is not malformed, please add a GUID, or delete the .meta file and it will be recreated correctly
+The .meta file Assets/Resources/Sprites/village/tiles/tau-clover-meadows-ground-r0c3.png.meta does not have a valid GUID and its corresponding Asset file will be ignored. If this file is not malformed, please add a GUID, or delete the .meta file and it will be recreated correctly
+The .meta file Assets/Resources/Sprites/village/tiles/tau-clover-meadows-ground-r3c0.png.meta does not have a valid GUID and its corresponding Asset file will be ignored. If this file is not malformed, please add a GUID, or delete the .meta file and it will be recreated correctly
+[ScriptCompilation] Requested script compilation because: Assetdatabase observed changes in script compilation related files
+Starting: C:\Program Files\Unity\Hub\Editor\6000.3.9f1\Editor\Data\Tools\BuildPipeline\bee_backend.exe --ipc --defer-dag-verification --dagfile="Library/Bee/1900b0aE.dag" --continue-on-failure --profile="Library/Bee/backend1.traceevents" ScriptAssemblies
+WorkingDir: D:/zenoniaClone
+DisplayProgressbar: Compiling Scripts
+ExitCode: 4 Duration: 3s599ms
+[250/658    0s] WriteResponseFile Library/Bee/artifacts/rsp/4747638433968585886.rsp
+Rebuilding DAG because FileSignature timestamp changed: Library/Bee/1900b0aE-inputdata.json
+[529/658    0s] ILPP-Configuration Library/ilpp-configuration.nevergeneratedoutput
+*** Tundra requires additional run (3.57 seconds), 3 items updated, 528 evaluated
+Starting: C:\Program Files\Unity\Hub\Editor\6000.3.9f1\Editor\Data\netcorerun\netcorerun.exe "C:\Program Files\Unity\Hub\Editor\6000.3.9f1\Editor\Data\Tools\BuildPipeline\ScriptCompilationBuildProgram.exe" "Library/Bee/1900b0aE.dag.json" "Library/Bee/1900b0aE-inputdata.json" "Library\Bee\buildprogram0.traceevents"
+WorkingDir: D:/zenoniaClone
+ExitCode: 0 Duration: 0s545ms
+Starting: C:\Program Files\Unity\Hub\Editor\6000.3.9f1\Editor\Data\Tools\BuildPipeline\bee_backend.exe --ipc --defer-dag-verification --dagfile="Library/Bee/1900b0aE.dag" --continue-on-failure --dagfilejson="Library\Bee\1900b0aE.dag.json" --profile="Library/Bee/backend2.traceevents" ScriptAssemblies
+WorkingDir: D:/zenoniaClone
+ExitCode: 0 Duration: 5s693ms
+Finished compiling graph: 661 nodes, 10628 flattened edges (8824 ToBuild, 96 ToUse), maximum node priority 674
+[387/658    0s] WriteText Library/Bee/artifacts/1900b0aE.dag/Assembly-CSharp.rsp
+[529/658    0s] ILPP-Configuration Library/ilpp-configuration.nevergeneratedoutput
+[650/658    3s] Csc Library/Bee/artifacts/1900b0aE.dag/Assembly-CSharp.dll (+2 others)
+Assets\Scripts\AbsoluteFrost3DGround.cs(25,28): warning CS0108: 'AbsoluteFrost3DGround.light' hides inherited member 'Component.light'. Use the new keyword if hiding was intended.
+
+Assets\Scripts\Skills\SkillBolt.cs(23,23): warning CS0108: 'SkillBolt.light' hides inherited member 'Component.light'. Use the new keyword if hiding was intended.
+
+Assets\Scripts\ClericCrestFx.cs(10,37): warning CS0108: 'ClericCrestFx.light' hides inherited member 'Component.light'. Use the new keyword if hiding was intended.
+
+Assets\Scripts\Net\Client\CharacterCampScreen.cs(27,28): warning CS0108: 'CharacterCampScreen.audio' hides inherited member 'Component.audio'. Use the new keyword if hiding was intended.
+
+Assets\Scripts\SweetCitadel\WorldLightRig.cs(17,31): warning CS0108: 'WorldLightRig.light' hides inherited member 'Component.light'. Use the new keyword if hiding was intended.
+
+Assets\Scripts\CameraFollow.cs(49,88): warning CS0162: Unreachable code detected
+
+Assets\Scripts\CameraFollow.cs(50,88): warning CS0162: Unreachable code detected
+
+Assets\Scripts\CameraFollow.cs(51,108): warning CS0162: Unreachable code detected
+
+Assets\Scripts\Skills\Battlemage\BattlemageEclipseCataclysmFx.cs(113,19): warning CS0219: The variable 'H' is assigned but its value is never used
+
+Assets\Scripts\HeroPet.cs(32,27): warning CS0414: The field 'HeroPet.attackFired' is assigned but its value is never used
+[651/658    0s] Csc Library/Bee/artifacts/1900b0aE.dag/Assembly-CSharp-Editor.dll (+2 others)
+Assets\Editor\NetLogicCheck.cs(61,123): warning CS0252: Possible unintended reference comparison; to get a value comparison, cast the left hand side to type 'Object'
+[652/658    1s] ILPostProcess Library/Bee/artifacts/1900b0aE.dag/post-processed/Assembly-CSharp-Editor.dll (+pdb)
+Processing assembly Library/Bee/artifacts/1900b0aE.dag/Assembly-CSharp-Editor.dll, with 135 defines and 315 references
+
+processors: Unity.Jobs.CodeGen.JobsILPostProcessor, zzzUnity.Burst.CodeGen.BurstILPostProcessor
+
+running Unity.Jobs.CodeGen.JobsILPostProcessor
+
+running zzzUnity.Burst.CodeGen.BurstILPostProcessor
+[653/658    0s] CopyFiles Library/ScriptAssemblies/Assembly-CSharp-Editor.pdb
+[654/658    0s] CopyFiles Library/ScriptAssemblies/Assembly-CSharp-Editor.dll
+[655/658    1s] ILPostProcess Library/Bee/artifacts/1900b0aE.dag/post-processed/Assembly-CSharp.dll (+pdb)
+Processing assembly Library/Bee/artifacts/1900b0aE.dag/Assembly-CSharp.dll, with 137 defines and 280 references
+
+processors: Unity.Jobs.CodeGen.JobsILPostProcessor, zzzUnity.Burst.CodeGen.BurstILPostProcessor
+
+running Unity.Jobs.CodeGen.JobsILPostProcessor
+
+running zzzUnity.Burst.CodeGen.BurstILPostProcessor
+[656/658    0s] CopyFiles Library/ScriptAssemblies/Assembly-CSharp.pdb
+[657/658    0s] CopyFiles Library/ScriptAssemblies/Assembly-CSharp.dll
+*** Tundra build success (5.66 seconds), 10 items updated, 658 evaluated
+Assets\Scripts\AbsoluteFrost3DGround.cs(25,28): warning CS0108: 'AbsoluteFrost3DGround.light' hides inherited member 'Component.light'. Use the new keyword if hiding was intended.
+Assets\Scripts\Skills\SkillBolt.cs(23,23): warning CS0108: 'SkillBolt.light' hides inherited member 'Component.light'. Use the new keyword if hiding was intended.
+Assets\Scripts\ClericCrestFx.cs(10,37): warning CS0108: 'ClericCrestFx.light' hides inherited member 'Component.light'. Use the new keyword if hiding was intended.
+Assets\Scripts\Net\Client\CharacterCampScreen.cs(27,28): warning CS0108: 'CharacterCampScreen.audio' hides inherited member 'Component.audio'. Use the new keyword if hiding was intended.
+Assets\Scripts\SweetCitadel\WorldLightRig.cs(17,31): warning CS0108: 'WorldLightRig.light' hides inherited member 'Component.light'. Use the new keyword if hiding was intended.
+Assets\Scripts\CameraFollow.cs(49,88): warning CS0162: Unreachable code detected
+Assets\Scripts\CameraFollow.cs(50,88): warning CS0162: Unreachable code detected
+Assets\Scripts\CameraFollow.cs(51,108): warning CS0162: Unreachable code detected
+Assets\Scripts\Skills\Battlemage\BattlemageEclipseCataclysmFx.cs(113,19): warning CS0219: The variable 'H' is assigned but its value is never used
+Assets\Scripts\HeroPet.cs(32,27): warning CS0414: The field 'HeroPet.attackFired' is assigned but its value is never used
+Assets\Editor\NetLogicCheck.cs(61,123): warning CS0252: Possible unintended reference comparison; to get a value comparison, cast the left hand side to type 'Object'
+AssetDatabase: script compilation time: 10.284794s
+Begin MonoManager ReloadAssembly
+- Loaded All Assemblies, in  1.198 seconds
+Start importing Assets/Resources/Audio/sfx/ui/musicbox using Guid(1bba449b44534614b9fdd9fdae43c340) (DefaultImporter) -> (artifact id: '92f5a0624db49543ba5b87f1fb3d958c') in 0.0205293 seconds
+Refreshing native plugins compatible for Editor in 1.02 ms, found 1 plugins.
+Native extension for Android target not found
+Native extension for WindowsStandalone target not found
+Refreshing native plugins compatible for Editor in 1.00 ms, found 1 plugins.
+ScheduleIndexationOnStartup MainProcess:True IndexOnStartup:True
+Mono: successfully reloaded assembly
+- Finished resetting the current domain, in  1.967 seconds
+Domain Reload Profiling: 3135ms
+	BeginReloadAssembly (365ms)
+		ExecutionOrderSort (0ms)
+		DisableScriptedObjects (8ms)
+		BackupInstance (0ms)
+		ReleaseScriptingObjects (0ms)
+		CreateAndSetChildDomain (160ms)
+	RebuildCommonClasses (32ms)
+	RebuildNativeTypeToScriptingClass (11ms)
+	initialDomainReloadingComplete (52ms)
+	LoadAllAssembliesAndSetupDomain (708ms)
+		LoadAssemblies (760ms)
+		RebuildTransferFunctionScriptingTraits (0ms)
+		AnalyzeDomain (80ms)
+			TypeCache.Refresh (59ms)
+				TypeCache.ScanAssembly (53ms)
+			BuildScriptInfoCaches (15ms)
+			ResolveRequiredComponents (3ms)
+	FinalizeReload (1968ms)
+		ReleaseScriptCaches (0ms)
+		RebuildScriptCaches (0ms)
+		SetupLoadedEditorAssemblies (1874ms)
+			LogAssemblyErrors (0ms)
+			InitializePlatformSupportModulesInManaged (29ms)
+			SetLoadedEditorAssemblies (2ms)
+			BeforeProcessingInitializeOnLoad (139ms)
+			ProcessInitializeOnLoadAttributes (1593ms)
+			ProcessInitializeOnLoadMethodAttributes (74ms)
+			AfterProcessingInitializeOnLoad (38ms)
+			EditorAssembliesLoaded (0ms)
+		ExecutionOrderSort2 (0ms)
+		AwakeInstancesAfterBackupRestoration (7ms)
+Start importing Assets/Resources/Sprites/ui/explorer-chronicle/e04-02.png using Guid(201a0eb3f46f7f541859a8ce19cd29ca) (TextureImporter) -> (artifact id: 'e172e36978f04a61b1c997ba1fabdb40') in 0.0948528 seconds
+Start importing Assets/Resources/Sprites/ui/explorer-chronicle/e04-14.png using Guid(4104430a1f0641e4e81d0411e1436d74) (TextureImporter) -> (artifact id: '8cf91a9f7748ba5884d1f0686cae9bea') in 0.0148159 seconds
+Start importing Assets/Resources/Sprites/ui/explorer-chronicle/e04-08.png using Guid(f1f2a9eeceb35884582090b9c9bb7988) (TextureImporter) -> (artifact id: 'c49d5ff38b0df7328ebd3a29c43ce008') in 0.009149 seconds
+Start importing Assets/Resources/Sprites/ui/explorer-chronicle/e04-00.png using Guid(2256b433beb98ab48a65c38957cdb44d) (TextureImporter) -> (artifact id: 'cabc0a6291084341240ab2fc3306098f') in 0.0212066 seconds
+Start importing Assets/Resources/Sprites/ui/explorer-chronicle/e04-10.png using Guid(74d4165440b499f40b118624f92b0a56) (TextureImporter) -> (artifact id: '8ed697492fda6f76efe9c95c743c20f5') in 0.0098102 seconds
+Start importing Assets/Resources/Sprites/ui/explorer-chronicle/e04-04.png using Guid(c4bad834329fbdc4aae9b003b2c9a4e9) (TextureImporter) -> (artifact id: '9f1a9e8a342b28a8ac960b6b07664381') in 0.0084037 seconds
+Start importing Assets/Resources/Sprites/ui/explorer-chronicle/e04-13.png using Guid(e4d419a0d043e5f4c95ae4317edbcd35) (TextureImporter) -> (artifact id: '0284913adca4177547c79baf896c240a') in 0.0095989 seconds
+Start importing Assets/Resources/Sprites/ui/explorer-chronicle/e04-06.png using Guid(05a8424b872ec5f4ebbbcf62b999fc69) (TextureImporter) -> (artifact id: '242dfbc5ed1dc4d62d08dcc79bc1e888') in 0.0089432 seconds
+Start importing Assets/Resources/Sprites/ui/explorer-chronicle/e04-17.png using Guid(25e372e92c7ece348809922aba1b7f9c) (TextureImporter) -> (artifact id: '1d3766dfba117ba4fb5f29d606d86148') in 0.0092691 seconds
+Start importing Assets/Resources/Sprites/ui/explorer-chronicle/e04-03.png using Guid(65cc63457a92c484ca3d68a7ffe817d2) (TextureImporter) -> (artifact id: 'abfb2d61c07aba1983115cd764627369') in 0.0090002 seconds
+Start importing Assets/Resources/Sprites/ui/explorer-chronicle/e04-09.png using Guid(85378320088ec5e4596ef6825a4f6411) (TextureImporter) -> (artifact id: 'bc654d9a0629bcfe2446ad22ec8d518b') in 0.0088587 seconds
+Start importing Assets/Resources/Sprites/ui/explorer-chronicle/e04-18.png using Guid(a580c3448d88d484394c8501aadaa224) (TextureImporter) -> (artifact id: 'c248839c952bdde375c29e063d479f5a') in 0.0082004 seconds
+Start importing Assets/Resources/Sprites/ui/explorer-chronicle/e04-07.png using Guid(d700e0286b5f2f04d8c7f6fa1d20f70a) (TextureImporter) -> (artifact id: 'f83e12d685a960dfbdc82472b505d867') in 0.0082532 seconds
+Start importing Assets/Resources/Sprites/ui/explorer-chronicle/e04-12.png using Guid(d789c8d833cfa41469309af571cb09ac) (TextureImporter) -> (artifact id: '7b84369ef86e6e2a934f69962b43561d') in 0.0079394 seconds
+Start importing Assets/Resources/Sprites/ui/explorer-chronicle/e04-15.png using Guid(38eaaa059bf3a954c9c16e047bd478a5) (TextureImporter) -> (artifact id: 'd82cdd8f63cfc476411192abb85f39b5') in 0.0086323 seconds
+Start importing Assets/Resources/Sprites/ui/explorer-chronicle/e04-01.png using Guid(4884d347502c9f64ea3990a1f9582d12) (TextureImporter) -> (artifact id: '33503209e46a9b970267c7998fa5f271') in 0.0117774 seconds
+Start importing Assets/Resources/Sprites/ui/explorer-chronicle/e04-20.png using Guid(59838af0faafa8243af6aea646e59626) (TextureImporter) -> (artifact id: '49b4849e1dcdc938720ad347a6253522') in 0.0134649 seconds
+Start importing Assets/Resources/Sprites/ui/explorer-chronicle/e04-16.png using Guid(1a953d598e5f789498765884b263ef15) (TextureImporter) -> (artifact id: '079ca57cc831e002069c7bd0423f37ff') in 0.0079051 seconds
+Start importing Assets/Resources/Sprites/ui/explorer-chronicle/e04-19.png using Guid(3a9938c99050d2f4fb0b23e1735de5a1) (TextureImporter) -> (artifact id: '590c6947ad8f22136cdfe1f11895a56f') in 0.0084322 seconds
+Start importing Assets/Resources/Sprites/ui/explorer-chronicle/e04-05.png using Guid(fdb328ae51112b949a586e39518e47e8) (TextureImporter) -> (artifact id: '4a9b975953c44b92998f68d32315b1fe') in 0.0085312 seconds
+Start importing Assets/Resources/Sprites/ui/explorer-chronicle/e04-11.png using Guid(0e981ab1b8a6bef4f8aac0796a658c15) (TextureImporter) -> (artifact id: '1afac128c6c6beb4de578f3c344b4b89') in 0.0081691 seconds
+Start importing Assets/Resources/Audio/sfx/ui/musicbox/mbox-pluck-a.mp3 using Guid(a124cc3b0a878114faaeece433c527e0) (AudioImporter) -> (artifact id: '4a49f6969bb7d774c547e5ce7ddfcd17') in 0.113074 seconds
+Start importing Assets/Resources/Audio/sfx/ui/musicbox/mbox-invalid-a.mp3 using Guid(32110eca7486bc742912506a59b43358) (AudioImporter) -> (artifact id: '461fba1b113c0c97702eca05bcb88cb9') in 0.0728794 seconds
+Start importing Assets/Resources/Audio/sfx/ui/musicbox/mbox-close-a.mp3 using Guid(c2c008669c487a44596426188f3d60d7) (AudioImporter) -> (artifact id: 'f2cf3a42668795a750f28507690ea226') in 0.0668722 seconds
+Start importing Assets/Resources/Audio/sfx/ui/musicbox/mbox-item-a.mp3 using Guid(b4487c99e39d807469ed33170f4a958c) (AudioImporter) -> (artifact id: '4cfe54e44e7079b676bd7f83a41c6b61') in 0.0682891 seconds
+Start importing Assets/Resources/Audio/sfx/ui/musicbox/mbox-open-quick-a.mp3 using Guid(a795fa434a37ca240aba612b5fdb87bf) (AudioImporter) -> (artifact id: '792e5b950190ba398cc344b619190243') in 0.0579737 seconds
+Start importing Assets/Resources/Audio/sfx/ui/musicbox/mbox-equip-a.mp3 using Guid(4e25e06ceab843f4f947b51ec705177d) (AudioImporter) -> (artifact id: '1ee16fb1fac65852aaac9976ebcaa2a8') in 0.058459 seconds
+Start importing Assets/Resources/Audio/sfx/ui/musicbox/mbox-open-a.mp3 using Guid(5e4a9de87b2596444a3dd909db7274df) (AudioImporter) -> (artifact id: '4183281f22d0263144c65a95d3e743a3') in 0.059801 seconds
+Start importing Assets/Resources/Audio/sfx/ui/musicbox/mbox-confirm-a.mp3 using Guid(3fd1ce8d780bb924f94c7c7fcd5e7bca) (AudioImporter) -> (artifact id: '0b2889c52d8a9de95b9d517c87c7c425') in 0.0582167 seconds
+Start importing Assets/Resources/Audio/sfx/ui/musicbox/mbox-gear-a.mp3 using Guid(4f7cf2cd8e399cb42a20d43c2ab40d9e) (AudioImporter) -> (artifact id: '6bb884498ba6ea42af0a9f655637bc74') in 0.05697 seconds
+Refreshing native plugins compatible for Editor in 1.11 ms, found 1 plugins.
+Preloading 0 native plugins for Editor in 0.00 ms.
+Asset Pipeline Refresh (id=9f56f666853ba8249b0f81b75612cb78): Total: 15.212 seconds - Initiated by InitialRefreshV2(ForceSynchronousImport)
+	Summary:
+		Imports: total=31 (actual=31, local cache=0, cache server=0)
+		Asset DB Process Time: managed=80 ms, native=3336 ms
+		Asset DB Callback time: managed=235 ms, native=19 ms
+		Scripting: domain reloads=1, domain reload time=1198 ms, compile time=10288 ms, other=53 ms
+		Project Asset Count: scripts=1653, non-scripts=9822
+		Asset File Changes: new=36, changed=45, moved=0, deleted=0
+		Scan Filter Count: 0
+	InvokeCustomDependenciesCallbacks: 0.001ms
+	InvokePackagesCallback: 17.301ms
+	ApplyChangesToAssetFolders: 0.286ms
+	Scan: 193.819ms
+	OnSourceAssetsModified: 0.892ms
+	CategorizeAssetsWithTransientArtifact: 31.011ms
+	ProcessAssetsWithTransientArtifactChanges: 34.126ms
+	CategorizeAssets: 78.098ms
+	ImportOutOfDateAssets: 2943.608ms (-8314.426ms without children)
+		ImportManagerImport: 967.977ms (4.500ms without children)
+			ImportInProcess: 963.026ms
+			UpdateCategorizedAssets: 0.451ms
+		CompileScripts: 10287.515ms
+		ReloadNativeAssets: 0.001ms
+		UnloadImportedAssets: 0.272ms
+		ReloadImportedAssets: 0.005ms
+		EnsureUptoDateAssetsAreRegisteredWithGuidPM: 1.473ms
+		InitializingProgressBar: 0.007ms
+		PostProcessAllAssetNotificationsAddChangedAssets: 0.001ms
+		OnDemandSchedulerStart: 0.783ms
+	PostProcessAllAssets: 235.327ms
+	Hotreload: 3.002ms
+	GatherAllCurrentPrimaryArtifactRevisions: 0.002ms
+	UnloadStreamsBegin: 1.722ms
+	PersistCurrentRevisions: 0.425ms
+	UnloadStreamsEnd: 0.001ms
+	GenerateScriptTypeHashes: 2.066ms
+	Untracked: 11672.145ms
+
+Application.AssetDatabase Initial Refresh End
+Launched and connected shader compiler UnityShaderCompiler.exe after 0.02 seconds
+Scanning for USB devices : 18.297ms
+Initializing Unity extensions:
+[MODES] ModeService[none].Initialize
+[MODES] ModeService[none].LoadModes
+[MODES] Loading mode Default (0) for mode-current-id-zenoniaUnity
+Unloading 4 Unused Serialized files (Serialized files now loaded: 0)
+Unloading 3491 unused Assets / (2.3 MB). Loaded Objects now: 4197.
+Memory consumption went from 168.4 MB to 166.1 MB.
+Total: 6.708100 ms (FindLiveObjects: 0.347100 ms CreateObjectMapping: 0.090100 ms MarkObjects: 5.080200 ms  DeleteObjects: 1.190200 ms)
+
+Batchmode quit successfully invoked - shutting down!
+Curl error 42: Callback aborted
+Killing ADB server in 0.047082 seconds.
+[Physics::Module] Cleanup current backend.
+[Physics::Module] Id: 0xf2b8ea05
+Input System module state changed to: ShutdownInProgress.
+Input System polling thread exited.
+Input System module state changed to: Shutdown.
+[Licensing::IpcConnector] LicenseClient-korri-notifications channel disconnected successfully.
+[Licensing::IpcConnector] LicenseClient-korri channel disconnected successfully.
+AcceleratorClientConnectionCallback - disconnected - :0
+Cleanup mono
+Exiting batchmode successfully now!
+Exiting without the bug reporter. Application will terminate with return code 0

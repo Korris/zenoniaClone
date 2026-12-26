@@ -3,7 +3,7 @@ using System.Linq;
 using Xunit;
 using ZenoniaProto.Rpg;
 
-/// <summary>Account side of the pet system (docs/pet-system-design.md): unlocks, buying, migration of old pets, rewards (crystals, food, balls), the account JSON limits.</summary>
+/// <summary>Account side of the pet system (docs/pet-system-design.md): unlocks, buying, rewards (crystals, food, balls), the account JSON limits.</summary>
 public class AccountPetsTests
 {
     static readonly long Monday10am = new System.DateTimeOffset(2026, 11, 16, 10, 0, 0, System.TimeSpan.FromHours(7)).ToUnixTimeMilliseconds();
@@ -33,44 +33,19 @@ public class AccountPetsTests
         Assert.False(AccountPets.Buy(a, PetConfig.Get("frostfangKing"), 99999).Result.Ok);
     }
 
-    static PlayerState OldHero(bool wornSpirit, int bagImps)
+    [Fact]
+    public void JoiningGivesTheStarterAndLevelRewards_AndTheSecondJoinChangesNothing()
     {
+        var a = new AccountState();
         PlayerState p = PlayerState.NewGame("warrior");
         p.Level = 12;
-        if (wornSpirit) p.SetEquippedRaw(Slots.Pet, ItemFactory.CreateLegacyPet(PetConfig.Get("spirit"), () => 0.1));
-        for (int i = 0; i < bagImps; i++) p.Inventory.Add(ItemFactory.CreateLegacyPet(PetConfig.Get("imp"), () => 0.2 + i * 0.1));
-        return p;
-    }
-
-    [Fact]
-    public void OldPetsBecomeAccountPetsWithCompensationOncePerKind()
-    {
-        var a = new AccountState();
-        PlayerState p = OldHero(true, 2);
-        AccountPets.Outcome o = AccountPets.Migrate(a, p.LegacyPets());
-        Assert.True(o.Result.Ok);
-        Assert.Equal(6000, o.GoldDelta); // two kinds, not three items
-        Assert.Equal(1, a.StarsOf("spirit"));
-        Assert.Equal(10, a.Pet("imp").shards);
-        Assert.Equal(new[] { "spirit", "imp" }, a.compensated.ToArray());
-        AccountPets.Outcome again = AccountPets.Migrate(a, OldHero(false, 1).LegacyPets()); // another hero of the account
-        Assert.Equal(0, again.GoldDelta);
-        Assert.Equal(10, a.Pet("imp").shards);
-    }
-
-    [Fact]
-    public void JoiningMigratesGivesTheStarterAndLevelRewards_AndTheSecondJoinChangesNothing()
-    {
-        var a = new AccountState();
-        PlayerState p = OldHero(true, 1);
         AccountSync.Plan plan = AccountSync.OnJoin(a, p, Monday10am);
-        Assert.True(plan.Changed && plan.RemoveLegacy);
-        Assert.Equal("spirit", plan.WearLegacy);
-        Assert.Equal(6000, plan.GoldDelta);
+        Assert.True(plan.Changed);
+        Assert.Equal(0, plan.GoldDelta);
+        Assert.True(a.OwnsPet("spirit")); // level 5 unlock
         Assert.Equal(10, a.tickets); // starter coins
         Assert.Equal(300, a.crystals); // the level 10 milestone
         Assert.Equal(10, a.levelReward);
-        p.RemoveLegacyPets();
         Assert.False(AccountSync.OnJoin(a, p, Monday10am).Changed);
     }
 

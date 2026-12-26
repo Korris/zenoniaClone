@@ -45,7 +45,7 @@ namespace ZenoniaProto
 
         void Update()
         {
-            if (TogglePressed()) visible = !visible;
+            if (TogglePressed() && ShiftKey.CtrlHeld()) visible = !visible;   // Ctrl+F12 (F12 = outline test, InkOutlineTestKey)
             frames++;
             time += Time.unscaledDeltaTime; // real frame time: hit-stop / slow motion do not change it
             if (time < Window) return;

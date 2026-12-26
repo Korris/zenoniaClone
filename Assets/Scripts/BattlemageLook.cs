@@ -11,7 +11,7 @@ namespace ZenoniaProto
     public static class BattlemageLook
     {
         /// <summary>H of the spec = the hero's height in world units.</summary>
-        public const float H = HeroLayeredSet.BodyUnits;
+        public const float H = HeroRenderer.BodyUnits;
 
         public static readonly ClericLightLook.Pal Cryo = new ClericLightLook.Pal("BmCryo", 0x57CFFF, 0xBDF5FF, 0xF2FBFF, 0x2C86A6, new Color(0.03f, 0.13f, 0.2f));
         public static readonly ClericLightLook.Pal Glacier = new ClericLightLook.Pal("BmGlacier", 0x68CFFF, 0xE9FBFF, 0xFFFFFF, 0x2A7FA8, new Color(0.04f, 0.13f, 0.22f));

@@ -1,0 +1,42 @@
+24/12/2026 A/B viền idle Mechanic thỏ (InkOutlineTestKey: F12 = B mới, Shift+F12 = A cũ). Ảnh: ingame/ink-old-mechanic_1.png, ink-thin-mechanic_1.png,
+ink-compare-old-vs-thin-zoom.png (Sunshore bãi quái --tp 46,40). Hỏi cả 2 tài khoản, kèm world-art-direction-rules.md, quái không làm chuẩn.
+
+== 이은창 (chat https://chatgpt.com/c/6b2ca0e1-ad94-83ee-8228-f50cce8dcfc5) -> chốt B
+Tiêu chí          A cũ   B mới
+Cozy              8,0    9,6
+Hòa vào map       7,8    9,5
+Đọc rõ nhân vật   9,6    9,2
+Chất vẽ tay       8,2    9,5
+Tổng              8,4    9,45
+B: tai thỏ trong và mềm, tóc tơi hơn, búa ra chất kim loại, đuôi bông hơn. Ở 1080p vẫn đọc rõ nhân vật.
+Giữ nguyên B, không tăng độ dày / độ đậm: tổng 1,4 px @1080p, shader thêm 0,4 px, opacity 30 %, màu dự phòng #694D53, lost edge 20 %,
+inner outline off, rim light off. "Lấy Mechanic bản B làm chuẩn viền cho toàn bộ hero, NPC, thú cưỡi và các quái được vẽ lại sau này."
+
+== pham tan (chat https://chatgpt.com/c/6b2c659a-46f0-83ec-ba25-005fb34dd270) -> chốt B
+A 8,6/10 (Soft Cel truyền thống), B 9,3/10 (Cozy Fantasy Painterly Cel)
+Tiêu chí          A cũ   B mới
+Cozy              8,4    9,5
+Hòa vào map       8,1    9,3
+Đọc rõ nhân vật   9,3    9,1
+Chất vẽ tay       8,6    9,4
+A: viền quanh tai, tóc, đuôi, búa nặng, như sprite đặt lên tranh. B: mềm nhưng không mờ, giữ độ tinh xảo.
+Không làm mỏng thêm (1,4-1,6 px là đẹp); bước sau chỉ phân cấp viền theo vật liệu / hướng sáng (mục tiêu, không phải số đo):
+  tai thỏ phía sáng 0,8-1,1 px #B08D94 | phía tối 1,4-1,6 px #826673 | tóc trên trái 0,9-1,2 #B18480 | khe tóc 1,4-1,7 #79534F
+  da mặt 0,8-1,1 #A67568 | đuôi 0,9-1,3 #95818F | vải xanh 1,3-1,6 #465B78 | dây da / găng 1,4-1,7 #6C4D43
+  đế ủng 1,6-1,9 #63483F | búa / kim loại 1,5-1,9 #80603E | cạnh sắc 35 % / mềm 65 %, lost edge 15-25 %.
+
+== 24/12 ~17:00 thêm C = ảnh người dùng gửi (ingame/outline-option-c-user.png, cô bé tóc hồng + Baby Sand Wolf trên bãi biển), chấm cả 3
+pham tan:  A 8,6 | B 9,3 | C 9,6  (cozy 8,4/9,5/9,9; hoà map 8,1/9,3/9,8; đọc rõ 9,3/9,1/9,0; vẽ tay 8,6/9,4/9,7)
+이은창:     A 8,40 | B 9,45 | C 9,63 (cozy 8,0/9,6/9,9; hoà map 7,8/9,5/9,9; đọc rõ 9,6/9,2/9,0; vẽ tay 8,2/9,5/9,7)
+Cả 2: C là đích dài hạn, B là bước chuyển; điểm C chấm trong chính cảnh của nó, chưa thử trên Sunshore.
+Khác biệt chính KHÔNG phải độ dày viền (viền ngoài C vẫn rõ, có chỗ dày hơn B) mà là: viền màu theo vật liệu, ít nét trong,
+tóc gom mảng lớn, bóng dịu có màu, ít chi tiết li ti, ánh sáng hoà với cảnh -> phải chỉnh cả sprite gốc, shader không đủ.
+Giữ 100 % thiết kế / màu nhận diện Mechanic, không chép pixel art của C.
+이은창 shader C: tổng 1,5 px, shader +0,45 px, opacity 32 %, màu dự phòng #80595A, lost edge 25 %, rim / inner off.
+  Màu viền: tóc #A96868, tai #B57972, đuôi #AD7C79, da #BA8069, kim loại #996333, áo navy #51465E, da thuộc / giày #805044, vùng tối #65444D.
+  Sprite: nét nhỏ trong tóc -30-35 %, viền trong -25-30 %, chi tiết áo -15-20 %, tương phản -10-15 %, highlight kim loại -20 %, 3 tầng màu, sáng kem #FFF0D3.
+  Bóng chân: tiếp xúc #684F59 36 %, bóng đổ #73594E 22 %, dài 0,42 chiều cao hero, mép mềm 6-10 px, hướng phải chếch lên ~8 độ.
+  Kết luận: A loại; giữ B trong bản hiện tại; thử Mechanic V4 theo cảm giác C đặt cạnh B cùng map / camera rồi mới quyết vẽ lại cả dàn.
+pham tan "Cozy Storybook Painterly V1.0": viền 0,5-1,6 px theo vị trí (tai sáng 0,6-0,9 #C3A1A5, tai tối 1,1-1,4 #977780, tóc sáng #C18E85,
+  tóc tối #96655E, da 0,5-0,8 #BA8C78, đuôi #AA929D, vải xanh #62738A, vải vàng #B28A48, da thuộc #896453, kim loại 1,2-1,6 #967044, đế giày #795749);
+  nét sáng 55-75 %, giữa 75-90 %, tối 90-100 %; sắc 30 / mềm 45 / lost 25 %; tóc gom lọn lớn -10-15 % tương phản, vải -8-12 %, da thuộc -15-20 % nét chia.

@@ -13,14 +13,6 @@ namespace ZenoniaProto
         {
             if (p.Hero == null) return;
             Zone.Enter(p.Hero.HomeZone); // a network callback: the events it raises belong to this hero's zone
-            if (m.Op == InvOp.HairStyle) // a look choice only, no reply: everyone near sees the new head; kept with the character at the next save
-            {
-                CharacterAppearanceData look = p.Rpg.State.Appearance;
-                if (look != null && (look.hairStyle != m.Slot || !look.stored)) { look.stored = true; look.hairStyle = m.Slot; p.RpgDirty = true; }
-                if (p.Hero.NetHairStyle != m.Slot) { p.Hero.NetHairStyle = m.Slot; NetEventBus.Appearance(p.Hero); }
-                return;
-            }
-            if (m.Op == InvOp.Appearance) { ApplyAppearance(p, m.ItemUid); return; }
             if (m.Op == InvOp.WaypointWarp) { ServerDungeonActions.Warp(repl, p, HeroMap(p), m); return; } // Rootburrow V5 warp crystal: moves the hero
             bool dungeonOp = m.Op == InvOp.ChestOpen || m.Op == InvOp.WaypointTouch;
             bool questOp = m.Op == InvOp.QuestAccept || m.Op == InvOp.QuestTurnIn;
@@ -37,21 +29,6 @@ namespace ZenoniaProto
             if ((m.Op == InvOp.PetBuy || m.Op == InvOp.GearBuy || questOp || dungeonOp || gemOp) && r.Ok && ZonePersistence.Active != null) ZonePersistence.Active.RequestSave(p); // a large sum of gold, a quest reward: written now, not at the next interval
             repl.SendRpgState(p, m.ReqId, r.Ok, r.Text);
             p.RpgDirty = false;
-        }
-
-        /// <summary>InvOp.Appearance: style + hair / outfit colour picked on the client (character creation, or the device's old choice moved to the server).
-        /// Validated (CharacterAppearanceData.TryApplyOpText), the headgear is never taken from the client; stored at once, shown to everyone near. No reply.</summary>
-        static void ApplyAppearance(NetPlayer p, string text)
-        {
-            PlayerState state = p.Rpg.State;
-            CharacterAppearanceData next;
-            if (!CharacterAppearanceData.TryApplyOpText(text, state.Appearance, out next) || next.SameLook(state.Appearance)) return;
-            next.classId = state.ClassId;
-            state.Appearance = next;
-            p.Hero.NetHairStyle = (byte)next.hairStyle;
-            NetEventBus.Appearance(p.Hero);
-            p.RpgDirty = true;
-            if (ZonePersistence.Active != null) ZonePersistence.Active.RequestSave(p);
         }
 
         /// <summary>A client string for a log line: control characters (newlines that could fake a ledger line) become "?", at most 40 characters.</summary>
@@ -127,11 +104,11 @@ namespace ZenoniaProto
             NetEventBus.Appearance(p.Hero);
         }
 
-        /// <summary>Weapon / offhand identity + enhance level, the pet and the worn hat: changes when the visible gear changes.</summary>
+        /// <summary>Weapon / offhand identity + enhance level and the pet: changes when what others see (NetAppearance) changes.</summary>
         public static string LookKey(NetPlayer p)
         {
             Item w = p.Hero.Rpg.GetEquipped(Slots.Weapon), o = p.Hero.Rpg.GetEquipped(Slots.Offhand);
-            return (w != null ? w.uid + w.enhance : "-") + "|" + (o != null ? o.uid + o.enhance : "-") + "|" + p.Hero.Rpg.PetId + "|" + HeadgearCatalog.IdOf(p.Hero.Rpg.GetEquipped(Slots.Headgear)) + "|" + WingsCatalog.IdOf(p.Hero.Rpg.GetEquipped(Slots.Wings));
+            return (w != null ? w.uid + w.enhance : "-") + "|" + (o != null ? o.uid + o.enhance : "-") + "|" + p.Hero.Rpg.PetId;
         }
     }
 }

@@ -169,6 +169,14 @@ namespace ZenoniaProto
         {
             float dx = 0f, dy = 0f;
             if (TickStatus(dtMs)) return;
+            if (practiceOpponent != null)
+            {
+                // sparring bot: a hero's hit does not knock the player back, so the bot's body ignores knockback / pull too; the Mechanic's
+                // combo finisher knocked it every 1.1 s and froze its attack timers (26/12/2026 user: bot Warrior loses a basic-attack duel)
+                knockLeft = 0f; pullLeft = 0f;
+                PracticeMove(dt);
+                return;
+            }
             bool pulling = pullLeft > 0f;
             if (pullLeft > 0f)
             {
@@ -230,13 +238,13 @@ namespace ZenoniaProto
         }
 
         /// <summary>Short, collision-respecting gather. Uses simulation movement; clients follow snapshots, bosses stay put.</summary>
-        public void PullToward(Vector2 focus, float maxUnits)
+        public void PullToward(Vector2 focus, float maxUnits, float durationMs = 120f)
         {
             if (!NetMode.IsAuthority || proxy || IsDying || def.IsBoss || maxUnits <= 0f) return;
             Vector2 offset = Vector2.ClampMagnitude(focus - Center, maxUnits);
             if (offset.sqrMagnitude < 0.0001f) return;
             pullTarget = Center + offset;
-            pullLeft = 120f;
+            pullLeft = Mathf.Max(1f, durationMs);
             knockLeft = 0f;
         }
 

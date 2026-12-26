@@ -1,0 +1,273 @@
+ChatGPT đã nói:
+05 — Mounts | Celestial Music Box
+
+Tôi thiết kế mục Mounts theo chủ đề Astral Stable — Chuồng thú cưỡi thiên giới. Khác với Pets thiên về sự dễ thương, Mounts cần thể hiện cảm giác phiêu lưu, tốc độ và giá trị sưu tầm.
+
+1. Bố cục hai khay
+
+Khay trái — Mount Showcase
+
+Thú cưỡi toàn thân kích thước lớn, đứng trên vòng chòm sao.
+
+Hai mũi tên cho phép xoay hướng xem thú cưỡi.
+
+Tên, độ hiếm và trạng thái sở hữu.
+
+Tốc độ di chuyển, tốc độ triệu hồi và loại di chuyển.
+
+Thanh tiến độ thông thạo thú cưỡi.
+
+Nút Ride và Equip.
+
+Khay phải — Mount Collection
+
+Số lượng thú cưỡi đã sở hữu.
+
+Bốn bộ lọc: All, Owned, Locked, Favorites.
+
+Lưới bộ sưu tập 4 cột × 3 hàng.
+
+Thú cưỡi đang trang bị có dấu tích xanh ngọc.
+
+Thú chưa sở hữu giảm bão hòa và có biểu tượng khóa.
+
+Thẻ mô tả ngắn và điều kiện mở khóa.
+
+Nút Unlock hoặc Equip tùy trạng thái.
+
+2. Bảng bố cục Unity — 1280×720
+
+Khu vực
+
+	
+
+X, Y
+
+	
+
+Rộng × Cao
+
+	
+
+Font size
+
+
+
+
+Tiêu đề My Mount
+
+	
+
+340, 201
+
+	
+
+220 × 28
+
+	
+
+22 Bold
+
+
+
+
+Tên + độ hiếm
+
+	
+
+285, 236
+
+	
+
+330 × 32
+
+	
+
+18 Bold
+
+
+
+
+Thú cưỡi toàn thân
+
+	
+
+310, 273
+
+	
+
+280 × 155
+
+	
+
+—
+
+
+
+
+Hai nút xoay hướng
+
+	
+
+285 / 585, 340
+
+	
+
+30 × 30
+
+	
+
+—
+
+
+
+
+Thông số di chuyển
+
+	
+
+285, 430
+
+	
+
+330 × 44
+
+	
+
+14–16
+
+
+
+
+Thanh Mastery
+
+	
+
+285, 480
+
+	
+
+330 × 20
+
+	
+
+13
+
+
+
+
+Ride / Equip
+
+	
+
+285, 507
+
+	
+
+330 × 30
+
+	
+
+15 Bold
+
+
+
+
+Tiêu đề Mount Collection
+
+	
+
+710, 201
+
+	
+
+240 × 28
+
+	
+
+22 Bold
+
+
+
+
+Bốn bộ lọc
+
+	
+
+665, 237
+
+	
+
+330 × 26
+
+	
+
+13
+
+
+
+
+Lưới thú cưỡi 4×3
+
+	
+
+680, 272
+
+	
+
+300 × 180
+
+	
+
+12
+
+
+
+
+Thẻ thông tin
+
+	
+
+665, 460
+
+	
+
+330 × 36
+
+	
+
+13–15
+
+
+
+
+Phân trang + Unlock
+
+	
+
+665, 505
+
+	
+
+330 × 30
+
+	
+
+15 Bold
+
+3. Mỹ thuật và tương tác
+
+Tôi chọn một chú sư tử thiên giới có bờm kem vàng, yên da nâu, phụ kiện đồng thau và đá xanh ngọc làm thú cưỡi minh họa. Các mẫu trong bộ sưu tập đa dạng về hình dáng: sói tuyết, cáo tinh linh, chim khổng lồ, rồng nhỏ và thú cưỡi cơ khí.
+
+Khi chọn thú cưỡi khác, mẫu cũ mờ đi trong 60 ms, mẫu mới xuất hiện trong 100 ms. Không phát lại hiệu ứng mở hộp.
+
+Tên, chỉ số và mẫu thú cưỡi là concept minh họa, chưa phải dữ liệu gameplay đã chốt.
+
+4. Mockup Mounts
+
+Giữ nguyên vỏ Celestial Music Box, nắp gỗ, trục gai, hai bánh răng, sao Asteria và bảy phím cơ khí cạnh dưới. Phím thứ năm — Mounts — lún xuống màu xanh ngọc, sáu phím còn lại màu ngà.
+
+Ảnh tĩnh PNG khổ 16:9, mục tiêu 1920×1080, cảnh Sunshore, không navy, không GIF.
+
+Mockup đã giữ đúng vỏ hộp và phím Mounts xanh ngọc, lưới 4×3. Ảnh sử dụng bộ lọc theo loại di chuyển và bổ sung ô trang bị thú cưỡi; đây là hai thay đổi so với bảng bố cục ban đầu, chưa cần triển khai nếu gameplay chưa hỗ trợ.
+

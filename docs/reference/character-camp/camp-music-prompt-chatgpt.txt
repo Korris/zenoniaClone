@@ -1,0 +1,150 @@
+Mình chọn phong cách Cozy Tropical Fantasy RPG cho màn hình Create Character. Cảm giác như sáu người bạn đang tận hưởng một buổi chiều yên bình trên đảo, trước khi bắt đầu chuyến phiêu lưu.
+
+Nhạc nên khiến người chơi muốn ở lại ngắm từng nhân vật và thử chọn từng class.
+
+🎵 Astral Kin — A Little Adventure Begins
+Thông số	Thiết kế
+Genre	Cozy Fantasy RPG / Tropical Acoustic
+Tempo	96 BPM
+Key	D Major
+Time Signature	4/4
+Duration	120 giây — 48 ô nhịp
+Loop	Seamless infinite loop
+Mood	Ấm áp, đáng yêu, thư giãn, háo hức
+Vocals	Instrumental only
+Prompt dùng cho ElevenLabs Music / Suno
+일반 텍스트
+Compose an original, seamless looping background music track for
+the character creation screen of a cozy chibi fantasy action RPG
+called Astral Kin.
+
+SCENE:
+A beautiful sunlit tropical beach campsite surrounded by palm
+trees, golden sand, turquoise ocean waves and a striped camping
+tent. Six adorable fantasy adventurers with animal ears are
+spending a peaceful afternoon together around a small campfire.
+
+A blue-haired lion warrior grills food, a purple cat mage reads
+a magical book, a rabbit mechanic repairs tiny gears, a silver
+wolf assassin sleeps in a hammock, a gentle deer cleric weaves
+a flower crown, and a playful fox archer offers a cookie to
+a little red crab.
+
+The player is choosing their very first hero and entering a
+wonderful new fantasy world.
+
+MUSICAL STYLE:
+Cozy Japanese-inspired fantasy RPG soundtrack blended with
+light tropical acoustic folk, whimsical orchestral chamber music
+and charming storybook adventure music.
+
+Warm, cheerful, innocent, comforting, playful, slightly magical
+and gently nostalgic. A feeling of friendship, belonging,
+sunshine and the excitement of a little adventure about to begin.
+
+INSTRUMENTATION:
+- Warm fingerpicked nylon-string acoustic guitar.
+- Soft ukulele with gentle syncopated strumming.
+- Sweet wooden flute carrying a memorable main melody.
+- Playful pizzicato strings with light bouncing rhythms.
+- Delicate marimba and wooden mallet instruments.
+- Occasional celesta and tiny magical bell accents.
+- Warm upright bass with soft rounded notes.
+- Subtle brushed percussion, sand shaker and light hand drums.
+- Gentle sustained orchestral strings underneath the melody.
+
+COMPOSITION:
+96 BPM, D major, 4/4 time signature.
+Exactly 120 seconds, 48 musical bars.
+
+Use a simple, beautifully memorable four-bar melodic motif
+that feels natural and emotionally inviting.
+
+Use warm major seventh, added ninth and suspended chords.
+Keep the harmony colorful, soft and optimistic.
+
+ARRANGEMENT:
+0:00–0:20 — Gentle fingerpicked guitar, soft ukulele and a
+welcoming wooden flute melody. Establish the warm beach camp
+atmosphere immediately.
+
+0:20–0:40 — Introduce playful pizzicato strings, marimba and
+subtle percussion, suggesting the little activities of the heroes.
+
+0:40–1:00 — A charming melodic variation with celesta accents
+and soft flute responses, creating a touch of fantasy magic.
+
+1:00–1:20 — A quieter, dreamy passage with warm strings,
+gentle guitar and delicate woodwinds, suggesting the sleeping
+wolf and peaceful ocean breeze.
+
+1:20–1:40 — Return to the main theme with slightly richer
+instrumentation and a gentle sense of adventure.
+
+1:40–2:00 — Gradually simplify the arrangement back to the
+same instrumentation, rhythm, harmony and energy as the opening.
+Lead naturally into the first musical bar.
+
+LOOP REQUIREMENTS:
+Design the entire composition as a continuous circular loop.
+The final bar must transition naturally into the first bar.
+Maintain consistent tempo, musical pulse, room ambience and
+reverb across the loop boundary.
+No audible ending, no final resolving cadence, no fade-in,
+no fade-out, no silence, no introductory fanfare.
+The track should feel pleasant even after 20 consecutive loops.
+
+PRODUCTION:
+High-quality polished game soundtrack, warm organic acoustic
+textures, soft dynamics, clear melodic separation, intimate
+stereo soundstage and gentle natural reverb.
+
+Leave enough sonic space for separate in-game UI clicks,
+character selection sounds and environmental sound effects.
+
+Avoid vocals, humming, choir, lyrics, heavy drums, aggressive
+bass, EDM, electronic dance beats, epic cinematic orchestration,
+dramatic builds, battle music, overly childish nursery rhymes,
+excessive high-pitched bells and repetitive irritating melodies.
+
+Music only. No ocean waves, birds, campfire crackling, animal
+sounds or environmental sound effects embedded in the music.
+
+The emotional message of the music is:
+"Welcome home, little adventurer. Your story begins here."
+🎶 Ý đồ âm nhạc cho từng nhân vật
+
+Mình muốn mỗi class đều có một chút bản sắc trong cùng bản nhạc.
+
+Nhân vật	Nhạc cụ đại diện	Cảm giác
+🦁 Warrior	Acoustic Guitar	Ấm áp, đáng tin cậy
+🐱 Battlemage	Celesta	Ma thuật, huyền bí
+🦊 Archer	Wooden Flute	Tinh nghịch, tự do
+🐺 Assassin	Soft Strings	Thư thái, mơ màng
+🦌 Cleric	Harp, Bells	Dịu dàng, chữa lành
+🐰 Mechanic	Marimba, Pizzicato	Tò mò, sáng tạo
+🔊 Mình khuyên tách thêm âm thanh môi trường trong Unity
+
+Vì bạn đã làm từng sprite chuyển động riêng, phần âm thanh cũng nên được chia lớp tương ứng.
+
+Audio layer	Volume khởi điểm	Cách phát
+Nhạc nền	100%	Loop 120s
+Sóng biển	22%	Loop 30s
+Tiếng lửa trại	15%	Loop 20s
+Gió qua lá dừa	10%	Loop 25s
+Chim biển xa xa	8%	Random 12–25s
+Battlemage lật sách	10%	Đồng bộ animation
+Mechanic xoay bánh răng	12%	Đồng bộ animation
+Assassin ngáy nhẹ	7%	Random 8–15s
+Cua kẹp càng	8%	Đồng bộ animation
+Chọn class	35%	On click
+
+Các mức âm lượng trên là điểm khởi đầu để cân chỉnh theo độ lớn thực tế của từng file.
+
+Đặc biệt, mình không khuyên đổi bài nhạc mỗi khi chọn class. Hãy giữ nguyên bản nhạc nền và thêm một đoạn musical sting dài 0,8–1,5 giây mang nhạc cụ đại diện của class vừa chọn.
+
+Ví dụ, khi chọn Battlemage sẽ vang lên vài nốt pha lê ma thuật. Khi chọn Mechanic sẽ có tiếng marimba vui nhộn kết hợp tiếng bánh răng nhỏ.
+
+Như vậy, người chơi sẽ cảm nhận được cá tính của cả sáu nhân vật ngay từ màn tạo nhân vật.
+
+Lưu ý khi xuất nhạc: AI có thể không tuân thủ chính xác thời lượng và điểm nối được yêu cầu trong prompt. Nên xuất WAV, kiểm tra điểm đầu cuối và chỉnh lại loop theo nhịp trước khi đưa vào Unity.

@@ -7,16 +7,13 @@ namespace ZenoniaProto.Rpg
     /// <summary>
     /// Offline saves: one JSON file per character slot (zenonia-save-slot&lt;N&gt;.json, N = 0..MaxSlots-1) in Application.persistentDataPath, so a device holds up to
     /// six heroes and several may share a class; the class and the hero's name are inside the file (SaveData.classId / name). Writes go through a temp file so a
-    /// crash never leaves a half-written save; an unreadable file is kept as .bad and ignored. Saves from before slots (one per class) move over by themselves
-    /// (SaveStore.Migration.cs). Engine-free so the dotnet tests run it on a temp folder (RootOverride). Disable with Enabled = false (screenshot / smoke runs).
+    /// crash never leaves a half-written save; an unreadable file is kept as .bad and ignored.
+    /// Engine-free so the dotnet tests run it on a temp folder (RootOverride). Disable with Enabled = false (screenshot / smoke runs).
     /// </summary>
     public static partial class SaveStore
     {
         /// <summary>Character slots on one device, like the online account (AccountFlow.MaxCharacters).</summary>
         public const int MaxSlots = 6;
-
-        /// <summary>Frost Hollow's current row count, set at startup (Bootstrap) from FrostHollowLayout.RowCount: this assembly cannot see the map classes. 24 = not grown, never shifts.</summary>
-        public static int FrostHollowRows = 24;
 
         public static bool Enabled = true;
         /// <summary>Test hook: write somewhere else than persistentDataPath.</summary>
@@ -43,20 +40,18 @@ namespace ZenoniaProto.Rpg
             catch (Exception e) { Warn("save failed: " + e.Message); return false; }
         }
 
-        /// <summary>The validated save in a slot, or null (no file, unreadable, saves off). Moves older class saves into slots first.</summary>
+        /// <summary>The validated save in a slot, or null (no file, unreadable, saves off).</summary>
         public static SaveData Load(int slot)
         {
             if (!Enabled || !IsSlot(slot)) return null;
-            MigrateLegacy();
             return ReadSlot(slot);
         }
 
-        /// <summary>Every slot that holds a save, in slot order (older class saves are moved into slots first).</summary>
+        /// <summary>Every slot that holds a save, in slot order.</summary>
         public static List<KeyValuePair<int, SaveData>> LoadAll()
         {
             var list = new List<KeyValuePair<int, SaveData>>();
             if (!Enabled) return list;
-            MigrateLegacy();
             for (int s = 0; s < MaxSlots; s++)
             {
                 SaveData d = ReadSlot(s);
@@ -69,7 +64,6 @@ namespace ZenoniaProto.Rpg
         public static int FirstFreeSlot()
         {
             if (!Enabled) return -1;
-            MigrateLegacy();
             for (int s = 0; s < MaxSlots; s++) if (!File.Exists(PathForSlot(s))) return s;
             return -1;
         }
@@ -101,7 +95,7 @@ namespace ZenoniaProto.Rpg
             try
             {
                 if (!File.Exists(path)) return null;
-                SaveData d = SaveSerializer.Parse(File.ReadAllText(path), FrostHollowRows);
+                SaveData d = SaveSerializer.Parse(File.ReadAllText(path));
                 if (d == null) File.Copy(path, path + ".bad", true); // keep the broken file for inspection; the slot reads as empty
                 return d;
             }

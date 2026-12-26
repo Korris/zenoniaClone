@@ -22,8 +22,8 @@ namespace ZenoniaProto
         /// <summary>Mip bias of the default mode: -0.6 keeps the eyes / trim of a 192 px cell readable at 65-70 px without the sparkle of mip 0.</summary>
         public const float DefaultBias = -1.0f;
 
-        static readonly string[] UnitRoots = { "Sprites/hero-layered/", "Sprites/monsters/", "Sprites/pets/", "Sprites/village/npcs/" };
-        static readonly string[] ClassParts = { "/body/", "/weapons/", "/heads/", "/companion/" };
+        static readonly string[] UnitRoots = { "Sprites/monsters/", "Sprites/pets/", "Sprites/village/npcs/" };
+        static readonly string[] ClassParts = { "/weapons/", "/companion/" };
 
         static bool parsed;
         // Bias since 25/11 (user: "răng cưa" in a 1280x720 window): mip 0 bilinear (ChatGPT "CHỐT D", judged at 1080p) aliases once a 192 px cell is drawn

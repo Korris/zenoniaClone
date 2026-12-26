@@ -12,9 +12,12 @@ namespace ZenoniaProto
     public static class StarJournalUi
     {
         // 3.6 colour tokens
-        public static readonly Color HeadingInk = RoSoftTheme.Hex("#20234E"), Text = RoSoftTheme.Hex("#39272E"), TextSoft = RoSoftTheme.Hex("#674739");
-        public static readonly Color Positive = RoSoftTheme.Hex("#197638"), Negative = RoSoftTheme.Hex("#CB352B"), Extra = RoSoftTheme.Hex("#087D79");
-        public static readonly Color Disabled = RoSoftTheme.Hex("#8B7C75"), ButtonText = RoSoftTheme.Hex("#FFF9EC"), ButtonRim = RoSoftTheme.Hex("#19365A");
+        // Explorer's Flipbook: dark-brown ink (#563522) on cream, teal accent; the navy of the compass / old books stays behind their flags
+        static readonly bool Brown = AstralJournalArt.UsesE;
+        static readonly bool Box = AstralJournalArt.MusicBox; // Celestial Music Box: ChatGPT's Soft Brass ink (main #594237, secondary #806653)
+        public static readonly Color HeadingInk = RoSoftTheme.Hex(Box ? "#594237" : Brown ? "#563522" : "#20234E"), Text = RoSoftTheme.Hex(Box ? "#594237" : Brown ? "#563522" : "#39272E"), TextSoft = RoSoftTheme.Hex(Box ? "#806653" : Brown ? "#7A5A43" : "#674739");
+        public static readonly Color Positive = RoSoftTheme.Hex("#197638"), Negative = RoSoftTheme.Hex("#CB352B"), Extra = RoSoftTheme.Hex(Brown ? "#1E7F7C" : "#087D79");
+        public static readonly Color Disabled = RoSoftTheme.Hex("#8B7C75"), ButtonText = RoSoftTheme.Hex(Box ? "#594237" : "#FFF9EC"), ButtonRim = RoSoftTheme.Hex(Box ? "#F7E6CB" : Brown ? "#1B5553" : "#19365A"); // Cozy Pastel (music box): brown ink on pastel buttons, light rim (white on pastel was unreadable)
         public static readonly Color Zodiac = new Color(0.39f, 0.79f, 0.91f, 0.9f); // #64CAE9 (R1 review B03)
         public static readonly Color RareInk = RoSoftTheme.Hex("#185C91"), Warning = RoSoftTheme.Hex("#B84938"), SkillName = RoSoftTheme.Hex("#7A1F3D");
 

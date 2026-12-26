@@ -28,6 +28,7 @@ namespace ZenoniaProto
         public static void Loop(SkillContext ctx, float seconds, float volume = 0.55f)
         {
             if (ctx == null || !ctx.View || seconds <= 0f || !AudioPrefs.SfxOn || !ctx.Body.IsLocal && !NearListener(ctx)) return;
+            if (BattlemageSkills.Handles(ctx.Def.Id)) return; // Astral Kin Battlemage plays its own AK_SFX cues (BattlemageSfx)
             string path = PathOf(ctx, LoopClip);
             if (!HasClip(path)) return;
             var go = new GameObject("SkillSfxLoop");
@@ -42,6 +43,7 @@ namespace ZenoniaProto
         public static void Play(SkillContext ctx, string kind, float volume = 0.9f)
         {
             if (ctx == null || !ctx.View || !ctx.Body.IsLocal && !NearListener(ctx)) return;
+            if (BattlemageSkills.Handles(ctx.Def.Id)) return; // Astral Kin Battlemage: own AK_SFX cues only (an old "frost-nova-cast" clip shares the id)
             if (ctx.Def.Id == InfernoCrashUltimate.SkillId) return; // Inferno Crash V2 plays one clip per beat itself (InfernoCrashSound): no old impact clip on each of its 15 strikes
             string path = PathOf(ctx, kind);
             if (!HasClip(path)) return;

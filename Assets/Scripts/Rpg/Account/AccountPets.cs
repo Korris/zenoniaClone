@@ -43,30 +43,5 @@ namespace ZenoniaProto.Rpg
         /// <summary>Kept for the old call sites: the next star (PetGrowth).</summary>
         public static bool NextStarCost(AccountState a, string id, out int shards, out int gold) { return PetGrowth.NextStarCost(a, id, out shards, out gold); }
         public static Outcome StarUp(AccountState a, string id, int gold) { return PetGrowth.StarUp(a, id, gold); }
-
-        /// <summary>
-        /// Old durability pets become account pets: each kind is unlocked at 1 star (if not yet owned) and, once per kind per account, paid 10 shards of that kind
-        /// + 3000 gold (its bonus went down). Fails when there is nothing to migrate. The caller removes the items and puts `worn` in the team after the account is stored.
-        /// </summary>
-        public static Outcome Migrate(AccountState a, List<Item> legacy)
-        {
-            int gold = 0;
-            var names = new List<string>();
-            foreach (Item i in legacy)
-            {
-                PetDef d = PetConfig.Of(i);
-                if (d == null || names.Contains(d.Name)) continue;
-                names.Add(d.Name);
-                Add(a, d.Id);
-                if (a.compensated.Contains(d.Id)) continue;
-                a.compensated.Add(d.Id);
-                OwnedPet p = a.Pet(d.Id);
-                if (p != null) p.shards = Math.Min(AccountState.MaxCounter, p.shards + PetConfig.CompensationShards);
-                gold += PetConfig.CompensationGold;
-            }
-            if (names.Count == 0 && legacy.Count == 0) return Outcome.Fail("");
-            string text = names.Count > 0 ? string.Join(", ", names.ToArray()) + " now belong to your account for good" : "Old pets cleared";
-            return Outcome.Ok(gold > 0 ? text + " (+" + gold + " G compensation)" : text, gold);
-        }
     }
 }

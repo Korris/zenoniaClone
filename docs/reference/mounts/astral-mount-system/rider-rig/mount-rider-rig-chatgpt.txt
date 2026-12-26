@@ -1,0 +1,233 @@
+Thiết kế thú cưỡi Astral Kin
+내가 한 말:
+Đã ghép vào game (ride-mechanic_1.png = ảnh chụp trong game). Người chơi chê: "lúc cưỡi không đẹp như concept trên con rùa (mount-shared-ride-v1-chatgpt.png), ở đó tay nắm yên cưỡi trông rất tự nhiên, còn hiện tại như 2 tấm ảnh ghép vào nhau". Vì vậy đổi cách làm: VẼ CHUNG người cưỡi với kỳ lân thành 1 hình liền mạch. Bắt đầu với Mechanic thỏ: vẽ lại đúng sheet aurora-unicorn-idle-walk-4x4 (cùng lưới 4x4 ô 320, cùng thứ tự hàng down/up/left/right, cột 1 idle + 3 frame walk, nền magenta #FF00FF, kỳ lân giữ NGUYÊN vị trí, cỡ, dáng từng frame, chân chạm cùng đường đáy) nhưng có Mechanic đang cưỡi: tay nắm núm yên / tay vịn thật sự, hai chân ôm hai bên sườn kỳ lân (chân gần che lên thân, chân xa khuất sau), mông ngồi lún vào yên, người nhún nhẹ theo nhịp bước, tai/đuôi thỏ lắc nhẹ. Cỡ Mechanic: đầu và thân nhỏ hơn ảnh game hiện tại khoảng một nửa, hợp với cỡ kỳ lân như trong concept rùa. Hướng down: đầu và bờm kỳ lân che phần dưới người cưỡi một cách tự nhiên. Tự chấm, dưới 9 thì vẽ lại; xuất PNG.
+4m 41s 동안 처리함
+편집
+ChatGPT 답변:
+M11 × Mechanic — Mounted Walk V3
+
+Đã vẽ liền Mechanic và kỳ lân thành một sprite, sửa lại tư thế ngồi và phần tiếp xúc giữa người cưỡi với yên.
+
+File PNG
+File	Kích thước ô
+
+M11_Mechanic_Mounted_320x320.png
+	320 × 320 px
+
+M11_Mechanic_Mounted_320x400.png
+	320 × 400 px
+
+Khuyến nghị sử dụng bản 320 × 400 để giữ kích thước kỳ lân gần với bản gốc. Bản 320 × 320 phải thu nhỏ đồng đều còn 77,5% để tai thỏ không bị cắt, do sheet gốc không đủ khoảng trống phía trên.
+
+Những điểm đã sửa
+Mechanic nhỏ hơn khoảng một nửa so với ảnh game.
+Hai tay nắm trực tiếp tay vịn vàng.
+Chân gần ôm sườn, che một phần đệm yên.
+Hướng Down có đầu và bờm kỳ lân che phần dưới người cưỡi.
+Tai và đuôi thỏ thay đổi nhẹ theo từng bước.
+Giữ thứ tự Down, Up, Left, Right và Idle + 3 Walk.
+Nền #FF00FF, không bóng đất.
+Tự chấm V3
+Tiêu chí	Điểm
+Tư thế ngồi tự nhiên	9,4
+Tay nắm yên	9,3
+Tỉ lệ người và thú	9,2
+Độ liền mạch	9,5
+Nhất quán chuyển động	9,0
+Tổng thể	9,3/10
+
+Đạt yêu cầu mỹ thuật trên sheet tĩnh. Dáng chân đã bám theo sheet Walk gốc, nhưng vẫn có sai khác nhỏ do vẽ lại. Cần kiểm tra chuyển động thực tế trong Unity.
+
+M11_Mechanic_Mounted_320x320.png
+M11_Mechanic_Mounted_320x400.png
+내가 한 말:
+Bản V3 vẽ chung rất tự nhiên, nhưng vẽ chung thì 6 class x 12 thú sẽ ra quá nhiều sheet. Người chơi chốt làm kiểu "bánh kẹp" như MMO 2D (Ragnarok, MapleStory): THÚ 2 LỚP (lớp sau + lớp trước) + NGƯỜI CƯỠI 1 bộ tư thế ngồi dùng chung cho mọi thú, theo một KHUÔN CHUNG. Lấy V3 làm chuẩn tỉ lệ và tư thế. Làm 3 việc, xuất PNG cho từng việc: (1) RIDER RIG TEMPLATE: ảnh khuôn 4 hướng (down/up/left/right) vẽ đường mốc: điểm ngồi (mông), điểm hai tay nắm (grip), vùng hai chân ôm sườn, đường đầu, cỡ người cưỡi; kèm bảng số pixel. Mọi thú sau này phải đặt tay vịn đúng điểm grip và lưng đúng điểm ngồi. (2) KỲ LÂN M11 theo khuôn: vẽ lại sheet walk 4x4 và idle-cute 4x4 (cùng lưới ô 320, cùng thứ tự, nền magenta) với yên có TAY VỊN vàng như V3, đặt đúng điểm grip; rồi DÙNG CODE tách từ chính ảnh đó (khớp từng pixel) một sheet LỚP TRƯỚC cùng lưới, chỉ giữ những phần phải đè lên người cưỡi: tay vịn (đè lên ngón tay), vạt yên phía gần, và ở hướng down là đầu + bờm; phần còn lại trong suốt. (3) 4 NGƯỜI CƯỠI (Mechanic, Battlemage, Archer, Cleric) vẽ lại theo khuôn: 2x2 (down, up, left, right), nền magenta, tay đúng điểm grip, chân ôm sườn (chân xa khuất), cỡ như Mechanic trong V3, giữ đúng thiết kế sprite game của từng class. Cuối cùng ghép thử bằng code: lớp sau -> người cưỡi -> lớp trước cho cả 4 class 4 hướng, so với V3. Tự chấm, dưới 9 thì vẽ lại.
+더 보기
+7m 50s 동안 처리함
+편집
+편집
+편집
+ChatGPT 답변:
+M11 Rider Rig V1 — Hệ thống cưỡi thú 3 lớp
+
+Đã hoàn thành khuôn dùng chung, hai bộ animation kỳ lân, bốn class người cưỡi và ảnh ghép kiểm tra bằng code.
+
+Tải toàn bộ 14 file tại 
+M11_Rider_Rig.zip
+
+1. Kết quả ghép thử
+
+Ảnh được ghép trực tiếp theo thứ tự Mount Back → Rider → Mount Front.
+
+Hàng	Nhân vật
+1	Mechanic thỏ
+2	Battlemage mèo
+3	Archer cáo
+4	Cleric hươu
+
+Bốn cột lần lượt là Down, Up, Left, Right.
+
+2. Rider Rig Template — Khuôn dùng chung
+
+Rider_Rig_Template.png
+ — Bản thiết kế có chú thích.
+Rider_Rig_Guides.png
+ — Khuôn trong suốt để đặt trực tiếp lên sprite.
+Rider_Rig.json
+ — Dữ liệu tọa độ dùng cho lập trình.
+Bảng tọa độ chuẩn
+
+Mỗi ô 320 × 320 px, gốc tọa độ ở góc trái trên.
+
+Hướng	Tâm ngồi	Grip 1	Grip 2	Đỉnh đầu gồm tai
+Down	(160,126)	(140,105)	(180,105)	Y=20
+Up	(160,165)	(146,156)	(174,156)	Y=40
+Left	(184,178)	(151,149)	(159,151)	Y=48
+Right	(136,178)	(161,151)	(169,149)	Y=48
+Vùng chân ôm sườn
+
+Tọa độ ghi theo hai góc của vùng giới hạn.
+
+Hướng	Chân trái màn hình	Chân phải màn hình
+Down	(115,121)–(145,161)	(175,121)–(205,161)
+Up	(109,155)–(145,211)	(175,155)–(211,211)
+Left	(154,167)–(187,218)	Khuất
+Right	Khuất	(133,167)–(166,218)
+
+Đây là khuôn mục tiêu cho 11 thú cưỡi tiếp theo. Mỗi loài cần điều chỉnh thân, chiều cao lưng, yên và tay vịn theo những mốc này.
+
+3. Kỳ lân M11 — Hai lớp
+WALK
+Lớp sau	Lớp trước
+
+	
+
+
+M11_Walk_Back.png
+	
+M11_Walk_Front.png
+IDLE CUTE
+Lớp sau	Lớp trước
+
+	
+
+
+M11_IdleCute_Back.png
+	
+M11_IdleCute_Front.png
+
+Thông số chung:
+
+1280 × 1280 px, lưới 4 × 4.
+Ô 320 × 320 px.
+Back có nền magenta #FF00FF.
+Front có nền trong suốt.
+Giữ nhịp chân và đuôi từ hai sheet M11 đã duyệt.
+Bổ sung tay vịn vàng theo khuôn.
+
+Kết quả kiểm tra bằng code
+
+Sheet	Pixel hiện hình lớp trước	Pixel sai khác với lớp sau
+Walk	65.279	0
+Idle Cute	65.191	0
+
+Lớp trước được trích xuất trực tiếp từ lớp sau. Ở hướng Up, tay vịn được người cưỡi che khuất nên chỉ giữ phần mép yên cần thiết ở phía trước.
+
+4. Bốn bộ người cưỡi dùng chung
+
+Mỗi sheet có kích thước 640 × 640 px, chia thành bốn ô 320 × 320 px.
+
+Mechanic	Battlemage
+
+	
+
+
+Rider_Mechanic.png
+	
+Rider_Battlemage.png
+Archer	Cleric
+
+	
+
+
+Rider_Archer.png
+	
+Rider_Cleric.png
+
+Cả bốn sử dụng chung cách bố trí ô:
+
+	Cột 1	Cột 2
+Hàng 1	Down	Up
+Hàng 2	Left	Right
+
+Đã căn kích thước và vị trí trực tiếp trên sheet để khi ghép có thể dùng scale 1.0, không cần hệ số riêng từng class như bản trước.
+
+5. So sánh với bản V3 vẽ liền
+
+Hàng trên là V3 vẽ liền. Hàng dưới là hệ thống ba lớp mới.
+
+Bản mới giữ được phần lớn cảm giác ngồi của V3, đặc biệt ở hai hướng ngang. Điểm còn khác là khuôn mặt, độ rộng chân và một số chi tiết trang phục do vẽ lại. Người cưỡi hiện có một pose cố định mỗi hướng nên chưa có chuyển động tai, tóc và đuôi riêng theo từng bước.
+
+Kiểm tra toàn bộ animation Mechanic
+
+Bốn cột đầu là Idle + Walk, bốn cột sau là Idle Cute.
+
+6. Cách triển khai trong Unity
+
+Sử dụng ba SpriteRenderer trong cùng một SortingGroup.
+
+Layer	Sorting Order	Nội dung
+Mount_Back	0	Toàn bộ kỳ lân
+Rider	1	Nhân vật ngồi
+Mount_Front	2	Đầu, bờm, tay vịn và mép yên cần che
+
+Thông số đề xuất cho cả ba renderer:
+
+Cùng Pixels Per Unit.
+Cùng Local Position (0,0,0).
+Cùng Local Scale (1,1,1).
+Pivot chuẩn hóa (0.5, 0.1125).
+Đường chân tại Y = 284 px.
+Back và Front luôn lấy cùng chỉ số frame.
+Rider chỉ đổi sprite khi đổi hướng.
+Tách nền magenta của Back và Rider trước khi import.
+
+Với 12 thú và 6 class, riêng Walk và Idle Cute sẽ cần 48 sheet thú + 6 sheet người cưỡi = 54 sheet, thay cho 144 sheet nếu vẽ liền từng tổ hợp với hai animation.
+
+7. Tự chấm
+Tiêu chí	Điểm
+Tỉ lệ so với V3	9,3
+Tư thế ngồi	9,2
+Tay nắm yên	9,0
+Chân ôm sườn	9,1
+Khớp pixel Back và Front	10
+Đồng nhất bốn class	9,2
+Khả năng tái sử dụng	9,5
+Tổng thể	9,3/10
+
+Đạt mức thiết kế thử nghiệm trên ảnh tĩnh. Điểm grip và vùng chân là mốc thiết kế đã căn theo hình, chưa được kiểm chứng bằng animation trực tiếp trong Unity.
+
+Mình đề xuất lấy Rider Rig V1 này làm khuôn thử nghiệm chính thức cho M11, kiểm tra trong game trước khi khóa khuôn để sản xuất hàng loạt 11 thú còn lại.
+
+파일 15개
+M11_Rider_Rig.zip
+Check_4Classes.png
+Rider_Rig_Template.png
+Rider_Rig_Guides.png
+Rider_Rig.json
+M11_Walk_Back.png
+M11_Walk_Front.png
+M11_IdleCute_Back.png
+M11_IdleCute_Front.png
+Rider_Mechanic.png
+Rider_Battlemage.png
+Rider_Archer.png
+Rider_Cleric.png
+Check_V3.png
+Check_Motion.png
+최신 응답
+
+
+
+
+6.3 Astra Medium

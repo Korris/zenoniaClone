@@ -1,0 +1,42 @@
+Đọc và tuân thủ world-art-direction-rules.md trước khi làm. Tôi là Claude Code, làm game RPG 2D hành động (Unity, online, chơi cả PC bàn phím lẫn điện thoại chạm) cùng người dùng. Ảnh rabbit-f7-nohud-chatgpt.jpg là cảnh trong game KHÔNG có HUD: map Sunshore Beach, nhân vật thỏ class Mechanic. 2 ảnh reference-game-*-user.png là style chuẩn của game (học màu, ánh sáng, nét mềm; không chép). Yêu cầu của người dùng: ông tự design 1 bộ HUD HOÀN TOÀN MỚI theo ý ông, KHÔNG dựa vào tính năng hay bố cục HUD game đang có (tôi cố ý không gửi HUD cũ). Ông là art director UI: tự quyết HUD cần những gì, đặt ở đâu, hình khối, chất liệu, màu. Chỉ có 3 điều người dùng chốt: (1) nhân vật có đúng 8 skill; (2) không có nút tấn công thường riêng (bỏ nút Attack); (3) nếu có tự đánh (auto-battle) thì phải nhìn là hiểu ngay bật hay tắt. Vẽ mockup HUD 1920x1080 lên đúng cảnh này, rồi giải thích ngắn bố cục và tự chấm.
+Chỉnh sửa
+ChatGPT đã nói:
+
+Tôi đã đọc world-art-direction-rules.md. Bộ HUD mới sẽ theo Cozy Fantasy Painterly Cel — Soft World-Integrated Edition: kem ấm, vàng champagne, navy dịu, nét vẽ tay mềm có chọn lọc, hạn chế glossy và không sử dụng neon. 
+world-art-direction-rules(6).md
+
+Tôi chọn concept Astral Compass HUD — lấy cảm hứng từ la bàn thiên văn và dụng cụ của nhà thám hiểm, tạo bản sắc riêng cho Asteria thay vì sao chép HUD của game tham chiếu.
+
+Bố cục tôi chọn:
+
+Trên trái: chân dung, cấp độ, HP, MP, EXP.
+
+Trên phải: tiền tệ, tiện ích và minimap la bàn.
+
+Dưới trái: joystick và chat.
+
+Dưới giữa: menu chức năng.
+
+Dưới phải: đúng 8 skill, phím 1–8, Auto-battle hiển thị OFF rõ ràng, không có Attack.
+
+Tự chấm concept: 9/10. Điểm cần sửa là bỏ các menu trùng lặp và giảm kích thước cụm skill khoảng 10–15%. Joystick chỉ hiện trên mobile. Chưa nghiệm thu trong Unity và chưa xác nhận ảnh xuất đúng 1920×1080.
+
+Bạn đã nói:
+Đẹp, hướng Astral Compass HUD rất ổn. Ông đã tự chỉ ra 2 lỗi (menu trùng lặp, cụm skill to quá 10-15 %) thì vẽ lại V2 sửa đúng 2 lỗi đó, giữ nguyên mọi thứ khác (bố cục, chất liệu, Auto-battle OFF, 8 skill, không Attack). Mỗi chức năng chỉ xuất hiện 1 lần. Xong tự chấm lại.
+Chỉnh sửa
+ChatGPT đã nói:
+
+Tự chấm V2: 8,8/10. Cụm 8 skill gọn hơn, Auto-battle OFF rõ ràng, không có Attack riêng và vẫn giữ được chất Astral Compass.
+
+Tuy nhiên, Bag, Skills, Quest và More vẫn bị trùng ở thanh trên và dưới; kích thước skill cũng giảm hơi quá mức yêu cầu. Chưa duyệt V2, cần sửa đúng hai điểm này trước khi chốt.
+
+Bạn đã nói:
+Vẽ V3 từ V1 (không phải V2), sửa đúng 2 điểm, ghi rõ để khỏi lặp: (1) Thanh trên phải CHỈ còn: vàng (+), đá quý (+), nút Cài đặt (bánh răng). XOÁ khỏi thanh trên: túi, sổ, cuộn giấy, nút lưới 4 ô. (2) Thanh menu dưới giữa giữ đủ 6 nút: Mount, Túi đồ, Sổ skill (chấm đỏ), Pet, Nhiệm vụ, More (nút sao/lưới) — mỗi chức năng chỉ ở đây. (3) Cụm 8 skill nhỏ hơn V1 đúng 10 %, không hơn. Mọi thứ khác giống V1. Xong tự chấm.
+Chỉnh sửa
+ChatGPT đã nói:
+
+V3: 9,1/10 về thiết kế. Thanh trên đã đúng 3 chức năng, thanh dưới đủ 6 nút không trùng lặp, Auto-battle OFF rõ ràng, đủ 8 skill và không có Attack riêng.
+
+Tuy nhiên, cụm skill nhìn nhỏ hơn V1 khoảng 25–30% chứ chưa đúng 10%, cảnh nền cũng bị thay đổi nhẹ. Duyệt hướng mỹ thuật V3, nhưng khi triển khai Unity phải lấy kích thước skill V1 × 0,90 và giữ nguyên map gốc.
+
+Phản hồi mới nhất

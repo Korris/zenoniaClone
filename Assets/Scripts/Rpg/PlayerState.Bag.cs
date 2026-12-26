@@ -31,7 +31,6 @@ namespace ZenoniaProto.Rpg
         {
             int slot = Slots.Index(item.slot);
             if (slot < 0) return ActionResult.Fail("Invalid slot");
-            if (item.slot == Slots.Pet) return ActionResult.Fail("Pets live in the Pet window now"); // old durability pets only wait for AccountPets.Migrate
             if (!CanEquip(item)) return ActionResult.Fail("Wrong class");
             if (!MeetsLevel(item)) return ActionResult.Fail("Requires level " + EquipLevel.Required(item));
             bool inBag = Inventory.Exists(i => i.uid == item.uid);

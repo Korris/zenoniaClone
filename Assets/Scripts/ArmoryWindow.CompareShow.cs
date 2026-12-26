@@ -32,7 +32,7 @@ namespace ZenoniaProto
             rarityText.text = BagText.RarityName(item);
             rarityPill.GetComponent<UnityEngine.UI.Image>().color = PaperTheme.Rarity(tier);
             rarityPill.sizeDelta = new Vector2(Mathf.Max(70f, rarityText.preferredWidth + 28f), 21f);
-            levelNeedText.text = item.slot == Slots.Pet ? "" : EquipLevel.Label(item);
+            levelNeedText.text = EquipLevel.Label(item);
             levelNeedText.color = meets ? PaperTheme.Ink : Loss;
             equippedLabel.SetActive(worn);
             ownedText.text = "";
@@ -89,8 +89,7 @@ namespace ZenoniaProto
             {
                 noteText.color = PaperTheme.InkSoft;
                 BagEnhanceView e = BagActions.Preview(p, item);
-                noteText.text = item.slot == Slots.Pet ? "Becomes an account pet when you next log in. Pets: Pet window [P]."
-                    : !enhanceable ? ItemInfo.ChangesAppearance(item.slot) ? "" : ItemInfo.NoAppearanceLine + "."
+                noteText.text = !enhanceable ? ItemInfo.ChangesAppearance(item.slot) ? "" : ItemInfo.NoAppearanceLine + "."
                     : e.Max ? "Enhance " + e.Reason + "."
                     : "Enhance +" + e.From + " to +" + e.To + ": success " + e.Chance + "%, " + e.StatLabel + " " + e.StatFrom + " to " + e.StatTo + ". Costs 1 Upgrade Stone (have " + e.Owned + ").";
             }

@@ -1,0 +1,32 @@
+Trả lời ngắn: điểm từng kiểu /10 về độ khớp với quái + chốt số cuối.
+ChatGPT 답변:
+
+Viền mỏng lúc cưỡi khớp với quái hơn rõ rệt. Sau khi xem hai ảnh mới, mình điều chỉnh nhẹ kết luận trước.
+
+Kiểu viền	Độ khớp với quái
+Nâu dày — Mechanic idle	7,5/10
+Mỏng — Mechanic cưỡi	9,3/10
+Trung gian 1,6 px	9,2/10
+Mỏng 1,4 px đề xuất	9,6/10
+
+Hermit Bouncer, Coral Hopper, Sandy Puffle và Tide Jelly đều có viền mảnh, thay đổi màu theo chất liệu, rất gần với nét kỳ lân hiện tại.
+
+Chốt thông số toàn game tại 1080p
+Parameter	Giá trị
+Tổng độ dày viền	1,4 px
+Màu viền dự phòng	#694D53
+Shader bổ sung	0,4 px
+Opacity	30%
+Lost edge	20%
+Hero đứng: Giảm mạnh viền shader hiện tại.
+Hero cưỡi và kỳ lân: Giữ gần nguyên nét gốc.
+Quái: Giữ nguyên, lấy làm chuẩn.
+
+Chốt 1,4 px, #694D53, ưu tiên màu viền gốc theo chất liệu. Đây là thông số mục tiêu thị giác, cần xác nhận lại sau khi chỉnh shader.
+
+최신 응답
+
+
+
+
+6.3 Astra Medium

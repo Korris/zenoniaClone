@@ -7,13 +7,13 @@ namespace ZenoniaProto
 {
     /// <summary>
     /// Left page "Equipment" (spec 3.4 A): heading with laurels, the zodiac ring behind the real hero in his gear (HeroPortraitView), two
-    /// columns of 72-unit worn slots (Hat / Armor / Gloves / Boots, Weapon / Necklace / Offhand / Wings), "Warrior  Lv. 80" under him and
+    /// columns of 72-unit worn slots (Hat / Armor / Gloves / Boots, Weapon / Necklace / Offhand / Pet: the account Combat pet sits where the wings slot was, wings removed 22/12/2026), "Warrior  Lv. 80" under him and
     /// the Pet shortcut (the Pet chapter). A greatsword class shows the offhand slot locked with a faint copy of the sword.
     /// </summary>
     public sealed partial class StarJournalBagSpread
     {
         const float WornSize = 72f, WornLeftX = 185f, WornRightX = 485f, WornTopY = 151f, WornStep = 76f;
-        static readonly string[] WornOrder = { Slots.Headgear, Slots.Armor, Slots.Gloves, Slots.Boots, Slots.Weapon, Slots.Helmet, Slots.Offhand, Slots.Wings };
+        static readonly string[] WornOrder = { Slots.Headgear, Slots.Armor, Slots.Gloves, Slots.Boots, Slots.Weapon, Slots.Helmet, Slots.Offhand, Slots.Pet };
 
         readonly StarJournalCell[] worn = new StarJournalCell[Slots.All.Length];
         Text heroName, heroLevel;
@@ -56,6 +56,16 @@ namespace ZenoniaProto
             {
                 int i = Slots.Index(slot);
                 StarJournalCell v = worn[i];
+                if (slot == Slots.Pet) // the Pet Companion (account pet), not an item: a tap opens the Pet chapter
+                {
+                    PetDef pet = p.Pet;
+                    v.SetState(i == model.Worn, pet == null);
+                    v.SetCount(pet != null ? PetArt.Stars(p.PetStars) : "", false);
+                    if (pet != null) v.SetIcon(PetArt.Icon(pet), PetArt.TintOf(pet), 0.84f);
+                    else v.SetIcon(PetArt.Icon(PetConfig.All[0]), ghost, 0.62f);
+                    ItemEnhanceSlotFx.Show(v.Icon, null);
+                    continue;
+                }
                 Item item = p.GetEquipped(slot);
                 v.SetState(i == model.Worn, item == null);
                 int plus = EnhanceStats.Level(item);
@@ -63,8 +73,6 @@ namespace ZenoniaProto
                 if (item != null) v.SetIcon(LootSprites.Icon(item), Color.white, 0.84f);
                 else if (slot == Slots.Offhand && RpgClasses.IsTwoHanded(p.ClassId))
                     v.SetIcon(LootSprites.Icon(p.GetEquipped(Slots.Weapon) ?? new Item { slot = Slots.Weapon, itemLevel = 1, classId = p.ClassId }), new Color(1f, 1f, 1f, 0.22f), 0.62f);
-                else if (slot == Slots.Wings)
-                    v.SetIcon(LootSprites.Icon(WingsCatalog.CreateItem(WingsCatalog.ForClass(p.ClassId, 1) ?? WingsCatalog.Get(1), null, "slot")), ghost, 0.62f);
                 else
                 {
                     bool classGear = slot == Slots.Weapon || slot == Slots.Offhand;

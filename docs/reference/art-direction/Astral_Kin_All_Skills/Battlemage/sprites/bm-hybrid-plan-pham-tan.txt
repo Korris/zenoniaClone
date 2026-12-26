@@ -1,0 +1,1841 @@
+tôi sẽ xin từng tấm sau.
+Xem thêm
+Đã xử lý trong 14s
+ChatGPT đã nói:
+BATTLEMAGE — Hybrid VFX Production V1.0
+
+Duyệt hướng làm lại cả 6 skill bằng Hand-Painted Sprite + Shader + Particle. Không tiếp tục hướng dựng toàn bộ hình dáng hiệu ứng bằng shader như trước.
+
+Bài học quan trọng nhất từ Arcane Cleave là shader có thể làm hiệu ứng chuyển động tốt hơn, nhưng không thể thay thế chất lượng mỹ thuật của sprite vẽ tay. Người chơi phải vừa cảm nhận được lực, tốc độ của kỹ năng, vừa có thời gian nhìn thấy những chi tiết đẹp.
+
+Áp dụng phong cách Cozy Fantasy Painterly Cel — Soft World-Integrated Edition, theo World Art Direction Rules V2.0: nét mềm có chọn lọc, phân cấp chi tiết, ánh sáng hài hòa với môi trường, không neon diện rộng, không dùng shader để che khuyết điểm mỹ thuật. 
+world-art-direction-rules(2).md
+world-art-direction-rules.md
+
+I. Thiết kế chi tiết 6 skill
+
+Quy ước timeline: các bảng concept có thông số gameplay và thứ tự diễn biến nhưng không ghi thời điểm hit chính xác theo ms. Vì vậy, timeline dưới đây là đề xuất cho VFX. Claude phải đồng bộ với event gameplay hiện có, không được tự dời thời điểm gây sát thương, dịch chuyển, khống chế hoặc kích hoạt khiên.
+
+BM02 — Astral Lance
+
+Bản sắc: mũi thương pha lê tím sắc bén, đuôi năng lượng dài, xuyên qua hàng quái, nổ sao tại từng mục tiêu.
+
+MP 20 · CD 6s · Damage 220% · Tầm 6m · Xuyên mục tiêu.
+
+Sprite sheet: 7 mảnh
+
+ID / Tên sprite
+
+	
+
+Mô tả vẽ tay
+
+	
+
+Hướng / Pivot
+
+
+
+
+T01 LanceBody
+
+	
+
+Mũi thương pha lê tím, nhiều mặt cắt lavender, cạnh sắc, lõi kem sáng
+
+	
+
+Ngang, đầu nhọn bên phải; pivot đuôi
+
+
+
+
+T02 LanceTrail
+
+	
+
+Đuôi năng lượng tím kéo dài, 3–4 sợi vuốt nhọn
+
+	
+
+Đầu bên phải; pivot phải giữa
+
+
+
+
+T03 CelestialCrescent
+
+	
+
+Trăng lưỡi liềm vàng kem ôm quanh mũi thương lúc tụ lực
+
+	
+
+Mở sang phải; tâm
+
+
+
+
+T04 OrbitRing
+
+	
+
+Vòng tinh tú vàng tím, có sao nhỏ trên vòng
+
+	
+
+Tròn nhìn chính diện; tâm
+
+
+
+
+T05 PierceImpact
+
+	
+
+Sao nổ 8 tia tím trắng, tâm vàng kem
+
+	
+
+Tâm
+
+
+
+
+T06 GoldStar
+
+	
+
+Sao vàng thiên thể 4 cánh
+
+	
+
+Tâm
+
+
+
+
+T07 CrystalShard
+
+	
+
+Mảnh pha lê tím thon dài
+
+	
+
+Đầu hướng phải; tâm
+
+Thành phần
+
+	
+
+Shader / Transform / Particle
+
+
+
+
+Ngưng tụ
+
+	
+
+T01 kéo dài từ tinh thể nhỏ; T03–04 xoay quanh đầu gậy
+
+
+
+
+Phóng thương
+
+	
+
+T01 di chuyển theo quỹ đạo thật, T02 kéo dài theo vận tốc
+
+
+
+
+Xuyên thấu
+
+	
+
+T05 xuất hiện tại từng hit event, không dừng projectile
+
+
+
+
+Dư âm
+
+	
+
+Trail tan từ đuôi, T06–07 tách ra bay
+
+Timeline VFX đề xuất
+
+Timeline mẫu, ms. Thời gian bay thực tế phụ thuộc projectile hiện có.
+
+Giữ hình mũi thương hoàn chỉnh trong suốt hành trình bay. Mỗi sao nổ giữ hình 100–150 ms, flash 25 ms, tan trong 120 ms tiếp theo.
+
+LOCK: không biến Astral Lance thành một tia laser tím đơn giản. Mũi thương pha lê phải là điểm đẹp nhất.
+
+BM04 — Moon Prison
+
+Bản sắc: lồng giam nguyệt bằng những cánh lưỡi liềm tím, dây sao vàng và vương miện trăng trên đỉnh.
+
+MP 28 · CD 12s · Bán kính 2.5m · Giam giữ 2s.
+
+Sprite sheet: 7 mảnh
+
+ID / Tên sprite
+
+	
+
+Mô tả vẽ tay
+
+	
+
+Hướng / Pivot
+
+
+
+
+T01 PrisonSeal
+
+	
+
+Vòng ấn vàng tím, 4 sao lớn ở 4 hướng
+
+	
+
+Tròn nhìn thẳng từ trên; tâm
+
+
+
+
+T02 MoonPillar
+
+	
+
+Cột lưỡi liềm tím lavender cong vào trong, có sợi năng lượng
+
+	
+
+Dựng đứng, cong phải; chân giữa
+
+
+
+
+T03 MoonCrown
+
+	
+
+Trăng lưỡi liềm vàng kem, hai sừng hướng lên
+
+	
+
+Chính diện; đáy giữa
+
+
+
+
+T04 StarGarland
+
+	
+
+Dây sao vàng võng nhẹ, 3 sao treo
+
+	
+
+Ngang; tâm
+
+
+
+
+T05 BarrierPanel
+
+	
+
+Mảng năng lượng tím cong mỏng, vân ma lực chạy dọc
+
+	
+
+Dựng đứng; chân giữa
+
+
+
+
+T06 MoonFragment
+
+	
+
+Mảnh lưỡi liềm nhỏ, sắc, tím vàng
+
+	
+
+Đầu hướng lên; tâm
+
+
+
+
+T07 GoldStar
+
+	
+
+Sao vàng 4 cánh
+
+	
+
+Tâm
+
+Thành phần
+
+	
+
+Shader / Transform / Particle
+
+
+
+
+Đánh dấu
+
+	
+
+Reveal vòng T01 theo góc 360°
+
+
+
+
+Dựng lồng
+
+	
+
+Nhân T02 thành 6 cột quanh tâm, mọc từ dưới lên
+
+
+
+
+Hoàn thiện
+
+	
+
+T03 ở đỉnh, T04 nối giữa các cột, T05 làm màng chắn
+
+
+
+
+Duy trì
+
+	
+
+Cột dao động nhẹ, dây sao đung đưa, năng lượng chạy dọc
+
+
+
+
+Giải ấn
+
+	
+
+Cột tách thành mảnh lưỡi liềm, bay ra ngoài rồi tan
+
+Timeline VFX đề xuất — lấy S là thời điểm bắt đầu khống chế thật.
+
+Thời điểm
+
+	
+
+Diễn biến
+
+
+
+
+S − 250 → S − 120 ms
+
+	
+
+Hiện ấn trăng
+
+
+
+
+S − 120 → S ms
+
+	
+
+Dựng lồng, khép vương miện
+
+
+
+
+S → S + 150 ms
+
+	
+
+Giữ hình hoàn chỉnh, flash nhẹ
+
+
+
+
+S + 150 → S + 2000 ms
+
+	
+
+Duy trì lồng giam
+
+
+
+
+S + 2000 → S + 2300 ms
+
+	
+
+Lồng mở, vỡ thành lưỡi liềm
+
+
+
+
+S + 2300 → S + 2450 ms
+
+	
+
+Hạt sao tan hết
+
+Nếu thời gian cast hiện tại ngắn hơn 250 ms thì nén hai giai đoạn đầu, không kéo dài cast.
+
+LOCK: đây là lồng giam, không phải quả cầu khiên. Phải nhìn rõ quái bên trong. Màng chắn alpha khoảng 0.10–0.18; các cột lưỡi liềm giữ màu gốc.
+
+BM05 — Phase Step
+
+Bản sắc: hai cổng tinh tú, cơ thể tan thành chòm sao, một đường cong ánh sáng nối hai điểm và tái xuất trong cột sáng tím.
+
+MP 14 · CD 7s · Dịch chuyển 4m · Tức thời · Không sát thương.
+
+Sprite sheet: 6 mảnh
+
+ID / Tên sprite
+
+	
+
+Mô tả vẽ tay
+
+	
+
+Hướng / Pivot
+
+
+
+
+T01 PhasePortal
+
+	
+
+Vòng dịch chuyển vàng tím, sao lớn ở tâm, vòng quỹ đạo bên trong
+
+	
+
+Tròn nhìn từ trên; tâm
+
+
+
+
+T02 PhaseRibbon
+
+	
+
+Dải năng lượng tím lavender, viền vàng mảnh
+
+	
+
+Ngang, đầu phải; đuôi trái
+
+
+
+
+T03 ArrivalPillar
+
+	
+
+Cột sáng tím, nhiều sợi sáng thon nhọn vươn lên
+
+	
+
+Dựng đứng; đáy giữa
+
+
+
+
+T04 ArrivalSpiral
+
+	
+
+Dải năng lượng xoắn quanh thân khi tái xuất
+
+	
+
+Chính diện; tâm
+
+
+
+
+T05 GoldStar
+
+	
+
+Sao vàng 4 cánh
+
+	
+
+Tâm
+
+
+
+
+T06 PhaseShard
+
+	
+
+Mảnh ánh sáng tím trắng nhỏ, thon
+
+	
+
+Hướng lên; tâm
+
+Thành phần
+
+	
+
+Shader / Transform / Particle
+
+
+
+
+Hai cổng
+
+	
+
+T01 scale 65 → 100%, xoay nhẹ
+
+
+
+
+Biến mất
+
+	
+
+Dùng sprite hero thật tạo dư ảnh tím và dissolve
+
+
+
+
+Dịch chuyển
+
+	
+
+T02 uốn theo đường cong nối hai vị trí
+
+
+
+
+Tái xuất
+
+	
+
+T03 mọc từ cổng đích, T04 xoắn quanh hero
+
+
+
+
+Dư âm
+
+	
+
+Sao và mảnh sáng bay lên rồi tan
+
+Không vẽ sprite bóng ma nhân vật riêng. Dùng chính sprite hero đang mặc trang bị, đúng chủng tộc và hướng quay.
+
+Timeline VFX đề xuất — T là event teleport thật.
+
+Thời điểm
+
+	
+
+Diễn biến
+
+
+
+
+T ms
+
+	
+
+Dịch chuyển tức thời, sinh hai cổng
+
+
+
+
+T → T + 80 ms
+
+	
+
+Dư ảnh tại điểm cũ phân rã
+
+
+
+
+T → T + 120 ms
+
+	
+
+Vệt nối hai cổng chạy tới đích
+
+
+
+
+T → T + 150 ms
+
+	
+
+Cột tái xuất và cổng đích hiện rõ
+
+
+
+
+T + 150 → T + 350 ms
+
+	
+
+Cột sáng và vệt nối tan
+
+
+
+
+T + 350 → T + 550 ms
+
+	
+
+Hai cổng và sao biến mất
+
+LOCK: không biến teleport thành dash hoặc trì hoãn điều khiển để chờ VFX. Dư ảnh chỉ là hình ảnh, không phải hero thật.
+
+BM06 — Rune Ward
+
+Bản sắc: quả cầu khiên pha lê tím trong suốt, mặt cắt đa giác, vòng quỹ đạo vàng bao quanh và phản ứng khi trúng đòn.
+
+MP 22 · CD 14s · Duy trì 4s · Hấp thụ 20% HP tối đa · Phản xung 80%.
+
+Sprite sheet: 7 mảnh
+
+ID / Tên sprite
+
+	
+
+Mô tả vẽ tay
+
+	
+
+Hướng / Pivot
+
+
+
+
+T01 WardShell
+
+	
+
+Quả cầu pha lê tím, mạng mặt cắt lớn, mép sáng lavender
+
+	
+
+Tròn chính diện; tâm
+
+
+
+
+T02 WardOrbit
+
+	
+
+Vòng quỹ đạo vàng, 4 sao trang trí
+
+	
+
+Tròn nhìn từ trên; tâm
+
+
+
+
+T03 RuneDiamond
+
+	
+
+Ấn rune hình thoi tím, lõi pha lê
+
+	
+
+Dựng đứng; tâm
+
+
+
+
+T04 WardHit
+
+	
+
+Vết chớp va chạm dạng sao sắc nhọn
+
+	
+
+Chính diện; tâm
+
+
+
+
+T05 WardCrack
+
+	
+
+Cụm vết nứt pha lê tỏa từ một điểm
+
+	
+
+Chính diện; tâm
+
+
+
+
+T06 ReboundRing
+
+	
+
+Vòng phản xung tím vàng, có 4 điểm sáng
+
+	
+
+Tròn nhìn từ trên; tâm
+
+
+
+
+T07 WardShard
+
+	
+
+Mảnh vỡ khiên pha lê tím
+
+	
+
+Hướng lên; tâm
+
+Thành phần
+
+	
+
+Shader / Transform / Particle
+
+
+
+
+Khắc ấn
+
+	
+
+3 bản T03 xoay quanh hero
+
+
+
+
+Kích hoạt
+
+	
+
+T01 scale 70 → 105 → 100%
+
+
+
+
+Duy trì
+
+	
+
+T02 xoay chậm, mặt khiên dao động sáng nhẹ
+
+
+
+
+Chặn đòn
+
+	
+
+T04–05 xuất hiện đúng vị trí va chạm trên khiên
+
+
+
+
+Phản lực
+
+	
+
+T06 bung ra tại event phản xung, T07 bay tách
+
+Timeline VFX đề xuất — S là event khiên bắt đầu có hiệu lực.
+
+Thời điểm
+
+	
+
+Diễn biến
+
+
+
+
+S − 150 → S ms
+
+	
+
+Khắc rune nếu có cast time
+
+
+
+
+S → S + 150 ms
+
+	
+
+Khiên hoàn chỉnh
+
+
+
+
+S + 150 → S + 4000 ms
+
+	
+
+Duy trì khiên
+
+
+
+
+Mỗi hit + 0–25 ms
+
+	
+
+Flash cục bộ
+
+
+
+
+Mỗi hit + 25–150 ms
+
+	
+
+Gợn sáng và vết nứt tạm thời
+
+
+
+
+Khi khiên kết thúc / vỡ + 0–300 ms
+
+	
+
+Khiên tan, phản xung nếu gameplay kích hoạt
+
+Nếu khiên bị phá trước 4s thì kết thúc VFX ngay theo event thật.
+
+LOCK: mặt khiên alpha khoảng 0.12–0.22, mép và đường pha lê 0.75–0.95. Không được làm nhân vật chìm trong một quả cầu tím đục.
+
+BM07 — Celestial Barrage
+
+Bản sắc: năm ngôi sao vàng được triệu hồi trên cao, lao xuống liên tiếp với đuôi sao băng tím, mỗi lần chạm đất tạo một vụ nổ tinh tú.
+
+MP 35 · CD 16s · 5 lần giáng sao · Damage 90%/sao · Bán kính 3.5m.
+
+Sprite sheet: 7 mảnh
+
+ID / Tên sprite
+
+	
+
+Mô tả vẽ tay
+
+	
+
+Hướng / Pivot
+
+
+
+
+T01 SummonStar
+
+	
+
+Ngôi sao vàng lớn, nhiều mặt sáng tối, 4 cánh dài
+
+	
+
+Chính diện; tâm
+
+
+
+
+T02 CelestialOrbit
+
+	
+
+Vòng quỹ đạo triệu hồi vàng tím, có sao nhỏ
+
+	
+
+Tròn chính diện; tâm
+
+
+
+
+T03 MeteorTail
+
+	
+
+Đuôi sao băng tím lavender, nhiều dải năng lượng sắc
+
+	
+
+Dựng đứng, đầu nhọn xuống; đáy giữa
+
+
+
+
+T04 TargetSeal
+
+	
+
+Vòng đánh dấu điểm rơi, sao vàng ở tâm
+
+	
+
+Tròn nhìn từ trên; tâm
+
+
+
+
+T05 StarImpact
+
+	
+
+Vụ nổ sao lớn dạng 8 tia, lõi kem vàng
+
+	
+
+Chính diện; tâm
+
+
+
+
+T06 ImpactRing
+
+	
+
+Vòng xung kích tím vàng có các mũi sao
+
+	
+
+Tròn nhìn từ trên; tâm
+
+
+
+
+T07 StarShard
+
+	
+
+Mảnh sao vàng nhỏ, sắc
+
+	
+
+Tâm
+
+Thành phần
+
+	
+
+Shader / Transform / Particle
+
+
+
+
+Định vị
+
+	
+
+T04 xuất hiện tại 5 điểm rơi thật
+
+
+
+
+Triệu hồi
+
+	
+
+T01–02 hiện trên cao, xoay nhẹ và ngưng tụ
+
+
+
+
+Giáng sao
+
+	
+
+T01 + T03 lao xuống, đuôi thay đổi theo vận tốc
+
+
+
+
+Va chạm
+
+	
+
+T05 flash, T06 bung rộng rồi tan
+
+
+
+
+Dư âm
+
+	
+
+T07 và bụi vàng tím bay lên
+
+Timeline VFX mẫu
+
+Lao xuống
+Va chạm / giữ
+Tan
+Minh họa nhịp 5 sao, khoảng cách hit 220 ms chỉ là ví dụ. Phải dùng lịch hit thật trong code.
+
+Với mỗi hit H: triệu hồi từ H − 350 ms, lao xuống từ H − 200 ms, flash 25 ms tại H, giữ hình nổ đến H + 150 ms, tan hết tại H + 330 ms.
+
+LOCK: sao vàng phải là đầu đạn chính, không biến thành năm cột laser tím. Không flash toàn màn hình năm lần liên tục.
+
+BM08 — Eclipse Cataclysm
+
+Bản sắc: nhật thực tím đen với vành hào quang vàng rực, vòng tinh giới dưới đất, cột ma lực khổng lồ và sóng xung kích lan rộng.
+
+MP 60 · CD 45s · Damage 500% · Bán kính 4.5m · Hất tung.
+
+Đây phải là skill có mỹ thuật và sức nặng thị giác cao nhất của Battlemage.
+
+Sprite sheet: 8 mảnh
+
+ID / Tên sprite
+
+	
+
+Mô tả vẽ tay
+
+	
+
+Hướng / Pivot
+
+
+
+
+T01 EclipseCore
+
+	
+
+Thiên thể tím đen, vân tinh vân bên trong, có vành nhật thực vàng và tia corona
+
+	
+
+Tròn chính diện; tâm
+
+
+
+
+T02 EclipseOrbit
+
+	
+
+Vòng quỹ đạo vàng thanh mảnh, sao trên vòng
+
+	
+
+Tròn chính diện; tâm
+
+
+
+
+T03 GrandAstralSeal
+
+	
+
+Đại pháp trận vàng tím, chòm sao, hai trăng khuyết đối xứng
+
+	
+
+Tròn nhìn từ trên; tâm
+
+
+
+
+T04 CataclysmBeam
+
+	
+
+Cột năng lượng tím trắng, các sợi lavender dọc thân, hai mép rõ
+
+	
+
+Dựng đứng; đáy giữa
+
+
+
+
+T05 GroundCataclysm
+
+	
+
+Vụ nổ tinh tú lớn, nhiều tia pha lê vàng tím
+
+	
+
+Chính diện; tâm
+
+
+
+
+T06 EclipseShockwave
+
+	
+
+Vòng xung kích tím, các mũi năng lượng vuốt cong
+
+	
+
+Tròn nhìn từ trên; tâm
+
+
+
+
+T07 CrystalDebris
+
+	
+
+Mảnh pha lê tím lớn, mặt cắt sắc
+
+	
+
+Hướng lên; tâm
+
+
+
+
+T08 GrandStar
+
+	
+
+Sao vàng thiên thể 4 cánh dài
+
+	
+
+Tâm
+
+Thành phần
+
+	
+
+Shader / Transform / Particle
+
+
+
+
+Khai ấn
+
+	
+
+T03 reveal từ tâm ra ngoài, xoay chậm
+
+
+
+
+Nhật thực
+
+	
+
+T01 scale 40 → 105 → 100%, T02 xoay quanh
+
+
+
+
+Sụp đổ
+
+	
+
+T04 giáng từ thiên thể xuống đúng tâm pháp trận
+
+
+
+
+Va chạm
+
+	
+
+T05 bung mạnh, T06 lan rộng, T07 văng lên
+
+
+
+
+Dư chấn
+
+	
+
+Thiên thể co lại, pháp trận dissolve theo góc, sao tan
+
+Timeline VFX đề xuất — H là event sát thương và hất tung hiện tại.
+
+Timeline mẫu nếu H = 700 ms.
+
+Thời điểm tương đối
+
+	
+
+Diễn biến
+
+
+
+
+H − 700 → H − 450 ms
+
+	
+
+Mở pháp trận
+
+
+
+
+H − 450 → H − 200 ms
+
+	
+
+Thiên thể nhật thực hình thành
+
+
+
+
+H − 200 → H ms
+
+	
+
+Giữ hình nhật thực đẹp, tích tụ năng lượng
+
+
+
+
+H → H + 40 ms
+
+	
+
+Cột sáng giáng xuống, flash cực đại
+
+
+
+
+H + 40 → H + 250 ms
+
+	
+
+Giữ cột ma lực và hình nổ rõ nét
+
+
+
+
+H + 250 → H + 500 ms
+
+	
+
+Cột sáng co lại, sóng xung kích lan rộng
+
+
+
+
+H + 500 → H + 800 ms
+
+	
+
+Pháp trận và thiên thể tan hết
+
+LOCK: không dùng một quả cầu đen và cột laser dựng bằng gradient. Vành nhật thực vàng, vân thiên hà tím đen và pháp trận vẽ tay là ba yếu tố quyết định chất lượng ultimate.
+
+II. Bảng màu VFX chung Battlemage
+
+Tôi chọn palette VFX riêng dựa trên Arcane Cleave và sáu concept gốc, không thay đổi Color Bible của thế giới.
+
+Tím vũ trụ
+
+Chiều sâu, nhật thực
+#38206B
+
+Tím ma lực
+
+Thân năng lượng chính
+#792BD4
+
+Violet sáng
+
+Sợi năng lượng
+#A94EF2
+
+Lavender
+
+Mép sáng, dải phụ
+#D9B0FF
+
+Vàng tinh tú
+
+Sao, trăng, pháp trận
+#F4C34F
+
+Kem vàng sáng
+
+Tâm sao, highlight
+#FFF5D6
+
+Trắng ánh tím
+
+Lõi flash ngắn
+#FFF0FF
+
+Màu tím tạo khối, màu lavender tạo chuyển động, màu vàng tạo bản sắc. Màu trắng chỉ nhấn ở điểm sáng mạnh nhất.
+
+Không để cả hiệu ứng chuyển thành hồng trắng khi bật glow. Đây là lỗi cần tránh nhất khi triển khai trên Sunshore Beach.
+
+III. Quy cách vẽ 6 sprite sheet — LOCK
+
+Thuộc tính
+
+	
+
+Yêu cầu bắt buộc
+
+
+
+
+Kích thước
+
+	
+
+1536 × 1024 px
+
+
+
+
+Tỉ lệ
+
+	
+
+3:2, ảnh ngang
+
+
+
+
+Số lượng
+
+	
+
+Một sheet riêng cho mỗi skill
+
+
+
+
+Nền
+
+	
+
+Xanh lá thuần #00FF00
+
+
+
+
+Chất vẽ
+
+	
+
+Hand-painted fantasy anime VFX, cùng chất Arcane Cleave A
+
+
+
+
+Hình dáng
+
+	
+
+Giữ đúng concept gốc
+
+
+
+
+Khoảng cách giữa sprite
+
+	
+
+Tối thiểu 48 px, mục tiêu 64 px
+
+
+
+
+Khoảng cách mép ảnh
+
+	
+
+Tối thiểu 32 px
+
+
+
+
+Bố cục
+
+	
+
+Sprite chính lớn nhất, sprite phụ nhỏ hơn
+
+
+
+
+Vòng phép mặt đất
+
+	
+
+Vẽ hình tròn nhìn từ trên, không ép elip sẵn
+
+
+
+
+Sprite cột sáng
+
+	
+
+Dựng đứng, đáy rõ để đặt pivot
+
+
+
+
+Projectile
+
+	
+
+Hướng chuẩn sang phải, trừ sao băng hướng xuống
+
+
+
+
+Glow ngoài sprite
+
+	
+
+Không vẽ glow rộng dính nền
+
+
+
+
+Màu xanh lá trong asset
+
+	
+
+Tuyệt đối không
+
+
+
+
+Chữ, nhãn, khung, lưới
+
+	
+
+Không
+
+
+
+
+Nhân vật, quái, map, HUD
+
+	
+
+Không
+
+Bố cục dự kiến cho từng sheet
+
+Các ô dưới đây chỉ minh họa vị trí đặt sprite khi vẽ, không phải đường kẻ sẽ xuất hiện trên ảnh xuất.
+
+BM02 — Astral Lance
+
+BM04 — Moon Prison
+
+BM05 — Phase Step
+
+BM06 — Rune Ward
+
+BM07 — Celestial Barrage
+
+BM08 — Eclipse Cataclysm
+
+Tổng cộng 42 mảnh sprite trên 6 sheet. Một số sao, mảnh pha lê và vòng xung kích có thể tái sử dụng texture giữa các skill sau khi kiểm tra chất lượng, tránh tăng bộ nhớ không cần thiết.
+
+IV. Luật triển khai Unity cho Claude Code
+
+Áp dụng chung công thức đã rút ra từ Arcane Cleave C3–C4.
+
+Thành phần
+
+	
+
+Thông số khởi điểm
+
+
+
+
+Main sprite
+
+	
+
+Alpha blend, giữ RGB gốc, tint trắng
+
+
+
+
+Energy flow
+
+	
+
+Alpha 0.25–0.42
+
+
+
+
+Flow khi giữ hình
+
+	
+
+1.2–1.5 UV/s
+
+
+
+
+Flow khi tung đòn
+
+	
+
+2.5–3.2 UV/s
+
+
+
+
+UV distortion
+
+	
+
+0.005–0.010
+
+
+
+
+Hit flash thường
+
+	
+
+20–30 ms
+
+
+
+
+Hit flash ultimate
+
+	
+
+35–40 ms
+
+
+
+
+Glow phụ
+
+	
+
+Additive, cường độ khởi điểm 0.15–0.30
+
+
+
+
+Giữ hình đẹp
+
+	
+
+120–180 ms tùy skill
+
+
+
+
+Dissolve
+
+	
+
+Theo hướng chuyển động trước, noise sau
+
+
+
+
+Sao chính
+
+	
+
+10–14% chiều cao hero
+
+
+
+
+Sao phụ
+
+	
+
+5–8% chiều cao hero
+
+
+
+
+Bụi sáng
+
+	
+
+1–3% chiều cao hero
+
+
+
+
+Wisp phụ
+
+	
+
+Cùng transform, lệch bán kính tối đa 4–8%
+
+
+
+
+Wisp alpha
+
+	
+
+0.30–0.55
+
+
+
+
+Wisp delay
+
+	
+
+25–50 ms
+
+Đây là thông số khởi điểm để test, không phải ép mọi skill dùng chung một material và một timeline.
+
+Các lỗi tuyệt đối không lặp lại
+
+Không remap palette sprite theo luminance.
+
+Không dùng additive cho toàn bộ thân chính.
+
+Không tạo hai đường hiệu ứng lệch nhau như Arcane Cleave C3 trước khi sửa.
+
+Không để lớp flow che mất sao vàng và hoa văn vẽ tay.
+
+Không dissolve quá sớm khiến người chơi chưa nhìn rõ hình.
+
+Không kéo dài gameplay chỉ để trình diễn VFX.
+
+Không bật bloom toàn cảnh để làm skill đẹp hơn.
+
+V. Thứ bậc sức mạnh thị giác
+
+Không phải cả sáu skill đều cần rực rỡ như ultimate. Mỗi skill phải có hình dáng nhận diện riêng.
+
+BM05 · Phase Step
+
+45%
+
+BM06 · Rune Ward
+
+55%
+
+BM02 · Astral Lance
+
+70%
+
+BM04 · Moon Prison
+
+75%
+
+BM07 · Celestial Barrage
+
+85%
+
+BM08 · Eclipse Cataclysm
+
+100%
+
+Chỉ số sức nặng thị giác tương đối do tôi đề xuất, không phải thông số emission hay damage.
+VI. Thứ tự sản xuất và nghiệm thu
+
+Thứ tự
+
+	
+
+Skill
+
+	
+
+Công nghệ cần hoàn thiện
+
+
+
+
+1
+
+	
+
+BM02 Astral Lance
+
+	
+
+Projectile sprite + trail + pierce impact
+
+
+
+
+2
+
+	
+
+BM04 Moon Prison
+
+	
+
+Kết giới nhiều lớp, dựng hình theo không gian
+
+
+
+
+3
+
+	
+
+BM05 Phase Step
+
+	
+
+Dư ảnh hero + teleport
+
+
+
+
+4
+
+	
+
+BM06 Rune Ward
+
+	
+
+Khiên trong suốt + phản ứng va chạm
+
+
+
+
+5
+
+	
+
+BM07 Celestial Barrage
+
+	
+
+Projectile từ trên cao + multi-hit
+
+
+
+
+6
+
+	
+
+BM08 Eclipse Cataclysm
+
+	
+
+Tổng hợp công nghệ của các skill trước
+
+Mỗi skill giữ bản cũ sau feature flag để A/B test. Chỉ thay production khi bản mới đạt yêu cầu.
+
+Tiêu chí nghiệm thu
+
+	
+
+Trọng số
+
+
+
+
+Vẻ đẹp sprite và chi tiết vẽ tay
+
+	
+
+25%
+
+
+
+
+Chuyển động, nhịp điệu, sức nặng
+
+	
+
+25%
+
+
+
+
+Trung thành concept đã duyệt
+
+	
+
+15%
+
+
+
+
+Dễ đọc ở tốc độ chơi thật
+
+	
+
+15%
+
+
+
+
+Đồng bộ với hero và map
+
+	
+
+10%
+
+
+
+
+Hiệu năng, không lỗi hình học
+
+	
+
+10%
+
+Mục tiêu ≥ 9/10, đồng thời người dùng phải thực sự cảm nhận được bản mới đẹp hơn khi chơi. Kiểm tra trên cả Sunshore Beach, Frost Hollow và khi nhiều nhân vật tung skill cùng lúc.
+
+Kết luận: LOCK hướng Hybrid VFX cho toàn bộ sáu skill Battlemage. Giữ nguyên gameplay, icon, thiết kế nhân vật và concept gốc. Chỉ nâng cấp mỹ thuật và cách trình diễn hiệu ứng.
+
+Bước tiếp theo bắt đầu vẽ BM02_Astral_Lance_Hybrid_Sheet_V1.png — 7 mảnh, 1536×1024, nền #00FF00. Chưa tạo ảnh ở bước này.
+
+Phản hồi mới nhất
+
+
+
+
+Tức thì

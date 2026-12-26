@@ -3,10 +3,9 @@ using UnityEngine;
 namespace ZenoniaProto
 {
     /// <summary>
-    /// Riding (HeroController.Mount.cs). The mount is drawn under the hero's root (not the lean, which carries the rider). The rider is the class's
-    /// SEATED body (painted anim "ride" of the layered set, legs bent astride, Tools/build-mount-rider-seated.py; user 05/12: "làm sprite ngồi cong chân
-    /// trên pet chứ") with the usual head / hair / collar layers on the idle neck anchors, lifted so its crotch (Data/mounts/riders/&lt;class&gt;.json)
-    /// sits on the mount's seat. Weapons are hidden while riding.
+    /// Riding (HeroController.Mount.cs). The mount is drawn under the hero's root (not the lean, which carries the rider). The rider is the hero's
+    /// animal still with its feet on the mount's seat (the human seated bodies were removed 22/12/2026; the local Warrior draws its own seated
+    /// Animal art, AstralKinWalkFigure.Ride.cs). Weapons are hidden while riding.
     /// Order (stride 16): mount back = base - 1 (behind every hero layer). Mount front (the part below its cut row) = base + 13 over the rider when
     /// seen from the front / back (the head and chest of the mount are nearer than the rider's lap), base - 1 behind it from the side (the near leg
     /// hangs over the flank; the far leg is hidden behind the near one in the seated art).
@@ -15,37 +14,22 @@ namespace ZenoniaProto
     {
         const int MountBackOrder = -1, MountFrontOrder = 13;
 
-        [System.Serializable] class RiderJson { public int cellW = 406, cellH = 510, feetY = 498; public SeatRow[] seats; }
-        [System.Serializable] class SeatRow { public int x, y; }
-
         SpriteRenderer mountBack, mountFront, mountShadow;
         Transform mountRoot;
         bool riding;
-        Vector2[] riderSeat;          // per Dir8 row, local units from the feet (before the figure scale); null = this class has no seated art
-        bool riderSeatRead;
+        // The human seated bodies and their seat files are gone (22/12/2026): the rider's feet sit on the seat (the local Warrior draws its
+        // own seated Animal art on the seat, AstralKinWalkFigure.Ride.cs).
+        static readonly Vector2[] RiderSeat = new Vector2[8];
 
         /// <summary>Weapon / offhand layers hidden (riding).</summary>
         public bool HideHeldGear { get; set; }
-        /// <summary>&gt;= 0: the screen Dir8 row every layered / soft part draws, whatever the facing (riding: the mount's cardinal). -1 = normal.</summary>
+        /// <summary>&gt;= 0: the screen Dir8 row the figure faces, whatever the facing (riding: the mount's cardinal). -1 = normal.</summary>
         public int ForceScreenRow { get; set; } = -1;
 
-        /// <summary>True when this hero has a seated body to ride with (layered set with a "ride" anim + its seat file).</summary>
-        public bool CanRide { get { return RiderSeats() != null; } }
+        /// <summary>Every hero can ride (the figure sits on the seat).</summary>
+        public bool CanRide { get { return true; } }
 
-        Vector2[] RiderSeats()
-        {
-            if (riderSeatRead) return riderSeat;
-            riderSeatRead = true;
-            if (layered == null || !layered.Set.HasAnim("ride")) return null;
-            TextAsset ta = Resources.Load<TextAsset>("Data/mounts/riders/" + cls.Name.ToLowerInvariant());
-            if (ta == null) return null;
-            RiderJson f = JsonUtility.FromJson<RiderJson>(ta.text);
-            if (f == null || f.seats == null || f.seats.Length < 8) return null;
-            float ppu = layered.Set.Ppu;
-            riderSeat = new Vector2[8];
-            for (int d = 0; d < 8; d++) riderSeat[d] = new Vector2((f.seats[d].x - f.cellW * 0.5f) / ppu, (f.feetY - f.seats[d].y) / ppu);
-            return riderSeat;
-        }
+        Vector2[] RiderSeats() { return RiderSeat; }
 
         void EnsureMountParts()
         {
@@ -75,7 +59,7 @@ namespace ZenoniaProto
             var tint = new Color(1f, 1f, 1f, alpha);
             bool side = row >= 2;
             Place(mountBack, set.Back[row][frame], orderBase + MountBackOrder, tint);
-            Place(mountFront, set.Front[row][frame], orderBase + (side ? MountBackOrder : MountFrontOrder), tint);
+            Place(mountFront, set.Front[row][frame], orderBase + (side && !set.FrontOverlay ? MountBackOrder : MountFrontOrder), tint); // a painted overlay always covers the rider
             float w = set.ShadowWidth(row) * k;
             mountShadow.transform.localScale = new Vector3(w, w, 1f);
             mountShadow.sortingOrder = orderBase;

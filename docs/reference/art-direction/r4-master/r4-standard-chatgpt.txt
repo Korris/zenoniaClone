@@ -1,0 +1,1416 @@
+ChatGPT đã nói:
+ASTERIA — COZY STORYBOOK V4.0
+
+Master Character & Sprite Art Direction Rules
+
+Master Reference: Mechanic V4 R4 — mechanic-v4-r4-magenta-chatgpt.png
+
+Gameplay Reference: blind-B-mechanic.png
+
+Trạng thái: FINAL ART DIRECTION — quy chuẩn mỹ thuật mới.
+
+Bộ quy chuẩn này thay thế toàn bộ các quy chuẩn mỹ thuật nhân vật và sprite trước đây của Asteria, bao gồm Vivid Chibi Fantasy, Soft Cel, Anime và các phiên bản Cozy Storybook cũ.
+
+Từ thời điểm này, Mechanic V4 R4 là mẫu gốc duy nhất để đối chiếu chất vẽ. Mọi hero, NPC, quái vật, pet, mount và sprite môi trường mới đều phải thống nhất về ngôn ngữ mỹ thuật với R4, nhưng không bắt buộc có cùng hình dáng, bảng màu hay tỉ lệ giải phẫu.
+
+Các thông số dưới đây được chia thành ba loại:
+
+Đo: thông số hình học xác định từ ảnh R4.
+
+Ước lượng: thông số phân tích thị giác, màu sắc và kỹ thuật vẽ từ ảnh hoàn chỉnh.
+
+Quy định: thông số đề xuất để chuẩn hóa quá trình sản xuất asset từ nay về sau.
+
+1. Tên và bản chất phong cách
+
+Cozy Storybook — Hand-Painted Soft Cel V4.0
+
+Phong cách kết hợp giữa nhân vật anime chibi, minh họa truyện cổ tích và kỹ thuật đổ bóng cel mềm vẽ tay.
+
+Bản chất của style không phải là bỏ viền, giảm chi tiết hay làm mọi thứ thành màu pastel. R4 đẹp nhờ cân bằng được năm yếu tố:
+
+Hình khối tròn, dễ thương, có cá tính.
+
+Viền màu mềm, thay đổi theo vật liệu và ánh sáng.
+
+Mảng bóng có chiều sâu nhưng không khắc nghiệt.
+
+Trang phục fantasy nhiều chi tiết có tổ chức.
+
+Màu sắc ấm áp, dễ chịu nhưng vẫn phân biệt rõ từng vật liệu.
+
+Mục tiêu cảm xúc khi người chơi nhìn vào game: dễ thương, muốn sở hữu nhân vật, muốn khám phá thế giới và muốn chơi lâu dài.
+
+Không được đánh đổi khả năng đọc nhân vật trong combat để lấy cảm giác cozy.
+
+2. Tỉ lệ cơ thể — Chibi Anatomy Standard
+
+R4 sử dụng tỉ lệ chibi khoảng 2,6 đầu, không tính tai thỏ. Đây là tỉ lệ trung gian giữa chibi siêu dễ thương và chibi RPG có trang phục, vũ khí phức tạp.
+
+Ảnh tham chiếu hiện có kích thước 1086 × 1448 px. Các mốc giải phẫu dưới đây được ước lượng trực tiếp theo hình ảnh, không phải số đo từ rig hoặc file layer gốc.
+
+Sơ đồ quy chuẩn tỉ lệ, không phải bản tracing chính xác của R4. H là chiều cao đầu tính từ đỉnh tóc đến cằm.
+2.1. Tỉ lệ chuẩn hero
+
+Thành phần
+
+	
+
+R4 — ước lượng
+
+	
+
+Quy định sản xuất
+
+
+
+
+Chiều cao đầu H, không tính tai
+
+	
+
+~340 px
+
+	
+
+1 H
+
+
+
+
+Thân, từ cằm đến đũng quần
+
+	
+
+~315 px
+
+	
+
+0,85–0,95 H
+
+
+
+
+Chân, từ đũng quần đến đế giày
+
+	
+
+~235 px
+
+	
+
+0,65–0,75 H
+
+
+
+
+Tổng chiều cao không tính tai
+
+	
+
+~890 px
+
+	
+
+2,5–2,7 H
+
+
+
+
+Tổng chiều cao tính cả tai
+
+	
+
+~1110 px
+
+	
+
+Tùy loài
+
+
+
+
+Độ rộng đầu gồm tóc
+
+	
+
+~535 px
+
+	
+
+1,45–1,60 H
+
+
+
+
+Độ rộng vai giải phẫu
+
+	
+
+~270 px
+
+	
+
+0,75–0,85 H
+
+
+
+
+Chiều rộng mỗi mắt
+
+	
+
+~70–85 px
+
+	
+
+0,20–0,25 H
+
+
+
+
+Chiều cao mỗi mắt
+
+	
+
+~65–75 px
+
+	
+
+0,18–0,23 H
+
+
+
+
+Vị trí tâm mắt từ đỉnh tóc
+
+	
+
+~74% H
+
+	
+
+70–77% H
+
+
+
+
+Khoảng cách giữa hai mắt
+
+	
+
+~0,12 H
+
+	
+
+0,10–0,15 H
+
+Lưu ý: độ rộng vai không tính áo choàng, giáp vai, tay áo phồng hoặc lông trang trí.
+
+2.2. Quy tắc khuôn mặt
+
+Mắt anime lớn, sáng, có chiều sâu; không dùng mắt tròn đen đơn giản cho hero.
+
+Mũi rất nhỏ, có thể chỉ là một mảng màu.
+
+Miệng nhỏ, biểu cảm tự nhiên, không cần viền môi.
+
+Má đầy, cằm tròn nhẹ, không nhọn kiểu anime người lớn.
+
+Warrior có thể nghiêm nghị, Assassin lạnh lùng, Cleric dịu dàng, Mechanic vui vẻ. Không ép tất cả dùng cùng một khuôn mặt.
+
+Tai, sừng, đuôi là đặc điểm nhận diện loài, không tính vào chiều cao giải phẫu chuẩn.
+
+2.3. Quy tắc hình khối
+
+Ưu tiên hình khối đầy đặn, đường cong tự nhiên, bàn tay và bàn chân hơi lớn theo phong cách chibi. Vũ khí có thể được phóng đại để đọc rõ trong gameplay.
+
+Nhân vật phải trông như một sinh vật sống trong thế giới fantasy, không giống búp bê nhựa hoặc mô hình 3D render.
+
+3. Đường viền — Soft Colored Contour
+
+Đây là một trong những đặc điểm quan trọng nhất của R4.
+
+R4 không phải style không viền. R4 sử dụng viền có chọn lọc, màu viền theo vật liệu và độ đậm thay đổi theo ánh sáng.
+
+3.1. Độ dày đường viền
+
+Các thông số dưới đây là quy định sản xuất đề xuất, dựa trên độ dày quan sát được của R4. Pixel gameplay được tính ở 1920 × 1080, với kích thước hero tương đương ảnh tham chiếu trong game.
+
+Vị trí
+
+	
+
+Sprite master cao ~1100 px
+
+	
+
+Trong game 1080p
+
+
+
+
+Viền ngoài vùng khuất sáng
+
+	
+
+6–9 px
+
+	
+
+1,2–1,8 px
+
+
+
+
+Viền ngoài thông thường
+
+	
+
+4–7 px
+
+	
+
+0,8–1,4 px
+
+
+
+
+Viền vùng nhận sáng
+
+	
+
+1–4 px
+
+	
+
+0,2–0,8 px
+
+
+
+
+Nét phân chia vật liệu
+
+	
+
+3–5 px
+
+	
+
+0,6–1,0 px
+
+
+
+
+Nét chi tiết bên trong
+
+	
+
+1–3 px
+
+	
+
+0,2–0,6 px
+
+
+
+
+Lost edge
+
+	
+
+0–1 px
+
+	
+
+Gần như biến mất
+
+Không áp dụng cứng một độ dày cho toàn bộ nhân vật. Khi thay đổi độ phân giải sprite, phải scale độ dày viền theo kích thước nhân vật.
+
+3.2. Màu viền theo vật liệu
+
+Tóc hồng
+
+#A36B79
+
+Da mặt
+
+#B08070
+
+Da thuộc
+
+#805640
+
+Kim loại vàng
+
+#A47A43
+
+Vải xanh
+
+#505D91
+
+Vải tím
+
+#62436F
+
+Vải xanh rêu
+
+#52634C
+
+Lông kem / trắng
+
+#BC8F80
+
+Thép bạc
+
+#68738C
+
+Khe khuất sáng sâu
+
+#59404D
+
+Các mã HEX là màu chuẩn đề xuất dựa trên R4, không phải toàn bộ đều được lấy mẫu pixel chính xác từ ảnh.
+
+Đối với tóc xanh, tóc tím hoặc trang phục màu khác, sử dụng màu viền cùng họ màu với vật liệu. Không lấy viền tóc hồng của Mechanic áp dụng máy móc cho Warrior hoặc Battlemage.
+
+3.3. Lost Edge — viền biến mất có chọn lọc
+
+Cho phép viền nhạt dần hoặc gần như mất đi ở vùng:
+
+Đỉnh tai, đỉnh tóc và lông nhận sáng.
+
+Mép má, da mặt.
+
+Đỉnh đuôi bông.
+
+Mép vải sáng màu hướng về nguồn sáng.
+
+Giữ viền rõ hơn tại phần dưới tóc, dưới cằm, nếp gấp áo, găng tay, đế giày, mặt dưới vũ khí và các vị trí vật liệu chồng lên nhau.
+
+3.4. Áp dụng cho toàn bộ thế giới
+
+Loại sprite
+
+	
+
+Viền mục tiêu ở 1080p
+
+
+
+
+Hero
+
+	
+
+0,8–1,8 px
+
+
+
+
+NPC
+
+	
+
+0,8–1,6 px
+
+
+
+
+Quái thường
+
+	
+
+0,7–1,4 px
+
+
+
+
+Elite / Boss
+
+	
+
+1,0–2,0 px
+
+
+
+
+Pet
+
+	
+
+0,6–1,2 px
+
+
+
+
+Mount
+
+	
+
+0,8–1,8 px
+
+
+
+
+Prop tương tác
+
+	
+
+0,6–1,2 px
+
+
+
+
+Cây, bụi, đá môi trường
+
+	
+
+0,3–1,0 px
+
+
+
+
+Cát, cỏ nền, mặt nước
+
+	
+
+Không viền cứng
+
+Đây là khoảng mục tiêu ở kích thước hiển thị tương đương gameplay hiện tại, không phải độ dày cố định bất kể kích thước vật thể.
+
+Quái không cần bỏ hết viền. Chỉ cần giảm những đoạn viền quá tối, quá dày hoặc quá đều để đồng bộ với R4.
+
+4. Bảng màu — Warm Storybook Palette
+
+R4 có bảng màu thiên ấm, sử dụng kem, mật ong, hồng đất, nâu da thuộc và các màu lạnh dịu để cân bằng.
+
+4.1. Material Color Bible
+
+Toàn bộ mã HEX trong bảng này là ước lượng màu tham chiếu và palette sản xuất đề xuất, không phải dữ liệu màu từ file vẽ gốc.
+
+Da mặt
+
+#FFF0D7
+
+#FFD9B8
+
+#EFB095
+
+#C98378
+
+#B08070
+
+Tóc hồng Mechanic
+
+#FBE0D1
+
+#F1B2AE
+
+#DF9299
+
+#B76F82
+
+#A36B79
+
+Kim loại vàng
+
+#FFF0BD
+
+#F6CB70
+
+#DFA34B
+
+#B87835
+
+#A47A43
+
+Da thuộc
+
+#E0A67D
+
+#B87D58
+
+#965D45
+
+#704638
+
+#50333A
+
+Vải xanh
+
+#B4C4E1
+
+#859AC8
+
+#657BAA
+
+#505D91
+
+#39456C
+
+Vải kem
+
+#FFF3DD
+
+#F4DCC1
+
+#DDB49B
+
+#B88E80
+
+#987168
+
+Vải tối / quần
+
+#A48B9B
+
+#796173
+
+#624B60
+
+#4E3A4D
+
+#3F303E
+
+Kính / pha lê xanh
+
+#E8F6FF
+
+#B3DDF5
+
+#80B7E0
+
+#5489BB
+
+#41638E
+
+Lông trắng / đuôi
+
+#FFF0DE
+
+#F9D9CB
+
+#EAB6B3
+
+#CE919D
+
+#BC8F80
+
+Thứ tự từ trái sang phải: highlight → sáng → màu trung gian → bóng → màu tối hoặc viền.
+4.2. Bảng màu nhận diện class
+
+Warrior
+
+Xanh hoàng gia · kem · vàng cổ
+
+Battlemage
+
+Violet · tím mận · vàng
+
+Archer
+
+Cam cáo · xanh olive · nâu
+
+Cleric
+
+Kem hồng · xanh rêu · vàng mật ong
+
+Mechanic
+
+Hồng đào · xanh bụi · đồng vàng
+
+Đây là hướng màu, không phải yêu cầu đổi màu thiết kế gốc của các class.
+
+4.3. Nhiệt độ màu
+
+Ánh sáng: kem ấm, vàng nhạt, hồng đào nhẹ.
+
+Midtone: giữ màu nhận diện vật liệu.
+
+Bóng: nâu hồng, tím xám hoặc xanh lạnh nhẹ tùy vật liệu.
+
+Highlight: trắng kem thay vì trắng tinh trên hầu hết vật liệu.
+
+Pha lê và kính được phép có điểm sáng gần trắng.
+
+Nhiệt độ ánh sáng cảm nhận tương đương khoảng 4500–5500 K (ước lượng nghệ thuật, không phải thông số đèn Unity đã đo).
+
+Không phủ một lớp cam hoặc vàng lên toàn bộ sprite. Màu lạnh phải vẫn giữ được bản sắc khi đứng trong môi trường ấm.
+
+5. Đổ bóng — Hand-Painted Soft Cel Shading
+5.1. Cấu trúc đổ bóng
+
+Sử dụng 3 tầng màu chính và 1 tầng highlight. Có thể thêm contact shadow nhỏ tại khe tiếp xúc.
+
+Minh họa nguyên lý phân tầng bóng của Soft Cel: có mảng rõ, nhưng chuyển sắc nhẹ và không dùng viền đen bao kín.
+
+Tầng
+
+	
+
+Chức năng
+
+	
+
+Diện tích mục tiêu
+
+
+
+
+Base / Light
+
+	
+
+Màu chính của vật liệu
+
+	
+
+50–65%
+
+
+
+
+Form Shadow
+
+	
+
+Tạo khối và độ cong
+
+	
+
+20–30%
+
+
+
+
+Deep Shadow
+
+	
+
+Khe sâu, vùng bị che
+
+	
+
+8–15%
+
+
+
+
+Highlight
+
+	
+
+Nhấn ánh sáng, chất liệu
+
+	
+
+3–8%
+
+Tỉ lệ diện tích là ước lượng định hướng, không cần ép mọi vật liệu cộng đúng theo một công thức.
+
+5.2. Độ mềm của bóng
+
+Quy định đề xuất:
+
+Khoảng 70% ranh giới bóng có hình khối rõ ràng.
+
+Khoảng 30% được chuyển sắc hoặc làm mềm chọn lọc.
+
+Không Gaussian Blur toàn bộ sprite.
+
+Không airbrush mờ đến mức mất cấu trúc tóc, quần áo hoặc khuôn mặt.
+
+5.3. Hướng ánh sáng
+
+Ánh sáng trên sprite R4 có cảm giác đến từ phía trên, hơi lệch trái người nhìn.
+
+Giữ nguồn sáng chính thống nhất với thế giới. Khi nhân vật đổi hướng, các mảng sáng tối phải hợp lý theo hướng sáng đã chọn, không lật ánh sáng tùy tiện cùng sprite.
+
+Các vùng bắt buộc có chiều sâu bóng:
+
+Dưới tóc và cằm.
+
+Dưới khăn quàng hoặc cổ áo.
+
+Giữa các lớp trang phục.
+
+Bên dưới dây đai, túi và khóa.
+
+Bên trong áo choàng.
+
+Giữa hai chân.
+
+Mặt dưới vũ khí.
+
+5.4. Phân biệt vật liệu
+
+Vật liệu
+
+	
+
+Cách thể hiện
+
+
+
+
+Da mặt
+
+	
+
+Mềm, ít bóng sâu, chuyển sắc nhẹ
+
+
+
+
+Tóc
+
+	
+
+Chia thành lọn lớn, highlight theo hướng lọn
+
+
+
+
+Lông thú
+
+	
+
+Mảng bông tròn, viền sáng nhẹ
+
+
+
+
+Vải
+
+	
+
+Mảng bóng rộng, ít phản quang
+
+
+
+
+Da thuộc
+
+	
+
+Bóng ấm, highlight nhỏ theo cạnh
+
+
+
+
+Kim loại
+
+	
+
+Tương phản cao hơn vải, cạnh bắt sáng rõ
+
+
+
+
+Kính / pha lê
+
+	
+
+Lõi màu trong, phản sáng có kiểm soát
+
+
+
+
+Gỗ / đá
+
+	
+
+Mảng màu vẽ tay, ít chi tiết nhiễu
+
+Kim loại phải nhìn ra kim loại, nhưng không được bóng như chrome hoặc nhựa phủ bóng.
+
+6. Mật độ chi tiết — Controlled Fantasy Detail
+
+R4 là chuẩn chi tiết cao nhưng có tổ chức, không phải minimalist chibi.
+
+Chi tiết tập trung vào khuôn mặt, vật liệu nhận diện class, trang phục chính và vũ khí.
+
+Phân bổ mức độ chú ý thị giác đề xuất
+
+Đầu, tóc, mặt, tai
+
+40%
+
+Thân, áo, phụ kiện
+
+30%
+
+Vũ khí
+
+20%
+
+Chân, giày
+
+10%
+
+Tỉ lệ định hướng, không phải số đo diện tích pixel.
+Quy tắc chi tiết
+
+Chi tiết cấp 1: silhouette, tai, tóc, áo choàng, vũ khí. Phải nhận ra ngay khi thu nhỏ.
+
+Chi tiết cấp 2: khăn, dây đai, túi, giáp, kính, khóa, hoa văn lớn. Phải đọc được ở kích thước gameplay.
+
+Chi tiết cấp 3: đường may, vân kim loại, nếp gấp nhỏ, phản sáng. Chỉ cần đẹp khi phóng to, không được tạo nhiễu khi thu nhỏ.
+
+Không tự ý thêm phụ kiện để tăng mật độ chi tiết. Thiết kế class đã duyệt phải được giữ nguyên.
+
+Quái, pet và prop có thể đơn giản hơn hero, nhưng chất liệu, viền, màu sắc và cách tạo khối phải cùng ngôn ngữ R4.
+
+7. Những điều tuyệt đối CẤM
+
+Cấm
+
+	
+
+Lý do
+
+
+
+
+Viền đen bao quanh toàn bộ sprite
+
+	
+
+Làm nhân vật cứng, giống sticker
+
+
+
+
+Viền dày đều mọi vị trí
+
+	
+
+Mất cảm giác ánh sáng tự nhiên
+
+
+
+
+Bỏ toàn bộ viền
+
+	
+
+Mất khả năng đọc hình
+
+
+
+
+Anime cel quá sắc
+
+	
+
+Không đồng bộ với chất truyện cổ tích
+
+
+
+
+Airbrush quá mờ
+
+	
+
+Mất cấu trúc và chiều sâu
+
+
+
+
+Render 3D, bóng nhựa
+
+	
+
+Sai chất vẽ tay
+
+
+
+
+Màu neon trên vật liệu thường
+
+	
+
+Phá bảng màu cozy
+
+
+
+
+Tăng saturation toàn thân
+
+	
+
+Làm nhân vật tách khỏi map
+
+
+
+
+Phủ vàng hoặc hồng cam toàn thân
+
+	
+
+Làm sai màu vật liệu
+
+
+
+
+Highlight trắng gắt khắp nơi
+
+	
+
+Tạo cảm giác nhựa bóng
+
+
+
+
+Chi tiết li ti dày đặc
+
+	
+
+Gây nhiễu khi thu nhỏ
+
+
+
+
+Tự ý đổi trang phục, vũ khí
+
+	
+
+Mất tính nhất quán thiết kế
+
+
+
+
+Tự ý đổi khuôn mặt giữa các frame
+
+	
+
+Phá nhận diện nhân vật
+
+
+
+
+Thay đổi tỉ lệ đầu khi chuyển động
+
+	
+
+Tạo cảm giác nhân vật biến hình
+
+
+
+
+Vẽ bóng đất trực tiếp vào sprite
+
+	
+
+Xung đột với hệ thống bóng trong game
+
+
+
+
+Dùng AI blur để giả chất vẽ mềm
+
+	
+
+Không tạo được Soft Cel thực sự
+
+Màu neon, ánh sáng trắng mạnh có thể sử dụng có kiểm soát cho VFX phép thuật, không áp dụng làm chất liệu mặc định của nhân vật.
+
+8. Quy chuẩn Sprite Sheet Production
+8.1. Sprite master
+
+Mỗi nhân vật cần có một ảnh idle quay xuống được duyệt trước khi triển khai toàn bộ animation.
+
+Ảnh master phải khóa thiết kế khuôn mặt, tóc, tai, đuôi, trang phục, vũ khí, tỉ lệ cơ thể, bảng màu và chất vẽ.
+
+Mechanic R4 là chuẩn phong cách chung. Idle master riêng của từng class là chuẩn thiết kế và hình học của class đó.
+
+8.2. Quy tắc nhiều khung hình
+Sơ đồ kỹ thuật: khung bằng nhau, đường chân thống nhất, kích thước đầu cố định. Đường hướng dẫn và nhãn F1–F4 không được xuất hiện trong sheet production thật.
+
+Thông số
+
+	
+
+Quy định
+
+
+
+
+Kích thước mỗi frame
+
+	
+
+Đồng nhất tuyệt đối trong cùng sheet
+
+
+
+
+Cỡ đầu
+
+	
+
+Sai lệch tối đa ±2% ở cùng hướng
+
+
+
+
+Tỉ lệ thân
+
+	
+
+Sai lệch tối đa ±2%, trừ biến dạng có chủ đích
+
+
+
+
+Đường chân idle
+
+	
+
+Cố định, sai lệch tối đa 1 px ở frame production
+
+
+
+
+Pivot
+
+	
+
+Cố định theo hệ thống animation
+
+
+
+
+Khoảng trống quanh sprite
+
+	
+
+Tối thiểu 5–8% kích thước ô
+
+
+
+
+Nền
+
+	
+
+Magenta #FF00FF
+
+
+
+
+Bóng dưới chân
+
+	
+
+Không
+
+
+
+
+Chữ, số, đường lưới
+
+	
+
+Không
+
+
+
+
+Định dạng
+
+	
+
+PNG lossless
+
+
+
+
+Alpha nhân vật sau tách nền
+
+	
+
+Đục hoàn toàn ở vùng vật liệu đặc, giữ anti-alias ở mép
+
+Đối với jump, dash, fly hoặc attack có nhấc chân, vị trí chân được phép thay đổi theo animation. Pivot và kích thước cơ thể vẫn phải nhất quán.
+
+8.3. Quy tắc 8 hướng
+Idle DOWN là hướng master đầu tiên. Các hướng còn lại phải phát triển từ cùng một cấu trúc nhân vật.
+
+Giữ nguyên thể tích đầu khi đổi góc nhìn.
+
+Giữ đúng tay cầm vũ khí theo giải phẫu.
+
+Không mirror máy móc nhân vật có thiết kế bất đối xứng.
+
+Không đổi ngôi tóc, túi, kẹp tóc hoặc phụ kiện sang bên đối diện.
+
+Hướng lưng không được nhìn thấy mắt hoặc mặt trước trang phục.
+
+Tai, đuôi, áo choàng phải có vị trí neo hợp lý theo cơ thể.
+
+Giữ cùng bảng màu, chất liệu và hướng sáng giữa mọi hướng.
+
+8.4. Quy tắc nền magenta
+
+Nền production phải có giá trị RGB chính xác:
+
+#FF00FF
+
+RGB (255, 0, 255)
+
+Solid Magenta Chroma Key
+Sao chép
+
+Không gradient, texture, bóng, glow hoặc noise trên nền. Không để viền hồng magenta bám vào sprite sau khi tách nền.
+
+Ảnh AI sinh ra cần được kiểm tra và chuẩn hóa nền bằng xử lý ảnh nếu giá trị RGB không chính xác. Không mặc định ảnh nhìn giống magenta là đã đạt chuẩn tuyệt đối.
+
+9. Checklist nghiệm thu — Quality Gate
+
+Mỗi asset mới phải được đánh giá bằng hai cách: ảnh master phóng lớn và ảnh chụp thật trong game ở 1920 × 1080.
+
+9.1. Thang điểm nghiệm thu
+Điểm nghiệm thu có trọng số
+9.00
+
+/ 10
+
+Đạt điểm
+
+Đồng bộ chất vẽ với Mechanic R4
+
+Trọng số 20%
+9.0
+
+Hòa hợp với map và sprite khác
+
+Trọng số 15%
+9.0
+
+Cảm giác cozy, dễ thương
+
+Trọng số 15%
+9.0
+
+Giữ đúng thiết kế gốc
+
+Trọng số 15%
+9.0
+
+Soft Colored Contour
+
+Trọng số 10%
+9.0
+
+Đọc rõ ở kích thước gameplay
+
+Trọng số 10%
+9.0
+
+Màu sắc và đổ bóng
+
+Trọng số 10%
+9.0
+
+Độ sạch kỹ thuật sprite
+
+Trọng số 5%
+9.0
+Bảng chấm tương tác dành cho các asset mới. Điểm mặc định là 9,0, không phải kết quả đo R4.
+Sao chép kết quả chấm
+9.2. Ngưỡng duyệt
+
+Điểm
+
+	
+
+Quyết định
+
+
+
+
+9,5–10
+
+	
+
+Master Reference, chất lượng xuất sắc
+
+
+
+
+9,0–9,49
+
+	
+
+Duyệt production nếu đạt checklist kỹ thuật
+
+
+
+
+8,5–8,99
+
+	
+
+Chỉnh nhẹ và nghiệm thu lại
+
+
+
+
+8,0–8,49
+
+	
+
+Chưa duyệt, cần sửa đáng kể
+
+
+
+
+Dưới 8,0
+
+	
+
+Làm lại
+
+Điều kiện bắt buộc: tổng điểm ≥ 9,0 và không tiêu chí nào dưới 8,5.
+
+Riêng tiêu chí giữ đúng thiết kế gốc phải đạt ít nhất 9,5 đối với yêu cầu vẽ lại hoặc chuyển style.
+
+9.3. Checklist bắt buộc trước khi duyệt
+
+Production Checklist
+
+0/12
+Cùng chất vẽ với Mechanic V4 R4.
+Giữ đúng thiết kế, loài, trang phục và vũ khí.
+Đúng tỉ lệ chibi, không biến dạng cơ thể.
+Viền màu theo vật liệu, không viền đen.
+Có lost edge và phân cấp độ đậm của viền.
+Màu sắc ấm dịu, không bạc màu hoặc quá rực.
+Bóng có chiều sâu, không blur toàn thân.
+Đọc rõ khi đặt trong game ở 1080p.
+Đứng cạnh hero, quái và NPC không lệch style.
+Không có lỗi tay, chân, mắt hoặc phụ kiện.
+Nền magenta sạch, không bóng đất, không chữ.
+Frame, pivot, cỡ đầu và đường chân đúng chuẩn.
+Chưa đủ toàn bộ điều kiện nghiệm thu.
+
+Không duyệt chỉ vì ảnh concept phóng lớn đẹp. Kết quả trong game là tiêu chí quyết định cuối cùng.
+
+10. Prompt mẫu dùng cho mọi sprite mới
+
+Mỗi lần yêu cầu AI vẽ, gửi kèm ảnh Mechanic V4 R4 và ảnh thiết kế gốc của asset cần vẽ. Sử dụng prompt sau:
+
+Chưa có tiêu đề
+
+Tuân thủ ASTERIA — Cozy Storybook Hand-Painted Soft Cel V4.0. Lấy ảnh Mechanic V4 R4 đính kèm làm chuẩn duy nhất về chất vẽ, màu, bóng, viền và mật độ chi tiết.
+
+Vẽ [TÊN ASSET / TƯ THẾ / HƯỚNG], giữ nguyên thiết kế và đặc điểm nhận diện theo ảnh gốc. Hero chibi khoảng 2,6 đầu, không tính tai/sừng. Mắt anime lớn, hình khối đầy đặn, chất vẽ tay, màu ấm dịu có chiều sâu. Soft Colored Contour theo màu vật liệu, viền mảnh ở vùng sáng, đậm hơn ở vùng khuất, lost edge chọn lọc. Đổ bóng 3 tầng + highlight, không viền đen, không bóng nhựa, không blur, không tự ý thêm phụ kiện.
+
+Giữ đúng cỡ đầu, tỉ lệ, tư thế, pivot và đường chân giữa các frame. Nền phẳng #FF00FF tuyệt đối, không bóng đất, không chữ, không đường lưới, nhân vật nguyên vẹn và chừa lề.
+
+Tự kiểm tra độ đồng bộ với R4 trước khi xuất. Mục tiêu chất lượng ≥ 9/10.
+
+11. Thứ tự áp dụng vào game hiện tại
+
+Không cần vẽ lại toàn bộ game cùng lúc. Việc thay thế quy chuẩn cũ không đồng nghĩa mọi asset cũ đều phải bị loại bỏ.
+
+Giai đoạn
+
+	
+
+Công việc
+
+
+
+
+P1
+
+	
+
+Khóa Mechanic V4 R4 làm master
+
+
+
+
+P2
+
+	
+
+Đồng bộ Warrior, Battlemage, Archer, Cleric theo R4
+
+
+
+
+P3
+
+	
+
+Hoàn thiện idle master, sau đó triển khai animation
+
+
+
+
+P4
+
+	
+
+Giảm viền quá đậm của quái hiện tại
+
+
+
+
+P5
+
+	
+
+Đồng bộ NPC, pet, mount
+
+
+
+
+P6
+
+	
+
+Chỉnh chọn lọc prop môi trường chưa hợp style
+
+
+
+
+P7
+
+	
+
+Nghiệm thu toàn bộ trong gameplay
+
+Map Sunshore hiện tại đã khá phù hợp với R4. Không cần thay đổi chất vẽ biển, cát, cỏ hoặc cây dừa chỉ vì hero đổi style. Ưu tiên xử lý những asset có viền quá cứng hoặc độ tương phản lệch khỏi thế giới.
+
+12. Quyết định Art Direction cuối cùng
+ASTERIA — MASTER ART STANDARD
+Cozy Storybook V4.0
+Mechanic R4 — kết quả blind test
+9,38/10
+Mechanic bản gốc
+8,90/10
+Kết quả blind test do người dùng cung cấp.
+
+Chất vẽ: Hand-Painted Soft Cel
+
+Đường viền: Soft Colored Contour
+
+Tỉ lệ hero: 2,6 đầu
+
+Màu sắc: Warm Storybook Palette
+
+Ngưỡng production: ≥ 9,0/10
+
+Master Reference: Mechanic V4 R4
+
+Tất cả thông số định lượng về độ dày viền, màu HEX, tỉ lệ giải phẫu và phân bổ bóng trong bộ rule này là thông số ước lượng hoặc quy định sản xuất được xây dựng từ ảnh R4. Chúng không phải dữ liệu trích xuất từ file layer gốc. Khi có sai khác nhỏ giữa thông số và hình ảnh, ưu tiên chất lượng thị giác của R4 và kết quả gameplay.
+
+Triết lý mỹ thuật cốt lõi của Asteria từ giờ:
+
+Cozy nhưng không nhạt. Mềm nhưng không mờ. Chi tiết nhưng không rối. Có viền nhưng không cứng. Dễ thương nhưng vẫn có chất RPG fantasy.
+
+Đây là bộ quy chuẩn tôi đề xuất chốt để sản xuất lâu dài, thay thế các hướng mỹ thuật nhân vật cũ và tránh tiếp tục thay đổi style giữa các đợt sản xuất.

@@ -5,7 +5,7 @@ using UnityEngine;
 namespace ZenoniaProto
 {
     /// <summary>The screens of the Adventure Paper rebuild. Bag, Skill, Pet, Gacha and Wanted (the board) open as windows; Chat, Hud and Boss only have a look to pick.</summary>
-    public enum UiScreen { Bag, Skill, Pet, Gacha, Chat, Hud, Boss, Wanted, Card }
+    public enum UiScreen { Bag, Skill, Pet, Gacha, Chat, Hud, Boss, Wanted, Card, Quest }
 
     /// <summary>
     /// One switch per screen between the old window and its Adventure Paper rebuild, and the only place that opens / closes those windows:
@@ -46,10 +46,19 @@ namespace ZenoniaProto
 
         static View NewView(UiScreen s) { return useNew[(int)s] ? views[(int)s] : null; }
 
-        /// <summary>Bag and Skill open the Asteria Star Journal (book menu) on that page while it is enabled (StarJournal.Enabled).</summary>
-        static bool Journal(UiScreen s) { return StarJournal.Enabled && (s == UiScreen.Bag || s == UiScreen.Skill); }
+        /// <summary>Bag, Skill, Pet and Quest open the Star Journal (book menu) on their chapter while it is enabled (StarJournal.Enabled). Mounts and Settings are opened with StarJournal.Open(JournalTab.*).</summary>
+        static bool Journal(UiScreen s) { return StarJournal.Enabled && (s == UiScreen.Bag || s == UiScreen.Skill || s == UiScreen.Pet || s == UiScreen.Quest); }
 
-        static JournalTab PageOf(UiScreen s) { return s == UiScreen.Skill ? JournalTab.Skills : JournalTab.Bag; }
+        static JournalTab PageOf(UiScreen s)
+        {
+            switch (s)
+            {
+                case UiScreen.Skill: return JournalTab.Skills;
+                case UiScreen.Pet: return JournalTab.Pet;
+                case UiScreen.Quest: return JournalTab.Quests;
+                default: return JournalTab.Bag;
+            }
+        }
 
         public static void Open(UiScreen s)
         {
@@ -63,6 +72,7 @@ namespace ZenoniaProto
                 case UiScreen.Pet: if (PetRoWindow.Wanted) PetRoWindow.Open(); else PetWindow.Open(); break; // RO Soft (default) or the classic window
                 case UiScreen.Gacha: PetGachaWindow.Open(); break;
                 case UiScreen.Card: CardWindow.Open(); break; // the Monster Card window (My Cards, Album, Soul Gems)
+                case UiScreen.Quest: QuestLogWindow.Open(); break; // book off (--ui-book off): the old quest log window
                 case UiScreen.Wanted: if (RoHud.Active) WantedBoardWindow.Open(); break; // RO Soft HUD: its compact board (RoWantedBoard) without the paper switch
             }
         }
@@ -81,6 +91,7 @@ namespace ZenoniaProto
                 case UiScreen.Gacha: PetGachaWindow.Close(); break;
                 case UiScreen.Card: CardWindow.RequestClose(); break; // a running duel asks first (leaving = a loss)
                 case UiScreen.Wanted: RoWantedBoard.Close(); break;
+                case UiScreen.Quest: QuestLogWindow.Close(); break;
             }
         }
 
@@ -96,6 +107,7 @@ namespace ZenoniaProto
                 case UiScreen.Pet: return PetWindow.IsOpen || PetRoWindow.IsOpen;
                 case UiScreen.Gacha: return PetGachaWindow.IsOpen;
                 case UiScreen.Card: return CardWindow.IsOpen;
+                case UiScreen.Quest: return QuestLogWindow.IsOpen;
                 default: return false;
             }
         }

@@ -33,9 +33,8 @@ namespace ZenoniaProto
                 case Slots.Armor: return new Vector2(46f, 160f);
                 case Slots.Helmet: return new Vector2(282f, 164f); // the "helmet" id is the necklace
                 case Slots.Gloves: return new Vector2(44f, 256f);
-                case Slots.Pet: return new Vector2(282f, 256f);
+                case Slots.Pet: return new Vector2(166f, 44f); // the Pet Companion sits where the wings slot was (wings removed 22/12/2026): top centre above the hero's head
                 case Slots.Boots: return new Vector2(64f, 362f);
-                case Slots.Wings: return new Vector2(166f, 44f); // cosmetic wings (08/12/2026): top centre between weapon and offhand, above the hero's head
                 default: return new Vector2(266f, 362f); // Headgear (hat) where the mockup draws a ring
             }
         }
@@ -139,8 +138,6 @@ namespace ZenoniaProto
                 if (item != null) v.SetIcon(LootSprites.Icon(item), Color.white);
                 else if (slot == Slots.Offhand && RpgClasses.IsTwoHanded(p.ClassId)) // locked: the greatsword takes both hands, a faint copy of it sits here
                     v.SetIcon(LootSprites.Icon(p.GetEquipped(Slots.Weapon) ?? new Item { slot = Slots.Weapon, itemLevel = 1, classId = p.ClassId }), new Color(0.55f, 0.6f, 0.7f, 0.3f), 0.7f);
-                else if (slot == Slots.Wings) // greyed first-tier wings (the slot has no generic icon)
-                    v.SetIcon(LootSprites.Icon(WingsCatalog.CreateItem(WingsCatalog.ForClass(p.ClassId, 1) ?? WingsCatalog.Get(1), null, "slot")), new Color(0.55f, 0.6f, 0.7f, 0.5f), 0.7f);
                 else // greyed outline of what belongs there
                 {
                     bool classGear = slot == Slots.Weapon || slot == Slots.Offhand;

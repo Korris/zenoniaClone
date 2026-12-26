@@ -141,7 +141,7 @@ try {
   # Tickets live 60 s: take them all, then start the swarm at once
   $tickets = foreach ($b in $crowd) { (Api-Call POST "/characters/$($b.Id)/enter" @{} $b.Token).ticket }
   $tickets | Set-Content "$OutDir\tickets.txt"
-  $procs += Start-Process $swarmExe -PassThru -WindowStyle Hidden -ArgumentList (@("--host", "127.0.0.1", "--port", $ZonePort, "--tokens", "`"$OutDir\tickets.txt`"", "--mix", "100:0:0", "--goal", $s.Goal, "--map", $s.Map, "--hair", "vary", "--stagger-ms", 60, "--seconds", 86400) + $(if ($Formation) { @("--formation") } else { @() }) + $(if ($Party) { @("--party-with", $hero.Name, "--party-bots", "4,9,14") } else { @() })) -RedirectStandardOutput "$OutDir\swarm.log" -RedirectStandardError "$OutDir\swarm.err"
+  $procs += Start-Process $swarmExe -PassThru -WindowStyle Hidden -ArgumentList (@("--host", "127.0.0.1", "--port", $ZonePort, "--tokens", "`"$OutDir\tickets.txt`"", "--mix", "100:0:0", "--goal", $s.Goal, "--map", $s.Map, "--stagger-ms", 60, "--seconds", 86400) + $(if ($Formation) { @("--formation") } else { @() }) + $(if ($Party) { @("--party-with", $hero.Name, "--party-bots", "4,9,14") } else { @() })) -RedirectStandardOutput "$OutDir\swarm.log" -RedirectStandardError "$OutDir\swarm.err"
   Save-Pids
   Write-Host "swarm started ($Bots bots)"
 

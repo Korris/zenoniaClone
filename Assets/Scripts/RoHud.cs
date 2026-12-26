@@ -43,12 +43,15 @@ namespace ZenoniaProto
         // portrait made the ring look thick; the boss bar keeps clear of the wider plate through StatusRight (RoHudBossBar band).
         public const float PortraitSize = 94.5f, StatusPlateX = 45f, StatusPlateW = 257f, StatusPlateH = 77f;
         /// <summary>Right edge of the status plate from the safe area's left (the menu row and the boss bar stay right of it).</summary>
-        public const float StatusRight = Margin + StatusPlateX + StatusPlateW;
+        public static float StatusRight { get { return AstralHudFlat.On ? AstralHudFlat.StatusRight : AstralHud.On ? AstralHud.StatusRight : Margin + StatusPlateX + StatusPlateW; } }
         // top-right column (PC profile: the minimap 12 % smaller, ChatGPT review 21/11 section 11)
         // 02-hud.png (05/12): the map-name + connection pills sit in ONE white capsule tray (PillH = the tray's height) whose lower edge
         // overlaps the ring's top by 12 units (~9 % of the circle, ChatGPT review 05/12), centred over the minimap (RoHudMapPanel).
-        public const float PillTop = 4f, PillH = 26f, MinimapTop = PillTop + PillH - 12f, MinimapRight = 12f;
-        public static float MinimapSize { get { return Pc ? 132f : 150f; } }
+        public const float PillTop = 4f, PillH = 26f, MinimapRight = 12f;
+        /// <summary>Top of the minimap box; Astral Compass: under the currency row (AstralHud.MapTop).</summary>
+        public static float MinimapTop { get { return AstralHudFlat.On ? AstralHudFlat.MapTop : AstralHud.On ? AstralHud.MapTop : PillTop + PillH - 12f; } }
+        /// <summary>Flat PC kit: the column width of the (rectangular) minimap incl. its + / - zoom buttons, so the boss bar keeps clear of both.</summary>
+        public static float MinimapSize { get { return AstralHudFlat.On ? AstralHudFlat.MapW + AstralHudFlat.ZoomColumn : AstralHud.On ? AstralHud.MapBox : Pc ? 132f : 150f; } }
         public const float WantedW = 204f, WantedH = 100f;
         // Labelled "World Map" button under the minimap (ChatGPT design 05/12, user: the "M" badge on the ring was cryptic): as wide as
         // the circle, 30 high, 5 below it. The Wanted card's red tag pokes 11 above the card (RoHudWanted puts the card 8 below
@@ -58,7 +61,7 @@ namespace ZenoniaProto
         public static float MapButtonGap { get { return Pc ? 5f : -6f; } }
         public static float MapButtonH { get { return Pc ? 30f : 28f; } }
         public static float MapButtonTop { get { return MinimapTop + MinimapSize + MapButtonGap; } }
-        public static float WantedTop { get { return MapButtonTop + MapButtonH + (Pc ? 10f : 8f); } }
+        public static float WantedTop { get { return AstralHudFlat.On ? AstralHudFlat.WantedTop : AstralHud.On ? AstralHud.WantedTop : MapButtonTop + MapButtonH + (Pc ? 10f : 8f); } }
         // menu row, right-aligned to the left of the minimap
         public const float MenuPlate = 56f, MenuPitch = 64f, MenuTop = 14f;
         public static float MenuRight { get { return MinimapRight + MinimapSize + 14f; } }
@@ -67,7 +70,7 @@ namespace ZenoniaProto
         /// party list and the menu row drawn at this scale (review: 5-8 % smaller); 1 on mobile. Positions computed from the unscaled
         /// constants stay valid (the scaled pieces only end earlier).
         /// </summary>
-        public static float PcScale { get { return Pc ? 0.93f : 1f; } }
+        public static float PcScale { get { return Pc && !AstralHud.On ? 0.93f : 1f; } }
         // bottom-right cluster (centres)
         public const float AttackX = 226f, AttackY = 150f, AttackSize = 104f, SkillArc = 92f, SkillSize = 62f, ArcRing = 196f;
         public const float AutoX = 58f, AutoY = 200f, AutoSize = 68f, RunX = 74f, RunY = 90f, RunSize = 76f;

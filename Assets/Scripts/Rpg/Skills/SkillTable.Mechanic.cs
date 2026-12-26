@@ -2,26 +2,33 @@ namespace ZenoniaProto.Rpg
 {
     public static partial class SkillTable
     {
+        public const string GearbreakerId = "mechanic.gearbreaker";
+        public const string TripleGearMineId = "mechanic.triple-gear-mine";
+        public const int GearbreakerImpactMs = 400;
         static SkillDef[] MechanicSkills()
         {
             const string C = "mechanic";
-            var stun = new StatusSpec(StatusKind.Stun, 0f, 1500);
             return new[]
             {
-                Def(C, 0, "Power Shot", 1, 8, 3f, SkillTargeting.Facing, Fx(Proj(150f, 6.5f, 24f, pierce: true))), // 6.5 tiles (was 7): the Archer outranges him (role split 2026-11-26)
-                Def(C, 1, "Plasma Barrage", 8, 22, 9f, SkillTargeting.Facing, Fx(Proj(55f, 6f, 16f, width: 0.6f, count: 6, spread: 60f)), Req(0, 3)),
-                // Role split 2026-11-26: 10 rockets x 100 % (was 400 %, LegacySkillNumbers.RocketBarrageMult); on one target nearly all 10 landed (36x ATK per 28 MP).
-                // Kept signature: RocketBarrageUltimate (web carpetBomb, 10 rockets x 400% over a 60-degree fan). MP/CD in line with Ice Storm and Earth Break, not the web's 40 MP / 18 s.
-                Def(C, 2, "Rocket Barrage", 15, 28, 12f, SkillTargeting.Facing, NoFx(), Req(0, 5), lockMs: 850, legacy: LegacySkill.RocketBarrage),
-                Def(C, 3, "Target Lock", 20, 18, 15f, SkillTargeting.AroundSelf,
-                    Fx(new SkillEffect { Kind = EffectKind.Strike, Shape = AreaShape.Circle, Radius = 7f, Count = 5, Status = new StatusSpec(StatusKind.Mark, 15f, 8000) }), Req(1, 3)),
-                Def(C, 4, "Rocket Punch", 26, 24, 11f, SkillTargeting.Facing,
-                    Fx(Proj(280f, 4f, 14f, width: 2f, pierce: true, status: new StatusSpec(StatusKind.Knockback, 2f, 0))), Req(2, 3)),
-                // Replaced Robot Assault (drone pulsing an area beside the caster): same slot, level, MP, cooldown, prerequisite, cast lock and damage per hit. Numbers: TurretConfig.
-                Def(C, 5, "Deploy Turret", 32, 28, 18f, SkillTargeting.Ground, // Ground (ChatGPT 26/11): placed on the chosen point
+                Def(C, 0, "Gearbreaker", 1, 20, 6f, SkillTargeting.AroundSelf,
+                    Fx(Strike(AreaShape.Circle, 230f, radius: 2.4f, atMs: GearbreakerImpactMs,
+                        status: new StatusSpec(StatusKind.Knockback, 1.2f, 0))), lockMs: 450),
+                Def(C, 1, "Arc Coil", 8, 18, 5f, SkillTargeting.NearestEnemy,
+                    Fx(Strike(AreaShape.Single, 150f, atMs: 340, status: new StatusSpec(StatusKind.Stun, 0, 650))), Req(0, 3), targetRange: 5f, lockMs: 450),
+                Def(C, 2, "Repair Field", 15, 30, 18f, SkillTargeting.AroundSelf,
+                    Fx(HealFx(45f, radius: 3f, atMs: 600)), Req(0, 5), lockMs: 450),
+                Def(C, 3, "Magnet Vortex", 20, 25, 12f, SkillTargeting.Ground,
+                    Fx(Strike(AreaShape.Circle, 180f, radius: 3f, range: 5f, atMs: MagnetOrbit.ImpactMs,
+                        status: new StatusSpec(StatusKind.Knockback, .65f, 0))), Req(1, 3), castRange: 5f),
+                Def(C, 4, "Rocket Dash", 26, 12, 5f, SkillTargeting.Facing,
+                    Fx(Move(MotionKind.Dash, 4f, 260, 160), Strike(AreaShape.Circle, 100f, radius: 1.3f, atMs: 420)), Req(2, 3), lockMs: 430),
+                Def(C, 5, "Clockwork Sentry", 32, 30, 15f, SkillTargeting.Ground,
                     Fx(new SkillEffect { Kind = EffectKind.Turret, DurationMs = TurretConfig.DurationMs, Pct = TurretConfig.ShotPct, Radius = TurretConfig.RangeTiles, IntervalMs = TurretConfig.FireIntervalMs }), Req(3, 3), lockMs: 450, castRange: 4f),
-                Def(C, 6, "EMP Burst", 40, 35, 20f, SkillTargeting.AroundSelf, Fx(Strike(AreaShape.Circle, 350f, radius: 3f, status: stun)), Req(4, 3), lockMs: 450),
-                Def(C, 7, "Orbital Cannon", 50, 80, 45f, SkillTargeting.Ground, Fx(Rain(140f, 6, 7f, 4f, 250, 1.5f)), Req(5, 5, 6, 5), lockMs: 900, castRange: 7f),
+                Def(C, 6, "Triple Gear Mine", 40, 24, 10f, SkillTargeting.Facing,
+                    Fx(Strike(AreaShape.Circle, 110f, radius: 1.2f)), Req(4, 3), lockMs: 450),
+                Def(C, 7, "Astral Gear Press", 50, 60, 40f, SkillTargeting.Ground,
+                    Fx(Strike(AreaShape.Circle, 480f, radius: 4f, range: 7f, atMs: 1420,
+                        status: new StatusSpec(StatusKind.Launch, 0, 0))), Req(5, 5, 6, 5), lockMs: 900, castRange: 7f),
             };
         }
     }

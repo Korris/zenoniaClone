@@ -24,7 +24,8 @@ namespace ZenoniaProto
         /// <summary>On every drawing window (2.5D maps are data: View25D.Maps); idle while the map on screen is 2D.</summary>
         public static void AttachIfRequested(GameObject root, Camera cam)
         {
-            if (!View25D.Available) return;
+            // 2D-only build of the world: still attach (idle) when `--no-hud` asks for clean shots, so it works on the flat maps too
+            if (!View25D.Available) { if (noHud) root.AddComponent<View25DWorld>(); return; }
             var w = root.AddComponent<View25DWorld>();
             if (cam != null)
             {

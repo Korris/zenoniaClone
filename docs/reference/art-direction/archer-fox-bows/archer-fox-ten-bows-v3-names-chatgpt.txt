@@ -1,0 +1,8 @@
+ChatGPT (account 이은창) 22/12/2026, chat https://chatgpt.com/c/6b29d0fb-4374-83ee-a1fa-21659982cfc5
+User (on v2): "cái thiết kế vũ khí có vấn đề là cáo mà dùng cáo để làm vũ khí thì khác gì nó đi diệt nó để làm vũ khí".
+Rule: a hero of an animal tribe must not use weapons made from animals or animal parts (head, tail, fur, antlers, feathers).
+ChatGPT kept 01, 02, 05, 06, 09 and changed the rest; all bows share the same brown cloth cross-wrapped grip.
+01 Starwood Bow, 02 Laurel Bow, 03 Briarheart Bow (wooden thorn vines around amber; replaces the antlers),
+04 Arrowleaf Bow (pointed green leaves shaped like arrows; replaces the swallowtail), 05 Crescent Hunt Bow, 06 Sunpetal Bow,
+07 Zephyr Bow (gold bands curling into wind; replaces the feathers), 08 Sunfrond Bow (copper fern fronds around an amber sun; replaces the fox head and tail),
+09 Astral Compass Bow, 10 Starcrown Bow (crown, emerald star, gold laurel wreath; replaces every fox element).

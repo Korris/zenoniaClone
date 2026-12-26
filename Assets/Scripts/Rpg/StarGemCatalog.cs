@@ -8,7 +8,7 @@ namespace ZenoniaProto.Rpg
     public static class StarGemCatalog
     {
         /// <summary>Premium mounts in catalog order: {mount id, Star Gem price}. user 06/12: 990 each, no combo yet.</summary>
-        public static readonly string[] MountIds = { "leon", "frostfang", "drake", "kirin" };
+        public static readonly string[] MountIds = { "leon", "frostfang", "drake", "kirin", "aurora" };
         public const int MountPrice = 990;
 
         public static int PriceOf(string mountId) { return System.Array.IndexOf(MountIds, mountId) >= 0 ? MountPrice : 0; }

@@ -4,8 +4,8 @@ namespace ZenoniaProto
 {
     /// <summary>
     /// Shader pictures of the Mechanic's Deploy Turret (2026-11-21, RO3 Soft Fantasy V1): the turret body stays its sprite (DeployedTurret), only its
-    /// FX change. Shot = muzzle flare + honey bullet with a short cyan trail flying to the monster (it follows a walking monster, as the damage does)
-    /// + honey pop on arrival; Landed = cyan tech ring drawing itself in under the base + dust puff + brass sparks as it touches down; Gone = the ring
+    /// FX change. Shot = muzzle flare + cyan bullet with a short cyan trail flying to the monster (it follows a walking monster, as the damage does)
+    /// + cyan pop on arrival; Landed = cyan tech ring drawing itself in under the base + dust puff + brass sparks as it touches down; Gone = the ring
     /// folding away. Timing stays DeployedTurret / TurretConfig's (shot speed, deploy, fade).
     /// </summary>
     public static class MechanicTurretLightFx
@@ -18,18 +18,18 @@ namespace ZenoniaProto
             if (!MechanicLightLook.Active) return null;
             float dim = Dim(owner);
             Vector2 to0 = aim - from;
-            MechanicLightBursts.Muzzle(from, Mathf.Atan2(to0.y, to0.x) * Mathf.Rad2Deg, 18f, dim, MechanicLightLook.Honey, 5);
+            MechanicLightBursts.Muzzle(from, Mathf.Atan2(to0.y, to0.x) * Mathf.Rad2Deg, 18f, dim, MechanicLightLook.Tech, 5);
             var host = MechanicLightBursts.Host("TurretShot", from, ms, dim);
             Vector2 last = aim;
             MechanicLightBolt.Fire(host, u =>
                 {
                     if (foe != null && !foe.IsDying) last = foe.Center;
                     return Vector2.Lerp(from, last, u);
-                }, ms, MechanicLightLook.Glyph(MechanicLightLook.Core, MechanicLightLook.Honey), new Vector2(13f, 5f), MechanicLightLook.Tech, 3.2f, 0.1f)
+                }, ms, MechanicLightLook.Glyph(MechanicLightLook.Core, MechanicLightLook.Tech), new Vector2(13f, 5f), MechanicLightLook.Tech, 3.2f, 0.1f)
                 .OnEnd((at, hit) =>
                 {
-                    MechanicLightBursts.Pop(at, 18f, dim, MechanicLightLook.Honey, MechanicLightLook.Ember);
-                    MechanicLightBursts.SplitPulses("mechanic.deploy-turret", at, 10f, dim, MechanicLightLook.Honey);
+                    MechanicLightBursts.Pop(at, 18f, dim, MechanicLightLook.Tech, MechanicLightLook.Crackle);
+                    MechanicLightBursts.SplitPulses("mechanic.clockwork-sentry", at, 10f, dim, MechanicLightLook.Tech);
                     if (near) ClassSfx.BoltImpact(HeroClass.Mechanic, false);
                 });
             return host;

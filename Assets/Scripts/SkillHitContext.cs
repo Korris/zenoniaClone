@@ -15,6 +15,16 @@ namespace ZenoniaProto
         const float SlackMs = 900f;
 
         static string skillId;
+        // A delayed device can fire after another cast or a basic swing.
+        // Bind its synchronous damage callbacks to the device for this call only.
+        static string impactId;
+        internal static void DuringImpact(string id, System.Action resolve)
+        {
+            string previous = impactId;
+            impactId = id;
+            try { resolve(); }
+            finally { impactId = previous; }
+        }
         static float untilMs = -1f;
 
         static float NowMs { get { return Time.unscaledTime * 1000f; } }
@@ -31,6 +41,7 @@ namespace ZenoniaProto
         public static HitSplit ForLocalHit(bool quiet)
         {
             if (quiet) return SkillHitSplit.None;
+            if (impactId != null) return SkillHitSplit.For(impactId);
             HeroController h = LocalPlayer.Hero;
             bool inSkill = skillId != null && NowMs <= untilMs && (h == null || !h.IsBasicAttacking);
             return inSkill ? SkillHitSplit.For(skillId) : SkillHitSplit.Basic;

@@ -150,8 +150,6 @@ function Start-Window([string]$name, [string]$account, [string]$role, [string[]]
   $script:clients += $p
   return @{ Proc = $p; Log = $log }
 }
-function Pet-Of($char) { return @($char.state.equipment | Where-Object { $_.slot -eq "pet" }) }
-function All-Pets($char) { return @(@($char.state.equipment) + @($char.state.inventory) | Where-Object { $_.slot -eq "pet" }) }
 function Seed([string[]]$a) { & node (Join-Path $apiDir "scripts\dev-seed.mjs") --uri $mongoUri --db $dbName @a | Out-Null }
 # The account (pets, tickets, pity) as Mongo has it: {rev, state}, rev -1 when there is none yet.
 function Read-Account([string]$name) { (& node (Join-Path $apiDir "scripts\dev-read-account.mjs") --uri $mongoUri --db $dbName --name $name) | ConvertFrom-Json }
@@ -208,15 +206,14 @@ try {
   Ok "the API has the x10: coins spent, 10 records in the history, pity within 20 / 50" ($acc.state.tickets -eq 0 -and $acc.state.totalPulls -eq 10 -and @($acc.state.history).Count -eq 10 -and $acc.state.pitySSR -le 19 -and $acc.state.pityUR -le 49) "tickets=$($acc.state.tickets) pulls=$($acc.state.totalPulls) pity=$($acc.state.pitySSR)/$($acc.state.pityUR)"
   $urs = @($acc.state.history | Where-Object { $_.id -eq "frostfangKing" }).Count
   Ok "a UR shard per non-UR pull, shard results carry 5 shared shards" ($acc.state.urShards -eq (10 - $urs) -and @($acc.state.history | Where-Object { $_.id -eq "" -and $_.shards -ne 5 }).Count -eq 0) "urShards=$($acc.state.urShards) history=$($acc.state.history | ConvertTo-Json -Compress)"
-  Seed @("--name", $quin, "--pet", "pet-spirit:quin-old-spirit", "--gold", "500", "--level", "5") # an old durability pet in the bag: what a save from before Pet Companion carries
+  Seed @("--name", $quin, "--gold", "500", "--level", "5") # level 5: the join unlocks Spirit for the account
   $k = Start-Account "quin-1-wear" $quin "pet-wear"
   Ok "the wear round finished" (Wait-Exit $k 60)
   Show-Lines $k; Copy-Failures $k
   Ok "left" (Wait-Offline $quin 25)
   $cq = Read-Character $quin; $q = Read-Account $quin
-  Ok "the old Spirit item is gone from the character" (@(All-Pets $cq).Count -eq 0) "pets=$((All-Pets $cq) | ConvertTo-Json -Compress)"
   $spirit = @($q.state.pets | Where-Object { $_.id -eq "spirit" })
-  Ok "it became the account's Spirit: 1 star, 10 shards, 3000 G compensation, once" ($spirit.Count -eq 1 -and $spirit[0].stars -eq 1 -and $spirit[0].shards -eq 10 -and $cq.state.gold -eq 3500 -and @($q.state.compensated) -contains "spirit") "gold=$($cq.state.gold) acc=$($q | ConvertTo-Json -Compress -Depth 6)"
+  Ok "level 5 unlocked the account's Spirit at 1 star, no gold changed hands" ($spirit.Count -eq 1 -and $spirit[0].stars -eq 1 -and $cq.state.gold -eq 500) "gold=$($cq.state.gold) acc=$($q | ConvertTo-Json -Compress -Depth 6)"
   Ok "no save was refused over a pet or an account" (-not (Select-String -Path "$OutDir\zone-*.log" -Pattern "refused the state|account: write .* refused" -Quiet))
   if ($Shots -or $PetsOnly) {
     Section "pets: what another player sees, in real windows"

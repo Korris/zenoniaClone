@@ -1,0 +1,92 @@
+Thiết kế thú cưỡi Astral Kin
+내가 한 말:
+world-art-direction-rules(20261224-043443).md
+문서
+Đọc và tuân thủ world-art-direction-rules.md trước khi làm. Đây là hình nhân vật Mechanic (thỏ, tộc thú Astral Kin) đang đứng ở bãi biển Sunshore trong game RPG 2D online của tôi. Hãy tạo cho tôi một HỆ THỐNG THÚ CƯỠI phù hợp với game này, theo ý bạn: bạn tự quyết định thú cưỡi gồm những gì, cách có được, phân bậc, chỉ số / lợi ích, cách hiển thị khi cưỡi (người cưỡi ngồi trên thú thế nào trong góc nhìn này), animation cần có, và cách nó gắn với tộc thú + thế giới cozy fantasy. Trả lời bằng tiếng Việt, rồi vẽ 1 concept: nhân vật Mechanic trong hình đang cưỡi một thú cưỡi tiêu biểu của hệ thống ngay trên bãi biển này, đúng góc nhìn và tỉ lệ trong game. Tự chấm concept, dưới 9 thì vẽ lại.
+1m 17s 동안 처리함
+편집
+ChatGPT 답변:
+Hệ thống thú cưỡi Astral Kin — Starbound Companions
+
+Mình đề xuất xây dựng hệ thống thú cưỡi thành một trong những tính năng sưu tầm và thể hiện cá tính quan trọng của game, bên cạnh trang phục, vũ khí và thú cưng.
+
+Điểm đặc trưng của hệ thống là mỗi thú cưỡi đều có quê hương, tính cách, câu chuyện và mối quan hệ riêng với người chơi.
+
+Concept phía trên là Tideback – Rùa Sóng Sunshore, thú cưỡi đầu tiên mình đề xuất cho game.
+
+1. Thế giới và nguồn gốc thú cưỡi
+
+Trong thế giới Astral Kin tồn tại những sinh vật được sinh ra từ năng lượng của các vì sao, gọi là Starbeast – Linh thú tinh tú.
+
+Chúng sinh sống ở những môi trường khác nhau và dần mang đặc điểm của vùng đất đó.
+
+Người chơi có thể kết bạn với chúng thông qua việc giải cứu, chăm sóc, hoàn thành nhiệm vụ và cùng nhau khám phá thế giới.
+
+Quy tắc thiết kế:
+
+Mọi chủng tộc và class đều sử dụng được mọi thú cưỡi.
+Thú cưỡi có hình thái động vật fantasy riêng biệt với tộc Astral Kin.
+Yên cưỡi sử dụng vải dệt, gỗ, kim loại, đá quý và vật liệu thực vật.
+Không sử dụng bộ phận động vật làm trang bị.
+Mỗi loài có biểu cảm, chuyển động và tính cách riêng.
+Thú cưỡi có thể được đặt tên.
+2. Bộ sưu tập thú cưỡi
+
+Mình sẽ thiết kế bộ đầu tiên gồm 12 loài.
+
+ID	Tên	Thiết kế	Khu vực	Bậc
+M01	Tideback	Rùa mai ngọc lam	Sunshore	Common
+M02	Puffalo	Trâu lông bông màu kem	Willowbrook	Common
+M03	Sproutling	Sinh vật tròn có mầm cây trên đầu	Willowbrook	Common
+M04	Coral Hopper	Ếch san hô chân lớn	Sunshore	Uncommon
+M05	Honeybee	Ong mật khổng lồ	Flower Garden	Uncommon
+M06	Biscuit Ram	Cừu bánh quy caramel	Sweet Citadel	Uncommon
+M07	Mochi Puff	Linh thú mochi mềm tròn	Sweet Citadel	Rare
+M08	Snowmallow	Gấu tuyết lông trắng xanh	Frost Hollow	Rare
+M09	Ember Drake	Rồng nhỏ dung nham	Volcanic Peak	Rare
+M10	Moonray	Cá đuối bay ánh trăng	Moonlight Lake	Epic
+M11	Cloud Whale	Cá voi mây	Sky Island	Epic
+M12	Astral Dragon	Rồng tinh tú	Celestial Realm	Legendary
+
+Các khu vực chưa có trong game là đề xuất cho những bản mở rộng sau.
+
+Bốn kiểu di chuyển
+Loại	Chuyển động	Đại diện
+Ground	Đi và chạy bằng chân	Tideback, Puffalo
+Bounce	Nhún và bật nhẹ	Mochi Puff
+Hover	Lơ lửng sát mặt đất	Moonray, Cloud Whale
+Wing	Bay thấp, vỗ cánh	Honeybee, Ember Drake
+
+Tất cả sử dụng chung hệ thống va chạm mặt đất. Thú bay vẫn phải đi theo đường hợp lệ trên bản đồ để tránh phá thiết kế khám phá và nhiệm vụ.
+
+3. Phân bậc và chỉ số
+
+Mình muốn giữ khoảng cách sức mạnh giữa các bậc tương đối nhỏ để người chơi vẫn có thể sử dụng thú cưỡi yêu thích đến cuối game.
+
+Bậc	Màu nhận diện	Tốc độ cơ bản cộng thêm	Tốc độ khi thân thiết tối đa
+Common	Trắng kem	25%	40%
+Uncommon	Xanh lá	30%	45%
+Rare	Xanh dương	35%	50%
+Epic	Tím	40%	55%
+Legendary	Vàng	45%	60%
+
+Các con số trên là thông số khởi điểm để cân bằng gameplay.
+
+Thú cưỡi không cộng ATK, DEF, HP, CRIT hoặc chỉ số PvP.
+
+Giá trị của thú cưỡi hiếm tập trung vào ngoại hình, chuyển động đặc biệt, khả năng khám phá và giá trị sưu tầm.
+
+Khả năng riêng — Travel Trait
+
+Mỗi loài có một đặc tính hỗ trợ hành trình.
+
+Thú cưỡi	Đặc tính
+Tideback	Giảm ảnh hưởng làm chậm trên cát và vùng nước nông được phép đi
+Puffalo	Tăng 8 ô hành lý nguyên liệu
+Sproutling	Phát
+최신 응답
+
+
+
+
+6.3 Astra Medium

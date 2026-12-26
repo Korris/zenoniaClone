@@ -1,0 +1,132 @@
+ChatGPT 답변:
+PW-P1–P3 — Warrior Puppet
+
+Đã tách 17 lớp logic thành 22 PNG từ Master Pose đã khóa, bao gồm các trạng thái mắt và miệng.
+
+CCP_WAR_P1-P3.zip
+ · 1,6 MB
+
+CCP_WAR_Rig.csv
+ — Bảng thông số để import vào Unity.
+
+1. Kiểm tra biểu cảm
+
+Từ trái sang phải lần lượt là mắt mở, khép 50%, nhắm và nhắm cười.
+
+2. Kết quả kiểm tra
+Hạng mục	Kết quả
+Số PNG bộ phận	22
+Kích thước mỗi PNG	768×768
+Nền key	#00FF00
+Trạng thái mắt	4
+Trạng thái miệng	3
+Ghép lại tư thế nghỉ	0 pixel sai khác với Master
+Kiểm tra xoay khớp	Đã thử hai tư thế
+Kiểm tra ZIP	Đạt
+3. Bảng xương và thứ tự vẽ
+
+Tất cả tên file có tiền tố CCP_WAR_. Tọa độ pixel tính từ góc trên trái.
+
+Thứ tự	File	Parent	Pivot (x,y)	Chóp / điểm đặc biệt
+0	01_Base	Root	384,691.2	Cố định
+1	17_Tail	Hips	267,365	238,317
+2	02_Legs	Hips	399,419	Cố định
+3	12_ArmBack	Chest	434,322	—
+4	03_Torso	Hips	405,403	—
+5	13_UpperArm	Chest	349,337	—
+6	14_Forearm	UpperArm	402,346	—
+7	16_Skewer	Hand	496,300	628,230
+8	15_Hand	Forearm	463,326	496,300
+9	04_Cape	Chest	377,304	362,527
+10	05_Collar	Chest	403,301	—
+11	06_Head	Chest	399,261	—
+12	08_EarL	Head	320,157	304,105
+13	09_EarR	Head	443,129	459,87
+14	07_Hair	Head	392,139	414,226
+15	10_Eyes_0…3	Head	414,220	—
+16	11_Mouth_0…2	Head	424,259	—
+
+CSV và JSON trong ZIP có thêm pivot chuẩn hóa Unity và các điểm điều khiển phụ.
+
+4. Vùng chồng tại khớp
+
+Đã đo trên các đường cắt qua khớp.
+
+Khớp	Yêu cầu	Thực tế
+Đầu – cổ	24–36 px	33 px
+Vai – tay	24–32 px	30 px
+Khuỷu tay	18–24 px	20 px
+Cổ tay	12–18 px	16 px
+Tóc – đầu	20–32 px	31 px
+Đuôi – vùng áo che hông	28–40 px	36 px
+Áo choàng – vai	24–36 px	32 px
+5. Nội dung ZIP
+Key/ — 22 PNG nền xanh.
+CCP_WAR_Rig.csv — Bảng thông số.
+CCP_WAR_Rig.json — Dữ liệu cho C#.
+README_VI.txt — Hướng dẫn ghép Unity.
+QA/Rest.png — Ảnh ghép lại từ các lớp.
+QA/Rotation.png — Hai tư thế kiểm tra xoay.
+QA/Expressions.png — Kiểm tra biểu cảm.
+6. Lưu ý trước khi làm P4
+
+Điểm nắm xiên (496,300), tương ứng tọa độ local Unity (33,26) so với pivot bàn tay.
+
+Góc xiên trong ảnh đã là khoảng 28°, nên rotation tương đối khi nghỉ phải bằng 0°.
+
+Có ba giới hạn cần lưu ý khi triển khai:
+
+Tay phía sau được dựng bù vì Master che hoàn toàn phần này.
+Vùng áo choàng tiếp xúc với kiếm cần ghim cố định khi deform mesh.
+Phần vẽ bù được thiết kế cho chuyển động nhỏ. Cần kiểm tra thêm khi chạy IK toàn bộ timeline trong Unity.
+
+Tư thế nghỉ đã được xác nhận khớp Master từng pixel. Chất lượng chuyển động thực tế sẽ được nghiệm thu ở P4 sau khi chạy rig trong Unity.
+
+CCP_WAR_P1-P3.zip
+
+=== README_VI.txt (trong CCP_WAR_P1-P3.zip) ===
+CCP_WAR • P1–P3 • 768 × 768
+
+Key/ chứa 22 PNG, tương ứng 17 lớp hoạt động. Giữ khung, không trim. Chỉ lấy đúng RGB (0,255,0) làm alpha 0 trước khi nén/lọc. Để tránh viền xanh khi dùng Bilinear, lan màu cạnh nhân vật vào RGB của pixel đã trong suốt, vẫn giữ alpha 0. Không áp ngưỡng rộng.
+CCP_WAR_Rig.csv và .json ghi toạ độ pixel từ trái trên. Trong CSV, tips_xy dùng x:y và phân tách các điểm bằng |. Xếp từ 0 ở sau tới 16 ở trước. Chọn các dòng rest=1. Mỗi lần chỉ bật đúng một Eyes và một Mouth. Dùng thứ tự draw_order riêng, không xếp theo số file.
+
+Root (384,691.2) → Hips (399,419) → Chest (405,403). Chest đi cùng Torso, chỉ áp chuyển động ngực một lần. Hips cố định. Tạo xương trống trước rồi gắn các phần hiển thị theo bảng, tách danh sách vẽ khỏi cây xương. Bàn tay là parent của xiên dù được vẽ sau xiên. Tay sau bị che hoàn toàn ở tư thế nghỉ, phần này được dựng bù để lộ một phần khi cử động.
+
+Cách ghép uGUI
+Root có kích thước 768 × 768, pivot (0.5,0.1). Với các Image là con trực tiếp của Root, kích thước 768 × 768, anchorMin = anchorMax = (0,1), pivot = (x/768, 1-y/768), anchoredPosition = (x,-y). Nếu tất cả đều dùng pivot Root thì đặt cùng anchor (0.5,0.1) và anchoredPosition zero, dùng xương ngoài để xoay quanh điểm đúng. Tránh áp cả hai cách. Chỉ scale cả nhóm một lần.
+Khi tạo cây xương, vị trí local của điểm con so với cha ở tư thế nghỉ là (xCon - xCha, yCha - yCon). Tính pose trên cây này rồi đưa vị trí góc xoay đã tích luỹ về các Image cùng cấp. Điểm nắm (496,300), local so với pivot Hand là (33,26) trong Unity. Ảnh đã có góc xiên khoảng 28° nên góc xoay tương đối lúc nghỉ là 0°.
+
+Ràng buộc
+- Base gồm gỗ và kiếm, giữ đứng yên. Base được vẽ trước Cape. Mép áo đã cắt theo kiếm. Khi deform Cape, ghim cụm quanh kiếm (x=146–265, y=380–480) và giữ dải tiếp xúc ủng. Chỉ thả phần tà tự do 2–4 px ở khung 768. Không xoay nguyên tấm áo.
+- Gốc đuôi khuất sau áo. Giữ điểm gắn theo hông, cho chóp chuyển động. Tóc chính nằm trong Head, Hair là tóc mái và lọn trước. Ghim vùng chân tóc và giới hạn dịch chuyển gần mắt. Tách tai theo trái/phải của người xem.
+- Các phần vẽ bù dành cho dao động nhỏ trong góc máy hiện tại. Không dùng để tháo hẳn áo hay duỗi tay tối đa. Tránh xoay cứng cả thân. Hạn chế phơi đường ghép ở vai và cổ tay khi làm IK.
+- Rotation.png là hai mẫu kiểm tra offline, chưa phải clip Unity. Thử góc tương đối hai chiều cho đầu 3°, tóc 1°, tai 5° và 4°, đuôi 4°, bắp tay 6°, cẳng tay 6°, bàn tay 3°, xiên 11°. Chưa kiểm toàn bộ timeline hoặc biến dạng lưới trong game.
+- Expressions.png lần lượt ghép Eyes/Mouth 0/0, 1/0, 2/1, 3/2. Rest.png được ghép lại từ PNG đã xuất, so RGB với Master 0 pixel khác.
+
+Đo giao nhau qua đường cắt tại khớp, đơn vị px. Không phải độ dày tối thiểu của toàn bộ viền.
+Đầu–cổ dọc x=399 33. Vai–tay dọc x=349 30. Khuỷu ngang y=346 20. Cổ tay ngang y=326 16. Tóc–đầu dọc x=392 31. Gốc đuôi–áo che hông ngang y=365 36. Áo–vai dọc x=377 32.
+
+=== CCP_WAR_Rig.csv ===
+file,draw_order,layer,bone_parent,pivot_x,pivot_y,unity_pivot_x,unity_pivot_y,tips_xy,state,rest
+CCP_WAR_01_Base.png,0,Base,Root,384,691.2,0.50000000,0.10000000,,fixed,1
+CCP_WAR_17_Tail.png,1,Tail,Hips,267,365,0.34765625,0.52473958,238:317,fixed,1
+CCP_WAR_02_Legs.png,2,Legs,Hips,399,419,0.51953125,0.45442708,,fixed,1
+CCP_WAR_12_ArmBack.png,3,ArmBack,Chest,434,322,0.56510417,0.58072917,,fixed,1
+CCP_WAR_03_Torso.png,4,Torso,Hips,405,403,0.52734375,0.47526042,,fixed,1
+CCP_WAR_13_UpperArm.png,5,UpperArm,Chest,349,337,0.45442708,0.56119792,,fixed,1
+CCP_WAR_14_Forearm.png,6,Forearm,UpperArm,402,346,0.52343750,0.54947917,,fixed,1
+CCP_WAR_16_Skewer.png,7,Skewer,Hand,496,300,0.64583333,0.60937500,628:230,fixed,1
+CCP_WAR_15_Hand.png,8,Hand,Forearm,463,326,0.60286458,0.57552083,496:300,fixed,1
+CCP_WAR_04_Cape.png,9,Cape,Chest,377,304,0.49088542,0.60416667,362:527|110:443|589:487,fixed,1
+CCP_WAR_05_Collar.png,10,Collar,Chest,403,301,0.52473958,0.60807292,,fixed,1
+CCP_WAR_06_Head.png,11,Head,Chest,399,261,0.51953125,0.66015625,,fixed,1
+CCP_WAR_08_EarL.png,12,EarL,Head,320,157,0.41666667,0.79557292,304:105,fixed,1
+CCP_WAR_09_EarR.png,13,EarR,Head,443,129,0.57682292,0.83203125,459:87,fixed,1
+CCP_WAR_07_Hair.png,14,Hair,Head,392,139,0.51041667,0.81901042,414:226|374:273|280:187,fixed,1
+CCP_WAR_10_Eyes_0.png,15,Eyes,Head,414,220,0.53906250,0.71354167,,open,1
+CCP_WAR_10_Eyes_1.png,15,Eyes,Head,414,220,0.53906250,0.71354167,,half,0
+CCP_WAR_10_Eyes_2.png,15,Eyes,Head,414,220,0.53906250,0.71354167,,closed,0
+CCP_WAR_10_Eyes_3.png,15,Eyes,Head,414,220,0.53906250,0.71354167,,happy,0
+CCP_WAR_11_Mouth_0.png,16,Mouth,Head,424,259,0.55208333,0.66276042,,closed,1
+CCP_WAR_11_Mouth_1.png,16,Mouth,Head,424,259,0.55208333,0.66276042,,smile,0
+CCP_WAR_11_Mouth_2.png,16,Mouth,Head,424,259,0.55208333,0.66276042,,laugh,0

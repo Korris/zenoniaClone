@@ -12,7 +12,7 @@ using ZenoniaProto.Rpg;
 ///   four PackGap tiles around it (front / back / both sides). Skill areas (rain, centred strikes) are aimed at the target / pack centre; AroundSelf
 ///   areas count from the hero; bolts and skill projectiles fly at the nearest target (auto-aim).
 /// - Damage per hit = atk x mult x (1 + 0.6 crit) - def / 2 (CombatMath.Damage: crit 1.6x, base crit 8 % + class bonus).
-/// - Skills at rank 1, no cooldowns (SkillTable.CooldownScale 0): MP is the limit. MP per second = regen 2.2 + the pool spread over FightSec.
+/// - Skills at rank 1, designed cooldowns for the Mechanic: MP is the limit. MP per second = regen 2.2 + the pool spread over FightSec.
 ///   Buffs (ATK %, attack speed %, Mark) are kept up or not, whichever is better; same-kind buffs do not stack (BuffState keeps the strongest).
 ///   The rest of the MP goes greedily to the damage skill with the best (damage - basic attack lost during its cast lock) per MP.
 /// </summary>
@@ -97,6 +97,11 @@ public static class RangedRoleDpsModel
                 bool onHero = s.Targeting == SkillTargeting.AroundSelf || e.Range <= 0f; // else an aimed area: sits on the target / pack centre
                 float cx = onHero ? 0f : t[0][0], cy = onHero ? 0f : t[0][1];
                 int n = Within(t, cx, cy, e.Radius + BodyTiles) * Math.Max(1, e.Hits);
+                // Count actual hits per cast. Basic hammer attacks assume uninterrupted melee contact.
+                if(s.Id=="mechanic.arc-coil") n=Math.Min(3,Within(t,0,0,s.TargetRange));
+                if(s.Id=="mechanic.rocket-dash") n=Within(t,4,0,e.Radius+BodyTiles);
+                if(s.Id==SkillTable.TripleGearMineId)
+                    n=Within(t,3,1.65f,e.Radius+BodyTiles)+Within(t,4.4f,-.78f,e.Radius+BodyTiles)+Within(t,1.6f,-.78f,e.Radius+BodyTiles);
                 multSum += n * pct; hitCount += n;
             }
             else if (e.Kind == EffectKind.Rain)
@@ -114,7 +119,7 @@ public static class RangedRoleDpsModel
             }
             else if (e.Kind == EffectKind.Turret)
             {
-                float shots = (TurretConfig.DurationMs - TurretConfig.FirstShotMs) / (float)TurretConfig.FireIntervalMs + 1f; // one target per shot
+                float shots = (float)Math.Ceiling((TurretConfig.DurationMs - TurretConfig.FirstShotMs) / (double)TurretConfig.FireIntervalMs); // one target per shot
                 multSum += shots * pct; hitCount += shots;
             }
         }
@@ -160,7 +165,7 @@ public static class RangedRoleDpsModel
                 if (m <= 0f) continue;
                 float d = (atk * crit * m - MonsterDef / 2f * n) * taken, lockSec = s.CastLockMs / 1000f;
                 bool turret = Array.Exists(s.Effects, e => e.Kind == EffectKind.Turret);
-                cand.Add(new[] { d - basicDps * lockSec, s.Mp, lockSec, turret ? 1000f / TurretConfig.DurationMs : 99f, d, i });
+                cand.Add(new[] { d - basicDps * lockSec, s.Mp, lockSec, s.CooldownMs > 0 ? 1000f / s.CooldownMs : turret ? 1000f / TurretConfig.DurationMs : 99f, d, i });
             }
             cand.Sort((x, y) => (y[0] / y[1]).CompareTo(x[0] / x[1]));
             float skillDps = 0f;

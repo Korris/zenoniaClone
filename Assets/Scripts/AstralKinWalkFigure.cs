@@ -136,7 +136,7 @@ namespace ZenoniaProto
             lastCutPhase = 1;
             float elapsed = Time.time - lastCutTime;
             if (elapsed >= .36f || dead || me.ViewDir8 != cutView || !sword || !sword.enabled ||
-                !me.View.UsesGreatsword || me.Riding != null || me.AnimalThrowMs >= 0)
+                me.Riding != null || me.AnimalThrowMs >= 0)
             {
                 cutView = -1;
                 return;
@@ -167,14 +167,23 @@ namespace ZenoniaProto
                 return;
             }
             body.flipX = false;
-            bool great = sword != null && me.View?.UsesGreatsword == true;
-            if (sword != null) ShowBlade(me.View, great);
+            // The Warrior figure always plays its own sword poses (swing, Twin Fang, Inferno, Blade Cyclone throw) with its anime blade;
+            // it no longer depends on the removed human greatsword layered set (22/12/2026).
+            bool great = sword != null;
+            if (sword != null) ShowBlade(me.View);
             if (!dead && great && species == "lion" && me.InfernoPose != null &&
                 DrawInferno(me.InfernoPose,order))
             {
                 lastFeet = me.Position;
                 lastMoved = -9;
                 walkPhase = 0;
+                return;
+            }
+            if (great && !dead && me.TwinFangMs >= 0f)
+            {
+                DrawTwinFang(me, order); // AstralKinWalkFigure.TwinFang.cs
+                lastFeet = me.Position;
+                lastMoved = -9;
                 return;
             }
             if (great && !dead && (me.AnimalSwing > 0 || me.AnimalThrowMs >= 0f))
@@ -246,6 +255,7 @@ namespace ZenoniaProto
             attackBody.transform.localPosition = Vector3.zero;
             attackBody.transform.localScale = Vector3.one;
             int f = moving ? (int)walkPhase : 1;
+            if (moving && !dead && DrawFlatWalk(d, f, order)) return; // R5 lion walk, one picture per frame (AstralKinWalkFigure.Flat.cs)
             bool passing = moving && d == 2 && f == 2;
             bool planted = !moving && d != 0;
             // Breathe around the sole pivot. Keep the rigid head, tail and grip
@@ -257,7 +267,7 @@ namespace ZenoniaProto
             if (idleView >= 0 && UseIdleSet(idleView) && HasLayeredIdle) { idleCalm = me.MsSinceHurt > 5000f; UpdateLayeredIdle(order, height); return; } // shared body + race head / tail (Idle.cs)
             // Match the front lion's boot-to-clasp and crown-to-chin heights.
             // Keep the sole pivot, neck, tail and closed glove on the same body scale.
-            bool lionProfile = planted && d >= 2 && species == "lion" && VisualPresetManager.AnimeLight;
+            bool lionProfile = planted && d >= 2 && species == "lion";
             if (lionProfile) stretch.y *= 1.065f;
             head.transform.localScale = lionProfile ? new Vector3(.985f,.93f,1f) : Vector3.one;
             wasIdle = false;

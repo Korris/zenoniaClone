@@ -1,0 +1,164 @@
+{
+  "unit": "px",
+  "origin": "top-left of each cell",
+  "size": [
+    640,
+    640
+  ],
+  "pivotUnity": [
+    0.5,
+    0.1125
+  ],
+  "baseline": 568,
+  "layerOrder": [
+    "Back",
+    "Rider",
+    "Front"
+  ],
+  "riderGrid": [
+    2,
+    2
+  ],
+  "mountGrid": [
+    4,
+    4
+  ],
+  "directions": [
+    {
+      "name": "Down",
+      "row": 0,
+      "riderCell": [
+        0,
+        0
+      ],
+      "seat": [
+        320,
+        252
+      ],
+      "gripScreenOrder": [
+        [
+          280,
+          210
+        ],
+        [
+          360,
+          210
+        ]
+      ],
+      "headTop": 40,
+      "legs": [
+        [
+          230,
+          242,
+          290,
+          322
+        ],
+        [
+          350,
+          242,
+          410,
+          322
+        ]
+      ]
+    },
+    {
+      "name": "Up",
+      "row": 1,
+      "riderCell": [
+        1,
+        0
+      ],
+      "seat": [
+        320,
+        330
+      ],
+      "gripScreenOrder": [
+        [
+          292,
+          312
+        ],
+        [
+          348,
+          312
+        ]
+      ],
+      "headTop": 80,
+      "legs": [
+        [
+          218,
+          310,
+          290,
+          422
+        ],
+        [
+          350,
+          310,
+          422,
+          422
+        ]
+      ]
+    },
+    {
+      "name": "Left",
+      "row": 2,
+      "riderCell": [
+        0,
+        1
+      ],
+      "seat": [
+        368,
+        356
+      ],
+      "gripScreenOrder": [
+        [
+          302,
+          298
+        ],
+        [
+          318,
+          302
+        ]
+      ],
+      "headTop": 96,
+      "legs": [
+        [
+          308,
+          334,
+          374,
+          436
+        ]
+      ]
+    },
+    {
+      "name": "Right",
+      "row": 3,
+      "riderCell": [
+        1,
+        1
+      ],
+      "seat": [
+        272,
+        356
+      ],
+      "gripScreenOrder": [
+        [
+          322,
+          302
+        ],
+        [
+          338,
+          298
+        ]
+      ],
+      "headTop": 96,
+      "legs": [
+        [
+          266,
+          334,
+          332,
+          436
+        ]
+      ]
+    }
+  ]
+}

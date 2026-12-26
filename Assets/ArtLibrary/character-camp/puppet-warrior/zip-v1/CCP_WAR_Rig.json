@@ -1,0 +1,365 @@
+{
+  "size": [
+    768,
+    768
+  ],
+  "origin": "top-left",
+  "key": "#00FF00",
+  "grip": [
+    496,
+    300
+  ],
+  "bones": {
+    "Root": [
+      384,
+      691.2
+    ],
+    "Hips": [
+      399,
+      419
+    ],
+    "Chest": [
+      405,
+      403
+    ]
+  },
+  "layers": [
+    {
+      "file": "CCP_WAR_01_Base.png",
+      "drawOrder": 0,
+      "layer": "Base",
+      "parent": "Root",
+      "pivot": [
+        384,
+        691.2
+      ],
+      "tips": [],
+      "state": "fixed",
+      "rest": true
+    },
+    {
+      "file": "CCP_WAR_17_Tail.png",
+      "drawOrder": 1,
+      "layer": "Tail",
+      "parent": "Hips",
+      "pivot": [
+        267,
+        365
+      ],
+      "tips": [
+        [
+          238,
+          317
+        ]
+      ],
+      "state": "fixed",
+      "rest": true
+    },
+    {
+      "file": "CCP_WAR_02_Legs.png",
+      "drawOrder": 2,
+      "layer": "Legs",
+      "parent": "Hips",
+      "pivot": [
+        399,
+        419
+      ],
+      "tips": [],
+      "state": "fixed",
+      "rest": true
+    },
+    {
+      "file": "CCP_WAR_12_ArmBack.png",
+      "drawOrder": 3,
+      "layer": "ArmBack",
+      "parent": "Chest",
+      "pivot": [
+        434,
+        322
+      ],
+      "tips": [],
+      "state": "fixed",
+      "rest": true
+    },
+    {
+      "file": "CCP_WAR_03_Torso.png",
+      "drawOrder": 4,
+      "layer": "Torso",
+      "parent": "Hips",
+      "pivot": [
+        405,
+        403
+      ],
+      "tips": [],
+      "state": "fixed",
+      "rest": true
+    },
+    {
+      "file": "CCP_WAR_13_UpperArm.png",
+      "drawOrder": 5,
+      "layer": "UpperArm",
+      "parent": "Chest",
+      "pivot": [
+        349,
+        337
+      ],
+      "tips": [],
+      "state": "fixed",
+      "rest": true
+    },
+    {
+      "file": "CCP_WAR_14_Forearm.png",
+      "drawOrder": 6,
+      "layer": "Forearm",
+      "parent": "UpperArm",
+      "pivot": [
+        402,
+        346
+      ],
+      "tips": [],
+      "state": "fixed",
+      "rest": true
+    },
+    {
+      "file": "CCP_WAR_16_Skewer.png",
+      "drawOrder": 7,
+      "layer": "Skewer",
+      "parent": "Hand",
+      "pivot": [
+        496,
+        300
+      ],
+      "tips": [
+        [
+          628,
+          230
+        ]
+      ],
+      "state": "fixed",
+      "rest": true
+    },
+    {
+      "file": "CCP_WAR_15_Hand.png",
+      "drawOrder": 8,
+      "layer": "Hand",
+      "parent": "Forearm",
+      "pivot": [
+        463,
+        326
+      ],
+      "tips": [
+        [
+          496,
+          300
+        ]
+      ],
+      "state": "fixed",
+      "rest": true
+    },
+    {
+      "file": "CCP_WAR_04_Cape.png",
+      "drawOrder": 9,
+      "layer": "Cape",
+      "parent": "Chest",
+      "pivot": [
+        377,
+        304
+      ],
+      "tips": [
+        [
+          362,
+          527
+        ],
+        [
+          110,
+          443
+        ],
+        [
+          589,
+          487
+        ]
+      ],
+      "state": "fixed",
+      "rest": true
+    },
+    {
+      "file": "CCP_WAR_05_Collar.png",
+      "drawOrder": 10,
+      "layer": "Collar",
+      "parent": "Chest",
+      "pivot": [
+        403,
+        301
+      ],
+      "tips": [],
+      "state": "fixed",
+      "rest": true
+    },
+    {
+      "file": "CCP_WAR_06_Head.png",
+      "drawOrder": 11,
+      "layer": "Head",
+      "parent": "Chest",
+      "pivot": [
+        399,
+        261
+      ],
+      "tips": [],
+      "state": "fixed",
+      "rest": true
+    },
+    {
+      "file": "CCP_WAR_08_EarL.png",
+      "drawOrder": 12,
+      "layer": "EarL",
+      "parent": "Head",
+      "pivot": [
+        320,
+        157
+      ],
+      "tips": [
+        [
+          304,
+          105
+        ]
+      ],
+      "state": "fixed",
+      "rest": true
+    },
+    {
+      "file": "CCP_WAR_09_EarR.png",
+      "drawOrder": 13,
+      "layer": "EarR",
+      "parent": "Head",
+      "pivot": [
+        443,
+        129
+      ],
+      "tips": [
+        [
+          459,
+          87
+        ]
+      ],
+      "state": "fixed",
+      "rest": true
+    },
+    {
+      "file": "CCP_WAR_07_Hair.png",
+      "drawOrder": 14,
+      "layer": "Hair",
+      "parent": "Head",
+      "pivot": [
+        392,
+        139
+      ],
+      "tips": [
+        [
+          414,
+          226
+        ],
+        [
+          374,
+          273
+        ],
+        [
+          280,
+          187
+        ]
+      ],
+      "state": "fixed",
+      "rest": true
+    },
+    {
+      "file": "CCP_WAR_10_Eyes_0.png",
+      "drawOrder": 15,
+      "layer": "Eyes",
+      "parent": "Head",
+      "pivot": [
+        414,
+        220
+      ],
+      "tips": [],
+      "state": "open",
+      "rest": true
+    },
+    {
+      "file": "CCP_WAR_10_Eyes_1.png",
+      "drawOrder": 15,
+      "layer": "Eyes",
+      "parent": "Head",
+      "pivot": [
+        414,
+        220
+      ],
+      "tips": [],
+      "state": "half",
+      "rest": false
+    },
+    {
+      "file": "CCP_WAR_10_Eyes_2.png",
+      "drawOrder": 15,
+      "layer": "Eyes",
+      "parent": "Head",
+      "pivot": [
+        414,
+        220
+      ],
+      "tips": [],
+      "state": "closed",
+      "rest": false
+    },
+    {
+      "file": "CCP_WAR_10_Eyes_3.png",
+      "drawOrder": 15,
+      "layer": "Eyes",
+      "parent": "Head",
+      "pivot": [
+        414,
+        220
+      ],
+      "tips": [],
+      "state": "happy",
+      "rest": false
+    },
+    {
+      "file": "CCP_WAR_11_Mouth_0.png",
+      "drawOrder": 16,
+      "layer": "Mouth",
+      "parent": "Head",
+      "pivot": [
+        424,
+        259
+      ],
+      "tips": [],
+      "state": "closed",
+      "rest": true
+    },
+    {
+      "file": "CCP_WAR_11_Mouth_1.png",
+      "drawOrder": 16,
+      "layer": "Mouth",
+      "parent": "Head",
+      "pivot": [
+        424,
+        259
+      ],
+      "tips": [],
+      "state": "smile",
+      "rest": false
+    },
+    {
+      "file": "CCP_WAR_11_Mouth_2.png",
+      "drawOrder": 16,
+      "layer": "Mouth",
+      "parent": "Head",
+      "pivot": [
+        424,
+        259
+      ],
+      "tips": [],
+      "state": "laugh",
+      "rest": false
+    }
+  ]
+}

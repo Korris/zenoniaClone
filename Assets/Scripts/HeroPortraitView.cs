@@ -31,7 +31,11 @@ namespace ZenoniaProto
             image.texture = texture;
             image.raycastTarget = false;
             Shader premultiplied = Resources.Load<Shader>("Shaders/UiPremultiplied");
-            if (premultiplied != null) image.material = new Material(premultiplied) { name = "Ui_HeroPortrait" };
+            if (premultiplied != null)
+            {
+                image.material = new Material(premultiplied) { name = "Ui_HeroPortrait" };
+                image.material.SetFloat("_Gain", PortraitGain);
+            }
             var go = new GameObject("HeroPortraitCamera");
             go.transform.SetParent(transform, false);
             go.transform.position = Stage + new Vector3(0f, CameraHalfHeight - FeetAboveBottom, -10f);
@@ -44,11 +48,42 @@ namespace ZenoniaProto
             cam.nearClipPlane = 0.1f;
             cam.farClipPlane = 30f;
             cam.enabled = false;
+            Camera.onPreRender += BeforeRender;
+            Camera.onPostRender += AfterRender;
+        }
+
+        // 23/12/2026 user: "tại sao nhân vật bị tối trong profile": the map's unit grade (_UnitGrade, SunshoreHarmony: warm ambient multiply, saturation, contrast)
+        // is made to sit the hero in the beach light; on the bright menu paper it only darkens him. This camera renders with the grade off.
+        static readonly int GradeId = Shader.PropertyToID("_UnitGrade");
+        /// <summary>The map camera adds bloom (BloomEffect) on top; the film has none, so the portrait is shown this much brighter to read the same.</summary>
+        const float PortraitGain = 1.1f;
+        Vector4 savedGrade;
+        bool gradeOff;
+
+        void BeforeRender(Camera c)
+        {
+            if (c != cam) return;
+            savedGrade = Shader.GetGlobalVector(GradeId);
+            Shader.SetGlobalVector(GradeId, new Vector4(savedGrade.x, savedGrade.y, savedGrade.z, 0f));
+            gradeOff = true;
+        }
+
+        void AfterRender(Camera c)
+        {
+            if (c != cam || !gradeOff) return;
+            Shader.SetGlobalVector(GradeId, savedGrade);
+            gradeOff = false;
         }
 
         /// <summary>Dresses the hero of this class (built on first use) and starts filming.</summary>
         public void Show(HeroClassDef def, Item weapon, Item offhand, PlayerState worn = null)
         {
+            // 23/12/2026 user: "con thỏ trong ô equipment tại sao là con thỏ cũ": on the map the Mechanic is drawn as the new rabbit (AstralKinDemo + AstralRabbitMechanic),
+            // so the portrait shows that figure's idle-down still too (own material, ink outline), never the old paper doll. No ground shadow in the portrait.
+            if (def.Id == HeroClass.Mechanic && AstralKinDemo.DrawsAnimal(GameSession.Hero) && ShowRabbit()) return;
+            if (rabbitRoot != null) rabbitRoot.SetActive(false);
+            if (def.Id == HeroClass.Cleric && AstralKinDemo.DrawsAnimal(GameSession.Hero) && ShowDeer()) return; // same for the deer (its own AstralDeer paint)
+            if (deerRoot != null) deerRoot.SetActive(false);
             int i = (int)def.Id;
             if (views[i] == null)
             {
@@ -56,15 +91,13 @@ namespace ZenoniaProto
                 go.transform.SetParent(transform, false);
                 go.transform.position = Stage;
                 views[i] = go.AddComponent<HeroRenderer>();
-                views[i].Init(def, HeldGearData.Load(def));
-                views[i].UseLayered(HeroRenderer.LayeredSetFor(def)); // same style as the hero in the world (step D)
+                views[i].Init(def, HeldGearData.Load(def)); // the class's Astral Kin animal still (HeroRenderer)
             }
-            if (views[i].IsLayered && HeroRenderer.LocalLook != null) views[i].SetAppearance(HeroRenderer.LocalLook, "portrait", true, false);
             if (view != null && view != views[i]) view.gameObject.SetActive(false);
             view = views[i];
             view.gameObject.SetActive(true);
             view.SetEquipmentGear(weapon, offhand);
-            if (worn != null) ArmorLooks.FromWorn(view, worn);
+            view.HideGroundShadow(); // user: no shadow under the hero in the menu
             cam.transform.position = Stage + new Vector3(def.Id == HeroClass.Warrior ? WarriorShiftX : 0f, CameraHalfHeight - FeetAboveBottom, -10f);
             view.Show("idle", PortraitDir, frame, 0, 1f);
             cam.enabled = true;
@@ -74,6 +107,64 @@ namespace ZenoniaProto
         {
             cam.enabled = false;
             if (view != null) view.gameObject.SetActive(false);
+            if (rabbitRoot != null) rabbitRoot.SetActive(false);
+            if (deerRoot != null) deerRoot.SetActive(false);
+        }
+
+        // ---- the Cleric deer (still): pose 0 of its sheet, 309 px x 1.51 / 29 = ~16 units like the rabbit ----
+        GameObject deerRoot;
+        AstralDeerCleric deer;
+
+        bool ShowDeer()
+        {
+            if (deerRoot == null)
+            {
+                Texture2D sheet = Resources.Load<Texture2D>("Sprites/astral-kin/cleric-deer");
+                Shader shader = Resources.Load<Shader>("Shaders/AstralDeer");
+                if (sheet == null || shader == null || !shader.isSupported) return false;
+                deerRoot = new GameObject("Portrait_ClericDeer");
+                deerRoot.transform.SetParent(transform, false);
+                deerRoot.transform.position = Stage;
+                var body = new GameObject("Body").AddComponent<SpriteRenderer>();
+                body.transform.SetParent(deerRoot.transform, false);
+                deer = new AstralDeerCleric(body, sheet, RabbitPpu, shader);
+            }
+            if (view != null) view.gameObject.SetActive(false);
+            if (rabbitRoot != null) rabbitRoot.SetActive(false);
+            deerRoot.SetActive(true);
+            deer.ShowStill();
+            cam.transform.position = Stage + new Vector3(0f, CameraHalfHeight - FeetAboveBottom, -10f);
+            cam.enabled = true;
+            view = null;
+            return true;
+        }
+
+        // ---- the new Mechanic rabbit (still) ----
+        // Its idle frame is 398 px tall at size 1.16: ppu 29 makes it ~16 units, the height the paper doll has in this 32-unit-tall shot (StarJournalSpread.HeroBox).
+        const float RabbitPpu = 29f;
+        GameObject rabbitRoot;
+        AstralRabbitMechanic rabbit;
+
+        bool ShowRabbit()
+        {
+            if (rabbitRoot == null)
+            {
+                rabbitRoot = new GameObject("Portrait_MechanicRabbit");
+                rabbitRoot.transform.SetParent(transform, false);
+                rabbitRoot.transform.position = Stage;
+                var body = new GameObject("Body").AddComponent<SpriteRenderer>();
+                body.transform.SetParent(rabbitRoot.transform, false);
+                rabbit = AstralRabbitMechanic.Create(body, RabbitPpu);
+                if (rabbit == null) { Destroy(rabbitRoot); rabbitRoot = null; return false; }
+            }
+            if (view != null) view.gameObject.SetActive(false);
+            if (deerRoot != null) deerRoot.SetActive(false);
+            rabbitRoot.SetActive(true);
+            rabbit.ShowStill();
+            cam.transform.position = Stage + new Vector3(0f, CameraHalfHeight - FeetAboveBottom, -10f);
+            cam.enabled = true;
+            view = null; // Tick has no idle row to step for the still
+            return true;
         }
 
         /// <summary>Hidden-window review captures cannot rely on Unity's automatic camera rendering.</summary>
@@ -91,6 +182,11 @@ namespace ZenoniaProto
             view.Show("idle", PortraitDir, frame, 0, 1f);
         }
 
-        void OnDestroy() { if (texture != null) texture.Release(); }
+        void OnDestroy()
+        {
+            Camera.onPreRender -= BeforeRender;
+            Camera.onPostRender -= AfterRender;
+            if (texture != null) texture.Release();
+        }
     }
 }

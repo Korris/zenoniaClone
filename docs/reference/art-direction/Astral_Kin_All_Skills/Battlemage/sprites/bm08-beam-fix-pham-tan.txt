@@ -1,0 +1,667 @@
+BM08 Eclipse Cataclysm (đã vào game theo hybrid). Người dùng chê: tia chưởng đánh xuống dùng nguyên sprite T04 (ảnh t04-cataclysm-beam.png) nên nhìn cứng đơ, xấu. Ảnh: dải 6 khung trong game (trên: tụ ấn, dưới: tia rơi + giữ 480 ms do 5 lần nhảy dam, có rung màn hình) và 1 khung to lúc tia đứng. Cách code hiện tại: T04 là 1 SpriteRenderer, hiện dần từ trên xuống trong 45 ms, giữ nguyên hình ~730 ms (mỗi tick chỉ phồng nhẹ + chớp), rồi thu hẹp 45 % và mờ. Không có chuyển động bên trong cột. Ông là art director: chẩn đoán vì sao cứng, rồi đề xuất cách làm cụ thể cho Unity Built-in 2D (sprite + shader + particle), theo đúng hướng hybrid đã chốt (sprite cho hình, shader/transform cho chuyển động). Ghi rõ: (1) có cần vẽ lại / tách T04 thành mấy lớp (lõi, vỏ, dải xoắn, chân pha lê, ...) không, nếu có thì liệt kê từng mảnh, (2) chuyển động từng lớp theo ms (cuộn, xoắn, rung bề rộng, nhiễu biên...), (3) particle thêm gì, (4) timeline với 5 tick dam mỗi 120 ms. Nếu cần sheet mới thì vẽ luôn 1 sheet trên nền xanh lá #00FF00 phẳng, các mảnh cách nhau ≥ 48 px.
+Chỉnh sửa
+ChatGPT đã nói:
+
+Đã đọc world-art-direction-rules.md. Áp dụng đúng Cozy Fantasy Painterly Cel — Soft World-Integrated Edition, nguyên tắc Asset-First, giữ màu nhận diện Battlemage, chỉ đạt độ rực 95–100% tại điểm tác động, không dùng shader để che khuyết điểm của asset. 
+world-art-direction-rules(3).md
+
+BM08 — Eclipse Cataclysm V2: Living Astral Beam
+1. Chẩn đoán bản hiện tại
+
+Tôi đồng ý với người dùng. Tia chưởng hiện tại giống một cây cột pha lê phát sáng được dựng xuống đất, chứ chưa giống một dòng năng lượng khổng lồ đang giáng xuống liên tục từ thiên thể.
+
+Vấn đề nằm ở cả cấu trúc sprite tôi vẽ trước đó lẫn cách triển khai hiện tại.
+
+Tiêu chí
+
+	
+
+Điểm hiện tại
+
+
+
+
+Thiết kế nhật thực
+
+	
+
+9,0/10
+
+
+
+
+Thiết kế đại pháp trận
+
+	
+
+8,8/10
+
+
+
+
+Hình dáng tia chưởng
+
+	
+
+7,5/10
+
+
+
+
+Cảm giác chuyển động theo mô tả code
+
+	
+
+4,5/10
+
+
+
+
+Sức nặng Ultimate
+
+	
+
+7,0/10
+
+
+
+
+Hòa hợp với map
+
+	
+
+6,5/10
+
+
+
+
+Tổng thể
+
+	
+
+7,2/10
+
+Có 6 lỗi chính:
+
+Tất cả chi tiết bị đóng cứng vào T04: lõi sáng, vỏ năng lượng, dải xoắn, pha lê và chân nổ cùng nằm trên một sprite.
+
+Reveal không phải chuyển động năng lượng: hiện dần từ trên xuống trong 45 ms chỉ giải quyết lúc xuất hiện, không giải quyết hơn 700 ms tiếp theo.
+
+Dải xoắn đứng im: đây đáng lẽ là chi tiết thể hiện rõ nhất dòng ma lực đang chuyển động.
+
+Chân nổ bị đóng băng: pha lê giữ nguyên hình dáng quá lâu, giống vật thể rắn mọc lên từ đất.
+
+Lõi trắng quá rộng: cộng thêm flash và GroundCataclysm làm vùng va chạm cháy trắng, mất chi tiết tím vàng.
+
+Sai cảm giác chiều sâu: trong ảnh game, chân tia trông như đang đặt trên mặt tảng đá, trong khi pháp trận nằm dưới đất. Cần kiểm tra lại pivot, sorting và vị trí tâm tác động.
+
+Quyết định: bỏ T04 nguyên khối khỏi bản production. Vẽ lại thành các lớp độc lập. Không bỏ hướng hybrid để quay về làm toàn bộ bằng shader.
+
+2. Sprite sheet mới — BM08 Beam Components V2
+
+Giữ nguyên EclipseCore, EclipseOrbit, GrandAstralSeal và các asset BM08 khác. Chỉ thay cấu trúc tia chưởng và chân va chạm.
+
+Sơ đồ cấu trúc ghép lớp trong Unity, không phải hình sprite hoàn chỉnh.
+
+Cần vẽ mới 8 mảnh, mỗi mảnh đảm nhận một chức năng riêng.
+
+ID / Tên sprite
+
+	
+
+Hình dáng cần vẽ
+
+	
+
+Pivot
+
+
+
+
+B01 BeamCore
+
+	
+
+Lõi năng lượng thẳng đứng, kem sáng pha lavender, hẹp, không xoắn
+
+	
+
+Giữa đáy
+
+
+
+
+B02 BeamMantle
+
+	
+
+Vỏ cột tím violet, vân năng lượng dọc, mép bất quy tắc nhẹ, không có lõi trắng
+
+	
+
+Giữa đáy
+
+
+
+
+B03 EnergyStreak
+
+	
+
+Một vệt năng lượng dọc dài, thuôn nhọn, dùng lặp nhiều lần
+
+	
+
+Giữa
+
+
+
+
+B04 HelixRibbon
+
+	
+
+Một dải lụa ma lực tím viền vàng kem, cong chữ S, không dính cột
+
+	
+
+Giữa
+
+
+
+
+B05 ImpactCrown
+
+	
+
+Chùm pha lê bung từ chân tia, không có cột, không có vòng đất
+
+	
+
+Giữa đáy
+
+
+
+
+B06 ImpactFlare
+
+	
+
+Ánh chớp hình sao dẹt, lõi kem ấm, viền tím
+
+	
+
+Tâm
+
+
+
+
+B07 ImpactArc
+
+	
+
+Một cung năng lượng cong khoảng 120°, dùng để bung và xoay quanh chân
+
+	
+
+Tâm hình học của vòng
+
+
+
+
+B08 EnergyShard
+
+	
+
+Một mảnh pha lê tím dài, có mặt cắt rõ, dùng làm particle
+
+	
+
+Giữa
+
+Không vẽ chết sao vàng, dải xoắn hoặc vụ nổ vào BeamCore và BeamMantle nữa.
+
+3. Chuyển động từng lớp trong Unity Built-in 2D
+
+Đặt tất cả thành phần dưới một BeamRoot, neo cố định tại tâm tác động. Các lớp trên không được tự trôi khỏi trục chính.
+
+Lớp
+
+	
+
+Chuyển động đề xuất
+
+
+
+
+B01 Core
+
+	
+
+Reveal từ trên xuống 55 ms. Sau đó dòng sáng cuộn xuống liên tục. Bề rộng dao động ±8–12%, chu kỳ 90–140 ms.
+
+
+
+
+B02 Mantle
+
+	
+
+UV scroll xuống 1,5–2,2 lần chiều dài texture/giây đối với phần vân lặp. Nhiễu biên 3–6% bề rộng, thay đổi liên tục.
+
+
+
+
+B03 Streak
+
+	
+
+6–10 vệt sáng chạy từ thiên thể xuống đất, mỗi vệt đi hết cột trong 100–180 ms, lệch pha nhau.
+
+
+
+
+B04 Helix
+
+	
+
+2–3 dải xoắn chuyển động quanh trục, một vòng 280–380 ms. Có đoạn đi trước, đoạn đi sau cột.
+
+
+
+
+B05 Crown
+
+	
+
+Bung từ 35% lên 115% trong 60 ms, co về 75% trong 90 ms. Mỗi tick phát một nhịp bung nhỏ.
+
+
+
+
+B06 Flare
+
+	
+
+Chớp 25–35 ms tại mỗi tick. Tick cuối mạnh nhất, không giữ trắng liên tục.
+
+
+
+
+B07 Arc
+
+	
+
+Bung từ tâm ra ngoài trong 100–160 ms, xoay 20–40° rồi dissolve theo chiều dài cung.
+
+
+
+
+B08 Shard
+
+	
+
+Bắn từ chân tia chếch lên và ra ngoài, xoay tự do, thu nhỏ và tan.
+
+Shader cần triển khai
+
+Không cần Shader Graph, URP hay VFX Graph. Dùng custom shader ShaderLab/HLSL tương thích Built-in Pipeline.
+
+Các property đề xuất:
+
+Property
+
+	
+
+Chức năng
+
+
+
+
+_Reveal
+
+	
+
+Mở tia từ trên xuống
+
+
+
+
+_FlowTime
+
+	
+
+Điều khiển dòng năng lượng
+
+
+
+
+_FlowSpeed
+
+	
+
+Tốc độ cuộn vân
+
+
+
+
+_EdgeNoise
+
+	
+
+Dao động biên cột
+
+
+
+
+_WidthPulse
+
+	
+
+Co giãn bề rộng theo tick
+
+
+
+
+_Dissolve
+
+	
+
+Tan theo hướng và noise
+
+
+
+
+_Opacity
+
+	
+
+Điều khiển alpha từng lớp
+
+
+
+
+_Flash
+
+	
+
+Xung sáng ngắn khi gây damage
+
+Lưu ý kỹ thuật quan trọng: không cuộn UV trực tiếp toàn bộ sprite cột. Việc đó sẽ làm đầu và chân sprite lặp lại giữa thân, tạo đường nối xấu. Giữ silhouette cố định, chỉ cuộn texture vân bên trong mask. Texture vân lặp có thể trích và xử lý từ B03.
+
+Dải xoắn không nên chỉ dùng Transform.Rotate() quanh trục Z vì sẽ biến thành một vòng quay phẳng. Nên dùng mesh ribbon đơn giản chạy theo đường helix chiếu lên mặt phẳng 2D, lấy texture B04 làm chất liệu, tách phần trước và sau theo pha.
+
+Blend và ánh sáng
+
+BeamMantle, pha lê, dải xoắn: Alpha Blend hoặc Premultiplied Alpha.
+
+Core: Alpha Blend làm thân chính, thêm một lớp additive hẹp nếu cần.
+
+Flash và sao sáng: Additive có giới hạn.
+
+Không bloom toàn màn hình.
+
+Không thay đổi màu map hoặc nhân vật.
+
+Palette đề xuất: tím sâu #502B85, tím chính #A250C2, lavender #D6A0FF, vàng tinh tú #FFD17A, lõi sáng kem #FFF1D8.
+
+Ultimate phải mạnh nhờ chuyển động, kích thước và nhịp tác động, không phải nhờ tăng trắng toàn bộ hiệu ứng.
+
+4. Timeline 5 tick damage — mỗi 120 ms
+
+Lấy t = 0 là thời điểm damage tick đầu tiên. Giữ nguyên thời điểm cast, gameplay và damage hiện có; các mốc trước va chạm dưới đây là đề xuất cho phần visual.
+
+Timeline BM08 V2
+5 tick trải dài 480 ms. Sau tick cuối, tia kết thúc thay vì tiếp tục đứng im.
+
+Thời điểm
+
+	
+
+Hành động
+
+
+
+
+−200 đến −55 ms
+
+	
+
+Thiên thể nén năng lượng, các hạt sáng bị hút vào tâm dưới của nhật thực.
+
+
+
+
+−55 đến 0 ms
+
+	
+
+Tia giáng xuống từ thiên thể.
+
+
+
+
+0 ms — Tick 1
+
+	
+
+Va chạm đầu tiên, chân pha lê bung mạnh, bề rộng tia 100%.
+
+
+
+
+35–120 ms
+
+	
+
+Dòng ma lực chảy liên tục, tia co nhẹ, dải xoắn tiếp tục chạy.
+
+
+
+
+120 ms — Tick 2
+
+	
+
+Xung bề rộng 108%, flash ngắn, bắn thêm pha lê.
+
+
+
+
+240 ms — Tick 3
+
+	
+
+Xung 112%, sóng năng lượng lan từ chân tia.
+
+
+
+
+360 ms — Tick 4
+
+	
+
+Xung 116%, năng lượng dồn về tâm.
+
+
+
+
+480 ms — Tick 5
+
+	
+
+Xung 125%, cú nổ kết liễu, shockwave lớn nhất.
+
+
+
+
+510–590 ms
+
+	
+
+Ngắt nguồn từ thiên thể, phần tia còn lại tiếp tục chảy xuống đất.
+
+
+
+
+590–720 ms
+
+	
+
+Lõi thu hẹp, vỏ tan theo hướng từ trên xuống kết hợp noise.
+
+
+
+
+720–950 ms
+
+	
+
+Chỉ còn bụi sao, mảnh pha lê và dư âm pháp trận.
+
+Giữ hình dáng nhận diện rõ trong ít nhất 150 ms đầu, nhưng giữ hình không đồng nghĩa với đứng im. Silhouette vẫn đẹp trong khi năng lượng bên trong luôn chảy.
+
+Damage event phải là nguồn kích hoạt xung VFX, không dùng animation VFX để quyết định thời điểm gây damage.
+
+5. Particle bổ sung
+
+Particle
+
+	
+
+Số lượng
+
+	
+
+Lifetime
+
+	
+
+Chuyển động
+
+
+
+
+Dòng sáng trong cột
+
+	
+
+6–10 đồng thời
+
+	
+
+100–180 ms
+
+	
+
+Lao thẳng xuống
+
+
+
+
+Pha lê bung
+
+	
+
+3–5/tick
+
+	
+
+180–320 ms
+
+	
+
+Bắn chếch lên, xoay
+
+
+
+
+Sao vàng
+
+	
+
+2–3/tick
+
+	
+
+200–400 ms
+
+	
+
+Bay ra ngoài, nhấp nháy
+
+
+
+
+Bụi tím
+
+	
+
+4–6/tick
+
+	
+
+250–450 ms
+
+	
+
+Tản sát mặt đất
+
+
+
+
+Mảnh kết liễu
+
+	
+
+8–12 ở tick cuối
+
+	
+
+300–500 ms
+
+	
+
+Bung mạnh theo bán kính
+
+Dùng ParticleSystem pooling, giới hạn khởi điểm khoảng 60–80 particle sống đồng thời mỗi lần cast. Ảnh hiện tại hiển thị 42 FPS nên cần đo lại overdraw và GPU frame time, không mặc định càng nhiều lớp càng đẹp.
+
+6. Hai lỗi phụ Claude cần sửa cùng lúc
+
+Đại pháp trận quá đặc: hiện giống một tấm thảm tím đặt trên cát. Đề xuất giữ nét vàng rõ, giảm riêng phần nền thiên hà xuống alpha 0,35–0,50 để còn nhìn thấy địa hình.
+
+Sorting chân tia: vòng đất và shockwave đặt ở GroundDecal, dưới prop và đơn vị. Cột tia và pha lê va chạm có sorting riêng theo điểm neo tác động. Không để toàn bộ prefab chung một SortingGroup khiến chân tia đè lên mặt tảng đá sai chiều sâu.
+
+Không thay đổi bán kính, damage, cooldown hoặc cơ chế Ultimate.
+
+7. Vẽ sheet thay thế T04
+
+Tên đề xuất: BM08_Cataclysm_Beam_Components_V2.png.
+
+Kích thước 1536 × 1024.
+
+Nền xanh lá thuần #00FF00.
+
+Hàng trên: B01, B02, B03, B04.
+
+Hàng dưới: B05, B06, B07, B08.
+
+Khoảng cách tối thiểu 48 px.
+
+Không chữ, nhãn, khung, không màu xanh lá trong asset.
+
+Các lớp hoàn toàn độc lập, không vẽ chồng lên nhau.
+
+Đây là bản thiết kế triển khai V2, chưa phải bản đã nghiệm thu. Mục tiêu sau khi ghép vào game là ≥9/10, cần kiểm tra cả video chuyển động trên Sunshore và Frost Hollow.
+
+Sheet V2 đã có đủ 8 mảnh độc lập để Claude triển khai tia chưởng động.
+
+Lưu ý khi import: kiểm tra khoảng cách 48 px, khử viền xanh và chuẩn hóa B04 thành texture ribbon trước khi chạy helix; không dùng nguyên dải chữ S rồi chỉ xoay sprite, vì sẽ lặp lại lỗi chuyển động cứng của V1.
+
+ChatGPT có thể mắc lỗi. Hãy kiểm tra thông tin quan trọng.
+Phản hồi mới nhất
+
+
+
+
+Tức thì

@@ -1,30 +1,58 @@
+using System.Linq;
 using Xunit;
 using ZenoniaProto.Rpg;
 
-/// <summary>Mounts (MountRules, 05/12/2026): 4-direction view snapping, sheet rows, speed while riding, what ends a ride.</summary>
+/// <summary>
+/// Mounts (MountRules, 05/12/2026; cut to one mount 24/12/2026): the live table is only the free Aurora Unicorn; the old lineup sits in MountRules.Legacy.
+/// Covers 4-direction view snapping, sheet rows, speed while riding, what ends a ride.
+/// </summary>
 public class MountRulesTests
 {
     [Fact]
-    public void FreeMountsThenShopMounts()
+    public void OnlyTheAuroraUnicornIsListed()
     {
-        Assert.Equal(new[] { "boar", "galebeak", "stag", "leon", "frostfang", "drake", "kirin" }, System.Array.ConvertAll(MountRules.All, m => m.Id));
-        Assert.Same(MountRules.All[0], MountRules.At(7));
-        Assert.Same(MountRules.All[6], MountRules.At(-1));
+        Assert.Equal(new[] { "aurora" }, System.Array.ConvertAll(MountRules.All, m => m.Id));
+        Assert.Equal("aurora", MountRules.DefaultId);
+        Assert.Same(MountRules.All[0], MountRules.At(8));
+        Assert.Same(MountRules.All[0], MountRules.At(-1));
+        Assert.Equal(0, MountRules.IndexOf("aurora"));
     }
 
     [Fact]
-    public void BoarIsFreeGaleAndStagCostGoldTheFourPremiumCostStarGem()
+    public void AuroraIsFreeAndNotPremium()
     {
-        foreach (MountDef m in MountRules.All)
+        MountDef aurora = MountRules.Get("aurora");
+        Assert.NotNull(aurora);
+        Assert.Equal("Aurora Unicorn", aurora.Name);
+        Assert.Equal("aurora-unicorn", aurora.Folder);
+        Assert.Equal(MountCurrency.Free, aurora.Currency);
+        Assert.Equal(0, aurora.Price);
+        Assert.False(aurora.IsPremium);
+    }
+
+    [Fact]
+    public void OldIdsAreNoLongerLookedUp()
+    {
+        foreach (string id in new[] { "boar", "galebeak", "stag", "leon", "frostfang", "drake", "kirin", "dragonite", "" })
         {
-            MountCurrency want = m.Id == "boar" ? MountCurrency.Free : m.Id == "galebeak" || m.Id == "stag" ? MountCurrency.Gold : MountCurrency.StarGem;
-            Assert.Equal(want, m.Currency);
-            Assert.Equal(m.Currency == MountCurrency.StarGem, m.IsPremium);
+            Assert.Null(MountRules.Get(id));
+            Assert.Equal(-1, MountRules.IndexOf(id));
         }
-        Assert.Equal(0, MountRules.Get("boar").Price);
-        Assert.Equal(50000, MountRules.Get("galebeak").Price);
-        Assert.Equal(50000, MountRules.Get("stag").Price);
-        foreach (string id in new[] { "leon", "frostfang", "drake", "kirin" }) Assert.Equal(990, MountRules.Get(id).Price);
+        Assert.Null(MountRules.Get(null));
+    }
+
+    [Fact]
+    public void LegacyTableKeepsTheOldLineupForReference()
+    {
+        Assert.Equal(new[] { "boar", "galebeak", "stag", "leon", "frostfang", "drake", "kirin" }, System.Array.ConvertAll(MountRules.Legacy, m => m.Id));
+        Assert.Equal(MountCurrency.Free, MountRules.Legacy[0].Currency);
+        Assert.Equal(MountCurrency.Gold, MountRules.Legacy[1].Currency);
+        Assert.Equal(MountRules.GoldMountPrice, MountRules.Legacy[1].Price);
+        foreach (MountDef m in MountRules.Legacy.Where(x => x.Currency == MountCurrency.StarGem))
+        {
+            Assert.True(m.IsPremium, m.Id);
+            Assert.Equal(990, m.Price);
+        }
     }
 
     [Fact]
@@ -69,11 +97,18 @@ public class MountRulesTests
     }
 
     [Fact]
-    public void NormalMountsAreThirtyPercentPremiumFortyPercent()
+    public void AuroraIsTheNormalThirtyPercentMount()
     {
-        foreach (string id in new[] { "boar", "galebeak", "stag" }) Assert.Equal(1.30, MountRules.SpeedMul(MountRules.Get(id)), 6);
-        foreach (string id in new[] { "leon", "frostfang", "drake", "kirin" }) Assert.Equal(1.40, MountRules.SpeedMul(MountRules.Get(id)), 6);
-        double edge = MountRules.SpeedMul(MountRules.Get("leon")) / MountRules.SpeedMul(MountRules.Get("boar")) - 1.0; // premium is only a little faster
+        // Free mount = normal bonus (+30 %); the +40 % premium bonus is only for Star Gem mounts
+        Assert.Equal(1.30, MountRules.SpeedMul(MountRules.Get("aurora")), 6);
+    }
+
+    [Fact]
+    public void PremiumIsOnlyAFewPercentFasterThanNormal()
+    {
+        // legacy premium vs legacy free boar: still the designed gap (06/12 user: "nhanh hơn một chút")
+        double edge = MountRules.SpeedMul(MountRules.Legacy[3]) / MountRules.SpeedMul(MountRules.Legacy[0]) - 1.0;
+        Assert.Equal(1.40, MountRules.SpeedMul(MountRules.Legacy[3]), 6);
         Assert.InRange(edge, 0.05, 0.10);
     }
 

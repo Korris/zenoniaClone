@@ -1,0 +1,37 @@
+Create Character "camp" screen - asset spec from ChatGPT (account 이은창, chat "Thiết kế nhân vật 6 class"
+https://chatgpt.com/c/6b27988a-a0e0-83ee-99a0-c1869cefa132), 21/12/2026. User: follow ChatGPT's guidance, draw in that chat.
+Concepts: docs/reference/character-camp/concept-c5-chatgpt.jpg (final Create Character: Cleric weaves a flower crown by the fire, gold arrow
+marks the chosen class) and concept-c1-chatgpt.jpg (Select Character, English).
+
+Plan (ChatGPT "muc 6"): background drawn once; each hero one sprite sheet 8-12 frames in a fixed camp activity (never stands up / moves);
+environment animated separately (flame flipbook, crab, smoke / embers / waves as Unity effects); UI separate (English text set in Unity).
+Changing class = only the gold arrow and the journal on the right change.
+
+Concept size 1670 x 941 = layout reference. Sizes = whole PNG; grid = columns x rows; pivot inside each cell from bottom-left (0,0) to top-right (1,1).
+
+#   Asset                                      PNG (px)    Frames / grid  Key       Pivot      FPS
+01  CC_Beach - clean camp background           1670x941    1 / 1x1        none      0.5,0.5    0
+02  CC_Cleric - weaving a flower crown         1536x1152   12 / 4x3       #FF00FF   0.5,0.1    6
+03  CC_Warrior - grilling a skewer on a log    1536x768    8 / 4x2        #00FF00   0.5,0.1    5
+04  CC_Battlemage - reading, turning pages     1536x1152   12 / 4x3       #00FF00   0.5,0.1    6
+05  CC_Mechanic - turning a gear               1536x768    8 / 4x2        #00FF00   0.5,0.1    6
+06  CC_Assassin - sleeping in the hammock      2048x640    8 / 4x2        #00FF00   0.5,0.1    4
+07  CC_Archer - giving a cake to the crab      1536x1152   12 / 4x3       #FF00FF   0.5,0.1    6
+08  CC_Arrow - gold arrow                      128x128     1              #FF00FF   0.5,0      0
+09  CC_Hearth - stones, wood, tripod, pot      384x384     1              #00FF00   0.5,0.1    0
+10  CC_Flame - fire under the pot              768x576     12 / 4x3       #00FF00   0.5,0.1    12
+11  CC_Crab - crab raising its claws           640x256     8 / 4x2        #00FF00   0.5,0.1    6
+12  CC_Journal - blank journal (right)         768x1024    1              #FF00FF   0.5,0.5    0
+13  CC_ClassArt - 6 illustrations on the book  1536x512    6 / 3x2        #FF00FF   0.5,0.5    0
+14  CC_Title - blank wooden plate              640x160     1              #FF00FF   0.5,0.5    0
+15  CC_Buttons - Back and dice                 256x128     2 / 2x1        #FF00FF   0.5,0.5    0
+16  CC_NameField - name input                  512x128     1              #FF00FF   0.5,0.5    0
+17  CC_CreateButton - create button            640x160     1              #FF00FF   0.5,0.5    0
+
+Unity assembly rules (ChatGPT):
+- Sheets read left to right, top row first. Keep the ground point fixed in every frame. Assassin: both hammock ends still, only the middle sways.
+- Props tied to a pose (log, hammock, flower basket, tool box, bow) are inside the hero sheet. The crab is separate (timed to take the cake).
+- Key colour is perfectly flat, no checkerboard; remove the key before display and check hair, ear and tail edges.
+- The arrow bobs by UI tween. Pot smoke, embers and sea waves are Unity effects. English text is separate (name, class, role).
+- CC_ClassArt and CC_Buttons are independent cells, not played in sequence.
+- 01 CC_Beach keeps the tent, palms, lamp, chest and shore; hero spots, hearth, crab and all UI are left empty so each layer can be toggled.

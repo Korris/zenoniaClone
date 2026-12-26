@@ -19,6 +19,7 @@ namespace ZenoniaProto
         const float StreamRisePx = 22f, StreamCritRisePx = 30f;
         const float LaneW = 58f, LaneNearY = 90f; // 720p px: lane spacing, vertical reach of a ladder for the neighbour check
         const float LaneGraceMs = 1000f;
+        const float FollowUnits = 8f; // world units a live ladder's target may move before the next number follows it
 
         /// <summary>Per monster hit by you: its ladder (Ladder = the monster itself, or a neighbour's when merged), where the ladder stands
         /// (world anchor + lane offset), until when it is live, and the biggest real hit (tiny-hit chip threshold).</summary>
@@ -38,6 +39,15 @@ namespace ZenoniaProto
             {
                 if (Stacks.Count > 64) PruneStacks(now);
                 st = NewStack(key, e.X, e.Y, now);
+            }
+            else if (ReferenceEquals(st.Ladder, key) && ((st.WX - e.X) * (st.WX - e.X) + (st.WY - e.Y) * (st.WY - e.Y)) > FollowUnits * FollowUnits)
+            {
+                // 26/12/2026 user ("đấm ngay lúc đánh nó ko hiện ở chỗ đánh"): steady hits keep a ladder alive, so a target that keeps moving
+                // (the sparring hero circling, a kiting monster) got its new numbers at the spot of the FIRST hit. A new hit this far away
+                // moves the ladder to the target; the numbers already up stay where they popped.
+                st.WX = e.X; st.WY = e.Y;
+                Camera c = instance != null && instance.cam != null ? instance.cam : Camera.main;
+                if (c != null) { Vector2 a = GuiPoint(c, e.X, e.Y) / (Screen.height / 720f); st.AnchorX = a.x; st.AnchorY = a.y; }
             }
             st.LiveUntilMs = Mathf.Max(st.LiveUntilMs, appear + MotionOf(ref e).LifeMs);
             Stacks[key] = st;

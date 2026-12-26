@@ -14,7 +14,13 @@ namespace ZenoniaProto
     public sealed partial class StarJournalBagSpread
     {
         const int GridCols = 7, GridRows = 5;
-        const float GridX = 619f, GridY = 232f, Cell = 56f, Step = 60f, ChipX = 621f, ChipW = 133f, ChipH = 34f, ChipGap = 6f;
+        // Two-page books: the old right-page numbers. Portrait notebook (explorer): the Bag sub-page is its own tighter layout, 444 units wide from x 607 (the Right root's original
+        // coordinates): [capacity .. Sort] row, 2 rows of filter chips, the 7 x 5 grid (50 / 54), [pager + gold + Star Gems] row, then the item card (BagCardY).
+        // (No shared `Ex` field: static initialisers of a partial class run in no fixed file order.)
+        static readonly float GridX = AstralJournalArt.Explorer ? 642f : 619f, GridY = AstralJournalArt.Explorer ? 178f : 232f,
+            Cell = AstralJournalArt.Explorer ? 50f : 56f, Step = AstralJournalArt.Explorer ? 54f : 60f,
+            ChipX = AstralJournalArt.Explorer ? 610f : 621f, ChipW = AstralJournalArt.Explorer ? 142f : 133f, ChipH = AstralJournalArt.Explorer ? 33f : 34f, ChipGap = 6f;
+        const float BagPageX = 607f, BagPageW = 444f, BagCardY = 490f, FootY = 450f;
         static readonly BagFilter[] Filters = { BagFilter.All, BagFilter.WeaponGroup, BagFilter.ArmorGroup, BagFilter.Accessory, BagFilter.Consumable, BagFilter.Material };
         static readonly string[] FilterNames = { "All", "Weapon", "Armor", "Accessory", "Consumable", "Material" };
         static readonly BagSort[] Sorts = { BagSort.BagOrder, BagSort.Rarity, BagSort.Level, BagSort.Type };
@@ -29,10 +35,11 @@ namespace ZenoniaProto
 
         void BuildGrid(RectTransform right)
         {
-            StarJournalDecor.Heading(right, "Bag", 643f, 77f, 158f, 60f, 52);
-            Image cap = U.Img(right, "Capacity", 818f, 98f, 96f, 36f, "pill-count", false);
-            capacity = U.Txt(cap.transform, "Text", 0f, 0f, 96f, 36f, "", 19, U.Text, TextAnchor.MiddleCenter, RoSoftTheme.ExtraBold);
-            Image sort = U.Img(right, "Sort", 924f, 95f, 95f, 41f, "btn-sort", true);
+            bool ex = AstralJournalArt.Explorer;
+            if (!ex) StarJournalDecor.Heading(right, "Bag", 643f, 77f, 158f, 60f, 52); // portrait: the sub-page chip already says "Bag"
+            Image cap = U.Img(right, "Capacity", ex ? 611f : 818f, ex ? 61f : 98f, 96f, ex ? 34f : 36f, "pill-count", false);
+            capacity = U.Txt(cap.transform, "Text", 0f, 0f, 96f, ex ? 34f : 36f, "", 19, U.Text, TextAnchor.MiddleCenter, RoSoftTheme.ExtraBold);
+            Image sort = U.Img(right, "Sort", ex ? 952f : 924f, ex ? 59f : 95f, 95f, ex ? 37f : 41f, "btn-sort", true);
             U.Img(sort.transform, "Icon", 12f, 10f, 20f, 21f, "icon-sort");
             Text st = U.OnButton(sort.transform, "Sort", 19);
             st.rectTransform.offsetMin = new Vector2(30f, 0f);
@@ -40,7 +47,7 @@ namespace ZenoniaProto
             for (int i = 0; i < Filters.Length; i++)
             {
                 int f = i;
-                chips[i] = U.Img(right, "Chip" + FilterNames[i], ChipX + (i % 3) * (ChipW + ChipGap), 150f + (i / 3) * 39f, ChipW, ChipH, "chip", true);
+                chips[i] = U.Img(right, "Chip" + FilterNames[i], ChipX + (i % 3) * (ChipW + ChipGap), (ex ? 100f : 150f) + (i / 3) * (ex ? 37f : 39f), ChipW, ChipH, "chip", true);
                 chipLabels[i] = U.Txt(chips[i].transform, "Label", 0f, 0f, ChipW, ChipH, FilterNames[i], 17, U.Text, TextAnchor.MiddleCenter, RoSoftTheme.ExtraBold);
                 U.Clickable(chips[i], () => PickFilter(Filters[f]));
             }
@@ -49,26 +56,31 @@ namespace ZenoniaProto
                 int c = i;
                 cells[i] = new StarJournalCell(right, "Cell" + i, GridX + (i % GridCols) * Step, GridY + (i / GridCols) * Step, Cell, Cell, "slot-item", () => OnCell(c));
             }
-            pager = UiKit.Rect(right, "Pager", 735f, 534f, 190f, 33f);
+            float pillW = ex ? 70f : 100f, pagerW = ex ? 148f : 190f;
+            pager = UiKit.Rect(right, "Pager", ex ? 611f : 735f, ex ? FootY : 534f, pagerW, 33f);
             U.Clickable(U.Img(pager, "Prev", 0f, 0f, 33f, 33f, "arrow-left", true), () => TurnBagPage(-1));
-            Image pill = U.Img(pager, "Pill", 45f, 0f, 100f, 33f, "pill-count", false);
-            pageLabel = U.Txt(pill.transform, "Text", 0f, 0f, 100f, 33f, "", 18, U.Text, TextAnchor.MiddleCenter, RoSoftTheme.ExtraBold);
-            U.Clickable(U.Img(pager, "Next", 157f, 0f, 33f, 33f, "arrow-right", true), () => TurnBagPage(1));
-            gold = Currency(right, "Gold", 670f, "coin");
-            gems = Currency(right, "Gems", 838f, "star-gem");
+            Image pill = U.Img(pager, "Pill", ex ? 39f : 45f, 0f, pillW, 33f, "pill-count", false);
+            pageLabel = U.Txt(pill.transform, "Text", 0f, 0f, pillW, 33f, "", 18, U.Text, TextAnchor.MiddleCenter, RoSoftTheme.ExtraBold);
+            U.Clickable(U.Img(pager, "Next", pagerW - 33f, 0f, 33f, 33f, "arrow-right", true), () => TurnBagPage(1));
+            gold = Currency(right, "Gold", ex ? 767f : 670f, "coin");
+            gems = Currency(right, "Gems", ex ? 905f : 838f, "star-gem");
             BuildSortCard(right);
         }
 
         static Text Currency(RectTransform right, string name, float x, string icon)
         {
-            Image pill = U.Img(right, name, x, 570f, 154f, 34f, "pill-currency", false);
+            bool ex = AstralJournalArt.Explorer;
+            float w = ex ? 132f : 154f, h = ex ? 33f : 34f;
+            Image pill = U.Img(right, name, x, ex ? FootY : 570f, w, h, "pill-currency", false);
             U.Img(pill.transform, "Icon", -4f, -4f, 42f, 42f, icon);
-            return U.Txt(pill.transform, "Value", 40f, 0f, 104f, 34f, "", 20, U.Text, TextAnchor.MiddleCenter, RoSoftTheme.ExtraBold);
+            Text value = U.Txt(pill.transform, "Value", 40f, 0f, w - 50f, h, "", 20, U.Text, TextAnchor.MiddleCenter, RoSoftTheme.ExtraBold);
+            if (ex) U.Fit(value, 12, 20); // 132 wide: a seven-digit amount shrinks instead of spilling
+            return value;
         }
 
         void BuildSortCard(RectTransform right)
         {
-            sortCard = U.Img(right, "SortCard", 808f, 142f, 216f, 218f, "card-dropdown", true, 0.5f).rectTransform;
+            sortCard = U.Img(right, "SortCard", AstralJournalArt.Explorer ? 833f : 808f, AstralJournalArt.Explorer ? 98f : 142f, 216f, 218f, "card-dropdown", true, 0.5f).rectTransform;
             for (int i = 0; i < SortNames.Length; i++)
             {
                 int row = i;

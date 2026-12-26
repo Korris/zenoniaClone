@@ -61,7 +61,8 @@ namespace ZenoniaProto
             else if (ClericBuffFx.Handles(def.Id)) ClericBuffFx.Cast(ctx);
             else if (ClericLightSkills.Handles(def.Id)) ClericLightSkills.Cast(ctx);
             else if (WarriorLightSkills.Handles(def.Id)) WarriorLightSkills.Cast(ctx);
-            else if (WizardLightSkills.Handles(def.Id)) WizardLightSkills.Cast(ctx); // bolts draw from SkillBolt (SkillBoltArt)
+            else if (BattlemageSkills.Handles(def.Id)) BattlemageSkills.Cast(ctx); // Astral Kin Battlemage BM01-BM08 (SkillTable.BattlemageSet)
+            else if (WizardLightSkills.Handles(def.Id)) WizardLightSkills.Cast(ctx); // old Ice Fist set; bolts draw from SkillBolt (SkillBoltArt)
             else if (MechanicLightSkills.Handles(def.Id)) MechanicLightSkills.Cast(ctx);
             else if (ArcherLightSkills.Handles(def.Id)) ArcherLightSkills.Cast(ctx); // bolts draw from SkillBolt (SkillBoltArt)
             else SkillChoreoCastHook.Play(ctx);
@@ -80,6 +81,6 @@ namespace ZenoniaProto
         }
 
         /// <summary>Loads the painted art of a class's skills ahead of the first cast (call when the hero spawns).</summary>
-        public static void Preload(string classId) { SkillVfx.Preload(classId); if (classId == "assassin") AssassinSkillArt.Preload(); if (classId == "mechanic") { DeployedTurret.Preload(); MechanicLightLook.Load(); } if (classId == ArcherLightSkills.ClassId) ArcherLightLook.Load(); }
+        public static void Preload(string classId) { SkillVfx.Preload(classId); if (classId == "assassin") AssassinSkillArt.Preload(); if (classId == "mechanic") { DeployedTurret.Preload(); MechanicLightLook.Load(); } if (classId == ArcherLightSkills.ClassId) ArcherLightLook.Load(); if (classId == "wizard" && SkillTable.BattlemageSet == BattlemageSkillSet.AstralKin) BattlemageSfx.Warm(); }
     }
 }

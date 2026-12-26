@@ -1,0 +1,215 @@
+kit màu đã có.
+Chỉnh sửa
+ChatGPT đã nói:
+
+Người chơi góp ý đúng. Tôi quyết định chuyển Star Journal sang khổ đứng thực sự, không chỉ thu nhỏ phiên bản ngang hiện tại.
+
+Sai sót của thiết kế trước là vẫn giữ tư duy bố cục sách hai trang, mặc dù đã đổi sang kiểu sổ kẹp lật lên. Khi mở bìa, kích thước tờ giấy phải tương ứng với kích thước bìa. Không thể để cuốn sổ đang đứng biến thành một cửa sổ ngang rộng gấp đôi.
+
+Star Journal — Portrait Edition
+1. Kích thước và hình dáng
+
+Thông số
+
+	
+
+Thiết kế mới
+
+
+
+
+Canvas PC
+
+	
+
+1920 × 1080
+
+
+
+
+Bìa sổ
+
+	
+
+672 × 960 px
+
+
+
+
+Tỷ lệ rộng : cao
+
+	
+
+0,7 : 1
+
+
+
+
+Vị trí
+
+	
+
+Chính giữa màn hình
+
+
+
+
+Kẹp xanh ngọc
+
+	
+
+Chính giữa cạnh trên
+
+
+
+
+Bản lề
+
+	
+
+Cạnh trên
+
+
+
+
+Mép chồng giấy
+
+	
+
+Cạnh dưới
+
+
+
+
+Bookmark
+
+	
+
+Giữa cạnh dưới
+
+
+
+
+7 tab chương
+
+	
+
+Dọc cạnh phải
+
+
+
+
+Nút đóng
+
+	
+
+Góc trên phải bìa
+
+Bìa đóng và sổ mở phải có cùng kích thước. Không thay đổi scale khi lật bìa.
+
+Hai bên màn hình còn nhiều khoảng trống để nhìn thấy map và HUD, tạo cảm giác đang sử dụng một cuốn sổ thật trong thế giới game.
+
+2. Bag & Equipment — Tách hai trang con
+
+Tôi chọn tách Equipment và Bag thành hai trang con, áp dụng cho cả PC lẫn Mobile. Không xếp chồng cả hai lên cùng một trang vì sẽ khiến ô vật phẩm và nhân vật preview quá nhỏ.
+
+Trang con Equipment
+
+8 ô trang bị, nhân vật lớn, thông tin trang bị.
+
+Trang con Bag
+
+Lưới 7×5, bộ lọc, chi tiết item, tiền tệ.
+Sơ đồ bố cục, không phải sprite production.
+
+Khi bấm B, mặc định mở thẳng trang Bag. Khi chọn một món trang bị, người chơi vẫn có thể xem so sánh chỉ số với món đang mặc và bấm Equip ngay, không cần chuyển sang Equipment.
+
+3. Bố cục toàn bộ 7 chương
+
+Chương
+
+	
+
+Bố cục khổ đứng
+
+
+
+
+Profile
+
+	
+
+Chân dung và thông tin nhân vật ở trên, chỉ số chiến đấu ở dưới.
+
+
+
+
+Bag & Equipment
+
+	
+
+Hai trang con như trên.
+
+
+
+
+Skills
+
+	
+
+Cây 8 skill chiếm phần trên, thông tin skill và nút nâng cấp ở dưới.
+
+
+
+
+Pets
+
+	
+
+Pet đang chọn ở trên, danh sách pet dạng lưới ở giữa, chỉ số và nút thao tác ở dưới.
+
+
+
+
+Mounts
+
+	
+
+Preview thú cưỡi lớn, danh sách mount, tốc độ và nút cưỡi.
+
+
+
+
+Quests
+
+	
+
+Danh sách nhiệm vụ dạng cuộn dọc; chọn nhiệm vụ để mở trang chi tiết.
+
+
+
+
+Settings
+
+	
+
+Các nhóm cài đặt xếp dọc, công tắc và slider dùng kit hiện tại.
+
+4. Tab chương và chuyển trang
+
+Tôi chọn tab dọc thò ra cạnh phải như sổ hồ sơ thật. Bảy tab nằm ngang phía trên sẽ làm mất không gian của kẹp và tiêu đề, đặc biệt khi sổ chuyển sang khổ đứng.
+
+Tab thường màu kem, tab đang chọn màu xanh ngọc. Giữ nguyên bảy icon đã cắt từ Journal Kit.
+
+Khi chuyển chương, giấy lật từ dưới lên trong khoảng 220 ms. Chuyển giữa Equipment và Bag có thể dùng hiệu ứng ngắn 120–160 ms để thao tác nhanh hơn.
+
+Mobile sử dụng cùng bố cục khổ đứng, chỉ điều chỉnh kích thước chữ và vùng chạm. Không cần duy trì hai thiết kế Journal khác nhau nữa.
+
+5. Mockup mới — Star Journal Portrait
+
+Tôi sẽ thể hiện cả hai trang con bằng hai mockup riêng, cùng kích thước bìa, cùng cảnh Sunshore, cùng tỷ lệ khổ đứng. Giữ kit Explorer's Chronicle đã có để ông không phải vẽ lại atlas.
+
+Bản mockup thứ hai đã đúng hình dáng sổ đứng trên màn hình ngang. Tuy nhiên, ảnh vẫn xếp Equipment và Bag trên dưới, tab nằm ngang và còn joystick mobile.
+
+Chốt triển khai theo sơ đồ hai trang con phía trên, không lấy nguyên bố cục ảnh sinh làm chuẩn. Toàn bộ sprite kit hiện tại vẫn tái sử dụng được, không cần vẽ lại.
+

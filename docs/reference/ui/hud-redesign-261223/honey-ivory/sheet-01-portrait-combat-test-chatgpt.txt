@@ -1,0 +1,186 @@
+trên sheet nền xanh lá.
+Chỉnh sửa
+ChatGPT đã nói:
+Honey & Ivory — Production Test Sheet 01
+
+Tôi chọn nhóm Portrait & Combat Essentials để thử trước. Đây là những mảnh xuất hiện thường xuyên nhất trên HUD, đủ để kiểm tra chất liệu mới khi ghép vào game mà chưa cần sửa hàng loạt atlas.
+
+Mã
+
+	
+
+Tên sprite
+
+	
+
+9-slice
+
+
+
+
+H01
+
+	
+
+Khung chân dung tròn, nguyệt quế và la bàn
+
+	
+
+Không
+
+
+
+
+H02
+
+	
+
+Khung Level trống
+
+	
+
+Có
+
+
+
+
+H03
+
+	
+
+Khung bảng HP/MP/EXP trống
+
+	
+
+Có
+
+
+
+
+H04
+
+	
+
+Nền thanh chỉ số trống, dùng chung
+
+	
+
+Có
+
+
+
+
+H05
+
+	
+
+HP Fill — hồng dâu
+
+	
+
+Có
+
+
+
+
+H06
+
+	
+
+MP Fill — xanh lam pastel
+
+	
+
+Có
+
+
+
+
+H07
+
+	
+
+EXP Fill — vàng mật ong
+
+	
+
+Có
+
+
+
+
+H08
+
+	
+
+Khung skill tròn, lòng rỗng
+
+	
+
+Không
+
+
+
+
+H09
+
+	
+
+Khung nhãn phím trống
+
+	
+
+Có
+
+Bảng màu production
+
+#CB9265
+
+Da caramel
+
+#FAF1E2
+
+Giấy kem ngà
+
+#FFF0D6
+
+Chỉ may
+
+#89634E
+
+Viền nâu
+
+#D9B47C
+
+Vàng mật ong
+
+#DB8291
+
+HP
+
+#83B5D7
+
+MP
+
+#DFC080
+
+EXP
+
+Quy cách vẽ:
+
+1536×1024, nền xanh lá #00FF00 phẳng tuyệt đối.
+
+Chín mảnh độc lập, cách nhau tối thiểu 48 px.
+
+Không chữ, số, chân dung hay icon skill gắn sẵn.
+
+Không bóng đổ ngoài sprite, không quầng sáng.
+
+Da vẽ tay mềm, đường chỉ may kem, vàng chỉ làm điểm nhấn mảnh.
+
+Không sử dụng navy, sage hoặc bất kỳ chi tiết màu xanh lá nào trên sheet này.
+
+Các mảnh có màu xanh lá như Auto ON sẽ được đưa sang sheet nền magenta riêng sau này.
+
+Tự chấm: mỹ thuật 9/10, kỹ thuật production 7/10. Tông Honey & Ivory đã đúng hướng, đủ để thử ghép vào game; tuy nhiên bảng HP/MP/EXP còn gắn sẵn thanh máu, thiếu fill độc lập, có mảnh thừa và khoảng cách một số sprite chưa đạt 48 px.
+

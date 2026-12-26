@@ -1,0 +1,446 @@
+Thiết kế thú cưỡi Astral Kin
+내가 한 말:
+world-art-direction-rules(20261224-043443).md
+문서
+Đọc và tuân thủ world-art-direction-rules.md trước khi làm. Đây là hình nhân vật Mechanic (thỏ, tộc thú Astral Kin) đang đứng ở bãi biển Sunshore trong game RPG 2D online của tôi. Hãy tạo cho tôi một HỆ THỐNG THÚ CƯỠI phù hợp với game này, theo ý bạn: bạn tự quyết định thú cưỡi gồm những gì, cách có được, phân bậc, chỉ số / lợi ích, cách hiển thị khi cưỡi (người cưỡi ngồi trên thú thế nào trong góc nhìn này), animation cần có, và cách nó gắn với tộc thú + thế giới cozy fantasy. Trả lời bằng tiếng Việt, rồi vẽ 1 concept: nhân vật Mechanic trong hình đang cưỡi một thú cưỡi tiêu biểu của hệ thống ngay trên bãi biển này, đúng góc nhìn và tỉ lệ trong game. Tự chấm concept, dưới 9 thì vẽ lại.
+4분 40초 작업함
+미리 보기
+ChatGPT 답변:
+Hệ thống thú cưỡi Astral Kin — Starbound Companions
+
+Mình đề xuất xây dựng hệ thống thú cưỡi thành một trong những tính năng sưu tầm và thể hiện cá tính quan trọng của game, bên cạnh trang phục, vũ khí và thú cưng.
+
+Điểm đặc trưng của hệ thống là mỗi thú cưỡi đều có quê hương, tính cách, câu chuyện và mối quan hệ riêng với người chơi.
+
+Concept phía trên là Tideback – Rùa Sóng Sunshore, thú cưỡi đầu tiên mình đề xuất cho game.
+
+1. Thế giới và nguồn gốc thú cưỡi
+
+Trong thế giới Astral Kin tồn tại những sinh vật được sinh ra từ năng lượng của các vì sao, gọi là Starbeast – Linh thú tinh tú.
+
+Chúng sinh sống ở những môi trường khác nhau và dần mang đặc điểm của vùng đất đó.
+
+Người chơi có thể kết bạn với chúng thông qua việc giải cứu, chăm sóc, hoàn thành nhiệm vụ và cùng nhau khám phá thế giới.
+
+Quy tắc thiết kế:
+
+Mọi chủng tộc và class đều sử dụng được mọi thú cưỡi.
+Thú cưỡi có hình thái động vật fantasy riêng biệt với tộc Astral Kin.
+Yên cưỡi sử dụng vải dệt, gỗ, kim loại, đá quý và vật liệu thực vật.
+Không sử dụng bộ phận động vật làm trang bị.
+Mỗi loài có biểu cảm, chuyển động và tính cách riêng.
+Thú cưỡi có thể được đặt tên.
+2. Bộ sưu tập thú cưỡi
+
+Mình sẽ thiết kế bộ đầu tiên gồm 12 loài.
+
+ID	Tên	Thiết kế	Khu vực	Bậc
+M01	Tideback	Rùa mai ngọc lam	Sunshore	Common
+M02	Puffalo	Trâu lông bông màu kem	Willowbrook	Common
+M03	Sproutling	Sinh vật tròn có mầm cây trên đầu	Willowbrook	Common
+M04	Coral Hopper	Ếch san hô chân lớn	Sunshore	Uncommon
+M05	Honeybee	Ong mật khổng lồ	Flower Garden	Uncommon
+M06	Biscuit Ram	Cừu bánh quy caramel	Sweet Citadel	Uncommon
+M07	Mochi Puff	Linh thú mochi mềm tròn	Sweet Citadel	Rare
+M08	Snowmallow	Gấu tuyết lông trắng xanh	Frost Hollow	Rare
+M09	Ember Drake	Rồng nhỏ dung nham	Volcanic Peak	Rare
+M10	Moonray	Cá đuối bay ánh trăng	Moonlight Lake	Epic
+M11	Cloud Whale	Cá voi mây	Sky Island	Epic
+M12	Astral Dragon	Rồng tinh tú	Celestial Realm	Legendary
+
+Các khu vực chưa có trong game là đề xuất cho những bản mở rộng sau.
+
+Bốn kiểu di chuyển
+Loại	Chuyển động	Đại diện
+Ground	Đi và chạy bằng chân	Tideback, Puffalo
+Bounce	Nhún và bật nhẹ	Mochi Puff
+Hover	Lơ lửng sát mặt đất	Moonray, Cloud Whale
+Wing	Bay thấp, vỗ cánh	Honeybee, Ember Drake
+
+Tất cả sử dụng chung hệ thống va chạm mặt đất. Thú bay vẫn phải đi theo đường hợp lệ trên bản đồ để tránh phá thiết kế khám phá và nhiệm vụ.
+
+3. Phân bậc và chỉ số
+
+Mình muốn giữ khoảng cách sức mạnh giữa các bậc tương đối nhỏ để người chơi vẫn có thể sử dụng thú cưỡi yêu thích đến cuối game.
+
+Bậc	Màu nhận diện	Tốc độ cơ bản cộng thêm	Tốc độ khi thân thiết tối đa
+Common	Trắng kem	25%	40%
+Uncommon	Xanh lá	30%	45%
+Rare	Xanh dương	35%	50%
+Epic	Tím	40%	55%
+Legendary	Vàng	45%	60%
+
+Các con số trên là thông số khởi điểm để cân bằng gameplay.
+
+Thú cưỡi không cộng ATK, DEF, HP, CRIT hoặc chỉ số PvP.
+
+Giá trị của thú cưỡi hiếm tập trung vào ngoại hình, chuyển động đặc biệt, khả năng khám phá và giá trị sưu tầm.
+
+Khả năng riêng — Travel Trait
+
+Mỗi loài có một đặc tính hỗ trợ hành trình.
+
+Thú cưỡi	Đặc tính
+Tideback	Giảm ảnh hưởng làm chậm trên cát và vùng nước nông được phép đi
+Puffalo	Tăng 8 ô hành lý nguyên liệu
+Sproutling	Phát hiện cây nguyên liệu ở gần
+Coral Hopper	Bật nhảy ngắn trên đường hợp lệ
+Honeybee	Phát hiện hoa và mật ong
+Biscuit Ram	Giảm ảnh hưởng làm chậm của địa hình kẹo
+Snowmallow	Giảm ảnh hưởng làm chậm trên tuyết
+Moonray	Phát hiện điểm câu cá đặc biệt
+Cloud Whale	Cho phép một thành viên tổ đội ngồi cùng
+Astral Dragon	Hiển thị dấu hiệu kho báu tinh tú ở gần
+
+Các đặc tính chỉ hoạt động khi đang cưỡi. Với hành lý mở rộng, vật phẩm vẫn được lưu an toàn sau khi xuống thú và chỉ được lấy ra qua kho thú cưỡi.
+
+4. Cách sở hữu thú cưỡi
+Thú cưỡi đầu tiên — Tideback
+
+Nhiệm vụ Lv.10 — The Little Lost Tideback
+
+Người chơi đến Sunshore và gặp một chú rùa nhỏ đang mắc kẹt trong đống lưới đánh cá cạnh bờ biển.
+
+Gỡ lưới cứu rùa.
+Thu thập 5 Sea Grass.
+Tìm 3 viên đá biển để sửa chiếc chuông dẫn đường.
+Dẫn rùa trở về đàn.
+Nhận được sự tin tưởng của một chú Tideback trưởng thành.
+Chế tạo yên cưỡi đầu tiên.
+
+Phần thưởng:
+
+Tideback.
+Basic Woven Saddle.
+Mở khóa Mount Collection.
+Mở khóa phím gọi thú cưỡi.
+
+Tổng thời gian nhiệm vụ khoảng 10–15 phút.
+
+Các nguồn sở hữu khác
+Nguồn	Phần thưởng
+Nhiệm vụ cốt truyện	Thú cưỡi cơ bản
+Nhiệm vụ ẩn	Loài đặc biệt từng vùng
+Danh vọng khu vực	Thú cưỡi đặc trưng của bản đồ
+Dungeon	Mảnh tinh tú để mở khóa thú
+World Boss	Nguyên liệu triệu hồi thú hiếm
+Sự kiện theo mùa	Ngoại hình giới hạn
+Thành tựu	Thú cưỡi danh dự
+Cash Shop	Skin, yên, phụ kiện và hiệu ứng trang trí
+
+Mình khuyến nghị tất cả các loài có lợi ích gameplay đều có cách sở hữu miễn phí.
+
+5. Hệ thống thân thiết — Bond Level
+
+Thú cưỡi càng đồng hành lâu càng thân thiết với người chơi.
+
+Bond	Danh hiệu	Mở khóa
+1	Acquainted	Cưỡi cơ bản
+2	Friendly	Animation tương tác
+3	Trusted	Tốc độ +5%
+4	Companion	Travel Trait
+5	Close Friend	Tùy chỉnh màu yên
+6	Loyal	Tốc độ +5%
+7	Best Friend	Animation đặc biệt
+8	Soulmate	Phụ kiện riêng
+9	Starbound	Tốc độ +5%
+10	Eternal Bond	Ngoại hình tinh tú độc quyền
+Hoạt động tăng thân thiết
+Di chuyển và khám phá địa điểm mới.
+Cho ăn món yêu thích.
+Vuốt ve.
+Chải lông hoặc vệ sinh mai.
+Hoàn thành nhiệm vụ đồng hành.
+Nghỉ ngơi tại khu cắm trại.
+
+Không giảm điểm thân thiết khi người chơi nghỉ game. Thú cưỡi cũng không bị chết hoặc mất vì quên cho ăn.
+
+6. Thiết kế chi tiết M01 — Tideback
+Hồ sơ
+Thuộc tính	Nội dung
+Tên	Tideback
+Tên tiếng Việt	Rùa Sóng
+Loài	Coastal Starbeast
+Khu vực	Sunshore Beach
+Bậc	Common
+Kiểu di chuyển	Ground
+Tính cách	Hiền lành, tò mò, thích ngủ
+Thức ăn	Sea Grass
+Tốc độ	+25% đến +40%
+Đặc tính	Beach Walker
+Biểu tượng	Ngôi sao vàng bốn cánh
+Ngôn ngữ thiết kế
+
+Mình chọn rùa làm thú cưỡi đầu tiên vì ba lý do.
+
+Mai rùa tạo ra mặt phẳng tự nhiên để đặt yên và người cưỡi.
+Màu xanh ngọc liên kết với nước biển Sunshore, đồng thời bổ trợ cho màu cam vàng của Mechanic.
+Dáng thấp, chân ngắn giúp hạn chế che khuất những người chơi khác trong game online.
+Bảng màu
+Bộ phận	Màu chủ đạo
+Mai rùa	#65BDBB
+Vùng sáng trên mai	#A4DDD2
+Vùng tối trên mai	#427E83
+Da rùa	#91B982
+Cằm và bụng	#F1D9A8
+Yên dệt	#C99759
+Kim loại vàng	#DDB66F
+Viền mai	#456E70
+
+Phong cách giữ đúng Cozy Fantasy Painterly Cel — Soft World-Integrated.
+
+Mai rùa chia thành những mảng lớn, viền theo màu chất liệu, ánh sáng kem ấm, không phát sáng toàn thân. Chi tiết trên thú cưỡi ít hơn Mechanic để khuôn mặt nhân vật vẫn thu hút ánh nhìn đầu tiên.
+
+7. Cách hiển thị người cưỡi trong game
+
+Đây là phần quan trọng nhất của hệ thống về mặt mỹ thuật.
+
+7.1. Tỉ lệ
+
+Trong ảnh gốc 1920 × 1080, Mechanic cao khoảng 228 px tính cả tai.
+
+Mình đề xuất thông số sau cho cùng mức camera.
+
+Thành phần	Kích thước mục tiêu
+Mechanic đứng	228 px
+Mechanic trong tư thế ngồi	185–200 px
+Chiều rộng Tideback	190–215 px
+Chiều cao Tideback	115–135 px
+Tổng chiều cao khi cưỡi	285–310 px
+Tỉ lệ so với đứng	1,25–1,36 lần
+Kích thước đầu nhân vật	Giữ nguyên
+
+Các thông số này được quy đổi theo camera của ảnh tham chiếu. Khi đưa vào Unity cần tính theo chiều cao hero thực tế ở từng mức zoom.
+
+7.2. Tư thế theo bốn hướng
+Hướng	Tư thế người cưỡi
+Down ↓	Hai chân dang sang hai bên mai, đầu gối gập, hai tay giữ tay vịn, thấy rõ mặt rùa
+Right →	Thân nghiêng nhẹ về trước, thấy rõ một chân gần camera, chân còn lại bị mai che một phần
+Up ↑	Thấy lưng, đuôi thỏ, phần sau yên và mai rùa, đầu rùa nhô ra phía trước
+Left ←	Vẽ riêng để giữ đúng vị trí búa, tai và các phụ kiện bất đối xứng
+Xử lý vũ khí của sáu class
+Class	Vị trí vũ khí khi cưỡi
+Warrior	Kiếm gắn chéo sau lưng
+Battlemage	Trượng đặt dọc cạnh yên
+Archer	Cung đặt sau lưng
+Assassin	Hai dao tra vào bao bên hông
+Cleric	Trượng đặt nghiêng cạnh yên
+Mechanic	Búa gắn vào giá bên phải yên
+
+Khi cưỡi, cả hai tay có thể thực hiện animation điều khiển hoặc tương tác với thú.
+
+Chi tiết riêng cho tộc thú
+Tai thỏ rung nhẹ khi chạy.
+Đuôi cáo và sói thả về phía sau yên.
+Bờm sư tử chuyển động theo nhịp cưỡi.
+Tai mèo giật nhẹ khi thú dừng đột ngột.
+Yên có khoảng trống dành cho đuôi của từng chủng tộc.
+8. Hệ thống animation
+Animation bắt buộc
+Animation	Frame	FPS	Kiểu
+Idle	8	6	Loop
+Walk	8	8	Loop
+Run	8	12	Loop
+Mount	6	12	One-shot
+Dismount	6	12	One-shot
+Start Move	3	12	One-shot
+Stop Move	3	12	One-shot
+Special Idle	12	6	One-shot
+Interact	12	8	One-shot
+Summon	8	12	One-shot
+Dismiss	8	12	One-shot
+
+Vẽ đủ bốn hướng cho các chuyển động có hướng.
+
+Animation riêng của Tideback
+Idle
+Rùa hít thở nhẹ.
+Đầu nhô ra rồi thu vào một chút.
+Chớp mắt.
+Mechanic ngồi nhún theo nhịp thở.
+Tai thỏ chuyển động trễ hơn thân một frame.
+Run
+
+Rùa chạy bằng những bước chân ngắn, nhanh và hơi lắc sang hai bên.
+
+Chân trước trái và chân sau phải phối hợp.
+Mai dao động lên xuống khoảng 2–3% chiều cao thú.
+Người cưỡi chuyển trọng tâm theo mai.
+Búa rung nhẹ trong giá đỡ.
+Cát bắn ra phía sau bằng particle nhỏ.
+Special Idle 01 — Buồn ngủ
+
+Rùa từ từ rụt đầu vào mai và ngủ gật. Mechanic cúi xuống nhìn, sau đó gõ nhẹ lên mai. Rùa giật mình thò đầu ra.
+
+Special Idle 02 — Gặp cua
+
+Khi đứng gần một chú cua ở Sunshore, rùa nghiêng đầu nhìn cua. Cua giơ càng, rùa rụt đầu lại, Mechanic bật cười.
+
+Mình đặc biệt thích animation này vì có
+
+내가 한 말:
+Gửi thêm hình designa6animal.png: đây là 6 nhân vật / 6 class hiện tại của game (hàng trên: Warrior sư tử xanh, Battlemage mèo tím, Archer cáo cam; hàng dưới: Assassin sói xám, Cleric hươu, Mechanic thỏ). Dựa vào cả 6 nhân vật này, hãy rà lại hệ thống thú cưỡi bạn vừa đề xuất cho hợp lí với từng tộc / class (cỡ thú so với từng nhân vật, cách ngồi với đuôi / tai / áo choàng / vũ khí khác nhau, có thú hợp class nào không), chỉnh lại những gì cần, rồi vẽ 1 bảng concept 6 nhân vật đều đang cưỡi thú cùng góc nhìn trong game. Tự chấm, dưới 9 thì vẽ lại.
+미리 보기
+내가 한 말:
+Dừng hướng mỗi class một thú. Người chơi chốt: THÚ CƯỠI XÀI CHUNG, mọi class / tộc đều cưỡi được mọi thú (không khoá theo class). Hãy chỉnh lại hệ thống theo hướng đó: một bộ yên / cách ngồi chung để cả 6 nhân vật (đuôi, tai, áo choàng, vũ khí khác nhau) đều ngồi vừa trên cùng một thú, vũ khí cất gọn khi cưỡi. Và DESIGN THÊM NHIỀU THÚ CƯỠI KHÁC (khoảng 10-12 con, đủ các bậc từ thường tới hiếm / huyền thoại, hợp thế giới cozy fantasy và các vùng map). Trả lời bằng tiếng Việt: bảng danh sách thú (tên, bậc, cách có, nét nhận diện), rồi vẽ 1 bảng concept toàn bộ thú cưỡi đứng cạnh nhau cùng góc nhìn trong game, và 1 hình chứng minh xài chung: cùng một thú với vài nhân vật khác nhau ngồi lên. Tự chấm, dưới 9 thì vẽ lại.
+2m 14s 동안 처리함
+편집
+ChatGPT 답변:
+Hệ thống thú cưỡi Astral Kin — V2.0
+
+Chốt nguyên tắc: mọi nhân vật đều có thể cưỡi mọi thú, không giới hạn class, tộc hay giới tính.
+
+Thú cưỡi sẽ là những người bạn đồng hành trong thế giới Astral Kin. Người chơi kết bạn, chăm sóc và cùng chúng khám phá thế giới.
+
+1. Danh sách 12 thú cưỡi
+
+Thứ tự tương ứng với bảng concept đầu tiên phía trên, từ trái sang phải.
+
+STT	Tên Việt / English	Bậc	Cách sở hữu	Đặc điểm
+01	Rùa Sóng — Waveback	🟢 Thường	Nhiệm vụ cứu rùa Sunshore	Mai xanh ngọc, viền sóng
+02	Lợn Mầm — Sproutpig	🟢 Thường	Nhiệm vụ nông trại	Mầm cây trên đầu
+03	Vịt Bánh Mì — Butterduck	🟢 Thường	Giao bánh ở làng	Cánh bánh mì vàng
+04	Ếch Sen — Lotus Hopper	🔵 Không thường	Khôi phục ao sen	Lá sen và nụ hoa
+05	Cua Đào — Peachclaw	🔵 Không thường	Sửa cầu cảng Sunshore	Hai càng tròn màu đào
+06	Ốc Quế — Cinnamon Roll	🔵 Không thường	Nhiệm vụ Sweet Citadel	Vỏ bánh quế xoắn
+07	Bò Tuyết — Frost Yak	🟣 Hiếm	Cứu đàn thú Frost Hollow	Lông trắng, sừng băng
+08	Cá Đuối Mây — Cloudray	🟣 Hiếm	Khám phá bí mật Sunshore	Lướt nhẹ trên mặt đất
+09	Tê Tê Hạt Dẻ — Chestnut Pangolin	🟣 Hiếm	Phục hồi rừng hạt dẻ	Vảy đồng hình quả thông
+10	Long Trà — Camellia Drake	🟠 Huyền thoại	Hoàn thành bộ sưu tập Sweet Citadel	Rồng ngọc và hoa trà
+11	Kỳ Lân Cực Quang — Aurora Unicorn	🟠 Huyền thoại	Khám phá đài sao Frost Hollow	Bờm cực quang, sừng xoắn
+12	Kình Tinh Tú — Astral Whale	🟠 Huyền thoại	Hoàn thành nhật ký khám phá bốn vùng	Chòm sao và trăng vàng
+2. Một bộ yên chung cho toàn bộ game
+
+Bảng concept thứ hai chứng minh cả sáu nhân vật có thể sử dụng cùng một Rùa Sóng.
+
+Yên chung mang tên Starlight Saddle, gồm:
+
+Đệm yên bằng vải và sợi thực vật.
+Tay vịn hình vòng cung cho cả hai tay.
+Huy hiệu ngôi sao bốn cánh của Astral Kin.
+Khoảng trống phía sau dành cho đuôi.
+Hai bên yên thấp để chân nhân vật buông tự nhiên.
+Xử lý sáu nhân vật
+Nhân vật	Điều chỉnh khi cưỡi
+Warrior	Áo choàng mở sang hai bên, đuôi sư tử cong ra sau, cất kiếm.
+Battlemage	Váy phủ hai bên yên, đuôi mèo cong lên, cất trượng.
+Archer	Đuôi cáo xòe lệch sang bên, cất cả cung và ống tên.
+Assassin	Khăn đỏ bay nhẹ, đuôi sói phía sau, cất hai dao.
+Cleric	Váy xếp trên đùi, giữ nguyên gạc và hoa, cất quyền trượng.
+Mechanic	Tai thỏ chuyển động nhẹ, đuôi tròn phía sau, cất búa.
+
+Cả sáu sử dụng cùng tư thế ngồi cơ bản, cùng vị trí tay và cùng độ mở chân.
+
+3. Tiêu chuẩn kích thước
+
+Lấy chiều cao nhân vật đứng là H, tính cả tai theo sprite gốc.
+
+Thành phần	Tỉ lệ đề xuất
+Chiều rộng thân thú	85–105% H
+Chiều cao thú kèm yên	55–70% H
+Chiều cao tổng khi cưỡi	130–145% H
+Chiều cao đầu nhân vật	Giữ nguyên 100%
+Chiều rộng tối đa kể cả vây	125% H
+
+Nếu hero cao 110 px trong game, tổng chiều cao khi cưỡi khoảng 143–160 px.
+
+Những thú có hình dạng đặc biệt như Cá Đuối Mây, Kình Tinh Tú và Kỳ Lân vẫn phải tuân thủ điểm đặt yên chung.
+
+4. Chỉ số và lợi ích
+
+Mình đề xuất tách độ hiếm của thú khỏi cấp kỹ năng cưỡi của người chơi. Như vậy người thích Rùa Sóng vẫn có thể sử dụng đến cuối game.
+
+Kỹ năng cưỡi	Tốc độ di chuyển	Mở khóa
+Cấp 1	+25%	Cưỡi thú
+Cấp 2	+35%	Chạy nhanh
+Cấp 3	+45%	Tự động di chuyển theo đường
+Cấp 4	+55%	Gọi thú nhanh
+Cấp 5	+65%	Chuyển đổi thú nhanh
+
+Tất cả thú đều hưởng chung cấp kỹ năng này.
+
+Độ hiếm quyết định phần sưu tập:
+
+Thường có animation cơ bản.
+Không thường có thêm động tác idle riêng.
+Hiếm có hiệu ứng di chuyển đặc trưng.
+Huyền thoại có animation triệu hồi, idle đặc biệt và hiệu ứng môi trường nhẹ.
+
+Không cộng ATK, DEF, HP hoặc chỉ số PvP từ độ hiếm thú.
+
+5. Cơ chế gameplay
+Nhấn M để gọi hoặc xuống thú.
+Giữ M để mở vòng chọn thú yêu thích.
+Tự động xuống thú khi sử dụng kỹ năng chiến đấu.
+Vũ khí xuất hiện trở lại khi xuống thú.
+Không cưỡi trong khu vực chiến đấu boss hoặc PvP.
+Thú bay thấp vẫn tuân thủ địa hình và vật cản.
+Người chơi có thể đặt tên, vuốt ve và cho thú ăn.
+
+Mỗi thú có thanh Thân thiết riêng để mở khóa biểu cảm, màu yên và động tác đặc biệt. Không giảm thân thiết khi người chơi nghỉ game.
+
+6. Animation cần sản xuất
+Animation	Frame	FPS	Kiểu
+Idle	6	6	Loop
+Walk	8	8	Loop
+Run	8	12	Loop
+Mount — lên thú	6	12	One-shot
+Dismount — xuống thú	6	12	One-shot
+Happy	8	8	One-shot
+Special Idle	12	8	One-shot
+Summon	8	12	One-shot
+
+Vẽ đủ bốn hướng Down, Right, Up, Left, đúng quy tắc mỹ thuật hiện tại.
+
+Mỗi loài có nhịp chuyển động riêng. Rùa bước chắc, ếch nhún, cua bước ngang, ốc trượt, cá đuối lượn và cá voi bồng bềnh. Phần người cưỡi chuyển động theo điểm neo của yên.
+
+7. Cấu trúc asset trong Unity
+
+Đây là phần quan trọng nhất để tiết kiệm công sản xuất.
+
+일반 텍스트
+MountedCharacter
+├── GroundShadow
+├── Mount_Back
+├── Rider_Tail
+├── Rider_Cape
+├── Saddle_Back
+├── Rider_Body
+├── Rider_Head
+├── Rider_Ears
+├── Mount_Front
+├── Saddle_Handle
+├── Rider_Hands
+└── Mount_VFX
+
+Mỗi thú có chung các điểm neo:
+
+SeatAnchor — vị trí ngồi.
+HandAnchor_L/R — vị trí hai tay.
+FootAnchor_L/R — vị trí hai chân.
+GroundAnchor — vị trí tiếp đất và Y-sort.
+
+Không cần vẽ riêng 72 bộ nhân vật cưỡi thú.
+
+Chỉ cần thiết kế 12 bộ thú và 6 bộ nhân vật ngồi cưỡi tương thích, sau đó ghép bằng các điểm neo. Những chi tiết như đuôi, áo choàng và tai được xử lý bằng layer riêng.
+
+8. Tự chấm hai concept
+Tiêu chí	12 thú cưỡi	6 nhân vật cưỡi chung
+Phù hợp Cozy Fantasy	9,5	9,5
+Đồng nhất nét vẽ	9,4	9,5
+Nhận diện từng loài / nhân vật	9,5	9,6
+Góc nhìn và tỉ lệ	9,0	9,2
+Khả năng dùng chung yên	9,0	9,6
+Khả năng triển khai thành sprite	9,0	9,2
+Tổng thể	9,2/10	9,4/10
+
+Hai concept đạt ngưỡng thiết kế. Đây là đánh giá trên hình tĩnh, vẫn cần kiểm tra bốn hướng, chuyển động và khả năng che khuất ở kích thước gameplay thực tế trước khi nghiệm thu asset.
+
+Mình đề xuất chọn Rùa Sóng làm thú cưỡi đầu tiên của Astral Kin, tặng miễn phí thông qua nhiệm vụ tại Sunshore. Dùng nó làm mẫu chuẩn để hoàn thiện hệ thống ngồi cưỡi của cả sáu nhân vật trước khi sản xuất 11 loài còn lại.
+
+ChatGPT는 실수할 수 있습니다. 중요한 정보는 확인하세요.
+최신 응답
+
+c
+
+6.3 Astra Medium

@@ -1,0 +1,600 @@
+Chỉ trả lời bằng chữ, chưa vẽ.
+ChatGPT đã nói:
+
+Tôi sẽ thiết kế mỗi concept có một cơ chế chuyển mục riêng, xuất phát từ chính vật liệu và cách hoạt động của vật thể đó, chứ không phải sáu bộ khung khác nhau nhưng đều dùng fade in/out giống nhau.
+
+Nguyên tắc chung: khung chính đứng yên, bảy nút chức năng không đổi vị trí. Nội dung mới xuất hiện trong vòng 60–100 ms, còn hiệu ứng trang trí có thể tiếp tục chạy đến 200–240 ms mà không khóa thao tác.
+
+1. Astral Loom — Khung dệt tinh tú
+
+Đặc trưng: dệt lại nội dung bằng sợi chỉ ma pháp.
+
+Khi chuyển mục, tấm vải không cuộn đi mà các sợi chỉ chạy ngang, đan thành nội dung mới ngay trên khung dệt.
+
+Minh họa nguyên lý chuyển nội dung.
+
+Thời gian
+
+	
+
+Chuyển động
+
+
+
+
+0–40 ms
+
+	
+
+Con thoi gỗ dịch nhẹ, nút được chọn sáng teal.
+
+
+
+
+40–100 ms
+
+	
+
+Các sợi chỉ quét ngang, nội dung cũ được thay thế.
+
+
+
+
+100–200 ms
+
+	
+
+Sợi chỉ cuối cùng căng lại, họa tiết thêu xuất hiện.
+
+Âm thanh: tiếng con thoi gỗ lướt nhẹ, kết thúc bằng tiếng dây căng rất nhỏ.
+
+Dấu ấn riêng từng mục:
+
+Mounts: họa tiết móng ngựa được thêu nhanh.
+
+Pets: dấu chân thú hình thành từ sợi chỉ.
+
+Skills: các sợi chỉ nối thành chòm sao.
+
+Bag: họa tiết đan ô vuông.
+
+Profile: huy hiệu nhân vật.
+
+Quests: đường hành trình thêu nét đứt.
+
+Settings: họa tiết bánh răng.
+
+Điểm hiệu ứng: 9,4/10. Độc đáo, có chất thủ công và tương đối dễ tối ưu trong Unity.
+
+2. Astral Waygate — Cổng không gian
+
+Đặc trưng: mở sang một chiều không gian khác.
+
+Khung cổng không di chuyển. Khi chọn chức năng, một làn sóng ma pháp chạy qua lòng cổng, thay thế nội dung như đang nhìn vào một căn phòng khác trong không gian tinh tú.
+
+Thời gian
+
+	
+
+Chuyển động
+
+
+
+
+0–30 ms
+
+	
+
+Phù ấn chức năng được kích hoạt.
+
+
+
+
+30–100 ms
+
+	
+
+Một dải sáng xanh ngọc quét qua lòng cổng, nội dung mới hiện ra.
+
+
+
+
+100–220 ms
+
+	
+
+Tinh thể hai bên phát sáng nhẹ rồi trở về bình thường.
+
+Âm thanh: tiếng tinh thể ngân ngắn kết hợp tiếng dịch chuyển không gian rất nhẹ.
+
+Dấu ấn riêng từng mục:
+
+Mounts: một vệt gió cong chạy qua cổng.
+
+Pets: các hạt sáng nhỏ tụ thành dấu chân thú.
+
+Skills: ba đến năm ngôi sao nối thành chòm sao.
+
+Bag: các đốm sáng tụ thành hình tinh thể.
+
+Profile: phù ấn hoàng đạo.
+
+Quests: vệt sao băng chỉ đường.
+
+Settings: vòng phù văn xoay một nấc.
+
+Điểm hiệu ứng: 9,6/10. Rất hợp thế giới Asteria, nhưng phải tiết chế ánh sáng để không giống hiệu ứng cast skill mỗi lần mở túi.
+
+3. Zodiac Tapestry — Thảm thêu hoàng đạo
+
+Đặc trưng: chuyển động của vải và họa tiết thêu.
+
+Khi đổi mục, một gợn sóng nhẹ chạy từ trên xuống dưới tấm thảm. Nội dung thay đổi theo đường gợn sóng, tạo cảm giác tấm vải ma pháp đang biến đổi hình thêu.
+
+Thời gian
+
+	
+
+Chuyển động
+
+
+
+
+0–40 ms
+
+	
+
+Huy hiệu thêu được chọn lõm nhẹ xuống.
+
+
+
+
+40–100 ms
+
+	
+
+Gợn vải chạy xuống, nội dung mới xuất hiện.
+
+
+
+
+100–180 ms
+
+	
+
+Tua rua dưới thảm đung đưa nhẹ rồi dừng.
+
+Âm thanh: tiếng vải mềm phất nhẹ, kết hợp một tiếng chuông đồng nhỏ.
+
+Dấu ấn riêng từng mục:
+
+Mounts: họa tiết gió chạy dọc viền thảm.
+
+Pets: dấu chân thú thêu nổi.
+
+Skills: các đường thêu hoàng đạo sáng lên.
+
+Bag: hoa văn hình thoi.
+
+Profile: huy hiệu gia tộc.
+
+Quests: đường chỉ đỏ tượng trưng hành trình.
+
+Settings: họa tiết đối xứng cơ khí.
+
+Điểm hiệu ứng: 9,2/10. Mềm mại, dễ chịu và ít gây mệt mắt nhất trong sáu concept.
+
+4. Astral Cabinet — Tủ hành trang ma pháp
+
+Đặc trưng: các ngăn tủ cơ khí tự sắp xếp lại.
+
+Không đóng rồi mở hai cánh cửa mỗi lần đổi mục. Hai cánh cửa giữ nguyên, chỉ các khay bên trong trượt nhẹ như một chiếc tủ có khả năng tự thay đổi cấu trúc.
+
+Thời gian
+
+	
+
+Chuyển động
+
+
+
+
+0–30 ms
+
+	
+
+Nút đồng được nhấn xuống.
+
+
+
+
+30–100 ms
+
+	
+
+Khay cũ dịch 16 px, khay mới trượt vào.
+
+
+
+
+100–180 ms
+
+	
+
+Các chốt đồng khớp vào vị trí, chuyển động dừng.
+
+Âm thanh: tiếng gỗ trượt và tiếng chốt đồng cạch nhẹ.
+
+Dấu ấn riêng từng mục:
+
+Mounts: huy hiệu móng ngựa trượt ra từ thanh gỗ.
+
+Pets: một ngăn nhỏ có biểu tượng chân thú mở nhẹ.
+
+Skills: các viên tinh thạch trên thành tủ sáng lần lượt.
+
+Bag: hiệu ứng khay đồ trượt ngang.
+
+Profile: khung chân dung dịch vào vị trí.
+
+Quests: thẻ nhiệm vụ trượt xuống.
+
+Settings: các núm cơ khí xoay nhẹ.
+
+Điểm hiệu ứng: 9,0/10. Cảm giác vật lý tốt nhất, ít phụ thuộc vào hiệu ứng ma pháp, nhưng chưa thật sự đặc biệt.
+
+5. Spirit Lantern — Đèn linh hồn
+
+Đặc trưng: linh hồn tinh tú vẽ ra nội dung bằng ánh sáng.
+
+Bên trong đèn có một linh hồn nhỏ. Khi chọn mục mới, linh hồn bay một đoạn ngắn trong đèn, chiếu ra luồng sáng biến đổi bảng thông tin. Đây có thể trở thành điểm nhận diện rất riêng của Asteria.
+
+Thời gian
+
+	
+
+Chuyển động
+
+
+
+
+0–30 ms
+
+	
+
+Linh hồn trong đèn phản ứng với thao tác.
+
+
+
+
+30–90 ms
+
+	
+
+Ánh sáng quét qua bảng, nội dung mới xuất hiện.
+
+
+
+
+90–240 ms
+
+	
+
+Linh hồn thực hiện một cử chỉ nhỏ rồi trở về trạng thái idle.
+
+Âm thanh: tiếng chuông pha lê mềm, có cao độ khác nhau nhẹ tùy mục.
+
+Dấu ấn riêng từng mục:
+
+Mounts: linh hồn lao nhanh về phía trước, để lại vệt gió.
+
+Pets: linh hồn nhảy vui một cái, xuất hiện dấu chân nhỏ.
+
+Skills: linh hồn xoay người, tạo vài ngôi sao.
+
+Bag: linh hồn ôm một viên tinh thể.
+
+Profile: linh hồn tạo hình huy hiệu Asteria.
+
+Quests: linh hồn chỉ tay về phía trước.
+
+Settings: linh hồn xoay một bánh răng nhỏ.
+
+Các chuyển động này chỉ diễn ra trong phạm vi chiếc đèn, không che nội dung.
+
+Điểm hiệu ứng: 9,8/10. Đây là concept có cá tính và sức sống mạnh nhất. Người chơi có thể cảm thấy mình đang tương tác với một cổ vật sống chứ không chỉ mở menu.
+
+6. Celestial Music Box — Hộp nhạc thiên giới
+
+Đặc trưng: cơ cấu bánh răng kết hợp âm thanh.
+
+Mỗi chức năng tương ứng với một nấc cơ khí và một nốt nhạc. Khi chuyển mục, bánh răng bên hông xoay nhẹ, trục hộp nhạc chuyển nấc và nội dung thay đổi.
+
+Thời gian
+
+	
+
+Chuyển động
+
+
+
+
+0–30 ms
+
+	
+
+Phím cơ khí lún xuống.
+
+
+
+
+30–100 ms
+
+	
+
+Bánh răng xoay khoảng 30–45°, nội dung đổi.
+
+
+
+
+100–200 ms
+
+	
+
+Trục cơ khí dừng đúng nấc, biểu tượng trên hộp nhạc chuyển đổi.
+
+Âm thanh: tiếng bánh răng nhỏ kết hợp một nốt nhạc hộp nhạc trong trẻo.
+
+Mục
+
+	
+
+Nốt nhạc
+
+	
+
+Hiệu ứng riêng
+
+
+
+
+Profile
+
+	
+
+Do
+
+	
+
+Huy hiệu nhân vật xoay nhẹ
+
+
+
+
+Bag
+
+	
+
+Re
+
+	
+
+Khay vật phẩm dịch chuyển
+
+
+
+
+Skills
+
+	
+
+Mi
+
+	
+
+Ngôi sao xoay quanh trục
+
+
+
+
+Pets
+
+	
+
+Fa
+
+	
+
+Tượng thú nhỏ nhún lên
+
+
+
+
+Mounts
+
+	
+
+Sol
+
+	
+
+Tượng thú cưỡi xoay nhẹ
+
+
+
+
+Quests
+
+	
+
+La
+
+	
+
+Kim chỉ hành trình dịch chuyển
+
+
+
+
+Settings
+
+	
+
+Si
+
+	
+
+Bánh răng khớp nấc
+
+Không phát cả đoạn nhạc dài mỗi lần đổi mục. Chỉ một nốt ngắn để tạo phản hồi thao tác.
+
+Điểm hiệu ứng: 9,7/10. Có tiềm năng tạo trải nghiệm nghe và nhìn đặc trưng, rất hợp phong cách fantasy thủ công.
+
+So sánh cả 6 concept về animation
+
+Spirit Lantern
+
+9.8
+
+Celestial Music Box
+
+9.7
+
+Astral Waygate
+
+9.6
+
+Astral Loom
+
+9.4
+
+Zodiac Tapestry
+
+9.2
+
+Astral Cabinet
+
+9.0
+
+Concept
+
+	
+
+Cảm giác đặc trưng
+
+	
+
+Chi phí làm animation
+
+
+
+
+Loom
+
+	
+
+Thủ công, sáng tạo
+
+	
+
+Trung bình
+
+
+
+
+Waygate
+
+	
+
+Ma pháp, kỳ bí
+
+	
+
+Trung bình
+
+
+
+
+Tapestry
+
+	
+
+Mềm mại, thư giãn
+
+	
+
+Thấp
+
+
+
+
+Cabinet
+
+	
+
+Vật lý, chắc chắn
+
+	
+
+Thấp
+
+
+
+
+Spirit Lantern
+
+	
+
+Có linh hồn, đáng yêu
+
+	
+
+Cao
+
+
+
+
+Music Box
+
+	
+
+Cơ khí, âm nhạc
+
+	
+
+Trung bình–cao
+
+Quy tắc triển khai chung trên Unity
+
+Để không lặp lại vấn đề của cuốn sổ đứng:
+
+Nội dung mới có thể tương tác ngay trong 100 ms đầu.
+
+Bấm mục khác khi animation đang chạy thì ngắt animation cũ, chuyển ngay sang mục mới.
+
+Không xếp hàng animation.
+
+Không phát lại hiệu ứng mở vật thể khi đổi mục.
+
+PC và mobile dùng cùng tốc độ chuyển mục.
+
+Mobile giảm khoảng 50% số hạt hiệu ứng.
+
+Mọi hiệu ứng trang trí nằm dưới lớp chữ và icon item.
+
+Có tùy chọn giảm chuyển động trong Settings.
+
+Nếu để tôi chọn lại
+
+Sau khi xét cả hình ảnh lẫn animation, tôi nghiêng về ba hướng:
+
+Spirit Lantern: độc đáo nhất, có thể tạo ra một linh vật UI riêng cho Asteria.
+
+Celestial Music Box: cảm giác tương tác thú vị nhất, mỗi lần bấm có cả phản hồi cơ khí lẫn âm thanh.
+
+Zodiac Tapestry: an toàn nhất để sử dụng lâu dài, đẹp, nhẹ nhàng và không gây phiền.
+
+Trong đó, tôi muốn phát triển Spirit Lantern nhất. Sáu class có thể sử dụng chung một chiếc đèn, nhưng linh hồn bên trong có thể được cá nhân hóa sau này bằng skin hoặc phần thưởng sự kiện. Như vậy menu không chỉ là giao diện mà còn trở thành một phần của thế giới Asteria.
+
+Các điểm số và thời lượng trên là mục tiêu thiết kế, chưa phải kết quả kiểm thử trong game.
+

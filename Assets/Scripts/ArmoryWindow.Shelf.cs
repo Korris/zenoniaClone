@@ -126,7 +126,6 @@ namespace ZenoniaProto
         static string WhyLocked(PlayerState p, Item item)
         {
             if (!p.CanEquip(item)) return RpgClasses.Get(item.classId).Name + " only";
-            if (item.slot == Slots.Pet) return "Old pet"; // a pet item of an old save: it becomes an account pet at the next log in
             return p.MeetsLevel(item) ? null : EquipLevel.Label(item);
         }
 

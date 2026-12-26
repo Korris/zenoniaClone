@@ -30,7 +30,7 @@ namespace ZenoniaProto
             {
                 Item hat = HeadgearCatalog.CreateItem(HeadgearCatalog.Get(int.Parse(wear)), RpgRandom.Default);
                 p.AddToInventory(hat);
-                Debug.Log("[ZenoniaProto] wear hat " + wear + ": " + p.Equip(hat).Ok + ", look headgear " + p.Appearance.equippedHeadgearId);
+                Debug.Log("[ZenoniaProto] wear hat " + wear + ": " + p.Equip(hat).Ok + ", worn hat " + HeadgearCatalog.IdOf(p.GetEquipped(Slots.Headgear)));
                 RpgSession.SyncGear();
             }
             string from = Arg(a, "--drop-hat-from");
@@ -43,7 +43,6 @@ namespace ZenoniaProto
         static void DebugHeadgearWindows()
         {
             if (Arg(Environment.GetCommandLineArgs(), "--shop-tab") == "hats") GearShopWindow.TestShowHats();
-            if (Arg(Environment.GetCommandLineArgs(), "--shop-tab") == "wings") GearShopWindow.TestShowWings();
         }
 
         static void DropHatLoot(HeroController hero, string type)

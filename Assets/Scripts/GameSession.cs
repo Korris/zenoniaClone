@@ -40,10 +40,10 @@ namespace ZenoniaProto
         /// Dev class keys, host and capture runs: the class's first offline save (SaveStore), else a new hero of it in the first free slot, else unsaved.
         /// The character select screen goes through EnterSlot / CreateInSlot instead.
         /// </summary>
-        public void Spawn(HeroClass id, CharacterAppearanceData newLook = null)
+        public void Spawn(HeroClass id)
         {
             int slot = SaveStore.SlotOfClass(RpgSession.ClassId(id));
-            SpawnInSlot(id, slot >= 0 ? slot : SaveStore.FirstFreeSlot(), newLook, null);
+            SpawnInSlot(id, slot >= 0 ? slot : SaveStore.FirstFreeSlot(), null);
         }
 
         /// <summary>The offline hero saved in `slot` (ENTER on the character select screen). False when the slot has no readable save.</summary>
@@ -52,22 +52,21 @@ namespace ZenoniaProto
             SaveData save = SaveStore.Load(slot);
             int i = save != null ? ClassIndex(save.classId) : -1;
             if (!HeroClassDef.ValidId(i) || RpgSession.ClassId((HeroClass)i) != save.classId) return false;
-            SpawnInSlot((HeroClass)i, slot, null, null);
+            SpawnInSlot((HeroClass)i, slot, null);
             return true;
         }
 
-        /// <summary>A new offline hero of `id` named `name` with the picked look, saved in the empty `slot` (the creation flow).</summary>
-        public void CreateInSlot(int slot, HeroClass id, CharacterAppearanceData look, string name) { SpawnInSlot(id, slot, look, name); }
+        /// <summary>A new offline hero of `id` named `name`, saved in the empty `slot` (the creation flow).</summary>
+        public void CreateInSlot(int slot, HeroClass id, string name) { SpawnInSlot(id, slot, name); }
 
         /// <summary>
         /// Saves + destroys the current hero (if any) and spawns the given class from the save in `slot` (or a new character at the entrance; slot -1 = unsaved).
-        /// newLook / newName: picked on the creation screens, used only when the slot has no save yet (a saved hero keeps its own); the new save is written right away (RpgSession.Attach).
+        /// newName: picked on the creation screens, used only when the slot has no save yet (a saved hero keeps its own); the new save is written right away (RpgSession.Attach).
         /// </summary>
-        void SpawnInSlot(HeroClass id, int slot, CharacterAppearanceData newLook, string newName)
+        void SpawnInSlot(HeroClass id, int slot, string newName)
         {
             SaveData save;
             PlayerState state = rpg.Begin(id, slot, newName, out save);
-            if (save == null && newLook != null && newLook.stored) state.Appearance = CharacterAppearanceData.Sanitize(newLook, state.ClassId);
             if (hero != null) hero.Retire(); // Destroy is deferred: the old hero must not take loot / aggro for the rest of this frame
             if (heroGo != null) Destroy(heroGo);
             HeroClassDef def = HeroClassDef.Get(id);
@@ -76,7 +75,7 @@ namespace ZenoniaProto
             var view = heroGo.AddComponent<HeroRenderer>();
             view.Init(def, HeldGearData.Load(def)); view.FigureScale = DevStartConfig.HeroScale(); // TEST switch in dev-start.json
             ClassPalette.Current = def.ActivePalette;
-            if (id == HeroClass.Warrior) { EarthBreakUltimate.Preload(); BladeCycloneUltimate.Preload(); InfernoCrashUltimate.Preload(); BerserkerAwakeningFx.Preload(); } else if (id == HeroClass.Assassin) NightfallExecutionUltimate.Preload(); // first-cast hitch fix: load the skill art + warm the FX pools now
+            if (id == HeroClass.Warrior) { EarthBreakUltimate.Preload(); BladeCycloneUltimate.Preload(); InfernoCrashUltimate.Preload(); BerserkerAwakeningFx.Preload(); WarriorTwinFang.Preload(); } else if (id == HeroClass.Assassin) NightfallExecutionUltimate.Preload(); // first-cast hitch fix: load the skill art + warm the FX pools now
             if (id == HeroClass.Cleric) ClericBuffFx.Preload();
             if (id == HeroClass.Wizard) { IceStormUltimate.Preload(); IceStormLightFx.Preload(); }
             if (id == HeroClass.Mechanic) RocketBarrageUltimate.Preload();
@@ -99,7 +98,7 @@ namespace ZenoniaProto
             go.transform.SetParent(root, false);
             var view = go.AddComponent<HeroRenderer>();
             view.Init(def, HeldGearData.Load(def)); view.FigureScale = DevStartConfig.HeroScale(); // TEST switch in dev-start.json
-            if (id == HeroClass.Warrior) { EarthBreakUltimate.Preload(); BladeCycloneUltimate.Preload(); InfernoCrashUltimate.Preload(); BerserkerAwakeningFx.Preload(); } else if (id == HeroClass.Assassin) NightfallExecutionUltimate.Preload();
+            if (id == HeroClass.Warrior) { EarthBreakUltimate.Preload(); BladeCycloneUltimate.Preload(); InfernoCrashUltimate.Preload(); BerserkerAwakeningFx.Preload(); WarriorTwinFang.Preload(); } else if (id == HeroClass.Assassin) NightfallExecutionUltimate.Preload();
             if (id == HeroClass.Cleric) ClericBuffFx.Preload();
             if (id == HeroClass.Wizard) { IceStormUltimate.Preload(); IceStormLightFx.Preload(); }
             if (id == HeroClass.Mechanic) RocketBarrageUltimate.Preload();
@@ -124,7 +123,7 @@ namespace ZenoniaProto
             {
                 view = go.AddComponent<HeroRenderer>();
                 view.Init(def, HeldGearData.Load(def)); view.FigureScale = DevStartConfig.HeroScale(); // TEST switch in dev-start.json
-                if (def.Id == HeroClass.Warrior) { EarthBreakUltimate.Preload(); BladeCycloneUltimate.Preload(); InfernoCrashUltimate.Preload(); BerserkerAwakeningFx.Preload(); } else if (def.Id == HeroClass.Assassin) NightfallExecutionUltimate.Preload();
+                if (def.Id == HeroClass.Warrior) { EarthBreakUltimate.Preload(); BladeCycloneUltimate.Preload(); InfernoCrashUltimate.Preload(); BerserkerAwakeningFx.Preload(); WarriorTwinFang.Preload(); } else if (def.Id == HeroClass.Assassin) NightfallExecutionUltimate.Preload();
                 if (def.Id == HeroClass.Cleric) ClericBuffFx.Preload();
                 if (def.Id == HeroClass.Wizard) { IceStormUltimate.Preload(); IceStormLightFx.Preload(); }
                 if (def.Id == HeroClass.Mechanic) RocketBarrageUltimate.Preload();
@@ -162,7 +161,7 @@ namespace ZenoniaProto
                     HeroClass dc;
                     if (DevStartConfig.StartClass(out dc)) { Spawn(dc); return; } // the character list hides itself once a hero exists (CharacterListScreen.Wanted)
                 }
-                if (ConnectScreenGui.Visible || HeroSelectScreen.Creating || CharacterListScreen.IsShown || CharacterCustomizeScreen.OfflineOpen || NetMode.IsClient) return; // typing a name / waiting for the server: the digit keys must not pick a class
+                if (ConnectScreenGui.Visible || CharacterListScreen.IsShown || CharacterCampScreen.OfflineOpen || NetMode.IsClient) return; // typing a name / waiting for the server: the digit keys must not pick a class
                 for (int i = 0; i < HeroClassDef.All.Length && i < ClassKeys.Length; i++) if (InputAdapter.Pressed(ClassKeys[i])) { Spawn(HeroClassDef.All[i].Id); return; }
                 return;
             }
@@ -171,7 +170,6 @@ namespace ZenoniaProto
                 for (int i = 0; i < SwitchKeys.Length; i++)
                 {
                     if (!InputAdapter.Pressed(SwitchKeys[i])) continue;
-                    AstralKinDemo.SelectHuman();
                     HeroClass id = HeroClassDef.All[i].Id;
                     if (hero.Class.Id != id) Spawn(id);
                     return;

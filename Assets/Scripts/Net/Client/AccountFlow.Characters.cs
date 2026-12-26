@@ -7,7 +7,7 @@ using ZenoniaProto.Rpg;
 
 namespace ZenoniaProto
 {
-    /// <summary>The character calls of AccountFlow: list, create (with the locally kept look), delete, enter, and the random-name dice.</summary>
+    /// <summary>The character calls of AccountFlow: list, create, delete, enter, and the random-name dice.</summary>
     public static partial class AccountFlow
     {
         static readonly string[] NameStarts = { "Ka", "Lo", "Mi", "Ra", "Ze", "Th", "Vel", "Dar", "Eli", "Fen", "Gar", "Hol", "Jor", "Kir", "Lun", "Mor", "Nyx", "Or", "Pyr", "Sol", "Tor", "Ul", "Wyn", "Yor" };
@@ -53,11 +53,8 @@ namespace ZenoniaProto
             BackToLoginIfLoggedOut();
         }
 
-        /// <summary>
-        /// Creates the hero with the look picked on the Customize page: server-api stores it as state.appearance, so the zone shows it on every map. null look = the name-hash default.
-        /// Nothing is kept on the device any more (CharacterLookPrefs only migrates heroes made before 19/11/2026).
-        /// </summary>
-        public static async void Create(string name, HeroClass id, CharacterAppearanceData look)
+        /// <summary>Creates the hero of class `id` named `name` in the picked empty slot (PendingSlot, else the first free one).</summary>
+        public static async void Create(string name, HeroClass id)
         {
             if (Busy) return;
             string problem = NameProblem(name);
@@ -66,11 +63,12 @@ namespace ZenoniaProto
             try
             {
                 int slot = PendingSlot >= 0 ? PendingSlot : FirstFreeSlot();
-                ApiResult<CharacterDetailResponse> r = await api.CreateCharacterAsync(name.Trim(), RpgSession.ClassId(id), look, slot);
+                ApiResult<CharacterDetailResponse> r = await api.CreateCharacterAsync(name.Trim(), RpgSession.ClassId(id), slot);
                 if (!r.Ok) { Say(Friendly(r), true); BackToLoginIfLoggedOut(); return; }
                 Say("", false);
                 PendingSlot = -1;
                 Page = AccountPage.Characters;
+                IntroCutscene.Play(null); // new hero: the anime intro (StreamingAssets/intro/asteria-intro.mp4, skippable, none when missing)
                 await RefreshNow();
             }
             catch (Exception e) { Fail(e); }
@@ -102,7 +100,6 @@ namespace ZenoniaProto
                 string deletedId = Deleting.id;
                 ApiResult<ApiOk> r = await api.DeleteCharacterAsync(deletedId);
                 if (!r.Ok && r.Code != ApiErrorCodes.NotFound) { Say(Friendly(r), true); BackToLoginIfLoggedOut(); return; }
-                CharacterLookPrefs.Remove(deletedId); // gone on the server (or already gone): its look is no use any more
                 Say("", false);
                 Deleting = null;
                 Page = AccountPage.Characters;

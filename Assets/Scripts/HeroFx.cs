@@ -37,6 +37,11 @@ namespace ZenoniaProto
         public static void LockSlash(HeroClassDef cls, Vector2 feet, float angle, float dist, float figureScale, HeroController owner = null, int step = 1)
         {
             if (!NetMode.RendersFx || DebugCapture.PoseOnly) return;
+            if (cls.Id == HeroClass.Mechanic)
+            {
+                ClassSfx.Swing(cls.Id, step, false);
+                return; // The hammer makes contact in the pose itself. No sword crescent.
+            }
             if (cls.Id == HeroClass.Assassin && cls.Hits.Length > 0)
             {
                 // Assassin lock slash (2026-12-03): one dagger slash at the locked monster, the hit box centre of her old swing along the aim

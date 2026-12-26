@@ -43,7 +43,19 @@ namespace ZenoniaProto.Rpg
         /// The boar is free; Galebeak and Stag cost gold (account-bound, bought once); the four premium shop mounts (05/12, ChatGPT "Legendary Premium Collection":
         /// docs/reference/mounts/shop-mounts-lineup4-chatgpt-*.png) cost Star Gem, priced by StarGemCatalog (= server-api gem-shop-catalog.json, the server decides).
         /// </summary>
+        /// <summary>
+        /// 24/12/2026 user: "bỏ dàn thú hiện tại ra khỏi trong mount và thay con unikorn mới vào": the only mount is the shared Aurora Unicorn,
+        /// free and owned by everyone (index 0 = network id 1; the zone server shares this table, rebuild it with the client).
+        /// The old lineup stays in <see cref="Legacy"/> (art + data still in Resources), not listed anywhere. server-api keeps its old ids
+        /// (accounts that own them stay valid; the client simply drops unknown ids, AccountMounts).
+        /// </summary>
         public static readonly MountDef[] All =
+        {
+            new MountDef("aurora", "Aurora Unicorn", "aurora-unicorn", MountCurrency.Free),
+        };
+
+        /// <summary>The mount lineup before 24/12/2026 (boar, gold and Star Gem mounts), kept for reference / rollback only.</summary>
+        public static readonly MountDef[] Legacy =
         {
             new MountDef("boar", "Brambleback Boar", "brambleback-boar", MountCurrency.Free),
             new MountDef("galebeak", "Galebeak Runner", "galebeak-runner", MountCurrency.Gold, GoldMountPrice),
@@ -55,7 +67,7 @@ namespace ZenoniaProto.Rpg
         };
 
         /// <summary>The free mount every hero owns from the start (and rides when nothing else is picked).</summary>
-        public const string DefaultId = "boar";
+        public const string DefaultId = "aurora";
 
         /// <summary>The mount with this id, or null.</summary>
         public static MountDef Get(string id)

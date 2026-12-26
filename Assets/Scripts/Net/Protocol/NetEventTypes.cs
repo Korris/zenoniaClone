@@ -10,17 +10,13 @@ namespace ZenoniaProto.Net
         CardDrop = 23, // owner only: a monster card dropped (Step = CardTable index, Flags bit0 = new in the Album, bit1 = stack full: sold for gold, bit2 = stack full and Gold at the cap: the copy was skipped); the client shows the toast
     }
 
-    /// <summary>Hero paper-doll data replicated to every viewer: weapon / offhand tier, enhance glow band, flag bits (1 = mechanic blue), the pet
-    /// (0 = none, see PetConfig.WireId) and the art tier of the worn armour / gloves / boots (255 = nothing in that slot; ArmorLooks).</summary>
+    /// <summary>What other players see of a hero: weapon / offhand art tier (255 = empty hand), enhance glow band (weapon low nibble, offhand high),
+    /// the pet (0 = none, see PetConfig.WireId) and the ridden mount (MountRules.All index + 1, 0 = on foot). Protocol 45: 5 bytes.</summary>
     public struct NetAppearance
     {
-        public byte WeaponTier, OffTier, EnhanceBand, Flags, PetId, ArmorTier, GlovesTier, BootsTier, HairStyle; // HairStyle: head layer style (HeroHeadLayer), wraps on the client
-        public byte HairColor, OutfitColor, Headgear; // CharacterAppearanceData: palette indices (255 = not chosen: the client picks from the name hash), headgear id (0 = none)
-        public byte MountId;                          // protocol 41: ridden mount = MountRules.All index + 1, 0 = on foot
-        public byte FaceStyle, EyeColor;              // protocol 39: CharacterAppearanceData.faceStyle, eyeColorIndex (255 = the face's own iris colour)
-        public byte Wings;                            // protocol 42: worn wings = WingsCatalog id, 0 = none (cosmetic, the hero hovers)
-        public void Write(NetDataWriter w) { w.Put(WeaponTier); w.Put(OffTier); w.Put(EnhanceBand); w.Put(Flags); w.Put(PetId); w.Put(ArmorTier); w.Put(GlovesTier); w.Put(BootsTier); w.Put(HairStyle); w.Put(HairColor); w.Put(OutfitColor); w.Put(Headgear); w.Put(FaceStyle); w.Put(EyeColor); w.Put(MountId); w.Put(Wings); }
-        public static NetAppearance Read(NetDataReader r) { return new NetAppearance { WeaponTier = r.GetByte(), OffTier = r.GetByte(), EnhanceBand = r.GetByte(), Flags = r.GetByte(), PetId = r.GetByte(), ArmorTier = r.GetByte(), GlovesTier = r.GetByte(), BootsTier = r.GetByte(), HairStyle = r.GetByte(), HairColor = r.GetByte(), OutfitColor = r.GetByte(), Headgear = r.GetByte(), FaceStyle = r.GetByte(), EyeColor = r.GetByte(), MountId = r.GetByte(), Wings = r.GetByte() }; }
+        public byte WeaponTier, OffTier, EnhanceBand, PetId, MountId;
+        public void Write(NetDataWriter w) { w.Put(WeaponTier); w.Put(OffTier); w.Put(EnhanceBand); w.Put(PetId); w.Put(MountId); }
+        public static NetAppearance Read(NetDataReader r) { return new NetAppearance { WeaponTier = r.GetByte(), OffTier = r.GetByte(), EnhanceBand = r.GetByte(), PetId = r.GetByte(), MountId = r.GetByte() }; }
     }
 
     /// <summary>
@@ -46,9 +42,9 @@ namespace ZenoniaProto.Net
             return true;
         }
 
-        public static byte Pack(int index, int rank) { return (byte)((System.Math.Min(15, System.Math.Max(1, rank)) << 3) | (index & 7)); }
-        public static int Index(byte step) { return step & 7; }
-        public static int Rank(byte step) { return System.Math.Max(1, step >> 3); }
+        public static byte Pack(int index, int rank) { return (byte)((System.Math.Min(15, System.Math.Max(1, rank)) << 3) | (index==8 ? 128 : index & 7)); }
+        public static int Index(byte step) { return (step & 128)!=0 ? 8 : step & 7; }
+        public static int Rank(byte step) { return System.Math.Max(1, (step & 127) >> 3); }
     }
 
     /// <summary>

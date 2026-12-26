@@ -108,7 +108,7 @@ namespace ZenoniaProto.Net
     public struct TradeItemView
     {
         public string Uid, TemplateId, Slot, Name, Rarity, ClassId;
-        public int ItemLevel, Enhance, Atk, Def, MaxHp, MaxMp, Durability;
+        public int ItemLevel, Enhance, Atk, Def, MaxHp, MaxMp;
         public int Sockets; // Soul Gems socketed in it: an item with any is trade-locked for good (TradeFail.Socketed)
         public float CritChance, SpeedMult;
 
@@ -117,7 +117,7 @@ namespace ZenoniaProto.Net
         public void Write(NetDataWriter w)
         {
             w.Put(Uid ?? "", NetProtocol.MaxItemUidLength); w.Put(TemplateId ?? "", NetProtocol.MaxItemUidLength); w.Put(Slot ?? "", MaxShortText); w.Put(Name ?? "", MaxNameText); w.Put(Rarity ?? "", MaxShortText); w.Put(ClassId ?? "", MaxShortText);
-            w.Put(ItemLevel); w.Put(Enhance); w.Put(Atk); w.Put(Def); w.Put(MaxHp); w.Put(MaxMp); w.Put(CritChance); w.Put(SpeedMult); w.Put(Durability); w.Put((byte)Math.Min(Math.Max(Sockets, 0), 255));
+            w.Put(ItemLevel); w.Put(Enhance); w.Put(Atk); w.Put(Def); w.Put(MaxHp); w.Put(MaxMp); w.Put(CritChance); w.Put(SpeedMult); w.Put((byte)Math.Min(Math.Max(Sockets, 0), 255));
         }
 
         public static TradeItemView Read(NetDataReader r)
@@ -125,7 +125,7 @@ namespace ZenoniaProto.Net
             return new TradeItemView
             {
                 Uid = r.GetString(NetProtocol.MaxItemUidLength), TemplateId = r.GetString(NetProtocol.MaxItemUidLength), Slot = r.GetString(MaxShortText), Name = r.GetString(MaxNameText), Rarity = r.GetString(MaxShortText), ClassId = r.GetString(MaxShortText),
-                ItemLevel = r.GetInt(), Enhance = r.GetInt(), Atk = r.GetInt(), Def = r.GetInt(), MaxHp = r.GetInt(), MaxMp = r.GetInt(), CritChance = r.GetFloat(), SpeedMult = r.GetFloat(), Durability = r.GetInt(), Sockets = r.GetByte(),
+                ItemLevel = r.GetInt(), Enhance = r.GetInt(), Atk = r.GetInt(), Def = r.GetInt(), MaxHp = r.GetInt(), MaxMp = r.GetInt(), CritChance = r.GetFloat(), SpeedMult = r.GetFloat(), Sockets = r.GetByte(),
             };
         }
     }

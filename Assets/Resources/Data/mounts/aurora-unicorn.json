@@ -1,0 +1,159 @@
+{
+ "note": "Tools/build-aurora-unicorn-rig.py (sandwich: run = back, front = overlay over the rider). Rows down, up, left, right; frames 0-3 run (0 stand), 4-7 idle-cute. seat = Rider_Rig.json seat (cell px, y down), the rider sheets use the same cell frame.",
+ "sheet": "Sprites/mounts/aurora-unicorn/run",
+ "cuteSheet": "Sprites/mounts/aurora-unicorn/idle-cute",
+ "frontSheet": "Sprites/mounts/aurora-unicorn/front",
+ "frontCuteSheet": "Sprites/mounts/aurora-unicorn/front-cute",
+ "cuteMs": [
+  150,
+  250,
+  350,
+  150
+ ],
+ "walkStart": 1,
+ "cell": 640,
+ "feet": 568,
+ "unitsPerPx": 0.0676,
+ "rows": [
+  {
+   "seatX": [
+    320.0,
+    320.0,
+    320.0,
+    320.0,
+    320.0,
+    320.0,
+    320.0,
+    320.0
+   ],
+   "seatY": [
+    252.0,
+    252.0,
+    252.0,
+    252.0,
+    252.0,
+    252.0,
+    252.0,
+    252.0
+   ],
+   "cut": 0,
+   "clipBelow": 640,
+   "bob": [
+    0,
+    0,
+    0,
+    0,
+    0,
+    0,
+    0,
+    0
+   ],
+   "idle": 0
+  },
+  {
+   "seatX": [
+    320.0,
+    320.0,
+    320.0,
+    320.0,
+    320.0,
+    320.0,
+    320.0,
+    320.0
+   ],
+   "seatY": [
+    330.0,
+    330.0,
+    330.0,
+    330.0,
+    330.0,
+    330.0,
+    330.0,
+    330.0
+   ],
+   "cut": 0,
+   "clipBelow": 640,
+   "bob": [
+    0,
+    0,
+    0,
+    0,
+    0,
+    0,
+    0,
+    0
+   ],
+   "idle": 0
+  },
+  {
+   "seatX": [
+    368.0,
+    368.0,
+    368.0,
+    368.0,
+    368.0,
+    368.0,
+    368.0,
+    368.0
+   ],
+   "seatY": [
+    356.0,
+    356.0,
+    356.0,
+    356.0,
+    356.0,
+    356.0,
+    356.0,
+    356.0
+   ],
+   "cut": 0,
+   "clipBelow": 640,
+   "bob": [
+    0,
+    0,
+    0,
+    0,
+    0,
+    0,
+    0,
+    0
+   ],
+   "idle": 0
+  },
+  {
+   "seatX": [
+    272.0,
+    272.0,
+    272.0,
+    272.0,
+    272.0,
+    272.0,
+    272.0,
+    272.0
+   ],
+   "seatY": [
+    356.0,
+    356.0,
+    356.0,
+    356.0,
+    356.0,
+    356.0,
+    356.0,
+    356.0
+   ],
+   "cut": 0,
+   "clipBelow": 640,
+   "bob": [
+    0,
+    0,
+    0,
+    0,
+    0,
+    0,
+    0,
+    0
+   ],
+   "idle": 0
+  }
+ ]
+}

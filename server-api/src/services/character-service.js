@@ -20,7 +20,6 @@ export function createCharacterService({ db, now, sessionLockSec, maxCharacters 
   const summary = (doc) => ({
     id: String(doc._id), slot: doc.slot ?? -1, name: doc.name, classId: doc.classId, level: doc.state.level, mapId: doc.state.mapId,
     rev: doc.rev, online: live(doc), createdAt: doc.createdAt,
-    ...(doc.state.appearance ? { appearance: doc.state.appearance } : {}), // the character list draws each hero in its own colours
   });
   const full = (doc) => ({ ...summary(doc), state: doc.state });
 
@@ -65,8 +64,7 @@ export function createCharacterService({ db, now, sessionLockSec, maxCharacters 
       return (await slotted(userId)).map(summary);
     },
 
-    /** `appearance` (optional, createAppearanceSchema): the look picked at creation, stored like SaveData.appearance so the zone applies it everywhere. */
-    async create(userId, name, classId, appearance, slot) {
+    async create(userId, name, classId, slot) {
       if (!CLASS_IDS.includes(classId)) throw new ApiError(400, 'validation_error', 'Unknown class');
       // Counted, not locked: two creates sent at the same instant could both pass the count; the unique (userId, slot) index still keeps them in different slots.
       const mine = await slotted(userId);
@@ -75,13 +73,6 @@ export function createCharacterService({ db, now, sessionLockSec, maxCharacters 
       if (slot !== undefined && (slot >= maxCharacters || used.has(slot))) throw conflict('slot_taken', 'That slot is not free');
       if (slot === undefined) { slot = 0; while (used.has(slot)) slot++; }
       const state = newCharacterState(classId);
-      if (appearance) {
-        state.appearance = {
-          stored: true, hairStyle: appearance.hairStyle ?? 0, hairColorIndex: appearance.hairColorIndex,
-          outfitColorIndex: appearance.outfitColorIndex, equippedHeadgearId: 0,
-          faceStyle: appearance.faceStyle ?? 0, eyeColorIndex: appearance.eyeColorIndex ?? -1,
-        };
-      }
       const doc = {
         userId, slot, name, nameLower: name.toLowerCase(), classId, rev: 0, state,
         session: null, recentOps: [], createdAt: new Date(now()),

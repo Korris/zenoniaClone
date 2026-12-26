@@ -9,14 +9,13 @@ namespace ZenoniaProto
     /// docs/reference/art-direction/soft-cel-demo/). `--soft-cel` (never in a release build) swaps textures for their soft-cel twins:
     /// SpriteSheet.TryLoad first looks for Resources/SoftCel/&lt;same path&gt; (Beach 1 ground chunks + minimap, Sunshore plants / chairs /
     /// umbrellas, ground-cover atlas, ALL sheets of the four Beach 1 monsters: walk / idle / attack / Puffle blink, "Monster Soft Cel 65% —
-    /// Grade Plus V2.0"), the Warrior draws the test skin "greatsword-soft-cel" (idle-down redraw; other hero dirs / anims keep the current
-    /// art). Without the flag
+    /// Grade Plus V2.0"; the Warrior soft-cel human test skin was removed 22/12/2026).
+    /// Without the flag
     /// nothing changes: the approved art is untouched. Built by Tools/build-soft-cel-demo.py.
     /// </summary>
     public static class SoftCelDemo
     {
         public const string Root = "SoftCel/";
-        public const string WarriorSkin = "greatsword-soft-cel";
         static int active = -1;
         static readonly Dictionary<string, bool> has = new Dictionary<string, bool>();
 

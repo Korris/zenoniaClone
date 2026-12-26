@@ -22,9 +22,9 @@ namespace ZenoniaProto.Rpg
         /// <summary>The 8 skills of a class by tree index (empty for an unknown class).</summary>
         public static SkillDef[] ForClass(string classId) { SkillDef[] l; return classId != null && byClass.TryGetValue(classId, out l) ? l : none; }
 
-        public static SkillDef Get(string classId, int index) { SkillDef[] l = ForClass(classId); return index >= 0 && index < l.Length ? l[index] : null; }
+        public static SkillDef Get(string classId, int index) { if(index==FortuneMachine.Slot && classId=="mechanic") return Fortune; SkillDef[] l = ForClass(classId); return index >= 0 && index < l.Length ? l[index] : null; }
 
-        public static SkillDef ById(string id) { SkillDef d; return id != null && byId.TryGetValue(id, out d) ? d : null; }
+        public static SkillDef ById(string id) { if(id==FortuneMachine.Id) return Fortune; SkillDef d; return id != null && byId.TryGetValue(id, out d) ? d : null; }
 
         static SkillDef[] Flatten()
         {

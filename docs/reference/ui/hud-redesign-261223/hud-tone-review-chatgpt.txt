@@ -1,0 +1,627 @@
+Tôi đồng ý với người chơi. HUD Astral Compass hiện tại đẹp khi nhìn riêng, nhưng khi đặt vào game thì lệch tông khá rõ. Vấn đề không nằm ở concept la bàn, ngôi sao hay bố cục, mà nằm ở cách xử lý màu sắc, chất liệu và độ tương phản.
+
+Theo world-art-direction-rules.md, chuẩn hiện hành là Cozy Fantasy Painterly Cel — Soft World-Integrated Edition. HUD phải bớt bóng glossy, phối kem, vàng dịu và navy, đồng thời không được lấn át nhân vật. Việc sửa màu HUD cũng phải ưu tiên sửa atlas gốc theo nguyên tắc Asset-First. 
+world-art-direction-rules(7).md
+world-art-direction-rules(7).md
+
+Tôi sẽ giữ concept Astral Compass, nhưng nâng cấp chất liệu thành Astral Compass — Warm Painterly V2.0.
+
+1. Chấm điểm HUD hiện tại
+Mức độ hòa hợp với thế giới game
+6,9/10
+Chuẩn nghiệm thu
+≥ 9/10
+
+Bố cục và công năng
+
+9.2
+
+Bản sắc Astral Compass
+
+9.1
+
+Khả năng đọc thông tin
+
+8.8
+
+Màu HUD so với map
+
+6.5
+
+Màu HUD so với hero
+
+6.8
+
+Đồng bộ giữa các mảnh HUD
+
+7.2
+
+Chất liệu và nét vẽ
+
+6.9
+
+Phân cấp thị giác
+
+6.6
+
+2. HUD đang lệch tông ở đâu?
+
+01 — Vàng quá rực, quá bóng
+
+Viền HUD giống vàng kim đánh bóng, trong khi vàng trên trang phục Mechanic giống đồng thau vẽ tay. Đây là lỗi lớn nhất. Viền sáng xuất hiện gần như liên tục quanh mọi nút.
+
+02 — Navy quá xanh và lạnh
+
+Nền thanh HP, Star Journal và Auto-battle có màu xanh royal blue mạnh. Trong khi map sử dụng xanh ngọc dịu, cát kem và bóng nâu tím ấm. Cần chuyển sang navy xám nhẹ, không chuyển thành màu nâu.
+
+03 — Cụm 8 skill quá nặng thị giác
+
+Tám vòng vàng, tám icon nhiều chi tiết, cộng thêm khung vàng phía sau tạo thành ba lớp trang trí chồng nhau. Mắt bị kéo xuống góc phải thay vì tập trung vào nhân vật.
+
+04 — Viền quá dày và đồng đều
+
+Portrait, minimap, bình thuốc, skill và Auto đều có viền vàng lớn. Không có sự phân biệt giữa khung chính, nút chức năng và trang trí phụ.
+
+Ngoài ra, thanh HP đỏ đang thiên về đỏ điện tử, MP xanh bóng kiểu nhựa; chữ trắng có viền tối khá mạnh. Thẻ boss lại thiên đỏ cam và có chất liệu khác nhẹ so với phần còn lại.
+
+Tổng thể HUD đang mang cảm giác Royal Glossy Fantasy, còn thế giới game là Cozy Painterly Fantasy.
+
+3. Bảng màu Astral Compass V2.0
+
+Tôi lấy màu kim loại vàng trong Color Bible V2.0 làm nền tảng để HUD và trang bị nhân vật có cùng ngôn ngữ vật liệu. 
+world-art-direction-rules(7).md
+
+A. Champagne Gold — Kim loại vàng dịu
+
+#FFF0B9
+
+Highlight
+
+#DDB66F
+
+Màu chính
+
+#B18B50
+
+Bóng
+
+#937142
+
+Cạnh tối
+
+#70543F
+
+Viền sâu
+
+B. Warm Astral Navy — Nền xanh thiên văn
+
+#74879B
+
+Cạnh sáng
+
+#536980
+
+Mảng sáng
+
+#394C63
+
+Màu chính
+
+#2E3B50
+
+Bóng
+
+#293343
+
+Viền
+
+C. Warm Parchment — Giấy kem
+
+#FFF1D8
+
+Highlight
+
+#F2E3C5
+
+Màu chính
+
+#DFC9A6
+
+Bóng nhẹ
+
+#BDA58E
+
+Bóng sâu
+
+#8D735D
+
+Viền
+
+D. Gameplay Colors — Màu chức năng
+
+#CF6565
+
+HP
+
+#609AC8
+
+MP
+
+#D9B568
+
+EXP
+
+#75AE83
+
+Online / Auto ON
+
+#84909D
+
+Offline / Auto OFF
+
+#B45E60
+
+Boss
+
+#8BCACB
+
+Pha lê
+
+#FFF1D8
+
+Chữ sáng
+
+Đây là bảng màu đích để vẽ và chỉnh atlas gốc, không phải mã tint nhân trực tiếp lên sprite cũ.
+
+4. Mô phỏng sự thay đổi chất liệu
+Glossy V1
+Warm Painterly V2
+Minh họa nguyên tắc màu và độ dày viền, không phải sprite production hay mockup hoàn chỉnh.
+5. Mảnh nào cần vẽ lại, mảnh nào chỉ cần tint?
+
+Không cần làm lại toàn bộ 20 sprite sheet. Chỉ sửa những mảnh đang xuất hiện trực tiếp trên HUD và những mảnh dùng chung có cùng lỗi chất liệu.
+
+Nhóm asset
+
+	
+
+Phương án
+
+	
+
+Mức chỉnh
+
+
+
+
+Khung chân dung
+
+	
+
+Vẽ lại
+
+	
+
+Viền vàng mỏng hơn 25%, bớt highlight
+
+
+
+
+Khung HP/MP/EXP
+
+	
+
+Vẽ lại
+
+	
+
+Warm Navy, viền mỏng hơn 30%
+
+
+
+
+Thanh fill HP/MP/EXP
+
+	
+
+Recolor atlas
+
+	
+
+Giảm saturation 20–25%, bỏ bóng glossy
+
+
+
+
+Khung minimap
+
+	
+
+Vẽ lại
+
+	
+
+Viền mỏng hơn 25%, giảm chi tiết phụ
+
+
+
+
+Nút zoom +/−
+
+	
+
+Recolor atlas
+
+	
+
+Kem ấm, vàng dịu
+
+
+
+
+Khung tiền tệ
+
+	
+
+Vẽ lại
+
+	
+
+Navy dịu, viền mỏng hơn 30%
+
+
+
+
+Icon Gold
+
+	
+
+Recolor atlas
+
+	
+
+Champagne Gold
+
+
+
+
+Icon Star Gem
+
+	
+
+Giữ nguyên
+
+	
+
+Giữ màu nhận diện
+
+
+
+
+Khung 8 skill
+
+	
+
+Vẽ lại
+
+	
+
+Viền mỏng hơn 35%, giảm trang trí
+
+
+
+
+Nền sau cụm skill
+
+	
+
+Vẽ lại
+
+	
+
+Bỏ viền vàng lớn bao quanh
+
+
+
+
+Icon 8 skill
+
+	
+
+Giữ nguyên
+
+	
+
+Không đổi màu class
+
+
+
+
+Khung bình HP/MP
+
+	
+
+Vẽ lại
+
+	
+
+Cùng chất liệu khung skill
+
+
+
+
+Icon bình HP/MP
+
+	
+
+Recolor atlas
+
+	
+
+Đỏ hồng và xanh lam dịu
+
+
+
+
+Nút Star Journal
+
+	
+
+Vẽ lại
+
+	
+
+Bìa navy, vàng champagne
+
+
+
+
+Nút Auto-battle
+
+	
+
+Vẽ lại
+
+	
+
+Phân biệt ON/OFF bằng cả chữ và màu
+
+
+
+
+Thẻ WANTED
+
+	
+
+Vẽ lại
+
+	
+
+Đỏ rượu vang, giấy kem
+
+
+
+
+Khung chat
+
+	
+
+Vẽ lại
+
+	
+
+Giấy kem, viền vàng mảnh
+
+
+
+
+Badge thông báo
+
+	
+
+Tint nếu sprite trắng
+
+	
+
+#CF6565
+
+
+
+
+Chữ và nhãn phím
+
+	
+
+Chỉnh trong Unity
+
+	
+
+Kem ấm, giảm viền chữ
+
+Thông số tint được phép dùng trong Unity
+
+Chỉ áp dụng lên các lớp sprite đơn sắc hoặc sprite mask trắng đã tách riêng.
+
+Thành phần
+
+	
+
+Image.color / TMP.color
+
+
+
+
+Chữ trên nền tối
+
+	
+
+#FFF1D8
+
+
+
+
+Chữ trên nền kem
+
+	
+
+#51443D
+
+
+
+
+Viền chữ sáng
+
+	
+
+#293343
+
+
+
+
+Badge thông báo
+
+	
+
+#CF6565
+
+
+
+
+Online
+
+	
+
+#75AE83
+
+
+
+
+Offline
+
+	
+
+#84909D
+
+
+
+
+Auto ON
+
+	
+
+#75AE83
+
+
+
+
+Auto OFF
+
+	
+
+#84909D
+
+
+
+
+Nút disabled
+
+	
+
+#A6A3A0
+
+Không dùng Image.color = #DDB66F để sửa một sprite vàng đã tô màu. Unity nhân màu với texture gốc, không thay thế bảng màu, nên kết quả dễ bị đục và ngả nâu.
+
+6. Quy chuẩn chất liệu mới
+
+Tiêu chí
+
+	
+
+V1 → V2
+
+
+
+
+Độ bão hòa vàng
+
+	
+
+Giảm khoảng 25–35%
+
+
+
+
+Độ bão hòa navy
+
+	
+
+Giảm khoảng 30–40%
+
+
+
+
+Cường độ highlight kim loại
+
+	
+
+Giảm 30–40%
+
+
+
+
+Độ dày viền vàng
+
+	
+
+Giảm 25–35%
+
+
+
+
+Chi tiết trang trí phụ
+
+	
+
+Giảm 20–30%
+
+
+
+
+Diện tích HUD
+
+	
+
+Giảm khoảng 10%
+
+
+
+
+Alpha khung HUD
+
+	
+
+Giữ 100%
+
+
+
+
+Nét vẽ
+
+	
+
+Mềm có chọn lọc, không blur
+
+Các tỷ lệ trên là mục tiêu mỹ thuật tương đối, chưa phải số đo pixel từ atlas gốc.
+
+Giữ nguyên 100% map, nhân vật, camera, màu class và chức năng HUD. Không sử dụng post-processing để bù màu.
+
+7. Mockup Astral Compass — Warm Painterly V2.0
+
+Tôi sẽ dùng chính ảnh chụp trong game này làm nền, giữ bố cục PC hiện tại, đủ 8 skill, hai bình thuốc, Star Journal, Auto OFF, minimap và thẻ boss. Chỉ thay đổi chất liệu, màu sắc, độ dày viền và giảm nhẹ kích thước khung HUD.
+
+Đây sẽ là mẫu đích mỹ thuật trước khi sửa các sprite sheet production.
+
+Thứ tự triển khai tôi chốt: sửa mẫu khung chân dung, thanh HP/MP và một khung skill trước, ghép vào game để kiểm tra A/B. Khi đạt ≥9/10 mới nhân rộng chất liệu sang toàn bộ HUD PC, Mobile và Star Journal.
+
+Lượt tạo mockup chưa thành công, nên chưa thể chấm V2.0. Không nên sửa hàng loạt atlas trước khi duyệt được mẫu màu mới trong game.
+

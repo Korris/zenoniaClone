@@ -11,7 +11,7 @@ namespace ZenoniaProto
     /// </summary>
     public sealed class DeployedTurret : MonoBehaviour
     {
-        const string ArtPath = "Sprites/classes/mechanic/skills/deploy-turret/turret";
+        const string ArtPath = "Sprites/classes/mechanic/skills/clockwork-sentry/body";
         const float DropHeight = 9f, KickUnits = 1.1f, KickMs = 110f, ShadowWidth = 15f;
         static readonly List<TurretCandidate> Candidates = new List<TurretCandidate>(32);
         static readonly List<Monster> CandidateMonsters = new List<Monster>(32);
@@ -26,7 +26,8 @@ namespace ZenoniaProto
         ushort owner;
         bool flip, gone;
         float viewLeftMs, viewAgeMs, kickLeftMs, fadeLeftMs;
-        SpriteRenderer body, shadow;
+        SpriteRenderer body, shadow, dial;
+        int audioStep;
         Monster hitTarget;   // authority: the shot in the air
         float hitInMs;
         Vector2 hitDir;
@@ -50,7 +51,7 @@ namespace ZenoniaProto
             Texture2D tex = Resources.Load<Texture2D>(ArtPath);
             if (tex == null) { Debug.LogError("[ZenoniaProto] missing " + ArtPath); return null; }
             tex.wrapMode = TextureWrapMode.Clamp;
-            var pivot = new Vector2(TurretConfig.ArtGripXPx / tex.width, 1f - TurretConfig.ArtGripYPx / tex.height);
+            var pivot = new Vector2(.5f,.03f);
             art = Sprite.Create(tex, new Rect(0, 0, tex.width, tex.height), pivot, tex.height / TurretConfig.DrawHeightUnits, 0, SpriteMeshType.FullRect);
             return art;
         }
@@ -103,6 +104,8 @@ namespace ZenoniaProto
             GroundShadowBlobs.Attach(shadow, ShadowKind.Turret);
             body = ProceduralSprites.Child(transform, "Body", Art());
             body.sortingOrder = order;
+            dial = ClockworkView.Plane(transform,order-2);
+            if (viewAgeMs<100 && NearListener()) ClockworkView.Sound("3_deploy");
             Draw(0f);
             if (viewAgeMs < TurretConfig.DeployMs) MechanicTurretLightFx.Landed(feet, owner, TurretConfig.DeployMs - viewAgeMs); // set down on the ground
         }
@@ -184,7 +187,7 @@ namespace ZenoniaProto
             kickLeftMs = KickMs;
             Vector2 from = Muzzle();
             bool near = NearListener();
-            if (near) ClassSfx.BoltLaunched(HeroClass.Mechanic, false);
+            if (near) ClockworkView.Sound("3_fire",.6f);
             float ms = Mathf.Max(30f, Vector2.Distance(from, aim) / TurretConfig.ShotSpeedUnitsPerSec * 1000f);
             shotFx = MechanicTurretLightFx.Shot(from, foe, aim, ms, owner, near);
         }
@@ -210,7 +213,22 @@ namespace ZenoniaProto
             float alpha = gone ? Mathf.Clamp01(fadeLeftMs / TurretConfig.FadeMs) : drop > 0f ? 1f - 0.6f * drop : 1f;
             float left = RemainingMs;
             if (!gone && left < TurretConfig.BlinkLastMs && Mathf.Repeat(left, 300f) < 90f) alpha *= 0.55f; // about to run out
-            body.flipX = flip; // the art points left; pivot on the base's middle, so it turns on the spot
+            bool closed = gone || viewAgeMs < 260;
+            body.sprite = closed ? ClockworkView.Art("clockwork-sentry/box",12,.04f) : Art();
+            body.flipX = !flip;
+            if(!gone && audioStep==0 && viewAgeMs>=260)
+            {
+                audioStep=1;
+                if (NearListener()) ClockworkView.Sound("3_unfold",.6f);
+            }
+            if(!gone && audioStep>0 && viewAgeMs>=600+(audioStep-1)*2000 && audioStep<=3)
+            {
+                audioStep++;
+                if (NearListener()) ClockworkView.Sound("3_idle",.24f);
+            }
+            float open=closed ? 0 : Mathf.SmoothStep(0,1,(viewAgeMs-260)/140);
+            body.transform.localScale=closed ? Vector3.one : new Vector3(.52f+.48f*open,.36f+.64f*open,1);
+            ClockworkView.Dial(dial,feet,14,0,viewAgeMs*.001f,alpha);
             body.transform.localPosition = new Vector3(kick, drop * DropHeight, 0f);
             body.color = new Color(1f, 1f, 1f, alpha);
             shadow.color = new Color(1f, 1f, 1f, 0.3f * alpha);
@@ -227,6 +245,7 @@ namespace ZenoniaProto
             if (fade && body != null)
             {
                 fadeLeftMs = TurretConfig.FadeMs;
+                if(NearListener()) ClockworkView.Sound("3_retract");
                 MechanicTurretLightFx.Gone(feet, owner);
                 return;
             }

@@ -31,18 +31,20 @@ namespace ZenoniaProto
         /// status. Single hits only the nearest monster; a Pct 0 status-only strike affects at most `Count` monsters (nearest first).
         /// Returns the reused list of monsters hit. `defShare`: part of the target DEF this hit subtracts (SkillDef.DefShare; 1 = all of it).
         /// </summary>
-        public static List<Monster> Area(SkillDamageCtx ctx, SkillEffect e, Vector2 center, Vector2 dir, float defShare = 1f)
+        /// `skip`: monsters already hit by another part of the same strike (Fortune Machine: circle + beam), left alone.
+        public static List<Monster> Area(SkillDamageCtx ctx, SkillEffect e, Vector2 center, Vector2 dir, float defShare = 1f, ICollection<Monster> skip = null)
         {
             Hits.Clear();
             if (!NetMode.IsAuthority) return Hits;
             if (dir.sqrMagnitude < 0.0001f) dir = Vector2.down; else dir.Normalize();
+            PracticeHitPlayer(ctx, e, center, dir); // sparring bot (--bot *-duel): its strikes also land on the player (DebugCapture.MechanicPractice.cs)
             float u = GameConfig.TileUnits;
             IReadOnlyList<Monster> all = Monster.All;
             Candidates.Clear();
             for (int i = 0; i < all.Count; i++)
             {
                 Monster m = all[i];
-                if (m.IsDying) continue;
+                if (m.IsDying || (skip != null && skip.Contains(m))) continue;
                 Rect b = m.Box;
                 if (SkillGeometry.Hits(e.Shape, center.x, center.y, dir.x, dir.y, e.Radius * u, e.AngleDeg, e.Length * u, e.Width * u, b.xMin, b.yMin, b.xMax, b.yMax))
                     Candidates.Add(m);

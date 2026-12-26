@@ -17,7 +17,7 @@ namespace ZenoniaProto
         public const string PoseAnim = "berserker";
         const float RoarMs = 180f, BurstToMs = 650f, RingInMs = 250f, DissolveMs = 300f, EmberEveryMs = 600f;
         const int FistsFrame = 0, RoarFrame = 1, SettleFrame = 2;
-        const float HeroW = 15f, Depth = 0.42f, RingY = 0.3f * HeroLayeredSet.BodyUnits, RingRx = 0.68f * HeroW, TurnsPerMs = 1f / 4000f;
+        const float HeroW = 15f, Depth = 0.42f, RingY = 0.3f * HeroRenderer.BodyUnits, RingRx = 0.68f * HeroW, TurnsPerMs = 1f / 4000f;
         static readonly float[] TierWidth = { 1.25f, 1.05f, 0.85f }, TierAlpha = { 1f, 0.8f, 0.55f };
         static readonly Dictionary<HeroController, BerserkerAwakeningFx> Live = new Dictionary<HeroController, BerserkerAwakeningFx>();
 

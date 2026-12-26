@@ -1,0 +1,810 @@
+Select Character screen - production plan / asset spec from ChatGPT (account 이은창, chat "Thiết kế nhân vật 6 class"
+https://chatgpt.com/c/6b27988a-a0e0-83ee-99a0-c1869cefa132), 21/12/2026. Concept: docs/reference/character-camp/concept-c1-chatgpt.jpg.
+Verbatim answer below.
+
+SELECT CHARACTER — KẾ HOẠCH SẢN XUẤT V1.0
+
+Mình đã đọc world-art-direction-rules(6).md và đối chiếu với concept Select Character cùng bộ 19 asset của màn Create Character.
+
+Mình chốt phương án 8 file PNG mới, tái sử dụng 5 file PNG đã có, đủ để dựng màn hình Select Character sát concept, hỗ trợ sáu slot, nhiều nhân vật trùng class và chức năng xóa nhân vật.
+
+Bước này chỉ lập kế hoạch, chưa vẽ.
+
+1. Quyết định thiết kế tổng thể
+
+Giữ nguyên những đặc điểm quan trọng của concept.
+
+Bãi biển nhiệt đới với ghế nghỉ, dù, cua nhỏ, cây dừa và hoa.
+Hero được chọn đứng lớn bên trái, hướng mặt về người chơi.
+Vòng sáng xanh ngọc dưới chân.
+Bảng tên trang trí phía dưới hero.
+Clipboard bên phải chứa sáu slot.
+Thẻ được chọn có viền teal và huy hiệu tick vàng.
+Thẻ trống có dấu cộng trong vòng tròn nét đứt.
+Nút Play lớn phía dưới.
+Nút Delete riêng bên phải bảng tên hero.
+Thông số màn hình
+Thuộc tính	Giá trị
+Reference Resolution	1670 × 941
+Orientation	Landscape
+Canvas Scaler	Scale With Screen Size
+Match Width Or Height	0.5
+Khu vực hero	Khoảng 58% chiều rộng
+Khu vực clipboard	Khoảng 42% chiều rộng
+Số slot	6
+Ngôn ngữ mặc định	English
+Phong cách	Cozy Fantasy Painterly Cel V2.0
+
+Ảnh WebP đính kèm thực tế có kích thước 1672 × 941 px. Mình sử dụng hệ tọa độ 1670 × 941 theo yêu cầu và màn Create Character đã triển khai.
+
+Quy ước chung
+
+Mọi tọa độ UI trong tài liệu tính từ góc trên trái.
+X tăng sang phải, Y tăng xuống dưới.
+Pivot ghi theo chuẩn Unity, gốc dưới trái.
+Kích thước tính bằng pixel.
+Tất cả chữ do TextMeshPro hiển thị.
+Không vẽ chữ, tên người chơi, số level hoặc số slot vào PNG.
+2. Các asset tái sử dụng từ Create Character
+Mã sử dụng	File nguồn	Cách sử dụng
+SC_Title	CC_Title.png	Bảng gỗ Select Character
+SC_Back	CC_Buttons.png	Sprite index 0
+SC_Journal	CC_Journal.png	Clipboard bên phải
+SC_PlayButton	CC_CreateButton.png	Thay nội dung bằng Play
+SC_Crab	CC_Crab.png	Cua trang trí trên bãi biển
+
+Các mã SC phía trên là tên tham chiếu trong prefab. Dùng trực tiếp texture gốc để tránh lưu trùng file.
+
+Tại sao cần vẽ lại nền?
+
+CC_Beach hiện tại có lều, đèn và rương nằm ngay khu vực hero đứng. Đường bờ biển cũng khác concept Select Character.
+
+Nếu dùng lại sẽ gặp ba vấn đề:
+
+Lều nằm sau đầu và tóc hero.
+Rương cạnh tranh thị giác với vũ khí.
+Không có không gian đặt ghế và dù đúng vị trí.
+
+Vì vậy, mình quyết định vẽ riêng SC_Beach, giữ cùng bảng màu, ánh sáng và nét vẽ với màn trại.
+
+3. Danh sách asset mới theo thứ tự sản xuất
+MASTER ASSET LIST
+ID	Tên PNG	Nội dung	Kích thước	Frame / Lưới	Key	Pivot	FPS
+01	SC_Beach	Nền bãi biển sạch	1670×941	1 / 1×1	Opaque	0.5,0.5	0
+02	SC_BeachProps	Dù, ghế, hai cụm cây hoa	1536×512	3 / 3×1	#FF00FF	0.5,0.1	0
+03	SC_Hero_A	Warrior, Battlemage, Assassin	2880×1280	3 / 3×1	#00FF00	0.5,0.05	0
+04	SC_Hero_B	Archer, Cleric, Mechanic	2880×1280	3 / 3×1	#FF00FF	0.5,0.05	0
+05	SC_Nameplate	Bảng tên hero	768×192	1 / 1×1	#FF00FF	0.5,0.5	0
+06	SC_Cards	Thẻ thường, thẻ chọn, thẻ trống	1920×336	3 / 3×1	#FF00FF	0.5,0.5	0
+07	SC_UIIcons	Gear, tick, plus, delete, trang trí	1024×512	8 / 4×2	#FF00FF	0.5,0.5	0
+08	SC_HeroRing	Vòng sáng dưới chân hero	1024×256	1 / 1×1	#FF00FF	0.5,0.5	0
+
+Tổng cộng 8 PNG mới.
+
+Trong đó ba trạng thái thẻ và tám icon là những sprite độc lập trong atlas, không phải animation.
+
+Nếu công cụ tạo ảnh không bảo đảm độ đồng nhất khi vẽ ba hero trong một lần, mình sẽ sản xuất từng hero riêng rồi chuẩn hóa và đóng vào hai sheet theo đúng bảng trên.
+
+4. Asset 01 — SC_Beach
+Nội dung
+
+Nền sạch bám theo concept Select Character.
+
+Giữ lại:
+
+Biển xanh ngọc phía trên trái.
+Bọt sóng trắng kem.
+Đường bờ biển chạy chéo.
+Cát vàng sáng, dịu.
+Đá tự nhiên và thảm thực vật xa.
+Sỏi nhỏ, sao biển, vỏ sò.
+Khoảng cát trống lớn ở trung tâm.
+
+Tách riêng:
+
+Dù và ghế.
+Cụm lá, hoa lớn tiền cảnh.
+Cua.
+Hero.
+Vòng sáng và bóng hero.
+Bảng tên.
+Toàn bộ UI.
+Thông số
+Thuộc tính	Giá trị
+PNG	1670 × 941
+Background	Opaque
+Sprite Mode	Single
+Pivot	(0.5, 0.5)
+Frame	1
+Sorting Order	0
+Vùng cần kiểm soát khi vẽ
+Vùng	X	Y	W	H
+Bảng tiêu đề	10	0	570	110
+Dù và ghế	30	105	295	345
+Cua	100	455	125	105
+Hero	285	105	510	600
+Vòng sáng	290	640	490	100
+Bảng tên	220	735	610	160
+Clipboard	965	0	705	941
+
+Vùng hero phải đặc biệt sạch, tránh đá lớn, hoa đỏ hoặc chi tiết sáng ngay sau mặt, tai và vũ khí.
+
+5. Asset 02 — SC_BeachProps
+
+Vì luật mỹ thuật yêu cầu cây lớn và prop có khả năng chuyển động được tách khỏi nền, mình gom chúng vào một sheet.
+
+Thuộc tính	Giá trị
+Resolution	1536 × 512
+Grid	3 × 1
+Cell Size	512 × 512
+Key	#FF00FF
+Pivot	(0.5, 0.1)
+FPS	0
+Thứ tự sprite
+Index	Sprite	Nội dung
+0	SC_Sunshade	Dù vàng kem và ghế sọc đỏ trắng
+1	SC_FoliageLeft	Cụm lá nhiệt đới và hoa đỏ góc dưới trái
+2	SC_FoliageRight	Cụm cây dừa, lá và hoa cạnh clipboard
+
+Dù và ghế nằm chung một sprite vì chúng không cần chuyển động độc lập.
+
+Vị trí ghép
+Sprite	X	Y	W	H
+Sunshade	0	90	360	360
+FoliageLeft	-65	675	300	300
+FoliageRight	748	-25	360	360
+CC_Crab	98	449	124	99
+
+Có thể dùng lại một phần cụm lá trái/phải ở các góc khác bằng cách đổi tỷ lệ nhẹ.
+
+Cua phát animation 6 FPS trong một lượt, sau đó nghỉ ngẫu nhiên 2–4 giây. Màn này không cần đồng bộ với Archer.
+
+6. Asset 03 và 04 — Sáu hero đứng lớn
+
+Đây là nhóm asset quan trọng nhất của màn hình.
+
+Mình chọn mỗi class một hình standing key art toàn thân, đồng thời dùng chính hình đó để tạo portrait trên thẻ.
+
+Như vậy, sáu class chỉ cần sáu hình nhân vật.
+
+6.1. SC_Hero_A
+Thuộc tính	Giá trị
+Resolution	2880 × 1280
+Grid	3 × 1
+Cell Size	960 × 1280
+Key	#00FF00
+Pivot	(0.5, 0.05)
+FPS	0
+Index	Class	Thiết kế và tư thế
+0	Warrior	Sư tử tóc xanh, áo choàng hoàng gia, kiếm tay phải, nháy mắt cười như concept
+1	Battlemage	Mèo tóc tím, trượng pha lê, sách phép, biểu cảm thông minh
+2	Assassin	Sói tóc bạc, khăn đỏ, song dao hạ thấp, vẻ lạnh lùng nhưng dễ thương
+6.2. SC_Hero_B
+Thuộc tính	Giá trị
+Resolution	2880 × 1280
+Grid	3 × 1
+Cell Size	960 × 1280
+Key	#FF00FF
+Pivot	(0.5, 0.05)
+FPS	0
+Index	Class	Thiết kế và tư thế
+0	Archer	Cáo tóc cam, áo choàng xanh lá, cung vàng, đuôi cam trắng
+1	Cleric	Hươu tóc kem, sừng vàng, hoa lily, trượng sinh mệnh
+2	Mechanic	Thỏ tóc hồng đào, kính bảo hộ, khăn vàng, búa cơ khí
+
+Hai nhóm được chia theo màu key để bảo vệ màu tím của Battlemage và màu xanh lá của Archer, Cleric.
+
+Với Mechanic và Cleric, cần kiểm tra riêng tóc hồng và hoa sau khi tách nền magenta.
+
+6.3. Khung chuẩn bắt buộc của từng hero
+
+Tọa độ tính trong từng ô 960 × 1280.
+
+Thành phần	Thông số
+Trục đứng của cơ thể	X = 480
+Điểm tiếp đất	X = 480, Y = 1216
+Vùng chứa nhân vật	X = 32–928
+Đỉnh tóc/tai/sừng	Y = 40–112
+Tâm khuôn mặt mục tiêu	X = 480, Y ≈ 405
+Đường mắt mục tiêu	Y ≈ 390–430
+Portrait crop chuẩn	X = 160, Y = 48, W = 640, H = 640
+Khoảng trống dưới chân	64 px
+Bóng đất	Không vẽ
+Vòng sáng	Không vẽ
+
+Đối với thỏ và hươu, ưu tiên giữ nguyên kích thước đầu, mặt và thân. Tai hoặc sừng được phép vươn cao hơn những class khác trong vùng an toàn.
+
+Quy tắc thiết kế hero
+Tỷ lệ cơ thể khoảng 2,3–2,5 đầu.
+Một đôi tai thú, tóc che kín vị trí tai người.
+Đúng đuôi của từng loài.
+Hướng mặt về người chơi, góc nhìn gần chính diện như Warrior trong concept.
+Ánh sáng khuếch tán từ trên trái.
+Tóc, áo, vũ khí và phụ kiện nhận diện giữ theo bản Create Character đã duyệt.
+Mắt, bàn tay, vũ khí rõ nét.
+Viền có màu theo vật liệu.
+Không vẽ glow bao quanh hero.
+Không vẽ VFX ma thuật dính vào sprite.
+Màu nhận diện class
+Class	Màu
+Warrior	#3989D4
+Battlemage	#A250C2
+Archer	#91BF32
+Assassin	#CF4543
+Cleric	#E7799C
+Mechanic	#EEA333
+6.4. Cách dùng chung hình đứng và portrait
+
+Mình không sản xuất thêm SC_Portraits.png ở phiên bản này.
+
+Unity sử dụng cùng texture hero cho hai mục đích.
+
+Thành phần	Cách lấy
+Hero Preview	Toàn bộ ô 960 × 1280
+Portrait	Crop vùng đầu và vai 640 × 640
+Portrait hiển thị	144 × 144
+Mask	RectMask2D trên vùng chân dung
+Hero cùng class	Dùng chung texture và crop
+
+Mỗi class được lưu một portraitRect riêng để chỉnh sau khi vẽ xong. Vùng crop trên là chuẩn khởi điểm, có thể dịch nhẹ để giữ đủ tai, sừng và phụ kiện.
+
+Ví dụ khi có nhiều hero trùng class
+Slot	Name	Class	Level	Sprite
+1	Sol	Warrior	32	Hero_A_0
+2	Leo	Warrior	24	Hero_A_0
+3	Milo	Warrior	18	Hero_A_0
+4	Kai	Warrior	12	Hero_A_0
+5	Rio	Warrior	7	Hero_A_0
+6	Create New	—	—	Empty
+
+Cả năm Warrior dùng chung một hình. Khi chuyển giữa các Warrior, chỉ đổi tên, level, trạng thái chọn và dữ liệu nhân vật.
+
+Khóa lựa chọn phải là CharacterID, vì ClassID có thể trùng nhau.
+
+6.5. Có cần vẽ idle animation riêng không?
+
+Giai đoạn đầu mình chưa làm sprite sheet idle cho sáu hero.
+
+Với kích thước hero lớn như concept, việc làm tám frame cho mỗi class sẽ cần 48 hình nhân vật lớn và rất dễ làm thay đổi mặt, tóc, kiếm hoặc trang phục giữa các frame.
+
+Mình chọn cách sau.
+
+Hiệu ứng	Cách thực hiện
+Hero đứng	Một hình tĩnh chất lượng cao
+Hô hấp	Scale Y 1.000 → 1.006 → 1.000
+Chu kỳ hô hấp	3,2–4,2 giây
+Điểm neo	Bàn chân
+Khi đổi class	Fade chuyển ngắn 0,16 giây
+Khi chọn lại hero	Scale 1.00 → 1.025 → 1.00
+Ánh sáng dưới chân	SC_HeroRing
+Hạt sáng	Unity Particle/UI animation
+
+Không xoay lắc toàn thân liên tục hoặc kéo giãn quá mức.
+
+Nếu sau khi ghép game thấy hero thiếu sức sống, bước nâng cấp tiếp theo sẽ là sprite mắt và miệng riêng cho chớp mắt, biểu cảm hài hước. Chưa cần đưa vào danh sách sản xuất chính.
+
+7. Asset 05 — SC_Nameplate
+
+Bảng tên hình parchment kem, hai đầu trang trí vàng, hoa đỏ và lá phía trái như concept.
+
+Giữ khu vực đặt icon gear riêng để dùng lại cùng icon trên clipboard.
+
+Thông số
+Thuộc tính	Giá trị
+Resolution	768 × 192
+Key	#FF00FF
+Pivot	(0.5, 0.5)
+Sprite Mode	Single
+Image Type	Sliced
+FPS	0
+Border 9-slice
+Left	Right	Top	Bottom
+168	104	0	0
+
+Phần giữa phải sạch và kéo ngang được. Đường phân cách giữa tên và class lấy từ SC_UIIcons.
+
+Vùng UI trong ảnh 768 × 192
+Thành phần	X	Y	W	H
+Cụm hoa trang trí	0	0	160	148
+Gear icon	150	47	88	88
+Tên hero	245	18	390	78
+Đường phân cách	247	98	386	10
+Class · Lv.	234	110	412	52
+Trang trí đầu phải	664	0	104	192
+Nội dung Unity
+Dòng 1: Sol
+Dòng 2: Warrior · Lv. 32
+Vị trí trên màn hình
+X	Y	W	H
+224	739	592	148
+
+Sử dụng tỷ lệ đồng nhất khi đặt ở kích thước chuẩn này.
+
+8. Asset 06 — SC_Cards
+
+Atlas gồm ba loại thẻ.
+
+Mình giữ ba thẻ riêng để viền teal, đường chỉ da và nét đứt có chất lượng đồng nhất với concept.
+
+Thông số
+Thuộc tính	Giá trị
+Resolution	1920 × 336
+Grid	3 × 1
+Cell Size	640 × 336
+Key	#FF00FF
+Pivot	(0.5, 0.5)
+FPS	0
+Image Type	Sliced
+Thứ tự sprite
+Index	Tên	Đặc điểm
+0	SC_CardNormal	Giấy kem, viền nâu vàng mảnh, chỉ may bên trong
+1	SC_CardSelected	Viền teal nổi bật, đường vàng mảnh, nền kem sáng hơn
+2	SC_CardEmpty	Viền nâu vàng nhạt, nét đứt, trung tâm trống
+
+Không vẽ chân dung, dấu cộng, tick hoặc chữ trực tiếp vào thẻ.
+
+Border 9-slice từng ô
+Sprite	Left	Right	Top	Bottom
+Normal	64	64	64	64
+Selected	64	64	64	64
+Empty	64	64	64	64
+Vùng UI thẻ có hero
+
+Tọa độ trong từng ô 640 × 336.
+
+Thành phần	X	Y	W	H
+Portrait	16	12	300	300
+Tên hero	326	66	246	100
+Đường phân cách	326	182	270	12
+Class · Lv.	316	207	294	66
+Tick	514	0	112	112
+Vùng bấm	0	0	640	336
+
+Tại thẻ được chọn, thu chiều rộng vùng tên hoặc hạ dòng chữ để tên dài không chạm dấu tick.
+
+Vùng UI thẻ trống
+Thành phần	X	Y	W	H
+Dấu cộng và vòng nét đứt	244	42	152	152
+Create New	70	204	500	90
+Vùng bấm	0	0	640	336
+Vùng UI khi hiển thị thẻ 288 × 151 px
+Thành phần	X	Y	W	H
+Portrait	7	5	135	135
+Name	147	30	111	45
+Divider	147	82	121	5
+Class · Lv.	142	93	132	30
+Tick	231	0	50	50
+Plus	110	19	68	68
+Create New	32	92	225	40
+
+Phần portrait được mask trong thẻ. Ưu tiên mặt, tai và phụ kiện đặc trưng.
+
+9. Asset 07 — SC_UIIcons
+
+Gom các icon nhỏ vào một atlas để giảm số lượng file.
+
+Thuộc tính	Giá trị
+Resolution	1024 × 512
+Grid	4 × 2
+Cell Size	256 × 256
+Key	#FF00FF
+Pivot	(0.5, 0.5)
+FPS	0
+Thứ tự bắt buộc
+Index	Mã	Nội dung	Cỡ hiển thị đề xuất
+0	SC_Gear	Bánh răng vàng như concept	80×80
+1	SC_Tick	Huy hiệu teal viền vàng, tick vàng kem	52×52
+2	SC_Plus	Dấu cộng nâu trong vòng tròn nét đứt	68×68
+3	SC_Delete	Nút tròn da đỏ nâu, thùng rác màu kem	68×68
+4	SC_Divider	Đường vàng nâu với hình thoi giữa	260×10
+5	SC_CountBadge	Vệt giấy nâu vàng nhạt cho n/6	130×50
+6	SC_Sparkle	Ngôi sao bốn cánh vàng kem	8–22 px
+7	SC_DeleteProgress	Vòng tiến trình vàng đỏ	80×80
+
+Các icon được cắt từ vùng nội dung thật trong từng ô khi tạo sprite.
+
+Đối với Divider và CountBadge, dùng vùng cắt chữ nhật riêng, tránh kéo méo hình do ô nguồn là hình vuông.
+
+Vùng cắt đặc biệt
+Icon	X	Y	W	H
+Divider	8	112	240	32
+CountBadge	8	80	240	96
+
+Tọa độ tính từ góc trên trái của từng ô.
+
+Border 9-slice
+Icon	Left	Right	Top	Bottom
+CountBadge	36	36	0	0
+
+Divider có trang trí hình thoi ngay giữa nên chia thành ba vùng hiển thị, giữ hình thoi ở giữa và điều chỉnh chiều dài hai đoạn thẳng từ chính artwork.
+
+Tick, Gear, Plus, Delete, Sparkle và Progress dùng Image Simple hoặc Filled, không dùng 9-slice.
+
+10. Asset 08 — SC_HeroRing
+
+Vòng chọn dưới chân hero như concept.
+
+Mình muốn vòng sáng có cảm giác phép thuật nhẹ nhàng, không trở thành vòng triệu hồi chiến đấu.
+
+Thuộc tính	Giá trị
+Resolution	1024 × 256
+Grid	1 × 1
+Key	#FF00FF
+Pivot	(0.5, 0.5)
+FPS	0
+Kích thước hiển thị	480 × 120 px
+Vị trí	X = 293, Y = 630
+Nội dung artwork
+Ellipse dẹt theo mặt đất.
+Viền mint sáng.
+Lõi sáng trắng kem mảnh.
+Trung tâm rỗng.
+Không có chữ rune.
+Không có ngôi sao lớn.
+Không có bóng hero.
+Không có hạt sáng vẽ dính.
+Cách ghép
+
+Dùng cùng một sprite vòng cho hai lớp.
+
+Layer	Scale	Alpha	Chức năng
+RingSoft	1.04	0.20–0.32	Quầng sáng mềm cục bộ
+RingCore	1.00	0.85–1.00	Viền sáng chính
+
+Quầng mềm tạo bằng hiệu ứng cục bộ từ mask của vòng. Khi tách key cần giữ viền sạch, tránh lưu glow bán trong suốt đã trộn màu magenta.
+
+Animation Unity
+Chu kỳ 2,4 giây.
+Scale 1.00 → 1.025 → 1.00.
+Alpha thay đổi nhẹ theo sine.
+Tâm vòng đứng yên.
+Khi đổi nhân vật, vòng sáng lên trong 0,2 giây.
+
+Bóng dưới chân là lớp riêng, đúng quy tắc World Art Direction.
+
+11. Layout tổng thể màn Select Character
+11.1. Tọa độ màn hình 1670 × 941
+Thành phần	X	Y	W	H
+SC_Beach	0	0	1670	941
+CC_Back	14	9	102	102
+CC_Title	115	0	470	113
+Select Character text	144	16	377	72
+Hero Preview	293	87	480	640
+HeroRing	293	630	480	120
+Hero Nameplate	224	739	592	148
+Delete Button	840	777	72	72
+Delete Progress	834	771	84	84
+CC_Journal	965	0	705	940
+
+Hero Preview มี pivot อยู่ที่ประมาณ X = 533, Y = 695 ซึ่งตรงกับแนวเท้าใน concept
+
+ภาพ hero มีพื้นที่ว่างโปร่งใสด้านบนและล่างตามที่กำหนดไว้ใน sheet จึงไม่ควรชนป้ายชื่อหรือหัวข้อ。
+
+11.2. Border ของ asset เดิม
+Asset	Left	Right	Top	Bottom
+CC_Title	70	70	0	0
+CC_CreateButton	112	112	0	0
+CC_Journal	—	—	—	—
+CC_Back	—	—	—	—
+
+Journal ใช้ Simple และรักษาอัตราส่วน เพื่อไม่ให้คีบกระดาษหรือเปลือกหอยผิดรูป
+
+12. Layout ภายใน Clipboard
+
+อ้างอิง CC_Journal.png ขนาด 768 × 1024 px เช่นเดียวกับที่คุณใช้ใน Create Character
+
+12.1. Header
+องค์ประกอบ	X	Y	W	H
+Gear	114	98	92	92
+Characters	214	94	346	94
+CountBadge	570	126	144	58
+n/6	577	128	128	52
+เส้นใต้ชื่อ	228	181	294	12
+เส้นแบ่ง Header	76	201	630	12
+
+พื้นที่ด้านบนเว้นให้คีบกระดาษและเปลือกหอยของ CC_Journal
+
+12.2. Grid Layout 2 × 3
+Property	Value
+Start X	74
+Start Y	222
+Columns	2
+Rows	3
+Cell Width	312
+Cell Height	164
+Horizontal Spacing	12
+Vertical Spacing	16
+Grid Width	636
+Grid Height	524
+ตำแหน่งทั้งหก slot
+Slot	X	Y	W	H
+01	74	222	312	164
+02	398	222	312	164
+03	74	402	312	164
+04	398	402	312	164
+05	74	582	312	164
+06	398	582	312	164
+
+เมื่อ Clipboard ถูกย่อไปแสดงขนาด 705 × 940 px แต่ละการ์ดจะมีขนาดประมาณ 286 × 151 px ใกล้เคียงกับ concept
+
+12.3. ปุ่ม Play
+
+ใช้ CC_CreateButton.png เดิม
+
+รายการ	X	Y	W	H
+Play Button	110	783	560	150
+Play Text	210	809	360	94
+เขตปลอดภัยของข้อความในภาพต้นฉบับ
+Asset	X	Y	W	H
+CC_Title 640×160	70	42	500	76
+CC_CreateButton 640×160	112	40	416	80
+
+เล่นเอฟเฟกต์แตะปุ่มด้วย scale และความสว่างของ UI เฉพาะปุ่ม
+
+13. ระบบลบตัวละคร — Hold to Delete
+
+ผมเลือกตำแหน่ง ด้านขวาของป้ายชื่อ hero ที่กำลังเลือก โดยเว้นระยะจากป้ายประมาณ 24 px
+
+เหตุผลหลักคือผู้เล่นเห็นตัวละครที่จะลบชัดเจน และปุ่มอยู่ห่างจาก Play กับ Create New
+
+หลีกเลี่ยงการใส่ปุ่มถังขยะบนการ์ดทั้งหกใบ เพราะพื้นที่ของการ์ดค่อนข้างเล็กอยู่แล้ว
+
+13.1. ตำแหน่ง
+Element	X	Y	W	H
+Delete Icon	840	777	72	72
+Touch Area	830	767	92	92
+Progress Ring	834	771	84	84
+สถานะปุ่ม
+State	การแสดงผล
+Normal	ถังขยะบนปุ่มกลมสีแดงอมน้ำตาล
+Hover	แสดงคำว่า Delete Character
+Press	ย่อเหลือ 95%
+Holding	วงสีแดงทองเพิ่มตามเวลาที่กด
+Cancel	รีเซ็ตวงทันที
+Confirmed	ส่งคำขอลบหนึ่งครั้ง
+Processing	ปิดการกดซ้ำจนได้รับผลลัพธ์
+13.2. ระหว่างกดค้าง
+
+ผมแนะนำให้เปลี่ยนข้อความบนป้ายชื่อชั่วคราว
+
+เวลา	ข้อความ
+0.00 วินาที	Delete Sol?
+0.25–1.99 วินาที	Hold to delete
+ระหว่างกด	Release to cancel
+2.00 วินาที	Deleting…
+เมื่อลบสำเร็จ	Character deleted
+
+คงชื่อ hero ที่กำลังลบให้มองเห็นตลอดช่วงยืนยัน
+
+กฎป้องกันการลบผิด
+ต้องกดค้างครบ 2.0 วินาทีต่อเนื่อง
+ใช้เวลาแบบ unscaled
+ปล่อยก่อนครบเวลาให้ยกเลิก
+ลากนิ้วออกจากพื้นที่ปุ่มให้ยกเลิก
+แอปเสีย focus ให้ยกเลิก
+เปลี่ยนหน้าจอให้ยกเลิก
+ล็อก CharacterID ตั้งแต่เริ่มกด
+ปิดการเปลี่ยน hero และ Play ระหว่างยืนยัน
+ส่งคำขอลบเพียงครั้งเดียวเมื่อครบเวลา
+รอผลยืนยันจากระบบจัดเก็บข้อมูลก่อนแสดงว่าตัวละครหายไป
+
+ไม่ต้องผลิตภาพหน้าต่าง Confirm เพิ่ม เพราะใช้ป้ายชื่อตัวเดิมและวง Progress ได้
+
+14. กฎการแสดงผลตามจำนวนตัวละคร
+จำนวน	Hero Preview	Slot	Play	Delete
+0/6	ซ่อน	Create New ทั้ง 6	ซ่อน	ซ่อน
+1/6	Hero ที่เลือก	ว่าง 5	เปิด	เปิด
+2/6	Hero ที่เลือก	ว่าง 4	เปิด	เปิด
+3/6	Hero ที่เลือก	ว่าง 3	เปิด	เปิด
+4/6	Hero ที่เลือก	ว่าง 2	เปิด	เปิด
+5/6	Hero ที่เลือก	ว่าง 1	เปิด	เปิด
+6/6	Hero ที่เลือก	เต็ม	เปิด	เปิด
+กรณี 0/6
+
+ให้เปลี่ยนปุ่ม Play เป็น Create Character ด้วย artwork เดิม และแสดงข้อความตรงตำแหน่งป้ายชื่อว่า
+
+Your adventure begins here!
+
+ซ่อนวงแสงและปุ่ม Delete จนกว่าจะมี hero
+
+กรณีลบตัวละคร
+ยืนยันผลการลบสำเร็จ
+เปลี่ยน slot นั้นเป็น Create New
+อัปเดตตัวเลข n/6
+เลือก hero ที่ยังมีอยู่ในตำแหน่งถัดไป ถ้าไม่มีให้ย้อนหา slot ก่อนหน้า
+ถ้าเหลือศูนย์ตัว ให้เข้าสถานะ 0/6
+
+แนะนำให้คงเลข slot เดิม ไม่จัดเรียงใหม่ทุกครั้งที่ลบ เพื่อให้ผู้เล่นจำตำแหน่งตัวละครได้
+
+เมื่อเปิดหน้า Select Character
+
+ลำดับการเลือกเริ่มต้น
+
+ตัวละครที่เพิ่งสร้างสำเร็จ
+ตัวละครที่เล่นล่าสุด
+ตัวละครตัวแรกที่ยังมีอยู่
+15. Typography
+
+ใช้ฟอนต์เดียวกับ Create Character ที่ติดตั้งในเกมแล้ว เพื่อให้ทั้งสองหน้าต่อเนื่องกัน
+
+Text	Size ที่ Reference Resolution	Style
+Select Character	40–44	Bold
+Characters	60–68	Bold Italic
+4/6	34–40	Bold
+ชื่อบน Card	30–36	Bold Italic
+Class · Lv. บน Card	17–21	SemiBold
+Create New	28–32	Bold
+Play	62–70	Bold
+ชื่อบน Nameplate	50–58	Bold Italic
+Class · Lv. บน Nameplate	28–32	Bold
+Hold to delete	22–26	Bold
+สีข้อความ
+รายการ	HEX
+ชื่อบนกระดาษ	#502914
+ข้อความรอง	#684126
+ข้อความปุ่ม	#FFF1CE
+Outline ปุ่ม	#462514
+Selected Teal	#138F86
+Gold Accent	#E6B450
+Delete Warning	#A94332
+ชื่อยาวและ class ชื่อยาว
+
+ต้องทดสอบกับชื่ออย่าง Battlemage · Lv. 100 และชื่อผู้เล่นที่ยาวที่สุดที่เกมอนุญาต
+
+เปิด Auto Size เฉพาะพื้นที่ชื่อและบรรทัด class
+จำกัดข้อความหนึ่งบรรทัดต่อช่อง
+เมื่อถึงขนาดต่ำสุดแล้วชื่อยังยาว ให้ใช้ Ellipsis บนการ์ด
+แสดงชื่อเต็มบนป้ายชื่อใหญ่ภายในพื้นที่ที่รองรับ
+ห้ามให้ข้อความทับ tick หรือ portrait
+16. ลำดับ Layer ใน Unity
+Sorting Order	Layer	เนื้อหา
+0	BeachBackground	SC_Beach
+5	EnvironmentShadow	เงาด umbrella และ prop
+10	BeachProps	ดอกไม้ ต้นไม้ ด umbrella และเก้าอี้
+15	CrabShadow	เงาความสูงต่ำของ cua
+16	Crab	CC_Crab
+20	HeroCastShadow	เงาทอดลงขวา
+21	HeroRingSoft	แสงวงนอก
+22	HeroRingCore	เส้นวงหลัก
+23	HeroContactShadow	เงาติดเท้า
+25	HeroPreview	Hero ที่เลือก
+28	HeroSparkles	ประกายแสงรอบวง
+30	Foreground	ใบไม้ขอบภาพ
+40	Nameplate	ป้ายชื่อ hero
+41	NameplateContent	Gear, Divider และ Text
+45	DeleteButton	ปุ่มลบ
+46	DeleteProgress	วงจับเวลา
+50	Journal	CC_Journal
+51	JournalHeader	Gear, Characters, Count
+52	Cards	พื้นหลังการ์ด
+53	Portraits	ภาพใบหน้าตัวละคร
+54	CardText	ชื่อและ class
+55	SelectedTick	เครื่องหมายเลือก
+56	PlayButton	ปุ่ม Play
+60	TitleAndBack	หัวข้อและปุ่มย้อนกลับ
+70	Feedback	Toast / Error / Loading
+80	Transition	เปลี่ยนหน้าจอ
+
+หมายเลขนี้ใช้เป็นลำดับการวาง layer หากใช้ Canvas เดียว สามารถจัดด้วยลำดับ sibling ตามตารางได้ ไม่จำเป็นต้องสร้าง Canvas แยกทุกชั้น
+
+17. เอฟเฟกต์ที่ให้ Unity ทำ
+Effect	วิธี	ค่าเริ่มต้น
+Hero Breathing	Scale Y	0.6% / 3.6s
+Ring Pulse	Scale + Alpha	2.5% / 2.4s
+Ring Sparkle	SC_Sparkle	4–7 ดวงพร้อมกัน
+Air Particles	Particle System	12–18 ดวง
+Palm Movement	Rotation รอบฐาน	±1.2°
+Crab Idle	Sprite Animation	6 FPS
+Card Selected	Scale	1 → 1.025 → 1
+Tick Pop	Scale	0.7 → 1.1 → 1
+Hero Change	Transition	0.16s
+Play Press	Scale	0.96
+Back Press	Scale	0.95
+Delete Progress	Radial Fill 360°	2.0s
+เงา hero
+
+ตั้งค่าตาม World Art Direction
+
+พารามิเตอร์	ค่าเริ่มต้น
+Contact Shadow	#684F59
+Contact Alpha	0.36
+Contact Size	ประมาณ 185 × 65 px
+Cast Shadow	#73594E
+Cast Alpha	0.18
+Direction	ขวาล่าง
+Maximum Combined Alpha	0.55
+
+เงาติดเท้าและเงาทอดต้องแยกจากวงแสง และปรับให้สัมพันธ์กับทิศทางแสงจริงของ SC_Beach หลังวาดเสร็จ
+
+ข้อห้าม
+ไม่เปิด bloom ทั้งหน้าจอ
+ไม่ tint สี hero ตามสีน้ำทะเล
+ไม่ทำ outline เรืองแสงรอบตัวละคร
+ไม่ใส่ประกายแสงกระจายทั่ว UI
+ไม่หมุนวง ellipse ทั้งภาพจนเสียมุมมองพื้น
+ไม่สร้างกรอบหรือ icon ใหม่ด้วยการวาดรูปทรงในโค้ด
+ใช้ Unity ควบคุมการเคลื่อนไหวของ artwork ที่เตรียมไว้
+18. การ Import และการจัดเก็บ
+โครงสร้างที่แนะนำ
+Folder	เนื้อหา
+SelectCharacter/Background	SC_Beach
+SelectCharacter/Props	SC_BeachProps
+SelectCharacter/Heroes	SC_Hero_A, SC_Hero_B
+SelectCharacter/UI	SC_Nameplate, SC_Cards, SC_UIIcons
+SelectCharacter/VFX	SC_HeroRing
+CreateCharacter/Shared	อ้างอิง asset เดิมที่ใช้ร่วมกัน
+Texture Import Settings
+Property	ค่า
+Texture Type	Sprite (2D and UI)
+Color Space	sRGB
+Alpha Is Transparency	เปิดหลังตัด key
+Mesh Type	Full Rect
+Filter Mode	Bilinear
+Wrap Mode	Clamp
+Mip Maps	Off สำหรับ UI
+Compression	None ระหว่างตรวจ
+Max Size Hero Sheets	4096
+Max Size Background	2048
+Sprite Atlas Padding	8 px
+
+เก็บ PNG พื้น key เป็นไฟล์ต้นฉบับ แล้วตัด key ก่อน resize และก่อนเข้า atlas
+
+โดยเฉพาะ:
+
+Battlemage ใช้พื้นเขียว
+Archer ใช้พื้น magenta
+ตรวจขอบผม ปลายหางและช่องว่างระหว่างอาวุธ
+ตรวจ RGB บริเวณขอบหลังตัด alpha เพื่อไม่ให้เกิดเส้นสีเมื่อเปิด Bilinear
+19. Checklist สำหรับตรวจรับ
+
+ก่อนชốtแต่ละ asset ผมจะตรวจตามข้อกำหนดอย่างน้อยดังนี้
+
+รายการ	เกณฑ์
+ตรง concept	≥ 9/10
+รักษาเอกลักษณ์ hero	≥ 9.5/10
+สอดคล้องกับ Create Character	≥ 9/10
+Hero กลมกลืนกับพื้น	≥ 9/10
+ความอ่านง่ายของ UI	≥ 9/10
+พื้น key และขอบภาพ	ไม่มี key รั่ว
+จุดเท้าของทั้งหก hero	ตรง anchor ที่กำหนด
+ภาพใน sheet	ไม่แตะขอบ ไม่ข้ามช่อง
+9-slice	ไม่บิดหัวมุมและเครื่องประดับ
+
+ทดสอบหน้าจอรวมที่ 1670 × 941, 1600 × 900 และ 1280 × 720
+
+ต้องทดสอบสถานการณ์เหล่านี้ด้วย
+
+ไม่มีตัวละคร
+มีตัวละครเดียว
+มี 4/6 ตาม concept
+มี Warrior ห้าตัว
+มี class เดียวกันครบหกตัว
+มีชื่อยาวและ level สามหลัก
+กดลบค้างแล้วปล่อยก่อนสองวินาที
+ลบ hero ที่เลือก
+ลบ hero ตัวสุดท้าย
+สร้าง hero ซ้ำ class เดิม
+
+คะแนนสุดท้ายจะประเมินจากภาพที่ประกอบเข้าฉากจริงตามข้อ 11 ของกฎศิลป์
+
+20. ลำดับผลิตที่ผมจะใช้
+ลำดับ	Asset	ความสำคัญ
+01	SC_Beach	กำหนดสี แสง และพื้นที่วาง hero
+02	SC_BeachProps	เติมบรรยากาศชายหาด
+03A	Warrior Standing	ล็อกสไตล์และสัดส่วน hero
+03B	Battlemage Standing	ตรวจผมม่วงและ trượng
+03C	Assassin Standing	ตรวจ silhouette สีเข้ม
+04A	Archer Standing	ตรวจหางและพื้นที่วางคันธนู
+04B	Cleric Standing	ตรวจเขาและชุดกระโปรง
+04C	Mechanic Standing	ตรวจหูยาวและอุปกรณ์
+05	SC_Nameplate	ยึดตำแหน่งข้อมูลตัวละคร
+06	SC_Cards	สถานะการ์ดครบสามแบบ
+07	SC_UIIcons	Tick, Plus, Delete และของตกแต่ง
+08	SC_HeroRing	จูนวงแสงกับเท้า hero
+QA	Full Screen Assembly	ตรวจเทียบ concept ทั้งจอ
+
+ผมจะให้ Warrior เป็นตัวนำมาตรฐานของ hero ทั้งหก เหมือนตอนที่เราทำ Cleric เป็นตัวแรกในกลุ่มตัวละครของ Create Character
+
+เมื่อ Warrior ผ่านแล้วจึงยึดขนาดตา หัว มือ เท้า เงา และความหนาแน่นรายละเอียดเดียวกันสำหรับอีกห้าตัว
+
+สรุปคือหน้าจอนี้ใช้ 8 ไฟล์ใหม่ + 5 ไฟล์เดิม + การเคลื่อนไหวจาก Unity โดยไม่ต้องวาด portrait ซ้ำหกชุด ไม่ต้องวาด UI ตามจำนวนตัวละคร และรองรับผู้เล่นที่สร้าง hero ซ้ำกันได้ครบทั้งหก slot ตั้งแต่ต้น

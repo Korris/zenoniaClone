@@ -23,7 +23,7 @@ namespace ZenoniaProto
             public RectTransform Root;
             public CanvasGroup Group;
             public Image Face, Role;
-            public HeroPortraitLayers Portrait;
+            public HeroAnimalPortrait Portrait;
             public RawImage Live; // the mate's real look (RoHudPortraits slot i + 1) while its hero is in sight
             public int Slot;
             public Text Name, Status;
@@ -68,7 +68,7 @@ namespace ZenoniaProto
             RectTransform m = RoHudPortraits.Frame(faceBox);
             r.Face = UiKit.Fill(m, "Portrait").gameObject.AddComponent<Image>();
             r.Face.raycastTarget = false;
-            r.Portrait = new HeroPortraitLayers(r.Face);
+            r.Portrait = new HeroAnimalPortrait(r.Face);
             r.Slot = i + 1;
             r.Live = RoHudPortraits.Make(m, r.Slot);
             r.Role = RoHud.Art(RoHud.TopLeftBox(r.Root, "Role", 1f, 1f, 15f, 15f), "hud-icon-crown");
@@ -112,7 +112,7 @@ namespace ZenoniaProto
             HeroController hero = PartyHudList.FindHero(info.PlayerId);
             bool dead = info.Hp == 0, otherMap = info.MapId != myMap, away = otherMap || hero == null;
             HeroClassDef cls = info.HeroClass < HeroClassDef.ById.Length ? HeroClassDef.ById[info.HeroClass] : null;
-            bool real = RoHudPortraits.Show(r.Live, r.Slot, hero); // in sight: its NetAppearance look (hair, colours, hat)
+            bool real = RoHudPortraits.Show(r.Live, r.Slot, hero); // in sight: the live hero
             if (r.Face.gameObject.activeSelf == real) r.Face.gameObject.SetActive(!real);
             if (!real) { if (hero != null) r.Portrait.Show(hero); else r.Portrait.ShowPainted(cls); }
             r.Portrait.SetTint(dead ? Dim : Color.white);

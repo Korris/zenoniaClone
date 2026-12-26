@@ -17,22 +17,40 @@ namespace ZenoniaProto
             return tex;
         }
 
+        // R5 repaint of the layered rig (25/12/2026, user: "làm cái sprite 2 trò mới y chang sprite cũ, chỉ đổi qua tông màu mới"):
+        // while the Delete test is on, a layer with the same path under Sprites/astral-kin-r5/ (same size, same pivots) replaces the original,
+        // so the old idle tricks play unchanged (timing, warp, fx, separate sword) in the new paint. Missing file = the original layer.
+        readonly Dictionary<Sprite, Sprite> r5Art = new Dictionary<Sprite, Sprite>();
+        bool r5LastFrame;
+
         Sprite Display(Sprite source)
         {
+            bool r5 = MechanicV4IdleTest.On;
+            if (r5 != r5LastFrame) { r5LastFrame = r5; ClearBeachArt(); }
+            if (r5 && source)
+            {
+                Sprite r5s = Swap(source, r5Art, "Sprites/astral-kin-r5/", false);
+                if (r5s != source) return r5s;
+            }
             if (!VisualPresetManager.SoftWorld || !source) return source;
-            if (beachArt.TryGetValue(source, out var cached)) return cached;
+            return Swap(source, beachArt, "Sprites/astral-kin-soft/", true);
+        }
+
+        Sprite Swap(Sprite source, Dictionary<Sprite, Sprite> cache, string folder, bool warn)
+        {
+            if (cache.TryGetValue(source, out var cached)) return cached;
             Texture2D original = source.texture;
             if (!artPaths.TryGetValue(original, out var path))
             {
                 if (source != idleDown) return source;
                 path = "Sprites/astral-kin/" + original.name;
             }
-            path = path.Replace("Sprites/astral-kin/", "Sprites/astral-kin-soft/");
+            path = path.Replace("Sprites/astral-kin/", folder);
             var tex = Resources.Load<Texture2D>(path);
             if (!tex || tex.width != original.width || tex.height != original.height)
             {
-                Debug.LogWarning("[Sunshore] Missing or mismatched Warrior layer " + path);
-                return beachArt[source] = source;
+                if (warn) Debug.LogWarning("[Sunshore] Missing or mismatched Warrior layer " + path);
+                return cache[source] = source;
             }
             Rect rect = source.rect;
             Vector2 pivot = source.pivot;
@@ -48,15 +66,18 @@ namespace ZenoniaProto
             }
             copy.OverrideGeometry(points, source.triangles);
             copy.hideFlags = HideFlags.DontSave;
-            return beachArt[source] = copy;
+            return cache[source] = copy;
         }
 
         internal void ClearBeachArt()
         {
             ClearIdleInk();
-            foreach (var pair in beachArt)
-                if (pair.Value && pair.Key != pair.Value) Object.Destroy(pair.Value);
-            beachArt.Clear();
+            foreach (var cache in new[] { beachArt, r5Art })
+            {
+                foreach (var pair in cache)
+                    if (pair.Value && pair.Key != pair.Value) Object.Destroy(pair.Value);
+                cache.Clear();
+            }
         }
     }
 }

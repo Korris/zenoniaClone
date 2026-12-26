@@ -161,15 +161,15 @@ namespace ZenoniaProto
             mountDir8 = MountRules.SnapDir8(screen, mountDir8);
             int row = MountRules.SheetRow(mountDir8);
             if (mountDir8 != was && MountArg() >= 0) Debug.Log("[ZenoniaProto] mount view: facing " + facing + " screen " + screen + " -> dir8 " + mountDir8 + " row " + row); // capture runs only
-            int n = Mathf.Max(1, set.Frames(row));
+            int n = set.WalkFrames;
             bool run = moving || MountRunInPlace();
-            int frame = run ? Mathf.FloorToInt((moving ? animTimer : Time.time * 1000f) / (MountRunCycleMs / n)) % n : set.IdleFrame(row);
+            int frame = MountFrame(set, row, run, n);
             view.HideHeldGear = true;
             view.ForceScreenRow = mountDir8;
             view.Show("ride", facing, 0, orderBase, alpha); // the seated body (legs astride), head / hair layers as usual
             view.Lean(false, facing, GameClock.Dt);
             view.ShowMount(set, row, frame, mountDir8, orderBase, alpha);
-            if (riding.IsPremium) MountAura(set, row, frame, run, orderBase, alpha);
+            if (riding.IsPremium && riding.Id != "aurora") MountAura(set, row, frame, run, orderBase, alpha);
             return true;
         }
 

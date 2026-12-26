@@ -18,6 +18,9 @@ namespace ZenoniaProto
         public int Seed;                 // deterministic scatter (rain)
         public bool Authority, View;     // damage / heal / status run on the authority, art + sound where RendersFx
         public SkillDamageCtx Dmg;
+        internal GearbreakerFx HammerFx;
+        /// <summary>Astral Kin Battlemage: the cast's picture / sound host (BattlemageFxTimeline), set by the skill's Fx.Cast; null elsewhere.</summary>
+        internal BattlemageFxTimeline BmFx;
 
         public float Units { get { return GameConfig.TileUnits; } }
         public float Pct(SkillEffect e) { return Def.PctAt(e, Rank); }
@@ -41,7 +44,7 @@ namespace ZenoniaProto
                 Body = body, Def = def, Rank = Mathf.Max(1, rank), CastFrom = feet, Dir = HeroSkillBody.DirOf(body.Facing),
                 Authority = NetMode.IsAuthority, View = NetMode.RendersFx,
             };
-            ctx.Seed = SkillScatter.Seed(body.NetId, def.Index, 0f, 0f, salt); // position free: the proxy a client sees stands a hair off the server hero
+            ctx.Seed = def.Id==FortuneMachine.Id ? salt : SkillScatter.Seed(body.NetId, def.Index, 0f, 0f, salt); // position free: the proxy a client sees stands a hair off the server hero
             float reach = def.TargetRange * GameConfig.TileUnits;
             if (def.Targeting == SkillTargeting.NearestEnemy)
             {

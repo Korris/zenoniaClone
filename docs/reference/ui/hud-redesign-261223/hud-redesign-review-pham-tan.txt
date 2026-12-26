@@ -1,0 +1,915 @@
+Đọc và tuân thủ world-art-direction-rules.md trước khi làm. Tôi là Claude Code, làm game RPG 2D (Unity) cùng người dùng. Ảnh rabbit-f7-hud-chatgpt.jpg: HUD hiện tại trong game (1920x1080), nhân vật thỏ Mechanic ở map Sunshore Beach, chế độ hình Anime (F7). 2 ảnh reference-game-*-user.png là style chuẩn của game (học màu, ánh sáng, nét mềm; không chép). Yêu cầu của người dùng: thiết kế lại TẤT CẢ các phần HUD; những chỗ nào đang hiển thị nội dung cho người chơi xem thì ông review hết, rồi design và vẽ lại tất cả. Các phần đang có: khung trạng thái góc trên trái (chân dung, Lv, HP / MP / EXP), hàng menu trên (Mounts, Bag, Skills, Pet, Quest, More, có nhãn phím B/T/P/N và badge số), pill vàng + Star Gem, nhãn Online only, pill tên map + Offline, minimap tròn + nút zoom, nút World Map, thẻ WANTED, ô chat dưới trái (nút chat Enter + kênh World), thanh skill dưới (2 bình Q/E, 8 skill 1-8, ô skill phụ 9 phía trên, nút Attack Space, nút đổi V, nút chạy K), tên + thanh máu dưới chân nhân vật, chữ FPS (debug, có thể bỏ). Ông là art director UI: (1) review từng phần (chấm điểm, lỗi gì: dễ đọc, kích thước, hợp style map, độ rối...), (2) đề xuất thiết kế mới cho cả bộ HUD theo đúng style game, (3) vẽ luôn mockup HUD mới 1920x1080 trên đúng cảnh này để người dùng duyệt. Phần nào nên bỏ / gộp / đổi chỗ thì ông quyết, nhưng giữ đủ chức năng.
+Chỉnh sửa
+ChatGPT đã nói:
+
+Đã đọc world-art-direction-rules.md. Lần này tôi sẽ thiết kế lại toàn bộ HUD của Asteria, không chỉ thay màu hay thay khung icon.
+
+Chuẩn áp dụng là Cozy Fantasy Painterly Cel — Soft World-Integrated Edition V2.0: nét mềm có chọn lọc, màu kem ấm, vàng dịu, navy, giữ xanh nhận diện, giảm glossy, HUD gọn hơn 10–15%. Vẽ lại asset UI gốc, không dùng shader hoặc chỉnh màu toàn cảnh để bù lỗi mỹ thuật. 
+world-art-direction-rules(5).md
+
+1. Review toàn bộ HUD hiện tại
+
+Nhìn ảnh Mechanic thỏ ở Sunshore Beach, tôi thấy nhân vật và map đã có chất fantasy vẽ tay khá đẹp, nhưng HUD vẫn mang ngôn ngữ đồ họa của một game mobile đời cũ: nhiều nút tròn bóng, viền trắng dày, xanh dương công nghiệp và các khối giao diện rời rạc.
+
+Cảm giác HUD thuộc về một game khác được đặt lên thế giới Asteria.
+
+Độ dễ đọc
+8.2/10
+Đồng bộ với map và hero
+5.8/10
+Bố cục và phân cấp
+6.8/10
+Chất fantasy và bản sắc riêng
+6.2/10
+Đánh giá từng thành phần
+
+Thành phần
+
+	
+
+Điểm
+
+	
+
+Vấn đề hiện tại
+
+
+
+
+Chân dung nhân vật
+
+	
+
+7.5
+
+	
+
+Chân dung đẹp nhưng khung tròn xanh trắng không hợp chất vẽ của hero.
+
+
+
+
+Level
+
+	
+
+7.0
+
+	
+
+Pill xanh bóng, hơi giống giao diện web.
+
+
+
+
+HP / MP
+
+	
+
+7.5
+
+	
+
+Dễ đọc nhưng màu gắt, hiệu ứng bóng nhựa quá mạnh.
+
+
+
+
+EXP
+
+	
+
+6.5
+
+	
+
+Chiếm diện tích gần bằng HP trong khi ít quan trọng hơn lúc chiến đấu.
+
+
+
+
+Mounts, Bag, Skills, Pet, Quest, More
+
+	
+
+6.0
+
+	
+
+Sáu nút tròn lớn cạnh nhau, viền dày, chiếm nhiều không gian phía trên.
+
+
+
+
+Phím tắt và badge số
+
+	
+
+6.5
+
+	
+
+Nhiều khung nhỏ chồng lên icon, tạo nhiễu thị giác.
+
+
+
+
+Gold và Star Gem
+
+	
+
+6.5
+
+	
+
+Hai pill tiền tệ giống giao diện cửa hàng mobile hơn fantasy RPG.
+
+
+
+
+Online only
+
+	
+
+4.5
+
+	
+
+Nhãn trắng đứng riêng, phá bố cục.
+
+
+
+
+Tên map
+
+	
+
+6.5
+
+	
+
+Thanh dài và cứng, không tạo cảm giác đang khám phá một vùng đất.
+
+
+
+
+Offline
+
+	
+
+5.0
+
+	
+
+Màu xanh lá dễ khiến người chơi hiểu nhầm là đang kết nối.
+
+
+
+
+Minimap
+
+	
+
+7.5
+
+	
+
+Dễ nhìn, nhưng viền trắng dày và quá sáng.
+
+
+
+
+Zoom
+
+	
+
+6.5
+
+	
+
+Nút tròn lớn, không đồng bộ với chất liệu bản đồ.
+
+
+
+
+World Map
+
+	
+
+6.0
+
+	
+
+Thanh xanh riêng biệt, chiếm chỗ không cần thiết.
+
+
+
+
+WANTED
+
+	
+
+5.5
+
+	
+
+Đỏ trắng quá gắt, trông giống banner quảng cáo.
+
+
+
+
+Chat / World
+
+	
+
+6.5
+
+	
+
+Khung xanh xám lạnh, chưa có bản sắc.
+
+
+
+
+Bình HP / MP Q/E
+
+	
+
+7.0
+
+	
+
+Icon đẹp nhưng khung không cùng chất liệu.
+
+
+
+
+Skill 1–8
+
+	
+
+7.5
+
+	
+
+Icon skill tốt, nhưng tám vòng tròn viền trắng khiến thanh skill khá rối.
+
+
+
+
+Skill phụ 9
+
+	
+
+5.5
+
+	
+
+Nằm lơ lửng, thiếu liên kết với hotbar.
+
+
+
+
+Attack Space
+
+	
+
+6.5
+
+	
+
+Màu đỏ sáng, quá giống nút game mobile phổ thông.
+
+
+
+
+Đổi V / Chạy K
+
+	
+
+6.0
+
+	
+
+Chưa phân biệt rõ chức năng phụ với skill chiến đấu.
+
+
+
+
+Tên và HP dưới chân hero
+
+	
+
+6.0
+
+	
+
+Chữ xanh viền tối và thanh xanh sáng hơi thô so với nhân vật.
+
+
+
+
+FPS
+
+	
+
+—
+
+	
+
+Chỉ giữ trong chế độ debug.
+
+Tổng thể HUD hiện tại: 6.8/10.
+
+Vấn đề chính không nằm ở số lượng chức năng mà ở việc gần như mọi chức năng đều có cùng mức độ nổi bật. Người chơi nhìn vào đâu cũng thấy viền, màu sáng, icon và nhãn.
+
+2. Hướng thiết kế mới — Asteria Astral HUD V1.0
+
+Tôi chọn phong cách Cozy Astral Fantasy UI — Parchment & Antique Gold.
+
+Lấy cảm hứng từ sổ tay phiêu lưu, la bàn thiên văn, kim loại vàng cổ và đá quý. HUD phải có cảm giác được chế tác bởi cư dân trong thế giới Asteria, thay vì là một lớp giao diện công nghệ đặt lên trên.
+
+Phong cách này cũng có thể kết nối với thiết kế Asteria Star Journal đã duyệt trước đó.
+
+HUD Color Bible V1.0
+
+Kem ngà
+
+#F5E8D0
+
+Giấy cổ
+
+#DCC5A2
+
+Vàng cổ
+
+#B18B50
+
+Navy tinh tú
+
+#354F78
+
+Nâu viền
+
+#79655E
+
+Nâu chữ
+
+#493A38
+
+HP đỏ san hô
+
+#C97E79
+
+MP xanh lam
+
+#6499C7
+
+EXP vàng mật
+
+#DDB66F
+
+HP thế giới
+
+#83B68B
+
+Offline
+
+#938780
+
+Wanted
+
+#AD6259
+
+Đây là palette HUD đề xuất mới, dựa trên nhóm vật liệu của Color Bible V2.0, không phải palette chỉnh màu map.
+
+Nguyên tắc thiết kế
+
+Không viền trắng dày, không hiệu ứng nhựa bóng.
+
+Khung vẽ tay, viền vàng cổ mảnh, có độ dày vật liệu vừa phải.
+
+Họa tiết ngôi sao bốn cánh và thiên văn làm nhận diện riêng.
+
+Icon vẽ mềm, ít chi tiết nhỏ, silhouette rõ.
+
+Chỉ HP, MP, skill sẵn sàng và thông báo quan trọng được dùng màu nổi bật.
+
+Không trang trí quá nhiều góc khung; tránh biến HUD thành một bộ khung hoàng gia nặng nề.
+
+Dùng chung một bộ HUD cho cả 12 vùng Zodiac, không đổi màu theo biome.
+
+3. Bố cục HUD mới
+Sơ đồ phân vùng chức năng, chưa phải mockup mỹ thuật cuối.
+Chi tiết thiết kế từng cụm
+
+Cụm HUD
+
+	
+
+Thiết kế mới
+
+
+
+
+Status
+
+	
+
+Chân dung khung huy hiệu vàng cổ, nền giấy kem, Lv. nhỏ phía trên. HP/MP thanh mảnh, EXP thu thành một dải dưới cùng.
+
+
+
+
+Menu trên
+
+	
+
+Sáu icon dạng huy hiệu vuông bo mềm, không dùng sáu vòng tròn trắng. Phím tắt nằm ở góc nhỏ, badge chỉ xuất hiện khi có thông báo.
+
+
+
+
+Tiền tệ
+
+	
+
+Gộp Gold và Star Gem thành một cụm chung, ngăn bằng đường khắc mảnh. Giữ nút cộng.
+
+
+
+
+Online only
+
+	
+
+Bỏ nhãn đứng riêng; hiển thị trong tooltip Star Gem và khi thao tác chức năng yêu cầu online.
+
+
+
+
+Tên map
+
+	
+
+Dải bảng tên kem viền vàng, icon la bàn nhỏ.
+
+
+
+
+Offline
+
+	
+
+Chấm trạng thái xám nâu kèm chữ Offline, gộp vào bảng tên khu vực.
+
+
+
+
+Minimap
+
+	
+
+Giữ hình tròn, đổi thành la bàn thiên văn viền đồng vàng, bốn dấu phương hướng nhỏ.
+
+
+
+
+Zoom / World Map
+
+	
+
+Tích hợp vào chân minimap, giữ phím M. Không cần thanh World Map lớn.
+
+
+
+
+Wanted
+
+	
+
+Thẻ truy nã giấy cổ thu nhỏ, tiêu đề đỏ đất, giữ chân dung mục tiêu và nút thu gọn.
+
+
+
+
+Chat
+
+	
+
+Nền navy trầm, viền đồng mảnh, nút bong bóng chat, kênh World và phím Enter.
+
+
+
+
+Potion Q/E
+
+	
+
+Hai ô riêng có vách ngăn với nhóm skill, giữ số lượng bình.
+
+
+
+
+Skill 1–8
+
+	
+
+Ô vuông bo góc mềm, nền navy, viền vàng cổ. Giữ thiết kế biểu tượng skill nhưng giảm độ chói của khung.
+
+
+
+
+Skill 9
+
+	
+
+Đưa xuống cùng hàng với skill 1–8, ngăn nhẹ để nhận diện là skill phụ.
+
+
+
+
+Attack Space
+
+	
+
+Nút lớn hơn skill thường khoảng 15%, biểu tượng kiếm trên nền đỏ đất.
+
+
+
+
+V / K
+
+	
+
+Hai nút chức năng phụ nhỏ hơn Attack, tách khỏi nhóm skill.
+
+
+
+
+Tên hero / HP
+
+	
+
+Thanh máu xanh ngọc dịu, viền nâu mảnh, tên chữ kem có bóng tối nhẹ, giữ huy hiệu class.
+
+
+
+
+FPS
+
+	
+
+Ẩn mặc định trong bản chơi chính thức.
+
+Không loại bỏ chức năng nào. Chỉ bỏ những thành phần hiển thị dư thừa và tổ chức lại chúng.
+
+4. Quy cách triển khai cho Claude Code
+
+Thông số đề xuất ở độ phân giải tham chiếu 1920 × 1080:
+
+Thành phần
+
+	
+
+Kích thước
+
+
+
+
+Lề an toàn màn hình
+
+	
+
+20–24 px
+
+
+
+
+Khung Status
+
+	
+
+380 × 118 px
+
+
+
+
+Chân dung
+
+	
+
+104 × 104 px
+
+
+
+
+Icon menu
+
+	
+
+64 × 64 px
+
+
+
+
+Minimap
+
+	
+
+176 × 176 px
+
+
+
+
+Ô skill
+
+	
+
+64 × 64 px
+
+
+
+
+Khoảng cách ô skill
+
+	
+
+6 px
+
+
+
+
+Attack
+
+	
+
+74 × 74 px
+
+
+
+
+Nút V / K
+
+	
+
+58 × 58 px
+
+
+
+
+Chat thu gọn
+
+	
+
+290 × 48 px
+
+
+
+
+Chữ thông tin chính
+
+	
+
+20–24 px
+
+
+
+
+Chữ phím tắt
+
+	
+
+16–18 px
+
+Khi triển khai Unity, sử dụng sprite atlas vẽ riêng, 9-slice cho khung co giãn, TextMeshPro cho chữ và số động. Không bake chữ, số, cooldown hoặc thanh máu vào sprite.
+
+Cooldown, trạng thái thiếu mana, skill bị khóa, hover, pressed và thông báo phải có trạng thái riêng. Không dùng glow liên tục cho toàn bộ hotbar.
+
+File docs/ui-layout-rules.md được dẫn chiếu trong luật mỹ thuật nhưng chưa được đính kèm, nên các kích thước và vị trí trên là đề xuất của tôi, cần đối chiếu với luật kỹ thuật trước khi ghép vào Unity.
+
+5. Mockup HUD mới trên Sunshore Beach
+
+Tôi sẽ giữ nguyên cảnh biển, nhân vật Mechanic thỏ Anime, camera, vị trí đá, cây cỏ và xác tàu. Chỉ thay toàn bộ HUD theo thiết kế mới.
+
+Mockup theo bố cục 1920 × 1080 (16:9), không thêm ánh sáng hoặc chỉnh màu map để làm đẹp giả tạo. Đây là bản concept để duyệt hướng mỹ thuật; độ chính xác từng pixel, chữ và phím tắt sẽ cần kiểm lại khi dựng HUD thật.
+
+Mockup V1 đã thể hiện được hướng fantasy kem – vàng cổ – navy. Tuy nhiên, skill 9 vẫn nằm riêng, một số phím tắt bị sai và khung còn hơi dày; tôi duyệt hướng mỹ thuật nhưng chưa duyệt sản xuất atlas chính thức.
+
+Bạn đã nói:
+Cảm ơn ông. Ông đã tự chỉ ra lỗi V1 (skill 9 còn nằm riêng, phím tắt sai, khung hơi dày) thì vẽ lại luôn bản V2 sửa hết. Phím đúng trong game: Mounts không có phím, Bag = B, Skills = T (badge số 21 = điểm skill chưa cộng, gắn với Skills), Pet = P, Quest = N, More không phím; bình HP = Q, bình MP = E; skill 1-8, skill phụ = 9; Attack = Space, đổi = V, chạy = K; chat = Enter; World Map = M. Giữ nguyên cảnh, nhân vật và hướng mỹ thuật kem / vàng cổ / navy đã chọn; khung mảnh hơn. Vẽ mockup 1920x1080 (16:9). Xong thì tự chấm V2.
+Chỉnh sửa
+ChatGPT đã nói:
+Tự chấm HUD V2
+
+Tiêu chí
+
+	
+
+Điểm
+
+
+
+
+Đồng bộ mỹ thuật với map
+
+	
+
+9.0
+
+
+
+
+Phối màu kem – vàng cổ – navy
+
+	
+
+9.2
+
+
+
+
+Bản sắc Asteria
+
+	
+
+9.0
+
+
+
+
+Bố cục tổng thể
+
+	
+
+8.8
+
+
+
+
+Độ dễ đọc
+
+	
+
+9.0
+
+
+
+
+Độ thanh thoát của khung
+
+	
+
+8.5
+
+
+
+
+Chính xác phím tắt
+
+	
+
+8.5
+
+
+
+
+Đầy đủ chức năng
+
+	
+
+8.0
+
+
+
+
+Tổng thể
+
+	
+
+8.8/10
+
+V2 đẹp hơn V1, đặc biệt là hotbar nền navy và cụm menu phía trên.
+
+Tuy nhiên, vẫn còn ba lỗi:
+
+Skill 9 bị mất thay vì được đưa xuống hotbar.
+
+Bình HP hiện số 20 nhưng thiếu phím Q.
+
+Viền vàng và họa tiết quanh chân dung vẫn hơi dày.
+
+Duyệt hướng mỹ thuật, chưa duyệt sản xuất. V3 cần sửa đúng ba lỗi này, không thay đổi phong cách nữa.
+
+Bạn đã nói:
+Đúng, vẽ V3 sửa đúng 3 lỗi đó (skill 9 nằm trong hotbar sau skill 8, có vách ngăn nhẹ; bình HP có phím Q và số 20, bình MP phím E và số 20; viền quanh chân dung mảnh lại), giữ nguyên mọi thứ khác của V2. 1920x1080. Xong tự chấm lại.
+Chỉnh sửa
+ChatGPT đã nói:
+
+V3: 8.9/10. Khung chân dung đã thanh thoát hơn, hai bình Q/E đều có số 20, skill 9 đã vào hotbar và có vách ngăn đúng yêu cầu.
+
+Tuy nhiên, phát sinh lỗi mất skill 8 và icon skill 9 chưa đúng bản gốc. Duyệt mỹ thuật 9.3/10, chưa chốt atlas sản xuất cho đến khi hotbar đủ cả chín skill.
+
+Bạn đã nói:
+Người dùng vừa đổi ý sau khi xem: (1) BỎ hẳn nút Attack (Space). (2) Nút Auto-battle hiện tại (phím V, icon 2 mũi tên xoay tròn xanh) khiến người dùng khó hiểu, cần thiết kế lại cho nhìn là hiểu ngay đó là bật / tắt tự đánh (có trạng thái On / Off rõ). (3) Ông KHÔNG dựa vào ảnh HUD tôi chụp nữa: tự thiết kế 1 bộ HUD HOÀN TOÀN MỚI theo ý ông (bố cục, hình khối, vị trí đều do ông quyết), chỉ cần đủ chức năng và hợp style game (world-art-direction-rules + 2 ảnh reference). Chức năng cần có: chân dung + Lv + HP / MP / EXP; menu Mounts, Bag (B), Skills (T, badge điểm skill), Pet (P), Quest (N), More; Gold + Star Gem (nút nạp); tên khu vực + trạng thái Online / Offline; minimap + zoom + World Map (M); thẻ boss WANTED (thu gọn được); chat (Enter, kênh World); 2 bình HP (Q) / MP (E) có số lượng; 9 skill (phím 1-9); Auto-battle (V); Dash (K); tên + thanh máu dưới chân nhân vật. Game chơi cả PC (bàn phím) lẫn điện thoại (chạm). Vẽ mockup 1920x1080 trên cảnh Sunshore Beach với thỏ Mechanic, rồi tự chấm và giải thích ngắn bố cục.
+Chỉnh sửa
+ChatGPT đã nói:
+
+Lần này tôi bỏ hẳn bố cục HUD V1–V3 và thiết kế lại từ đầu. Không lấy HUD hiện tại làm khuôn nữa.
+
+Asteria HUD — Celestial Adventure V1.0
+
+Vẫn tuân thủ Cozy Fantasy Painterly Cel V2.0, nhưng hướng thiết kế mới sẽ thiên về giao diện phiêu lưu tinh tú, nhẹ nhàng, có chất vẽ tay và ít khung bao lớn.
+
+Khu vực
+
+	
+
+Thiết kế mới
+
+
+
+
+Trên trái
+
+	
+
+Chân dung và thanh trạng thái dạng huy hiệu phiêu lưu bất đối xứng.
+
+
+
+
+Trên giữa
+
+	
+
+Tên khu vực và trạng thái kết nối, tạo cảm giác khám phá.
+
+
+
+
+Trên phải
+
+	
+
+Minimap dạng la bàn thiên văn, tiền tệ và thẻ Wanted.
+
+
+
+
+Cạnh trái
+
+	
+
+Sáu menu dạng icon vẽ tay, xếp dọc gọn gàng.
+
+
+
+
+Dưới trái
+
+	
+
+Chat World và hai bình hồi phục.
+
+
+
+
+Dưới giữa
+
+	
+
+Đủ chín skill, chia thành nhóm 4–4–1, dễ thao tác.
+
+
+
+
+Dưới phải
+
+	
+
+Auto-battle và Dash, tách biệt khỏi hotbar.
+
+
+
+
+Trong thế giới
+
+	
+
+Tên và thanh HP nhỏ gọn dưới chân hero.
+
+Riêng Auto-battle: bỏ biểu tượng hai mũi tên xoay. Thay bằng biểu tượng hai thanh kiếm giao nhau kèm ngôi sao nhỏ, chữ AUTO BATTLE và công tắc OFF / ON. Trạng thái tắt màu xám navy, trạng thái bật màu xanh ngọc dịu. Người chơi không cần đoán ý nghĩa của icon.
+
+Không còn nút Attack hay nhãn Space. Các nút tương tác có vùng chạm đủ rộng cho điện thoại; nhãn phím tắt có thể tự ẩn khi chuyển sang chế độ cảm ứng.
+
+Mockup thiết kế mới
+
+Tự chấm: 8.4/10. Auto-battle ON dễ hiểu hơn và đã bỏ Attack, nhưng ảnh vẫn bám quá nhiều vào bố cục V3, thiếu skill 9 và chưa thể hiện đúng cách phân vùng mới. Tôi chưa duyệt bản này vì chưa đáp ứng yêu cầu thiết kế hoàn toàn mới.
+
+Phản hồi mới nhất
+
+
+
+
+Tức thì

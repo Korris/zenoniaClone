@@ -21,7 +21,7 @@ namespace ZenoniaProto
 
         static long NowMs { get { return DateTimeOffset.UtcNow.ToUnixTimeMilliseconds(); } }
 
-        /// <summary>Binds the account and runs what a join owes: old pets migrated, starter coins, level unlocks / milestones.</summary>
+        /// <summary>Binds the account and runs what a join owes: starter coins, level unlocks / milestones.</summary>
         public void AttachAccount(AccountLink link)
         {
             Account = link;
@@ -30,8 +30,6 @@ namespace ZenoniaProto
             link.Run("join", a => { plan = AccountSync.OnJoin(a, State, NowMs); return plan.Changed ? ActionResult.Success(plan.Text) : ActionResult.Fail(""); }, r =>
             {
                 if (!r.Ok) return;
-                if (plan.RemoveLegacy) State.RemoveLegacyPets();
-                if (plan.WearLegacy != null && State.PetId == "" && State.Level >= PetRules.SlotUnlockLevel[0]) State.PetId = plan.WearLegacy;
                 Stored(plan.GoldDelta, r);
             });
         }

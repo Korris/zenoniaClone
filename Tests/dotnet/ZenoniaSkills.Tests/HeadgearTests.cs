@@ -47,7 +47,7 @@ public class HeadgearTests
         Assert.True(p.Equip(hat).Ok);
         Assert.Equal(new[] { atk, def, hp }, new[] { p.Atk, p.Def, p.MaxHp });
         Assert.False(EquipLevel.Applies(hat));
-        Assert.Equal(1, p.Appearance.equippedHeadgearId);
+        Assert.Equal(1, HeadgearCatalog.IdOf(p.GetEquipped(Slots.Headgear)));
         Assert.Same(hat, p.GetEquipped(Slots.Headgear));
         Assert.Null(p.GetEquipped(Slots.Helmet)); // the necklace slot is untouched
         Assert.False(EnhanceStats.IsEnhanceable(hat));
@@ -61,10 +61,10 @@ public class HeadgearTests
         p.AddToInventory(a); p.AddToInventory(b);
         p.Equip(a);
         Assert.True(p.Equip(b).Ok);
-        Assert.Equal(10, p.Appearance.equippedHeadgearId);
+        Assert.Equal(10, HeadgearCatalog.IdOf(p.GetEquipped(Slots.Headgear)));
         Assert.Contains(a, p.Inventory);
         Assert.True(p.Unequip(Slots.Headgear).Ok);
-        Assert.Equal(0, p.Appearance.equippedHeadgearId);
+        Assert.Equal(0, HeadgearCatalog.IdOf(p.GetEquipped(Slots.Headgear)));
         Assert.Contains(b, p.Inventory);
     }
 
@@ -73,7 +73,7 @@ public class HeadgearTests
     {
         PlayerState p = PlayerState.NewGame("wizard");
         Assert.Null(p.GetEquipped(Slots.Headgear));
-        Assert.Equal(0, p.Appearance.equippedHeadgearId);
+        Assert.Equal(0, HeadgearCatalog.IdOf(p.GetEquipped(Slots.Headgear)));
     }
 
     [Fact]
@@ -85,7 +85,7 @@ public class HeadgearTests
         string json = SaveSerializer.ToJson(SaveSerializer.Capture(p, false, 0f, 0f, false, 1));
         json = json.Replace("\"Pompom Beanie\"", "\"Godly Beanie\"");
         PlayerState back = SaveSerializer.Restore(SaveSerializer.Parse(json));
-        Assert.Equal(16, back.Appearance.equippedHeadgearId);
+        Assert.Equal(16, HeadgearCatalog.IdOf(back.GetEquipped(Slots.Headgear)));
         Assert.Equal(worn.uid, back.GetEquipped(Slots.Headgear).uid);
         Item beanie = back.Inventory.Find(i => i.uid == bag.uid);
         Assert.Equal("Pompom Beanie", beanie.name);
@@ -180,29 +180,4 @@ public class HeadgearTests
         Assert.NotNull(GearShops.Refusal("merchantDale", "oakhavenVillage", HeadgearCatalog.ShopEntry(6), 10f));
     }
 
-    [Fact]
-    public void HeadgearJsonMirrorsTheCatalog()
-    {
-        string path = Path.Combine("..", "..", "..", "..", "..", "..", "Assets", "Resources", "Data", "hero-layered", "headgear.json");
-        using JsonDocument doc = JsonDocument.Parse(File.ReadAllText(path));
-        JsonElement hats = doc.RootElement.GetProperty("hats");
-        Assert.Equal(HeadgearCatalog.Count, hats.GetArrayLength());
-        int i = 0;
-        foreach (JsonElement h in hats.EnumerateArray())
-        {
-            HeadgearDef d = HeadgearCatalog.All[i++];
-            Assert.Equal(d.Id, h.GetProperty("id").GetInt32());
-            Assert.Equal(d.Key, h.GetProperty("key").GetString());
-            Assert.Equal(d.Name, h.GetProperty("name").GetString());
-            Assert.Equal(d.Source, h.GetProperty("source").GetString());
-            Assert.Equal(d.DropFrom ?? "", h.GetProperty("dropFrom").GetString());
-            Assert.Equal(d.Rate, h.GetProperty("rate").GetDouble(), 6);
-            Assert.Equal(d.Price, h.GetProperty("price").GetInt32());
-            Assert.Equal(d.ClassId ?? "", h.GetProperty("classId").GetString());
-            Assert.Equal(d.Rarity, h.GetProperty("rarity").GetString());
-            Assert.Equal("Sprites/hero-layered/headgear/" + d.Key, h.GetProperty("sheet").GetString());
-            Assert.Equal("headgear-" + d.Key, h.GetProperty("icon").GetString());
-            Assert.Equal(d.HidesHair, h.GetProperty("hidesHair").GetBoolean());
-        }
-    }
 }

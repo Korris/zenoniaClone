@@ -15,6 +15,32 @@ namespace ZenoniaProto
 
         internal void PlayCyclonePose(BladeCycloneUltimate cast) => cyclone = cast;
 
+        /// <summary>The local Warrior drawn as its Astral Kin figure: it plays its own throw / Twin Fang poses (no human greatsword set).</summary>
+        bool AnimalWarrior => cls != null && cls.Id == HeroClass.Warrior && AstralKinDemo.DrawsAnimal(this);
+
+        // Twin Fang (WarriorTwinFang): the Animal greatsword plays its own pose (AstralKinWalkFigure.TwinFang.cs: crouch, rising cut, reverse cut,
+        // recover) on the skill's strike times. View only.
+        float twinFangStart = -1f;
+        /// <summary>ms since the Twin Fang cast while its pose plays (-1 = none), and the two strike times it is timed on.</summary>
+        internal float TwinFangMs { get; private set; } = -1f;
+        internal float TwinHitA { get; private set; }
+        internal float TwinHitB { get; private set; }
+        /// <summary>Twin Fang V4: the snap (every monster cut at once) - the blade is lowered just before it.</summary>
+        internal float TwinSnap { get; private set; }
+        internal const float TwinRecoverMs = 320f;
+
+        internal void PlayTwinFang(float hitAMs, float hitBMs, float snapMs) { twinFangStart = Time.time; TwinHitA = hitAMs; TwinHitB = hitBMs; TwinSnap = Mathf.Max(snapMs, hitBMs); }
+
+        bool TwinFangTick()
+        {
+            TwinFangMs = -1f;
+            if (twinFangStart < 0f) return false;
+            float ms = (Time.time - twinFangStart) * 1000f;
+            if (ms > TwinSnap + TwinRecoverMs) { twinFangStart = -1f; return false; }
+            TwinFangMs = ms;
+            return true;
+        }
+
         // The throw sheet is front-facing. Its grip exists only on frames 0, 1 and 2.
         static int CycloneFrame(float ms)
         {
@@ -60,6 +86,8 @@ namespace ZenoniaProto
             bool finisherStep = proxy ? comboStep == combo.HitCount : combo.IsFinisher;
             float phase = proxy ? proxyProgress : combo.PhaseProgress;
             AnimalSwing = 0;
+            bool animalThrow = false;
+            TwinFangMs = -1f; // set again below only while the Twin Fang pose wins this frame
             if (dead)
             {
                 anim = "death";
@@ -77,13 +105,19 @@ namespace ZenoniaProto
                 frame = skillPoseFrame;
                 if (skillPoseFacing >= 0) drawFacing = skillPoseFacing;
             }
-            else if (cyclone && !moving && dashLeft <= 0f && !attacking &&
-                     view.IsLayered && view.LayeredView.Set.HasAnim("cyclone") &&
-                     view.LayeredView.Set.Frames("cyclone") == 9)
+            else if (cyclone && !moving && dashLeft <= 0f && !attacking && AnimalWarrior)
             {
-                anim = "cyclone";
-                frame = CycloneFrame(cyclone.PoseMs);
+                // Blade Cyclone throw: the Animal Warrior figure draws its own throw pose from AnimalThrowMs (AstralKinWalkFigure.DrawSwing);
+                // the hidden human renderer just idles (its greatsword "cyclone" sheets were removed 22/12/2026).
+                anim = "idle";
+                frame = 0;
                 drawFacing = 0;
+                animalThrow = true;
+            }
+            else if (AnimalWarrior && TwinFangTick())
+            {
+                anim = "attack1"; // the Animal figure draws its own Twin Fang pose
+                frame = 0;
             }
             else if (CastPose(out anim, out frame)) { }
             else if (dashLeft > 0f)
@@ -124,9 +158,9 @@ namespace ZenoniaProto
                 anim = "idle";
                 frame = Mathf.FloorToInt(idleTimer / 200f) % Mathf.Max(1, view.FrameCount(anim, facing));
             }
-            AnimalThrowMs = anim == "cyclone" && cyclone ? cyclone.PoseMs : -1f;
+            AnimalThrowMs = animalThrow && cyclone ? cyclone.PoseMs : -1f;
             view.RigPhase = rigPhase;
-            if (view.IsSoft) { UpdateDir8(); view.Dir8 = anim == "cyclone" ? 0 : dir8; view.ViewYaw = View25D.YawDeg; } // view-only 8-way facing (HeroController.Dir8.cs)
+            if (view.IsSoft) { UpdateDir8(); view.Dir8 = animalThrow ? 0 : dir8; view.ViewYaw = View25D.YawDeg; } // view-only 8-way facing (HeroController.Dir8.cs)
             if (!RenderMounted(GameConfig.OrderBase(y), CrowdFadeAlpha())) // riding: idle rider on the mount, 4 directions (HeroController.Mount.cs)
             {
                 // Raised over whatever stands in front of the landing line while in the air.

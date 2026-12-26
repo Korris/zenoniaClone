@@ -24,13 +24,21 @@ namespace ZenoniaProto
         bool confirmDiscard;
 
         public override int FirstPage { get { return 3; } }
+        public override int DefaultSub { get { return 1; } } // B opens straight on the Bag grid
+        static readonly string[] SubCaptions = { "Equipment", "Bag" };
+        public override string[] SubNames { get { return SubCaptions; } }
+
+        /// <summary>Portrait notebook: the item card follows the page that shows.</summary>
+        protected override void OnSubShown(int sub) { PlaceCard(sub == 1); }
 
         protected override void Build(RectTransform left, RectTransform right)
         {
+            if (AstralJournalArt.MusicBox) { BuildMusic(left, right); return; } // Celestial Music Box: StarJournalBagSpread.MusicBox.cs
             BuildEquip(left);
             BuildGrid(right);
-            toast = U.Img(right, "Toast", 640f, 498f, 374f, 30f, "pill-count", false); // over the grid's foot, only while a message shows
-            message = U.Txt(toast.transform, "Message", 8f, 0f, 358f, 30f, "", 15, U.Extra, TextAnchor.MiddleCenter, RoSoftTheme.ExtraBold);
+            bool ex = AstralJournalArt.Explorer;
+            toast = U.Img(right, "Toast", ex ? 611f : 640f, ex ? FootY + 2f : 498f, ex ? 420f : 374f, 30f, "pill-count", false); // over the grid's foot, only while a message shows
+            message = U.Txt(toast.transform, "Message", 8f, 0f, (ex ? 420f : 374f) - 16f, 30f, "", 15, U.Extra, TextAnchor.MiddleCenter, RoSoftTheme.ExtraBold);
             U.Fit(message, 11, 15);
             toast.gameObject.SetActive(false);
         }
@@ -74,6 +82,7 @@ namespace ZenoniaProto
             RefreshEquip(p, hero);
             RefreshGrid(p);
             RefreshCard(p);
+            if (AstralJournalArt.MusicBox) RefreshMusic(p);
         }
 
         // ---- input ----
@@ -94,7 +103,7 @@ namespace ZenoniaProto
             bool twice = DoubleTap(cell);
             model.Worn = -1;
             model.Cell = cell;
-            if (twice) Activate(); else Refresh();
+            if (twice) Activate(); else { StarJournal.UiCue("item"); Refresh(); }
         }
 
         void OnWorn(int slotIndex)
@@ -103,7 +112,7 @@ namespace ZenoniaProto
             bool twice = DoubleTap(WornTapBase + slotIndex);
             model.Worn = slotIndex;
             model.SetFilter(BagModel.FilterOf(Slots.All[slotIndex]));
-            if (twice) Activate(); else Refresh();
+            if (twice) Activate(); else { StarJournal.UiCue("item"); Refresh(); }
         }
 
         /// <summary>Arrows: in the grid move the selection (pages follow); Left from the first column goes to the worn slots.</summary>
@@ -132,12 +141,19 @@ namespace ZenoniaProto
             bool worn = model.Worn >= 0;
             if (!worn && model.SupplyAt(model.Cell, out kind))
             {
-                if (BagModel.IsPotion(kind)) Show(BagActions.UsePotion(p, kind)); else Refresh();
+                if (BagModel.IsPotion(kind))
+                {
+                    BagResult used = BagActions.UsePotion(p, kind);
+                    StarJournal.UiCue(used.Ok ? "confirm" : "invalid");
+                    Show(used);
+                }
+                else Refresh();
                 return;
             }
             Item item = model.Selected(p);
             if (item == null) return;
             BagResult r = worn ? BagActions.Unequip(p, item) : BagActions.Equip(p, item);
+            StarJournal.UiCue(!r.Ok ? "invalid" : worn ? "item" : "equip");
             if (r.Ok && !worn) model.Worn = Mathf.Max(0, Slots.Index(item.slot));
             Show(r);
         }

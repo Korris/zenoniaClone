@@ -7,7 +7,7 @@ public class FarmSkillTests
     public void WarriorFarmSkillRecoversBeforeAreaAndDefensiveSkills()
     {
         Assert.Equal(3000, SkillTable.Get("warrior", 0).CooldownMs);
-        int[] expected = { 3000, 8000, 12000, 10000, 12000, 12000, 22000, 50000 };
+        int[] expected = { 3000, 8000, 12000, 6000, 12000, 12000, 22000, 50000 };
         for (int i = 0; i < expected.Length; i++) Assert.Equal(expected[i], SkillTable.Get("warrior", i).CooldownMs);
         Assert.True(FarmSkillRules.IsRepeatable("warrior", 0));
         for (int i = 1; i < SkillDef.PerClass; i++) Assert.False(FarmSkillRules.IsRepeatable("warrior", i));
@@ -32,6 +32,10 @@ public class FarmSkillTests
     public void PrototypePreservesOtherClassCooldowns()
     {
         foreach (var def in SkillTable.All)
-            if (def.Class != "warrior") Assert.Equal((int)(def.BaseCooldownMs * SkillTable.CooldownScale), def.CooldownMs);
+            if (def.Id == SkillTable.GearbreakerId) Assert.Equal(6000, def.CooldownMs);
+            else if (def.Id == SkillTable.TripleGearMineId) Assert.Equal(10000, def.CooldownMs);
+            else if (def.Class == "mechanic") Assert.Equal(def.BaseCooldownMs, def.CooldownMs);
+            else if (def.Class == "wizard" && SkillTable.BattlemageSet == BattlemageSkillSet.AstralKin) Assert.Equal(def.BaseCooldownMs, def.CooldownMs); // Astral Kin boards' cooldowns
+            else if (def.Class != "warrior") Assert.Equal((int)(def.BaseCooldownMs * SkillTable.CooldownScale), def.CooldownMs);
     }
 }

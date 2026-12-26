@@ -5,7 +5,7 @@ using ZenoniaProto.Rpg;
 
 /// <summary>
 /// Pet Companion (16/11/2026): pets are account data, a hero wears one by id; passives by stars. The old durability-pet tests (items in a Pet slot, drain, worn out,
-/// buying into the bag) were replaced by these when that design was dropped (docs/reference/gacha-discussion-chatgpt.md Lần 6); the old ITEM format is still read for migration.
+/// buying into the bag) were replaced by these when that design was dropped (docs/reference/gacha-discussion-chatgpt.md Lần 6); old pet items are no longer read.
 /// </summary>
 public class PetTests
 {
@@ -195,36 +195,5 @@ public class PetTests
     {
         var r = new Random(7);
         for (int i = 0; i < 2000; i++) Assert.NotEqual(Slots.Pet, ItemFactory.RollEquipmentDrop(20, true, () => r.NextDouble()).slot);
-    }
-
-    [Fact]
-    public void AnOldPetItemCannotBeWornOrEnhanced()
-    {
-        PlayerState p = PlayerState.NewGame("warrior");
-        Item old = ItemFactory.CreateLegacyPet(PetConfig.Get("imp"), () => 0.5);
-        p.Inventory.Add(old);
-        Assert.False(p.Equip(old).Ok);
-        Assert.False(EnhanceStats.IsEnhanceable(old));
-    }
-
-    [Fact]
-    public void AnOldSaveStillLoadsItsPetItemsCleanly_ForTheMigration()
-    {
-        const string hacked = "{\"version\":7,\"classId\":\"warrior\",\"level\":5,\"inventory\":[{\"uid\":\"b\",\"templateId\":\"pet-spirit\",\"slot\":\"pet\",\"name\":\"Spirit\",\"rarity\":\"rare\",\"durability\":40}],\"equipment\":[{\"uid\":\"p\",\"templateId\":\"pet-imp\",\"slot\":\"pet\",\"name\":\"Imp\",\"rarity\":\"rare\",\"classId\":\"wizard\",\"itemLevel\":1,\"enhance\":9,\"durability\":900,\"stats\":{\"atk\":500}}]}";
-        PlayerState p = SaveSerializer.Restore(SaveSerializer.Parse(hacked));
-        Assert.Equal(2, p.LegacyPets().Count);
-        Assert.Equal("imp", p.LegacyWornPet.Id);
-        Assert.True(p.GetEquipped(Slots.Pet).stats.IsZero);
-        Assert.Equal(0, p.GetEquipped(Slots.Pet).enhance);
-        Assert.Equal(p.Atk, p.DamageAtk); // an old item gives nothing until it is migrated
-        p.RemoveLegacyPets();
-        Assert.Empty(p.LegacyPets());
-    }
-
-    [Fact]
-    public void AWornOutOldPetWasGone_AndTheOffhandCalledSpiritIsNotAPet()
-    {
-        const string json = "{\"version\":3,\"classId\":\"warrior\",\"level\":5,\"inventory\":[{\"uid\":\"x\",\"templateId\":\"pet-imp\",\"slot\":\"pet\",\"name\":\"x\",\"rarity\":\"rare\",\"durability\":0},{\"uid\":\"p\",\"templateId\":\"spirit\",\"slot\":\"pet\",\"name\":\"x\",\"rarity\":\"rare\"},{\"uid\":\"q\",\"templateId\":\"pet-spirit\",\"slot\":\"offhand\",\"name\":\"x\",\"rarity\":\"rare\"}],\"equipment\":[]}";
-        Assert.Empty(SaveSerializer.Parse(json).inventory);
     }
 }

@@ -22,7 +22,9 @@ namespace ZenoniaProto
     public sealed class RoHudBossBar
     {
         const float Face = 52f, ColX = Face + 6f, W = 242f, GroupW = ColX + W, PillH = 22f, BarY = PillH + 4f, BarH = 18f;
-        const float CastY = BarY + BarH + 5f, CastH = 18f, BaseTop = 92f, Gap = 8f;
+        const float CastY = BarY + BarH + 5f, CastH = 18f, Gap = 8f;
+        /// <summary>Under the menu row (92); the Astral Compass HUD has none, so just under the currency row (48).</summary>
+        static float BaseTop { get { return AstralHud.On ? 48f : 92f; } }
         /// <summary>Under the menu row; lower when the HUD currency pills moved under the menu (narrow screens, RoHudCurrency).</summary>
         static float Top { get { return Mathf.Max(BaseTop, RoHudCurrency.BelowMenuBottom + 6f); } }
         const float HintW = 200f, HintH = 64f, HintGap = 10f, HintUnderH = 54f, TagW = 100f, TagH = 26f;

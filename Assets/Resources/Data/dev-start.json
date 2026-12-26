@@ -13,8 +13,5 @@
     "allPets": true,
     "cameraViewHeight": 0,
     "heroScale": 1.15,
-    "startMap": "",
-    "warriorTestSkin": "greatsword",
-    "wizardTestSkin": "battlemage-v1",
-    "classTestSkin": "trickster-baked"
+    "startMap": ""
 }

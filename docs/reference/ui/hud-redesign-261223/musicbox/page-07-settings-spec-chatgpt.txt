@@ -1,0 +1,368 @@
+ChatGPT đã nói:
+07 — Settings | Celestial Music Box
+
+Mục cuối cùng tôi thiết kế theo chủ đề Astral Tuning — Tinh chỉnh hộp nhạc thiên giới. Các thanh trượt, công tắc và nút lựa chọn mang cảm giác điều chỉnh một nhạc cụ cơ khí cổ, nhưng vẫn dễ hiểu và thao tác nhanh.
+
+1. Bố cục hai khay
+
+Khay trái — Graphics & Audio
+
+Graphics Quality: Low / Medium / High.
+
+Frame Rate: 30 / 60 / 120 FPS.
+
+Shadow, Skill Effects, Damage Numbers.
+
+Thanh âm lượng Master, Music, Sound Effects và UI Sounds.
+
+Nút nghe thử âm thanh hộp nhạc.
+
+Khay phải — Controls & Gameplay
+
+Auto-battle và Auto-loot.
+
+Screen Shake: bật/tắt rung màn hình.
+
+Hiển thị tên nhân vật và thanh máu quái.
+
+Điều chỉnh kích thước HUD.
+
+Key Bindings trên PC hoặc Customize Controls trên mobile.
+
+Ngôn ngữ, tài khoản và nút trở về màn hình chọn nhân vật.
+
+Reset Defaults và Apply.
+
+2. Bảng bố cục Unity — 1280×720
+
+Khu vực
+
+	
+
+X, Y
+
+	
+
+Rộng × Cao
+
+	
+
+Font size
+
+
+
+
+Tiêu đề Graphics & Audio
+
+	
+
+310, 201
+
+	
+
+280 × 28
+
+	
+
+22 Bold
+
+
+
+
+Tiêu đề Graphics
+
+	
+
+285, 237
+
+	
+
+330 × 22
+
+	
+
+17 Bold
+
+
+
+
+Graphics Quality
+
+	
+
+285, 265
+
+	
+
+330 × 26
+
+	
+
+14
+
+
+
+
+Frame Rate
+
+	
+
+285, 296
+
+	
+
+330 × 26
+
+	
+
+14
+
+
+
+
+Ba công tắc đồ họa
+
+	
+
+285, 330
+
+	
+
+330 × 66
+
+	
+
+14
+
+
+
+
+Tiêu đề Audio
+
+	
+
+285, 402
+
+	
+
+330 × 22
+
+	
+
+17 Bold
+
+
+
+
+Bốn thanh âm lượng
+
+	
+
+285, 430
+
+	
+
+330 × 84
+
+	
+
+13–14
+
+
+
+
+Preview UI Sound
+
+	
+
+365, 519
+
+	
+
+170 × 24
+
+	
+
+13 Bold
+
+
+
+
+Tiêu đề Controls & Gameplay
+
+	
+
+665, 201
+
+	
+
+330 × 28
+
+	
+
+21 Bold
+
+
+
+
+Tiêu đề Gameplay
+
+	
+
+665, 237
+
+	
+
+330 × 22
+
+	
+
+17 Bold
+
+
+
+
+Năm công tắc gameplay
+
+	
+
+665, 265
+
+	
+
+330 × 110
+
+	
+
+14
+
+
+
+
+HUD Scale
+
+	
+
+665, 382
+
+	
+
+330 × 24
+
+	
+
+14
+
+
+
+
+Customize Controls
+
+	
+
+665, 412
+
+	
+
+330 × 26
+
+	
+
+14 Bold
+
+
+
+
+Language
+
+	
+
+665, 444
+
+	
+
+330 × 24
+
+	
+
+14
+
+
+
+
+Account / Character Select
+
+	
+
+665, 475
+
+	
+
+330 × 26
+
+	
+
+13
+
+
+
+
+Reset Defaults
+
+	
+
+665, 510
+
+	
+
+155 × 30
+
+	
+
+14 Bold
+
+
+
+
+Apply
+
+	
+
+830, 510
+
+	
+
+165 × 30
+
+	
+
+15 Bold
+
+3. Thiết kế các nút điều chỉnh
+
+Graphics Quality
+
+Music Volume
+
+70%
+
+Screen Shake
+
+Auto-loot
+
+Thiết kế mẫu: núm đồng thau, phím ngà, công tắc xanh ngọc và xám nâu.
+
+Dùng lại toàn bộ sprite slider, toggle, pill và nút từ kit Explorer's Chronicle. Không cần sản xuất thêm sprite riêng cho Settings.
+
+Các tùy chọn âm lượng phản hồi ngay; nút Apply lưu cấu hình. Những tính năng như 120 FPS chỉ hiển thị nếu thiết bị và game hỗ trợ.
+
+4. Mockup Settings
+
+Giữ nguyên vỏ gỗ, trục gai, hai bánh răng, sao Asteria và bảy phím cơ khí cạnh dưới. Chỉ phím thứ bảy — Settings — lún xuống màu xanh ngọc.
+
+Ảnh tĩnh PNG khổ 16:9, mục tiêu 1920×1080, cảnh Sunshore, giấy kem, chữ nâu, không navy và không GIF.
+
+Tự chấm: 8,7/10. Vỏ hộp và màu sắc đồng nhất, nhưng ảnh phát sinh menu phụ bên trái, thiếu các thanh âm lượng và nút Apply; khi dựng Unity nên ưu tiên bảng bố cục đã viết để tránh thêm thao tác thừa.
+
+Như vậy đã hoàn thành concept cả 7 mục Celestial Music Box V2.
+

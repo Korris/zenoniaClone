@@ -18,7 +18,7 @@ namespace ZenoniaProto
         {
             new ChoreoShot { Cls = HeroClass.Warrior, Skill = "Power Slash", Ahead = 28f, Spread = 16f, Count = 4, Hold = 1.4f },
             new ChoreoShot { Cls = HeroClass.Warrior, Skill = "Whirlwind", Ahead = 0f, Spread = 30f, Count = 5, Hold = 1.6f },
-            new ChoreoShot { Cls = HeroClass.Warrior, Skill = "Flame Cleave", Ahead = 28f, Spread = 16f, Count = 4, Hold = 1.4f },
+            new ChoreoShot { Cls = HeroClass.Warrior, Skill = "Twin Fang", Ahead = 40f, Spread = 18f, Count = 4, Hold = 2.2f },
             new ChoreoShot { Cls = HeroClass.Warrior, Skill = "Charging Strike", Ahead = 56f, Spread = 12f, Count = 3, Line = true, Hold = 1.4f },
             new ChoreoShot { Cls = HeroClass.Warrior, Skill = "Earth Break", Ahead = 36f, Spread = 22f, Count = 5, Hold = 3.4f },
             new ChoreoShot { Cls = HeroClass.Warrior, Skill = "Blade Cyclone", Ahead = 0f, Spread = 34f, Count = 6, Hold = 3.4f },
@@ -44,14 +44,14 @@ namespace ZenoniaProto
             new ChoreoShot { Cls = HeroClass.Wizard, Skill = "Frost Nova", Ahead = 0f, Spread = 40f, Count = 6, Hold = 2.6f },
             new ChoreoShot { Cls = HeroClass.Wizard, Skill = "Elemental Burst", Ahead = 64f, Spread = 20f, Count = 5, Hold = 2.8f },
             new ChoreoShot { Cls = HeroClass.Wizard, Skill = "Astral Cataclysm", Ahead = 80f, Spread = 46f, Count = 7, Hold = 4.0f },
-            new ChoreoShot { Cls = HeroClass.Mechanic, Skill = "Rocket Barrage", Ahead = 55f, Spread = 28f, Count = 6, Hold = 3.6f },
-            new ChoreoShot { Cls = HeroClass.Mechanic, Skill = "Power Shot", Ahead = 50f, Spread = 50f, Count = 4, Line = true, Hold = 1.6f },
-            new ChoreoShot { Cls = HeroClass.Mechanic, Skill = "Plasma Barrage", Ahead = 48f, Spread = 30f, Count = 6, Hold = 1.6f },
-            new ChoreoShot { Cls = HeroClass.Mechanic, Skill = "Target Lock", Ahead = 0f, Spread = 60f, Count = 6, Hold = 1.6f },
-            new ChoreoShot { Cls = HeroClass.Mechanic, Skill = "Rocket Punch", Ahead = 30f, Spread = 30f, Count = 3, Line = true, Hold = 1.6f },
-            new ChoreoShot { Cls = HeroClass.Mechanic, Skill = "Deploy Turret", Ahead = 0f, Spread = 50f, Count = 4, Hold = 4.0f },
-            new ChoreoShot { Cls = HeroClass.Mechanic, Skill = "EMP Burst", Ahead = 0f, Spread = 30f, Count = 6, Hold = 1.8f },
-            new ChoreoShot { Cls = HeroClass.Mechanic, Skill = "Orbital Cannon", Ahead = 100f, Spread = 40f, Count = 6, Hold = 3.0f },
+            new ChoreoShot { Cls = HeroClass.Mechanic, Skill = "Repair Field", Ahead = 55f, Spread = 28f, Count = 6, Hold = 3.6f },
+            new ChoreoShot { Cls = HeroClass.Mechanic, Skill = "Gearbreaker", Ahead = 20f, Spread = 22f, Count = 4, Hold = 1.6f },
+            new ChoreoShot { Cls = HeroClass.Mechanic, Skill = "Arc Coil", Ahead = 48f, Spread = 30f, Count = 6, Hold = 1.6f },
+            new ChoreoShot { Cls = HeroClass.Mechanic, Skill = "Magnet Vortex", Ahead = 0f, Spread = 60f, Count = 6, Hold = 1.6f },
+            new ChoreoShot { Cls = HeroClass.Mechanic, Skill = "Rocket Dash", Ahead = 30f, Spread = 30f, Count = 3, Line = true, Hold = 1.6f },
+            new ChoreoShot { Cls = HeroClass.Mechanic, Skill = "Clockwork Sentry", Ahead = 0f, Spread = 50f, Count = 4, Hold = 4.0f },
+            new ChoreoShot { Cls = HeroClass.Mechanic, Skill = "Triple Gear Mine", Ahead = 42f, Spread = 22f, Count = 4, Hold = 3.2f },
+            new ChoreoShot { Cls = HeroClass.Mechanic, Skill = "Astral Gear Press", Ahead = 100f, Spread = 40f, Count = 6, Hold = 3.0f },
             // Archer light FX (2026-11-26): --record-choreo piercing-arrow,multi-shot,eagle-eye,arrow-rain,binding-shot,wind-step,hunter's-focus,starfall-volley
             new ChoreoShot { Cls = HeroClass.Archer, Skill = "Piercing Arrow", Ahead = 40f, Spread = 70f, Count = 4, Line = true, Hold = 1.4f },
             new ChoreoShot { Cls = HeroClass.Archer, Skill = "Multi Shot", Ahead = 64f, Spread = 30f, Count = 5, Hold = 1.4f },
@@ -64,7 +64,7 @@ namespace ZenoniaProto
         };
 
         /// <summary>
-        /// --record-choreo [filter]: scripted comparison video. Earth Break (warrior), each wizard tree skill, then Rocket Barrage (mechanic) are cast at a monster group, one after the other.
+        /// --record-choreo [filter]: scripted comparison video. Earth Break (warrior), each wizard tree skill, then Repair Field (mechanic) are cast at a monster group, one after the other.
         /// filter = comma list of skill names to keep (default all). 60 fps fixed step: frame_#####.png + audio.wav (AudioRenderer) to --shot-path.
         /// </summary>
         IEnumerator RecordChoreo(string filter)

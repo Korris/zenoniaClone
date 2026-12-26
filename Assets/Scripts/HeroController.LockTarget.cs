@@ -101,6 +101,9 @@ namespace ZenoniaProto
             if (!combo.IsAttacking || combo.Phase != ComboPhase.Windup) { lockAcquired = false; return; }
             if (lockAcquired) return;
             lockAcquired = true;
+            // Let the hammer whoosh lead the hit instead of starting both sounds on contact.
+            if (cls.Id == HeroClass.Mechanic && !replaying && NetMode.RendersFx && !DebugCapture.PoseOnly)
+                ClassSfx.Swing(cls.Id, 1, false);
             slashConnected = false;
             cleaveAttackId++;
             ComboHit h = combo.CurrentHit;
@@ -209,9 +212,11 @@ namespace ZenoniaProto
         }
 
         /// <summary>Slash picture of this hero's lock slash toward `target` (null = straight along the facing).</summary>
-        void PlayLockSlashFx(int step, Monster target)
+        void PlayLockSlashFx(int step, Monster target, bool fromNetwork = false)
         {
             if (!NetMode.RendersFx) return;
+            // Remote attacks only receive the strike event. Local hammers already played during windup.
+            if (cls.Id == HeroClass.Mechanic && !fromNetwork) return;
             Vector2 feet = new Vector2(x, y);
             float angle = DirAngle[facing];
             float dist = 0f;
@@ -235,7 +240,7 @@ namespace ZenoniaProto
             lockTarget = m;
             int keep = facing;
             facing = facingDir & 3;
-            PlayLockSlashFx(step, m);
+            PlayLockSlashFx(step, m, fromNetwork: true);
             facing = keep;
         }
     }

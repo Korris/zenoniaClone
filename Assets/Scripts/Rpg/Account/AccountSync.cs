@@ -3,8 +3,8 @@ using System.Collections.Generic;
 namespace ZenoniaProto.Rpg
 {
     /// <summary>
-    /// The account changes due when a hero arrives or levels up, gathered in one write: old pets migrated (+ compensation), the starter tickets, pets unlocked by level
-    /// (Spirit at 5), level milestone tickets. Works on an AccountState COPY; GoldDelta goes to the hero once stored, and WearLegacy says which migrated pet it wears then.
+    /// The account changes due when a hero arrives or levels up, gathered in one write: the starter tickets, pets unlocked by level
+    /// (Spirit at 5), level milestone tickets. Works on an AccountState COPY; GoldDelta goes to the hero once stored.
     /// </summary>
     public static class AccountSync
     {
@@ -13,25 +13,12 @@ namespace ZenoniaProto.Rpg
             public bool Changed;
             public int GoldDelta;
             public string Text;
-            /// <summary>The old pet worn in the old pet slot: the hero takes this account pet along after the write.</summary>
-            public string WearLegacy;
-            /// <summary>Old pet items to remove from the hero after the write.</summary>
-            public bool RemoveLegacy;
         }
 
         public static Plan OnJoin(AccountState a, PlayerState p, long nowMs)
         {
             var plan = new Plan();
             var texts = new List<string>();
-            List<Item> legacy = p.LegacyPets();
-            if (legacy.Count > 0)
-            {
-                PetDef worn = p.LegacyWornPet;
-                Note(AccountPets.Migrate(a, legacy), ref plan, texts);
-                plan.RemoveLegacy = true;
-                plan.Changed = true;
-                plan.WearLegacy = worn != null ? worn.Id : null;
-            }
             Note(AccountRewards.GrantStarter(a), ref plan, texts);
             Collect(OnLevel(a, p.Level), ref plan, texts);
             int day = a.rewardDay, week = a.rewardWeek;

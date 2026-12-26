@@ -1,0 +1,699 @@
+trên cảnh Sunshore 1920x1080.
+Chỉnh sửa
+ChatGPT đã nói:
+
+Tôi thấy Celestial Music Box có một lợi thế mà các concept khác không có: người chơi có thể nhận diện giao diện Asteria bằng cả hình ảnh, chuyển động lẫn âm thanh. Nếu khai thác tốt, việc mở túi đồ cũng có thể mang lại cảm giác thú vị riêng.
+
+Tuy nhiên, tôi muốn hộp nhạc mang chất cổ vật fantasy được chế tác thủ công, chứ không phải một chiếc máy phát nhạc hay đàn piano hiện đại.
+
+1. Thiết kế âm thanh — Asteria Music Box
+
+Tôi chọn ngôn ngữ âm thanh Celestial Clockwork: ấm áp, trong trẻo, có chút ma pháp và cơ khí.
+
+Nhạc cụ chủ đạo là hộp nhạc cơ khí, celesta, kalimba, kết hợp tiếng gỗ, lẫy đồng và bánh răng nhỏ. Không dùng tiếng điện tử, tiếng chuông quá chói hoặc hiệu ứng ma pháp ầm ĩ.
+
+A. Âm thanh mở và đóng hộp
+
+Hành động
+
+	
+
+Âm thanh
+
+	
+
+Thời lượng
+
+
+
+
+Mở hộp
+
+	
+
+Lẫy đồng bật, bánh răng chuyển động, 4 nốt C5–E5–G5–C6 đi lên
+
+	
+
+380 ms
+
+
+
+
+Đóng hộp
+
+	
+
+3 nốt G5–E5–C5 đi xuống, kết thúc bằng tiếng nắp gỗ khép mềm
+
+	
+
+240 ms
+
+
+
+
+Mở nhanh
+
+	
+
+Một tiếng lẫy đồng và hai nốt E5–G5
+
+	
+
+160 ms
+
+Giai điệu mở hộp sẽ là một motif âm thanh riêng của Asteria. Không cần dài, chỉ cần đủ đặc trưng để người chơi nghe vài lần là nhận ra.
+
+SFX_01 — Open
+
+Copy
+
+Warm antique mechanical music box opening, soft brass latch click, tiny clockwork gears, four delicate ascending music box notes C5 E5 G5 C6, whimsical fantasy RPG UI, 0.38 seconds, dry clean sound, no background music.
+
+SFX_02 — Close
+
+Copy
+
+Antique wooden music box closing gently, three soft descending music box notes G5 E5 C5, cushioned wooden lid and subtle brass latch click, 0.24 seconds, no ambience.
+
+SFX_03 — Quick Open
+
+Copy
+
+Tiny brass latch click followed by two warm delicate music box notes E5 G5, fast cozy fantasy game interface sound, 0.16 seconds, clean and dry.
+
+B. Âm thanh chuyển 7 mục
+
+Tôi sẽ cho mỗi mục tương ứng với một nốt trong cùng gam Do trưởng. Như vậy dù người chơi bấm chuyển mục theo thứ tự nào, các âm thanh vẫn có sự thống nhất.
+
+Nguyên lý bảy phím chức năng tương ứng với bảy nốt nhạc. Bag đang được chọn.
+
+Mục
+
+	
+
+Nốt
+
+	
+
+Thời lượng
+
+	
+
+Cảm giác
+
+
+
+
+Profile
+
+	
+
+C5
+
+	
+
+140 ms
+
+	
+
+Ấm, nhẹ, ổn định
+
+
+
+
+Bag
+
+	
+
+D5
+
+	
+
+110 ms
+
+	
+
+Gọn, chắc, thực dụng
+
+
+
+
+Skills
+
+	
+
+E5
+
+	
+
+180 ms
+
+	
+
+Tinh tú, ma pháp
+
+
+
+
+Pets
+
+	
+
+F5
+
+	
+
+160 ms
+
+	
+
+Đáng yêu, mềm mại
+
+
+
+
+Mounts
+
+	
+
+G5
+
+	
+
+160 ms
+
+	
+
+Năng động, phiêu lưu
+
+
+
+
+Quests
+
+	
+
+A5
+
+	
+
+180 ms
+
+	
+
+Khám phá, háo hức
+
+
+
+
+Settings
+
+	
+
+B5
+
+	
+
+100 ms
+
+	
+
+Cơ khí, chính xác
+
+Mỗi mục vẫn giữ âm sắc hộp nhạc làm chủ đạo, chỉ thêm một lớp âm thanh phụ rất nhẹ để tạo cá tính.
+
+Prompt ElevenLabs Sound Effects
+
+SFX_04 — Profile
+
+Copy
+
+Single warm C5 music box pluck with a soft wooden key click, gentle welcoming fantasy RPG UI sound, 140 milliseconds, dry, no music.
+
+SFX_05 — Bag
+
+Copy
+
+Single short D5 mechanical music box note with a tiny brass latch click, tactile inventory tab selection, 110 milliseconds, warm and subtle.
+
+SFX_06 — Skills
+
+Copy
+
+Single E5 celesta and music box note with a very faint magical crystalline shimmer, elegant fantasy skill menu selection, 180 milliseconds, no long reverb.
+
+SFX_07 — Pets
+
+Copy
+
+Single soft F5 music box note layered with a tiny rounded kalimba pluck, cute and playful pet menu selection, 160 milliseconds, no animal voices.
+
+SFX_08 — Mounts
+
+Copy
+
+Single bright G5 mechanical music box note with a tiny airy swish, adventurous mount menu selection, 160 milliseconds, gentle and clean.
+
+SFX_09 — Quests
+
+Copy
+
+Single delicate A5 music box note with a soft parchment flick, whimsical adventure quest menu selection, 180 milliseconds, no ambience.
+
+SFX_10 — Settings
+
+Copy
+
+Single muted B5 music box tine pluck with a precise miniature brass gear detent click, 100 milliseconds, restrained mechanical UI feedback.
+
+C. Âm thanh thao tác bên trong menu
+
+Không phải thao tác nào cũng cần phát nốt nhạc. Nếu chọn từng món đồ cũng phát nhạc, người chơi sẽ rất nhanh thấy phiền.
+
+Thao tác
+
+	
+
+Chất âm
+
+	
+
+Thời lượng
+
+
+
+
+Chọn item
+
+	
+
+Tiếng gõ gỗ mềm
+
+	
+
+45 ms
+
+
+
+
+Chọn trang bị
+
+	
+
+Tiếng kim loại chạm nhẹ
+
+	
+
+70 ms
+
+
+
+
+Equip
+
+	
+
+Chốt đồng khớp, nốt G5
+
+	
+
+150 ms
+
+
+
+
+Unequip
+
+	
+
+Tiếng nhả lẫy
+
+	
+
+90 ms
+
+
+
+
+Nút thông thường
+
+	
+
+Phím cơ khí lún xuống
+
+	
+
+55 ms
+
+
+
+
+Use / Confirm
+
+	
+
+Hai nốt C5–G5
+
+	
+
+180 ms
+
+
+
+
+Cancel / Back
+
+	
+
+Tiếng gỗ trầm, nhẹ
+
+	
+
+70 ms
+
+
+
+
+Thao tác không hợp lệ
+
+	
+
+Tiếng chốt bị chặn
+
+	
+
+100 ms
+
+
+
+
+Nhận item hiếm
+
+	
+
+Ba nốt C5–E5–G5
+
+	
+
+320 ms
+
+SFX_11 — Item Select
+
+Copy
+
+Tiny soft wooden tap, tactile fantasy inventory item selection, 45 milliseconds, no tonal ring, no reverb.
+
+SFX_12 — Equipment Select
+
+Copy
+
+Gentle muted brass metal tick against leather, fantasy equipment selection, 70 milliseconds, clean and soft.
+
+SFX_13 — Equip
+
+Copy
+
+Small antique brass buckle locking into place followed by a soft G5 music box pluck, satisfying equipment equip sound, 150 milliseconds.
+
+SFX_14 — Unequip
+
+Copy
+
+Tiny mechanical brass latch releasing with a soft spring click, 90 milliseconds, cozy fantasy interface.
+
+SFX_15 — Button Click
+
+Copy
+
+Soft ivory mechanical key press with a cushioned wooden click, 55 milliseconds, tactile and understated, no music.
+
+SFX_16 — Confirm
+
+Copy
+
+Two gentle ascending music box notes C5 G5 with a tiny mechanical click, satisfying fantasy UI confirmation, 180 milliseconds.
+
+SFX_17 — Cancel
+
+Copy
+
+Short muted low wooden button release, soft fantasy UI cancel sound, 70 milliseconds, no ringing.
+
+SFX_18 — Invalid
+
+Copy
+
+Tiny blocked mechanical latch with a muted double tick, gentle invalid action feedback, 100 milliseconds, not harsh or alarming.
+
+SFX_19 — Rare Item
+
+Copy
+
+Three delicate ascending music box notes C5 E5 G5 with a faint golden magical shimmer, rare treasure discovery, 320 milliseconds, no orchestral music.
+
+D. Làm sao để nghe nhiều lần không bị phiền?
+
+Thông số Unity
+
+	
+
+Giá trị đề xuất
+
+
+
+
+Volume mở/đóng hộp
+
+	
+
+0.35
+
+
+
+
+Volume chuyển mục
+
+	
+
+0.25
+
+
+
+
+Volume chọn item
+
+	
+
+0.15
+
+
+
+
+Volume nút thông thường
+
+	
+
+0.20
+
+
+
+
+Volume xác nhận
+
+	
+
+0.30
+
+
+
+
+Cooldown âm chọn item
+
+	
+
+50 ms
+
+
+
+
+Cooldown âm chuyển mục
+
+	
+
+80 ms
+
+
+
+
+Random pitch tiếng cơ khí
+
+	
+
+0.97–1.03
+
+
+
+
+Random pitch nốt nhạc
+
+	
+
+Không
+
+
+
+
+Số âm UI đồng thời
+
+	
+
+Tối đa 2
+
+
+
+
+Định dạng nguồn
+
+	
+
+WAV, mono, 44.1 hoặc 48 kHz
+
+Ngoài ra, tôi sẽ áp dụng các quy tắc sau:
+
+Lần đầu mở hộp trong phiên chơi: phát motif đầy đủ.
+
+Các lần mở tiếp theo: dùng Quick Open.
+
+Bấm lại mục đang chọn: không phát nốt nhạc.
+
+Chuyển mục liên tục: fade âm cũ trong 20–30 ms, không xếp hàng âm thanh.
+
+Không phát âm khi rê chuột qua từng item.
+
+Không có nhạc nền riêng chạy liên tục khi mở hộp.
+
+Settings có thanh UI Sound Volume riêng.
+
+ElevenLabs có thể không tạo chính xác cao độ và thời lượng ghi trong prompt. Tôi khuyên dùng ElevenLabs để tạo tiếng cơ khí, còn bảy nốt nhạc nên lấy từ cùng một bộ sample hộp nhạc được chỉnh đúng cao độ. Như vậy chất âm sẽ đồng nhất hơn.
+
+2. Thiết kế lại nút menu dành riêng cho hộp nhạc
+
+Có, tôi quyết định bỏ hoàn toàn kiểu tab menu thông thường.
+
+Người chơi nhận xét đúng. Nếu vẫn dùng bảy nút hình viên nang như các concept trước thì chiếc hộp nhạc mới chỉ khác phần vỏ, chưa khác cách tương tác.
+
+Celestial Music Box V2 — Seven Astral Keys
+
+Tôi chọn thiết kế bảy phím nhạc cơ khí bằng ngà và đồng, tích hợp trực tiếp vào thân hộp nhạc.
+
+Không làm đàn piano đen trắng, không làm đĩa xoay bắt người chơi phải xoay đến mục cần chọn. Bảy phím đều có thể bấm trực tiếp.
+
+Sơ đồ cơ cấu: trục gai hộp nhạc phía trên, bánh răng hai đầu và bảy phím cơ khí phía dưới.
+Chất liệu và màu sắc
+#A66540
+
+Gỗ nâu ấm
+
+#74452F
+
+Viền gỗ
+
+#F5E4BD
+
+Phím ngà
+
+#FFF1D3
+
+Nền nội dung
+
+#D69B48
+
+Đồng thau
+
+#279F9C
+
+Phím active
+
+#187A7C
+
+Bóng xanh ngọc
+
+#563522
+
+Chữ và viền
+
+Giữ chất liệu Explorer's Chronicle, nét vẽ tay, bóng cel mềm, không dùng navy làm nền và không lạm dụng vàng kim.
+
+Cơ chế khi nhấn một phím
+
+Thời gian
+
+	
+
+Chuyển động
+
+
+
+
+0–30 ms
+
+	
+
+Phím được nhấn lún xuống 6–8 px
+
+
+
+
+30–60 ms
+
+	
+
+Phím cũ bật lên, phím mới chuyển xanh ngọc
+
+
+
+
+30–100 ms
+
+	
+
+Trục gai và bánh răng xoay một nấc, phát nốt nhạc tương ứng
+
+
+
+
+60–100 ms
+
+	
+
+Nội dung mới hiện ra
+
+
+
+
+100–180 ms
+
+	
+
+Cơ cấu giảm tốc và dừng
+
+Phím đang chọn giữ trạng thái lún nhẹ, giống một công tắc cơ khí có khóa nấc. Không cần nhìn chữ cũng biết đang ở mục nào.
+
+Bánh răng và trục gai chỉ chuyển động khi có tương tác, không quay liên tục gây mất tập trung.
+
+Bố cục PC và Mobile
+
+Tôi đặt bảy phím nhạc ở cạnh dưới hộp, thay vì hàng tab phía trên như trước. Đây là vị trí tự nhiên của một nhạc cụ và cũng thuận tiện cho ngón cái trên mobile.
+
+Phần nắp hộp phía trên chứa trục gai, bánh răng, biểu tượng ngôi sao Asteria và cơ cấu hộp nhạc. Phần thân giữa dành hoàn toàn cho Equipment và Bag, giữ lưới đồ 7×5, tám ô trang bị, thông tin item, bộ lọc và tiền tệ.
+
+Mobile giữ bảy phím ở cạnh dưới, vùng chạm tối thiểu 48 dp, giảm kích thước phần cơ khí trang trí để nhường chỗ cho nội dung. Không thêm trang trung gian hoặc thao tác xoay chọn mục.
+
+3. Mockup Celestial Music Box V2
+
+Bản mockup sẽ thể hiện hộp nhạc đang mở Bag + Equipment trên Sunshore, nhân vật thỏ Mechanic, bảy phím cơ khí ở cạnh dưới, phím Bag đang lún và có màu xanh ngọc. Tôi sẽ ưu tiên hình dáng của một hộp nhạc thật thay vì một cửa sổ UI gắn thêm bánh răng.
+
+Tự chấm mockup: 8,7/10. Bảy phím cơ khí đã có cá tính riêng, nhưng ảnh vẫn đặt phím ở cạnh trên thay vì cạnh dưới như thiết kế đã chốt, lưới đồ thiếu một hàng và viền vàng còn quá bóng; cần sửa trước khi đưa vào Unity.
+

@@ -1,0 +1,341 @@
+ChatGPT đã nói:
+
+Tôi chốt cách A — quay ngang profile 90° cho Warrior và lấy đó làm chuẩn chung cho toàn bộ nhân vật trong game.
+
+Nếu chỉ nhìn một hình idle riêng lẻ, B đẹp hơn. Nhưng khi xét nhân vật là một sprite hoạt động liên tục trong game RPG 2D, A hợp lý hơn rõ rệt.
+
+1. So sánh A và B
+
+Tiêu chí
+
+	
+
+A — Profile 90°
+
+	
+
+B — Góc 3/4
+
+
+
+
+Độ đẹp khi đứng yên
+
+	
+
+8.7
+
+	
+
+9.4
+
+
+
+
+Độ ngầu của Warrior
+
+	
+
+8.8
+
+	
+
+9.3
+
+
+
+
+Cảm giác cozy
+
+	
+
+9.0
+
+	
+
+9.3
+
+
+
+
+Đọc rõ hướng nhân vật
+
+	
+
+9.8
+
+	
+
+8.2
+
+
+
+
+Khớp animation đi bộ hiện tại
+
+	
+
+9.8
+
+	
+
+6.5
+
+
+
+
+Đồng bộ với idle xuống/lên
+
+	
+
+9.5
+
+	
+
+8.4
+
+
+
+
+Phù hợp RPG 2D bốn hướng
+
+	
+
+9.6
+
+	
+
+8.5
+
+
+
+
+Tổng thể khi sử dụng trong game
+
+	
+
+9.3
+
+	
+
+8.5
+
+Điểm số là đánh giá thị giác và tính nhất quán animation từ ba ảnh bạn gửi, chưa phải kết quả kiểm thử chuyển động thực tế.
+
+2. Tại sao tôi không chọn B dù B đẹp hơn?
+
+Cách A
+
+Hướng nhìn trùng hướng di chuyển.
+
+Cách B
+
+Trông giống đang quay chéo xuống.
+
+B có lợi thế là khoe được khuôn mặt anime, giáp ngực, hoa văn trang phục và thanh kiếm. Nhìn giống một hình minh họa nhân vật cao cấp hơn.
+
+Nhưng trong ảnh 3, hàng dưới có một vấn đề: idle xuống, trái và phải đều nhìn khá giống nhau, chỉ có hướng lên là thực sự khác biệt.
+
+Đặc biệt, khi Warrior đang đi sang trái bằng sheet ảnh 2 rồi dừng lại bằng idle B, nhân vật sẽ có cảm giác tự xoay cả đầu, vai, ngực và hông về phía camera dù người chơi không đổi hướng. Khi liên tục đi rồi dừng, hiện tượng này sẽ càng dễ nhận thấy.
+
+3. Chuẩn góc xoay cho toàn game
+
+Tôi đề xuất đặt quy chuẩn Four-Direction Consistent Facing V1.0.
+
+Hướng
+
+	
+
+Góc xoay ngang
+
+	
+
+Idle
+
+	
+
+Walk
+
+	
+
+Attack
+
+
+
+
+Xuống
+
+	
+
+0°
+
+	
+
+Chính diện
+
+	
+
+Chính diện
+
+	
+
+Chính diện
+
+
+
+
+Trái
+
+	
+
+90°
+
+	
+
+Profile
+
+	
+
+Profile
+
+	
+
+Profile
+
+
+
+
+Lên
+
+	
+
+180°
+
+	
+
+Sau lưng
+
+	
+
+Sau lưng
+
+	
+
+Sau lưng
+
+
+
+
+Phải
+
+	
+
+270°
+
+	
+
+Profile
+
+	
+
+Profile
+
+	
+
+Profile
+
+Góc trên là góc xoay quanh trục đứng của nhân vật, không phải góc nghiêng camera.
+
+Quy tắc sản xuất:
+
+Idle và Walk: góc thân, đầu, vai và hông phải nhất quán.
+
+Attack: cho phép vặn thân tự nhiên để tạo lực đánh, nhưng phải trở về đúng hướng idle sau khi kết thúc.
+
+Camera: giữ góc nhìn chéo từ trên xuống hiện tại. Profile 90° không có nghĩa là chuyển sang camera game đi cảnh ngang.
+
+Trái/phải: giữ đúng tay cầm vũ khí và các chi tiết bất đối xứng.
+
+Tỉ lệ: giữ nguyên chiều cao, cỡ đầu, vị trí chân và điểm neo sprite giữa các trạng thái.
+
+Đây là một quy ước phổ biến và phù hợp với RPG 2D bốn hướng. Góc 3/4 như B cũng hoàn toàn hợp lệ nếu toàn bộ animation được xây dựng theo góc đó, nhưng không nên trộn hai hệ góc.
+
+4. Có cần sửa gì ở A không?
+
+Có, nhưng chỉ chỉnh nhẹ về thẩm mỹ, không đổi góc quay.
+
+Tóc phía sau hơi đồ sộ, làm khuôn mặt bị chìm.
+
+Viền tóc, tai và giày hơi mềm so với idle chính diện.
+
+Hai chân hơi chồng lên nhau, làm dáng đứng chưa đủ vững chãi.
+
+Có thể cải thiện biểu cảm mắt nhìn nghiêng để Warrior vẫn ngầu và có sức hút như B.
+
+Tôi sẽ giữ góc xoay danh nghĩa 90°, cho phép sai lệch thị giác tối đa khoảng 5° khi vẽ để nhân vật trông tự nhiên hơn.
+
+5. Phán quyết Art Director
+
+Hạng mục
+
+	
+
+Quyết định
+
+
+
+
+Idle A
+
+	
+
+Duyệt làm chuẩn
+
+
+
+
+Idle B
+
+	
+
+Không dùng cho gameplay bốn hướng
+
+
+
+
+Sheet đi bộ hiện tại
+
+	
+
+Giữ nguyên
+
+
+
+
+Animation đánh
+
+	
+
+Đồng bộ theo A
+
+
+
+
+Áp dụng cho các class khác
+
+	
+
+Có
+
+B vẫn rất thích hợp để dùng cho màn hình chọn nhân vật, chân dung Profile hoặc hình quảng bá.
+
+Game cozy không nhất thiết phải luôn nhìn thấy khuôn mặt nhân vật. Sự đáng yêu đến từ tỉ lệ chibi, biểu cảm, màu sắc và chuyển động. Một nhân vật chuyển động mượt mà, nhất quán về góc nhìn sẽ tạo cảm giác game được sản xuất chuyên nghiệp hơn một nhân vật có từng tư thế đẹp nhưng thiếu liên kết khi chuyển animation.
+
+Chốt A cho cả game, không cần vẽ lại sheet đi bộ hiện tại để chạy theo B.
+
+Phản hồi mới nhất
+
+
+
+
+Tức thì

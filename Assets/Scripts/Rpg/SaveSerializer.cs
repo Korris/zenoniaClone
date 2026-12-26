@@ -22,7 +22,7 @@ namespace ZenoniaProto.Rpg
         public List<string> defeatedBossMaps = new List<string>(); // map ids whose boss this save killed (the Frostfang King stays in bossDefeated); missing in old saves = none
         public List<QuestEntry> quests = new List<QuestEntry>(); // quests taken so far (QuestLog); missing in old saves = none taken
         public int wantedDay; // WantedBoss.DayKey of the last Wanted Boss claim (PlayerState.WantedDay); missing in old saves = 0 = never
-        public string petId; // v4: the combat pet (kept so a v4 save loads into petTeam[0]); missing = none. Old saves carry pet ITEMS instead, which AccountPets.Migrate converts
+        public string petId; // v4: the combat pet (kept so a v4 save loads into petTeam[0]); missing = none
         public List<string> petTeam = new List<string>(); // v5: the five team slots (PetSlot order, "" = empty); missing = petId in the combat slot
         public string name; // offline hero name (HeroNameRules); missing / empty in older saves = the class name (SaveStore.DisplayName). Online the server keeps the name, this stays empty
         public List<ChestCooldown> chests = new List<ChestCooldown>(); // dungeon chests still empty for this character, refill time in unix ms (PlayerState.Dungeon); missing in old saves = all full
@@ -38,7 +38,6 @@ namespace ZenoniaProto.Rpg
         public CardRankData cardRank = new CardRankData();    // Ranked season (phase 07)
         public int cardHelp;                                  // bit per card hint already shown (CardCollection.HelpTutorial): the first-time guided hint (phase 08)
         public string mountPick;                         // the mount C rides (PlayerState.Mounts); missing / not owned by the account = MountRules.DefaultId. Which mounts exist is ACCOUNT data (AccountState.mounts)
-        public CharacterAppearanceData appearance; // look (hair style / colours / headgear); missing or stored = false in older saves = not chosen (no version bump needed)
     }
 
     /// <summary>
@@ -47,11 +46,7 @@ namespace ZenoniaProto.Rpg
     /// </summary>
     public static class SaveSerializer
     {
-        public const int SaveVersion = 7; // 7: Taurus V4 world (24/11/2026): saves below this are NOT migrated, Parse turns them into a brand-new character (class, name, look kept). 6: monster cards, Soul Gems, Album, deck, item sockets. 5: the pet team. 4: pets belong to the account. 2: pets carry durability.
-        /// <summary>The oldest save version Parse still reads as it is; anything older becomes a new character on the Taurus start map (no migration, user decision 24/11/2026).</summary>
-        public const int MinSupportedVersion = 7;
-        /// <summary>Frost Hollow's row count before it grew (36x24). Kept for callers that still pass FrostHollowLayout.RowCount; no save older than MinSupportedVersion is shifted any more.</summary>
-        public const int LegacyFrostHollowRows = 24;
+        public const int SaveVersion = 7; // 7: Taurus V4 world (24/11/2026): a save of any other version is rejected (no migration, nobody plays yet: user 22/12/2026). 6: monster cards, Soul Gems, Album, deck, item sockets. 5: the pet team. 4: pets belong to the account. 2: pets carry durability.
         const float TileUnits = 16f;
         public const string MapId = WorldFlags.StartMapId; // the map a save without one is on: the Taurus start map
         const int MaxBossMaps = 32, MaxMapIdLength = 32, MaxWantedDay = 1_000_000; // same limits as the server-api schema, which rejects the whole save otherwise
@@ -73,7 +68,6 @@ namespace ZenoniaProto.Rpg
             d.wantedDay = p.WantedDay;
             d.petId = p.PetId ?? "";
             d.petTeam = new List<string>(p.Team);
-            d.appearance = CharacterAppearanceData.Sanitize(p.Appearance, p.ClassId);
             d.chests = p.ChestCooldownsToList(d.savedAt);
             d.waypoints = new List<string>(p.Waypoints);
             d.mountPick = p.MountPick;
@@ -83,27 +77,14 @@ namespace ZenoniaProto.Rpg
 
         public static string ToJson(SaveData d) { return JsonUtility.ToJson(d, true); }
 
-        /// <summary>A pre-Taurus save (version below MinSupportedVersion): the character is kept as a NEW game: same class, name and look, level 1, no position (it starts on the Taurus start map), nothing else carried over.</summary>
-        static SaveData Fresh(SaveData raw)
-        {
-            string classId = RpgClasses.IsValid(raw.classId) ? raw.classId : RpgClasses.Default;
-            PlayerState p = PlayerState.NewGame(classId);
-            SaveData d = Capture(p, false, 0f, 0f, false, raw.savedAt, MapId);
-            d.name = HeroNameRules.Problem(raw.name) == null ? raw.name.Trim() : "";
-            d.appearance = CharacterAppearanceData.Sanitize(raw.appearance, classId);
-            return d;
-        }
-
-        /// <summary>Parses + validates a save. Null for garbage, unreadable JSON, or a version newer than this build; missing fields default.</summary>
-        /// <param name="frostHollowRows">Unused since SaveVersion 7 (the Frost Hollow position shift only applied to saves below version 3, which are now dropped); kept so callers need no change.</param>
-        public static SaveData Parse(string json, int frostHollowRows = LegacyFrostHollowRows)
+        /// <summary>Parses + validates a save. Null for garbage, unreadable JSON, or any version other than SaveVersion; missing fields default.</summary>
+        public static SaveData Parse(string json)
         {
             if (string.IsNullOrWhiteSpace(json)) return null;
             SaveData raw;
             try { raw = JsonUtility.FromJson<SaveData>(json); }
             catch (Exception) { return null; }
-            if (raw == null || raw.version < 0 || raw.version > SaveVersion || raw.level < 1) return null;
-            if (raw.version < MinSupportedVersion) return Fresh(raw);
+            if (raw == null || raw.version != SaveVersion || raw.level < 1) return null;
             var d = new SaveData
             {
                 version = SaveVersion, savedAt = raw.savedAt, classId = RpgClasses.IsValid(raw.classId) ? raw.classId : RpgClasses.Default, mapId = string.IsNullOrEmpty(raw.mapId) ? MapId : raw.mapId,
@@ -117,13 +98,13 @@ namespace ZenoniaProto.Rpg
             };
             foreach (Item i in raw.inventory ?? new List<Item>())
             {
-                Item s = ItemFactory.Sanitize(i, raw.version < 2);
+                Item s = ItemFactory.Sanitize(i);
                 if (s != null && d.inventory.Count < PlayerState.InventorySize) d.inventory.Add(s);
             }
             var seen = new HashSet<string>();
             foreach (Item i in raw.equipment ?? new List<Item>())
             {
-                Item s = ItemFactory.Sanitize(i, raw.version < 2);
+                Item s = ItemFactory.Sanitize(i);
                 if (s != null && seen.Add(s.slot)) d.equipment.Add(s); // one item per slot
             }
             var ranks = new SkillRanks(d.classId); ranks.Load(raw.skillRanks, d.level); // illegal ranks (tampering, class / level change) are trimmed
@@ -139,7 +120,6 @@ namespace ZenoniaProto.Rpg
             else team[0] = d.petId;
             for (int i = 0; i < team.Length; i++) for (int j = 0; j < i; j++) if (team[i] != "" && team[i] == team[j]) team[i] = ""; // one species, one slot
             d.petTeam = new List<string>(team); d.petId = team[0];
-            d.appearance = CharacterAppearanceData.Sanitize(raw.appearance, d.classId);
             d.chests = PlayerState.SanitizeChests(raw.chests);
             d.waypoints = PlayerState.SanitizeWaypoints(raw.waypoints);
             d.mountPick = MountRules.Get(raw.mountPick) != null ? raw.mountPick : MountRules.DefaultId; // ownership is checked once the account is attached (PlayerState.AttachAccount)
@@ -175,7 +155,6 @@ namespace ZenoniaProto.Rpg
             p.Quests.Load(d.quests);
             p.WantedDay = d.wantedDay;
             p.LoadDungeon(d.chests, d.waypoints); // after the quests: nothing here moves a quest
-            p.Appearance = CharacterAppearanceData.Sanitize(d.appearance, p.ClassId);
             p.Cards.Load(d);
             p.LoadMountPick(d.mountPick);
             for (int i = 0; i < p.Team.Length; i++) p.Team[i] = d.petTeam != null && i < d.petTeam.Count && d.petTeam[i] != null ? d.petTeam[i] : i == 0 ? d.petId ?? "" : "";

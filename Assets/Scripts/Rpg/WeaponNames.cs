@@ -15,7 +15,7 @@ namespace ZenoniaProto.Rpg
         {
             { "warrior", new[] { "Starbreaker Greatsword", "Tyrant Cleaver", "Venom Talon", "Hellforge Executioner", "Glacial Ruin", "Stormbreaker", "Abyss Requiem", "Ancient Colossus", "Crimson Apocalypse", "Empyrean Dominion" } }, // two-handed greatswords: T0 = the in-game Starbreaker, T1-T9 = ChatGPT V3 board (10/12/2026, docs/reference/warrior-weapons/)
             { "wizard", new[] { "Apprentice Staff", "Woodland Crescent", "Crystal Lance Staff", "Moonlit Scepter", "Arcane Spire", "Inferno Staff", "Glacier Spire", "Verdant Bloom Staff", "Seraph Wing Staff", "Void Hex Staff" } },
-            { "mechanic", new[] { "Scrap Repeater", "Brass Duelist", "Copper Hammerlock", "Plasma Revolver", "Ember Hellfire", "Frost Shardgun", "Volt Arc Pistol", "Gatling Sidearm", "Starfall Magnum", "Dragonfire Twin" } },
+            { "mechanic", new[] { "Cogbreaker", "Brass Mallet", "Gear Wrench", "Twin Piston", "Star Orbit", "Clockwork Drill", "Steam Fist", "Moonwheel", "Thunder Ram", "Sunforge" } },
             { "assassin", new[] { "Nightfall Kunai", "Gilded Talons", "Amethyst Rapier", "Serpent's Tooth", "Glacier Twinblade", "Inferno Saber", "Stormring Blade", "Skull Sickle", "Crescent Moonblade", "Voidreaver Blade" } },
             { "cleric", new[] { "Acolyte Rod", "Blossom Scepter", "Dawnlight Staff", "Seraph Cross Staff", "Moonlit Crescent Staff", "Radiant Sun Staff", "Halo Wand", "Verdant Laurel Staff", "Celestial Orb Staff", "Archangel Staff" } },
             { "archer", new[] { "Hunter's Shortbow", "Willow Longbow", "Oakheart Bow", "Starward Recurve", "Ember Wingbow", "Frostfletch Bow", "Stormstring Bow", "Shadowleaf Bow", "Seraph Bow", "Dragonbone Bow" } },

@@ -159,7 +159,7 @@ namespace ZenoniaProto
                     Debug.LogError("[ZenoniaProto] save: kept state " + newest + " is not used: built on rev " + kept.rev + ", the API is at " + rev);
                     return false;
                 }
-                state = SaveSerializer.Parse(JsonUtility.ToJson(kept.state), FrostHollowLayout.RowCount);
+                state = SaveSerializer.Parse(JsonUtility.ToJson(kept.state));
                 path = newest;
                 return state != null;
             }
@@ -204,7 +204,7 @@ namespace ZenoniaProto
             RedeemDto dto = null;
             try { dto = JsonUtility.FromJson<RedeemDto>(text); }
             catch (Exception) { /* below */ }
-            SaveData save = dto != null && dto.character != null && dto.character.state != null ? SaveSerializer.Parse(JsonUtility.ToJson(dto.character.state), FrostHollowLayout.RowCount) : null;
+            SaveData save = dto != null && dto.character != null && dto.character.state != null ? SaveSerializer.Parse(JsonUtility.ToJson(dto.character.state)) : null;
             HeroClassDef def = save != null ? DefOf(dto.character.classId) : null;
             if (def == null || save.classId != dto.character.classId)
             {
@@ -258,7 +258,7 @@ namespace ZenoniaProto
             p.Saved = queue.Register(c.CharacterId, c.SessionId, c.Rev, () => Capture(p));
             p.Saved.Owner = p;
             here[c.CharacterId] = p;
-            p.Rpg.AccountChanged += () => RequestSave(p); // gold paid or compensated with an account change: the hero is written at once too
+            p.Rpg.AccountChanged += () => RequestSave(p); // gold paid with an account change: the hero is written at once too
             p.Rpg.AttachAccount(new AccountLink(c.Account, new ZoneAccountQueue(http, c.CharacterId, c.SessionId, c.AccountRev)));
             p.Rpg.ExpGained += (exp, levels, at) => { if (levels > 0) RequestSave(p); };
             p.Rpg.BossKilled += () => RequestSave(p);

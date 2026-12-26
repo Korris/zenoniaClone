@@ -1,0 +1,1015 @@
+BM07 Celestial Barrage (đã vào game theo hybrid). Ảnh: dải 6 khung trong game + 2 khung to. Gameplay đã chốt với người dùng: 1 vòng ma pháp lớn trên đất bán kính 3.5 ô, cả thời gian skill; 6 ngôi sao rơi = 6 lần nhảy dam (khoảng 180 ms một lần, từ ~1.0 s đến ~1.9 s sau khi cast), ai đứng trong vòng đều dính dam mỗi lần; mỗi ngôi sao rơi rung màn hình nhẹ. Cách vẽ hiện tại: vòng T04 seal (1 sprite, xoay chậm, mỗi tick phồng 6 % + sáng lên), mỗi ngôi sao = sprite sao + đuôi + vòng quỹ đạo treo trên trời phía trên-trái rồi lao xuống điểm rơi (rải ngẫu nhiên trong vòng), chạm đất thì nổ 1 sprite impact + vòng đất nhỏ + mảnh vàng + bụi. Người dùng chê: (1) nhìn hơi đơn điệu, (2) chưa có lực. (Lỗi vòng ma pháp vẽ đè lên nhân vật / quái tôi đã sửa: giờ nằm dưới chân.) Ông là art director: chẩn đoán vì sao đơn điệu và yếu lực, rồi đề xuất cách sửa cụ thể cho Unity Built-in 2D theo hướng hybrid đã chốt (sprite cho hình, shader/transform/particle cho chuyển động), giữ nguyên gameplay, số tick, bán kính. Ghi rõ: (1) cần vẽ mảnh mới nào (liệt kê từng mảnh, pivot), (2) chuyển động từng lớp theo ms, (3) nhịp 6 cú rơi khác nhau thế nào để không đơn điệu (cú cuối mạnh nhất?), (4) particle, (5) timeline. Nếu cần sheet mới thì vẽ luôn 1 sheet 1536x1024 trên nền xanh lá #00FF00 phẳng, các mảnh cách nhau ≥ 48 px, quầng sáng đừng lan ra nền xanh.
+Xem thêm
+ChatGPT đã nói:
+
+Đã đọc world-art-direction-rules.md. BM07 V2 sẽ tuân thủ Cozy Fantasy Painterly Cel — Soft World-Integrated Edition, Asset-First, giữ màu nhận diện Battlemage #A250C2, highlight kem ấm, chỉ đạt độ rực tối đa tại điểm va chạm. Không neon diện rộng, không bloom toàn cảnh, không dùng shader thay cho chất lượng sprite. 
+world-art-direction-rules(4).md
+
+BM07 Celestial Barrage V2 — Astral Meteor Storm
+1. Đánh giá bản hiện tại
+
+Tôi đồng ý với cả hai nhận xét của người dùng. Skill hiện tại khá đẹp khi nhìn từng asset riêng, nhưng khi ghép thành một chuỗi tấn công thì thiếu cao trào và sức nặng.
+
+Thiết kế mỹ thuật
+
+8.2
+
+Nhận diện phép tinh tú
+
+8.5
+
+Đại pháp trận
+
+7.4
+
+Cảm giác sao rơi
+
+6.0
+
+Sức nặng va chạm
+
+5.8
+
+Nhịp điệu 6 đòn
+
+5.5
+
+Hòa hợp với môi trường
+
+7.5
+
+Tổng thể hiện tại
+
+7,0/10
+Đánh giá sơ bộ từ ảnh game và mô tả chuyển động, chưa xem video thời gian thực.
+Vì sao đơn điệu và thiếu lực?
+
+Vấn đề
+
+	
+
+Nguyên nhân
+
+
+
+
+Sao rơi giống đồ trang trí
+
+	
+
+Hình sao có vòng quỹ đạo bao quanh, trông như một quả cầu phép lơ lửng hơn là thiên thạch đang lao xuống.
+
+
+
+
+Thiếu tốc độ
+
+	
+
+Đuôi sao quá mảnh và ngắn so với đầu sao. Không thể hiện rõ gia tốc.
+
+
+
+
+Sáu cú rơi giống nhau
+
+	
+
+Chỉ đổi vị trí ngẫu nhiên, không có sự tăng tiến về kích thước, hướng, nhịp sáng và hình dáng va chạm.
+
+
+
+
+Nổ thiếu lực
+
+	
+
+Chùm pha lê hướng lên là chính, thiếu năng lượng bung ngang sát mặt đất.
+
+
+
+
+Pháp trận quá nổi
+
+	
+
+Các ngôi sao vàng trên vòng lớn sáng hơn cả thiên thạch. Mắt người chơi bị hút vào vòng thay vì điểm rơi.
+
+
+
+
+Thiếu cao trào
+
+	
+
+Cú thứ sáu không có đặc điểm đủ mạnh để báo hiệu kết thúc skill.
+
+
+
+
+Rung màn hình chưa đủ
+
+	
+
+Rung không thể bù cho việc thiếu gia tốc, xung va chạm và sóng năng lượng.
+
+Ngoài ra, phần lòng pháp trận hiện có màu xanh xám đục, hơi giống một lớp kính màu phủ lên địa hình. Nên thay bằng chất liệu tím thiên hà mỏng, thoáng hơn.
+
+Quyết định: giữ gameplay, làm lại phần hình ảnh thiên thạch và va chạm. Không cần bỏ toàn bộ BM07.
+
+2. Hướng thiết kế V2
+
+Tôi muốn BM07 có cảm giác triệu hồi một trận mưa sao từ thiên giới, chứ không phải thả sáu quả cầu phép xuống đất.
+
+Đồng thời phải phân biệt rõ với BM08 vừa làm xong.
+
+BM07 — Celestial Barrage
+
+Sáu thiên thạch, tốc độ cao, va chạm rải rộng, sóng nổ ngang.
+
+BM08 — Eclipse Cataclysm
+
+Một cột năng lượng lớn, duy trì liên tục, tập trung sức mạnh vào một tâm.
+
+Sơ đồ định hướng silhouette, không phải sprite production.
+
+BM07 phải nhanh, dồn dập, có nhịp tăng tiến. BM08 phải hùng vĩ, liên tục và áp đảo. Không dùng chung hình nổ pha lê cho cả hai skill.
+
+3. Sprite sheet mới — 8 mảnh
+
+Giữ lại các asset sao nhỏ, bụi phép và hạt vàng hiện có nếu đạt chất lượng. Thay thế đầu thiên thạch, đuôi, impact và thiết kế lại pháp trận.
+
+ID
+
+	
+
+Tên asset
+
+	
+
+Thiết kế
+
+	
+
+Pivot chuẩn hóa
+
+
+
+
+M01
+
+	
+
+MeteorHead
+
+	
+
+Ngôi sao bốn cánh vàng kem, lõi tím, khối năng lượng bao quanh thuôn theo hướng bay
+
+	
+
+(0.5, 0.5)
+
+
+
+
+M02
+
+	
+
+MeteorTail
+
+	
+
+Đuôi thiên thạch dài, tím lavender, các vệt lửa ma lực hướng dọc
+
+	
+
+(0.5, 0)
+
+
+
+
+M03
+
+	
+
+CompressionBurst
+
+	
+
+Cụm tia khí nén hình chữ V, dùng ngay trước va chạm
+
+	
+
+(0.5, 0)
+
+
+
+
+M04
+
+	
+
+ImpactSplash
+
+	
+
+Vụ nổ xòe rộng sát đất, các lưỡi năng lượng tím vàng bung ngang
+
+	
+
+(0.5, 0)
+
+
+
+
+M05
+
+	
+
+ShockwaveRing
+
+	
+
+Vòng sóng xung kích ellipse, mép đứt tự nhiên, vàng kem pha tím
+
+	
+
+(0.5, 0.5)
+
+
+
+
+M06
+
+	
+
+AstralFragment
+
+	
+
+Mảnh năng lượng hình thoi vàng tím, dùng cho particle
+
+	
+
+(0.5, 0.5)
+
+
+
+
+M07
+
+	
+
+SealOuter
+
+	
+
+Vòng pháp trận ngoài, họa tiết tinh tú thanh mảnh, không có nền đặc
+
+	
+
+(0.5, 0.5)
+
+
+
+
+M08
+
+	
+
+SealInner
+
+	
+
+Hoa văn chòm sao bên trong, đường nối sao và các quỹ đạo mảnh
+
+	
+
+(0.5, 0.5)
+
+Quy ước pivot theo Unity, gốc tọa độ ở dưới trái. M02 vẽ đuôi hướng lên, đầu nối thiên thạch ở đáy.
+
+Palette V2
+
+Tím sâu
+
+#50316F
+
+Ma lực
+
+#A250C2
+
+Lavender
+
+#C9A0E6
+
+Vàng sao
+
+#DDB66F
+
+Lõi sáng
+
+#FFF1D8
+
+Giữ cạnh sắc ở đầu sao và điểm va chạm, mềm có chọn lọc ở đuôi năng lượng. Không vẽ quầng sáng rộng vào sprite. Quy tắc màu class và độ rực tuân theo mục 5 của World Art Direction. 
+world-art-direction-rules(4).md
+
+4. Chuyển động từng lớp trong Unity
+A. Thiên thạch rơi — phần quan trọng nhất
+
+Không cho sao treo trên trời quá lâu. Vòng quỹ đạo cũ chỉ nên xuất hiện lúc triệu hồi, sau đó biến mất trước khi sao lao xuống.
+
+Lấy T là thời điểm thiên thạch chạm đất.
+
+Gia tốc tăng dần, đuôi kéo dài theo tốc độ, năng lượng dồn vào điểm chạm.
+
+Thời điểm
+
+	
+
+Chuyển động
+
+
+
+
+T−320 đến T−240 ms
+
+	
+
+Sao hình thành, scale 0,35 → 1,0; hạt sáng bị hút vào lõi.
+
+
+
+
+T−240 đến T−160 ms
+
+	
+
+Bắt đầu rơi, tăng tốc nhẹ, vòng quỹ đạo cũ tan.
+
+
+
+
+T−160 đến T−40 ms
+
+	
+
+Tăng tốc mạnh, đuôi kéo dài từ 0,6H → 1,8H.
+
+
+
+
+T−40 đến T−10 ms
+
+	
+
+Đầu sao thu ngang còn 80%, kéo dài theo hướng rơi 130%, xuất hiện M03.
+
+
+
+
+T−10 đến T
+
+	
+
+Lao nốt quãng đường cuối, không giảm tốc.
+
+
+
+
+T đến T+20 ms
+
+	
+
+Đầu sao biến mất vào tâm nổ.
+
+H là chiều dài đầu thiên thạch tại cỡ hiển thị chuẩn.
+
+Code: dùng quỹ đạo tăng tốc dạng EaseInCubic hoặc 
+𝑝
+=
+𝑢
+2.6
+p=u
+2.6
+, hướng sprite theo vector vận tốc. Đuôi dùng mesh strip hoặc sprite stretch có texture M02, không dùng TrailRenderer màu trơn thay cho hình vẽ.
+
+B. Va chạm — tạo sức nặng thực sự
+
+Lớp
+
+	
+
+Chuyển động
+
+
+
+
+M03 CompressionBurst
+
+	
+
+Xuất hiện 40 ms trước chạm, co về tâm và tắt sau impact 20 ms.
+
+
+
+
+M04 ImpactSplash
+
+	
+
+Scale từ 0,25 lên 1,15 trong 45 ms; bung ngang 125%, chiều cao 80%; sau đó tan trong 160–240 ms.
+
+
+
+
+M05 ShockwaveRing
+
+	
+
+Bán kính từ 0,15 lên 1,0 ô trong 100–150 ms; mép mỏng dần, alpha giảm nhanh.
+
+
+
+
+M06 Fragment
+
+	
+
+Bắn chếch lên và ra ngoài, giảm tốc, rơi trở lại, dissolve.
+
+
+
+
+Flash tâm
+
+	
+
+Chớp kem sáng 20–30 ms, không giữ vùng trắng lớn.
+
+
+
+
+Dư âm
+
+	
+
+Bụi tím vàng lan sát đất, tan trong 200–350 ms.
+
+Điểm khác biệt quan trọng: năng lượng phải bung ngang trước, sau đó mảnh sao mới văng lên. Bản cũ làm ngược nên trông giống triệu hồi pha lê.
+
+C. Đại pháp trận
+
+Không để pháp trận cạnh tranh thị giác với sáu cú rơi.
+
+M07 Outer: giữ bán kính hiển thị đúng 3,5 ô, xoay khoảng 15–20°/giây trong mặt phẳng đất.
+
+M08 Inner: xoay ngược chiều 25–35°/giây.
+
+Mỗi tick, một xung sáng chạy dọc vòng ngoài trong 80–110 ms.
+
+Bỏ việc phồng toàn bộ vòng 6% ở mỗi tick. Biên vùng damage phải ổn định.
+
+Nếu giữ texture thiên hà cũ làm lớp nền, alpha khởi điểm 0,12–0,20; không bắt buộc phải có nền.
+
+Với vòng ellipse của game 2.5D, xoay trong mặt phẳng vòng trước rồi mới áp phép chiếu ellipse. Không xoay trực tiếp ellipse quanh trục Z khiến hình vùng tác động bị nghiêng.
+
+Giữ nguyên sửa lỗi sorting vừa hoàn thành: pháp trận và shockwave nằm dưới nhân vật, quái, prop; thiên thạch và phần nổ trên không có sorting riêng.
+
+5. Sáu cú rơi phải có nhịp riêng
+
+Có, cú cuối nên mạnh nhất về hình ảnh. Tuy nhiên tuyệt đối không thay đổi damage hay bán kính thực tế.
+
+Tôi chọn nhịp: Mở màn → Dồn ép → Tăng tốc → Dồn ép → Nén lực → Kết liễu.
+
+Cường độ thị giác của 6 cú rơi
+Đây là hệ số cường độ visual, không phải hệ số damage.
+
+Cú
+
+	
+
+Thời điểm
+
+	
+
+Góc rơi so với phương đứng màn hình
+
+	
+
+Cỡ đầu sao
+
+	
+
+Cỡ nổ
+
+	
+
+Rung camera ở 720p
+
+
+
+
+1
+
+	
+
+1000 ms
+
+	
+
+−24°
+
+	
+
+100%
+
+	
+
+100%
+
+	
+
+2,0 px / 65 ms
+
+
+
+
+2
+
+	
+
+1180 ms
+
+	
+
++18°
+
+	
+
+85%
+
+	
+
+85%
+
+	
+
+1,5 px / 55 ms
+
+
+
+
+3
+
+	
+
+1360 ms
+
+	
+
+−12°
+
+	
+
+110%
+
+	
+
+110%
+
+	
+
+2,2 px / 70 ms
+
+
+
+
+4
+
+	
+
+1540 ms
+
+	
+
++27°
+
+	
+
+95%
+
+	
+
+95%
+
+	
+
+1,8 px / 60 ms
+
+
+
+
+5
+
+	
+
+1720 ms
+
+	
+
+−18°
+
+	
+
+120%
+
+	
+
+120%
+
+	
+
+2,5 px / 75 ms
+
+
+
+
+6
+
+	
+
+1900 ms
+
+	
+
+−5°
+
+	
+
+145%
+
+	
+
+155%
+
+	
+
+3,5 px / 100 ms
+
+Góc rơi luân phiên trái/phải giúp trận mưa sao bao phủ không gian tốt hơn, thay vì cả sáu sao đi theo một đường giống nhau.
+
+Bố trí điểm rơi
+Ví dụ phân bố năm điểm ngoại vi và cú cuối tại tâm. Không phải tọa độ bắt buộc.
+
+Thay random hoàn toàn bằng stratified random cho năm điểm visual đầu, chia các vùng trong vòng để tránh rơi liên tiếp vào cùng một chỗ. Cú thứ sáu rơi tại tâm pháp trận.
+
+Nếu điểm rơi nằm trên tảng đá hoặc prop có collider, chọn lại điểm visual hợp lệ. Không dời tâm skill hay thay đổi danh sách mục tiêu nhận damage.
+
+Tất cả quái trong vòng vẫn nhận damage ở cả sáu tick, bất kể thiên thạch rơi vào đâu. Nên có hit flash nhỏ trên từng quái để người chơi hiểu điều này.
+
+6. Particle
+
+Không cần hàng trăm particle. Sức mạnh đến từ hình khối lớn, tốc độ và hướng chuyển động.
+
+Particle
+
+	
+
+Cú 1–5
+
+	
+
+Cú 6
+
+	
+
+Lifetime
+
+
+
+
+Vệt sao phía sau thiên thạch
+
+	
+
+3–5
+
+	
+
+6–8
+
+	
+
+80–150 ms
+
+
+
+
+Mảnh sao M06
+
+	
+
+4–6
+
+	
+
+10–12
+
+	
+
+200–380 ms
+
+
+
+
+Tia vàng bắn ngang
+
+	
+
+3–4
+
+	
+
+6–8
+
+	
+
+80–160 ms
+
+
+
+
+Bụi ma lực sát đất
+
+	
+
+4–5
+
+	
+
+8
+
+	
+
+200–350 ms
+
+
+
+
+Sao nhỏ dư âm
+
+	
+
+2–3
+
+	
+
+4–5
+
+	
+
+300–450 ms
+
+ParticleSystem dùng World Simulation Space, pooling, không collision vật lý cho từng mảnh. Hạt di chuyển nhanh lúc đầu, giảm tốc mạnh về cuối.
+
+Giới hạn khởi điểm 60–80 particle sống đồng thời cho một lần cast. Hai ảnh game đang hiển thị 32–36 FPS, nên phải đo GPU overdraw và CPU frame time trước khi tăng số lượng.
+
+7. Timeline đầy đủ
+BM07 V2 — Timeline 2,3 giây
+Các thiên thạch có thời gian rơi chồng nhau. Damage vẫn cách nhau đúng 180 ms theo mốc gameplay mô tả.
+
+Thời gian sau cast
+
+	
+
+Diễn biến
+
+
+
+
+0–180 ms
+
+	
+
+Đại pháp trận mở từ tâm ra, đạt bán kính 3,5 ô.
+
+
+
+
+180–500 ms
+
+	
+
+Hoa văn tinh tú sáng dần theo thứ tự, hạt phép tụ lên trời.
+
+
+
+
+500–680 ms
+
+	
+
+Báo hiệu trận mưa sao sắp bắt đầu.
+
+
+
+
+680–1000 ms
+
+	
+
+Thiên thạch đầu tiên hình thành và rơi.
+
+
+
+
+1000–1720 ms
+
+	
+
+Năm cú đầu va chạm theo nhịp 180 ms.
+
+
+
+
+1720–1900 ms
+
+	
+
+Sao cuối lao xuống gần thẳng đứng, lớn hơn rõ rệt.
+
+
+
+
+1900–2000 ms
+
+	
+
+Cú kết liễu, shockwave kép, rung mạnh nhất.
+
+
+
+
+2000–2150 ms
+
+	
+
+Pháp trận mất sáng từ trong ra ngoài.
+
+
+
+
+2150–2300 ms
+
+	
+
+Bụi sao và dư âm tan hết.
+
+Các mốc mở và kết thúc visual là đề xuất của tôi; Claude phải đồng bộ theo timestamp gameplay thực tế, không sửa thời lượng skill hoặc lịch damage đã chốt.
+
+8. Brief kỹ thuật cho Claude
+
+Triển khai prefab BM07_CelestialBarrage_V2 trên Unity Built-in 2D:
+
+Thành phần
+
+	
+
+Kỹ thuật
+
+
+
+
+MeteorHead
+
+	
+
+SpriteRenderer + transform
+
+
+
+
+MeteorTail
+
+	
+
+Textured mesh strip + UV flow
+
+
+
+
+CompressionBurst
+
+	
+
+SpriteRenderer + scale
+
+
+
+
+ImpactSplash
+
+	
+
+SpriteRenderer + directional dissolve
+
+
+
+
+ShockwaveRing
+
+	
+
+SpriteRenderer + scale/alpha
+
+
+
+
+SealOuter/Inner
+
+	
+
+SpriteRenderer hoặc quad mesh + UV rotation
+
+
+
+
+Fragments
+
+	
+
+ParticleSystem
+
+
+
+
+Damage pulse
+
+	
+
+Đồng bộ gameplay event
+
+
+
+
+Camera shake
+
+	
+
+Một bộ quản lý rung, không cộng dồn vô hạn
+
+ShaderLab chỉ cần các property _FlowTime, _Dissolve, _Opacity, _Reveal, _Pulse. Dùng MaterialPropertyBlock riêng từng renderer, không ghi đè sharedMaterial.
+
+Không dùng bloom toàn màn hình, không làm sáng toàn bộ map, không sửa màu hero. Đọc thêm docs/sprite-rules.md trước khi tích hợp.
+
+9. Sheet sprite V2
+
+Tên đề xuất: BM07_CelestialBarrage_Components_V2.png.
+
+Tôi sẽ vẽ một sheet 1536×1024 gồm tám mảnh, bố cục như sau:
+
+M01
+
+Meteor Head
+
+M02
+
+Meteor Tail
+
+M03
+
+Compression
+
+M04
+
+Impact Splash
+
+M05
+
+Shockwave
+
+M06
+
+Fragment
+
+M07
+
+Seal Outer
+
+M08
+
+Seal Inner
+
+Nền xanh lá #00FF00 phẳng, không chữ, không nhãn, không khung, khoảng cách tối thiểu 48 px. Các quầng sáng được giới hạn trong silhouette của từng mảnh để dễ tách alpha.
+
+Tinh chỉnh lần cuối…
+98%
+Phản hồi mới nhất
+
+
+
+
+Tức thì

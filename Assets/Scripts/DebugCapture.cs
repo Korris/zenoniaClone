@@ -13,8 +13,6 @@ namespace ZenoniaProto
     ///   --tp tx,ty                        put the hero on a tile (and --face down|up|left|right)
     ///   --face8 DIR / --bot walk8 DIR     RO Soft 8 view directions (down-right...), see DebugCapture.Face8.cs; --hero-style classic = old paper doll
     ///   --tier N / --enhanced             gear tier / enhanced art
-    ///   --hairstyle N                     hairstyle of the head layer (Lv1 body, idle facing down, any class with heads/ art; 0 = the painted head)
-    ///   --hair-dye N                      hair dye preset N (layered heads: HeroHairLayers, Data/classes/<class>/hair-dyes.json)
     ///   --bot fight|attack|attack-once|walk  fight: walk to the nearest monster and attack it; attack: hold attack; attack-once: one press; walk: walk east
     ///   --zoom N                          camera orthographic half-height (default 80) for close-ups
     ///   --shots 2,5,8 --shot-path P       ScreenCapture to P_1.png, P_2.png ... at those seconds, then quit
@@ -70,8 +68,7 @@ namespace ZenoniaProto
         float runSeconds, lastCastTime = -100f;
         bool perf;
         Vector2Int tpTile = new Vector2Int(-1, -1);
-        int tier = -1, hairStyle = -1, hairDye = -1;
-        string hairColor; // --hair-color RRGGBB: any hair colour (layered hair)
+        int tier = -1;
         float zoom;
         bool enhanced, solids, god, dropLoot, openInventory;
         int level, giveStones, plus = -1;
@@ -80,7 +77,7 @@ namespace ZenoniaProto
         public static bool Requested(string[] args)
         {
             if (ReleaseBuild.IsRelease) return false; // bots and captures are test tools: a player must not be able to start them from the command line
-            foreach (string flag in new[] { "--class", "--shots", "--record-ultimate", "--record-combo", "--record-walk", "--record-boss", "--record-party", "--record-choreo", "--net-bot", "--record-net", "--hero-select-test", "--record-compare", "--record-rig", "--login-shots", "--appearance-test", "--character-select-test", "--create-face-test", "--character-list-sizes" })
+            foreach (string flag in new[] { "--class", "--shots", "--record-ultimate", "--record-combo", "--record-walk", "--record-boss", "--record-party", "--record-choreo", "--net-bot", "--record-net", "--record-compare", "--login-shots", "--camp-test", "--select-test" })
                 if (Array.IndexOf(args, flag) >= 0) return true;
             return false;
         }
@@ -136,11 +133,6 @@ namespace ZenoniaProto
             if (z != null) zoom = float.Parse(z, System.Globalization.CultureInfo.InvariantCulture);
             string t = Arg(a, "--tier");
             if (t != null) tier = int.Parse(t);
-            string hs = Arg(a, "--hairstyle");
-            if (hs != null) hairStyle = int.Parse(hs);
-            string hd = Arg(a, "--hair-dye");
-            if (hd != null) hairDye = int.Parse(hd);
-            hairColor = Arg(a, "--hair-color");
             enhanced = Array.IndexOf(a, "--enhanced") >= 0;
             solids = Array.IndexOf(a, "--solids") >= 0;
             god = Array.IndexOf(a, "--god") >= 0;
@@ -340,16 +332,11 @@ namespace ZenoniaProto
         {
             yield return null;
             if (NetMode.IsClient) { yield return RunNetClient(); yield break; } // online: the server owns the world, the bot only drives the controls
-            if (Array.IndexOf(Environment.GetCommandLineArgs(), "--hero-select-test") >= 0) { yield return RunHeroSelectTest(); yield break; }
-            if (Array.IndexOf(Environment.GetCommandLineArgs(), "--appearance-test") >= 0) { yield return RunAppearanceTest(); yield break; } // DebugCapture.Appearance.cs
-            if (Array.IndexOf(Environment.GetCommandLineArgs(), "--create-face-test") >= 0) { yield return RunCreateFaceTest(); yield break; } // DebugCapture.CharacterCreateFace.cs
-            if (CharacterListSizesRequested()) { yield return RunCharacterListSizes(); yield break; } // DebugCapture.CharacterListSizes.cs
-            if (Array.IndexOf(Environment.GetCommandLineArgs(), "--character-select-test") >= 0) { yield return RunCharacterSelectTest(); yield break; } // DebugCapture.CharacterSelect.cs
-            if (compareArg == "wing-duel" || compareArg == "wing-duel-skills") { yield return RecordWingDuel(); yield break; }
+            if (Array.IndexOf(Environment.GetCommandLineArgs(), "--camp-test") >= 0) { yield return RunCampTest(); yield break; } // DebugCapture.CharacterCamp.cs
+            if (Array.IndexOf(Environment.GetCommandLineArgs(), "--select-test") >= 0) { yield return RunSelectTest(); yield break; } // DebugCapture.SelectCharacter.cs
             if (compareArg != null) { yield return RecordCompare(compareArg); yield break; }
             if (comboArg != null) { yield return RecordCombo(comboArg); yield break; }
             if (walkArg != null) { yield return RecordWalk(walkArg); yield break; }
-            if (Array.IndexOf(Environment.GetCommandLineArgs(), "--record-rig") >= 0) { yield return RecordRig(); yield break; } // DebugCapture.Rig.cs (bone rig TEST)
             if (bossArg != null) { yield return RecordBoss(bossArg); yield break; }
             if (choreoArg != null) { yield return RecordChoreo(choreoArg); yield break; }
             if (party) { yield return RecordParty(); yield break; }
@@ -365,21 +352,6 @@ namespace ZenoniaProto
                 if (tier >= 0 || enhanced) hero.View.SetGear(Mathf.Max(tier, 0), enhanced);
                 int shieldArg; // --shield N: shield art of a baked skin (like Shift+E)
                 if (int.TryParse(Arg(Environment.GetCommandLineArgs(), "--shield") ?? "", out shieldArg)) hero.View.ShieldArt = shieldArg;
-                if (hero.View.IsLayered && (hairStyle >= 0 || hairDye >= 0)) // layered / RO Fantasy sets read the look, not the head layer: --hair-dye N = palettes.json hair index
-                {
-                    CharacterAppearanceData look = hero.View.Appearance != null ? hero.View.Appearance.Clone() : CharacterAppearanceData.Unset(c.ToString().ToLowerInvariant());
-                    if (hairStyle >= 0) look.hairStyle = hairStyle;
-                    if (hairDye >= 0) look.hairColorIndex = hairDye;
-                    hero.View.SetAppearance(look, "capture", true, false);
-                }
-                if (hairStyle >= 0) hero.View.HairStyle = hairStyle;
-                if (hairDye >= 0) hero.View.HairDye = hairDye; // --hair-dye N: preset N of hair-dyes.json (layered heads)
-                int faceStyleArg; // --face-style N: face layer style of the Trickster modular test skin (like Ctrl+H)
-                if (int.TryParse(Arg(Environment.GetCommandLineArgs(), "--face-style") ?? "", out faceStyleArg)) hero.View.FaceStyle = faceStyleArg;
-                int eyeColorArg; // --eye-color N: iris colour of the face layer (-1 = the face's own, like Ctrl+Shift+H)
-                if (int.TryParse(Arg(Environment.GetCommandLineArgs(), "--eye-color") ?? "", out eyeColorArg)) hero.View.EyeColor = eyeColorArg;
-                Color customHair;
-                if (hairColor != null && ColorUtility.TryParseHtmlString("#" + hairColor.TrimStart('#'), out customHair)) hero.View.HairColor = (Color32)customHair;
                 if (botArg == "fight") EnableFightBot();
                 else if (botArg == "fight-boss") EnableFightBot(true, default(Vector2), true); // the map boss first (with skills / potions): dungeon boss checks
                 else if (botArg == "attack") InputAdapter.BotPressed = k => k == GameKey.Attack;   // hold attack in place (art / FX close-ups)
@@ -397,10 +369,10 @@ namespace ZenoniaProto
                 ApplyRpgFlags(hero);
                 if (botArg == "mechanic-duel" && NetMode.IsOffline)
                     StartCoroutine(MechanicPractice(session, hero));
-                if (Array.IndexOf(Environment.GetCommandLineArgs(), "--record-layered") >= 0) { yield return RecordLayered(hero); yield break; } // DebugCapture.Layered.cs
-                if (Array.IndexOf(Environment.GetCommandLineArgs(), "--record-layered-real") >= 0) { yield return RecordLayeredReal(hero); yield break; } // DebugCapture.LayeredReal.cs
-                if (Array.IndexOf(Environment.GetCommandLineArgs(), "--record-layered-farm") >= 0) { yield return RecordLayeredFarm(hero); yield break; } // DebugCapture.LayeredFarm.cs
-                if (Array.IndexOf(Environment.GetCommandLineArgs(), "--record-layered-breath") >= 0) { yield return RecordLayeredBreath(hero); yield break; } // DebugCapture.LayeredBreath.cs
+                else if (botArg == "battlemage-duel" && NetMode.IsOffline)
+                    StartCoroutine(MechanicPractice(session, hero, HeroClass.Wizard)); // the player vs a Battlemage bot
+                else if (botArg == "warrior-duel" && NetMode.IsOffline)
+                    StartCoroutine(MechanicPractice(session, hero, HeroClass.Warrior)); // the player vs a Warrior bot (melee)
                 if (DamageNumbersDemoRequested()) StartCoroutine(DamageNumbersDemo()); // --damage-numbers-demo: every number kind on loop
                 if (Array.IndexOf(Environment.GetCommandLineArgs(), "--power-slash-check") >= 0)
                 { yield return RunPowerSlashCheck(hero); yield break; }
@@ -418,9 +390,20 @@ namespace ZenoniaProto
             if (shotTimes == null) yield break;
             bool checkClasses = NetMode.IsOffline && Array.IndexOf(Environment.GetCommandLineArgs(), "--check-human-keys") >= 0;
             GameKey[] classKeys = { GameKey.Switch1, GameKey.Switch2, GameKey.Switch3, GameKey.Switch4, GameKey.Switch5, GameKey.Switch7 };
+            // `--shots-skill-ms`: --shots are ms on the newest Battlemage cast's own clock (BattlemageFxTimeline.AgeMs), so A/B captures
+            // land on the same skill moment every run (real time drifted ~100 ms between runs; ChatGPT review bm01-ab-score-r3)
+            bool skillClock = Array.IndexOf(Environment.GetCommandLineArgs(), "--shots-skill-ms") >= 0;
+            if (skillClock) Time.captureFramerate = 60; // fixed 16.7 ms game frames: saving a PNG no longer stretches a frame (250 ms landed on 267)
             for (int i = 0; i < shotTimes.Length; i++)
             {
-                while (Time.realtimeSinceStartup - start < shotTimes[i]) yield return null;
+                if (skillClock)
+                {
+                    float waitFrom = Time.realtimeSinceStartup;
+                    while ((BattlemageFxTimeline.Latest == null || BattlemageFxTimeline.Latest.AgeMs < shotTimes[i]) && Time.realtimeSinceStartup - waitFrom < 20f) yield return null;
+                    Debug.Log("[ZenoniaProto] skill-clock shot " + (i + 1) + " at " + (BattlemageFxTimeline.Latest != null ? BattlemageFxTimeline.Latest.AgeMs.ToString("F0") : "?") + " ms");
+                }
+                else
+                    while (Time.realtimeSinceStartup - start < shotTimes[i]) yield return null;
                 if (checkClasses && i < classKeys.Length)
                 {
                     var previous = InputAdapter.BotPressed;

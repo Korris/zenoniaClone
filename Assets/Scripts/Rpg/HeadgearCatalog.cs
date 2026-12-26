@@ -9,7 +9,7 @@ namespace ZenoniaProto.Rpg
         public const string Starter = "starter", Shop = "shop", Monster = "monster", Wanted = "wanted";
     }
 
-    /// <summary>One cosmetic hat. Id = CharacterAppearanceData.equippedHeadgearId / NetAppearance.Headgear (stable, never reused).</summary>
+    /// <summary>One cosmetic hat. Id = HeadgearCatalog.IdOf of the item (stable, never reused: loot wire code, server-api HEADGEAR_KEYS).</summary>
     public sealed class HeadgearDef
     {
         public int Id, Price;

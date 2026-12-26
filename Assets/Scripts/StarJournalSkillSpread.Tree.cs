@@ -78,12 +78,12 @@ namespace ZenoniaProto
             n.Name.lineSpacing = 0.85f;
             n.Name.horizontalOverflow = HorizontalWrapMode.Overflow;
             int index = i;
-            U.Clickable(n.Frame, () => OnNode(index));
+            U.Clickable(n.Frame, () => { OnNode(index); OpenSub(1); }); // portrait notebook: a tapped skill opens its details page (the Tree chip brings the tree back)
             n.Frame.gameObject.AddComponent<StarJournalSkillDrag>().Init(this, true, i);
             return n;
         }
 
-        Vector2 NodeCentre(int i) { return new Vector2(NodeX[i % 4] + NodeSize * 0.5f, (i < 4 ? NodeY0 : NodeY1) + NodeSize * 0.5f); }
+        Vector2 NodeCentre(int i) { if (AstralJournalArt.MusicBox) return musicCentre[i]; return new Vector2(NodeX[i % 4] + NodeSize * 0.5f, (i < 4 ? NodeY0 : NodeY1) + NodeSize * 0.5f); }
 
         /// <summary>One painted line per real prerequisite of this class (SkillTable), centre to centre, under the nodes.</summary>
         void BuildLinks(string classId)
@@ -106,6 +106,7 @@ namespace ZenoniaProto
 
         void RefreshTree(PlayerState p, HeroController hero)
         {
+            if (AstralJournalArt.MusicBox) { RefreshTreeMusic(p, hero); return; }
             title.SetText(hero.Class.Name + " Skills");
             levelPill.text = "Lv. " + p.Level;
             spPill.text = "Skill Points    " + p.SkillPointsFree;
@@ -156,6 +157,7 @@ namespace ZenoniaProto
 
         void PulseTree(float t)
         {
+            if (AstralJournalArt.MusicBox) return; // the music box marks the selected node with a ring, no glow pulse
             float a = 0.55f + 0.45f * (0.5f + 0.5f * Mathf.Sin(t * 4f));
             for (int i = 0; i < nodes.Length; i++)
             {

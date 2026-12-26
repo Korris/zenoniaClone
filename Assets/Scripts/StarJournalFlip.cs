@@ -14,7 +14,7 @@ namespace ZenoniaProto
     /// part rises a little like mockup 4). The painted shadow (turn-shadow) runs along the curl on the page underneath; the landing bounces
     /// 2-3 units and the compass needle wobbles. A tap on another tab mid-turn becomes the next target and hurries the current turn.
     /// </summary>
-    public sealed class StarJournalFlip
+    public sealed class StarJournalFlip : IJournalTurn
     {
         public const float Seconds = 0.32f;
         static readonly float[] KeyMs = { 0f, 25f, 50f, 80f, 110f, 145f, 160f, 180f, 210f, 250f, 285f, 300f, 320f };
@@ -52,6 +52,9 @@ namespace ZenoniaProto
 
         /// <summary>The book shows `t` flat (no turn running).</summary>
         public void Settle(JournalTab tab) { current = pending = target = tab; }
+
+        /// <summary>Sub-pages exist only in the portrait notebook (StarJournalSheetFlip): the two-page books show both pages at once.</summary>
+        public void BeginSub(int sub) { }
 
         public void Begin(JournalTab tab)
         {

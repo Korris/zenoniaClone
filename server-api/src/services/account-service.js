@@ -14,8 +14,8 @@ export function createAccountService({ db, now, characters }) {
   const col = db.collection('accounts');
   const rev409 = (currentRev) => conflict('rev_conflict', 'Account changed since the given rev', { currentRev });
 
-  /** A stored doc, normalized to the current V2 shape (migrateAccountState handles old version 0/1 documents). */
-  const normalize = (doc) => (doc ? { ...doc, state: accountStateSchema.parse(migrateAccountState(doc.state)) } : doc);
+  /** A stored doc, normalized to the current V2 shape. */
+  const normalize = (doc) => (doc ? { ...doc, state: accountStateSchema.parse(doc.state) } : doc);
 
   /** Loads the account document, creating the default one on first touch (race-safe: a duplicate insert just loses the race). */
   async function getOrCreate(userId) {
@@ -39,7 +39,7 @@ export function createAccountService({ db, now, characters }) {
   }
 
   return {
-    getOrCreate, getForCharacterSession, walletOf, normalizeState: (state) => accountStateSchema.parse(migrateAccountState(state)),
+    getOrCreate, getForCharacterSession, walletOf, normalizeState: (state) => accountStateSchema.parse(state),
 
     /**
      * Idempotent, rev-checked, anti-tamper write of the whole account state.

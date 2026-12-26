@@ -1,0 +1,1972 @@
+rồi vẽ Sheet 1 ngay.
+Xem thêm
+Chỉnh sửa
+ChatGPT đã nói:
+Explorer's Chronicle — UI Production Atlas V1.0
+
+Chốt triển khai toàn bộ HUD PC, Mobile và Star Journal theo thiết kế sổ kẹp lật lên Asteria đã duyệt. Lấy chất liệu của màn Select Character và mặt bìa Asteria mới làm chuẩn, không quay lại Honey & Ivory hay Astral Compass navy.
+
+Tôi chia thành 18 sprite sheet, ưu tiên tái sử dụng sprite giữa PC, Mobile và 7 chương của Star Journal. Những mảnh lớn hoặc cần độ phân giải cao sẽ có sheet riêng, tránh nhồi quá nhiều mảnh làm giảm chất lượng khi cắt.
+
+1. Color Bible — Production
+
+#A66540
+
+Da thuộc
+
+#74452F
+
+Bóng da
+
+#EAC38B
+
+Chỉ may
+
+#563522
+
+Viền tối / chữ
+
+#F5E4BD
+
+Giấy kem
+
+#FFF1D3
+
+Giấy sáng
+
+#DDC298
+
+Bóng giấy
+
+#A86B38
+
+Gỗ ấm
+
+#D69B48
+
+Đồng thau
+
+#79D2C8
+
+Teal highlight
+
+#279F9C
+
+Teal chính
+
+#187A7C
+
+Teal shadow
+
+#D8797B
+
+HP
+
+#70A9D0
+
+MP
+
+#DAB36A
+
+EXP
+
+#A99B88
+
+Disabled / OFF
+
+Chất liệu hand-painted cel mềm, viền nâu ấm, kim loại đồng thau, không vàng kim quá bóng, không navy, không trang trí hoa hoặc vỏ sò cố định trên UI.
+
+2. Danh sách sprite sheet
+
+Quy ước:
+
+9S: Sprite sử dụng Unity Image Type Sliced.
+
+S: Sprite thông thường, giữ nguyên tỷ lệ.
+
+F: Sprite sử dụng Image Type Filled hoặc mask.
+
+Nhóm A — Star Journal: cấu trúc sổ
+Sheet 01 — Asteria Front Cover
+Vẽ lượt này
+Mặt bìa ngoài đã được người chơi duyệt.
+
+Mã
+
+	
+
+Mảnh
+
+	
+
+Loại
+
+
+
+
+01A
+
+	
+
+Bìa da Asteria hoàn chỉnh, logo và chòm sao
+
+	
+
+S
+
+Chỉ một mảnh lớn. Không gắn kẹp, bản lề, chồng giấy hoặc bookmark vào bìa vì các bộ phận đó cần đứng yên hoặc chuyển động độc lập khi mở sổ.
+
+Chữ Asteria là ngoại lệ duy nhất của quy định không chữ, vì đây là logo đã duyệt trên mặt bìa.
+
+Sheet 02 — Journal Back & Paper
+
+Mã
+
+	
+
+Mảnh
+
+	
+
+Loại
+
+
+
+
+02A
+
+	
+
+Tấm lưng bìa da, chỉ may
+
+	
+
+9S
+
+
+
+
+02B
+
+	
+
+Mặt trong bìa trước
+
+	
+
+S
+
+
+
+
+02C
+
+	
+
+Tờ giấy trang trước
+
+	
+
+9S
+
+
+
+
+02D
+
+	
+
+Tờ giấy mặt sau khi lật
+
+	
+
+9S
+
+
+
+
+02E
+
+	
+
+Mép chồng giấy cạnh dưới
+
+	
+
+9S
+
+Sheet 03 — Binding & Hardware
+
+Mã
+
+	
+
+Mảnh
+
+	
+
+Loại
+
+
+
+
+03A
+
+	
+
+Kẹp kim loại xanh ngọc
+
+	
+
+S
+
+
+
+
+03B
+
+	
+
+Thanh bản lề trên bằng đồng thau
+
+	
+
+9S
+
+
+
+
+03C
+
+	
+
+Khoen bản lề
+
+	
+
+S
+
+
+
+
+03D
+
+	
+
+Bookmark vải xanh ngọc
+
+	
+
+S
+
+
+
+
+03E
+
+	
+
+Nút đóng X
+
+	
+
+S
+
+
+
+
+03F
+
+	
+
+Logo Asteria độc lập
+
+	
+
+S
+
+Nhóm B — Star Journal: thành phần dùng chung
+
+Sheet 04 — Chapter Tabs & Icons
+
+Mã
+
+	
+
+Mảnh
+
+	
+
+Loại
+
+
+
+
+04A
+
+	
+
+Nền tab thường
+
+	
+
+9S
+
+
+
+
+04B
+
+	
+
+Nền tab đang chọn, viền teal
+
+	
+
+9S
+
+
+
+
+04C
+
+	
+
+Icon Profile
+
+	
+
+S
+
+
+
+
+04D
+
+	
+
+Icon Bag
+
+	
+
+S
+
+
+
+
+04E
+
+	
+
+Icon Skills
+
+	
+
+S
+
+
+
+
+04F
+
+	
+
+Icon Pets
+
+	
+
+S
+
+
+
+
+04G
+
+	
+
+Icon Mounts
+
+	
+
+S
+
+
+
+
+04H
+
+	
+
+Icon Quests
+
+	
+
+S
+
+
+
+
+04I
+
+	
+
+Icon Settings
+
+	
+
+S
+
+Sheet 05 — Universal Buttons
+
+Mã
+
+	
+
+Mảnh
+
+	
+
+Loại
+
+
+
+
+05A
+
+	
+
+Bảng gỗ tiêu đề
+
+	
+
+9S
+
+
+
+
+05B
+
+	
+
+Nút chính xanh ngọc
+
+	
+
+9S
+
+
+
+
+05C
+
+	
+
+Nút phụ kem
+
+	
+
+9S
+
+
+
+
+05D
+
+	
+
+Nút đỏ
+
+	
+
+9S
+
+
+
+
+05E
+
+	
+
+Nút xám disabled
+
+	
+
+9S
+
+
+
+
+05F
+
+	
+
+Pill lọc thường
+
+	
+
+9S
+
+
+
+
+05G
+
+	
+
+Pill lọc đang chọn
+
+	
+
+9S
+
+Sheet 06 — Inventory Components
+
+Mã
+
+	
+
+Mảnh
+
+	
+
+Loại
+
+
+
+
+06A
+
+	
+
+Ô item trống
+
+	
+
+9S
+
+
+
+
+06B
+
+	
+
+Ô trang bị trống
+
+	
+
+9S
+
+
+
+
+06C
+
+	
+
+Viền ô đang chọn, lòng rỗng
+
+	
+
+S
+
+
+
+
+06D
+
+	
+
+Mũi tên trang trái
+
+	
+
+S
+
+
+
+
+06E
+
+	
+
+Mũi tên trang phải
+
+	
+
+S
+
+
+
+
+06F
+
+	
+
+Pill số đếm
+
+	
+
+9S
+
+
+
+
+06G
+
+	
+
+Pill tiền tệ
+
+	
+
+9S
+
+
+
+
+06H
+
+	
+
+Badge số lượng item trống
+
+	
+
+9S
+
+Sheet 07 — Settings & Interactive Controls
+
+Mã
+
+	
+
+Mảnh
+
+	
+
+Loại
+
+
+
+
+07A
+
+	
+
+Công tắc ON
+
+	
+
+S
+
+
+
+
+07B
+
+	
+
+Công tắc OFF
+
+	
+
+S
+
+
+
+
+07C
+
+	
+
+Slider track trống
+
+	
+
+9S
+
+
+
+
+07D
+
+	
+
+Slider fill
+
+	
+
+9S
+
+
+
+
+07E
+
+	
+
+Núm slider
+
+	
+
+S
+
+
+
+
+07F
+
+	
+
+Checkbox trống
+
+	
+
+S
+
+
+
+
+07G
+
+	
+
+Checkbox đã chọn
+
+	
+
+S
+
+
+
+
+07H
+
+	
+
+Dropdown trống
+
+	
+
+9S
+
+
+
+
+07I
+
+	
+
+Mũi tên dropdown
+
+	
+
+S
+
+Sheet 08 — Cards & Paper Decorations
+
+Mã
+
+	
+
+Mảnh
+
+	
+
+Loại
+
+
+
+
+08A
+
+	
+
+Khung thẻ chi tiết vật phẩm
+
+	
+
+9S
+
+
+
+
+08B
+
+	
+
+Khung thẻ danh sách thường
+
+	
+
+9S
+
+
+
+
+08C
+
+	
+
+Khung thẻ danh sách đang chọn
+
+	
+
+9S
+
+
+
+
+08D
+
+	
+
+Khung preview nhân vật / pet / mount
+
+	
+
+9S
+
+
+
+
+08E
+
+	
+
+Vòng thiên văn sau nhân vật
+
+	
+
+S
+
+
+
+
+08F
+
+	
+
+Đường phân cách trang trí
+
+	
+
+9S
+
+
+
+
+08G
+
+	
+
+Khung tooltip
+
+	
+
+9S
+
+Dùng chung nhóm này cho cả Profile, Bag, Skills, Pets, Mounts, Quests và Settings.
+
+Nhóm C — HUD PC và Mobile dùng chung
+
+Sheet 09 — Player Status
+
+Mã
+
+	
+
+Mảnh
+
+	
+
+Loại
+
+
+
+
+09A
+
+	
+
+Khung chân dung tròn, lòng rỗng
+
+	
+
+S
+
+
+
+
+09B
+
+	
+
+Pill Level trống
+
+	
+
+9S
+
+
+
+
+09C
+
+	
+
+Khung bảng HP/MP/EXP trống
+
+	
+
+9S
+
+
+
+
+09D
+
+	
+
+Track thanh chỉ số trống
+
+	
+
+9S
+
+
+
+
+09E
+
+	
+
+HP fill hồng đỏ
+
+	
+
+9S
+
+
+
+
+09F
+
+	
+
+MP fill xanh lam
+
+	
+
+9S
+
+
+
+
+09G
+
+	
+
+EXP fill vàng mật ong
+
+	
+
+9S
+
+Sheet 10 — Currency & Status Indicators
+
+Mã
+
+	
+
+Mảnh
+
+	
+
+Loại
+
+
+
+
+10A
+
+	
+
+Khung tiền trống
+
+	
+
+9S
+
+
+
+
+10B
+
+	
+
+Icon đồng vàng
+
+	
+
+S
+
+
+
+
+10C
+
+	
+
+Icon Star Gem
+
+	
+
+S
+
+
+
+
+10D
+
+	
+
+Nút cộng
+
+	
+
+S
+
+
+
+
+10E
+
+	
+
+Nút trừ
+
+	
+
+S
+
+
+
+
+10F
+
+	
+
+Chấm đỏ thông báo
+
+	
+
+S
+
+
+
+
+10G
+
+	
+
+Chấm xanh Online
+
+	
+
+S
+
+
+
+
+10H
+
+	
+
+Chấm xám Offline
+
+	
+
+S
+
+Sheet 11 — Minimap & Navigation
+
+Mã
+
+	
+
+Mảnh
+
+	
+
+Loại
+
+
+
+
+11A
+
+	
+
+Vòng minimap la bàn, lòng rỗng hoàn toàn
+
+	
+
+S
+
+
+
+
+11B
+
+	
+
+Bảng tên vùng
+
+	
+
+9S
+
+
+
+
+11C
+
+	
+
+Nút World Map
+
+	
+
+S
+
+
+
+
+11D
+
+	
+
+Kim chỉ hướng người chơi
+
+	
+
+S
+
+
+
+
+11E
+
+	
+
+Marker quái thường
+
+	
+
+S
+
+
+
+
+11F
+
+	
+
+Marker boss
+
+	
+
+S
+
+
+
+
+11G
+
+	
+
+Marker nhiệm vụ
+
+	
+
+S
+
+
+
+
+11H
+
+	
+
+Marker portal
+
+	
+
+S
+
+Nút zoom cộng/trừ dùng lại Sheet 10.
+
+Sheet 12 — Combat Skill Frames
+
+Mã
+
+	
+
+Mảnh
+
+	
+
+Loại
+
+
+
+
+12A
+
+	
+
+Vòng skill thường, lòng rỗng
+
+	
+
+S
+
+
+
+
+12B
+
+	
+
+Vòng skill đang kích hoạt, lòng rỗng
+
+	
+
+S
+
+
+
+
+12C
+
+	
+
+Vòng skill chưa mở khóa
+
+	
+
+S
+
+
+
+
+12D
+
+	
+
+Đĩa cooldown
+
+	
+
+F
+
+
+
+
+12E
+
+	
+
+Nền cụm 8 skill PC
+
+	
+
+9S
+
+
+
+
+12F
+
+	
+
+Nhãn phím trống
+
+	
+
+9S
+
+
+
+
+12G
+
+	
+
+Icon khóa skill
+
+	
+
+S
+
+Giữ nguyên toàn bộ icon skill hiện có. Không vẽ lại icon của sáu class.
+
+Sheet 13 — Potions & Quick Access
+
+Mã
+
+	
+
+Mảnh
+
+	
+
+Loại
+
+
+
+
+13A
+
+	
+
+Khung ô bình thuốc
+
+	
+
+S
+
+
+
+
+13B
+
+	
+
+Icon bình HP
+
+	
+
+S
+
+
+
+
+13C
+
+	
+
+Icon bình MP
+
+	
+
+S
+
+
+
+
+13D
+
+	
+
+Icon sổ Asteria thu nhỏ
+
+	
+
+S
+
+
+
+
+13E
+
+	
+
+Plate nút Star Journal
+
+	
+
+9S
+
+
+
+
+13F
+
+	
+
+Nút Auto ON, xanh ngọc
+
+	
+
+S
+
+
+
+
+13G
+
+	
+
+Nút Auto OFF, xám nâu
+
+	
+
+S
+
+Chữ AUTO, ON, OFF, số bình và phím tắt đều được Unity hiển thị riêng.
+
+Sheet 14 — Chat & Communication
+
+Mã
+
+	
+
+Mảnh
+
+	
+
+Loại
+
+
+
+
+14A
+
+	
+
+Thanh nhập chat
+
+	
+
+9S
+
+
+
+
+14B
+
+	
+
+Nút bong bóng chat
+
+	
+
+S
+
+
+
+
+14C
+
+	
+
+Nút gửi tin nhắn
+
+	
+
+S
+
+
+
+
+14D
+
+	
+
+Khung cửa sổ lịch sử chat
+
+	
+
+9S
+
+
+
+
+14E
+
+	
+
+Nút thu gọn chat
+
+	
+
+S
+
+Nhóm D — Mobile & Boss HUD
+
+Sheet 15 — Mobile Combat Controls
+
+Mã
+
+	
+
+Mảnh
+
+	
+
+Loại
+
+
+
+
+15A
+
+	
+
+Nút đánh thường, biểu tượng vũ khí
+
+	
+
+S
+
+
+
+
+15B
+
+	
+
+Nút đánh thường trạng thái nhấn
+
+	
+
+S
+
+
+
+
+15C
+
+	
+
+Nút Dash
+
+	
+
+S
+
+
+
+
+15D
+
+	
+
+Nền joystick
+
+	
+
+S
+
+
+
+
+15E
+
+	
+
+Núm joystick
+
+	
+
+S
+
+Cụm Dual Arc Combat dùng lại vòng skill của Sheet 12, bình thuốc và Auto của Sheet 13.
+
+Sheet 16 — Boss Wanted Card
+
+Mã
+
+	
+
+Mảnh
+
+	
+
+Loại
+
+
+
+
+16A
+
+	
+
+Khung thẻ WANTED trống
+
+	
+
+9S
+
+
+
+
+16B
+
+	
+
+Khung chân dung boss
+
+	
+
+S
+
+
+
+
+16C
+
+	
+
+Huy hiệu vương miện boss
+
+	
+
+S
+
+
+
+
+16D
+
+	
+
+Tab thu gọn
+
+	
+
+9S
+
+
+
+
+16E
+
+	
+
+Mũi tên mở rộng
+
+	
+
+S
+
+
+
+
+16F
+
+	
+
+Mũi tên thu gọn
+
+	
+
+S
+
+Nhóm E — Animation & Utility
+
+Sheet 17 — Journal Animation Shadows
+
+Mã
+
+	
+
+Mảnh
+
+	
+
+Loại
+
+
+
+
+17A
+
+	
+
+Texture bóng toàn cuốn sổ
+
+	
+
+S
+
+
+
+
+17B
+
+	
+
+Texture bóng lật bìa cứng
+
+	
+
+S
+
+
+
+
+17C
+
+	
+
+Texture bóng lật giấy dọc
+
+	
+
+S
+
+
+
+
+17D
+
+	
+
+Texture bóng tiếp xúc dưới bản lề
+
+	
+
+9S
+
+Đây là các texture bóng độc lập, không phải bóng đổ gắn vào sprite. Nên lưu dưới dạng mask grayscale sau khi cắt để tránh nhiễm magenta vào vùng alpha.
+
+Sheet 18 — Shared Utility & Notifications
+
+Mã
+
+	
+
+Mảnh
+
+	
+
+Loại
+
+
+
+
+18A
+
+	
+
+Khung popup xác nhận
+
+	
+
+9S
+
+
+
+
+18B
+
+	
+
+Khung thông báo toast
+
+	
+
+9S
+
+
+
+
+18C
+
+	
+
+Badge thông báo trống
+
+	
+
+S
+
+
+
+
+18D
+
+	
+
+Scrollbar track
+
+	
+
+9S
+
+
+
+
+18E
+
+	
+
+Scrollbar thumb
+
+	
+
+9S
+
+
+
+
+18F
+
+	
+
+Icon dấu tích
+
+	
+
+S
+
+
+
+
+18G
+
+	
+
+Icon cảnh báo
+
+	
+
+S
+
+
+
+
+18H
+
+	
+
+Icon thông tin
+
+	
+
+S
+
+3. Quy chuẩn cắt sprite
+
+Thuộc tính
+
+	
+
+Yêu cầu
+
+
+
+
+Canvas
+
+	
+
+1536 × 1024 px
+
+
+
+
+Nền
+
+	
+
+#FF00FF
+
+
+
+
+Khoảng cách giữa mảnh
+
+	
+
+≥ 48 px
+
+
+
+
+Khoảng cách tới mép ảnh
+
+	
+
+≥ 48 px
+
+
+
+
+Chữ và số
+
+	
+
+Không, ngoại trừ logo Asteria
+
+
+
+
+Bóng ngoài sprite
+
+	
+
+Không
+
+
+
+
+Glow ngoài sprite
+
+	
+
+Không
+
+
+
+
+Góc nhìn UI
+
+	
+
+Chính diện, không phối cảnh
+
+
+
+
+Khung 9-slice
+
+	
+
+Hộp trơn, đủ bốn góc
+
+
+
+
+Màu magenta trong sprite
+
+	
+
+Không
+
+Khi đưa vào Unity, ưu tiên cắt thành PNG RGBA, Texture Type Sprite (2D and UI), tắt mipmap, kiểm tra viền alpha và dùng compression None trong giai đoạn duyệt.
+
+4. Sheet 01 — Asteria Front Cover
+
+Sheet đầu tiên tôi dành riêng cho mặt bìa để đạt chất lượng cao nhất.
+
+Giữ thiết kế bìa Asteria đã duyệt: da nâu, chỉ may kem, la bàn thiên văn, chòm sao và logo.
+
+Chỉ vẽ tấm bìa trước, nhìn thẳng chính diện.
+
+Không gáy bên trái, không quai bên hông.
+
+Không kẹp xanh ngọc, không bản lề, không mép giấy, không bookmark.
+
+Không cảnh Sunshore, không nhân vật, không bóng nền.
+
+Một sprite độc lập ở giữa canvas magenta.
+
+Pivot khi triển khai animation sẽ nằm tại Top Center (0.5, 1.0) để bìa lật từ dưới lên đúng thiết kế đã chốt.
+
+Sheet 01 chưa đạt chuẩn production: ảnh sinh thừa nhiều mảnh, các tab dính nhau và mặt bìa vẫn gắn kẹp, chồng giấy, bookmark. Không duyệt sheet này để triển khai animation; cần vẽ lại riêng mặt bìa Asteria đúng đặc tả trước khi chuyển sang Sheet 02.
+

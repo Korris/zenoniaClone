@@ -125,7 +125,7 @@ public class TaurusNewbieQuestTests
         PlayerState p = AfterTrial();
         p.AcceptQuest(Upgrade.Id);
         SaveData d = SaveSerializer.Capture(p, false, 0f, 0f, false);
-        PlayerState back = SaveSerializer.Restore(SaveSerializer.Parse(SaveSerializer.ToJson(d), 24));
+        PlayerState back = SaveSerializer.Restore(SaveSerializer.Parse(SaveSerializer.ToJson(d)));
         Assert.Equal(QuestState.Active, back.Quests.StateOf(Upgrade));
         Assert.Equal(QuestState.Done, back.Quests.StateOf(Trial));
     }

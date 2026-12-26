@@ -57,7 +57,7 @@ namespace ZenoniaProto
 
         void Update()
         {
-            if (GameSession.Hero != null && !UiWindows.ChatTyping && Input.GetKeyDown(KeyCode.F11) && !HeroHeadLayer.ShiftHeld()) // Shift+F11 = DevReviveKey
+            if (GameSession.Hero != null && !UiWindows.ChatTyping && Input.GetKeyDown(KeyCode.F11) && !ShiftKey.Held()) // Shift+F11 = DevReviveKey
                 ToggleVisibility();
             if (InputAdapter.Pressed(GameKey.DebugHudToggle))
             {
@@ -127,7 +127,7 @@ namespace ZenoniaProto
             GUI.Label(new Rect(x, ly, 600f * s, 18f * s), hero.GearLabel, small);
             GUI.Label(new Rect(x, ly + 18f * s, 600f * s, 18f * s), "Move WASD/Arrows   Attack J/Space (" + hero.Class.ComboLabel + ")   Dash K", small);
             GUI.Label(new Rect(x, ly + 36f * s, 600f * s, 18f * s), "[B] Inventory / enhance   [1] HP potion   [2] MP potion   Loot: walk over it", small);
-            GUI.Label(new Rect(x, ly + 54f * s, 600f * s, 18f * s), VisualPresetManager.Available ? "F6 Archer   F7 Anime   F8 Original   Shift+F8 Soft   F9 Split   F11 HUD   F12 Bloom" : "Switch class F1 Warrior F2 Wizard F3 Mechanic F4 Assassin F5 Cleric F6 Archer F11 HUD (own save)   [F12] bloom   [F7] touch buttons   [F9] collision  [Ctrl+F9] edit it", small);
+            GUI.Label(new Rect(x, ly + 54f * s, 600f * s, 18f * s), VisualPresetManager.Available ? "F6 Archer   F7 Anime   F8 Original   Shift+F8 Soft   F9 Split   F11 HUD   F12 / Shift+F12 outline   Ctrl+F12 Bloom" :"Switch class F1 Warrior F2 Wizard F3 Mechanic F4 Assassin F5 Cleric F6 Archer F11 HUD (own save)   [F12 / Shift+F12] outline   [Ctrl+F12] bloom[F7] touch buttons   [F9] collision  [Ctrl+F9] edit it", small);
             ly += 18f * s;
             int state = (FeelConfig.BloomOn ? 1 : 0) | (FeelConfig.FxOn ? 2 : 0);
             if (state != toggleState)

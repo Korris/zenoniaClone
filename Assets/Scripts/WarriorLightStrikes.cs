@@ -4,49 +4,12 @@ using ZenoniaProto.Rpg;
 namespace ZenoniaProto
 {
     /// <summary>
-    /// Flame Cleave and Charging Strike, "RO trailer style" (21/11 evening, WarriorLightSkills dispatches here). Render only; impacts sit on the
-    /// SkillTable strike times (Flame Cleave 0 ms, Charging Strike 250 ms = the end of the 250 ms dash).
+    /// Charging Strike, "RO trailer style" (21/11 evening, WarriorLightSkills dispatches here). Render only; the impact sits on the
+    /// SkillTable strike time (250 ms = the end of the 250 ms dash). Flame Cleave was replaced by Twin Fang (WarriorTwinFang, 21/12/2026).
     /// </summary>
     public static class WarriorLightStrikes
     {
         const float H = WarriorLightLook.H;
-
-        /// <summary>
-        /// Flame Cleave (one 300 % arc of 140 degrees, 3 tiles, burn, at 0 ms), one of the Warrior's two real Fire skills: a big honey-gold sword
-        /// arc (Warrior Fire palette, translucent) over a honey ground fan whose ivory rim sits on the real reach, a lighter outer arc 40 ms later,
-        /// 5 small honey flame tongues along the arc living &lt; 200-250 ms (fire &lt;= 20-30 % of the area), a few honey embers, a star where the
-        /// blade bites, a thin shock ring, the stop / shake. No red floor, no scorch.
-        /// </summary>
-        public static void FlameCleave(SkillContext ctx)
-        {
-            SkillEffect e = ctx.Def.Effects[0];
-            ClericLightLook.Pal p = WarriorLightLook.Flame;
-            HeroController hero = ctx.Body.Hero;
-            float r = e.Radius * ctx.Units, aim = WarriorLightSkills.AngleOf(ctx.Dir), half = e.AngleDeg * 0.5f, t = e.AtMs;
-            var fx = ClericLightFx.Create("FlameCleave", ctx.Feet, null, t + 900f, ClericLightFx.DimFor(hero, null));
-            Vector2 chest = new Vector2(0f, 9f);
-            const float Sq = 0.6f;
-            float mid = WarriorLightLook.ParamDeg(aim, Sq), a0 = mid + half, a1 = mid - half;
-            if (Mathf.Sin(a1 * Mathf.Deg2Rad) > Mathf.Sin(a0 * Mathf.Deg2Rad)) { float s = a0; a0 = a1; a1 = s; }
-            float n = WarriorLightSkills.Norm(mid, Sq);
-            WarriorGrandFx.Sector(fx, t, 85f, 420f, 260f, Vector2.zero, aim, e.AngleDeg, r, p, 0.3f, 0.68f);
-            WarriorLightSkills.Slash(fx, ArcRibbonFx.Arc(chest, r * 0.7f / n, Sq, a0, a1), t, 90f, 300f, 0.5f * H, p, 1f, RibbonSort.Over, 2);
-            WarriorLightSkills.Slash(fx, ArcRibbonFx.Arc(chest, r * 0.9f / n, Sq, a0, a1), t + 40f, 90f, 220f, 0.24f * H, WarriorLightLook.Blade, 0.75f, RibbonSort.Over, 1);
-            for (int i = 0; i < 5; i++)                                                                                // small honey flames along the arc, short
-            {
-                float u = (i + 0.5f) / 5f, ang = aim + Mathf.Lerp(-half, half, u) * 0.85f, t0 = t + 40f + i * 18f;
-                Vector2 at = WarriorGrandFx.OnGround(ang, r * Random.Range(0.62f, 0.85f));
-                WarriorGrandFx.Lick(fx, t0, 220f, at, 0.42f * H, (i == 2 ? 0.75f : 0.55f) * H, ClericLightFx.Band.Over, 1, i == 2 ? LayerKind.Main : LayerKind.Detail);
-            }
-            WarriorGrandFx.Impact(fx, t, chest + ctx.Dir * r * 0.55f, 1.3f * H, p, 10, ClericLightFx.Band.Over, chest.y);
-            WarriorGrandFx.Shock(fx, t, 340f, ctx.Dir * r * 0.1f, r * 0.25f, r, p, 0.5f);
-            fx.At(t, f =>
-            {
-                WarriorGrandFx.Embers(f, f.Anchor + ctx.Dir * r * 0.5f, f.Own ? 12 : 3, r * 0.45f, p);
-                WarriorLightLook.Punch(ctx.Body.IsLocal, 60f, 0.35f, 0.35f, 0.05f);
-            });
-            WarriorLightSkills.SplitPulses(fx, ctx.Def.Id, t, e.Finisher, chest + ctx.Dir * r * 0.5f, p, 14f);
-        }
 
         /// <summary>
         /// Charging Strike (dash 5 tiles in 250 ms, then a 300 % line strike 5 x 2 tiles along the path at 250 ms), steel / ivory: a small steel ring

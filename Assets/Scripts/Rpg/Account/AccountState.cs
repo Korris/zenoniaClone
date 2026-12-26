@@ -32,8 +32,6 @@ namespace ZenoniaProto.Rpg
         public int pitySSR, pityUR, totalPulls;
         public List<PullRecord> history = new List<PullRecord>(); // newest last, at most PetRules.HistoryMax
         public bool starterGiven;
-        /// <summary>Pet kinds already compensated for an old durability pet (once per kind per account).</summary>
-        public List<string> compensated = new List<string>();
         /// <summary>Highest level milestone (10, 20 ... 90) already paid, over all heroes of the account.</summary>
         public int levelReward;
         /// <summary>Valid Wanted Boss claims counted toward the next rare ball (28 each), and balls bought today.</summary>
@@ -73,7 +71,6 @@ namespace ZenoniaProto.Rpg
             foreach (OwnedPet p in pets) c.pets.Add(new OwnedPet { id = p.id, stars = p.stars, shards = p.shards, level = p.level, foodSpent = p.foodSpent, shardsSpent = p.shardsSpent, goldSpent = p.goldSpent });
             c.history = new List<PullRecord>();
             foreach (PullRecord h in history) c.history.Add(new PullRecord { at = h.at, id = h.id, dup = h.dup, shards = h.shards, pitySSR = h.pitySSR, pityUR = h.pityUR });
-            c.compensated = new List<string>(compensated);
             c.mounts = new List<string>(mounts ?? new List<string>());
             return c;
         }
@@ -85,7 +82,7 @@ namespace ZenoniaProto.Rpg
             version = c.version; pets = c.pets; tickets = c.tickets; crystals = c.crystals; urShards = c.urShards; sharedShards = c.sharedShards;
             food = c.food; balls = c.balls; rareBalls = c.rareBalls;
             pitySSR = c.pitySSR; pityUR = c.pityUR; totalPulls = c.totalPulls; history = c.history;
-            starterGiven = c.starterGiven; compensated = c.compensated; levelReward = c.levelReward; wantedForRareBall = c.wantedForRareBall; ballsBoughtToday = c.ballsBoughtToday;
+            starterGiven = c.starterGiven; levelReward = c.levelReward; wantedForRareBall = c.wantedForRareBall; ballsBoughtToday = c.ballsBoughtToday;
             rewardDay = c.rewardDay; dayWanted = c.dayWanted; dayBossCaught = c.dayBossCaught; dayWantedCaught = c.dayWantedCaught;
             rewardWeek = c.rewardWeek; weekWantedClaims = c.weekWantedClaims; weekBossKills = c.weekBossKills;
             mounts = c.mounts; gemPaid = c.gemPaid; gemFree = c.gemFree;
@@ -110,8 +107,6 @@ namespace ZenoniaProto.Rpg
                     a.history.Add(new PullRecord { at = Math.Max(0L, h[i].at), id = h[i].id ?? "", dup = h[i].dup, shards = RpgMath.Clamp(h[i].shards, 0, 1000),
                         pitySSR = RpgMath.Clamp(h[i].pitySSR, 0, PetRules.SsrPity - 1), pityUR = RpgMath.Clamp(h[i].pityUR, 0, PetRules.UrPity - 1) });
             a.starterGiven = raw.starterGiven;
-            foreach (string id in raw.compensated ?? new List<string>())
-                if (PetConfig.Get(id) != null && !a.compensated.Contains(id)) a.compensated.Add(id);
             a.levelReward = RpgMath.Clamp(raw.levelReward, 0, PetRules.MilestoneMax);
             a.wantedForRareBall = RpgMath.Clamp(raw.wantedForRareBall, 0, PetRules.WantedClaimsForRareBall - 1);
             a.ballsBoughtToday = RpgMath.Clamp(raw.ballsBoughtToday, 0, PetRules.BallsPerDay);

@@ -57,7 +57,7 @@ namespace ZenoniaProto
             confirmRoot.gameObject.SetActive(true);
         }
 
-        void CloseConfirm() { confirmRoot.gameObject.SetActive(false); deletingId = null; }
+        void CloseConfirm() { if (confirmRoot != null) confirmRoot.gameObject.SetActive(false); deletingId = null; } // the beach screen has no card (hold the red button)
 
         void RefreshConfirm(bool busy)
         {

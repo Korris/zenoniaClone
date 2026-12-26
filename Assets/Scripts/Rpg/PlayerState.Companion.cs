@@ -58,26 +58,5 @@ namespace ZenoniaProto.Rpg
 
         /// <summary>Called by RecomputeStats before it reads PetPassive.</summary>
         void RecomputePetBonus() { PetBonus = PetTeam.Bonus(Team, Account); }
-
-        /// <summary>Old durability pets (items) still in the bag or the old pet slot: what a save from before Pet Companion carries until AccountPets.Migrate runs.</summary>
-        public List<Item> LegacyPets()
-        {
-            var list = new List<Item>();
-            Item worn = GetEquipped(Slots.Pet);
-            if (worn != null) list.Add(worn);
-            foreach (Item i in Inventory) if (i.slot == Slots.Pet) list.Add(i);
-            return list;
-        }
-
-        /// <summary>The kind of the old pet worn in the old pet slot, null for none.</summary>
-        public PetDef LegacyWornPet { get { return PetConfig.Of(GetEquipped(Slots.Pet)); } }
-
-        /// <summary>Removes every old pet item (after the account has stored what they became).</summary>
-        public void RemoveLegacyPets()
-        {
-            SetEquippedRaw(Slots.Pet, null);
-            Inventory.RemoveAll(i => i.slot == Slots.Pet);
-            RecomputeStats();
-        }
     }
 }

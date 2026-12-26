@@ -17,7 +17,7 @@ namespace ZenoniaProto
         static bool Pressed()
         {
 #if ENABLE_LEGACY_INPUT_MANAGER
-            return Input.GetKeyDown(KeyCode.F11) && HeroHeadLayer.ShiftHeld();
+            return Input.GetKeyDown(KeyCode.F11) && ShiftKey.Held();
 #elif ENABLE_INPUT_SYSTEM
             Keyboard kb = Keyboard.current;
             return kb != null && kb[Key.F11].wasPressedThisFrame && kb.shiftKey.isPressed;

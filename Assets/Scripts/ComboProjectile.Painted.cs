@@ -47,7 +47,7 @@ namespace ZenoniaProto
             behindFeetY = behindTopY = 0f; // band off (Mechanic distance rule)
             transform.rotation = Quaternion.Euler(0f, 0f, Upright ? 0f : angleDeg);
             transform.localScale = FlightScale(0f, big);
-            transform.position = new Vector3(pos.x, pos.y + VisualLift, 0f);
+            transform.position = DrawnBolt;
             gameObject.SetActive(true);
             Animate();
         }
@@ -98,7 +98,7 @@ namespace ZenoniaProto
         /// </summary>
         void AnimateBand(float travelled)
         {
-            float drawnY = pos.y + VisualLift;
+            float drawnY = DrawnBolt.y;
             bool behind = drawnY > behindFeetY && drawnY < behindTopY;
             float room = float.MaxValue;
             if (!behind && dir.y > 0.01f && drawnY >= behindTopY) room = (drawnY - behindTopY) / dir.y;

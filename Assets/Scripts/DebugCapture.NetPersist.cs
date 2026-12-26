@@ -54,7 +54,7 @@ namespace ZenoniaProto
             if (AccountFlow.Characters.Count == 0)
             {
                 string cls = string.IsNullOrEmpty(NetLaunchArgs.ClassName) ? "warrior" : NetLaunchArgs.ClassName;
-                AccountFlow.Create(account, HeroClassDef.ById[GameSession.ClassIndex(cls)].Id, null);
+                AccountFlow.Create(account, HeroClassDef.ById[GameSession.ClassIndex(cls)].Id);
                 yield return new WaitForSeconds(0.1f);
                 while (AccountFlow.Busy) yield return null;
                 P((AccountFlow.Characters.Count == 1 ? "PASS" : "FAIL") + " created a hero: " + AccountFlow.Status);
@@ -86,46 +86,23 @@ namespace ZenoniaProto
             while (AccountFlow.Busy) yield return null;
             yield return new WaitForSeconds(0.5f);
             yield return Shot(dir, "3-characters-empty");
-            AccountFlow.Create(account + "_w", HeroClass.Warrior, null);
+            AccountFlow.Create(account + "_w", HeroClass.Warrior);
             yield return new WaitForSeconds(0.1f);
             while (AccountFlow.Busy) yield return null;
             yield return new WaitForSeconds(0.5f);
             yield return Shot(dir, "4-characters");
-            ConnectScreenGui.CreateHero(AccountFlow.Characters);
-            yield return new WaitForSeconds(2f);
-            P((HeroSelectScreen.IsShown ? "PASS" : "FAIL") + " the hero select opened in its online mode");
-            yield return Shot(dir, "5-hero-select-online");
-            HeroSelectScreen.TestPickClass((int)HeroClass.Warrior);
-            yield return new WaitForSeconds(0.5f);
-            yield return Shot(dir, "6-hero-select-taken");
-            HeroSelectScreen.TestPickClass((int)HeroClass.Wizard);
-            yield return new WaitForSeconds(0.5f);
-            HeroSelectScreen.TestPressStart();
-            yield return new WaitForSeconds(1.5f);
-            P((AccountFlow.Page == AccountPage.Customize && AccountFlow.CustomizeClass == HeroClass.Wizard && !HeroSelectScreen.IsShown ? "PASS" : "FAIL") + " next asks for the look and name of the picked hero");
-            yield return Shot(dir, "7-customize");
-            CharacterCustomizeScreen.TestSetName("Frostwind");
-            AccountFlow.PendingLook = Rpg.CharacterAppearanceData.ForNewCharacter("wizard", 0, 4, 2); // coral red hair, sage green outfit
-            yield return new WaitForSeconds(1f);
-            yield return Shot(dir, "7b-customize-look-and-name");
-            CharacterCustomizeScreen.TestConfirm(); // CREATE: the look goes with the request (server-api state.appearance)
+            // The class / name steps are the camp screen now (22/12/2026: the human hero select and customize screens were removed);
+            // the account flow is driven directly here.
+            AccountFlow.Create("Frostwind", HeroClass.Wizard);
             yield return new WaitForSeconds(0.1f);
             while (AccountFlow.Busy) yield return null;
             yield return new WaitForSeconds(1f);
             CharacterSummary made = HeroOf("wizard");
-            Rpg.CharacterAppearanceData saved = made != null ? Rpg.CharacterAppearanceData.Sanitize(made.appearance, made.classId) : null;
-            P((AccountFlow.Page == AccountPage.Characters && saved != null && saved.SameLook(Rpg.CharacterAppearanceData.ForNewCharacter("wizard", 0, 4, 2)) ? "PASS" : "FAIL") + " the created hero keeps the picked look on the server: " + (saved != null ? saved.ToOpText() : "no hero") + " " + AccountFlow.Status);
+            P((AccountFlow.Page == AccountPage.Characters && made != null ? "PASS" : "FAIL") + " the created hero is on the server: " + (made != null ? made.name : "no hero") + " " + AccountFlow.Status);
             yield return Shot(dir, "7c-characters-new-hero-in-its-colours");
-            // an empty slot on the list (real tap): class step -> look and name -> the hero lands in that slot
-            yield return Press(CentreOf("HeroRow4"), false, "empty slot 4");
-            yield return new WaitForSeconds(1.5f);
-            P((HeroSelectScreen.IsShown && HeroSelectScreen.Creating && AccountFlow.PendingSlot == 4 ? "PASS" : "FAIL") + " an empty slot opens the class step for that slot");
-            HeroSelectScreen.TestPickClass((int)HeroClass.Mechanic);
-            yield return new WaitForSeconds(0.4f);
-            HeroSelectScreen.TestPressStart();
-            yield return new WaitForSeconds(1f);
-            CharacterCustomizeScreen.TestSetName(account + "_m");
-            CharacterCustomizeScreen.TestConfirm();
+            // a hero made for slot 4 lands in that slot
+            AccountFlow.PendingSlot = 4;
+            AccountFlow.Create(account + "_m", HeroClass.Mechanic);
             yield return new WaitForSeconds(0.1f);
             while (AccountFlow.Busy) yield return null;
             yield return new WaitForSeconds(1f);
@@ -136,8 +113,7 @@ namespace ZenoniaProto
             string[] more = { "cleric", "assassin", "warrior" };
             for (int i = 0; i < more.Length; i++)
             {
-                AccountFlow.PendingLook = null;
-                AccountFlow.Create(account + "_x" + i, (HeroClass)GameSession.ClassIndex(more[i]), Rpg.CharacterAppearanceData.ForNewCharacter(more[i], i % 3, (i * 3 + 1) % 8, i % 6));
+                AccountFlow.Create(account + "_x" + i, (HeroClass)GameSession.ClassIndex(more[i]));
                 yield return new WaitForSeconds(0.1f);
                 while (AccountFlow.Busy) yield return null;
             }
@@ -146,13 +122,13 @@ namespace ZenoniaProto
             CharacterListScreen.TestSelect(account + "_x2");
             yield return new WaitForSeconds(0.8f);
             yield return Shot(dir, "7d-characters-full-six");
-            AccountFlow.Create(account + "_x9", HeroClass.Archer, null);
+            AccountFlow.Create(account + "_x9", HeroClass.Archer);
             yield return new WaitForSeconds(0.1f);
             while (AccountFlow.Busy) yield return null;
             P((AccountFlow.Characters.Count == AccountFlow.MaxCharacters && AccountFlow.StatusBad ? "PASS" : "FAIL") + " the seventh hero is refused: " + AccountFlow.Status);
             yield return Press(CentreOf("CreateNew"), false, "create new on a full list");
             yield return new WaitForSeconds(0.5f);
-            P((!HeroSelectScreen.IsShown && CharacterListScreen.IsShown ? "PASS" : "FAIL") + " CREATE NEW does nothing on a full list");
+            P((!CharacterCampScreen.IsShown && CharacterListScreen.IsShown ? "PASS" : "FAIL") + " CREATE NEW does nothing on a full list");
             yield return Shot(dir, "7e-seventh-refused");
             CharacterListScreen.TestSelect(account + "_x1");
             yield return new WaitForSeconds(0.5f);
@@ -339,7 +315,7 @@ namespace ZenoniaProto
             P((warrior != null && !warrior.online ? "PASS" : "FAIL") + " the lock was released before the list came back");
             P((warrior != null && warrior.mapId == FrostHollowLayout.MapId ? "PASS" : "FAIL") + " the last save was flushed: the API says " + (warrior != null ? warrior.mapId : "?"));
 
-            AccountFlow.Create(account + "w", HeroClass.Wizard, null);
+            AccountFlow.Create(account + "w", HeroClass.Wizard);
             yield return AccountDone();
             CharacterSummary wizard = HeroOf("wizard");
             if (wizard == null) { P("FAIL no second hero: " + AccountFlow.Status); yield break; }

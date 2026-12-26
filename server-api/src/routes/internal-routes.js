@@ -1,6 +1,6 @@
 import { ApiError, parse } from '../errors.js';
 import { applyOps } from '../rpg/inventory-ops.js';
-import { attemptEnhance, findDurabilityTamper, findEnhanceTamper } from '../rpg/enhance-logic.js';
+import { attemptEnhance, findEnhanceTamper } from '../rpg/enhance-logic.js';
 import { keepWantedDay } from '../rpg/wanted-day.js';
 import { accountGetSchema, gemShopBuySchema, accountWriteSchema, endSessionSchema, enhanceSchema, opsRequestSchema, redeemSchema, saveSchema, tradeCommitSchema, wagerEscrowSchema, wagerMatchParamsSchema, wagerSettleSchema } from '../schemas.js';
 
@@ -10,8 +10,6 @@ export function internalRoutes(app, { cfg, characters, accounts, tickets, guards
   const noEnhanceTamper = (oldState, newState) => {
     const uid = findEnhanceTamper(oldState, newState);
     if (uid) throw new ApiError(422, 'enhance_tamper', `Item ${uid} carries an enhance level the API never granted`);
-    const pet = findDurabilityTamper(oldState, newState);
-    if (pet) throw new ApiError(422, 'durability_tamper', `Pet ${pet} carries more durability than the API has stored`);
   };
   // Guard for save and trade: reject tampering, then keep the Wanted Boss claim day from going backwards.
   const stateGuard = (oldState, newState) => { noEnhanceTamper(oldState, newState); keepWantedDay(oldState, newState); };

@@ -9,8 +9,6 @@ namespace ZenoniaProto
 {
     /// <summary>
     /// Capture flags of the RO Soft HUD follow-up (portraits, PC layout, clicks):
-    ///   --look S,H,O                  the local hero's look right after spawning: hairstyle S, hair colour H, outfit colour O (palette indexes)
-    ///   --look-at "3=S,H,O,HAT;6=..." changes the look (and the worn hat id, 0 = none) at those seconds: the HUD portrait must follow
     ///   --ro-click "1=Bag;2=Close"    at each second: a pointer click at the screen centre of the RO HUD control with that name, through the
     ///                                 EventSystem raycast a mouse would hit (logs the object hit), then the state after it
     ///                                 (open screens, More, Auto, skill page, party fold, Wanted fold + board, chat, minimap zoom, quests, settings)
@@ -23,17 +21,7 @@ namespace ZenoniaProto
     {
         partial void DebugRoHud()
         {
-            HeroController hero = GameSession.Hero;
-            string crop = Val("--portrait-crop"); // SHOULDERS,MINTOP,MAXTOP: the HUD portraits' bust crop in world units above the feet (tuning)
-            if (crop != null)
-            {
-                string[] c = crop.Split(',');
-                RoHudPortraits.SetCrop(float.Parse(c[0], CultureInfo.InvariantCulture), float.Parse(c[1], CultureInfo.InvariantCulture), float.Parse(c[2], CultureInfo.InvariantCulture));
-            }
-            string look = Val("--look");
-            if (hero != null && look != null) ApplyLook(hero, look);
-            string at = Val("--look-at"), clicks = Val("--ro-click"), digits = Val("--ro-digit");
-            if (at != null) StartCoroutine(Timed(at, v => { if (GameSession.Hero != null) ApplyLook(GameSession.Hero, v); }));
+            string clicks = Val("--ro-click"), digits = Val("--ro-digit");
             if (clicks != null) StartCoroutine(Timed(clicks, RoClick));
             if (digits != null) StartCoroutine(Timed(digits, v => StartCoroutine(Digit(int.Parse(v) - 1))));
             string poison = Val("--ro-poison"); // the local hero poisoned at that second (the icon under the HP bar with its seconds badge)
@@ -53,16 +41,6 @@ namespace ZenoniaProto
                 while (Time.realtimeSinceStartup - start < t) yield return null;
                 act(kv[1].Trim());
             }
-        }
-
-        static void ApplyLook(HeroController hero, string v)
-        {
-            string[] n = v.Split(',');
-            HeroRenderer view = hero.View;
-            int hat = n.Length > 3 ? int.Parse(n[3]) : view.Appearance != null ? view.Appearance.equippedHeadgearId : 0;
-            var a = new CharacterAppearanceData { stored = true, classId = hero.Rpg != null ? hero.Rpg.ClassId : null, hairStyle = int.Parse(n[0]), hairColorIndex = int.Parse(n[1]), outfitColorIndex = int.Parse(n[2]), equippedHeadgearId = hat };
-            view.SetAppearance(a, hero.PlayerName, true, false);
-            Debug.Log("[ZenoniaProto] ro-look style " + a.hairStyle + " hair " + a.hairColorIndex + " (" + HeroPalettes.HairName(a.hairColorIndex) + ") outfit " + a.outfitColorIndex + " hat " + hat + " layered " + view.IsLayered);
         }
 
         IEnumerator Digit(int slot)

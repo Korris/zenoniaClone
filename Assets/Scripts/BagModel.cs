@@ -10,7 +10,7 @@ namespace ZenoniaProto
     /// What the bag lists: everything, one worn slot, the potions (Consumable) or the upgrade stones (Material); the three groups after Headgear
     /// are the RO Soft bag's category tabs (Weapon = weapon + offhand, Armor = armor + gloves + boots, Accessory = necklace + hat + pet).
     /// </summary>
-    public enum BagFilter { All, Weapon, Offhand, Armor, Gloves, Boots, Necklace, Pet, Consumable, Material, Headgear, WeaponGroup, ArmorGroup, Accessory } // Headgear and the groups last: the Armory's chip row is indexed by the first ten
+    public enum BagFilter { All, Weapon, Offhand, Armor, Gloves, Boots, Necklace, Consumable, Material, Headgear, WeaponGroup, ArmorGroup, Accessory } // Headgear and the groups last: the Armory's chip row is indexed by the first nine
 
     /// <summary>One cell of the list: a supply, an item, or an empty bag slot (Item == null).</summary>
     public struct BagCell { public bool IsSupply; public BagSupply Supply; public Item Item; }
@@ -77,7 +77,6 @@ namespace ZenoniaProto
                 case BagFilter.Gloves: return Slots.Gloves;
                 case BagFilter.Boots: return Slots.Boots;
                 case BagFilter.Necklace: return Slots.Helmet; // the "helmet" slot id is shown as a Necklace
-                case BagFilter.Pet: return Slots.Pet;
                 case BagFilter.Headgear: return Slots.Headgear;
                 default: return null;
             }
@@ -90,14 +89,14 @@ namespace ZenoniaProto
             {
                 case BagFilter.WeaponGroup: return slot == Slots.Weapon || slot == Slots.Offhand;
                 case BagFilter.ArmorGroup: return slot == Slots.Armor || slot == Slots.Gloves || slot == Slots.Boots;
-                case BagFilter.Accessory: return slot == Slots.Helmet || slot == Slots.Headgear || slot == Slots.Pet || slot == Slots.Wings;
+                case BagFilter.Accessory: return slot == Slots.Helmet || slot == Slots.Headgear;
                 default: return false;
             }
         }
 
         public static BagFilter FilterOf(string slot)
         {
-            for (BagFilter f = BagFilter.Weapon; f <= BagFilter.Pet; f++) if (SlotOf(f) == slot) return f;
+            for (BagFilter f = BagFilter.Weapon; f <= BagFilter.Necklace; f++) if (SlotOf(f) == slot) return f;
             return slot == Slots.Headgear ? BagFilter.Headgear : BagFilter.All;
         }
 

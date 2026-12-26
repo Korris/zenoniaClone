@@ -54,11 +54,7 @@ namespace ZenoniaProto
                     }
                 }
                 foreach (AnchorSet set in file.anchors) data.anchors[Key(set.part, set.anim, set.dir)] = set.frames;
-                // Painted melee sheets (Tools/build-melee-sheets.py) keep their measured anchors in a separate file.
-                var melee = Resources.Load<TextAsset>("Data/" + cls.GearFile + "-melee");
-                HeldGearFile extra = melee != null ? JsonUtility.FromJson<HeldGearFile>(melee.text) : null;
-                if (extra != null && extra.anchors != null) foreach (AnchorSet set in extra.anchors) data.anchors[Key(set.part, set.anim, set.dir)] = set.frames;
-                return data;
+                return data; // (the -melee anchor files of the human melee sheets were removed 22/12/2026)
             }
             catch (Exception e)
             {

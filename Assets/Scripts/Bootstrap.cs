@@ -55,7 +55,6 @@ namespace ZenoniaProto
 #endif
             NetMode.Current = NetMode.ParseMode(cmd);
             NetLaunchArgs.Parse(cmd);
-            ZenoniaProto.Rpg.SaveStore.FrostHollowRows = FrostHollowLayout.RowCount; // old Frost Hollow saves shift when the map has grown
             bool captureRun = DebugCapture.Requested(cmd);
             if (captureRun) ZenoniaProto.Rpg.WorldFlags.LegacyEnabled = true; // the debug captures and bots were written for the pre-Taurus maps (Frost Hollow's tiles)
             cmd = WithDevStartMap(cmd, captureRun);
@@ -81,7 +80,6 @@ namespace ZenoniaProto
             DamageNumber.ResetState();
             CameraFollow.ResetState();
             GearOverlays.ResetState();
-            ArmorLooks.ResetState();
             HeldGlowBaker.ResetState();
             LootDrop.ResetStatics();
             NetEventBus.ResetState();
@@ -153,12 +151,12 @@ namespace ZenoniaProto
             Minimap.Create(root.transform); // above the touch layer, under the windows
             MapTransfer.Create(root.transform); // portals + fade between maps (offline)
             WindowsHost.Create(root.transform); // dialogue, quest offer, chat windows + the Talk prompt (above the touch layer)
-            HeroSelectScreen.Create(root.transform);
-            CharacterListScreen.Create(root.transform); // character select (online after login, offline at start / Change hero): list first; CREATE -> class step (hero select above) -> look / name
-            CharacterCustomizeScreen.Create(root.transform);
+            CharacterListScreen.Create(root.transform); // Select Character (beach journal; online after login, offline at start / Change hero): CREATE -> the camp below
+            CharacterCampScreen.Create(root.transform); // the Create Character camp (one screen: class by tapping a hero at camp + name), replaces the class + look steps
             session.StartFromCommandLine();
             DebugCapture.AttachIfRequested(root, session);
             AstralKinDemo.AttachIfRequested(root); // `--astral-lineup`: 18 Astral Kin idle-down figures near the start (demo)
+            AstralKinBuddy.AttachIfRequested(root); // `--astral-buddy mechanic-rabbit`: a second hero standing still beside the hero (style compare)
             BeachPropsDemo.AttachIfRequested(root); // `--soft-cel --beach-props a|b`: ChatGPT's two Beach 1 prop styles to compare (demo)
         }
 

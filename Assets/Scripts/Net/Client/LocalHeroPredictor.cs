@@ -66,7 +66,7 @@ namespace ZenoniaProto
             {
                 case GameKey.Attack: return (bits & InputBits.Attack) != 0;
                 case GameKey.Dash: return (bits & InputBits.Dash) != 0;
-                default: return k >= GameKey.Skill1 && k <= GameKey.Skill8 && InputBits.PressesSkill(bits, k - GameKey.Skill1);
+                default: return k >= GameKey.Skill1 && k <= GameKey.Skill9 && InputBits.PressesSkill(bits, k - GameKey.Skill1);
             }
         }
 

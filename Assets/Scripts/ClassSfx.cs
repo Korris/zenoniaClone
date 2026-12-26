@@ -11,7 +11,7 @@ namespace ZenoniaProto
         {
             public string Folder;          // null slash folder = no per-step whoosh
             public bool StepSlashes;       // slash1..slash4.mp3
-            public string[] Hit, Crit, Shot, Finisher, Shout, Impact, Burst;
+            public string[] SwingVariants, Hit, Crit, Shot, Finisher, Shout, Impact, Burst;
         }
 
         static readonly Set[] Sets = Build();
@@ -31,6 +31,9 @@ namespace ZenoniaProto
             };
             s[(int)HeroClass.Mechanic] = new Set
             {
+                SwingVariants = new[] { "mechanic/hammer-swing-a", "mechanic/hammer-swing-b", "mechanic/hammer-swing-c" },
+                Hit = new[] { "mechanic/hammer-hit-a", "mechanic/hammer-hit-b", "mechanic/hammer-hit-c" },
+                Crit = new[] { "mechanic/hammer-crit-a", "mechanic/hammer-crit-b", "mechanic/hammer-crit-c" },
                 Shot = new[] { "mechanic/shot-a", "mechanic/shot-b", "mechanic/shot-c" }, Finisher = new[] { "mechanic/cannon-a", "mechanic/cannon-b" },
                 Shout = new[] { "mechanic/shout4-a", "mechanic/shout4-b" },
                 Impact = new[] { "mechanic/hit-a" }, Burst = new[] { "mechanic/explosion-a", "mechanic/explosion-b" },
@@ -65,7 +68,8 @@ namespace ZenoniaProto
         {
             Set s = For(id);
             if (s == null) return;
-            if (s.StepSlashes) GameSfx.Play(s.Folder + "/slash" + UnityEngine.Mathf.Clamp(step, 1, 4));
+            if (s.SwingVariants != null) GameSfx.PlayAny(s.SwingVariants, 0.72f);
+            else if (s.StepSlashes) GameSfx.Play(s.Folder + "/slash" + UnityEngine.Mathf.Clamp(step, 1, 4));
             if (finisher && s.Shout != null) GameSfx.PlayAny(s.Shout, 0.9f);
         }
 

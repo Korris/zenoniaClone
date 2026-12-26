@@ -68,18 +68,35 @@ namespace ZenoniaProto
         public float DefStat { get { return rpg.Def * HeroBuffs.DefMul(this); } }
         public float CritBonus { get { return rpg.CritBonus; } }
         public PlayerState Rpg { get { return rpg; } }
-        /// <summary>Durability of the worn pet, 0 for none: what SelfState tells the owner, and nobody else.</summary>
         /// <summary>Where the hero is DRAWN: the sim spot, or for the online local hero the smoothed (interpolated + error blended) one.</summary>
         public Vector2 Position { get { return predicted ? predictor.VisualPos : new Vector2(x, y); } }
         /// <summary>Feet-anchored body box (web HERO_HITBOX) at Position: what a monster projectile has to touch.</summary>
         public Rect Box { get { Vector2 p = Position; return new Rect(p.x - BoxW * 0.5f, p.y, BoxW, BoxH); } }
         public int Facing { get { return facing; } }
         public bool IsDead { get { return dead; } }
-        public bool IsBasicAttacking { get { return combo != null && combo.IsAttacking; } }
+        // A server-driven hero (another player, the sparring bot) has no running combo: its replicated pose says it swings (AstralKinRemoteFigure
+        // reads these); the phase is guessed from the replicated progress (the snapshot carries no phase).
+        bool ReplicatedSwing => proxy && !predicted;
+        public bool IsBasicAttacking { get { return ReplicatedSwing ? proxyPose == ZenoniaProto.Net.HeroPose.Attack : combo != null && combo.IsAttacking; } }
         /// <summary>Current basic attack phase for dev-only presentation layers such as the Astral Kin test figure.</summary>
-        public ComboPhase BasicAttackPhase { get { return combo != null ? combo.Phase : ComboPhase.Idle; } }
+        public ComboPhase BasicAttackPhase
+        {
+            get
+            {
+                if (ReplicatedSwing) return proxyPose != ZenoniaProto.Net.HeroPose.Attack ? ComboPhase.Idle : proxyProgress < .35f ? ComboPhase.Windup : proxyProgress < .6f ? ComboPhase.Active : ComboPhase.Recover;
+                return combo != null ? combo.Phase : ComboPhase.Idle;
+            }
+        }
         /// <summary>0..1 progress through the current basic attack, for dev-only presentation layers.</summary>
-        public float BasicAttackProgress { get { return combo != null ? combo.PhaseProgress : 0f; } }
+        public float BasicAttackProgress
+        {
+            get
+            {
+                if (!ReplicatedSwing) return combo != null ? combo.PhaseProgress : 0f;
+                float p = proxyProgress; // whole swing -> progress inside the guessed phase
+                return p < .35f ? p / .35f : p < .6f ? (p - .35f) / .25f : (p - .6f) / .4f;
+            }
+        }
         public string GearLabel { get { return gearLabel; } }
 
         /// <summary>party = an extra AI-driven hero: it never becomes the LocalPlayer (the HUD, camera and touch controls keep following the player).</summary>
@@ -88,7 +105,6 @@ namespace ZenoniaProto
             if (!party) LocalPlayer.Set(this);
             view = renderer;
             Setup(renderer.Class, state);
-            SetupLook(!party); // saved look on the renderer; --layered-test draws party members layered (HeroController.Look.cs)
             RefreshGearLabel();
             Render();
         }
@@ -158,7 +174,6 @@ namespace ZenoniaProto
             Zone.Enter(HomeZone);
             float dt = GameClock.Dt;
             float dtMs = dt * 1000f;
-            SyncHairStyleOnline(); // local hero online: the chosen head goes to the server when it changes (also for bot-driven test clients)
             if (proxy) { ProxyTick(dtMs); return; }
             if (GameClock.Paused) { Render(); return; } // inventory open: frozen, no input
             HandleGearKeys();
@@ -310,18 +325,12 @@ namespace ZenoniaProto
             bool changed = false;
             int tier = view.Tier;
             bool enh = view.Enhanced;
-            int shieldStep = HeroHeadLayer.ShieldKeyStep(); // Shift+X / Shift+Z: shield art of a baked skin (own key; X / Z = sword tier on the desktop web HUD, 30/11)
-            if (shieldStep != 0) view.ShieldArt = view.ShieldArt + shieldStep;
-            else if (!HeroHeadLayer.ShiftHeld())
+            if (!ShiftKey.Held())
             {
                 if (InputAdapter.Pressed(GameKey.TierUp)) { tier++; changed = true; }
                 if (InputAdapter.Pressed(GameKey.TierDown)) { tier--; changed = true; }
             }
             if (InputAdapter.Pressed(GameKey.Enhance)) { enh = !enh; changed = true; }
-            if (HeroHeadLayer.CycleKeyPressed()) view.HairStyle = view.HairStyle + 1; // H: next hairstyle (not saved; online it goes to the server via SyncHairStyleOnline)
-            if (HeroHeadLayer.DyeKeyPressed()) view.HairDye = view.HairDye + 1; // Shift+H: next hair dye (layered heads, local only)
-            if (HeroHeadLayer.FaceKeyPressed()) view.FaceStyle = view.FaceStyle + 1; // Ctrl+H: next face style (Trickster modular test skin, local only)
-            if (HeroHeadLayer.EyeKeyPressed()) view.EyeColor = view.EyeColor + 1; // Ctrl+Shift+H: next eye (iris) colour, local only
             if (!changed) return;
             view.SetGear(tier, enh); // debug look override until the equipment changes again
             RefreshGearLabel();

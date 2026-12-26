@@ -28,6 +28,7 @@ namespace ZenoniaProto
         readonly RoHudBossBar boss;
         readonly RoHudCurrency currency; // gold + Star Gem pills (Star Gem phase 03)
         readonly RoHudHotbar hotbar; // PC profile: the RO3 bottom tray instead of everything below (null on mobile)
+        readonly AstralHudControls astral; // Astral Compass HUD (AstralHud.On): replaces every piece below
         readonly RoHudSkillSlot[] slots = new RoHudSkillSlot[PerPage];
         readonly Text[] slotKeys = new Text[PerPage]; // PC: the digit of each ring slot (1-4, page 2: 5-8)
         readonly Image autoArt;
@@ -44,6 +45,16 @@ namespace ZenoniaProto
             root.SetSiblingIndex(oldLayer.GetSiblingIndex() + 1);
             safe = layout.Safe;
 
+            if (AstralHud.On)
+            {
+                // Astral Compass: everything below is AstralHudControls (no menu row, no More column, no Settings gear). The old menu object
+                // stays built but hidden so capture code that reads Menu keeps working.
+                astral = new AstralHudControls(safe);
+                Menu = new RoHudMenu(safe);
+                Menu.Hide();
+                root.gameObject.SetActive(false);
+                return;
+            }
             if (RoHud.Pc) hotbar = new RoHudHotbar(safe); // PC moves with WASD / arrows: no joystick, no arc (RO3 profile)
             else BuildMobileCluster(safe, out autoArt, out hpCount, out mpCount, out hpIcon, out mpIcon);
 
@@ -168,10 +179,21 @@ namespace ZenoniaProto
         public void Tick(HeroController hero, float dt)
         {
             PlayerState p = hero.Rpg;
-            if (RoHud.Pc && QuestLogWindow.IsOpen && InputAdapter.WindowPressed(GameKey.Quests)) QuestLogWindow.Close(); // N again closes (as the paper HUD)
+            if (astral != null)
+            {
+                astral.TickBadges(p, dt);
+                // N: the Quests chapter of the Star Journal (UiScreens routes it; N again closes it, also while the book is open)
+                if (RoHud.Pc && (Visible || UiScreens.IsOpen(UiScreen.Quest)) && InputAdapter.Pressed(GameKey.Quests)) UiScreens.Toggle(UiScreen.Quest);
+                if (Visible) astral.Tick(hero, p, dt);
+                return;
+            }
             Menu.Tick(p, Visible, dt);
-            if (!Visible) return;
-            if (RoHud.Pc && InputAdapter.Pressed(GameKey.Quests)) QuestLogWindow.Open(); // N (the other HUDs read it in their own controls)
+            if (!Visible)
+            {
+                if (RoHud.Pc && QuestLogWindow.IsOpen && InputAdapter.WindowPressed(GameKey.Quests)) QuestLogWindow.Close(); // N again closes the old window
+                return;
+            }
+            if (RoHud.Pc && InputAdapter.Pressed(GameKey.Quests)) UiScreens.Toggle(UiScreen.Quest); // N opens / closes the Quests page (journal chapter, or the old window with --ui-book off)
             map.Tick(dt);
             Menu.Fit(Mathf.Max(RoHud.MenuRight, RoHud.Margin + map.PillsWidth + 12f), safe.rect.width); // a long map name pushes the row left; 4:3 shrinks it
             currency.Tick(p, Menu.Left, Menu.Right, Menu.Bottom); // in the strip between the status plate and the menu, or under the menu when it is too narrow

@@ -10,11 +10,12 @@ public class GroundTargetRulesTests
     [Theory]
     [InlineData("warrior", "Earth Break", 3f)]
     [InlineData("warrior", "Inferno Crash", 4f)]
-    [InlineData("wizard", "Frost Barrage", 5.5f)]
-    [InlineData("wizard", "Thermal Overdrive", 6f)]
-    [InlineData("wizard", "Stellar Zero", 6.5f)]
-    [InlineData("mechanic", "Deploy Turret", 4f)]
-    [InlineData("mechanic", "Orbital Cannon", 7f)]
+    [InlineData("wizard", "Moon Prison", 6f)]
+    [InlineData("wizard", "Celestial Barrage", 6f)]
+    [InlineData("wizard", "Eclipse Cataclysm", 6f)]
+    [InlineData("mechanic", "Clockwork Sentry", 4f)]
+    [InlineData("mechanic", "Astral Gear Press", 7f)]
+    [InlineData("mechanic", "Magnet Vortex", 5f)]
     [InlineData("cleric", "Divine Light", 5f)]
     [InlineData("cleric", "Sanctuary", 5f)]
     [InlineData("archer", "Arrow Rain", 7f)]
@@ -30,7 +31,7 @@ public class GroundTargetRulesTests
     [Fact]
     public void OnlyThoseElevenAreGround()
     {
-        Assert.Equal(11, SkillTable.All.Count(GroundTargetRules.IsGround));
+        Assert.Equal(12, SkillTable.All.Count(GroundTargetRules.IsGround));
         foreach (SkillDef d in SkillTable.All) if (!GroundTargetRules.IsGround(d)) Assert.Equal(0f, d.CastRange);
     }
 
@@ -48,12 +49,12 @@ public class GroundTargetRulesTests
     [Fact]
     public void IndicatorKinds()
     {
-        Assert.Equal(GroundIndicator.Placement, GroundTargetRules.IndicatorOf(SkillTable.ForClass("mechanic").Single(s => s.Name == "Deploy Turret")));
+        Assert.Equal(GroundIndicator.Placement, GroundTargetRules.IndicatorOf(SkillTable.ForClass("mechanic").Single(s => s.Name == "Clockwork Sentry")));
         Assert.Equal(GroundIndicator.Area, GroundTargetRules.IndicatorOf(SkillTable.ForClass("archer").Single(s => s.Name == "Arrow Rain")));
         SkillDef rain = SkillTable.ForClass("archer").Single(s => s.Name == "Arrow Rain");
         Assert.Equal(2.5f, GroundTargetRules.AreaRadiusTiles(rain));
         Assert.Equal(2.5f + 1.2f, GroundTargetRules.OuterRadiusTiles(rain), 3);
-        Assert.Equal(2.75f, GroundTargetRules.AreaRadiusTiles(SkillTable.ForClass("wizard").Single(s => s.Name == "Frost Barrage"))); // Battlemage (11/12/2026: radius 2 -> 2.75)
+        Assert.Equal(3.5f, GroundTargetRules.OuterRadiusTiles(SkillTable.ForClass("wizard").Single(s => s.Name == "Celestial Barrage")), 3); // Astral Kin BM07: stars reach the 3.5 m board circle
     }
 
     [Fact]

@@ -1,0 +1,429 @@
+Chốt 1 hướng và các bước làm prototype.
+ChatGPT đã nói:
+
+Thông tin về lần thử nghiệm tháng 11 làm tôi thay đổi quyết định. Tôi không còn khuyên ông làm lại Sunshore theo hướng full 3D giống Ragnarok nữa. Tôi chọn hướng Elevated Hand-Painted 2.5D — môi trường vẽ tay 2.5D có cao độ thực.
+
+Lần thử trước đã cho thấy vấn đề của Asteria không phải thiếu công nghệ 3D, mà là sự đồng nhất giữa nhân vật và môi trường. Bây giờ nhân vật R5 còn có chất anime vẽ tay rõ rệt hơn, nên nguy cơ lệch art càng đáng quan tâm.
+
+Tôi muốn lấy chiều sâu của Ragnarok nhưng giữ chất hội họa của Asteria.
+
+1. Ba hướng phát triển môi trường
+
+A — 2.5D hiện tại
+
+Nền vẽ tay phẳng, prop sprite đứng, camera cố định.
+
+Chất vẽ đẹp nhưng không gian còn phụ thuộc vào chiều sâu giả lập trong tranh.
+
+B — Full 3D kiểu Ragnarok
+
+Địa hình và vật thể 3D, nhân vật billboard 2D.
+
+Chiều sâu tốt nhưng có nguy cơ lặp lại vấn đề lệch art tháng 11.
+
+C — Elevated Hand-Painted 2.5D
+
+Môi trường vẽ tay được phân thành nhiều tầng không gian, có cao độ, che khuất và ánh sáng.
+
+Đây là hướng tôi chọn. Ảnh bên cạnh chỉ tham khảo cách tổ chức không gian, không phải style màu mục tiêu.
+
+2. Tại sao lần thử 3D trước chưa thành công?
+
+Dựa trên mô tả của ông, tôi thấy có năm nguyên nhân tiềm năng. Tôi chưa xem lại bản build tháng 11 nên đây là phân tích kỹ thuật, không phải kết luận từ việc kiểm tra trực tiếp.
+
+Thành phần lần trước
+
+	
+
+Vấn đề tiềm năng
+
+	
+
+Hướng mới
+
+
+
+
+Cây, đá sinh mesh bằng code
+
+	
+
+Hình khối thiếu tính cách điệu của họa sĩ
+
+	
+
+Giữ sprite vẽ tay
+
+
+
+
+Texture vẽ tay phủ mesh
+
+	
+
+Texture đẹp nhưng silhouette vẫn mang chất 3D
+
+	
+
+Vẽ riêng bề mặt theo góc camera
+
+
+
+
+Directional Light
+
+	
+
+Shading không đồng nhất với bóng vẽ sẵn của nhân vật
+
+	
+
+Ánh sáng có kiểm soát
+
+
+
+
+Camera xoay 360°
+
+	
+
+Buộc asset phải đẹp từ mọi góc
+
+	
+
+Khóa camera
+
+
+
+
+Fog toàn cảnh
+
+	
+
+Có thể làm nhạt bảng màu và mất chi tiết
+
+	
+
+Atmospheric depth chọn lọc
+
+Sai lầm có thể nằm ở việc cố tái tạo toàn bộ môi trường bằng hình học 3D, trong khi bản sắc của game nằm ở nét vẽ 2D.
+
+3. Hệ thống Elevated 2.5D tôi đề xuất
+
+Ba tầng cao độ — cùng một chất vẽ tay
+
+Sơ đồ ý tưởng không gian, không phải mockup đồ họa R5 hoàn chỉnh.
+
+Thay vì một tấm nền phẳng duy nhất, map sẽ có nhiều mặt đất nằm ở các độ cao khác nhau. Nhân vật thực sự di chuyển lên xuống theo cầu thang hoặc đường dốc.
+
+Cái gì dùng 3D, cái gì giữ 2D?
+
+Thành phần
+
+	
+
+Công nghệ
+
+
+
+
+Mặt đất
+
+	
+
+Mesh phẳng đơn giản + texture vẽ tay
+
+
+
+
+Cao độ địa hình
+
+	
+
+Tọa độ không gian hoặc height field
+
+
+
+
+Vách đá
+
+	
+
+Mặt mesh đơn giản + art vẽ tay theo camera
+
+
+
+
+Cầu thang, đường dốc
+
+	
+
+Mesh hỗ trợ di chuyển + art 2D
+
+
+
+
+Cây dừa, bụi cỏ
+
+	
+
+Sprite 2D hiện tại
+
+
+
+
+Đá, vỏ sò, ghế, dù
+
+	
+
+Sprite 2D hiện tại
+
+
+
+
+Nhà cửa
+
+	
+
+Sprite nhiều lớp hoặc mesh đơn giản
+
+
+
+
+Hero, quái, NPC
+
+	
+
+Giữ nguyên sprite R5
+
+
+
+
+Biển
+
+	
+
+Plane + shader
+
+
+
+
+Bóng đổ
+
+	
+
+Hệ thống Shadow & Grounding hiện tại, nâng cấp theo cao độ
+
+
+
+
+Camera
+
+	
+
+Giữ góc nghiêng cố định
+
+3D đảm nhiệm cấu trúc không gian. 2D đảm nhiệm vẻ đẹp.
+
+4. Năm công nghệ giúp map có chiều sâu hơn
+① Multi-Level Terrain — địa hình nhiều tầng
+
+Đây là tính năng quan trọng nhất.
+
+Mặt cắt địa hình: nhân vật thực sự thay đổi cao độ khi di chuyển.
+
+Vẫn giữ gameplay lưới 2D nhưng mỗi ô có thêm dữ liệu:
+
+Height: cao độ.
+
+SurfaceID: mặt đất đang đứng.
+
+Walkable: khả năng di chuyển.
+
+Slope: độ dốc.
+
+Connection: kết nối giữa các tầng.
+
+Nếu sau này có cầu vượt và đường đi bên dưới cùng tọa độ X/Y, cần hỗ trợ nhiều SurfaceID trên cùng một ô.
+
+Không cần chuyển toàn bộ gameplay sang hệ thống physics 3D.
+
+② Depth Occlusion — che khuất theo không gian
+Đi phía sau cây
+Đi phía trước cây
+
+Nâng cấp sorting hiện tại để xử lý cả cao độ, chân nhân vật và mặt đất đang đứng. Với vách đá hoặc công trình phức tạp, sử dụng depth proxy hoặc occlusion mask.
+
+Khi nhân vật bị che quá nhiều, có thể làm mờ vật thể phía trước thay vì để người chơi mất dấu nhân vật.
+
+③ Controlled Parallax — chiều sâu theo camera
+
+Tách môi trường thành các lớp tiền cảnh, trung cảnh và hậu cảnh.
+
+Tuy nhiên, chỉ dùng parallax cho các lớp trang trí ngoài vùng gameplay, chẳng hạn đảo xa, mây, núi và tán lá tiền cảnh.
+
+Không áp dụng parallax tùy tiện cho cây, đá hoặc nền có collision, vì sẽ làm lệch hình ảnh với vị trí thực tế.
+
+④ Hand-Painted Lighting — ánh sáng trên art vẽ tay
+
+Tôi sẽ không sử dụng hệ thống directional light chiếu trực tiếp lên toàn bộ sprite như một vật thể 3D thông thường.
+
+Thay vào đó:
+
+Hiệu ứng
+
+	
+
+Cách làm
+
+
+
+
+Ánh sáng ban ngày
+
+	
+
+Giữ shading gốc của art
+
+
+
+
+Bóng cây, nhà, vách đá
+
+	
+
+Projected shadow theo cao độ
+
+
+
+
+Bóng tiếp xúc
+
+	
+
+Giữ hệ thống hiện tại
+
+
+
+
+Ánh sáng đèn, đuốc
+
+	
+
+Light mask mềm
+
+
+
+
+Ánh sáng xuyên tán cây
+
+	
+
+Texture mask chuyển động nhẹ
+
+
+
+
+Ngày và đêm
+
+	
+
+Global color grading có kiểm soát
+
+
+
+
+Ánh sáng skill
+
+	
+
+Local additive light
+
+
+
+
+Sương xa
+
+	
+
+Atmospheric overlay chọn lọc
+
+Không cần normal map cho toàn bộ asset. Chỉ thử nghiệm trên những bề mặt thực sự hưởng lợi như nước, đá hoặc kiến trúc.
+
+⑤ Vertex Animation — làm môi trường sống động
+
+Vertex shader nên dùng cho lá cây, cỏ, bụi và mặt nước. Chân cây hoặc gốc cỏ giữ cố định, phần ngọn chuyển động theo gió.
+
+Không sử dụng vertex displacement mạnh để tạo cao độ địa hình nếu collision và hệ thống di chuyển không cập nhật tương ứng.
+
+5. So sánh tiềm năng ba hướng
+2.5D hiện tại
+Full 3D
+Elevated 2.5D
+
+Giữ chất vẽ R5
+
+9.5
+
+7.5
+
+9.5
+
+Chiều sâu không gian
+
+7.5
+
+9.7
+
+9.2
+
+Cảm giác thám hiểm
+
+8.0
+
+9.5
+
+9.3
+
+Độ cozy
+
+9.3
+
+8.5
+
+9.5
+
+Tái sử dụng asset cũ
+
+10.0
+
+4.0
+
+8.5
+
+Thuận lợi sản xuất
+
+9.0
+
+5.5
+
+7.5
+
+Tiềm năng tổng thể
+
+8.8
+
+9.0
+
+9.4
+
+Điểm dự đoán về tiềm năng, chưa phải kết quả đo trên prototype thực tế.
+
+Elevated 2.5D sẽ không có khả năng xoay camera tự do
+
+Phản hồi mới nhất
+
+
+
+
+Nghĩ nhanh

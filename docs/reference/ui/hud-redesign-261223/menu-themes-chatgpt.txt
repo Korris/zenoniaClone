@@ -1,0 +1,270 @@
+không bảng chú thích.
+Chỉnh sửa
+ChatGPT đã nói:
+
+Tôi hiểu vì sao người chơi vẫn thích cuốn sổ ngang hơn hai concept vừa rồi. Cuốn sổ có cảm giác là một món đồ thực sự thuộc về nhân vật, còn Workbench và Astral Navigator vẫn mang cảm giác cửa sổ UI được trang trí theo chủ đề fantasy.
+
+Lần này tôi sẽ thiết kế từ một vật thể trong thế giới Asteria, thay vì bắt đầu từ hình dạng cửa sổ menu.
+
+4 đề tài mới cho Asteria
+
+01 — Astral Relic Case
+
+Chiếc vali cổ vật của nhà thám hiểm, làm từ da thuộc, khóa đồng và đá xanh ngọc. Khi mở, bên trong là các ngăn chứa trang bị, vật phẩm và những tấm thẻ chức năng có thể thay đổi bằng ma pháp.
+
+Thao tác: nắp mở nhanh, 7 huy hiệu chức năng nằm cố định trên cạnh vali; bấm trực tiếp để đổi nội dung.
+
+Bản sắc 9,5/10 · Tiện dụng 9,5/10
+
+02 — Celestial Scroll
+
+Một cuộn thiên thư có hai trục gỗ bọc đồng, giấy kem khắc chòm sao. Nội dung trên giấy được thay đổi bằng phép thuật thay vì lật từng trang.
+
+Thao tác: cuộn giấy bung ngang trong 180 ms, 7 con dấu chức năng nằm trên thanh điều hướng cố định.
+
+Bản sắc 9,3/10 · Tiện dụng 9,2/10
+
+03 — Astral Looking Glass
+
+Một chiếc gương ma pháp cổ đại, cho phép nhân vật nhìn vào không gian lưu trữ riêng của mình. Mặt gương có thể hiện ra trang bị, thú cưng, kỹ năng và các thông tin được ghi bằng ma pháp.
+
+Thao tác: mặt gương sáng lên khi mở, 7 viên đá khắc biểu tượng trên khung dùng để chuyển mục tức thời.
+
+Bản sắc 9,6/10 · Tiện dụng 8,8/10
+
+04 — Starbound Vault
+
+Một chiếc rương không gian thu nhỏ, được phong ấn bằng tinh thạch thiên văn. Khi mở khóa, chiếc rương hiện ra không gian chứa đồ lớn hơn kích thước vật lý của nó.
+
+Thao tác: khóa tinh thạch mở, các bảng chức năng xuất hiện bên trong; 7 huy hiệu đồng dùng để chuyển mục.
+
+Bản sắc 9,4/10 · Tiện dụng 9,0/10
+Tôi chọn Astral Relic Case
+
+Đây là hướng tôi đánh giá có khả năng cạnh tranh tốt nhất với cuốn sổ ngang đã dựng trong game.
+
+Khác với cuốn sổ vốn thiên về ghi chép, chiếc vali cổ vật có lý do tự nhiên để chứa vũ khí, trang bị, bình thuốc và các vật phẩm mà nhân vật thu thập trong hành trình qua 12 vùng Zodiac của Asteria.
+
+Nó cũng có thể trở thành một món đồ mang tính nhận diện riêng của game.
+
+Thiết kế ngoại hình
+#A66540
+
+Da thuộc
+
+#74452F
+
+Viền da
+
+#F5E4BD
+
+Lót kem
+
+#FFF1D3
+
+Nền ô đồ
+
+#D69B48
+
+Khóa đồng
+
+#279F9C
+
+Xanh ngọc
+
+#187A7C
+
+Bóng teal
+
+#563522
+
+Chữ nâu
+
+Vỏ vali da nâu khâu chỉ kem, các góc bọc đồng thau.
+
+Tay xách da, khóa cơ khí và bản lề thật.
+
+Huy hiệu ngôi sao Asteria trên mặt ngoài.
+
+Bên trong lót vải kem, các ngăn chứa đồ có độ sâu nhẹ.
+
+Không gáy sách, không chồng giấy, không bookmark.
+
+Không sử dụng navy hay vàng kim quá bóng.
+
+Bố cục Bag & Equipment
+
+Giữ ưu điểm lớn nhất của cuốn sổ ngang: Equipment và Bag xuất hiện đồng thời.
+
+Khu vực
+
+	
+
+Nội dung
+
+
+
+
+Cạnh trên vali
+
+	
+
+7 huy hiệu Profile, Bag, Skills, Pets, Mounts, Quests, Settings
+
+
+
+
+Ngăn trái
+
+	
+
+Nhân vật preview, 8 ô trang bị
+
+
+
+
+Ngăn trái phía dưới
+
+	
+
+Chi tiết vật phẩm và nút Use / Equip
+
+
+
+
+Ngăn phải
+
+	
+
+6 bộ lọc, Sort, lưới đồ 7×5
+
+
+
+
+Cạnh dưới
+
+	
+
+Tiền tệ, số trang và sức chứa túi
+
+
+
+
+Góc trên phải
+
+	
+
+Nút đóng
+
+Khi đổi mục, vỏ vali và bảy huy hiệu vẫn đứng yên. Chỉ nội dung bên trong thay đổi.
+
+Cảm giác mở và sử dụng
+
+Thao tác
+
+	
+
+Hiệu ứng
+
+	
+
+Thời gian
+
+
+
+
+Mở vali
+
+	
+
+Khóa đồng bật, nắp mở lên, nội dung xuất hiện đồng thời
+
+	
+
+180 ms
+
+
+
+
+Đổi mục
+
+	
+
+Huy hiệu được nhấn xuống, nội dung crossfade
+
+	
+
+90 ms
+
+
+
+
+Chọn item
+
+	
+
+Viền ô chuyển xanh ngọc
+
+	
+
+60 ms
+
+
+
+
+Đóng vali
+
+	
+
+Nắp khép và fade out
+
+	
+
+120 ms
+
+Không bắt người chơi chờ mở nắp mới được thao tác. Phím B, T, P, N vẫn mở trực tiếp mục tương ứng.
+
+PC và Mobile sử dụng cùng một thiết kế vali ngang. Mobile tăng vùng chạm và giảm khoảng trống trang trí, không thêm bước chọn trang con.
+
+So sánh với các thiết kế trước
+
+Sổ kẹp ngang hiện tại
+
+9.2
+
+Sổ kẹp đứng
+
+7.5
+
+Astral Navigator
+
+8.5
+
+Adventurer's Workbench
+
+8.6
+
+Celestial Scroll
+
+9.1
+
+Astral Looking Glass
+
+9.0
+
+Starbound Vault
+
+9.1
+
+Astral Relic Case
+
+9.5
+
+Điểm đánh giá chủ quan ở cấp độ concept, chưa phải kết quả kiểm thử trong Unity.
+Mockup — Astral Relic Case
+
+Tôi sẽ vẽ chiếc vali ở trạng thái mở, trên cảnh Sunshore, giữ nhân vật thỏ Mechanic, Equipment, lưới Bag và đầy đủ bảy mục chức năng. Ưu tiên cảm giác đây là một chiếc vali cổ vật thực sự, không phải cuốn sổ được thay lớp vỏ.
+
+Tự chấm mockup: 9,0/10. Chiếc vali có cá tính riêng, nhưng bản vẽ còn hơi nhiều phụ kiện, thiếu nút đóng X và lưới đồ mới có 7×4 thay vì 7×5; cần sửa những điểm này nếu người chơi duyệt concept.
+
+ChatGPT có thể mắc lỗi. Hãy kiểm tra thông tin quan trọng.

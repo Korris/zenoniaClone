@@ -211,7 +211,7 @@ namespace ZenoniaProto
             Add(new NetEvent { Type = NetEventType.BossDied, Id = m.NetId }, m.Feet, 0, true);
         }
 
-        /// <summary>Paper-doll data of a hero: art tier + enhance level of the weapon / offhand, art tier of armour / gloves / boots (255 = nothing worn).</summary>
+        /// <summary>What others see of a hero: art tier + enhance level of the weapon / offhand (255 = empty hand), the pet and the mount.</summary>
         public static NetAppearance AppearanceOf(HeroController h)
         {
             PlayerState p = h.Rpg;
@@ -221,26 +221,10 @@ namespace ZenoniaProto
                 WeaponTier = w != null ? (byte)ItemInfo.ArtTier(w) : (byte)255,
                 OffTier = o != null ? (byte)ItemInfo.ArtTier(o) : (byte)255,
                 EnhanceBand = (byte)(Mathf.Clamp(w != null ? w.enhance : 0, 0, 15) | (Mathf.Clamp(o != null ? o.enhance : 0, 0, 15) << 4)),
-                Flags = 0, // reserved: was the Mechanic blue-FX bit (key C, removed 16/11); kept so the wire layout of protocol 20 stays
                 PetId = PetConfig.WireId(p.PetId),
-                ArmorTier = WireTier(p.GetEquipped(Slots.Armor)),
-                GlovesTier = WireTier(p.GetEquipped(Slots.Gloves)),
-                BootsTier = WireTier(p.GetEquipped(Slots.Boots)),
-                HairStyle = h.NetHairStyle,
                 MountId = h.NetMountId,
-                HairColor = CharacterAppearanceData.ColorToWire(p.Appearance != null ? p.Appearance.hairColorIndex : -1), // 255 = not chosen: viewers pick from the name hash
-                OutfitColor = CharacterAppearanceData.ColorToWire(p.Appearance != null ? p.Appearance.outfitColorIndex : -1),
-                Headgear = (byte)(p.Appearance != null ? p.Appearance.equippedHeadgearId : 0),
-                Wings = (byte)Rpg.WingsCatalog.IdOf(p.GetEquipped(Rpg.Slots.Wings)),
-                FaceStyle = (byte)(p.Appearance != null ? Mathf.Clamp(p.Appearance.faceStyle, 0, CharacterAppearanceData.MaxFaceStyle) : 0),
-                EyeColor = CharacterAppearanceData.ColorToWire(p.Appearance != null ? p.Appearance.eyeColorIndex : -1), // 255 = the face's own iris colour
             };
         }
-
-        static byte WireTier(Item item) { return item != null ? (byte)ItemInfo.ArtTier(item) : (byte)255; }
-
-        /// <summary>Art tier from the wire (255 = nothing worn => -1).</summary>
-        public static int TierOfWire(byte b) { return b == 255 ? -1 : b; }
 
         /// <summary>Stub equipment items for HeroRenderer.SetEquipmentGear built from replicated appearance data (null = empty hand).</summary>
         public static void ItemsFromAppearance(NetAppearance a, string classId, out Item weapon, out Item offhand)

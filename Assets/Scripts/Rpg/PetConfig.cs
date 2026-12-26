@@ -17,7 +17,7 @@ namespace ZenoniaProto.Rpg
     /// </summary>
     public sealed class PetDef
     {
-        public string Id, TemplateId, Name, SkillName, ArtId, MonsterType;
+        public string Id, Name, SkillName, ArtId, MonsterType;
         public PetRarity Rarity;
         public PetPassive Passive;
         public double PassivePct, SkillPct;
@@ -38,16 +38,16 @@ namespace ZenoniaProto.Rpg
     /// Every pet fights by itself: a basic attack every 3 s for 10 % of a plain hit, and its skill every 20 s, only on the monster its owner hit in the last 2 s within
     /// 6 tiles (Shield: after the owner lost real HP and is at 70 % or less) (HeroController.Pet.cs). Pet hits use the owner's Atk: no combo, crit, pet bonus or on-hit,
     /// and never count toward the damage share. Levels (Pet Food) and stars (shards + gold) are PetGrowth's; the full V2 spec is docs/pet-system-design.md.
-    /// Frostfang King can also be had for 120 UR shards. Old durability pets (items "pet-spirit" / "pet-imp") become 1-star account pets (AccountPets.Migrate).
+    /// Frostfang King can also be had for 120 UR shards.
     /// The ORDER is the wire id (NetAppearance.PetId = index + 1) and must match PET_IDS in server-api/src/rpg/rpg-constants.js: append, never reorder.
     /// </summary>
     public static class PetConfig
     {
         public static readonly PetDef[] All =
         {
-            new PetDef { Id = "spirit", TemplateId = "pet-spirit", Name = "Spirit", ArtId = "spirit", Legacy = true, Flies = true, BasicFx = PetSkillKind.Lightning,
+            new PetDef { Id = "spirit", Name = "Spirit", ArtId = "spirit", Legacy = true, Flies = true, BasicFx = PetSkillKind.Lightning,
                 Passive = PetPassive.MaxHp, PassivePct = 0.05, Skill = PetSkillKind.Shield, SkillPct = 0.05, SkillName = "Spirit Shield", UnlockLevel = 5 },
-            new PetDef { Id = "imp", TemplateId = "pet-imp", Name = "Imp", ArtId = "imp", Legacy = true, Flies = true, BasicFx = PetSkillKind.Fire,
+            new PetDef { Id = "imp", Name = "Imp", ArtId = "imp", Legacy = true, Flies = true, BasicFx = PetSkillKind.Fire,
                 Passive = PetPassive.Damage, PassivePct = 0.03, Skill = PetSkillKind.Fire, SkillPct = 0.40, SkillName = "Fireball", Price = 3000 },
             new PetDef { Id = "frostSlime", Name = "Frost Slime", ArtId = "frostSlime", MonsterType = "frostSlime", Rarity = PetRarity.N, Melee = true,
                 Passive = PetPassive.MaxHp, PassivePct = 0.05, Skill = PetSkillKind.Shield, SkillPct = 0.05, SkillName = "Crystal Shell" },
@@ -89,16 +89,10 @@ namespace ZenoniaProto.Rpg
         /// <summary>Ice skills (Ice Goblin, Frostfang King): monsters slowed by 20 % for 2 s (bosses are immune).</summary>
         public const float IceSlowPct = 20f;
         public const int IceSlowMs = 2000;
-        /// <summary>Paid once per kind to an account that owned an old durability pet (its bonus went down): shards of that kind + gold.</summary>
-        public const int CompensationShards = 10, CompensationGold = 3000;
 
         public static PetDef Get(string id) { if (string.IsNullOrEmpty(id)) return null; foreach (PetDef d in All) if (d.Id == id) return d; return null; }
-        public static PetDef ByTemplate(string templateId) { foreach (PetDef d in All) if (d.TemplateId != null && d.TemplateId == templateId) return d; return null; }
         public static PetDef ByIndex(int i) { return i >= 0 && i < All.Length ? All[i] : null; }
         public static int IndexOf(PetDef d) { return System.Array.IndexOf(All, d); }
-
-        /// <summary>The pet an OLD item is (legacy durability pets, only met while migrating a save); null for anything else.</summary>
-        public static PetDef Of(Item item) { return item != null && item.slot == Slots.Pet ? ByTemplate(item.templateId) : null; }
 
         /// <summary>The passive at these stars (0 for no pet or 0 stars).</summary>
         public static double PassiveAt(PetDef d, int stars) { return d != null && stars >= 1 ? d.PassivePct * PetRules.StarFactor(stars) : 0.0; }

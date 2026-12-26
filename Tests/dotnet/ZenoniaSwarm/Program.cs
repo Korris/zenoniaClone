@@ -16,13 +16,12 @@ using NetEvent = ZenoniaProto.Net.NetEvent;
 /// (like the game client), decodes every delta snapshot against its own baseline ring and acks it, and runs a simple brain:
 /// fighters walk to the nearest monster in their snapshots and press attack, wanderers walk randomly and swing now and then, idlers stand still.
 ///   dotnet run -c Release -- --host 127.0.0.1 --port 7790 --key k --clients 200 --seconds 600 [--stagger-ms 40] [--mix 50:30:20] [--stats out.json]
-///        [--sim-latency MS --sim-jitter MS --sim-loss PCT] [--version N] [--hair vary|N] [--no-attack]
+///        [--sim-latency MS --sim-jitter MS --sim-loss PCT] [--version N] [--no-attack]
 /// --tokens FILE: one zone Hello token per line (server-api tickets for a zone run with --api-url, Tools/wanted-boss-crowd-playtest.ps1); the bot count is the line count.
 /// --goal X,Y: fighters attack the live monster nearest to that point (e.g. the wanted boss's spawn) and walk back to it when nothing lives within 260 units of it (a crowd waits for the boss to respawn instead of scattering after mobs).
 /// --map ID (with --goal): walk back to the goal along the map's corridors; --free-ring ID ...: print spawn tiles around a point and exit (Program.Map.cs).
 /// --formation (with --goal): fighters hold a slot on a ring around the target by class reach and attack from there (Program.Formation.cs).
 /// --no-attack: wanderers never swing (crowd look captures: Tools/net-hair-crowd-shots.ps1).
-/// --hair: head layer style each bot asks for after joining (InvOp.HairStyle); vary (default) = (index / 5) % 5, so every class gets all 5 styles; N = every bot N (0 = the original heads).
 /// </summary>
 static partial class Program
 {
@@ -31,7 +30,6 @@ static partial class Program
     sealed class Bot
     {
         public int Index;
-        public byte Hair;
         public Brain Brain;
         public NetManager Net;
         public NetPeer Peer;
@@ -93,7 +91,6 @@ static partial class Program
         int simLat = int.Parse(Arg(args, "--sim-latency", "0")), simJit = int.Parse(Arg(args, "--sim-jitter", "0")), simLoss = int.Parse(Arg(args, "--sim-loss", "0"));
         string statsPath = Arg(args, "--stats", null);
         int[] mix = Arg(args, "--mix", "50:30:20").Split(':').Select(int.Parse).ToArray();
-        string hair = Arg(args, "--hair", "vary");
         noAttack = Array.IndexOf(args, "--no-attack") >= 0;
         formation = Array.IndexOf(args, "--formation") >= 0;
         ReadPartyArgs(args);
@@ -111,7 +108,7 @@ static partial class Program
         for (int i = 0; i < n; i++)
         {
             int roll = i % 100;
-            var b = new Bot { Index = i, Hair = (byte)(hair == "vary" ? (i / 5) % 5 : int.Parse(hair)), Brain = roll < mix[0] ? Brain.Fighter : roll < mix[0] + mix[1] ? Brain.Wanderer : Brain.Idler, Token = tokens != null ? tokens[i] : key };
+            var b = new Bot { Index = i, Brain = roll < mix[0] ? Brain.Fighter : roll < mix[0] + mix[1] ? Brain.Wanderer : Brain.Idler, Token = tokens != null ? tokens[i] : key };
             var listener = new EventBasedNetListener();
             listener.PeerConnectedEvent += peer =>
             {
@@ -328,7 +325,6 @@ static partial class Program
                     b.HeroId = wm.HeroNetId; b.Epoch = wm.Epoch; b.Joined = b.EverJoined = true; b.PlayerId = wm.PlayerId;
                     if (InParty(b) && IsCleric(b)) b.CastFrom = -1;
                     OnPartyBotJoined(b);
-                    if (b.Hair != 0) { NetMessageWriter.InvAction(b.W, new InvActionMsg { ReqId = 1, Op = InvOp.HairStyle, ItemUid = "", Slot = b.Hair }); b.Peer.Send(b.W, NetProtocol.ChannelReliable, DeliveryMethod.ReliableOrdered); }
                 }
                 break;
             case NetOp.ZoneChanged: // a wanderer walked through a portal: same rules as the game client, no fade to wait for

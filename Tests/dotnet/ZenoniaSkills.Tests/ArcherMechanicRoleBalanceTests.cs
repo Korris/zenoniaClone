@@ -21,7 +21,7 @@ public class ArcherMechanicRoleBalanceTests
     public void BasicAttackRangesFollowTheRoles()
     {
         foreach (ComboHit h in ComboConfigs.ArcherHits) Assert.InRange(ArcherReach(h) / M, 7f, 8f);
-        foreach (ComboHit h in ComboConfigs.MechanicHits) Assert.InRange(h.Bolt.Range / M, 5.5f, 6.5f);
+        foreach (ComboHit h in ComboConfigs.HammerHits) { Assert.Null(h.Bolt); Assert.Equal(1f, (h.Reach + LockTargetRules.ReachSlack) / M); }
     }
 
     [Fact]
@@ -44,9 +44,9 @@ public class ArcherMechanicRoleBalanceTests
     public void ArcherWinsOneTargetMechanicWinsAPack(int level)
     {
         var a1 = RangedRoleDpsModel.Estimate("archer", ComboConfigs.ArcherHits, level, 1);
-        var m1 = RangedRoleDpsModel.Estimate("mechanic", ComboConfigs.MechanicHits, level, 1);
+        var m1 = RangedRoleDpsModel.Estimate("mechanic", ComboConfigs.HammerHits, level, 1);
         var a5 = RangedRoleDpsModel.Estimate("archer", ComboConfigs.ArcherHits, level, 5);
-        var m5 = RangedRoleDpsModel.Estimate("mechanic", ComboConfigs.MechanicHits, level, 5);
+        var m5 = RangedRoleDpsModel.Estimate("mechanic", ComboConfigs.HammerHits, level, 5);
         float single = a1.Total / m1.Total, pack = m5.Total / a5.Total;
         log.WriteLine("Lv " + level + "  1 target: Archer " + a1.Total.ToString("0") + " (basic " + a1.Basic.ToString("0") + ", skills " + a1.Skills.ToString("0") + ")  Mechanic " + m1.Total.ToString("0") + " (basic " + m1.Basic.ToString("0") + ", skills " + m1.Skills.ToString("0") + ")  Archer/Mechanic " + single.ToString("0.000"));
         log.WriteLine("        5 targets: Archer " + a5.Total.ToString("0") + " (basic " + a5.Basic.ToString("0") + ", skills " + a5.Skills.ToString("0") + ")  Mechanic " + m5.Total.ToString("0") + " (basic " + m5.Basic.ToString("0") + ", skills " + m5.Skills.ToString("0") + ")  Mechanic/Archer " + pack.ToString("0.000"));

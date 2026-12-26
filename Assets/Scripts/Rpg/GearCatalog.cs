@@ -72,8 +72,8 @@ namespace ZenoniaProto.Rpg
         {
             if ((mapId == "christmasHarbor2" || mapId == "christmasHarbor3") && npcId == "harborFinn") mapId = "christmasHarbor";
             if (!IsSeller(npcId) || MapOf(npcId) != mapId) return "Nobody sells that here";
-            HeadgearDef hat; WingsDef wings;
-            if (!Sells(npcId, entryIndex) && !HeadgearCatalog.TryShopHat(entryIndex, out hat) && !WingsCatalog.TryShopWings(entryIndex, out wings)) return "Not sold here"; // every blacksmith also sells the shop hats and the wings
+            HeadgearDef hat;
+            if (!Sells(npcId, entryIndex) && !HeadgearCatalog.TryShopHat(entryIndex, out hat)) return "Not sold here"; // every blacksmith also sells the shop hats
             if (distance > PotionShops.ReachUnits) return "Too far from the shop";
             return null;
         }

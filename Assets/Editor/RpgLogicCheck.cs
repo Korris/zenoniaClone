@@ -56,7 +56,7 @@ namespace ZenoniaProto.EditorTools
             p.Gold = 50; p.AddToInventory(wiz);
             PlayerState back = SaveSerializer.Restore(SaveSerializer.Parse(SaveSerializer.ToJson(SaveSerializer.Capture(p, true, 10f, 20f, false))));
             expect(back.Gold == 50 && back.Inventory.Count == 1 && back.GetEquipped("weapon").enhance == 1 && back.Atk == p.Atk, "rpg: save round-trip");
-            expect(SaveSerializer.Parse("{\"level\":3}") != null && SaveSerializer.Parse("not json") == null && SaveSerializer.Parse("{\"version\":9,\"level\":3}") == null, "rpg: old save tolerated, garbage / future version rejected");
+            expect(SaveSerializer.Parse("{\"level\":3}") == null && SaveSerializer.Parse("not json") == null && SaveSerializer.Parse("{\"version\":9,\"level\":3}") == null, "rpg: old / future version and garbage rejected");
             SaveData bosses = SaveSerializer.Parse(SaveSerializer.ToJson(SaveSerializer.Capture(p, true, 10f, 20f, false, 0, null, new System.Collections.Generic.List<string> { "frostfangDen" })));
             expect(bosses.defeatedBossMaps.Count == 1 && bosses.defeatedBossMaps[0] == "frostfangDen" && !bosses.bossDefeated, "rpg: defeated boss maps round-trip, apart from the king's flag");
             expect(SaveSerializer.Parse("{\"level\":3}").defeatedBossMaps.Count == 0, "rpg: an old save has no defeated boss maps");

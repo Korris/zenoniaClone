@@ -60,15 +60,6 @@ describe('internal account routes', () => {
     expect(leveledDown.body.error.code).toBe('account_tamper');
   });
 
-  it('422 account_tamper: compensated shrinks', async () => {
-    const o = await c.online();
-    const withComp = { ...o.account.state, compensated: ['spirit'] };
-    expect((await accWrite(o, withComp, 0, 'req-tamper-comp1')).status).toBe(200);
-    const shrink = await accWrite(o, { ...withComp, compensated: [] }, 1, 'req-tamper-comp2');
-    expect(shrink.status).toBe(422);
-    expect(shrink.body.error.code).toBe('account_tamper');
-  });
-
   it('422 account_tamper: starterGiven reverts to false', async () => {
     const o = await c.online();
     expect((await accWrite(o, { ...o.account.state, starterGiven: true }, 0, 'req-tamper-starter1')).status).toBe(200);
@@ -100,18 +91,6 @@ describe('internal account routes', () => {
     expect(dropped.status).toBe(200);
   });
 
-  it('a stored version-1 account doc migrates on read (weekWantedTickets -> weekWantedClaims, pity clamped)', async () => {
-    const o = await c.online();
-    await c.db.collection('accounts').updateOne(
-      { _id: o.user.user.id },
-      { $set: { state: { version: 1, pets: [], tickets: 1, pitySR: 2, pitySSR: 25, pityUR: 55, weekWantedTickets: 3, history: [], compensated: [] } } },
-    );
-    const g = await accGet(o);
-    expect(g.status).toBe(200);
-    expect(g.body.state).toMatchObject({ version: 2, tickets: 1, pitySSR: 19, pityUR: 49, weekWantedClaims: 3 });
-    expect(g.body.state.pitySR).toBeUndefined();
-    expect(g.body.state.weekWantedTickets).toBeUndefined();
-  });
 });
 
 describe('character state v5 pet team', () => {

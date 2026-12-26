@@ -82,6 +82,10 @@ namespace ZenoniaProto
             p.pierced.Clear();
             p.reach = Mathf.Max(1f, bolt.Range - rangeCut);
             p.life = p.reach / bolt.Speed;
+            p.launchOffset = bolt.Style==BoltStyle.HolyArrow && AstralKinDemo.DeerLotus(src,out Vector2 lotus)
+                ? lotus - pos - Vector2.up*VisualLift
+                : bolt.Style==BoltStyle.Arrow && AstralKinDemo.FoxBowNock(src,out Vector2 bow) // fox Archer: drawn from the bow's arrow rest
+                ? bow - pos - Vector2.up*VisualLift : Vector2.zero;
             p.homeZone = Zone.Main;
             if (!fx) { p.vfx = null; p.gameObject.SetActive(true); return p; } // headless: hitbox only
             p.sr.sprite = art; p.glow.sprite = art;
@@ -100,7 +104,7 @@ namespace ZenoniaProto
                 p.transform.position = Vector3.zero;
                 p.transform.rotation = Quaternion.identity;
                 p.gameObject.SetActive(true);
-                var at = new Vector2(pos.x, pos.y + VisualLift);
+                var at = p.DrawnBolt;
                 if (bolt.Style == BoltStyle.Arcane && WizardAttackLightFx.Active)
                 {
                     if (p.ice == null) p.ice = new WizardAttackLightFx.Rig(p.transform);
@@ -166,6 +170,11 @@ namespace ZenoniaProto
         /// <summary>Battlemage: the bolt is still within PunchReach of the fist (the direct punch landed, Strike's +20 %), for the impact picture.</summary>
         bool FistLanded { get { return def.PunchReach > 0f && reach - life * def.Speed <= def.PunchReach; } }
 
+        // Blend just the rendered bolt from the deer lotus onto the simulated path.
+        Vector2 launchOffset;
+        Vector2 DrawnBolt => pos + Vector2.up*VisualLift +
+            launchOffset*Mathf.Clamp01(1f-(reach-life*def.Speed)/48f);
+
         void Update()
         {
             Zone.Enter(homeZone);
@@ -184,7 +193,7 @@ namespace ZenoniaProto
                           {
                               bool blast = def.ExplodeRadius > 0f;
                               if (blast) ExplodeVisuals(); else HitFx(false);
-                              player.TakeDamage(Mathf.CeilToInt(player.MaxHp * (blast ? .135f : .067f)));
+                              player.TakePracticeHit(src.PracticeComboDamage(player)); // sparring bot bolt: ATK x its combo step multiplier vs the player's DEF
                               gameObject.SetActive(false);
                               return;
                           }
@@ -204,13 +213,13 @@ namespace ZenoniaProto
             if (!NetMode.RendersFx) return;
             if (vfx != null)
             {
-                transform.position = new Vector3(pos.x, pos.y + VisualLift, 0f);
+                transform.position = DrawnBolt;
                 Animate();
                 return;
             }
             if (def.Style != BoltStyle.Sprite)
             {
-                var at = new Vector2(pos.x, pos.y + VisualLift);
+                var at = DrawnBolt;
                 if (def.Style == BoltStyle.Arrow) { if (arrowRig != null) arrowRig.Tick(at, dt); }
                 else if (def.Style == BoltStyle.Arcane) { if (ice != null && IceLight) ice.Tick(at, dt); else arcane.Tick(at, dt); } else if (HolyLight && holy != null) holy.Tick(at); else if (TechLight && tech != null) tech.Tick(at); else streak.Tick(at, dt);
                 return;

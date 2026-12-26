@@ -16,16 +16,17 @@ namespace ZenoniaProto
         const float W = RoHud.WantedW, H = RoHud.WantedH, Face = 64f, TextX = 86f;
         static readonly Color Coral = RoSoftTheme.Hex("#D0505E");
 
-        readonly RectTransform root, body; // body = the card + respawn pill, slid off to the right when folded
-        readonly Image face;
-        readonly Text bossName, level, mapName, respawn;
-        readonly GameObject respawnPill; // "Respawns 18:24" capsule with the clock under the card (mockup panel 9), only while the boss is down
+        RectTransform root, body; // body = the card + respawn pill, slid off to the right when folded
+        Image face;
+        Text bossName, level, mapName, respawn;
+        GameObject respawnPill; // "Respawns 18:24" capsule with the clock under the card (mockup panel 9), only while the boss is down
         string shownType;
         int shownSecond = -1;
         WantedPhase shownPhase = (WantedPhase)(-1);
 
         public RoHudWanted(RectTransform safe)
         {
+            if (AstralHud.On) { BuildAstral(safe); return; } // Astral Compass card: RoHudWanted.Astral.cs
             root = RoHud.Box(safe, "RoHudWanted", RoHud.TopRight, -(RoHud.Margin + W * 0.5f), -(RoHud.WantedTop + 8f + H * 0.5f), W, H);
             body = UiKit.Fill(root, "Body");
             bodyGroup = body.gameObject.AddComponent<CanvasGroup>();

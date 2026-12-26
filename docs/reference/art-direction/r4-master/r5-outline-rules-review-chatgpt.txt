@@ -1,0 +1,773 @@
+Không vẽ ảnh.
+Đã xử lý trong 23s
+ChatGPT đã nói:
+
+Tôi duyệt R5 làm chuẩn viền chính thức cho ASTERIA — Cozy Storybook V4.0. Việc giữ R4 làm chuẩn chất vẽ, màu sắc, shading và lấy R5 làm chuẩn viền là quyết định đúng. Không cần thay đổi tên style hay nâng lên V5.
+
+Tôi đã đọc toàn bộ file world-art-direction-rules.md, kiểm tra sheet R5 và ảnh đối chiếu R4 | R5. Có một số điểm cần sửa trước khi dùng file này làm luật chung để sản xuất toàn bộ hero, quái, NPC, pet và mount.
+
+Ba vấn đề quan trọng nhất:
+
+Bảng độ dày viền đang dùng chiều cao master 1100 px, trong khi mỗi nhân vật trong sheet R5 thực tế chỉ cao khoảng 380 px. Cần chuẩn hóa theo tỷ lệ chiều cao nhân vật.
+
+Quy tắc lost edge ở đỉnh tai và đỉnh tóc đang mâu thuẫn với chính cải tiến thành công của R5.
+
+Bảng màu viền hiện tại vẫn thiên về màu viền mềm của R4, chưa phân biệt màu viền silhouette R5 với màu nét phân chia vật liệu bên trong. 
+world-art-direction-rules(20261224-150905).md
+
+1. Đo lại độ dày viền R5
+
+Tôi kiểm tra kích thước ảnh gốc và lấy mẫu pixel ngang qua các vùng tai, tóc, đuôi và giày. Kết quả dưới đây là khoảng ước lượng của nét viền hữu hình, không tính toàn bộ vùng bóng tối sát viền.
+
+Sheet R5 thực tế
+1254 × 1254
+px · Lưới 3 × 3
+Chiều cao idle R5
+~380 px
+Tính cả tai, không tính nền
+Minh họa quy cách viền ở cỡ sprite master khoảng 380 px, không phải ảnh sprite gốc.
+
+Vùng đo trên R5
+
+	
+
+Độ dày ước lượng
+
+
+
+
+Viền ngoài tai
+
+	
+
+3–5 px
+
+
+
+
+Viền ngoài tóc
+
+	
+
+3–5 px
+
+
+
+
+Viền đuôi bông
+
+	
+
+2–4 px
+
+
+
+
+Viền ngoài áo
+
+	
+
+2–4 px
+
+
+
+
+Viền giày và đế
+
+	
+
+3–5 px
+
+
+
+
+Viền ngoài vũ khí
+
+	
+
+2–4 px
+
+
+
+
+Nét phân chia vật liệu
+
+	
+
+1–3 px
+
+
+
+
+Nét chi tiết nhỏ
+
+	
+
+0,5–1,5 px
+
+Đối chiếu với bảng luật hiện tại
+
+Vị trí
+
+	
+
+Luật cũ (H1100)
+
+	
+
+Đề xuất (H1100)
+
+
+
+
+Viền ngoài vùng khuất sáng
+
+	
+
+7–10 px
+
+	
+
+9–14 px
+
+
+
+
+Viền ngoài thường
+
+	
+
+5–8 px
+
+	
+
+6–12 px
+
+
+
+
+Viền ngoài vùng sáng
+
+	
+
+1–4 px
+
+	
+
+4–9 px
+
+
+
+
+Nét phân chia vật liệu
+
+	
+
+3–5 px
+
+	
+
+3–9 px
+
+
+
+
+Nét chi tiết bên trong
+
+	
+
+1–3 px
+
+	
+
+1,5–4,5 px
+
+
+
+
+Lost edge
+
+	
+
+0–1 px
+
+	
+
+Giữ, có điều kiện
+
+Các số quy đổi đã được làm tròn để dễ áp dụng trong production.
+
+Lưu ý quan trọng: Ảnh R4 | R5 cho thấy sự khác biệt về độ đậm viền thực tế lớn hơn mức 5–8% ở một số vị trí, đặc biệt là tai và đuôi. Vì vậy, không nên ghi 5–8% như một thông số đo chính xác. Đó là yêu cầu khi tạo R5, không phải kết quả đo được từ R5.
+
+2. Mục 3 hoàn chỉnh đã sửa
+
+Đoạn Markdown dưới đây có thể thay thế toàn bộ mục 3 hiện tại.
+
+Chưa có tiêu đề
+3. Viền: Soft Colored Contour — R5 Standard
+3.1. Nguyên tắc chung
+
+Có viền, chọn lọc, màu theo vật liệu, độ dày và độ đậm thay đổi theo ánh sáng, hình khối và mức độ quan trọng của silhouette.
+
+Chuẩn viền chính thức: Mechanic V4 R5 (24/12/2026).
+
+R4 là chuẩn chất vẽ, màu sắc, shading, tỉ lệ và mật độ chi tiết.
+
+R5 là chuẩn độ dày, độ đậm, phân cấp và khả năng đọc rõ của viền.
+
+Không quay lại viền đen hoặc viền tối đồng đều của style cũ.
+
+Không quay lại viền quá nhạt của R4 tại các vùng silhouette quan trọng.
+
+Viền phải giúp nhân vật nổi bật vừa đủ trên map nhưng không tạo cảm giác sticker dán lên môi trường.
+
+Khi số liệu và hình tham chiếu mâu thuẫn, ưu tiên hình R5 và kết quả trong gameplay thực tế.
+
+Test mù trong game: R5 đạt 9,5 so với R4 đạt 9,1; R5 đạt 9,3 so với bản gốc cũ đạt 8,6.
+
+3.2. Độ dày viền
+
+H_sprite = chiều cao thực tế của nhân vật idle-down, tính từ điểm cao nhất của tai / tóc / sừng đến đế giày, không tính nền, khoảng trống của ô, vũ khí nhô cao hoặc bóng đất.
+
+H_sprite khác với H giải phẫu ở mục 2.
+
+Sheet Mechanic R5 tham chiếu có kích thước 1254 × 1254 px, lưới 3 × 3; chiều cao nhân vật idle khoảng 380 px.
+
+Vị trí	R5 master H380	Quy đổi H1100	Gameplay H200
+Viền ngoài vùng khuất sáng	3–5 px	9–14 px	1,6–2,6 px
+Viền ngoài thường	2–4 px	6–12 px	1,1–2,1 px
+Viền ngoài vùng nhận sáng	1,5–3 px	4–9 px	0,8–1,6 px
+Nét phân chia vật liệu	1–3 px	3–9 px	0,5–1,6 px
+Nét chi tiết bên trong	0,5–1,5 px	1,5–4,5 px	0,3–0,8 px
+Lost edge	0–0,5 px	0–1 px	Gần như mất
+
+Các số liệu là khoảng ước lượng từ ảnh raster R5 và quy định sản xuất, không phải số đo từ layer nét vẽ gốc.
+
+Công thức quy đổi:
+
+Độ dày mới = Độ dày R5 × H_sprite mới / 380
+
+Đo độ dày theo phương vuông góc với đường viền.
+
+Không tính vùng anti-alias hoặc bóng tạo khối thành độ dày viền.
+
+Không lấy kích thước canvas hoặc kích thước ô sprite làm chiều cao nhân vật.
+
+Độ phân giải màn hình 1080p không tự quyết định độ dày viền; phải xét chiều cao nhân vật thực tế sau camera zoom.
+
+Khoảng độ dày trên là định hướng, không ép mọi đoạn viền đạt cùng một số px.
+
+3.3. Phân cấp viền
+
+Ba cấp nét chính:
+
+Outer contour: silhouette ngoài, rõ nhất, bảo đảm nhận diện nhân vật khi thu nhỏ.
+
+Structural contour: đường phân chia vật liệu, các lớp trang phục và vùng chồng khối; nhẹ hơn silhouette.
+
+Detail line: đường may, hoa văn, nếp nhỏ, lọn tóc; mảnh và mềm nhất.
+
+Không dùng độ dày hoặc độ đậm của outer contour cho toàn bộ chi tiết bên trong.
+
+Viền ngoài thường phải có sức nặng thị giác lớn hơn nét chi tiết bên trong, nhưng không được tạo thành một vòng tối đồng nhất bao quanh sprite.
+
+3.4. Viền cục bộ theo bộ phận
+Bộ phận	Quy định
+Tai / sừng	Giữ silhouette liên tục, rõ cả trên vùng nền sáng. Đỉnh tai được sáng hơn nhưng không xóa viền.
+Tóc	Viền ngoài rõ, giữ các lọn tóc lớn. Nét chia lọn bên trong nhẹ hơn rõ rệt.
+Mặt / má	Viền mềm, sáng hơn tóc và trang phục. Không tạo viền tối cứng quanh khuôn mặt.
+Đuôi / lông	Giữ hình khối bông mềm, viền có biến thiên, không làm mất silhouette trên cát hoặc tuyết.
+Áo / áo choàng	Viền theo lớp vật liệu và nếp gấp lớn; không viền đậm từng hoa văn.
+Găng / tay	Giữ rõ hình bàn tay và vùng tiếp xúc với vũ khí.
+Giày / đế giày	Giữ rõ silhouette và mặt dưới để đọc dáng bước, phân biệt hai chân.
+Vũ khí	Viền ngoài đủ rõ để nhận diện hình dáng; phân biệt cạnh kim loại bắt sáng với vùng khuất.
+Mắt / biểu cảm	Giữ nét rõ cần thiết cho biểu cảm anime; không áp độ dày outer contour cho toàn bộ nét mặt.
+
+R5 là chuẩn mặc định và cũng là giới hạn tham chiếu về sức nặng thị giác của viền hero.
+
+Nếu một vùng vẫn chìm trong gameplay, cho phép thử tăng độ đậm cục bộ khoảng 3–5% ở tai, tóc, đuôi hoặc giày, sau đó kiểm tra A/B trong game.
+
+Không mặc định cộng thêm 3–5% lên tất cả sprite R5. Không tăng độ dày hoặc độ đậm toàn thân chỉ để xử lý một vùng bị chìm.
+
+3.5. Màu viền theo vật liệu
+
+Viền phải cùng họ màu với vật liệu hoặc nghiêng về nâu ấm, nâu đỏ, tím mận ấm tại vùng khuất.
+
+Phân biệt màu viền ngoài và màu nét bên trong.
+
+Vật liệu	Outer contour tham chiếu	Structural / detail line tham chiếu
+Tóc hồng	#813B3C – #A65360	#A36B79 – #B76F82
+Da / tai	#985052 – #B66F68	#B08070
+Da thuộc	#633A32 – #805640	#805640 – #965D45
+Kim loại vàng	#79502F – #946239	#A47A43
+Vải xanh	#414B70 – #505D91	#657BAA
+Vải tím	#51364F – #62436F	#796173
+Vải xanh rêu	#414D3A – #52634C	#697D5C
+Lông kem / trắng	#99545A – #AD7778	#BC8F80
+Thép bạc	#4E596F – #68738C	#8792A4
+Khe khuất sâu	#50333A – #59404D	Theo vật liệu
+
+Các mã màu là palette hướng dẫn, không phải bảng màu bắt buộc hoặc bảng trích xuất chính xác từ R5.
+
+Vật liệu có màu khác như tóc xanh Warrior, tóc tím Battlemage phải dùng viền cùng họ màu của vật liệu đó. Không áp màu nâu đỏ của Mechanic lên toàn bộ các class.
+
+Vùng nhận sáng: viền sáng hơn, mảnh hơn, nhưng vẫn đọc được silhouette.
+
+Vùng khuất sáng: viền tối hơn và có thể dày hơn.
+
+Không dùng đen thuần #000000 làm outer contour.
+
+Không dùng một mã màu viền duy nhất cho toàn bộ nhân vật.
+
+Không tạo viền kép, viền phát sáng, halo hoặc stroke hậu kỳ đồng đều quanh sprite.
+
+3.6. Lost edge — chọn lọc
+
+Lost edge là giảm hoặc hòa nét viền vào mảng màu lân cận tại vị trí không làm mất thông tin hình khối.
+
+Cho phép:
+
+Mép má tiếp xúc với tóc sáng.
+
+Lọn tóc bên trong vùng nhận sáng.
+
+Mép vải sáng hoặc cạnh kim loại bắt sáng.
+
+Các vùng vật liệu tiếp giáp có độ tương phản màu đủ rõ.
+
+Một số đoạn rất ngắn của lông nhận sáng nếu silhouette vẫn đọc tốt.
+
+Không cho phép mất viền tại:
+
+Silhouette chính của tai, sừng và tóc.
+
+Đuôi bông trên nền cát, tuyết hoặc nền sáng.
+
+Đế giày và các vùng cần đọc dáng chân.
+
+Silhouette chính của vũ khí.
+
+Vùng tay cầm vũ khí và các điểm chồng khối quan trọng.
+
+Giữ rõ dưới tóc, dưới cằm, nếp áo lớn, găng, đế giày, mặt dưới vũ khí và các lớp vật liệu chồng nhau.
+
+Lost edge không phải mục tiêu bắt buộc về số lượng hoặc phần trăm. Không cố tạo lost edge nếu làm giảm độ đọc rõ của nhân vật.
+
+3.7. Quan hệ viền trong toàn thế giới
+
+Mọi asset cùng sử dụng ngôn ngữ Soft Colored Contour, nhưng có phân cấp theo vai trò thị giác.
+
+Bảng tham chiếu tại camera gameplay hiện hành, hero cao khoảng 200 px trên ảnh 1080p:
+
+Loại	Viền ngoài thông thường
+Hero	1,1–2,1 px
+NPC	0,9–1,8 px
+Quái thường	0,8–1,6 px
+Elite / boss	1,2–2,5 px
+Pet	0,6–1,3 px
+Mount	0,9–2,0 px
+Prop tương tác	0,6–1,3 px
+Cây, bụi, đá	0,3–1,2 px
+Cát, cỏ nền, nước	Không viền cứng
+
+Các khoảng trên là định hướng sản xuất theo camera và vai trò thị giác, không phải giới hạn tuyệt đối cho mọi asset.
+
+Thứ bậc thị giác:
+
+Hero phải dễ nhận diện và có sức nặng thị giác cao hơn quái thường khi đứng cạnh nhau.
+
+Quái thường cùng chất viền với hero nhưng thường ít nét chi tiết bên trong hơn.
+
+Không bắt buộc mọi quái có viền mảnh hơn hero theo số px tuyệt đối.
+
+Elite / boss được phép có viền tương đương hoặc mạnh hơn hero để thể hiện mức độ nguy hiểm.
+
+NPC, pet và mount phải giữ silhouette rõ nhưng không cạnh tranh thị giác không cần thiết với hero.
+
+Prop và môi trường có viền nhẹ hơn hoặc được hòa vào khối màu tự nhiên.
+
+Quái KHÔNG bỏ viền. Không giảm viền hàng loạt theo một tỷ lệ cố định. Chỉ sửa các đoạn quá tối, quá dày, quá đều hoặc lệch chất vẽ khi kiểm tra cạnh hero R5 trong game.
+
+3.8. Đồng nhất viền giữa các frame
+
+Cùng nhân vật, cùng vật liệu phải giữ cùng họ màu viền giữa các frame.
+
+Không để idle, walk, attack, cast hoặc các hướng quay sử dụng những chuẩn viền khác nhau.
+
+Không để viền dày lên hoặc mỏng đi bất thường khi nhân vật đổi tư thế.
+
+Biến thiên viền chỉ phục vụ ánh sáng, góc nhìn, hình khối và chồng lớp.
+
+Không làm nét bên trong tối hơn chỉ vì nhân vật đang thực hiện động tác chiến đấu.
+
+Khi phát animation, không được có hiện tượng nhấp nháy viền, nhảy màu hoặc thay đổi sức nặng silhouette giữa các frame.
+
+Sau khi tách nền, giữ anti-alias sạch, không sót magenta, không mất các đoạn viền mảnh.
+
+3.9. Nghiệm thu viền
+
+Kiểm tra cả ảnh master phóng to và ảnh gameplay thực tế.
+
+Bắt buộc kiểm tra trên nền sáng, nền trung gian, nền tối và nền có nhiều chi tiết; kiểm tra khi đứng cạnh quái, NPC và prop.
+
+Tiêu chí duyệt:
+
+Silhouette rõ, nhận diện được tai, tóc, vũ khí và dáng chân.
+
+Viền mềm, có màu, không đen và không đồng đều.
+
+Khuôn mặt vẫn sáng, thân thiện, không bị nét tối lấn át.
+
+Chi tiết bên trong không gây nhiễu khi thu nhỏ.
+
+Không có cảm giác sticker dán lên map.
+
+Hero và quái cùng một ngôn ngữ mỹ thuật.
+
+Không nhấp nháy viền khi chạy animation.
+
+Chất viền tương đương R5 trong gameplay.
+
+Mục tiêu Soft Colored Contour ≥ 9/10.
+
+Kết quả trong gameplay quyết định. Không chỉnh viền chỉ để đạt một con số px nếu hình ảnh đã đạt chuẩn R5.
+
+3. Những chỗ khác trong file cần sửa
+
+Tôi tìm thấy 10 vị trí cần cập nhật để tránh AI hoặc họa sĩ đọc luật rồi vô tình quay lại chuẩn viền R4.
+
+Vị trí
+
+	
+
+Mức độ
+
+	
+
+Nội dung cần sửa
+
+
+
+
+Đầu file – dòng 6
+
+	
+
+Cao
+
+	
+
+Đổi “Mẫu gốc duy nhất” thành hai chuẩn tham chiếu: R4 cho chất vẽ, R5 cho viền.
+
+
+
+
+Đầu file – dòng 8
+
+	
+
+Cao
+
+	
+
+Ghi 5–8% là yêu cầu thiết kế ban đầu, không phải kết quả đo.
+
+
+
+
+Đầu file – dòng 15
+
+	
+
+Cao
+
+	
+
+Khi lệch về viền ưu tiên R5; các yếu tố khác ưu tiên R4.
+
+
+
+
+Đầu file – dòng 16
+
+	
+
+Cao
+
+	
+
+Bắt buộc gửi thêm ảnh R5 khi tạo asset mới.
+
+
+
+
+Mục 4 – bảng màu
+
+	
+
+Cao
+
+	
+
+Tách màu cuối của ramp vật liệu khỏi màu outer contour.
+
+
+
+
+Mục 6 – dòng 165
+
+	
+
+Trung bình
+
+	
+
+Đổi “cùng ngôn ngữ R4 (viền, màu, khối)” thành “màu và khối R4, viền R5”.
+
+
+
+
+Mục 8 – dòng 182
+
+	
+
+Cao
+
+	
+
+Master từng class phải theo R4 về chất vẽ và R5 về viền.
+
+
+
+
+Mục 9 – nghiệm thu
+
+	
+
+Cao
+
+	
+
+Bổ sung kiểm tra viền R5 và tính đồng nhất giữa các frame.
+
+
+
+
+Mục 10 – prompt mẫu
+
+	
+
+Cao
+
+	
+
+Sửa yêu cầu lost edge và bổ sung kiểm tra R5 trước khi xuất.
+
+
+
+
+Mục 11 – P2, P4
+
+	
+
+Cao
+
+	
+
+Đồng bộ hero theo R4 + R5; quái chỉ chỉnh chọn lọc sau khi so với R5.
+
+Các vị trí trên nằm trong phần định nghĩa nguồn tham chiếu, palette, sprite sheet, nghiệm thu và lộ trình sản xuất của file hiện tại. 
+world-art-direction-rules(20261224-150905).md
+ 
+world-art-direction-rules(20261224-150905).md
+ 
+world-art-direction-rules(20261224-150905).md
+ 
+world-art-direction-rules(20261224-150905).md
+
+3.1. Sửa phần đầu file
+
+Thay phần xác định chuẩn tham chiếu bằng:
+
+Chưa có tiêu đề
+
+Chuẩn chất vẽ: Mechanic V4 R4 — màu sắc, shading, tỉ lệ, hình khối và mật độ chi tiết.
+
+Chuẩn viền: Mechanic V4 R5 — độ dày, độ đậm, màu viền ngoài, phân cấp nét và độ đọc rõ trong gameplay.
+
+R4 và R5 là hai chuẩn bổ trợ của cùng một style ASTERIA — Cozy Storybook V4.0, không phải hai style khác nhau.
+
+Khi mâu thuẫn về viền, R5 thắng. Khi mâu thuẫn về các yếu tố mỹ thuật khác, R4 thắng. Kết quả nghiệm thu trong game có quyền quyết định cuối cùng.
+
+Số liệu trong file là khoảng ước lượng từ ảnh raster hoặc quy định sản xuất, không phải số đo từ layer gốc.
+
+Mọi prompt vẽ phải gửi kèm file luật này, R4 master, R5 sheet và ảnh thiết kế gốc của asset.
+
+3.2. Sửa mục 4 — Warm Storybook Palette
+
+Không cần đổi toàn bộ palette R4. Chỉ sửa câu mở đầu của bảng ramp.
+
+Hiện tại: Highlight → sáng → trung gian → bóng → tối / viền.
+
+Sửa thành: Highlight → sáng → trung gian → bóng → bóng sâu / nét phân chia vật liệu.
+
+Bổ sung: “Màu outer contour không mặc định lấy màu cuối của ramp. Màu viền ngoài tuân thủ mục 3.5 — R5 Standard.”
+
+Điều này tránh việc AI lấy màu #A36B79 làm viền ngoài toàn bộ tóc hồng, khiến nhân vật quay lại viền nhạt như R4.
+
+3.3. Sửa mục 9 — Nghiệm thu
+
+Giữ nguyên trọng số hiện tại, không cần thay hệ thống chấm điểm. Đổi tiêu chí Soft Colored Contour thành Soft Colored Contour — R5 Standard (10%).
+
+Bổ sung điều kiện riêng: viền phải đạt tối thiểu 9/10 khi duyệt master hero mới, bên cạnh ngưỡng tổng hiện hành.
+
+Trong checklist, thay “Có lost edge và phân cấp viền” bằng “Phân cấp viền đúng R5, lost edge có chọn lọc, không mất silhouette quan trọng”.
+
+Kiểm tra thêm animation thực tế, không chỉ ảnh từng frame.
+
+3.4. Thay toàn bộ prompt mẫu mục 10
+Chưa có tiêu đề
+
+Đọc và tuân thủ world-art-direction-rules.md trước khi làm.
+
+Tuân thủ ASTERIA — Cozy Storybook Hand-Painted Soft Cel V4.0.
+
+Lấy ảnh Mechanic V4 R4 đính kèm làm chuẩn chất vẽ, màu sắc, shading, hình khối và mật độ chi tiết. Lấy sheet Mechanic V4 R5 đính kèm làm chuẩn độ dày, độ đậm, phân cấp và màu viền ngoài.
+
+Vẽ [TÊN ASSET / TƯ THẾ / HƯỚNG], giữ nguyên thiết kế và đặc điểm nhận diện theo ảnh gốc.
+
+Hero chibi khoảng 2,6 đầu, không tính tai / sừng. Mắt anime lớn, hình khối đầy đặn, chất vẽ tay, màu ấm dịu có chiều sâu.
+
+Soft Colored Contour đúng R5: viền ngoài rõ nhưng mềm, màu theo vật liệu, có phân cấp giữa silhouette, nét cấu trúc và nét chi tiết. Giữ rõ viền tai, tóc, đuôi, giày và vũ khí. Vùng nhận sáng được dùng viền nhẹ hơn nhưng không làm mất silhouette. Lost edge chỉ dùng chọn lọc tại các vùng không ảnh hưởng độ đọc rõ.
+
+Không tăng viền quá sức nặng thị giác của R5. Không quay lại viền quá nhạt của R4 hoặc viền tối cứng của style cũ. Không áp màu viền của Mechanic lên các vật liệu khác màu.
+
+Đổ bóng 3 tầng + highlight, không viền đen, không bóng nhựa, không blur, không tự ý thêm phụ kiện.
+
+Giữ đúng cỡ đầu, tỉ lệ, tư thế, pivot, đường chân, màu vật liệu và sức nặng viền giữa các frame.
+
+Nền phẳng #FF00FF tuyệt đối, không bóng đất, không chữ, không đường lưới, nhân vật nguyên vẹn và chừa lề theo quy cách sheet.
+
+Tự kiểm tra chất vẽ theo R4, viền theo R5, độ đồng nhất giữa các frame và khả năng đọc rõ ở cỡ gameplay trước khi xuất.
+
+Mục tiêu tổng thể ≥ 9/10; Soft Colored Contour ≥ 9/10.
+
+4. Những phần không cần sửa
+
+Hạng mục
+
+	
+
+Quyết định
+
+
+
+
+Tỉ lệ chibi
+
+	
+
+Giữ R4
+
+
+
+
+Thiết kế 6 class
+
+	
+
+Giữ nguyên
+
+
+
+
+Warm Storybook Palette
+
+	
+
+Giữ màu vật liệu
+
+
+
+
+Hand-Painted Soft Cel
+
+	
+
+Giữ nguyên
+
+
+
+
+Mật độ chi tiết
+
+	
+
+Giữ nguyên
+
+
+
+
+Map Sunshore
+
+	
+
+Không vẽ lại
+
+
+
+
+Hệ thống bóng đất
+
+	
+
+Không thay đổi vì R5
+
+
+
+
+Quái hiện tại
+
+	
+
+Chỉ chỉnh nếu phát hiện lệch style
+
+
+
+
+Tên style V4.0
+
+	
+
+Giữ nguyên
+
+5. Kết luận duyệt Art Direction
+
+Hướng mỹ thuật của R5
+
+9.5/10
+
+Luật viền hiện tại
+
+8.5/10
+
+Luật viền sau khi sửa (đánh giá đặc tả)
+
+9.7/10
+
+DUYỆT R5 — PRODUCTION STANDARD
+
+Không cần tạo R6 để tiếp tục thử viền toàn thân.
+
+Tôi đặc biệt muốn giữ lại một nguyên tắc cho toàn bộ game: hero nổi bật nhờ silhouette, khuôn mặt, màu sắc và thiết kế, không phải nhờ viền thật đậm.
+
+R5 đã đạt được sự cân bằng đó trên Sunshore Beach. Bước tiếp theo nên là đồng bộ các animation còn lại của Mechanic và triển khai sang những class khác, thay vì tiếp tục chỉnh viền Mechanic.
+
+Các số px và mã màu tôi đề xuất là khoảng tham chiếu sản xuất từ ảnh raster, không phải thông số tuyệt đối từ layer gốc. Bảng dành cho NPC, quái, pet và mount cũng là quy định định hướng, chưa phải kết quả nghiệm thu từng loại asset. Tôi chưa sửa trực tiếp file gốc; toàn bộ nội dung thay thế đã được cung cấp ở trên.
+
+Phản hồi mới nhất
+
+
+
+
+Tức thì

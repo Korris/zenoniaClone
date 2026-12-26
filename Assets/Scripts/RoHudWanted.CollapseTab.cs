@@ -12,7 +12,7 @@ namespace ZenoniaProto
     /// </summary>
     public sealed partial class RoHudWanted
     {
-        static string FoldKey { get { return RoHud.Pc ? "ro-hud-wanted-folded-pc" : "ro-hud-wanted-folded"; } } // the PC profile keeps its own fold (folded until opened)
+        static string FoldKey { get { return AstralHudFlat.On ? "flat-hud-wanted-folded" : AstralHud.On ? "astral-hud-wanted-folded" : RoHud.Pc ? "ro-hud-wanted-folded-pc" : "ro-hud-wanted-folded"; } } // the PC profile keeps its own fold (folded until opened)
         const float TabW = 96f, TabH = 58f, TabFace = 36f, ArrowSize = 26f, ArrowHit = 40f, FoldSeconds = 0.2f;
 
         /// <summary>The card is folded to its tab (capture logs; there is one Wanted card).</summary>
@@ -80,7 +80,7 @@ namespace ZenoniaProto
 
         static bool LoadFolded()
         {
-            int byDefault = RoHud.Pc ? 1 : 0; // PC profile: folded to its small tab until opened (RO3 review 21/11: "thu gọn thành thẻ nhỏ")
+            int byDefault = AstralHudFlat.On ? 0 : RoHud.Pc || AstralHud.On ? 1 : 0; // flat PC bar is slim and sits in its own column: shown, as in the mockup; // Astral Compass: folded on mobile too (the open card would cover the top skill arc) // PC profile: folded to its small tab until opened (RO3 review 21/11: "thu gọn thành thẻ nhỏ")
             try { return PlayerPrefs.GetInt(FoldKey, byDefault) == 1; }
             catch (System.Exception) { return byDefault == 1; }
         }

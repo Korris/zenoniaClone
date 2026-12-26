@@ -1,0 +1,17 @@
+CCP_WAR • P4d • Master v2
+Dùng toàn bộ Key/ và bảng rig mới. 26 PNG, 20 lớp ở rest và tối đa 21 lớp hiện cùng lúc. Mỗi lớp RGB 768×768, loại chính xác RGB(0,255,0) trước khi scale, nén hoặc lọc. Giữ nguyên khung. Không trim. Ráp từ draw_order nhỏ đến lớn, mỗi nhóm Eyes/Mouth chọn một trạng thái, mặc định rest=1. Tên số chỉ là ID. Tọa độ px từ góc trái trên, y tăng xuống. Root (384,691.2), pivot Unity (0.5,0.1). Điểm nắm xiên (496,300).
+
+Trong uGUI dùng các Image cùng kích thước, cùng gốc khi nghỉ. Nếu dùng pivot từng lớp, đặt vị trí pivot tương ứng thay vì đưa mọi pivot về cùng một điểm. Tách hierarchy xương khỏi thứ tự vẽ bằng các Image cùng cấp và áp ma trận xương từ rest. Cột parent mô tả liên kết xương. Hips đứng yên. Chest ở (405,403) điều khiển thân trên như rig trước.
+
+03_Torso đã thay nền áo trắng bằng navy, vùng xử lý mở rộng 14 px mỗi phía trong phần bị che. 04B_CapeBack là vạt xa đặt sau tay trái. Ghim theo đùi tại chỗ tiếp xúc găng và ghim mép dưới như cũ. 04_Cape vẫn ở trước tay cầm xiên. Không giữ lại bản 04 hay 12 cũ.
+12_ArmBack (vai) → 18_ForearmBack (khuỷu, vòng vàng) → 19_HandBack (cổ tay, găng). Các lớp có phần vẽ chồng. Găng nằm trên gối xa, sau tay cầm xiên. Không xoay theo xiên.
+
+Chuyển động đề xuất • BackArmMotion.csv
+Góc dương ngược chiều kim đồng hồ trên màn hình. Nội suy smoothstep giữa các mốc. Tham số vai là độ lệch bổ sung tính trong khung ảnh sau khi lấy 65% dịch chuyển vai do Chest (bao gồm nhịp thở và nghiêng). Góc găng là góc tuyệt đối tương đối với hình nghỉ, không cộng góc từ cẳng tay. Khi chọn, pha vào đường react trong 0.12 s rồi pha về idle đang chạy từ 0.82 đến 1.20 s, không reset idle.
+Khóa điểm chạm ngón F=(518,414) theo Hips. Với góc găng a, đích cổ tay W=F−R(a)·(33,36), R trong tọa độ ảnh dùng góc −a. Giải IK hai đoạn từ vai đến W theo chiều gập khuỷu hướng xuống, chọn nghiệm gần khuỷu nghỉ (449,361). Chiều dài lần lượt sqrt(2146), sqrt(1585) px. Không co giãn, đặt góc local của găng bù lại góc cha để đạt a. Nếu không dùng IK, có thể giữ nguyên cả tay sau ở rest theo Hips. Mục tiêu trượt đầu ngón dưới 1 px master.
+
+P4d • Biểu cảm
+Từ P4c chỉ cần chép đè 10_Eyes_2, 10_Eyes_3, 11_Mouth_1, 11_Mouth_2 và thêm 20_Blush. Các lớp còn lại giữ nguyên. Nếu đang dùng rig tự nạp, cập nhật CSV hoặc JSON. Blush là Image con theo Head vẽ sau Mouth, order 20, pivot (414,242), alpha mặc định 0. Bật khi alpha > 0. Màu Image trắng. Tách nền xanh chính xác trước khi dùng alpha, tránh key theo dải hue. Giữ nguyên transform và điểm neo đầu cho cả ba nhóm.
+ExpressionMotion.csv • Giây tính từ đầu từng clip. Eyes/Mouth đổi sprite ngay tại mốc rồi giữ, không pha chồng. Má và góc tai nội suy SmoothStep. Góc theo tên lớp 08 EarL, 09 EarR, dương ngược kim đồng hồ, tương đối với tư thế nghỉ trong hệ Head. Thay kênh nhấc tai cũ, tránh cộng hai lần. Khóa chớp mắt và giật tai ngẫu nhiên từ 3.98 đến 5.94 s và suốt react. Idle chỉ mỉm cười, cười mở miệng dành cho lúc chọn.
+React ưu tiên cao hơn idle. Nếu chọn giữa lúc mắt đã nhắm, giữ mắt nhắm đến 0.17 s rồi chuyển thẳng sang Eyes_3. Bắt đầu má và tai từ giá trị hiện tại. Tạm dừng đồng hồ idle, cuối react trả về biểu cảm idle đang giữ trong 0.2 s cuối, bỏ qua pha mở mắt nếu phải về mắt nhắm. Tiếp tục đồng hồ tại 1.2 s. Không dừng thở hay chuyển động phụ của tóc.
+QA/ là ảnh ghép tĩnh kiểm tra mặt. Không chứa góc tai hoặc chuyển động thân. Rest 0/0, Half 1/1, Sniff 2/1, Smile 3/1, Laugh 3/2, Soft 0/1.

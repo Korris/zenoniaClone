@@ -51,8 +51,11 @@ public class PowerSlashTests
         float shares = 0f;
         foreach (SkillEffect e in def.Effects) shares += def.DefShare(e) * e.Hits;
         Assert.Equal(1f, shares, 4);
-        var single = SkillTable.Get("warrior", 3); // Flame Cleave: one strike keeps the full DEF
-        Assert.Equal(1f, single.DefShare(single.Effects[0]));
+        var single = SkillTable.Get("warrior", 4); // Charging Strike: one strike keeps the full DEF
+        Assert.Equal(1f, single.DefShare(single.Effects[1]));
+        var twin = SkillTable.Get("warrior", 3); // Twin Fang V2: 75 + 75 + 70 % share the DEF by Pct; the 0 % gathers take none
+        Assert.Equal(75f / 220f, twin.DefShare(twin.Effects[0]), 4);
+        Assert.Equal(220f, twin.StrikeTotalPct);
     }
 
     [Fact]

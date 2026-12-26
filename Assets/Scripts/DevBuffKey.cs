@@ -25,7 +25,7 @@ namespace ZenoniaProto
         public static void Tick(HeroController hero)
         {
             if (ReleaseBuild.IsRelease || (!Application.isEditor && !Debug.isDebugBuild)) return;
-            if (NetMode.IsClient || !Pressed() || AstralKinDemo.HumanKey(hero)) return;
+            if (NetMode.IsClient || !Pressed()) return;
             ClericBuffFx.DevGrantBoth(hero);
         }
     }

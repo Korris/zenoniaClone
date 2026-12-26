@@ -18,6 +18,7 @@ namespace ZenoniaProto
         void HideHud()
         {
             ShowHud();
+            if (AstralJournalArt.UsesE) return; // music box / portrait notebook: the HUD and the map stay in view around it (the overlay blocks taps, sorts above every HUD canvas)
             Canvas shared = overlay.parent != null ? overlay.parent.GetComponentInParent<Canvas>() : null;
             foreach (Canvas c in FindObjectsByType<Canvas>(FindObjectsSortMode.None))
                 if (c.isRootCanvas && c != shared && c.enabled) { c.enabled = false; hiddenCanvases.Add(c); }

@@ -1,0 +1,53 @@
+{
+ "note": "Tools/build-astral-v4-idle-test.py (V4 Cozy Storybook idle-down test, Delete key)",
+ "figures": [
+  {
+   "figure": "mechanic-rabbit",
+   "height": 436.89,
+   "feetX": 0.4509,
+   "feetY": 0.0
+  },
+  {
+   "figure": "warrior-lion",
+   "height": 407.77,
+   "feetX": 0.6078,
+   "feetY": 0.0
+  },
+  {
+   "figure": "battlemage-cat",
+   "height": 414.56,
+   "feetX": 0.508,
+   "feetY": 0.0
+  },
+  {
+   "figure": "archer-fox",
+   "height": 412.62,
+   "feetX": 0.5569,
+   "feetY": 0.0
+  },
+  {
+   "figure": "cleric-deer",
+   "height": 449.52,
+   "feetX": 0.4943,
+   "feetY": 0.0
+  },
+  {
+   "figure": "warrior-lion-up",
+   "height": 407.77,
+   "feetX": 0.4403,
+   "feetY": 0.0
+  },
+  {
+   "figure": "warrior-lion-left",
+   "height": 409.45,
+   "feetX": 0.4546,
+   "feetY": 0.0041
+  },
+  {
+   "figure": "warrior-lion-right",
+   "height": 409.45,
+   "feetX": 0.5428,
+   "feetY": 0.0041
+  }
+ ]
+}

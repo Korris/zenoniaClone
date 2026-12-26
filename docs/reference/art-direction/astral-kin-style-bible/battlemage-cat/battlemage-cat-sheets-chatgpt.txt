@@ -1,0 +1,20 @@
+Battlemage mèo tím (Astral Kin) - sheet ACTIONS 4x4 + ATTACK 3x3. ChatGPT tài khoản 이은창, 22/12/2026.
+Chat: https://chatgpt.com/c/6b29d309-ee34-83ee-9e23-45c4667443d3
+Gửi kèm: world-art-direction-rules.md, battlemage-cat-design-crop-x2.png (cắt từ 6animal/designa6animal.png, phóng x2), archer-fox-actions/attack (chỉ làm mẫu bố cục).
+
+ChatGPT (đạo diễn) chọn:
+- Vờn pha lê (ô 13-14): bé nghiêng đầu rình viên pha lê nhỏ bên gậy, rồi chồm nhẹ, đưa tay chạm vào viên đá và cười tít mắt.
+- Đuôi cù mũi (ô 15-16): chóp đuôi cong lên chạm mũi. Bé hắt xì, tai cụp xuống, đuôi bật ra sau.
+- Niệm phép: kéo gậy sát ngực lấy đà, xoay lòng bàn tay trống về phía pha lê, rồi bước tới và chĩa đầu gậy về mục tiêu. Cột 4 của ACTIONS = dáng thủ thế trước khi niệm. Hai trò vừa đủ bốn ô cuối.
+
+Tự soát ACTIONS: bản đầu 8,5/10 (ô 2-3 chưa đảo chân rõ -> đã sửa ô 3; ô 16 vài nét quanh đuôi; tai ô 5-8, 13-14 hơi sát mép). Dùng bản v2 (ô 3 sửa chân); nét quanh đuôi mất khi key nền, sát mép không sao vì cắt theo từng hình.
+
+Tự soát ATTACK: bản cũ 8,4/10 -> V2 9,2/10.
+- Ô 3: có cảm giác đổi tay cầm gậy -> giữ đúng tay, chĩa pha lê về người xem.
+- Ô 7: lấy đà giống idle -> hạ trọng tâm, kéo gậy sát người.
+- Ô 8: tay trống hướng ra ngoài -> hướng tay về pha lê.
+- Ô 9: gậy chếch trái -> chĩa thẳng lên, thu ngắn theo phối cảnh.
+Mặt, tóc, tai, đuôi, trang phục, tỉ lệ đầu khớp ACTIONS; ba hàng đúng hướng.
+
+File: battlemage-cat-actions-v1.png, -v2.png (dùng), battlemage-cat-attack-v1.png, -v2.png (dùng).
+Game: Assets/Resources/Sprites/astral-kin/battlemage-cat-{actions,attack}.png (key #00FF00 + despill bằng Tools/astral-cat-battlemage-sheet-cut.py), battlemage-cat.png (idle xuống, cao 405 px).

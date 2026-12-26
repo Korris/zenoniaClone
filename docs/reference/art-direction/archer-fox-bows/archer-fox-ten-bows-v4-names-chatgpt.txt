@@ -1,0 +1,6 @@
+ChatGPT (account 이은창) 22/12/2026, chat https://chatgpt.com/c/6b29d0fb-4374-83ee-a1fa-21659982cfc5
+User (on v3): "sao vũ khí của archer nhìn nó rườm rà dữ vậy".
+ChatGPT's diagnosis: in game a bow is only ~40 px tall (~15 px per limb). Cleric and Mechanic put the accent on one head; v3 decorated both limbs, so leaves, gold trim and hanging gems merge into one blob when small (worst on 08 and 10).
+Fix: narrower bows, keep the gap between string and grip, one main accent per bow; higher tiers stand out by silhouette and large colour areas. Still brown cloth grip, wood, green enamel, gold fittings; no animal parts.
+01 Starwood, 02 Laurel, 03 Briarheart, 04 Arrowleaf, 05 Crescent, 06 Suncrest, 07 Zephyr, 08 Dawnspire, 09 Astral Compass, 10 Starcrown (all "... Bow").
+Note (Claude): v4 swings very plain and flat (almost vector, weak painted shading) compared with the Cleric / Mechanic sheets; not yet shown to the user.

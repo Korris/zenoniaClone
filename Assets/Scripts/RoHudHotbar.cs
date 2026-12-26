@@ -31,6 +31,7 @@ namespace ZenoniaProto
         static readonly Color PotionCore = new Color(0.96f, 0.94f, 0.89f, 1f);
 
         readonly RectTransform tray, safe;
+        readonly RoHudSkillSlot fortune;
         readonly RoHudSkillSlot[] slots = new RoHudSkillSlot[SkillLoadout.Slots];
         readonly Image autoArt, hpIcon, mpIcon;
         readonly Text hpCount, mpCount;
@@ -62,6 +63,9 @@ namespace ZenoniaProto
                 PaperHudPress.Tap(sl.Root.gameObject, () => { if (sl.HasSkill) { sl.PressedAt = Time.unscaledTime; SkillMagazine.CastRequested(sl.SkillIndex); } });
                 Key(sl.Root, (i + 1).ToString(), KeySpot.Corner);
             }
+            fortune=new RoHudSkillSlot(tray,"Fortune",new Vector2(x-s-RoHud.HotGap,Mid+s+RoHud.HotGap),s,RoHud.BottomLeft,true);
+            Key(fortune.Root,"9",KeySpot.Corner);
+            PaperHudPress.Tap(fortune.Root.gameObject,()=>SkillMagazine.CastRequested(FortuneMachine.Slot));
             x -= RoHud.HotGap + s * 0.5f; // right edge of slot 8
             Divider(x + RoHud.HotGapActions * 0.5f);
 
@@ -146,6 +150,9 @@ namespace ZenoniaProto
             if (hero.Class != cls || v != version)
             {
                 cls = hero.Class; version = v;
+                bool mechanic=p!=null && p.ClassId=="mechanic";
+                fortune.Root.gameObject.SetActive(mechanic);
+                if(mechanic) fortune.Bind(FortuneMachine.Slot);
                 for (int i = 0; i < slots.Length; i++) slots[i].Bind(p != null ? p.Loadout[i] : -1);
             }
             for (int i = 0; i < slots.Length; i++)
@@ -154,6 +161,7 @@ namespace ZenoniaProto
                 if (at > slots[i].PressedAt) slots[i].PressedAt = at; // digit key: same gold flash as a click
                 slots[i].Live(hero);
             }
+            if(fortune.Root.gameObject.activeSelf) fortune.Live(hero);
             if (AutoBattle.On != shownAuto) { shownAuto = AutoBattle.On; autoArt.sprite = RoHud.Piece(shownAuto ? "hotbar-auto-on" : "hotbar-auto"); }
             if (p == null) return;
             RoHudControls.ShowPotion(p, true, hpIcon, hpCount, ref shownHpSize, ref shownHp);

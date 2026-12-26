@@ -19,7 +19,7 @@ namespace ZenoniaProto
     {
         const float FollowMousePx = 4f, DragGain = 1.2f, HoldSeconds = 0.15f, TimeoutSeconds = 8f, CancelRadiusPx = 48f;
         static GroundAimInput instance;
-        static readonly bool[] pending = new bool[8], pressed = new bool[8];
+        static readonly bool[] pending = new bool[9], pressed = new bool[9];
         static int pendingIndex = -1;          // the confirmed point waits here for the hero / the input sampler
         static Vector2 pendingPoint;
         static int quick = -1;
@@ -77,7 +77,7 @@ namespace ZenoniaProto
             HeroController hero = LocalPlayer.Hero;
             if (hero == null || hero.IsDead || Input.touchCount > 0 || Application.isMobilePlatform) return false;
             SkillDef def = SkillTable.Get(hero.Rpg.ClassId, index);
-            int rank = hero.Rpg.Skills[index];
+            int rank = index==FortuneMachine.Slot ? 1 : hero.Rpg.Skills[index];
             if (def == null || rank <= 0 || hero.SkillCdLeftMs(index) > 0f || (!SkillCooldowns.DevFreeMp && hero.Mp < def.MpAt(rank))) return false;
             pressFrame = Time.frameCount;
             Ensure();
@@ -93,7 +93,7 @@ namespace ZenoniaProto
             HeroController hero = LocalPlayer.Hero;
             if (hero == null || hero.IsDead || !IsAimed(index)) return false;
             SkillDef def = SkillTable.Get(hero.Rpg.ClassId, index);
-            int rank = hero.Rpg.Skills[index];
+            int rank = index==FortuneMachine.Slot ? 1 : hero.Rpg.Skills[index];
             if (rank <= 0 || hero.SkillCdLeftMs(index) > 0f) return false;
             Ensure();
             Begin(hero, def, true, screen);
@@ -134,7 +134,7 @@ namespace ZenoniaProto
         public static void TestConfirm() { Confirm(); }
 
         /// <summary>Confirmed this frame (one-frame press, the TouchControls rhythm).</summary>
-        public static bool Pressed(GameKey k) { int i = k - GameKey.Skill1; return i >= 0 && i < 8 && pressed[i]; }
+        public static bool Pressed(GameKey k) { int i = k - GameKey.Skill1; return i >= 0 && i < pressed.Length && pressed[i]; }
 
         /// <summary>Offline hero, at the cast: the point confirmed for `index` (consumed), null = none (auto pick).</summary>
         public static Vector2? Take(int index)
@@ -208,7 +208,7 @@ namespace ZenoniaProto
 
         void Update()
         {
-            for (int i = 0; i < 8; i++) { pressed[i] = pending[i]; pending[i] = false; }
+            for (int i = 0; i < pressed.Length; i++) { pressed[i] = pending[i]; pending[i] = false; }
             if (pendingIndex >= 0 && Time.frameCount - endFrame > 30) pendingIndex = -1; // a confirm the hero never used (busy, out of MP): drop it
             if (!Aiming) return;
             HeroController hero = LocalPlayer.Hero;

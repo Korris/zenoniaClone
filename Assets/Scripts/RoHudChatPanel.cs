@@ -34,9 +34,11 @@ namespace ZenoniaProto
             const int Lines = 4;
             float w = pc ? 420f : 460f;
             float h = Pad + TabH + Gap + Lines * (LineH + LineGap) - LineGap + Gap - (SendSize - InputH) * 0.5f + SendSize + Pad;
-            v.root = pc ? UiWinKit.Anchored(layer, "RoChatPanel", Vector2.zero, Vector2.zero, RoHud.Margin, RoHud.HotBottom + RoHud.HotH + 6f, w, h) // above the RO3 hotbar row
-                        : UiWinKit.Anchored(layer, "RoChatPanel", new Vector2(0.5f, 1f), new Vector2(0.5f, 1f), 0f, -96f, w, h); // under the menu row
-            RoHud.Art(v.root, "hud-chat-panel", true).color = new Color(1f, 1f, 1f, pc ? 0.92f : 0.97f); // raycast: a click on the panel never attacks
+            bool astral = AstralHud.On; // Astral Compass: painted parchment panel, pills, bar and buttons from the kit (AstralHudArt)
+            float panelY = astral ? 80f : RoHud.HotBottom + RoHud.HotH + 6f; // PC: above the chat bar / the RO3 hotbar row
+            v.root = pc ? UiWinKit.Anchored(layer, "RoChatPanel", Vector2.zero, Vector2.zero, astral ? AstralHud.Margin : RoHud.Margin, panelY, w, h)
+                        : UiWinKit.Anchored(layer, "RoChatPanel", new Vector2(0.5f, 1f), new Vector2(0.5f, 1f), 0f, astral ? -60f : -96f, w, h); // under the menu row
+            Skin(v.root, "hud-chat-panel", AstralHudArt.ChatPanel, 0.3f, 22f, true).color = new Color(1f, 1f, 1f, pc ? 0.94f : 0.98f); // raycast: a click on the panel never attacks
 
             // Tab row: equal pills, gap Gap, the close X at the right end.
             RectTransform row = UiKit.Rect(v.root, "Tabs", Pad, Pad, w - Pad * 2f - CloseSize - Gap, TabH);
@@ -47,8 +49,8 @@ namespace ZenoniaProto
             {
                 int index = i;
                 RectTransform t = UiKit.Rect(row, "Tab" + Tabs[i], 0f, 0f, 10f, TabH);
-                v.tabArt[i] = RoHud.Art(t, "hud-chat-tab", true);
-                v.tabArt[i].pixelsPerUnitMultiplier = 48f / TabH; // the art's height = the pill's: round ends (ui-layout-rules sổ lỗi)
+                v.tabArt[i] = Skin(t, "hud-chat-tab", AstralHudArt.TabOff, 0.45f, TabH * 0.5f, true);
+                if (!astral) v.tabArt[i].pixelsPerUnitMultiplier = 48f / TabH; // the art's height = the pill's: round ends (ui-layout-rules sổ lỗi)
                 UiWinKit.MakeButton(v.tabArt[i], () => v.SelectTab(index));
                 RectTransform lab = UiKit.Fill(t, "Label");
                 lab.offsetMin = new Vector2(RoHud.PillPadX, RoHud.PillPadY); lab.offsetMax = new Vector2(-RoHud.PillPadX, -RoHud.PillPadY);
@@ -57,13 +59,13 @@ namespace ZenoniaProto
                 v.tabLabels[i].horizontalOverflow = HorizontalWrapMode.Wrap;
             }
             RectTransform x = UiKit.Rect(v.root, "Close", w - Pad - CloseSize, Pad, CloseSize, CloseSize);
-            UiWinKit.MakeButton(RoHud.Art(x, "hud-chat-close", true), () => close());
+            UiWinKit.MakeButton(astral ? Hit(AstralHud.Fill(x, "Art", AstralHudArt.CloseX)) : RoHud.Art(x, "hud-chat-close", true), () => close());
 
             // Input row at the bottom: the box (padding 12) + Send.
             float inputTop = h - Pad - SendSize + (SendSize - InputH) * 0.5f;
             v.field = UiKit.Rect(v.root, "Input", Pad, inputTop, w - Pad * 2f - SendSize - Gap - 4f, InputH);
-            Image box = RoHud.Art(v.field, "hud-chat-input", true);
-            box.pixelsPerUnitMultiplier = 56f / InputH;
+            Image box = Skin(v.field, "hud-chat-input", AstralHudArt.ChatBar, 0.35f, 14f, true);
+            if (!astral) box.pixelsPerUnitMultiplier = 56f / InputH;
             v.placeholder = RoHud.Label(Inset(v.field, "Placeholder", 12f, 2f), pc ? "Press Enter to chat" : "Type a message...", 14, RoSoftTheme.InkSoft, TextAnchor.MiddleLeft, false);
             v.placeholder.fontStyle = pc ? FontStyle.Italic : FontStyle.Normal;
             Text typed = RoHud.Label(Inset(v.field, "Typed", 12f, 2f), "", 14, RoHud.Ink, TextAnchor.MiddleLeft, false);
@@ -74,12 +76,15 @@ namespace ZenoniaProto
             v.input.caretColor = RoHud.Ink;
             v.input.onValidateInput = (text, pos, c) => c == '\t' ? '\0' : c; // Tab switches the channel, it is never typed
             RectTransform sendRt = UiKit.Rect(v.root, "Send", w - Pad - SendSize, h - Pad - SendSize, SendSize, SendSize);
-            Image sendArt = RoHud.Art(sendRt, "hud-chat-send", true);
+            Image sendArt = astral ? Hit(AstralHud.Fill(sendRt, "Art", AstralHudArt.ChatSend)) : RoHud.Art(sendRt, "hud-chat-send", true);
             UiWinKit.MakeButton(sendArt, () => send());
-            Sprite up = RoHud.Piece("hud-chat-send"), down = RoHud.Piece("hud-chat-send-pressed");
-            if (down != null) sendArt.gameObject.GetComponent<Button>().transition = Selectable.Transition.SpriteSwap;
-            if (down != null) sendArt.gameObject.GetComponent<Button>().spriteState = new SpriteState { pressedSprite = down, highlightedSprite = up, selectedSprite = up };
-            RoHud.KeyCap(sendRt, RoHud.TopLeft, 4f, -4f, InputAdapter.KeyLabel(GameKey.Chat));
+            if (!astral)
+            {
+                Sprite up = RoHud.Piece("hud-chat-send"), down = RoHud.Piece("hud-chat-send-pressed");
+                if (down != null) sendArt.gameObject.GetComponent<Button>().transition = Selectable.Transition.SpriteSwap;
+                if (down != null) sendArt.gameObject.GetComponent<Button>().spriteState = new SpriteState { pressedSprite = down, highlightedSprite = up, selectedSprite = up };
+                RoHud.KeyCap(sendRt, RoHud.TopLeft, 4f, -4f, InputAdapter.KeyLabel(GameKey.Chat));
+            }
 
             // Message strips between the tabs and the input, newest at the bottom.
             float linesTop = Pad + TabH + Gap, linesBottom = inputTop - Gap;
@@ -88,9 +93,12 @@ namespace ZenoniaProto
             for (int i = 0; i < n; i++)
             {
                 RectTransform strip = UiKit.Rect(v.root, "Line" + i, Pad, linesBottom - (n - i) * (LineH + LineGap) + LineGap, w - Pad * 2f, LineH);
-                Image art = RoHud.Art(strip, "hud-chat-line");
-                art.pixelsPerUnitMultiplier = 36f / LineH;
-                art.color = new Color(1f, 1f, 1f, 0.75f);
+                if (!astral) // Astral: the lines sit straight on the parchment
+                {
+                    Image art = RoHud.Art(strip, "hud-chat-line");
+                    art.pixelsPerUnitMultiplier = 36f / LineH;
+                    art.color = new Color(1f, 1f, 1f, 0.75f);
+                }
                 Text t = RoHud.Label(Inset(strip, "Text", LinePadX, LinePadY), "", 16, RoHud.Ink, TextAnchor.MiddleLeft, false);
                 t.horizontalOverflow = HorizontalWrapMode.Wrap; t.verticalOverflow = VerticalWrapMode.Truncate;
                 t.resizeTextForBestFit = true; t.resizeTextMinSize = 11; t.resizeTextMaxSize = 16; // a long line shrinks a little, never spills
@@ -101,6 +109,14 @@ namespace ZenoniaProto
             NameTags.Occlude(v.root); // the IMGUI name tags stay off the open panel
             return v;
         }
+
+        /// <summary>The classic kit piece, or (Astral Compass) the 9-slice kit piece `id` with `corner` units of border.</summary>
+        static Image Skin(RectTransform rt, string classic, string id, float frac, float corner, bool raycast)
+        {
+            return AstralHud.On ? AstralHud.Slice(rt, id, frac, corner, raycast) : RoHud.Art(rt, classic, raycast);
+        }
+
+        static Image Hit(Image i) { i.raycastTarget = true; return i; }
 
         /// <summary>A child filling `parent` minus padding px (x) / py (y) on each side.</summary>
         static RectTransform Inset(RectTransform parent, string name, float px, float py)
@@ -135,7 +151,9 @@ namespace ZenoniaProto
 
         void ShowTab(int selected)
         {
-            Sprite on = RoHud.Piece("hud-chat-tab-on"), off = RoHud.Piece("hud-chat-tab");
+            bool a = AstralHud.On;
+            Sprite on = a ? AstralCompassArt.Sliced(AstralHudArt.TabOn, 0.45f) : RoHud.Piece("hud-chat-tab-on");
+            Sprite off = a ? AstralCompassArt.Sliced(AstralHudArt.TabOff, 0.45f) : RoHud.Piece("hud-chat-tab");
             for (int k = 0; k < Tabs.Length; k++)
             {
                 tabArt[k].sprite = k == selected ? on : off;

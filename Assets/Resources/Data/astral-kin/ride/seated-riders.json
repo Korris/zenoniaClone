@@ -1,0 +1,97 @@
+{
+ "note": "Tools/build-aurora-unicorn-rig.py: ChatGPT Rider Rig V1 (rider sheets in the mount's 320 cell frame). cell = 320, seat = the template seat per direction (down, up, left, right), scale = 1.308 (eye gap like the walking hero).",
+ "riders": [
+  {
+   "figure": "mechanic-rabbit",
+   "cell": 640,
+   "scale": 1.308,
+   "seat": [
+    {
+     "x": 320.0,
+     "y": 252.0
+    },
+    {
+     "x": 320.0,
+     "y": 330.0
+    },
+    {
+     "x": 368.0,
+     "y": 356.0
+    },
+    {
+     "x": 272.0,
+     "y": 356.0
+    }
+   ]
+  },
+  {
+   "figure": "battlemage-cat",
+   "cell": 640,
+   "scale": 1.308,
+   "seat": [
+    {
+     "x": 320.0,
+     "y": 252.0
+    },
+    {
+     "x": 320.0,
+     "y": 330.0
+    },
+    {
+     "x": 368.0,
+     "y": 356.0
+    },
+    {
+     "x": 272.0,
+     "y": 356.0
+    }
+   ]
+  },
+  {
+   "figure": "archer-fox",
+   "cell": 640,
+   "scale": 1.308,
+   "seat": [
+    {
+     "x": 320.0,
+     "y": 252.0
+    },
+    {
+     "x": 320.0,
+     "y": 330.0
+    },
+    {
+     "x": 368.0,
+     "y": 356.0
+    },
+    {
+     "x": 272.0,
+     "y": 356.0
+    }
+   ]
+  },
+  {
+   "figure": "cleric-deer",
+   "cell": 640,
+   "scale": 1.308,
+   "seat": [
+    {
+     "x": 320.0,
+     "y": 252.0
+    },
+    {
+     "x": 320.0,
+     "y": 330.0
+    },
+    {
+     "x": 368.0,
+     "y": 356.0
+    },
+    {
+     "x": 272.0,
+     "y": 356.0
+    }
+   ]
+  }
+ ]
+}

@@ -1,0 +1,468 @@
+BM01 — Arcane Cleave V2.0
+
+Sau khi đối chiếu concept board BM01, bộ sprite VFX, mock bố trí và sheet ATTACK 3×3 hiện tại, mình cho rằng vấn đề lớn nhất nằm ở cách nhân vật tạo ra đòn chém và cách lưỡi liềm chuyển động.
+
+Bộ sprite hiện tại khá đẹp. Tuy nhiên, nếu triển khai đúng như mô tả, người chơi dễ có cảm giác một hình lưỡi liềm được phóng to trước mặt mèo, thiếu cảm giác chính con mèo vung trượng tạo ra phép thuật.
+
+Mình sẽ nâng cấp theo hướng một nhát chém ma thuật nhanh, sắc, có sức nặng và mang bản sắc tinh tú của Battlemage.
+
+Các đánh giá dưới đây dựa trên ảnh tĩnh và thông số bạn cung cấp. Mình chưa xem video chuyển động thực tế.
+
+1. Chẩn đoán phiên bản hiện tại
+Hạng mục	Điểm dự kiến	Vấn đề
+Thiết kế sprite	9.0	Đẹp, đồng bộ với Battlemage
+Màu sắc	8.5	Có nguy cơ cháy trắng khi cộng nhiều glow
+Hình dáng lưỡi liềm	8.0	Quá hoàn chỉnh ngay từ lúc xuất hiện
+Bố trí trên mặt đất	7.5	Chưa khớp hoàn toàn vùng sát thương
+Chuyển động lưỡi liềm	7.0	Phóng to và xoay dễ tạo cảm giác sticker
+Tác động khi trúng	7.5	Thiếu diễn biến lực va chạm
+Chuyển động nhân vật	5.5	Tư thế đánh thường thiên về đâm trượng
+Bản sắc kỹ năng	8.0	Chưa tận dụng hết chủ đề tinh tú
+Tổng thể dự kiến	7.7/10	Cần nâng cấp chuyển động
+
+Mục tiêu V2.0 là 9.3–9.5/10.
+
+2. Những điểm cần sửa quan trọng nhất
+2.1. Lưỡi liềm đang giống một vật thể được phóng ra
+
+Hiện tại:
+
+Xuất hiện nguyên hình lưỡi liềm.
+Scale từ 0.4 lên 0.98.
+Xoay 65°.
+Có hai bản sao mờ đuổi theo.
+
+Cách này dễ khiến người chơi nhìn thấy ba hình mặt trăng chồng lên nhau.
+
+Trong concept, lưỡi liềm mang cảm giác năng lượng được kéo dài theo chuyển động của đầu trượng.
+
+Đề xuất bỏ hai bản sao nguyên hình.
+
+Thay bằng ba thành phần:
+
+Lớp	Chức năng
+Crescent Head	Phần năng lượng đang dẫn đầu nhát chém
+Crescent Body	Thân lưỡi liềm tím có các dải sáng bên trong
+Crescent Tail	Phần đuôi mỏng đang tan thành bụi sao
+
+Phần đầu đi trước, thân hình thành sau, đuôi biến mất dần.
+
+Tổng thể sẽ giống một nhát chém đang được tạo ra liên tục.
+
+2.2. Lưỡi liềm hiện tại hơi dày và có quá nhiều sao cố định
+
+Trong ảnh sprite, các ngôi sao vàng nằm sẵn trên lưỡi liềm. Khi xoay cả sprite, những ngôi sao này cũng xoay cứng theo.
+
+Mình đề xuất:
+
+Giảm độ dày phần thân khoảng 15–20%.
+Kéo dài hai đầu nhọn thêm 10–15%.
+Giữ một số hạt sáng rất nhỏ trong chất liệu.
+Tách các ngôi sao vàng lớn thành sprite độc lập.
+Thêm một đường sáng trắng kem cực mảnh ở cạnh chém.
+Phần bụng dưới có 2–3 dải năng lượng tím lệch nhau.
+
+Như vậy, sao vàng có thể xuất hiện, nhấp nháy và tan độc lập.
+
+2.3. Hình quạt và đường chém chưa trùng nhau
+
+Trong mock thứ hai, mình thấy:
+
+Hướng phải, đầu trên và dưới của lưỡi liềm vươn ra ngoài hai cạnh quạt khá nhiều.
+Hướng xuống, lưỡi liềm nằm gần nhân vật hơn mép phạm vi sát thương.
+Hướng chéo, tâm cong và vùng sát thương chưa khớp.
+
+Một phần nguyên nhân là sprite lưỡi liềm đang có hình học riêng của nó, trong khi vùng sát thương được tính bằng cung tròn 120°.
+
+Cách sửa
+
+Dùng cùng một hệ tọa độ cho vùng sát thương và VFX.
+
+Sau đó chiếu các điểm này theo camera game.
+
+Nếu đang làm 2.5D bằng cách ép trục Y thủ công, thử bắt đầu với hệ số 0.68–0.75, rồi hiệu chỉnh theo hình elip vòng rune thực tế. Nếu camera đã thực hiện phép chiếu thì không ép thêm lần nữa.
+
+Mình khuyên dùng mesh cong có UV chứa sprite lưỡi liềm vẽ sẵn.
+
+32 đoạn dọc cung.
+3–5 hàng vertex theo chiều dày.
+UV lấy từ texture vẽ sẵn.
+Điều khiển phần hiện ra bằng UV và vertex alpha.
+Không bóp méo sprite bằng scale X/Y sau khi đã xoay trên màn hình.
+
+Mesh chỉ đảm nhiệm việc đặt hình vẽ lên đúng quỹ đạo. Phần thiết kế lưỡi chém vẫn là sprite theo đúng yêu cầu của người dùng.
+
+3. Timeline V2.0 đề xuất
+
+Mình giữ thời điểm gây sát thương ở 300 ms để không ảnh hưởng cân bằng gameplay.
+
+Pha	Thời gian	Nội dung
+Anticipation	0–70 ms	Mèo hạ trọng tâm, kéo trượng về
+Charge	70–170 ms	Giơ trượng, pha lê tích năng lượng
+Swing	170–245 ms	Xoay thân, vung ngang thật nhanh
+Cleave	245–300 ms	Lưỡi liềm hoàn thiện và quét qua mục tiêu
+Impact	300–340 ms	Nổ trúng đòn, hit-stop
+Follow-through	340–470 ms	Mèo giữ tư thế, năng lượng phân rã
+Recovery	470–660 ms	Thu trượng, trở về idle
+Residual	660–850 ms	Những hạt sao cuối cùng biến mất
+
+Thời lượng chiến đấu chính khoảng 660 ms. Phần hiệu ứng còn lại tự kết thúc độc lập.
+
+4. Thiết kế từng pha VFX
+Pha 1 — Tụ lực, 0–170 ms
+Vòng rune
+
+Vòng rune hiện tại có thể giữ lại. Nó cần đóng vai trò phụ, tránh tranh sự chú ý với mèo.
+
+Thời điểm	Đường kính	Alpha	Góc xoay
+0 ms	0.45 ô	0	−18°
+55 ms	1.30 ô	0.65	−8°
+110 ms	1.65 ô	0.85	0°
+155 ms	1.52 ô	0.70	6°
+220 ms	1.75 ô	0.15	12°
+270 ms	1.80 ô	0	15°
+Scale dùng EaseOutCubic.
+Vòng rune nằm sát mặt đất.
+Phần thân rune dùng Alpha Blend.
+Quầng sáng bên dưới dùng Additive nhẹ.
+Đầu trượng
+
+Bông pha lê sáu cánh hiện tại rất hợp để làm điểm nhận diện.
+
+Mình sẽ cho nó nở ra rồi co mạnh trước khi phóng phép.
+
+Thời điểm	Kích thước bông	Góc xoay
+35 ms	0.08 ô	−30°
+105 ms	0.42 ô	−8°
+145 ms	0.48 ô	0°
+165 ms	0.22 ô	12°
+185 ms	0	18°
+
+Kèm theo:
+
+6–9 hạt tím hút vào đầu trượng.
+2 sao vàng nhỏ xuất hiện lệch thời điểm.
+Một tia sáng dọc mảnh dài 0.55 ô.
+Glow đầu trượng tăng mạnh trong 25 ms cuối.
+
+Điểm quan trọng: toàn bộ hiệu ứng này phải bám đúng đầu pha lê của trượng trong từng frame nhân vật.
+
+Pha 2 — Vung trượng, 170–300 ms
+
+Đây là pha cần đầu tư nhất để đạt chất lượng giống concept.
+
+Chuyển động lưỡi liềm
+
+Không để nguyên hình 120° xuất hiện từ đầu.
+
+Thời gian	Góc cung đã hiện	Bán kính	Độ dày lớn nhất
+170 ms	8°	0.65 ô	0.04 ô
+195 ms	27°	1.05 ô	0.12 ô
+220 ms	54°	1.55 ô	0.23 ô
+245 ms	85°	2.10 ô	0.34 ô
+275 ms	110°	2.58 ô	0.40 ô
+300 ms	120°	2.80 ô	0.36 ô
+340 ms	120°	2.83 ô	0.24 ô
+400 ms	120°	2.85 ô	0.08 ô
+460 ms	—	—	0
+
+Lúc bắt đầu, cho phần gốc nối với đầu trượng bằng một đoạn năng lượng ngắn. Khi cung đã hình thành, đoạn nối này biến mất.
+
+Easing
+170–220 ms: EaseInQuad.
+220–285 ms: tốc độ cao, gần Linear.
+285–300 ms: EaseOut nhẹ.
+340–460 ms: EaseOutCubic cho độ dày và alpha.
+Cấu trúc bên trong nhát chém
+Lớp	Blend	Alpha đỉnh
+Vệt tím đậm phía sau	Alpha	0.50
+Thân lưỡi liềm	Alpha	0.95
+Cạnh sáng mảnh	Additive	0.65
+Quầng sáng tím	Additive	0.22
+Sao vàng độc lập	Alpha + glow	0.90
+Trail ánh sáng theo trượng	Additive	0.35
+
+Tổng thể phải còn thấy rõ sắc tím, kể cả trên nền tuyết.
+
+Thay đổi mình muốn nhất
+
+Thêm một vệt sáng phụ rất mảnh chạy song song với cạnh trong của nhát chém:
+
+Cách cạnh chính 0.12–0.18 ô.
+Trễ 25–35 ms.
+Chỉ dài khoảng 55–70% cung chính.
+Biến mất trước lưỡi chính.
+
+Chi tiết này giúp nhát chém có độ sâu mà không cần thêm bản sao mờ.
+
+Pha 3 — Trúng đòn, 300–420 ms
+
+Hiện tại hiệu ứng nổ là một sprite tĩnh. Mình muốn chuyển thành flipbook 5 frame để thể hiện đúng quá trình va chạm.
+
+Frame	Thời gian	Hình dạng
+F1	300–316 ms	Điểm sáng trắng nhỏ, sắc
+F2	316–340 ms	Tia pha lê bung mạnh
+F3	340–365 ms	Vụ nổ đạt kích thước lớn nhất
+F4	365–400 ms	Các mảnh tím tách khỏi tâm
+F5	400–450 ms	Mảnh vụn mỏng rồi tan
+
+Kích thước cực đại khoảng 0.55–0.70 ô, tùy kích thước quái.
+
+Vị trí trúng
+
+Đặt hiệu ứng tại phần thân quái, cao khoảng 40–50% chiều cao sprite của quái.
+
+Cho tia nhọn dài nhất nghiêng theo hướng lực của nhát chém.
+
+Trường hợp đánh trúng nhiều quái
+Số quái	Cách hiển thị
+1	Nổ đầy đủ, 5–7 tia lửa
+2–3	Nổ 85%, 3–5 tia lửa
+4–6	Nổ 70%, 2–3 tia lửa
+Trên 6	Tối đa 3 vụ nổ lớn, các mục tiêu còn lại dùng hit nhỏ
+
+Tất cả mục tiêu vẫn nhận damage tại 300 ms. Có thể lệch thời điểm hiển thị phản ứng 0–25 ms theo chiều quét.
+
+Hit-stop và camera
+Hit-stop 25–30 ms khi trúng mục tiêu.
+Camera shake 0.025–0.04 ô.
+Thời lượng rung 65–85 ms.
+Ưu tiên hướng rung theo lực chém.
+Không cộng dồn shake theo số quái.
+Khi đánh hụt, bỏ hit-stop và rung.
+
+Hit-stop nên giữ tư thế mèo cùng lưỡi chém tại đỉnh lực. Flash và phần nổ đầu tiên vẫn chạy bằng đồng hồ riêng.
+
+Pha 4 — Dư ảnh, 420–850 ms
+
+Trong concept, phần dư ảnh có cảm giác phép thuật tan vào không khí.
+
+Mình sẽ cho nó biến mất từ đầu cung đã quét qua trước đến đầu cung kết thúc sau.
+
+Thành phần	Thời gian biến mất
+Thân lưỡi liềm	340–460 ms
+Đường cung mảnh	350–620 ms
+Quầng sáng mặt đất	310–480 ms
+Sao vàng	380–740 ms
+Bụi tinh tú	420–850 ms
+
+Bốn sao vàng còn lại không nên bay cùng tốc độ.
+
+Sao	Xuất hiện	Cỡ	Bay lên	Lifetime
+1	365 ms	0.13 ô	0.22 ô	240 ms
+2	405 ms	0.19 ô	0.30 ô	300 ms
+3	465 ms	0.10 ô	0.18 ô	210 ms
+4	510 ms	0.15 ô	0.26 ô	290 ms
+
+Chuyển động nhẹ theo tiếp tuyến cung kết hợp bay lên, scale 0 → 1 → 0.75 → 0.
+
+5. Quan trọng nhất — Animation riêng của Battlemage
+Có nên vẽ sheet riêng không?
+
+Có. Mình quyết định vẽ sheet riêng cho Arcane Cleave.
+
+Sau khi xem sheet ATTACK V2, đặc biệt hàng thứ hai hướng phải, mình thấy:
+
+F1 là tư thế cầm trượng chuẩn bị.
+F2 giơ tay niệm phép.
+F3 lao người đâm thẳng trượng về phía trước.
+
+Tư thế này rất phù hợp với BM02 Astral Lance. Nhưng BM01 cần chuyển động xoay vai, xoay hông và vung trượng ngang.
+
+Nếu dùng chung, dù VFX đẹp đến đâu thì nhân vật vẫn thiếu sự liên kết với nhát chém.
+
+5.1. Sheet mới gồm 8 frame mỗi hướng
+Thông số	Giá trị
+Tên	BM01_ArcaneCleave_Pose
+Số hướng vẽ	3
+Tổng số frame	24
+Hướng trái	Lật hướng phải
+Nền	#00FF00
+VFX dính vào nhân vật	Không
+Bóng đất	Không
+Pivot	Theo điểm tiếp đất của sheet ACTIONS
+Playback	Điều khiển bằng timeline
+
+Mình đề xuất sản xuất thành 2 sheet 4×3, mỗi ô 512×512, mỗi sheet 2048×1536 để đảm bảo độ đồng nhất và chi tiết.
+
+Sheet A — F1 đến F4.
+Sheet B — F5 đến F8.
+Hàng 1 xuống, hàng 2 phải, hàng 3 lên.
+5.2. Thiết kế từng frame
+Frame	Thời gian	Động tác
+F1	0–65 ms	Hạ trọng tâm, co tay, kéo trượng sát thân
+F2	65–125 ms	Giơ trượng chéo cao, xoay vai ngược hướng chém
+F3	125–170 ms	Kéo trượng về sau tối đa, tích lực
+F4	170–215 ms	Bắt đầu xoay hông, trượng quét qua bên thân
+F5	215–255 ms	Vung ngang cực nhanh, áo choàng và đuôi trễ theo
+F6	255–345 ms	Duỗi trượng về hướng mục tiêu, thân nghiêng mạnh
+F7	345–465 ms	Trượng vượt qua hướng nhắm, giữ đà chém
+F8	465–660 ms	Thu trượng, nâng người, trở về idle
+Hình dung chuyển động
+
+F1–F3 — Tích lực
+
+Hai chân mở rộng.
+Hạ thân khoảng 5–7% chiều cao hero.
+Tai hơi cụp về sau 5°.
+Đuôi cong ngược chiều xoay thân.
+Ánh mắt tập trung vào mục tiêu.
+Trượng đưa cao đến gần phía sau vai.
+
+F4–F6 — Chém
+
+Hông đi trước vai.
+Vai kéo theo cánh tay.
+Đầu trượng vẽ một đường vòng cung lớn.
+Một chân bước lên trước khoảng 0.12–0.18 ô trong hình vẽ.
+Thân nghiêng 12–16°.
+Tóc và áo choàng tung ngược chiều quét.
+Đuôi kéo thành đường cong rõ ràng.
+
+F7 — Giữ đà
+
+Trượng tiếp tục vượt hướng nhắm 15–25°.
+Tay vẫn duỗi.
+Trọng tâm dồn về chân trước.
+Tóc, đuôi, áo choàng tiếp tục chuyển động dù thân đã dừng.
+
+F8 — Hồi phục
+
+Thu trượng về.
+Nâng thân.
+Đuôi hạ xuống.
+Áo choàng rơi trở lại.
+Trở về chính xác tư thế idle.
+
+Không cần dịch chuyển gameplay root nếu skill hiện tại không có chức năng lao tới.
+
+6. Quy định riêng cho từng hướng
+Hướng	Lấy đà	Chém	Kết thúc
+Xuống	Trượng cao phía trái màn hình	Quét ngang trước ngực	Trượng lệch sang phải
+Phải	Trượng kéo về phía sau, đầu trượng phía trên	Quét từ trên xuống dưới theo cung trước mặt	Trượng chếch phải xuống
+Lên	Quay lưng hoàn toàn, trượng cao bên phải	Quét ra xa người xem	Trượng lệch trái phía trước mặt mèo
+Trái	Flip hướng phải	Đảo chiều đường quét tương ứng	Flip hướng phải
+
+Đặc biệt hàng quay lên phải thấy rõ tóc sau, lưng áo, đuôi và động tác vai. Đầu trượng phải vươn về phía trên màn hình, tránh cảm giác đang xoay lại đánh người xem.
+
+7. Đồng bộ đầu trượng với VFX
+
+Đây là chi tiết kỹ thuật cực kỳ quan trọng.
+
+Mỗi frame nhân vật cần lưu ba điểm:
+
+Điểm	Chức năng
+Root	Điểm tiếp đất
+StaffGrip	Vị trí tay nắm trượng
+StaffTip	Tâm pha lê đầu trượng
+
+Sau khi vẽ sheet, mình sẽ cung cấp bảng tọa độ cho từng frame.
+
+Trong Unity:
+
+Rune bám Root.
+Pha lê tụ lực và glow bám StaffTip.
+Trail lấy mẫu quỹ đạo StaffTip.
+Lưỡi liềm bắt đầu từ StaffTip.
+Sau khi bung, lưỡi liềm chuyển sang quỹ đạo vùng sát thương.
+
+Nội suy vị trí đầu trượng giữa các mốc bằng đường cong có kiểm soát, tránh để trail nhảy theo từng frame sprite. Tại chính các mốc pose, VFX phải khớp đầu trượng.
+
+Không cross-fade sprite nhân vật giữa các frame.
+
+8. Màu và ánh sáng
+
+Theo hướng mỹ thuật hiện tại của Astral Kin, mình muốn hạn chế neon phủ toàn bộ màn hình.
+
+Thành phần	Màu đề xuất
+Tím sâu	#54228F
+Thân năng lượng	#963DE0
+Tím sáng	#C879FF
+Cạnh chém	#F4D9FF
+Lõi va chạm	#FFF5EB
+Sao vàng	#FFCE57
+Tâm sao	#FFF3B5
+Quy tắc blend
+Sprite có hình dạng dùng Alpha Blend làm nền chính.
+Ánh sáng dùng Additive.
+Chỉ điểm phát phép và điểm va chạm được đạt độ sáng cực đại.
+Không dùng Additive toàn bộ lưỡi liềm.
+Không để Bloom nuốt mất các dải tím bên trong.
+
+Trên nền tuyết, ưu tiên giữ cạnh tím sâu. Trên nền tối, giảm cường độ glow cục bộ nếu cần.
+
+9. Thứ tự render
+Thứ tự	Thành phần
+1	Mặt đất
+2	Pool ánh sáng tím
+3	Rune và quạt chỉ phạm vi
+4	Bóng nhân vật
+5	Phần cung nằm phía sau mèo
+6	Nhân vật và trượng
+7	Phần cung nằm phía trước mèo
+8	Ánh sáng cạnh chém
+9	Impact trên quái
+10	Sao và bụi phép
+11	Damage text
+
+Với hướng ngang và hướng chéo, nên chia mesh thành phần trước và sau dựa trên độ sâu của từng đoạn cung. Tránh đổi thứ tự toàn bộ lưỡi liềm đột ngột khi người chơi thay đổi hướng ngắm.
+
+10. Danh sách asset cần vẽ tiếp
+
+Mình sẽ giữ lại các asset đã đạt và chỉ vẽ thêm những phần thực sự giúp cải thiện chất lượng.
+
+ID	Asset	Quy cách	Quyết định
+01	BM01_Pose_A	2048×1536, 4×3	Vẽ mới
+02	BM01_Pose_B	2048×1536, 4×3	Vẽ mới
+03	BM01_CrescentRibbon	1024×256	Vẽ mới, texture trải thẳng cho mesh cong
+04	BM01_CrescentHead	512×512	Vẽ mới
+05	BM01_Impact	5 frame, 256×256/ô	Vẽ lại
+06	BM01_CrystalShards	4 kiểu mảnh pha lê	Vẽ mới
+07	BM01_AfterArc	Bỏ sao lớn cố định	Vẽ lại
+08	BM01_Rune	Sprite hiện tại	Giữ
+09	BM01_CrystalFlower	Sprite hiện tại	Giữ
+10	BM01_Stars	Hai sprite hiện tại	Giữ
+
+Các phần Unity tự làm bằng shader, mesh hoặc particle:
+
+Glow.
+Flash.
+Pool ánh sáng.
+Trail ánh sáng.
+Bụi phép.
+UV reveal và dissolve.
+Hit-stop.
+Camera shake.
+Ánh sáng quạt trên mặt đất.
+
+Không cần vẽ sprite cho những thành phần ánh sáng thuần túy này.
+
+11. Thứ tự sản xuất mình đề xuất
+
+P0 — Animation nhân vật
+
+Vẽ Pose A và Pose B trước. Kiểm tra động tác khi tắt hoàn toàn VFX. Người xem vẫn phải nhận ra mèo đang thực hiện một nhát chém ngang.
+
+P1 — Lưỡi liềm
+
+Vẽ Crescent Ribbon, Crescent Head và AfterArc. Kiểm tra quỹ đạo tám hướng trên nền cát và tuyết.
+
+P2 — Impact
+
+Vẽ flipbook nổ cùng các mảnh pha lê. Kiểm tra trường hợp trúng một quái và năm quái.
+
+P3 — Hoàn thiện
+
+Ghép ánh sáng, âm thanh, hit-stop, camera shake và tinh chỉnh timing.
+
+Quyết định cuối cùng của mình: ưu tiên vẽ animation riêng của mèo trước. Đây là phần có khả năng nâng chất lượng BM01 nhiều nhất. Khi tắt toàn bộ ánh sáng và VFX mà động tác vung trượng vẫn đẹp, lúc đó mới ghép phép thuật vào.
+
+BM01 là skill đầu tiên của Battlemage, sẽ được người chơi sử dụng rất nhiều. Mình muốn nó có cảm giác nhanh, thanh thoát, sắc bén và dễ chịu khi nhìn lặp lại, đồng thời vẫn dành không gian thị giác cho những skill cao cấp như Celestial Barrage và Eclipse Cataclysm.
+
+최신 응답
+
+
+
+
+6.3 Astra Medium
+응답이 완료되었습니다

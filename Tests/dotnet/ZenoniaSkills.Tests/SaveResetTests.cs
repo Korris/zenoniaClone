@@ -1,7 +1,7 @@
 using Xunit;
 using ZenoniaProto.Rpg;
 
-/// <summary>Taurus V4 (24/11/2026): no save migration. A save below MinSupportedVersion keeps only who the character is (class, name, look) and becomes a new game on the Taurus start map.</summary>
+/// <summary>No save migration (nobody plays yet, 22/12/2026): only a save of the current SaveVersion loads.</summary>
 public class SaveResetTests
 {
     static string OldSave(int version)
@@ -15,16 +15,9 @@ public class SaveResetTests
 
     [Theory]
     [InlineData(0)] [InlineData(1)] [InlineData(3)] [InlineData(6)]
-    public void AnOlderSaveBecomesANewCharacterOfTheSameClassAndName(int version)
+    public void AnOlderSaveIsRejected(int version)
     {
-        SaveData d = SaveSerializer.Parse(OldSave(version));
-        Assert.NotNull(d);
-        Assert.Equal(SaveSerializer.SaveVersion, d.version);
-        Assert.Equal("wizard", d.classId); Assert.Equal("Aria", d.name);
-        Assert.Equal(1, d.level); Assert.Equal(0, d.gold); Assert.Equal(0, d.upgradeStone);
-        Assert.False(d.hasPosition); Assert.False(d.bossDefeated); Assert.Empty(d.defeatedBossMaps);
-        Assert.Equal(WorldFlags.StartMapId, d.mapId);
-        Assert.Equal(1, SaveSerializer.Restore(d).Level);
+        Assert.Null(SaveSerializer.Parse(OldSave(version)));
     }
 
     [Fact]

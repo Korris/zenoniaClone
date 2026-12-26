@@ -80,7 +80,7 @@ namespace ZenoniaProto
             panel = bar = board = null; collapsed = feed = null;
             closeBarAt = -1f;
             paper = UiScreens.UseNew(UiScreen.Chat);
-            if (!touched) expanded = !paper && web && !RoHud.Active; // old web look: open bottom-left; everything else (the RO3 PC profile too: less screen covered) starts on the lines / the chat button
+            if (!touched) expanded = (!paper && web && !RoHud.Active) || FlatChat; // old web look: open bottom-left; everything else (the RO3 PC profile too: less screen covered) starts on the lines / the chat button; the flat PC kit's panel is always open
             content = UiKit.Fill(layer, "Content");
             if (paper) BuildCompact();
             else
@@ -90,7 +90,8 @@ namespace ZenoniaProto
                 bool ro = RoHud.Active; // RO Soft HUD (mobile and PC): button + one-line bar, the ChatGPT-painted panel
                 collapsed = ro ? (ChatFeed)RoHudChatBar.Build(content, () => SetExpanded(true))
                     : ChatCollapsedView.Build(content, bubble, bubbleSize, () => SetExpanded(true));
-                panel = ro ? (ChatPanel)RoHudChatPanel.Build(content, web, Refresh, () => SetExpanded(false), SendCurrent)
+                panel = FlatChat ? (ChatPanel)RoHudChatPanelFlat.Build(content, Refresh, SendCurrent) // flat PC kit: always-open panel with tabs
+                    : ro ? (ChatPanel)RoHudChatPanel.Build(content, web, Refresh, () => SetExpanded(false), SendCurrent)
                     : ChatPanelView.Build(content, web, Refresh, () => SetExpanded(false), SendCurrent);
             }
             Hook(panel);
@@ -111,8 +112,12 @@ namespace ZenoniaProto
             click.triggers.Add(entry);
         }
 
+        /// <summary>The flat PC HUD's chat (RoHudChatPanelFlat) never collapses: it replaces the one-line bar.</summary>
+        bool FlatChat { get { return !paper && RoHud.Active && AstralHudFlat.On; } }
+
         void SetExpanded(bool on)
         {
+            if (!on && FlatChat) on = true;
             expanded = on;
             touched = true;
             if (!on && paper) panel = bar; // board closed: Enter types on the bar again

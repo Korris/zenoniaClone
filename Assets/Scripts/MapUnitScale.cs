@@ -16,7 +16,9 @@ namespace ZenoniaProto
         public const float SunshoreViewHeight = 200f; // x1.08 closer (ChatGPT 13/12 08:00: x1.2 made the hero ~20 % of the screen, tong-mau 18 %)
 
         /// <summary>Drawing scale of units on this map (1 = normal).</summary>
-        public static float For(string mapId) { return IsVivid(mapId) ? SunshoreUnits : 1f; }   // both Sunshore halves (13/12 split)
+        /// 24/12/2026, user: "luôn luôn đặt là 1,0 để đồng bộ size nhân vật giữa các map, ko bao giờ được nâng lên" -> every map 1 (Sunshore /
+        /// Sweet Citadel 1 no longer draw units 1.5x). SunshoreUnits stays only as the art reference constant used by ppu maths (HeroRenderer, AstralKinDemo).
+        public static float For(string mapId) { return 1f; }
 
         /// <summary>Maps painted at the Vivid / Astral Kin scale (hero 2.23 tiles): both Sunshore halves and Sweet Citadel map 1 (14/12/2026, "camera like Sunshore").</summary>
         public static bool IsVivid(string mapId) { return SunshoreBeachMap.Is(mapId) || SweetCitadelMaps.Is(mapId); }
@@ -27,7 +29,7 @@ namespace ZenoniaProto
         /// <summary>Default camera view height (world units, top to bottom) on the current map.</summary>
         public static float ViewHeight
         {
-            get { return MapRegistry.Current != null && IsVivid(MapRegistry.Current.Id) ? SunshoreViewHeight : GameConfig.ViewHeightUnits; }
+            get { return GameConfig.ViewHeightUnits; }   // 24/12/2026: same camera on every map, so the hero is the same size on screen everywhere
         }
     }
 }

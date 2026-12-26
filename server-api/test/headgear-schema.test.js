@@ -15,16 +15,14 @@ describe('headgear', () => {
     expect(SLOTS.indexOf('helmet')).toBe(1); // the necklace slot keeps its id
   });
 
-  it('keeps a worn hat, a hat in the bag and the look id', () => {
+  it('keeps a worn hat and a hat in the bag', () => {
     const s = stateSchema.parse({
       ...base(),
       equipment: [hat()],
       inventory: [hat({ uid: 'hat-straw-hat-9', templateId: 'hat-straw-hat', name: 'Straw Hat', rarity: 'common' })],
-      appearance: { stored: true, equippedHeadgearId: 10 },
     });
     expect(s.equipment[0].slot).toBe('headgear');
     expect(s.inventory[0].templateId).toBe('hat-straw-hat');
-    expect(s.appearance.equippedHeadgearId).toBe(10);
   });
 
   it('needs no level', () => {
@@ -42,8 +40,11 @@ describe('headgear', () => {
     expect(stateSchema.safeParse({ ...base(), inventory: [hat(bad)] }).success).toBe(false);
   });
 
-  it('refuses two hats worn and a look id past the catalog', () => {
+  it('refuses two hats worn', () => {
     expect(stateSchema.safeParse({ ...base(), equipment: [hat(), hat({ uid: 'hat-x-2' })] }).success).toBe(false);
-    expect(stateSchema.safeParse({ ...base(), appearance: { stored: true, equippedHeadgearId: HEADGEAR_COUNT + 1 } }).success).toBe(false);
+  });
+
+  it('refuses any item in the pet slot (pets belong to the account)', () => {
+    expect(stateSchema.safeParse({ ...base(), inventory: [hat({ uid: 'p1', templateId: 'pet-spirit', slot: 'pet', name: 'Spirit', rarity: 'rare' })] }).success).toBe(false);
   });
 });

@@ -1,0 +1,153 @@
+người chơi chọn rồi mới vẽ.
+ChatGPT đã nói:
+
+Tôi nghĩ vẫn còn nhiều hướng có thể khai thác. Lần này tôi muốn đi xa hơn những vật dụng lưu trữ thông thường, tìm một vật thể có thể trở thành biểu tượng nhận diện riêng của Asteria, đồng thời giữ sự tiện dụng của cuốn sổ ngang.
+
+6 concept hoàn toàn mới
+01. Astral Loom — Khung dệt tinh tú
+
+Một khung dệt bằng gỗ cổ, các sợi chỉ ma pháp đan thành một tấm vải kem chứa thông tin nhân vật và vật phẩm. Bảy con thoi bằng đồng tượng trưng cho bảy chức năng, kết hợp họa tiết chòm sao thêu trên vải.
+
+Thao tác: khung dệt xuất hiện, tấm vải căng ra trong 150 ms; chạm con thoi để đổi mục ngay.
+
+Bản sắc: 9,6/10 · Tiện dụng: 9,2/10
+02. Astral Waygate — Cổng không gian tinh tú
+
+Một cánh cổng ma pháp thu nhỏ bằng đá sa thạch, đồng cổ và tinh thể xanh ngọc. Bên trong cổng là không gian cá nhân của nhân vật, có thể hiển thị toàn bộ trang bị, vật phẩm và các chức năng khác.
+
+Thao tác: hai cánh cổng tách sang hai bên trong 160 ms; bảy phù ấn cố định phía trên dùng để chuyển mục.
+
+Bản sắc: 9,7/10 · Tiện dụng: 9,3/10
+03. Zodiac Tapestry — Thảm thêu hoàng đạo
+
+Một tấm thảm ma pháp treo trên thanh gỗ, viền vải thêu chỉ vàng nhạt, nền kem và những họa tiết của 12 vùng Zodiac. Khác cuộn thiên thư, đây là chất liệu vải mềm với các huy hiệu thêu nổi, có thể trở thành vật phẩm truyền thống của cư dân Asteria.
+
+Thao tác: tấm thảm thả xuống trong 150 ms; bảy huy hiệu thêu trên cạnh trên cho phép đổi mục trực tiếp.
+
+Bản sắc: 9,4/10 · Tiện dụng: 9,6/10
+04. Astral Cabinet — Tủ hành trang ma pháp
+
+Một chiếc tủ gỗ cổ có hai cánh cửa nhỏ, bên trong chứa giá treo trang bị, các ngăn vật phẩm và những tinh thạch ma pháp. Cảm giác như nhân vật mang theo cả căn phòng riêng của mình bằng phép thuật thu nhỏ không gian.
+
+Thao tác: hai cánh cửa mở sang hai bên trong 180 ms; bảy nút chức năng gắn cố định trên thanh ngang của tủ.
+
+Bản sắc: 9,3/10 · Tiện dụng: 9,5/10
+05. Spirit Lantern — Đèn linh hồn
+
+Một chiếc đèn lồng cổ bằng đồng, gỗ và kính xanh ngọc, chứa một linh hồn tinh tú. Khi kích hoạt, chiếc đèn chiếu ra một màn thông tin ma pháp rộng, có nền kem bán đục để đọc chữ và xem vật phẩm rõ ràng.
+
+Thao tác: đèn sáng lên, màn thông tin hiện ra trong 140 ms; bảy tinh thạch nhỏ dùng để đổi mục.
+
+Bản sắc: 9,8/10 · Tiện dụng: 9,1/10
+06. Celestial Music Box — Hộp nhạc thiên giới
+
+Một cổ vật cơ khí có bánh răng đồng, gỗ nâu, lớp lót kem và tinh thể xanh ngọc. Khi kích hoạt, các bộ phận cơ khí dịch chuyển để hiện ra một bảng thông tin ma pháp, mang cảm giác thủ công đặc trưng của thế giới fantasy.
+
+Thao tác: bánh răng xoay nhẹ trong 150 ms; bảy phím cơ khí cố định dùng để đổi chức năng, không cần xoay hay chờ đợi.
+
+Bản sắc: 9,5/10 · Tiện dụng: 9,2/10
+So sánh 6 concept
+
+Astral Loom
+
+Bản sắc
+
+9.6
+
+Tiện dụng
+
+9.2
+
+Astral Waygate
+
+Bản sắc
+
+9.7
+
+Tiện dụng
+
+9.3
+
+Zodiac Tapestry
+
+Bản sắc
+
+9.4
+
+Tiện dụng
+
+9.6
+
+Astral Cabinet
+
+Bản sắc
+
+9.3
+
+Tiện dụng
+
+9.5
+
+Spirit Lantern
+
+Bản sắc
+
+9.8
+
+Tiện dụng
+
+9.1
+
+Celestial Music Box
+
+Bản sắc
+
+9.5
+
+Tiện dụng
+
+9.2
+
+Ba hướng tôi thích nhất
+
+Concept
+
+	
+
+Ưu điểm nổi bật
+
+
+
+
+Astral Waygate
+
+	
+
+Cân bằng tốt nhất giữa bản sắc thiên văn và không gian UI.
+
+
+
+
+Spirit Lantern
+
+	
+
+Độc đáo nhất, có tiềm năng trở thành biểu tượng riêng của game.
+
+
+
+
+Zodiac Tapestry
+
+	
+
+Gần nhất với sự tiện dụng và chất liệu đẹp của sổ ngang.
+
+Cả sáu concept đều dùng chung nguyên tắc: Equipment và Bag hiển thị đồng thời, bảy chức năng luôn có thể chọn bằng một lần chạm, không có trang con bắt buộc, PC và Mobile dùng chung ngôn ngữ thiết kế.
+
+Các điểm số trên là đánh giá concept, chưa qua mockup hay kiểm thử thực tế.
+
+Cá nhân tôi muốn thử Astral Waygate nhất. Nó có thể gắn trực tiếp với cốt truyện và hệ thống 12 vùng hoàng đạo của Asteria, thay vì chỉ là một vật dụng được trang trí đẹp.
+
+Tinh chỉnh lần cuối…
+92%

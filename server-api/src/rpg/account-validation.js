@@ -46,7 +46,6 @@ export const accountStateSchema = z
     totalPulls: int0.default(0),
     history: z.array(historyEntrySchema).max(ACCOUNT_HISTORY_MAX).default([]),
     starterGiven: z.boolean().default(false),
-    compensated: z.array(petId).max(MAX_PETS).default([]),
     levelReward: z.number().int().min(0).max(MILESTONE_MAX).default(0),
     wantedForRareBall: z.number().int().min(0).max(WANTED_FOR_RARE_BALL_MAX).default(0),
     ballsBoughtToday: z.number().int().min(0).max(BALLS_PER_DAY).default(0),
@@ -67,33 +66,12 @@ export const accountStateSchema = z
       }
     };
     dup(s.pets.map((p) => p.id), 'pets', 'pet id');
-    dup(s.compensated, 'compensated', 'pet id');
     dup(s.mounts, 'mounts', 'mount id');
   });
 
 /** Brand-new account: no pets/pulls yet, nothing claimed today or this week. */
 export function newAccountState() {
   return accountStateSchema.parse({});
-}
-
-/**
- * Normalizes an OLD stored account doc (version 0/1: pity counters were 10/30/60-based and the weekly
- * Wanted counter was `weekWantedTickets`) to the V2 shape before `accountStateSchema.parse`: maps
- * weekWantedTickets -> weekWantedClaims and clamps the pity counters, whose cap shrank (30/60 -> 20/50),
- * so an old document parses instead of being rejected. A no-op on an already-V2 document.
- */
-export function migrateAccountState(raw) {
-  if (!raw || typeof raw !== 'object') return raw;
-  const clamp = (v, max) => (typeof v === 'number' ? Math.min(Math.max(v, 0), max) : v);
-  const s = { ...raw };
-  if (s.weekWantedClaims == null && s.weekWantedTickets != null) s.weekWantedClaims = s.weekWantedTickets;
-  s.pitySSR = clamp(s.pitySSR, SSR_PITY_MAX);
-  s.pityUR = clamp(s.pityUR, UR_PITY_MAX);
-  if (Array.isArray(s.history)) {
-    s.history = s.history.map((h) => (h && typeof h === 'object' ? { ...h, pitySSR: clamp(h.pitySSR, SSR_PITY_MAX), pityUR: clamp(h.pityUR, UR_PITY_MAX) } : h));
-  }
-  s.version = 2;
-  return s;
 }
 
 /**
@@ -109,9 +87,6 @@ export function findAccountTamper(oldState, newState) {
     if (!next) return `pet ${id} is missing`;
     if (next.stars < old.stars) return `pet ${id} stars went from ${old.stars} to ${next.stars}`;
     if (next.level < old.level) return `pet ${id} level went from ${old.level} to ${next.level}`;
-  }
-  for (const id of oldState.compensated) {
-    if (!newState.compensated.includes(id)) return `compensated ${id} is missing`;
   }
   for (const id of oldState.mounts) {
     if (!newState.mounts.includes(id)) return `mount ${id} is missing`;

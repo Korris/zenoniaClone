@@ -1,5 +1,5 @@
 import { z } from 'zod';
-import { ALBUM_MILESTONES, APPEARANCE_HAIR_COLORS, APPEARANCE_OUTFIT_COLORS, CARD_COUNT, CARD_DECK_MAX, CARD_IDS, CARD_MAX_STACK, CLASS_IDS, GEM_MAX_ROWS, GEM_SLOTS, HEADGEAR_COUNT, HEADGEAR_TEMPLATE_IDS, INVENTORY_SIZE, MAX_ENHANCE, MAX_INT, MAX_ITEM_SOCKETS, MAX_LEVEL, MAX_STONES, PET_IDS, PET_MAX_DURABILITY, PET_TEAM_SIZE, PET_TEMPLATE_IDS, RARITIES, SKILL_COUNT, SKILL_MAX_RANK, SLOTS, wingsClassOf } from './rpg-constants.js';
+import { ALBUM_MILESTONES, CARD_COUNT, CARD_DECK_MAX, CARD_IDS, CARD_MAX_STACK, CLASS_IDS, GEM_MAX_ROWS, GEM_SLOTS, HEADGEAR_TEMPLATE_IDS, INVENTORY_SIZE, MAX_ENHANCE, MAX_INT, MAX_ITEM_SOCKETS, MAX_LEVEL, MAX_STONES, PET_IDS, PET_TEAM_SIZE, RARITIES, SKILL_COUNT, SKILL_MAX_RANK, SLOTS } from './rpg-constants.js';
 import { ALL_MOUNT_IDS } from './mount-ids.js';
 
 // Field names match Assets/Scripts/Rpg/Item.cs (Item, ItemStats) and SaveSerializer.cs (SaveData) so Unity's JsonUtility reads them as-is.
@@ -22,10 +22,9 @@ export const itemSchema = z.object({
   itemLevel: z.number().int().min(1).max(999).default(1),
   enhance: z.number().int().min(0).max(MAX_ENHANCE).default(0),
   stats: itemStatsSchema.default({}),
-  durability: z.number().int().min(0).max(PET_MAX_DURABILITY).optional(), // pets; a pet without it is an old one, at the maximum
   // Socketed Soul Gems "<cardId>:p|g" (Power / Guard), Item.sockets. Absent in old saves = none. The per-slot limit (GEM_SLOTS = GemSockets.SlotCount) is checked right below.
   sockets: z.array(z.string().max(40).regex(/^[a-zA-Z]+:[pg]$/).refine((g) => CARD_IDS.includes(g.split(':')[0]), 'unknown card id')).max(MAX_ITEM_SOCKETS).default([]),
-}).refine((i) => i.sockets.length <= (GEM_SLOTS[i.slot] ?? 0), { message: 'more Soul Gem sockets than this slot has' }).transform((i) => ({ ...i, durability: i.durability ?? (i.slot === 'pet' ? PET_MAX_DURABILITY : 0) }));
+}).refine((i) => i.sockets.length <= (GEM_SLOTS[i.slot] ?? 0), { message: 'more Soul Gem sockets than this slot has' });
 
 const int0 = z.number().int().min(0).max(MAX_INT);
 const f0 = z.number().finite().min(0).max(1e9);
@@ -67,21 +66,10 @@ export const stateSchema = z
       at: z.number().int().min(0),
     })).max(64).default([]),
     waypoints: z.array(z.string().min(1).max(32).regex(/^[A-Za-z0-9._-]+$/)).max(32).default([]),
-    // v4: which account gacha pet (AccountState.pets) this character has out, '' = none. Old pet *items* in inventory/equipment above still parse as-is.
+    // v4: which account gacha pet (AccountState.pets) this character has out, '' = none.
     petId: petIdField,
     // v5: PetRules.TeamSize slots (Combat/Support1/Support2/Stat1/Stat2), each an account pet id or '' (empty slot). Absent in old saves = [].
     petTeam: z.array(petIdField).max(PET_TEAM_SIZE).default([]),
-    // SaveData.appearance (CharacterAppearanceData): hairstyle, palette indices of hair / outfit colour (-1 = not chosen, the client picks from
-    // the name hash), headgear id (0 = none). Absent in older saves = absent here (nothing chosen). Listed so the strip keeps it. No version bump.
-    appearance: z.object({
-      stored: z.boolean().default(false),
-      hairStyle: z.number().int().min(0).max(255).default(0),
-      hairColorIndex: z.number().int().min(-1).max(APPEARANCE_HAIR_COLORS - 1).default(-1),
-      outfitColorIndex: z.number().int().min(-1).max(APPEARANCE_OUTFIT_COLORS - 1).default(-1),
-      equippedHeadgearId: z.number().int().min(0).max(HEADGEAR_COUNT).default(0), // HeadgearCatalog id of the worn hat; the C# side rebuilds it from the headgear slot on load
-      faceStyle: z.number().int().min(0).max(255).default(0),       // 29/11: face set of a class with face layers (CharacterAppearanceData.MaxFaceStyle)
-      eyeColorIndex: z.number().int().min(-1).max(254).default(-1), // 29/11: class.json eyeRamps index, -1 = the face's own iris colour
-    }).optional(),
     // Monster cards (SaveData.cards ... cardRank, CardCollection). Absent in old saves = nothing owned. Listed so the strip keeps them: without them every relog loses the collection.
     cards: z.array(z.object({ id: cardId, n: z.number().int().min(1).max(CARD_MAX_STACK), locked: z.number().int().min(0).max(1).default(0) })).max(CARD_COUNT).default([]),
     gems: z.array(z.object({ id: cardId, kind: z.number().int().min(0).max(1), locked: z.boolean().default(false), n: z.number().int().min(1).max(CARD_MAX_STACK) })).max(GEM_MAX_ROWS).default([]),
@@ -112,18 +100,12 @@ export const stateSchema = z
     for (const i of [...s.inventory, ...s.equipment]) {
       if (uids.has(i.uid)) ctx.addIssue({ code: 'custom', path: ['inventory'], message: `duplicate item uid ${i.uid}` });
       uids.add(i.uid);
-      // Pets: a known kind, any class, never enhanced (ItemFactory.Sanitize drops the rest on the C# side).
-      const isPetTemplate = PET_TEMPLATE_IDS.includes(i.templateId);
-      if ((i.slot === 'pet') !== isPetTemplate) ctx.addIssue({ code: 'custom', path: ['inventory'], message: `item ${i.uid}: template ${i.templateId} does not fit slot ${i.slot}` });
-      if (i.slot === 'pet' && (i.enhance !== 0 || i.classId !== '')) ctx.addIssue({ code: 'custom', path: ['inventory'], message: `pet ${i.uid} cannot be enhanced or tied to a class` });
+      // Pets belong to the account (AccountState.pets): no item ever sits in the 'pet' slot.
+      if (i.slot === 'pet') ctx.addIssue({ code: 'custom', path: ['inventory'], message: `item ${i.uid}: no item goes in the pet slot` });
       // Hats (HeadgearCatalog): a known hat template in the headgear slot only, cosmetic (no stats), any class, never enhanced.
       const isHatTemplate = HEADGEAR_TEMPLATE_IDS.includes(i.templateId);
       if ((i.slot === 'headgear') !== isHatTemplate) ctx.addIssue({ code: 'custom', path: ['inventory'], message: `item ${i.uid}: template ${i.templateId} does not fit slot ${i.slot}` });
       if (i.slot === 'headgear' && (i.enhance !== 0 || i.classId !== '' || Object.values(i.stats).some((v) => v !== 0))) ctx.addIssue({ code: 'custom', path: ['inventory'], message: `hat ${i.uid} carries no stats, class or enhance` });
-      // Wings (WingsCatalog): a known wings template in the wings slot only, cosmetic (no stats), tied to its set's class, never enhanced.
-      const wingsClass = wingsClassOf(i.templateId);
-      if ((i.slot === 'wings') !== (wingsClass !== null)) ctx.addIssue({ code: 'custom', path: ['inventory'], message: `item ${i.uid}: template ${i.templateId} does not fit slot ${i.slot}` });
-      if (i.slot === 'wings' && (i.enhance !== 0 || i.classId !== wingsClass || Object.values(i.stats).some((v) => v !== 0))) ctx.addIssue({ code: 'custom', path: ['inventory'], message: `wings ${i.uid} carry no stats or enhance and belong to their class` });
     }
     // 1 SP per level: spent points can never exceed the level (the zone server re-sanitizes prerequisites via SkillRanks.Sanitize).
     const spent = s.skillRanks.reduce((a, b) => a + b, 0);

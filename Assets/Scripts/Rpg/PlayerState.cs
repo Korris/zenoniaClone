@@ -26,7 +26,6 @@ namespace ZenoniaProto.Rpg
         readonly Item[] equipment = new Item[Slots.All.Length];
         public readonly SkillRanks Skills;      // learned skill ranks; SP is derived (SkillPointsFree), never stored
         public readonly SkillLoadout Loadout;   // skill magazine slots
-        public CharacterAppearanceData Appearance; // hairstyle / hair + outfit colour / headgear (saved; never null after the constructor)
 
         // Derived by RecomputeStats().
         public int MaxHp, MaxMp, Atk, Def;
@@ -38,7 +37,6 @@ namespace ZenoniaProto.Rpg
         {
             ClassId = RpgClasses.Get(classId).Id;
             Skills = new SkillRanks(ClassId); Loadout = new SkillLoadout();
-            Appearance = CharacterAppearanceData.Unset(ClassId);
             RecomputeStats();
             Hp = MaxHp; Mp = MaxMp;
         }
@@ -89,7 +87,6 @@ namespace ZenoniaProto.Rpg
             speedMult += PetPassive(Rpg.PetPassive.MoveSpeed); // Horn Rabbit, still under the speed cap
             Speed = (float)(b.Speed * Math.Min(speedMult, 1 + ItemDefs.MaxSpeedBonus));
             CritBonus = (float)(crit + RpgClasses.Get(ClassId).CritBonus + Second.CritRate);
-            if (Appearance != null) Appearance.equippedHeadgearId = HeadgearCatalog.IdOf(GetEquipped(Slots.Headgear)); // the look follows the worn hat (equip, unequip, load), never the client
             if (Hp > MaxHp) Hp = MaxHp;
             if (Mp > MaxMp) Mp = MaxMp;
         }

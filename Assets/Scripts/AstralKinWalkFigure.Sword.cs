@@ -66,17 +66,19 @@ namespace ZenoniaProto
             return lionPaint[tier];
         }
 
-        void ShowBlade(HeroRenderer view, bool great)
+        /// <summary>Only Astral Kin (anime) weapons (user 22/12/2026: "chỉ xài vũ khí thuộc về anime"; the human greatsword set is gone): the lion
+        /// holds its painted blade of the equipped tier (lion-royal-ten 0-7, lion-wing-sun 8-9), the other races their own json sword.
+        /// Hidden while the hero holds no weapon or hides held gear (riding).</summary>
+        void ShowBlade(HeroRenderer view)
         {
-            Sprite equipped = great ? view.AnimalBlade : Display(swordSprite);
-            bool lion = great && species == "lion";
-            Sprite painted = lion && equipped && VisualPresetManager.AnimeLight
-                ? PaintedLionBlade(view.AnimalBladeTier) : null;
+            bool on = view != null && view.AnimalBladeOn;
+            bool lion = species == "lion";
+            Sprite painted = lion && on ? PaintedLionBlade(view.AnimalBladeTier) : null;
             royalBlade = painted != null;
-            sword.sprite = painted ? painted : equipped;
+            sword.sprite = !on ? null : painted ? painted : Display(swordSprite);
             SetBladePalette(lion);
             if (lionBlade) lionBlade.SetFloat("_Royal",royalBlade ? 1f : 0f);
-            float scale = great && equipped ? equipped.pixelsPerUnit / ppu : 1f;
+            float scale = 1f;
             // Grip-to-tip length in figure pixels. Combat range is independent.
             if (painted) scale = (painted == sunBlade ? 330f : painted == wingBlade ? 292f : 205f) / (ppu * painted.bounds.max.y);
             sword.transform.localScale = Vector3.one * scale;

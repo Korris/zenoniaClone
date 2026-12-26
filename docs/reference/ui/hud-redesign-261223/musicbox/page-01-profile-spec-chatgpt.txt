@@ -1,0 +1,341 @@
+(Bag & Equipment, Skills, Pets, Mounts, Quests, Settings).
+Chỉnh sửa
+ChatGPT đã nói:
+01 — Profile | Celestial Music Box
+
+Lần này tôi thiết kế mới toàn bộ nội dung, không cố nhét bố cục Star Journal cũ vào hộp nhạc nữa. Mỗi mục sẽ có cách trình bày riêng theo chức năng, nhưng thống nhất về chất liệu, font chữ, khoảng cách và màu sắc.
+
+Riêng Profile, tôi muốn tạo cảm giác đây là hồ sơ của một nhà thám hiểm Asteria, vừa thể hiện được vẻ đẹp nhân vật, vừa giúp người chơi xem và phát triển sức mạnh.
+
+1. Bố cục hai khay
+
+Khay trái — Adventurer Identity
+
+Nhân vật toàn thân kích thước lớn, đứng trên vòng chòm sao mờ.
+
+Tên nhân vật, nút sửa tên, Level và thanh EXP.
+
+Class, Race, Zodiac, Guild, Title.
+
+Thanh Combat Power nổi bật màu xanh ngọc.
+
+Thống kê hành trình: thời gian chơi, quái đã hạ, nhiệm vụ hoàn thành, map đã khám phá.
+
+Khay phải — Character Development
+
+Biểu đồ radar sáu thuộc tính STR, AGI, DEX, VIT, INT, LUK.
+
+Điểm tiềm năng còn lại và nút phân bổ điểm.
+
+12 chỉ số chiến đấu chia thành hai cột.
+
+Nút dấu hỏi giải thích thuộc tính.
+
+Tôi chủ động gom toàn bộ thông tin liên quan đến sức mạnh sang khay phải, thay vì phân tán chỉ số giữa hai khay.
+
+2. Thông số dựng Unity — 1280×720
+
+Tọa độ tính từ góc trên trái màn hình. Đây là layout mục tiêu mới, có thể điều chỉnh vài pixel để khớp với sprite vỏ hộp hiện tại.
+
+Khu vực
+
+	
+
+X, Y
+
+	
+
+Rộng × Cao
+
+	
+
+Font size
+
+
+
+
+Khay trái
+
+	
+
+270, 195
+
+	
+
+360 × 350
+
+	
+
+—
+
+
+
+
+Khay phải
+
+	
+
+650, 195
+
+	
+
+360 × 350
+
+	
+
+—
+
+
+
+
+Tiêu đề Profile
+
+	
+
+340, 201
+
+	
+
+220 × 28
+
+	
+
+22 Bold
+
+
+
+
+Nhân vật toàn thân
+
+	
+
+280, 238
+
+	
+
+150 × 172
+
+	
+
+—
+
+
+
+
+Tên + nút sửa
+
+	
+
+438, 240
+
+	
+
+180 × 26
+
+	
+
+19 Bold
+
+
+
+
+Level + EXP
+
+	
+
+438, 273
+
+	
+
+180 × 20
+
+	
+
+14 Bold
+
+
+
+
+Thông tin nhân vật
+
+	
+
+438, 300
+
+	
+
+180 × 105
+
+	
+
+13–14
+
+
+
+
+Combat Power
+
+	
+
+285, 414
+
+	
+
+330 × 28
+
+	
+
+18 Bold
+
+
+
+
+Adventure Record
+
+	
+
+285, 450
+
+	
+
+330 × 84
+
+	
+
+13–16
+
+
+
+
+Tiêu đề Attributes
+
+	
+
+720, 201
+
+	
+
+220 × 28
+
+	
+
+22 Bold
+
+
+
+
+Biểu đồ radar
+
+	
+
+720, 235
+
+	
+
+220 × 142
+
+	
+
+13 Bold
+
+
+
+
+Điểm tiềm năng
+
+	
+
+665, 380
+
+	
+
+330 × 26
+
+	
+
+14 Bold
+
+
+
+
+Tiêu đề Combat Stats
+
+	
+
+665, 413
+
+	
+
+330 × 22
+
+	
+
+16 Bold
+
+
+
+
+Chỉ số chiến đấu
+
+	
+
+665, 440
+
+	
+
+330 × 96
+
+	
+
+13–14
+
+Phân cấp thị giác
+Sơ đồ bố cục mới: nhận diện và hành trình bên trái, phát triển sức mạnh bên phải.
+3. Bảng màu thống nhất cho cả 7 mục
+
+Giấy nền
+
+#FFF1D3
+
+Nền thẻ phụ
+
+#F5E4BD
+
+Chữ chính
+
+#563522
+
+Chữ phụ
+
+#89634E
+
+Active / tương tác
+
+#279F9C
+
+Bóng xanh ngọc
+
+#187A7C
+
+Đường phân cách
+
+#C5A477
+
+Đồng nhấn
+
+#D9B47C
+
+Gỗ tiêu đề
+
+#A66540
+
+Không thêm khung vàng dày bên trong từng khu. Vỏ hộp đã đủ cầu kỳ, phần nội dung cần thoáng, sạch và dễ đọc.
+
+4. Mockup Profile
+
+Một ảnh tĩnh toàn màn hình, cảnh Sunshore, hộp nhạc mở chính diện, phím Profile xanh ngọc. Sáu phím còn lại màu ngà. Không GIF, không storyboard, không bảng chú thích đè lên ảnh.
+
+Tự chấm: 8,8/10. Màu sắc và chất liệu đã đồng bộ, nhưng ảnh vẫn đặt Core Stats bên trái, Additional Info bên phải và thiếu điểm tiềm năng; khi dựng Unity, ưu tiên bố cục mới trong bảng thông số phía trên.
+
+Ông nhắn “tiếp”, tôi sẽ thiết kế mục 02 — Bag & Equipment.
+

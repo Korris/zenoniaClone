@@ -1,0 +1,2949 @@
+ChatGPT đã nói:
+Astral Compass — UI Sprite Production Bible V1.0
+
+Tôi chia toàn bộ HUD PC, Mobile và 7 chương Star Journal thành 20 sprite sheet. Nguyên tắc là vẽ một lần, tái sử dụng tối đa, không vẽ riêng từng cửa sổ hoàn chỉnh.
+
+Ví dụ: nút xanh dùng cho Use, Enhance, Level Up, Summon, Ride, Go đều sử dụng cùng một sprite nền, chỉ thay chữ và icon trong Unity.
+
+I. Quy chuẩn sản xuất chung
+
+Thuộc tính
+
+	
+
+Quy chuẩn
+
+
+
+
+Kích thước mỗi sheet
+
+	
+
+1536 × 1024 px
+
+
+
+
+Nền tách sprite
+
+	
+
+#00FF00, phẳng tuyệt đối
+
+
+
+
+Khoảng cách giữa mảnh
+
+	
+
+≥ 48 px
+
+
+
+
+Lề ngoài sheet
+
+	
+
+≥ 32 px
+
+
+
+
+Chữ và số
+
+	
+
+Không bake vào ảnh
+
+
+
+
+Chất liệu
+
+	
+
+Navy, vàng champagne, giấy kem
+
+
+
+
+Ánh sáng
+
+	
+
+Highlight mềm, giới hạn trong sprite
+
+
+
+
+Bóng đổ
+
+	
+
+Không đổ ra nền xanh
+
+
+
+
+Viền 9-slice
+
+	
+
+Bốn góc đầy đủ, cạnh thẳng, lòng trơn
+
+
+
+
+Engine
+
+	
+
+Unity 6 uGUI
+
+
+
+
+Texture sau khi đóng atlas
+
+	
+
+Tối đa 2048×2048 cho mobile
+
+Tất cả chữ, số lượng vật phẩm, cấp độ, cooldown, chỉ số, phím tắt và dữ liệu động sẽ do Unity hiển thị. Không sử dụng code để tự vẽ khung, nút hoặc icon thay thế sprite.
+
+II. Danh sách 20 sprite sheet
+
+Trong danh sách dưới đây, 9S nghĩa là sử dụng 9-slice; S nghĩa là sprite thông thường, giữ nguyên tỉ lệ hình.
+
+Sheet 01
+
+Universal Frames — Khung dùng chung
+
+Ưu tiên cao nhất · Dùng xuyên suốt HUD và 7 chương
+
+Mảnh
+
+	
+
+Dùng ở đâu
+
+	
+
+Loại
+
+
+
+
+F01 – Navy Gold Panel
+
+	
+
+HUD, popup, tooltip
+
+	
+
+9S
+
+
+
+
+F02 – Cream Gold Panel
+
+	
+
+Khung nội dung trong sổ
+
+	
+
+9S
+
+
+
+
+F03 – Recessed Parchment
+
+	
+
+Bảng chỉ số, mô tả
+
+	
+
+9S
+
+
+
+
+F04 – Navy Header
+
+	
+
+Tiêu đề nhóm nội dung
+
+	
+
+9S
+
+
+
+
+F05 – Cream Field
+
+	
+
+Ô nhập, ô giá trị
+
+	
+
+9S
+
+
+
+
+F06 – Selected Gold Panel
+
+	
+
+Dòng đang chọn
+
+	
+
+9S
+
+
+
+
+F07 – Dark Inset Panel
+
+	
+
+Nền thanh trạng thái
+
+	
+
+9S
+
+
+
+
+F08 – Thin Gold Divider
+
+	
+
+Đường phân cách
+
+	
+
+S
+
+Sheet 02 — Universal Buttons
+
+Mảnh
+
+	
+
+Dùng ở đâu
+
+	
+
+Loại
+
+
+
+
+B01–03 – Blue Normal / Pressed / Disabled
+
+	
+
+Nút hành động chính
+
+	
+
+9S
+
+
+
+
+B04–06 – Gold Normal / Pressed / Disabled
+
+	
+
+Nâng cấp, xác nhận
+
+	
+
+9S
+
+
+
+
+B07–09 – Cream Normal / Pressed / Disabled
+
+	
+
+Hành động phụ
+
+	
+
+9S
+
+
+
+
+B10 – Navy Button
+
+	
+
+Nút phụ HUD
+
+	
+
+9S
+
+
+
+
+B11 – Red Button
+
+	
+
+Hủy, thao tác cảnh báo
+
+	
+
+9S
+
+
+
+
+B12 – Close Button
+
+	
+
+Đóng sổ, popup
+
+	
+
+S
+
+Sheet 03 — Controls & Inputs
+
+Mảnh
+
+	
+
+Dùng ở đâu
+
+	
+
+Loại
+
+
+
+
+C01 – Toggle ON
+
+	
+
+Settings, Auto
+
+	
+
+S
+
+
+
+
+C02 – Toggle OFF
+
+	
+
+Settings, Auto
+
+	
+
+S
+
+
+
+
+C03 – Toggle Knob
+
+	
+
+Công tắc
+
+	
+
+S
+
+
+
+
+C04 – Slider Track
+
+	
+
+Âm lượng, tùy chỉnh
+
+	
+
+9S
+
+
+
+
+C05 – Slider Fill
+
+	
+
+Mức giá trị
+
+	
+
+9S
+
+
+
+
+C06 – Star Slider Handle
+
+	
+
+Núm kéo
+
+	
+
+S
+
+
+
+
+C07–08 – Checkbox Empty / Checked
+
+	
+
+Settings, Quests
+
+	
+
+S
+
+
+
+
+C09 – Dropdown Field
+
+	
+
+Bộ chọn
+
+	
+
+9S
+
+
+
+
+C10 – Dropdown Arrow
+
+	
+
+Mở danh sách
+
+	
+
+S
+
+
+
+
+C11 – Scrollbar Track
+
+	
+
+Danh sách cuộn
+
+	
+
+9S
+
+
+
+
+C12 – Scrollbar Handle
+
+	
+
+Thanh cuộn
+
+	
+
+9S
+
+Sheet 04 — HUD Profile & Status
+
+Mảnh
+
+	
+
+Dùng ở đâu
+
+	
+
+Loại
+
+
+
+
+H01 – Astral Portrait Frame
+
+	
+
+Chân dung HUD
+
+	
+
+S
+
+
+
+
+H02 – Level Plaque
+
+	
+
+Cấp độ
+
+	
+
+9S
+
+
+
+
+H03 – Status Panel
+
+	
+
+Cụm HP/MP/EXP
+
+	
+
+9S
+
+
+
+
+H04 – Bar Track
+
+	
+
+Nền thanh trạng thái
+
+	
+
+9S
+
+
+
+
+H05 – Red Fill
+
+	
+
+HP
+
+	
+
+9S
+
+
+
+
+H06 – Blue Fill
+
+	
+
+MP
+
+	
+
+9S
+
+
+
+
+H07 – Green Fill
+
+	
+
+EXP, HP trên đầu
+
+	
+
+9S
+
+
+
+
+H08 – Gold Fill
+
+	
+
+Tiến độ đặc biệt
+
+	
+
+9S
+
+
+
+
+H09 – Class Crest Frame
+
+	
+
+Huy hiệu class
+
+	
+
+S
+
+
+
+
+H10 – Keycap Blank
+
+	
+
+Phím tắt PC
+
+	
+
+9S
+
+Sheet 05 — Currency & Navigation
+
+Mảnh
+
+	
+
+Dùng ở đâu
+
+	
+
+Loại
+
+
+
+
+N01 – Gold Coin
+
+	
+
+HUD, Bag, Rewards
+
+	
+
+S
+
+
+
+
+N02 – Star Gem
+
+	
+
+HUD, Bag, Rewards
+
+	
+
+S
+
+
+
+
+N03 – Currency Field
+
+	
+
+Thanh tiền
+
+	
+
+9S
+
+
+
+
+N04 – Plus Button
+
+	
+
+Nạp tiền, tăng giá trị
+
+	
+
+S
+
+
+
+
+N05 – Minus Button
+
+	
+
+Zoom, giảm giá trị
+
+	
+
+S
+
+
+
+
+N06–09 – Directional Arrows
+
+	
+
+Phân trang, điều hướng
+
+	
+
+S
+
+
+
+
+N10 – Location Pin
+
+	
+
+Quests, minimap
+
+	
+
+S
+
+
+
+
+N11 – Notification Dot
+
+	
+
+Journal, Skills
+
+	
+
+S
+
+
+
+
+N12 – Online Indicator
+
+	
+
+Trạng thái kết nối
+
+	
+
+S
+
+
+
+
+N13 – Offline Indicator
+
+	
+
+Trạng thái kết nối
+
+	
+
+S
+
+Sheet 06 — Astral Minimap
+
+Mảnh
+
+	
+
+Dùng ở đâu
+
+	
+
+Loại
+
+
+
+
+M01 – Compass Ring
+
+	
+
+Viền minimap
+
+	
+
+S
+
+
+
+
+M02 – Map Backplate
+
+	
+
+Nền minimap
+
+	
+
+S
+
+
+
+
+M03 – North Ornament
+
+	
+
+Chỉ hướng Bắc
+
+	
+
+S
+
+
+
+
+M04 – Player Arrow
+
+	
+
+Vị trí người chơi
+
+	
+
+S
+
+
+
+
+M05 – Region Name Plaque
+
+	
+
+Tên map
+
+	
+
+9S
+
+
+
+
+M06 – World Map Button
+
+	
+
+Mở bản đồ thế giới
+
+	
+
+S
+
+
+
+
+M07 – Portal Marker
+
+	
+
+Cổng chuyển map
+
+	
+
+S
+
+
+
+
+M08 – Boss Marker
+
+	
+
+Vị trí boss
+
+	
+
+S
+
+
+
+
+M09 – Quest Marker
+
+	
+
+Vị trí nhiệm vụ
+
+	
+
+S
+
+
+
+
+M10 – NPC Marker
+
+	
+
+Vị trí NPC
+
+	
+
+S
+
+Sheet 07 — PC & Mobile Combat Frames
+
+Mảnh
+
+	
+
+Dùng ở đâu
+
+	
+
+Loại
+
+
+
+
+A01 – Skill Ring Normal
+
+	
+
+8 skill HUD, Skills
+
+	
+
+S
+
+
+
+
+A02 – Skill Ring Selected
+
+	
+
+Skill đang chọn
+
+	
+
+S
+
+
+
+
+A03 – Skill Ring Pressed
+
+	
+
+Khi bấm skill
+
+	
+
+S
+
+
+
+
+A04 – Skill Ring Disabled
+
+	
+
+Skill chưa mở
+
+	
+
+S
+
+
+
+
+A05 – Attack Button Base
+
+	
+
+Đánh thường mobile
+
+	
+
+S
+
+
+
+
+A06 – Crossed Swords
+
+	
+
+Icon đánh thường
+
+	
+
+S
+
+
+
+
+A07 – Dual Arc Outer
+
+	
+
+Cung ngoài mobile
+
+	
+
+S
+
+
+
+
+A08 – Dual Arc Inner
+
+	
+
+Cung trong mobile
+
+	
+
+S
+
+
+
+
+A09 – PC Hotbar Backplate
+
+	
+
+Nền cụm skill PC
+
+	
+
+9S
+
+
+
+
+A10 – Cooldown Overlay
+
+	
+
+Hiệu ứng hồi chiêu
+
+	
+
+S
+
+Sheet 08 — Mobile Touch & Quick Use
+
+Mảnh
+
+	
+
+Dùng ở đâu
+
+	
+
+Loại
+
+
+
+
+T01 – Joystick Base
+
+	
+
+Joystick mobile
+
+	
+
+S
+
+
+
+
+T02 – Joystick Knob
+
+	
+
+Núm điều khiển
+
+	
+
+S
+
+
+
+
+T03 – Direction Ornament
+
+	
+
+Họa tiết joystick
+
+	
+
+S
+
+
+
+
+T04 – Potion Slot
+
+	
+
+Bình HP/MP
+
+	
+
+S
+
+
+
+
+T05 – HP Potion
+
+	
+
+HUD, Bag
+
+	
+
+S
+
+
+
+
+T06 – MP Potion
+
+	
+
+HUD, Bag
+
+	
+
+S
+
+
+
+
+T07 – Quantity Plaque
+
+	
+
+Số lượng bình
+
+	
+
+9S
+
+
+
+
+T08 – Auto ON Frame
+
+	
+
+Auto-battle bật
+
+	
+
+S
+
+
+
+
+T09 – Auto OFF Frame
+
+	
+
+Auto-battle tắt
+
+	
+
+S
+
+
+
+
+T10 – Auto Swords Icon
+
+	
+
+Icon tự đánh
+
+	
+
+S
+
+Sheet 09 — Star Journal Launcher & Chat
+
+Mảnh
+
+	
+
+Dùng ở đâu
+
+	
+
+Loại
+
+
+
+
+J01 – Closed Star Journal
+
+	
+
+Nút mở sổ PC/mobile
+
+	
+
+S
+
+
+
+
+J02 – Journal Button Base
+
+	
+
+Nền nút mở sổ
+
+	
+
+S
+
+
+
+
+J03 – Journal Name Plaque
+
+	
+
+Nhãn Star Journal
+
+	
+
+9S
+
+
+
+
+J04 – Chat Bubble Button
+
+	
+
+Chat PC/mobile
+
+	
+
+S
+
+
+
+
+J05 – Chat Input Frame
+
+	
+
+Thanh chat PC
+
+	
+
+9S
+
+
+
+
+J06 – Send Icon
+
+	
+
+Gửi tin nhắn
+
+	
+
+S
+
+
+
+
+J07 – Expand Icon
+
+	
+
+Mở rộng chat
+
+	
+
+S
+
+
+
+
+J08 – Collapse Icon
+
+	
+
+Thu gọn chat
+
+	
+
+S
+
+
+
+
+J09 – Chat Message Panel
+
+	
+
+Cửa sổ hội thoại
+
+	
+
+9S
+
+Sheet 10 — Star Journal Master Book
+
+Mảnh
+
+	
+
+Dùng ở đâu
+
+	
+
+Loại
+
+
+
+
+K01 – Left Book Cover
+
+	
+
+Bìa trái navy
+
+	
+
+S
+
+
+
+
+K02 – Right Book Cover
+
+	
+
+Bìa phải navy
+
+	
+
+S
+
+
+
+
+K03 – Left Page Stack
+
+	
+
+Tập giấy bên trái
+
+	
+
+S
+
+
+
+
+K04 – Right Page Stack
+
+	
+
+Tập giấy bên phải
+
+	
+
+S
+
+
+
+
+K05 – Central Spine
+
+	
+
+Gáy sổ
+
+	
+
+S
+
+
+
+
+K06 – Astral Compass Crest
+
+	
+
+Huy hiệu đỉnh sổ
+
+	
+
+S
+
+
+
+
+K07 – Bottom Bookmark
+
+	
+
+Dải đánh dấu trang
+
+	
+
+S
+
+Sheet 11 — Journal Paper & Page Flip
+
+Mảnh
+
+	
+
+Dùng ở đâu
+
+	
+
+Loại
+
+
+
+
+P01 – Blank Left Page
+
+	
+
+Trang trái mọi chương
+
+	
+
+S
+
+
+
+
+P02 – Blank Right Page
+
+	
+
+Trang phải mọi chương
+
+	
+
+S
+
+
+
+
+P03 – Page Reverse
+
+	
+
+Mặt sau khi lật
+
+	
+
+S
+
+
+
+
+P04 – Page Edge Strip
+
+	
+
+Mép giấy lúc lật
+
+	
+
+S
+
+
+
+
+P05 – Page Curl Shadow
+
+	
+
+Bóng cong trang
+
+	
+
+S
+
+
+
+
+P06 – Spine Contact Shadow
+
+	
+
+Bóng sát gáy
+
+	
+
+S
+
+
+
+
+P07 – Binding Ring
+
+	
+
+Khoen gáy sổ
+
+	
+
+S
+
+Riêng P05–06 cần texture bóng riêng có alpha sau khi tách nền, không bake bóng vào các sprite khác.
+
+Sheet 12 — Chapter Tabs & Ornaments
+
+Mảnh
+
+	
+
+Dùng ở đâu
+
+	
+
+Loại
+
+
+
+
+D01 – Inactive Navy Tab
+
+	
+
+Chương chưa chọn
+
+	
+
+9S
+
+
+
+
+D02 – Active Gold Tab
+
+	
+
+Chương đang chọn
+
+	
+
+9S
+
+
+
+
+D03 – Pressed Tab
+
+	
+
+Khi bấm tab
+
+	
+
+9S
+
+
+
+
+D04 – Profile Icon
+
+	
+
+Tab Profile
+
+	
+
+S
+
+
+
+
+D05 – Bag Icon
+
+	
+
+Tab Bag & Equipment
+
+	
+
+S
+
+
+
+
+D06 – Skill Book Icon
+
+	
+
+Tab Skills
+
+	
+
+S
+
+
+
+
+D07 – Paw Icon
+
+	
+
+Tab Pets
+
+	
+
+S
+
+
+
+
+D08 – Mount Icon
+
+	
+
+Tab Mounts
+
+	
+
+S
+
+
+
+
+D09 – Scroll Icon
+
+	
+
+Tab Quests
+
+	
+
+S
+
+
+
+
+D10 – Gear Icon
+
+	
+
+Tab Settings
+
+	
+
+S
+
+
+
+
+D11 – Chapter Title Ribbon
+
+	
+
+Tiêu đề trang
+
+	
+
+9S
+
+
+
+
+D12 – Star Ornament
+
+	
+
+Trang trí
+
+	
+
+S
+
+
+
+
+D13 – Laurel Ornament
+
+	
+
+Trang trí
+
+	
+
+S
+
+Sheet 13 — Inventory & Equipment Slots
+
+Mảnh
+
+	
+
+Dùng ở đâu
+
+	
+
+Loại
+
+
+
+
+I01 – Empty Slot
+
+	
+
+Túi đồ
+
+	
+
+S
+
+
+
+
+I02 – Common Slot
+
+	
+
+Đồ thường
+
+	
+
+S
+
+
+
+
+I03 – Uncommon Slot
+
+	
+
+Đồ xanh lá
+
+	
+
+S
+
+
+
+
+I04 – Rare Slot
+
+	
+
+Đồ xanh lam
+
+	
+
+S
+
+
+
+
+I05 – Epic Slot
+
+	
+
+Đồ tím
+
+	
+
+S
+
+
+
+
+I06 – Legendary Slot
+
+	
+
+Đồ vàng
+
+	
+
+S
+
+
+
+
+I07 – Selection Border
+
+	
+
+Vật phẩm đang chọn
+
+	
+
+S
+
+
+
+
+I08 – Locked Overlay
+
+	
+
+Ô chưa mở
+
+	
+
+S
+
+
+
+
+I09 – Equipped Marker
+
+	
+
+Đang trang bị
+
+	
+
+S
+
+
+
+
+I10 – Favorite Marker
+
+	
+
+Yêu thích
+
+	
+
+S
+
+
+
+
+I11 – Lock Icon
+
+	
+
+Khóa vật phẩm
+
+	
+
+S
+
+
+
+
+I12 – Stack Count Plaque
+
+	
+
+Số lượng vật phẩm
+
+	
+
+9S
+
+Sheet 14 — Equipment & Filter Icons
+
+Mảnh
+
+	
+
+Dùng ở đâu
+
+	
+
+Loại
+
+
+
+
+E01 – Headgear
+
+	
+
+Ô mũ
+
+	
+
+S
+
+
+
+
+E02 – Armor
+
+	
+
+Ô áo giáp, bộ lọc
+
+	
+
+S
+
+
+
+
+E03 – Gloves
+
+	
+
+Ô găng
+
+	
+
+S
+
+
+
+
+E04 – Boots
+
+	
+
+Ô giày
+
+	
+
+S
+
+
+
+
+E05 – Weapon
+
+	
+
+Ô vũ khí, bộ lọc
+
+	
+
+S
+
+
+
+
+E06 – Necklace
+
+	
+
+Ô dây chuyền
+
+	
+
+S
+
+
+
+
+E07 – Ring
+
+	
+
+Ô nhẫn
+
+	
+
+S
+
+
+
+
+E08 – Wings
+
+	
+
+Ô cánh
+
+	
+
+S
+
+
+
+
+E09 – All Grid
+
+	
+
+Bộ lọc All
+
+	
+
+S
+
+
+
+
+E10 – Consumable
+
+	
+
+Bộ lọc bình thuốc
+
+	
+
+S
+
+
+
+
+E11 – Material
+
+	
+
+Bộ lọc nguyên liệu
+
+	
+
+S
+
+
+
+
+E12 – Sort Icon
+
+	
+
+Sắp xếp
+
+	
+
+S
+
+
+
+
+E13 – Rotate Icon
+
+	
+
+Xoay nhân vật
+
+	
+
+S
+
+Sheet 15 — Profile & Stat Icons
+
+Mảnh
+
+	
+
+Dùng ở đâu
+
+	
+
+Loại
+
+
+
+
+S01–06 – HP, MP, ATK, MATK, DEF, MDEF
+
+	
+
+Chỉ số
+
+	
+
+S
+
+
+
+
+S07–12 – CRIT, CRIT DMG, HIT, EVA, ASPD, MSPD
+
+	
+
+Chỉ số
+
+	
+
+S
+
+
+
+
+S13–18 – STR, AGI, DEX, VIT, INT, LUK
+
+	
+
+Thuộc tính
+
+	
+
+S
+
+
+
+
+S19 – Combat Power Crest
+
+	
+
+Lực chiến
+
+	
+
+S
+
+
+
+
+S20 – Radar Chart Grid
+
+	
+
+Biểu đồ thuộc tính
+
+	
+
+S
+
+
+
+
+S21 – Character Preview Circle
+
+	
+
+Profile, Equipment
+
+	
+
+S
+
+
+
+
+S22 – Guild Crest
+
+	
+
+Thông tin bang hội
+
+	
+
+S
+
+
+
+
+S23 – Title Icon
+
+	
+
+Danh hiệu
+
+	
+
+S
+
+Sheet 16 — Skill Constellation Components
+
+Mảnh
+
+	
+
+Dùng ở đâu
+
+	
+
+Loại
+
+
+
+
+L01 – Starfield Panel
+
+	
+
+Nền chòm sao Skills
+
+	
+
+9S
+
+
+
+
+L02 – Constellation Ring
+
+	
+
+Vòng 8 skill
+
+	
+
+S
+
+
+
+
+L03 – Constellation Link
+
+	
+
+Đường nối sao
+
+	
+
+S
+
+
+
+
+L04 – Skill Node Locked
+
+	
+
+Skill chưa mở
+
+	
+
+S
+
+
+
+
+L05 – Skill Node Active
+
+	
+
+Skill đã mở
+
+	
+
+S
+
+
+
+
+L06 – Skill Node Selected
+
+	
+
+Skill đang chọn
+
+	
+
+S
+
+
+
+
+L07 – Skill Level Plaque
+
+	
+
+Cấp độ skill
+
+	
+
+9S
+
+
+
+
+L08 – Skill Point Gem
+
+	
+
+Điểm skill
+
+	
+
+S
+
+
+
+
+L09 – Cooldown Hourglass
+
+	
+
+Thời gian hồi
+
+	
+
+S
+
+
+
+
+L10 – Upgrade Arrow
+
+	
+
+So sánh nâng cấp
+
+	
+
+S
+
+
+
+
+L11 – Preview Frame
+
+	
+
+Khung xem hiệu ứng
+
+	
+
+9S
+
+Sheet 17 — Pets & Mounts Components
+
+Mảnh
+
+	
+
+Dùng ở đâu
+
+	
+
+Loại
+
+
+
+
+U01 – Summoning Circle
+
+	
+
+Xem trước pet/mount
+
+	
+
+S
+
+
+
+
+U02 – Rarity Crest
+
+	
+
+Huy hiệu độ hiếm
+
+	
+
+S
+
+
+
+
+U03 – Filled Star
+
+	
+
+Sao nâng cấp
+
+	
+
+S
+
+
+
+
+U04 – Empty Star
+
+	
+
+Sao chưa mở
+
+	
+
+S
+
+
+
+
+U05 – Active Companion Marker
+
+	
+
+Đang đồng hành
+
+	
+
+S
+
+
+
+
+U06 – Pet Empty Silhouette
+
+	
+
+Ô pet trống
+
+	
+
+S
+
+
+
+
+U07 – Mount Empty Silhouette
+
+	
+
+Ô mount trống
+
+	
+
+S
+
+
+
+
+U08–11 – Attack, Defense, Support, Utility
+
+	
+
+Lọc pet
+
+	
+
+S
+
+
+
+
+U12–15 – Ground, Flight, Water, Special
+
+	
+
+Lọc mount
+
+	
+
+S
+
+
+
+
+U16 – Saddle Icon
+
+	
+
+Trang bị mount
+
+	
+
+S
+
+
+
+
+U17 – Preview Eye
+
+	
+
+Xem trước
+
+	
+
+S
+
+Sheet 18 — Quest Components
+
+Mảnh
+
+	
+
+Dùng ở đâu
+
+	
+
+Loại
+
+
+
+
+Q01 – Main Quest Crest
+
+	
+
+Nhiệm vụ chính
+
+	
+
+S
+
+
+
+
+Q02 – Side Quest Crest
+
+	
+
+Nhiệm vụ phụ
+
+	
+
+S
+
+
+
+
+Q03 – Daily Calendar
+
+	
+
+Nhiệm vụ ngày
+
+	
+
+S
+
+
+
+
+Q04 – Event Star
+
+	
+
+Sự kiện
+
+	
+
+S
+
+
+
+
+Q05 – Completed Check
+
+	
+
+Đã hoàn thành
+
+	
+
+S
+
+
+
+
+Q06 – Quest Row Normal
+
+	
+
+Dòng nhiệm vụ
+
+	
+
+9S
+
+
+
+
+Q07 – Quest Row Selected
+
+	
+
+Dòng đang chọn
+
+	
+
+9S
+
+
+
+
+Q08 – Objective Empty
+
+	
+
+Mục tiêu chưa xong
+
+	
+
+S
+
+
+
+
+Q09 – Objective Complete
+
+	
+
+Mục tiêu đã xong
+
+	
+
+S
+
+
+
+
+Q10 – Reward Chest
+
+	
+
+Phần thưởng
+
+	
+
+S
+
+
+
+
+Q11 – EXP Reward Icon
+
+	
+
+Thưởng kinh nghiệm
+
+	
+
+S
+
+
+
+
+Q12 – Tracking Icon
+
+	
+
+Theo dõi
+
+	
+
+S
+
+
+
+
+Q13 – Navigation Icon
+
+	
+
+Nút Go
+
+	
+
+S
+
+Sheet 19 — Settings & System Icons
+
+Mảnh
+
+	
+
+Dùng ở đâu
+
+	
+
+Loại
+
+
+
+
+G01–05 – Graphics, Resolution, Display, Shadow, Effects
+
+	
+
+Đồ họa
+
+	
+
+S
+
+
+
+
+G06–09 – Master Audio, Music, SFX, UI Sound
+
+	
+
+Âm thanh
+
+	
+
+S
+
+
+
+
+G10–12 – Keyboard, Gamepad, Touch
+
+	
+
+Điều khiển
+
+	
+
+S
+
+
+
+
+G13 – Gameplay Swords
+
+	
+
+Gameplay
+
+	
+
+S
+
+
+
+
+G14 – Language Globe
+
+	
+
+Ngôn ngữ
+
+	
+
+S
+
+
+
+
+G15 – Account
+
+	
+
+Tài khoản
+
+	
+
+S
+
+
+
+
+G16 – Gift
+
+	
+
+Redeem Code
+
+	
+
+S
+
+
+
+
+G17 – Support Headset
+
+	
+
+Hỗ trợ
+
+	
+
+S
+
+
+
+
+G18 – Reset Icon
+
+	
+
+Khôi phục mặc định
+
+	
+
+S
+
+Sheet 20 — Boss, Tooltip & System Popup
+
+Mảnh
+
+	
+
+Dùng ở đâu
+
+	
+
+Loại
+
+
+
+
+W01 – Wanted Card Frame
+
+	
+
+Thẻ boss HUD
+
+	
+
+9S
+
+
+
+
+W02 – Wanted Header
+
+	
+
+Tiêu đề boss
+
+	
+
+9S
+
+
+
+
+W03 – Boss Portrait Frame
+
+	
+
+Chân dung boss
+
+	
+
+S
+
+
+
+
+W04 – Boss Skull Crest
+
+	
+
+Nhận diện boss
+
+	
+
+S
+
+
+
+
+W05 – Tooltip Pointer
+
+	
+
+Mũi chỉ tooltip
+
+	
+
+S
+
+
+
+
+W06 – Warning Crest
+
+	
+
+Cảnh báo
+
+	
+
+S
+
+
+
+
+W07 – Success Crest
+
+	
+
+Thông báo thành công
+
+	
+
+S
+
+
+
+
+W08 – Information Crest
+
+	
+
+Thông báo hệ thống
+
+	
+
+S
+
+
+
+
+W09 – Loading Star
+
+	
+
+Trạng thái tải
+
+	
+
+S
+
+Những asset không cần vẽ lại trong bộ này
+
+Icon vật phẩm, vũ khí, chân dung nhân vật, icon 8 skill của từng class, pet, mount và hình minh họa map sẽ lấy từ bộ asset gameplay tương ứng. Nếu còn thiếu thì sản xuất sheet nội dung riêng, không trộn vào atlas khung UI.
+
+Các tính năng chưa chốt như độ hiếm, Gamepad, nâng cấp mount hoặc thẻ boss chỉ triển khai nếu gameplay thực tế hỗ trợ.
+
+III. Bắt đầu Sheet 01 — Universal Frames
+
+Đây là sheet nền tảng quan trọng nhất. Tôi chọn 8 mảnh với hình khối đơn giản, góc đầy đủ và trang trí tập trung ở mép, để kéo giãn 9-slice không làm biến dạng họa tiết.
+
+Sơ đồ nhận diện 8 mảnh Sheet 01, không phải asset sử dụng trong game. Mã F01–F08 chỉ xuất hiện trên sơ đồ, ảnh sprite thật không có chữ.
+
+Sheet 01 chưa đạt chuẩn production — 6/10. Chất liệu khá đẹp nhưng ảnh sinh thừa nhiều mảnh ngoài danh sách F01–F08, khoảng cách không đủ 48 px và thiếu một số khung 9-slice đúng quy cách.
+
+Không nên cắt đưa vào Unity ngay. Cần vẽ lại Sheet 01 đúng 8 mảnh trước khi chuyển sang Sheet 02.
+
+Phản hồi mới nhất
+
+
+
+
+Tức thì

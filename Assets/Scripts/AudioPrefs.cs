@@ -37,7 +37,8 @@ namespace ZenoniaProto
                 {
                     var args = System.Environment.GetCommandLineArgs();
                     int capture = System.Array.IndexOf(args, "--record-compare");
-                    if (capture >= 0 && capture+1 < args.Length && args[capture+1] == "inferno")
+                    if (capture >= 0 && capture+1 < args.Length &&
+                        (args[capture+1] == "inferno" || args[capture+1] == "gearbreaker" || args[capture+1] == "gear-mine" || args[capture+1] == "clockwork" || args[capture+1] == "rocket-dash" || args[capture+1] == "fortune" || args[capture+1] == "astral-press" || args[capture+1] == "arc-coil" || args[capture+1] == "magnet-vortex"))
                     {
                         musicOn = false;
                         sfxOn = true;

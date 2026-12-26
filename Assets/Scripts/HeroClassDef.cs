@@ -33,15 +33,9 @@ namespace ZenoniaProto
         public string Name, Tagline, ComboLabel; // Name doubles as the art / resource key (lower-cased): never rename it, set DisplayName instead
         public string DisplayName;               // UI class name when it differs from Name (Wizard shows as Battlemage, 09/12/2026)
         public string Title { get { return DisplayName ?? Name; } }
-        public string SheetFolder, BareFolder, GearFile, FxFolder;
-        public string HandFolder; // only the weapon fist, drawn above the weapon; null = none
-        public string[] HandAnims; // anims with a sheet in HandFolder; a blank frame there draws nothing
-        public string BigIdleDown; // idle facing down with art wider than the frame (Tools/build-idle-down-set.py); null = the armed row
-        public string[] BareAnims;
-        public string[] ExtraAnims;            // skill poses only this class has (null = none); loaded armed + bare like the rest
+        public string GearFile, FxFolder;
         public int RisingStep;                 // combo step whose slash FX rises (arc on the weapon side, low to high); 0 = none (HeroFx.RisingArc)
         public string[] ComboAnims;            // per combo step anim (null = attack1 / attack2 alternate + attack3 finisher); "meleeN" = Tools/build-melee-sheets.py output
-        public HashSet<string> MirrorLeft;     // anims whose left row is the right row mirrored
         public float MaxHp, Atk, Def, Speed;
         public ComboHit[] Hits;
         public float ChainMs;
@@ -61,15 +55,11 @@ namespace ZenoniaProto
         public string IconClass { get { return Name.ToLowerInvariant(); } }
         public bool Ranged { get { return Hits[0].Bolt != null; } }
 
-        static readonly string[] AllBare = { "idle", "walk", "attack1", "attack2", "attack3", "dash", "hurt" };
-
         public static readonly HeroClassDef Warrior = new HeroClassDef
         {
             Id = HeroClass.Warrior, Name = "Warrior", Tagline = "Greatsword master. Tough, heavy two-handed blows up close.", ComboLabel = "4-hit cleaving combo",
-            BigIdleDown = "classes/warrior/body/armed/idle-down-big", SheetFolder = "classes/warrior/body/armed", BareFolder = "classes/warrior/body/bare", HandFolder = "classes/warrior/body/hand", HandAnims = new[] { "idle", "walk", "hurt", "attack3", "melee1", "melee2", "melee3", "melee4", "melee1lr", "melee2rl", "melee3up" }, GearFile = "classes/warrior/held-gear", FxFolder = null, Palette = ClassPalette.Knight,
-            BareAnims = AllBare, MirrorLeft = new HashSet<string>(),
+            GearFile = "classes/warrior/held-gear", FxFolder = null, Palette = ClassPalette.Knight,
             ComboAnims = new[] { "melee1lr", "melee2rl", "melee3up", "melee4" }, RisingStep = 3, // slash left -> right, slash right -> left, rising slash, jump cleave (Tools/build-warrior-combo-directions.py; old melee1-3 kept, Earth Break borrows melee1)
-            ExtraAnims = new[] { InfernoCrashUltimate.PoseAnim, BerserkerAwakeningFx.PoseAnim, "melee1", "melee3" }, // melee1: Earth Break swing, melee3: Blade Cyclone spin (no longer combo hits)
             MaxHp = 100f, Atk = 12f, Def = 4f, Speed = 80f, Hits = ComboConfigs.WarriorHits, ChainMs = Rpg.CleaveRules.WarriorChainWindowMs, InputBufferMs = Rpg.CleaveRules.WarriorInputBufferMs, LockTargetMelee = true, WalkCycleMs = 640f, // walk cadence of branch unity (user 03/12: "walk ... giống branch unity"; 4 pose sheet there, 160 ms a pose = 80 ms a frame of the 8-frame V6.2 walk); was 600 for the Starward 8-frame walk
             Parts = new[] { new GearPartSpec("shield", "classes/warrior/weapons/shield", 0.8f), new GearPartSpec("sword", "classes/warrior/weapons/sword", 2f, 0.85f, true) },
             SkillName = "Earth Break", SkillMp = 29f, SkillCooldownMs = 8000f, SkillLockMs = Rpg.LegacySkillNumbers.EarthBreakSlamMs, SkillIcon = 4, DashIcon = 7, // bladeStorm, dashStrike
@@ -78,13 +68,11 @@ namespace ZenoniaProto
         public static readonly HeroClassDef Wizard = new HeroClassDef
         {
             Id = HeroClass.Wizard, Name = "Wizard", DisplayName = "Battlemage", Tagline = "Gauntlet mage. Ice punches up close, frost blasts beyond.", ComboLabel = "3 ice punches + ground slam", // shown as Battlemage (09/12/2026), id stays wizard
-            SheetFolder = "classes/wizard/body/armed", BareFolder = "classes/wizard/body/bare", HandFolder = "classes/wizard/body/hand", HandAnims = new[] { "idle", "walk", "hurt", "attack1", "attack2", "attack3", "attack4" }, GearFile = "classes/wizard/held-wizard", FxFolder = "classes/wizard/fx/combat", Palette = ClassPalette.Arcane,
-            BareAnims = new[] { "idle", "walk", "attack1", "attack2", "attack3", "attack4", "dash", "hurt", "death" },
+            GearFile = "classes/wizard/held-wizard", FxFolder = "classes/wizard/fx/combat", Palette = ClassPalette.Arcane,
             // Board 2026-11-08 (docs/reference/wizard-basic-attack-board.png, Tools/build-wizard-attack-board-repaint.py): Arcane Thrust (staff),
             // Frost Page (book), Twin Sigil (staff raised + book; also the skill cast pose), Astral Nova (both hands, the bursting orb).
             // Every facing has its own row: the staff stays in the right hand, the book in the left when facing left.
             ComboAnims = new[] { "attack1", "attack2", "attack3", "attack4" },
-            MirrorLeft = new HashSet<string>(),
             MaxHp = 80f, Atk = 13f, Def = 3f, Speed = 80f, Hits = ComboConfigs.WizardHits, ChainMs = 450f,
             Parts = new[] { new GearPartSpec("staff", "classes/wizard/weapons/staff", 1f, 0f, true), new GearPartSpec("book", "classes/wizard/weapons/book", 1f, 0f, false, true) }, // spellbook: offhand, anchored on idle facing down only (Tools/build-wizard-tier-staff-book.py)
             SkillName = "Frost Barrage", SkillMp = 20f, SkillCooldownMs = 7700f, SkillLockMs = 650f, SkillIcon = 9, DashIcon = 12, // blizzard, blink
@@ -92,13 +80,10 @@ namespace ZenoniaProto
 
         public static readonly HeroClassDef Mechanic = new HeroClassDef
         {
-            Id = HeroClass.Mechanic, Name = "Mechanic", Tagline = "Gunslinging engineer. Rapid shots, cannon finisher, a turret at his side.", ComboLabel = "3 rapid shots + cannon blast",
-            SheetFolder = "classes/mechanic/body/armed", BareFolder = "classes/mechanic/body/bare", HandFolder = "classes/mechanic/body/hand", HandAnims = new[] { "idle", "walk", "attack1", "attack2", "attack3", "attack4", "rocket", "dash", "hurt" }, GearFile = "classes/mechanic/held-mechanic-dual", FxFolder = "classes/mechanic/fx/combat", Palette = ClassPalette.Yellow,
-            BareAnims = new[] { "idle", "walk", "attack1", "attack2", "attack3", "attack4", "dash", "hurt" }, // death: baked armed art
+            Id = HeroClass.Mechanic, Name = "Mechanic", Tagline = "Clockwork engineer. Close-range hammer strikes and a deployable turret.", ComboLabel = "3 hammer strikes + heavy smash",
+            GearFile = "classes/mechanic/held-mechanic-dual", FxFolder = "classes/mechanic/fx/combat", Palette = ClassPalette.Yellow,
             ComboAnims = new[] { "attack1", "attack2", "attack3", "attack4" }, // left pistol, right pistol, both, cannon off the back (two-pistol art: Tools/build-mechanic-dual.py helpers; the single-gun way back was removed 16/11)
-            ExtraAnims = new[] { MechanicRocketPose.PoseAnim },
-            MirrorLeft = new HashSet<string> { "attack3", "attack4", "rocket", "dash", "hurt", "death" },
-            MaxHp = 90f, Atk = 12f, Def = 4f, Speed = 82f, Hits = ComboConfigs.MechanicHits, ChainMs = 420f, WalkCycleMs = 640f,
+            MaxHp = 90f, Atk = 12f, Def = 4f, Speed = 82f, Hits = ComboConfigs.HammerHits, LockTargetMelee = true, ChainMs = 420f, WalkCycleMs = 640f,
             Parts = new[] { new GearPartSpec("cannon", "classes/mechanic/weapons/cannon", 1f, 0f, true), new GearPartSpec("gunL", "classes/mechanic/weapons/pistol", 1f, 0f, true), new GearPartSpec("gun", "classes/mechanic/weapons/pistol", 1f, 0f, true) }, // both pistols are the one weapon item; the cannon is the offhand, its art per facing in the anchors
             DashIcon = 12, // jetBoots
         };
@@ -108,10 +93,7 @@ namespace ZenoniaProto
         public static readonly HeroClassDef Assassin = new HeroClassDef
         {
             Id = HeroClass.Assassin, Name = "Assassin", Tagline = "Dual-dagger striker. Speed, crits and shadow strikes.", ComboLabel = "One swift slash in place",
-            SheetFolder = "classes/assassin/body/armed", BareFolder = "classes/assassin/body/bare", HandFolder = "classes/assassin/body/hand", HandAnims = new[] { "idle", "walk", "hurt", "melee1", "melee2", "melee3", "melee4" }, GearFile = "classes/assassin/held-assassin", FxFolder = null, Palette = ClassPalette.Violet,
-            BareAnims = new[] { "idle", "walk", "attack1", "attack2", "attack3", "dash", "hurt" }, // death: baked art
-            MirrorLeft = new HashSet<string>(),
-            ExtraAnims = new[] { NightfallExecutionUltimate.PoseAnim },
+            GearFile = "classes/assassin/held-assassin", FxFolder = null, Palette = ClassPalette.Violet,
             ComboAnims = new[] { "melee1", "melee2", "melee3", "melee4" }, // forehand slash, rising backhand, jumping X chop, dash double stab (Tools/build-assassin-new-style.py)
             MaxHp = 88f, MaxMp = 50f, Atk = 13f, Def = 3f, Speed = 92f, CritBonus = 0.06f, Hits = ComboConfigs.AssassinHits, ChainMs = 380f, LockTargetMelee = true, // locks one monster like the Warrior (user 03/12), strikes in place
             Parts = new[] { new GearPartSpec("off", "classes/assassin/weapons/dagger", 1.3f, 0f, true), new GearPartSpec("main", "classes/assassin/weapons/dagger", 1.3f, 0f, true) }, // 1.3 = daggers ~40% of body height (keep Tools/build-melee-sheets.py draw_scale in sync)
@@ -122,26 +104,19 @@ namespace ZenoniaProto
         public static readonly HeroClassDef Cleric = new HeroClassDef
         {
             Id = HeroClass.Cleric, Name = "Cleric", Tagline = "Holy support caster. Heals, with a holy shield and holy light.", ComboLabel = "3 holy orbs + burst",
-            SheetFolder = "classes/cleric/body/armed", BareFolder = "classes/cleric/body/bare", HandFolder = "classes/cleric/body/hand", HandAnims = new[] { "idle", "walk", "hurt", "attack1", "attack2", "attack3", "attack4" }, GearFile = "classes/cleric/held-cleric", FxFolder = "classes/wizard/fx/combat", Palette = ClassPalette.Green,
-            ExtraAnims = new[] { ClericBuffFx.PoseAnim },
-            BareAnims = new[] { "idle", "walk", "attack1", "attack2", "attack3", "attack4", "dash", "hurt" }, // death: baked art
+            GearFile = "classes/cleric/held-cleric", FxFolder = "classes/wizard/fx/combat", Palette = ClassPalette.Green,
             ComboAnims = new[] { "attack1", "attack2", "attack3", "attack4" }, // Light Thrust, Aegis Ray, Halo Lance, Judgment Bloom (board docs/reference/cleric-basic-attack-board.png, Tools/build-cleric-attack-body.py)
-            MirrorLeft = new HashSet<string>(),
             MaxHp = 85f, MaxMp = 75f, Atk = 11f, Def = 4f, Speed = 80f, Hits = ComboConfigs.ClericHits, ChainMs = 450f,
             Parts = new[] { new GearPartSpec("shield", "classes/cleric/weapons/shield", 0.8f), new GearPartSpec("staff", "classes/cleric/weapons/staff", 1f, 0f, true) },
             SkillName = "Heal", SkillMp = 12f, SkillCooldownMs = 8500f, SkillLockMs = 350f, SkillIcon = 5, DashIcon = 12, // heal, hasteHymn
         };
 
-        // Archer (Asteria Ranger V3, male, 2026-11-26): bow in the LEFT hand on every facing, quiver on the back, no hat. Drawn by the RO Fantasy
-        // layered set only (Data/hero-layered/ro-fantasy/archer, Tools/build-archer-v3-game-assets.py); the classic folders below have no art.
-        // Basic attack: 3 bow shots (arrow projectile, ComboConfigs.ArcherHits) on the one 8-frame attack body. Skill L: Piercing Arrow (SkillTable.Archer.cs).
+        // Archer: drawn as the fox (Astral Kin, AstralFoxArcher). Basic attack: 3 bow shots (arrow projectile, ComboConfigs.ArcherHits) on the one 8-frame attack body. Skill L: Piercing Arrow (SkillTable.Archer.cs).
         public static readonly HeroClassDef Archer = new HeroClassDef
         {
             Id = HeroClass.Archer, Name = "Archer", Tagline = "Asteria Ranger. Swift bow shots from range, a rain of arrows.", ComboLabel = "2 arrows + charged shot",
-            SheetFolder = "classes/archer/body/armed", BareFolder = "classes/archer/body/bare", HandFolder = null, HandAnims = null, GearFile = null, FxFolder = null, Palette = ClassPalette.Leaf,
-            BareAnims = new[] { "idle", "walk", "dash", "hurt" },
+            GearFile = null, FxFolder = null, Palette = ClassPalette.Leaf,
             ComboAnims = new[] { "attack1", "attack2", "attack3" },
-            MirrorLeft = new HashSet<string>(),
             MaxHp = 82f, MaxMp = 60f, Atk = 13f, Def = 3f, Speed = 86f, CritBonus = 0.04f, Hits = ComboConfigs.ArcherHits, ChainMs = 420f, WalkCycleMs = 640f,
             Parts = new[] { new GearPartSpec("bow", "classes/archer/weapons/bow", 1f, 0f, true) },
             SkillName = "Piercing Arrow", SkillMp = 8f, SkillCooldownMs = 3000f, SkillLockMs = 320f, SkillIcon = -1, DashIcon = -1,

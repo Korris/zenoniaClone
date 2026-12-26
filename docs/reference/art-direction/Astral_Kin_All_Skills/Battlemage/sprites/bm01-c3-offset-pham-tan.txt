@@ -1,0 +1,207 @@
+Kết luận ngắn, kèm thông số.
+ChatGPT đã nói:
+
+Chọn (a) + (c): bỏ quạt mặt đất, giữ wisp nhưng đồng bộ hoàn toàn với chuyển động của thân chính.
+
+Nhìn ảnh zoom 360 ms, người dùng nhận xét đúng. Hiện tại C3 trông giống hai đòn chém riêng biệt chứ không phải một đòn chém có dư ảnh năng lượng. Ngoài ra, các đường mảnh sẫm màu dưới thân C3 trông khá bẩn.
+
+1. Quyết định từng phương án
+
+Phương án
+
+	
+
+Quyết định
+
+
+
+
+(a) Bỏ quạt mặt đất
+
+	
+
+Đồng ý
+
+
+
+
+(b) Nâng quạt lên cùng mặt phẳng
+
+	
+
+Không, sẽ trùng chức năng wisp
+
+
+
+
+(c) Đồng bộ wisp với thân
+
+	
+
+Đồng ý
+
+
+
+
+(d) Bỏ wisp
+
+	
+
+Chưa cần
+
+2. Thông số sửa cho Claude Code
+
+Thông số
+
+	
+
+Hiện tại
+
+	
+
+Sửa thành
+
+
+
+
+Quạt mặt đất
+
+	
+
+Hiện khi trúng
+
+	
+
+Tắt renderer VFX
+
+
+
+
+Pivot wisp
+
+	
+
+Độc lập
+
+	
+
+Chung pivot với thân
+
+
+
+
+Mặt phẳng chiếu
+
+	
+
+Khác thân
+
+	
+
+Giống hệt thân
+
+
+
+
+Góc xoay
+
+	
+
+Cố định
+
+	
+
+Theo góc xoay động của thân
+
+
+
+
+Bán kính wisp 1
+
+	
+
+108% cố định
+
+	
+
+104% bán kính động của thân
+
+
+
+
+Bán kính wisp 2
+
+	
+
+120% cố định
+
+	
+
+108% bán kính động của thân
+
+
+
+
+Alpha wisp
+
+	
+
+0.65 / 0.40
+
+	
+
+0.55 / 0.30
+
+
+
+
+Delay
+
+	
+
+40 / 80 ms
+
+	
+
+25 / 50 ms
+
+
+
+
+Độ dày wisp
+
+	
+
+Hiện tại
+
+	
+
+12% / 7% độ dày thân
+
+
+
+
+Màu wisp
+
+	
+
+Hiện tại
+
+	
+
+#D9B0FF / #AC69F0
+
+Wisp phải lấy chung transform động của thân ở mỗi frame, bao gồm cả giai đoạn bung và dissolve. Delay chỉ áp dụng cho reveal và opacity, không áp dụng cho transform. Kiểm tra thêm blending để loại bỏ các đường viền sẫm dưới thân.
+
+3. Nguyên tắc thị giác
+
+Kết luận: C3 đã có chuyển động khác A rõ hơn qua các khung hình. Hướng sửa này hợp lý, nhưng chưa duyệt production. Các thông số trên là mục tiêu thử nghiệm, cần kiểm tra lại ở tốc độ thật.
+
+Không vẽ thêm texture, không đổi gameplay, không đổi hitbox. Chỉ sửa sự đồng bộ giữa các lớp VFX. Mục tiêu cuối cùng là một lưỡi chém nhiều lớp, không phải nhiều lưỡi chém chồng lên nhau.
+
+Phản hồi mới nhất
+
+
+
+
+Tức thì

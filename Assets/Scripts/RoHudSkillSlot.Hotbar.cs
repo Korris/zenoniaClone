@@ -63,7 +63,7 @@ namespace ZenoniaProto
         {
             PlayerState p = RpgSession.Player;
             SkillDef d = p != null && index >= 0 ? SkillTable.Get(p.ClassId, index) : null;
-            locked = d != null && p.Skills[index] <= 0; // the loadout keeps learned skills only, so this shows if that ever changes
+            locked = d != null && index!=FortuneMachine.Slot && p.Skills[index] <= 0; // the loadout keeps learned skills only, so this shows if that ever changes
             def = locked ? null : d;
             shownTenths = -1; shownLook = -1; shownPressed = false; shownDot = false;
             cdText.text = "";
@@ -76,7 +76,7 @@ namespace ZenoniaProto
             icon.color = locked ? HotLockedIcon : Color.white;
             ring.sprite = RoHud.Piece(d != null ? "hotbar-ring-thin" : "hotbar-slot-empty-thin");
             backing.color = d != null ? RoSoftTheme.SkyMist : Color.clear; // the empty disc paints its own core
-            if (def != null) mpCost = SkillCooldowns.DevFreeMp ? 0 : def.MpAt(p.Skills[def.Index]); // same cost as the cast (HeroController.Skill)
+            if (def != null) mpCost = SkillCooldowns.DevFreeMp ? 0 : def.MpAt(def.Index==FortuneMachine.Slot?1:p.Skills[def.Index]); // same cost as the cast (HeroController.Skill)
         }
 
         void LiveHotbar(HeroController hero)
@@ -85,7 +85,7 @@ namespace ZenoniaProto
             bool pressed = Time.unscaledTime - PressedAt < PressFlash;
             if (pressed != shownPressed) { shownPressed = pressed; ring.sprite = RoHud.Piece(pressed ? "hotbar-ring-selected" : "hotbar-ring-thin"); }
             PlayerState p = hero.Rpg;
-            bool up = p != null && p.Skills.CanLearn(def, p.Level) == LearnResult.Ok;
+            bool up = def.Index!=FortuneMachine.Slot && p != null && p.Skills.CanLearn(def, p.Level) == LearnResult.Ok;
             if (up != shownDot) { shownDot = up; dot.enabled = up; }
             float left = hero.SkillCdLeftMs(def.Index);
             bool enoughMp = hero.Mp >= mpCost, cooling = left > 0f;

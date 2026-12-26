@@ -22,9 +22,12 @@ namespace ZenoniaProto
         float messageUntil;
 
         public override int FirstPage { get { return 5; } }
+        static readonly string[] SubCaptions = { "Skill Tree", "Details" };
+        public override string[] SubNames { get { return SubCaptions; } }
 
         protected override void Build(RectTransform left, RectTransform right)
         {
+            if (AstralJournalArt.MusicBox) { BuildMusic(left, right); return; } // Celestial Music Box: StarJournalSkillSpread.MusicBox.cs
             BuildTree(left);
             BuildDetail(right);
             BuildHotbar(right);

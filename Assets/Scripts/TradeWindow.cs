@@ -370,7 +370,7 @@ namespace ZenoniaProto
             c.Icon.enabled = c.Icon.sprite != null;
             ItemEnhanceSlotFx.Show(c.Icon, item);
             int plus = item != null ? EnhanceStats.Level(item) : 0;
-            c.Plus.text = item != null && item.slot == ZenoniaProto.Rpg.Slots.Pet ? "old" : plus > 0 ? "+" + plus : "";
+            c.Plus.text = plus > 0 ? "+" + plus : "";
             if (c.Name != null)
             {
                 c.Name.text = item != null ? item.name : "";
@@ -383,7 +383,7 @@ namespace ZenoniaProto
         {
             return new Item
             {
-                uid = v.Uid, templateId = v.TemplateId, slot = v.Slot, name = v.Name, rarity = v.Rarity, classId = string.IsNullOrEmpty(v.ClassId) ? null : v.ClassId, itemLevel = v.ItemLevel, enhance = v.Enhance, durability = v.Durability,
+                uid = v.Uid, templateId = v.TemplateId, slot = v.Slot, name = v.Name, rarity = v.Rarity, classId = string.IsNullOrEmpty(v.ClassId) ? null : v.ClassId, itemLevel = v.ItemLevel, enhance = v.Enhance,
                 stats = new ItemStats { atk = v.Atk, def = v.Def, maxHp = v.MaxHp, maxMp = v.MaxMp, critChance = v.CritChance, speedMult = v.SpeedMult },
             };
         }

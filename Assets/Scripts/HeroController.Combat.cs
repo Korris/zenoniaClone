@@ -123,6 +123,7 @@ namespace ZenoniaProto
             bool painted = VfxSprites.For(h.Bolt.Style) != null || (h.Bolt.Style == BoltStyle.Plasma && MechanicLightLook.Active); // the Mechanic's shader flash plays through the same cast path (2026-11-21)
             if (painted && castFxStep != combo.Step) PlayCastFx(h); // windup shorter than one frame: still show the cast
             Vector2 tip = cls.Id == HeroClass.Wizard ? HeroFx.CastTipFor(cls, step, facing, new Vector2(x, y), CastTip, view != null ? view.FigureScale : 1f) : CastTip; // Battlemage: at the punching fist
+            if (cls.Id==HeroClass.Cleric && AstralKinDemo.DeerLotus(this,out Vector2 lotus)) tip=lotus;
             HeroFx.BoltLaunched(cls, h, finisher, pal, new Vector2(x, y), tip, v, angle, painted, this);
         }
 

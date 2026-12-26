@@ -42,11 +42,18 @@ namespace ZenoniaProto.Rpg
             { "warrior.power-slash", new HitSplit(1, 60, 0, 3) },
             { "warrior.whirlwind", new HitSplit(3, 70) },          // 3 real hits 250 ms apart -> 9 numbers
             { "warrior.earth-break", new HitSplit(1, 60, 0, 4) },
-            { "warrior.flame-cleave", new HitSplit(4, 80) },
+            { "warrior.twin-fang", new HitSplit(2, 70, 0, 5) },    // Twin Fang V2: 2 numbers per cut, the burst (Finisher) 5
             { "warrior.charging-strike", new HitSplit(4, 75) },
             { "warrior.blade-cyclone", new HitSplit(1, 60, 0, 5) },
             { "warrior.inferno-crash", new HitSplit(1, 60, 0, 6) },
-            // Wizard
+            // Wizard: Astral Kin Battlemage BM01-BM08 (22/12/2026, live set; Moon Prison / Phase Step deal no damage)
+            { "wizard.arcane-cleave", new HitSplit(3, 80) },
+            { "wizard.astral-lance", new HitSplit(4, 70) },         // every pierced target
+            { "wizard.frost-nova", new HitSplit(3, 80) },
+            { "wizard.rune-ward", new HitSplit(2, 70) },            // the reflect pulse at the shield's end
+            { "wizard.celestial-barrage", new HitSplit(1, 60) },    // 6 ticks 180 ms apart, one number per tick
+            { "wizard.eclipse-cataclysm", new HitSplit(1, 60, 0, 3) }, // 5 ticks 120 ms apart (the launching first = Finisher: 3 numbers)
+            // Wizard: old Ice Fist set (kept restorable, SkillTable.BattlemageSet)
             { "wizard.cryo-punch", new HitSplit(3, 80) },           // Battlemage (09/12/2026)
             { "wizard.meteor-knuckle", new HitSplit(4, 80) },
             { "wizard.frost-barrage", new HitSplit(5, 60) },        // 6 real hits 400 ms apart, 5 numbers each (user 10/12: "dam phải nhảy số nhiều lên"); 5 x 60 ms fits inside the 400 ms gap
@@ -55,13 +62,14 @@ namespace ZenoniaProto.Rpg
             { "wizard.thermal-overdrive", new HitSplit(3, 80) },    // ice + fire half -> 6 numbers
             { "wizard.stellar-zero", new HitSplit(3, 70, 0, 8) },   // fists 1-2: 3 numbers each, the 3rd (Finisher) slam 8
             // Mechanic
-            { "mechanic.power-shot", new HitSplit(3, 80) },
-            { "mechanic.plasma-barrage", new HitSplit(2, 70) },    // 6 bolts at once
-            { "mechanic.rocket-barrage", new HitSplit(3, 70) },    // 10 rockets
-            { "mechanic.rocket-punch", new HitSplit(4, 80) },
-            { "mechanic.deploy-turret", new HitSplit(2, 60) },     // a shot every interval for the turret's life
-            { "mechanic.emp-burst", new HitSplit(5, 80) },
-            { "mechanic.orbital-cannon", new HitSplit(4, 60) },    // 6 shells 250 ms apart
+            { SkillTable.GearbreakerId, new HitSplit(1, 70) },
+            { "mechanic.arc-coil", new HitSplit(1, 70) },
+            { FortuneMachine.Id, new HitSplit(5, 120) },
+            { "mechanic.magnet-vortex", new HitSplit(1, 70) },
+            { "mechanic.rocket-dash", new HitSplit(1, 70) },
+            { "mechanic.clockwork-sentry", new HitSplit(1, 60) },
+            { SkillTable.TripleGearMineId, new HitSplit(1, 70) },
+            { "mechanic.astral-gear-press", new HitSplit(1, 60) },
             // Cleric
             { "cleric.divine-light", new HitSplit(4, 80) },
             // Assassin

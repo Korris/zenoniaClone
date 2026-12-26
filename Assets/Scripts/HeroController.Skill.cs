@@ -41,7 +41,7 @@ namespace ZenoniaProto
         }
         public float SkillCooldownLeftMs { get { return SkillCdLeftMs(PrimarySkillIndex); } }
         public float SkillCdLeftMs(int index) { return cds.LeftMs(index); }
-        public bool AnySkillCooldown { get { for (int i = 0; i < SkillCooldowns.Slots; i++) if (cds.LeftMs(i) > 0f) return true; return false; } }
+        public bool AnySkillCooldown { get { for (int i = 0; i <= FortuneMachine.Slot; i++) if (cds.LeftMs(i) > 0f) return true; return false; } }
         public bool PredictsSkillFx(int index) { return SkillPrediction.Predicts(SkillTable.Get(rpg.ClassId, index)); }
 
         void ResetSkillState() { cds.Reset(); castLeft = 0f; castSkill = 0; }
@@ -53,6 +53,7 @@ namespace ZenoniaProto
         int PressedSkill()
         {
             for (int i = 0; i < SkillDef.PerClass; i++) if (Pressed(GameKey.Skill1 + i)) return i;
+            if(rpg.ClassId=="mechanic" && Pressed(GameKey.Skill9)) return FortuneMachine.Slot;
             return Pressed(GameKey.Skill) ? PrimarySkillIndex : -1;
         }
 
@@ -64,7 +65,7 @@ namespace ZenoniaProto
         {
             SkillDef def = SkillTable.Get(rpg.ClassId, index);
             if (def == null || dead || castLeft > 0f || dashLeft > 0f) return false;
-            int rank = rpg.Skills[index];
+            int rank = index==FortuneMachine.Slot ? 1 : rpg.Skills[index];
             if (rank <= 0) { SkillCastFeedback.Refused(this, def, SkillCastFeedback.Reason.NotLearned); return false; }
             if (!cds.Ready(index)) return false;
             // After-cast delay (Ragnarok-style cast bar): the previous skill is still in use. The server's own replayed cast is never refused here.
@@ -72,7 +73,7 @@ namespace ZenoniaProto
             int cost = SkillCooldowns.DevFreeMp ? 0 : def.MpAt(rank);
             if (mp < cost) { SkillCastFeedback.Refused(this, def, SkillCastFeedback.Reason.NoMp); return false; }
             if (predicted && !SkillPrediction.Predicts(def)) return false; // motion / targeted skills: the server decides, its SkillCast shows it
-            int salt = CastSalt();
+            int salt = index==FortuneMachine.Slot ? UnityEngine.Random.Range(0,100) : CastSalt();
             Vector2? ground = GroundTargetRules.IsGround(def) ? GroundAimFor(index) : null, used = null;
             // The executor decides first (a skill that needs a target refuses when none is in range) so a refused cast costs nothing.
             FinisherSkillBonusState bonusBefore = finisherBonus;
@@ -82,7 +83,7 @@ namespace ZenoniaProto
             NetEventBus.SkillCast(this, index, rank, salt, used); // viewers replay a Ground skill on the authority's clamped point
             if (!replaying) mp -= cost;
             StampAttack();
-            cds.Start(index, SkillCooldowns.DevNone ? 0f : def.CooldownMs);
+            cds.Start(index, SkillCooldowns.CooldownOf(def));
             afterCastLeft = afterCastTotal = SkillCooldowns.DevNone ? 0f : def.AfterCastMs; // no other skill until the cast bar has run
             castLeft = castTotal = Mathf.Max(1f, def.CastLockMs);
             castSkill = index;

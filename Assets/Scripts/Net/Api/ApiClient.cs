@@ -86,12 +86,10 @@ namespace ZenoniaProto.Api
             return await SendAsync<CharacterListResponse>("GET", "/characters", null, true);
         }
 
-        /// <summary>Creates a character with the look picked on the creation screen; null look = name + class only (the name-hash default look).</summary>
-        public async Task<ApiResult<CharacterDetailResponse>> CreateCharacterAsync(string name, string classId, CharacterAppearanceData look, int slot)
+        /// <summary>Creates a character (name + class) in `slot`.</summary>
+        public async Task<ApiResult<CharacterDetailResponse>> CreateCharacterAsync(string name, string classId, int slot)
         {
-            string body = look == null
-                ? JsonUtility.ToJson(new CreateCharacterRequest { name = name, classId = classId, slot = slot })
-                : JsonUtility.ToJson(new CreateCharacterWithLookRequest { name = name, classId = classId, slot = slot, appearance = new CreateAppearance { hairStyle = look.hairStyle, hairColorIndex = look.hairColorIndex, outfitColorIndex = look.outfitColorIndex, faceStyle = look.faceStyle, eyeColorIndex = look.eyeColorIndex } });
+            string body = JsonUtility.ToJson(new CreateCharacterRequest { name = name, classId = classId, slot = slot });
             return await SendAsync<CharacterDetailResponse>("POST", "/characters", body, true);
         }
 

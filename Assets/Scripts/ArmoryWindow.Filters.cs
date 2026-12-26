@@ -5,14 +5,14 @@ using ZenoniaProto.Rpg;
 namespace ZenoniaProto
 {
     /// <summary>
-    /// ArmoryWindow: the filter row. "Type" chips (All, the six gear slots, Pet only while the bag still holds an old pet item,
+    /// ArmoryWindow: the filter row. "Type" chips (All, the six gear slots,
     /// Consumable = potions, Material = upgrade stones), the Sort box and the Grid / Shelf switch. Sorting by Rarity, Level or Type only
     /// changes the order shown; "Tidy Bag" is the old window's Sort button: it reorders the bag itself (online: the server does).
     /// </summary>
     public sealed partial class ArmoryWindow
     {
-        static readonly string[] FilterNames = { "All", "Weapon", "Offhand", "Armor", "Gloves", "Boots", "Necklace", "Pet", "Consumable", "Material" };
-        static readonly float[] FilterWidths = { 44f, 68f, 70f, 60f, 62f, 58f, 78f, 44f, 96f, 74f };
+        static readonly string[] FilterNames = { "All", "Weapon", "Offhand", "Armor", "Gloves", "Boots", "Necklace", "Consumable", "Material" };
+        static readonly float[] FilterWidths = { 44f, 68f, 70f, 60f, 62f, 58f, 78f, 96f, 74f };
         static readonly string[] SortNames = { "Bag Order", "Rarity (High to Low)", "Level (High to Low)", "Type", "Tidy Bag" }; // BagSort order, then the action
         const int TidyOption = 4;
 
@@ -65,13 +65,9 @@ namespace ZenoniaProto
 
         void RefreshFilters(PlayerState p)
         {
-            bool petItems = model.Filter == BagFilter.Pet || p.Inventory.Exists(i => i.slot == Slots.Pet);
             float x = 76f;
             for (int i = 0; i < filterChips.Length; i++)
             {
-                bool shown = (BagFilter)i != BagFilter.Pet || petItems;
-                filterChips[i].Root.gameObject.SetActive(shown);
-                if (!shown) continue;
                 filterChips[i].Root.anchoredPosition = new Vector2(x, -5f);
                 filterChips[i].SetActive(model.Filter == (BagFilter)i);
                 x += FilterWidths[i] + 4f;

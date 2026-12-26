@@ -33,7 +33,6 @@ namespace ZenoniaProto.Rpg
     {
         public string uid, templateId, slot, name, rarity, classId;
         public int itemLevel, enhance;
-        public int durability; // OLD pet items only (ItemFactory.LegacyPetDurability), read from saves before Pet Companion; 0 on everything else
         public ItemStats stats = new ItemStats();
         public List<string> sockets = new List<string>(); // socketed Soul Gems "<cardId>:p|g" (Power / Guard); missing in old saves = none (CardCollection, ItemFactory.SanitizeSockets)
     }
@@ -41,11 +40,9 @@ namespace ZenoniaProto.Rpg
     public static class Slots
     {
         public const string Weapon = "weapon", Helmet = "helmet", Armor = "armor", Gloves = "gloves", Boots = "boots", Offhand = "offhand", Pet = "pet";
-        /// <summary>Cosmetic hat (HeadgearCatalog): no stats, sets CharacterAppearanceData.equippedHeadgearId. Appended last: index 7 still fits NetLootCodec's 3 slot bits.</summary>
+        /// <summary>Cosmetic hat (HeadgearCatalog): no stats. Appended last: index 7 still fits NetLootCodec's 3 slot bits.</summary>
         public const string Headgear = "headgear";
-        /// <summary>Wings (WingsCatalog, 08/12/2026): cosmetic back slot, no item stats. Index 8: never dropped on the ground (NetLootCodec has 3 slot bits).</summary>
-        public const string Wings = "wings";
-        public static readonly string[] All = { Weapon, Helmet, Armor, Gloves, Boots, Offhand, Pet, Headgear, Wings };
+        public static readonly string[] All = { Weapon, Helmet, Armor, Gloves, Boots, Offhand, Pet, Headgear }; // the "wings" slot (index 8) was removed 22/12/2026: old wings items no longer sanitize (dropped on load)
         /// <summary>What monsters drop and the level-scaled generator makes. Pet is only the OLD pet slot (Pet Companion pets are account data, PlayerState.PetId).</summary>
         public static readonly string[] Generated = { Weapon, Helmet, Armor, Gloves, Boots, Offhand };
         public static int Index(string slot) { return Array.IndexOf(All, slot); }

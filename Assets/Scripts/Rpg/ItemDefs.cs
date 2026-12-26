@@ -81,9 +81,7 @@ namespace ZenoniaProto.Rpg
             O("spirit", "Holy Shield", "maxHp", new ItemStats { def = 2, maxHp = 10, maxMp = 6 }); // the cleric's shield: softer than the warrior's, id kept for saves
             O("spellbook", "Spellbook", "atk", new ItemStats { atk = 2, maxMp = 10 });
             O("quiver", "Quiver", "atk", new ItemStats { atk = 2, maxMp = 4 }); // the archer's quiver (2026-11-26), appended like the glove
-            foreach (PetDef p in PetConfig.All) if (p.TemplateId != null) G(Slots.Pet, p.TemplateId, p.Name, 1, new ItemStats()); // OLD durability pet items, kept readable so old saves can be migrated (AccountPets.Migrate)
             foreach (HeadgearDef h in HeadgearCatalog.All) G(Slots.Headgear, h.TemplateId, h.Name, 1, new ItemStats()); // cosmetic hats: no stats, never random gear (not in Slots.Generated)
-            foreach (WingsDef w in WingsCatalog.All) G(Slots.Wings, w.TemplateId, w.Name, w.ItemLevel, new ItemStats()); // wings: cosmetic, never random gear
         }
 
         static void Add(ItemTemplate t) { All.Add(t); ById[t.Id] = t; }

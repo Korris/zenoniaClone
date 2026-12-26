@@ -125,24 +125,6 @@ public class CardCollectionTests
     }
 
     [Fact]
-    public void AnOldSaveWithoutCardFieldsLoadsEmpty()
-    {
-        SaveData d = SaveSerializer.Capture(Hero(), false, 0f, 0f, false, 1);
-        d.version = 5;
-        string json = SaveSerializer.ToJson(d);
-        // strip every card field the way a v5 file lacks them
-        foreach (string key in new[] { "cards", "gems", "album", "albumClaimed", "cardDeck", "cardDaily", "cardNpcFirstWins", "cardRank" })
-            Assert.Contains("\"" + key + "\"", json);
-        var node = System.Text.Json.Nodes.JsonNode.Parse(json).AsObject();
-        foreach (string key in new[] { "cards", "gems", "album", "albumClaimed", "cardDeck", "cardDaily", "cardNpcFirstWins", "cardRank" }) node.Remove(key);
-        SaveData old = SaveSerializer.Parse(node.ToJsonString());
-        Assert.NotNull(old);
-        PlayerState p = SaveSerializer.Restore(old);
-        Assert.Equal(0, p.Cards.OwnedKinds); Assert.Equal(0, p.Cards.AlbumCount); Assert.Empty(p.Cards.Gems); Assert.Equal(0, p.Cards.AlbumClaimed);
-        Assert.Equal(SaveSerializer.SaveVersion, old.version);
-    }
-
-    [Fact]
     public void LoadDropsUnknownAndForgedData()
     {
         SaveData d = SaveSerializer.Capture(Hero(), false, 0f, 0f, false, 1);

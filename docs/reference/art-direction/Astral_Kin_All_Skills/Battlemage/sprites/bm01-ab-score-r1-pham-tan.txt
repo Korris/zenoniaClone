@@ -1,0 +1,674 @@
+texture nào cần vẽ lại.
+ChatGPT đã nói:
+ART DIRECTOR REVIEW — ARCANE CLEAVE A/B, vòng 1
+
+Đối chiếu với World Art Direction Rules, chuẩn Cozy Fantasy Painterly Cel — Soft World-Integrated Edition, tôi đánh giá:
+
+B hiện đại hơn về kỹ thuật và cách chuyển động, nhưng hiện tại A đẹp hơn rõ rệt về mỹ thuật. Chưa duyệt B để thay thế A.
+
+Tuy nhiên, tôi không đề nghị quay lại cách 2. Prototype B đã chứng minh được khả năng dựng hình, reveal và chuyển động năng lượng bằng procedural mesh. Vấn đề chính nằm ở cách composite màu, hình khối và phân cấp ánh sáng, không phải bản thân công nghệ mesh.
+
+1. Chấm điểm A/B
+A — Sprite + Shader
+8.5/10
+Đẹp hơn ở vòng hiện tại
+B — Mesh + Shader
+7.1/10
+Chưa đạt chất lượng mỹ thuật
+A — Hiện tại
+B — Prototype
+
+Thiết kế hình dáng
+
+9.0
+
+7.2
+
+Màu sắc hợp Battlemage
+
+9.2
+
+6.2
+
+Cảm giác năng lượng
+
+8.1
+
+7.8
+
+Hòa hợp với map
+
+8.3
+
+6.5
+
+Cảm giác VFX hiện đại
+
+7.8
+
+7.9
+
+Điểm của A cao hơn đánh giá ban đầu vì lần này đã thấy đầy đủ chuỗi khung hình và biết A cũng sử dụng shader quét, flash và dissolve. A thực chất đã là một dạng Hybrid VFX, không phải sprite animation kiểu cũ hoàn toàn.
+
+Điểm B về chuyển động vẫn là đánh giá sơ bộ từ 6 ảnh tĩnh, chưa phải đánh giá video thực tế.
+
+2. Phân tích lỗi của B
+
+Lỗi
+
+	
+
+Mức độ
+
+	
+
+Nhận xét
+
+
+
+
+Mất màu tím sâu
+
+	
+
+P0
+
+	
+
+B chuyển thành hồng trắng, mất nhận diện Battlemage
+
+
+
+
+Cháy sáng thân năng lượng
+
+	
+
+P0
+
+	
+
+Gần như toàn bộ thân vệt chém trở thành lõi sáng
+
+
+
+
+Hình khối quá mềm
+
+	
+
+P0
+
+	
+
+Giống dải lụa phát sáng hơn một nhát chém sắc
+
+
+
+
+Vệt chém thấp hơn A
+
+	
+
+P1
+
+	
+
+Cảm giác nằm sát mặt đất, tách khỏi quỹ đạo vung gậy
+
+
+
+
+Hai đầu chưa đủ sắc
+
+	
+
+P1
+
+	
+
+Thiếu silhouette lưỡi liềm đặc trưng của A
+
+
+
+
+Sao vàng không nổi bật
+
+	
+
+P1
+
+	
+
+Bị ánh sáng trắng hồng nuốt mất
+
+
+
+
+Dissolve quá muộn
+
+	
+
+P0
+
+	
+
+600 ms vẫn còn gần nguyên cung chém
+
+
+
+
+Vệt phụ quá sáng
+
+	
+
+P1
+
+	
+
+Cạnh tranh với vệt chính, làm tổng thể bị loá
+
+A nhìn giống một nhát chém ma pháp. B hiện tại nhìn giống một dải ánh sáng ma pháp. Đây là khác biệt quan trọng nhất cần sửa.
+
+3. Thông số sửa B — R2
+
+Các thông số bên dưới là mục tiêu mỹ thuật và giá trị khởi điểm. Claude cần quy đổi theo shader và hệ số hiện tại, vì tôi chưa đọc source code của prototype.
+
+P0.1 — Sửa màu và blending
+
+Tôi nghi ngờ thân năng lượng đang sử dụng additive blending quá mạnh hoặc cộng chồng nhiều lớp sáng. Trên nền cát sáng, điều này khiến màu tím bị mất và chuyển thành hồng trắng.
+
+Không được chỉ giảm alpha toàn bộ hiệu ứng, vì như vậy B sẽ càng giống một dải ánh sáng trong suốt.
+
+Thành phần
+
+	
+
+Thông số R2 đề xuất
+
+
+
+
+Energy Body
+
+	
+
+Alpha Blend hoặc Premultiplied Alpha
+
+
+
+
+Body opacity tại peak
+
+	
+
+0.85–0.95
+
+
+
+
+Body emission
+
+	
+
+Giảm 50–65% so với B
+
+
+
+
+Core intensity
+
+	
+
+Giảm 40–50%
+
+
+
+
+Edge intensity
+
+	
+
+Giảm 25–35%
+
+
+
+
+Glow intensity
+
+	
+
+Giảm 55–65%
+
+
+
+
+Glow width
+
+	
+
+Giảm 30%
+
+
+
+
+Secondary Wisp alpha
+
+	
+
+0.25–0.40
+
+
+
+
+Additive blending
+
+	
+
+Chỉ dùng cho lõi sáng, glow và sparkle
+
+
+
+
+Global Bloom
+
+	
+
+Không bật để bù VFX
+
+Palette R2:
+
+Deep Violet
+
+#49249B
+
+30%
+
+Main Violet
+
+#7136D1
+
+35%
+
+Energy Flow
+
+#AC69F0
+
+20%
+
+Edge Light
+
+#D9B0FF
+
+10%
+
+White Core
+
+#FFF0FF
+
+5%
+
+Tỉ lệ diện tích màu cảm nhận trên thân vệt chém tại peak, không phải hệ số trộn màu trong shader.
+
+Mục tiêu là phải nhìn thấy rõ phần tím đậm ngay cả khi skill đạt độ sáng cao nhất.
+
+P0.2 — Sửa hình dáng mesh
+Minh họa mục tiêu silhouette và phân cấp ánh sáng.
+
+Thông số
+
+	
+
+Yêu cầu
+
+
+
+
+Mesh segments
+
+	
+
+Giữ 44
+
+
+
+
+Max body width
+
+	
+
+Giảm 10–15% so với B
+
+
+
+
+Arc angle
+
+	
+
+Thử tăng 10–15°, đối chiếu silhouette A
+
+
+
+
+Chiều cao cung trên màn hình
+
+	
+
+Tăng khoảng 15–20%
+
+
+
+
+Vị trí tâm cung
+
+	
+
+Nâng lên khoảng 0.10–0.15 chiều cao hero
+
+
+
+
+Hai đầu cung
+
+	
+
+Thu nhọn mạnh hơn
+
+
+
+
+Mép cắt
+
+	
+
+Liền mạch, sắc, không blur
+
+
+
+
+Độ rộng lõi trắng
+
+	
+
+Tối đa 5–8% độ dày thân
+
+
+
+
+Noise distortion
+
+	
+
+Giảm nếu làm mép cắt bị rung hoặc nhòe
+
+Width Curve đề xuất:
+
+0%
+30%
+60%
+90%
+120%
+0.0
+0.1
+0.2
+0.3
+0.4
+0.5
+0.6
+0.7
+0.8
+0.9
+1.0
+0.0: Độ dày tương đối 0%
+0.1: Độ dày tương đối 12%
+0.2: Độ dày tương đối 38%
+0.3: Độ dày tương đối 65%
+0.4: Độ dày tương đối 87%
+0.5: Độ dày tương đối 100%
+0.6: Độ dày tương đối 95%
+0.7: Độ dày tương đối 75%
+0.8: Độ dày tương đối 48%
+0.9: Độ dày tương đối 18%
+1.0: Độ dày tương đối 0%
+
+Không thay đổi hitbox khi chỉnh mesh. Đây chỉ là hình học hiển thị.
+
+P0.3 — Sửa timing
+
+Giữ nguyên vung gậy tại 170 ms và hit tại 300 ms.
+
+Thời điểm
+
+	
+
+Trạng thái mong muốn
+
+
+
+
+0.20s
+
+	
+
+Reveal khoảng 25–35%
+
+
+
+
+0.25s
+
+	
+
+Reveal khoảng 65–80%
+
+
+
+
+0.30s
+
+	
+
+Reveal 100%, hit, peak
+
+
+
+
+0.36s
+
+	
+
+Bắt đầu mất thân năng lượng từ đuôi
+
+
+
+
+0.48s
+
+	
+
+Chỉ còn khoảng 20–35% thân vệt chém
+
+
+
+
+0.60s
+
+	
+
+Không còn mesh chính, chỉ còn particle
+
+
+
+
+0.68s
+
+	
+
+Kết thúc hoàn toàn
+
+Dissolve phải chạy theo U từ đuôi tới đầu, kết hợp noise nhẹ. Không để cả cung chém tồn tại nguyên vẹn rồi chỉ giảm alpha.
+
+P1 — Particle và vệt phụ
+
+Thành phần
+
+	
+
+Thông số khởi điểm
+
+
+
+
+Sao vàng chính
+
+	
+
+3–5 sao dọc cung
+
+
+
+
+Sao vàng tại hit
+
+	
+
+Burst 4–6 sao
+
+
+
+
+Cỡ sao lớn
+
+	
+
+5–8% chiều cao hero
+
+
+
+
+Cỡ sao nhỏ
+
+	
+
+2–4% chiều cao hero
+
+
+
+
+Lifetime sao
+
+	
+
+180–350 ms
+
+
+
+
+Tốc độ sao
+
+	
+
+0.5–1.2 chiều cao hero/giây
+
+
+
+
+Bụi tím
+
+	
+
+12–20 hạt
+
+
+
+
+Lifetime bụi
+
+	
+
+120–250 ms
+
+
+
+
+Wisp 1 delay
+
+	
+
+Giữ 30 ms
+
+
+
+
+Wisp 2 delay
+
+	
+
+Giữ 55 ms
+
+
+
+
+Wisp 1 alpha
+
+	
+
+0.35
+
+
+
+
+Wisp 2 alpha
+
+	
+
+0.20
+
+
+
+
+Wisp width
+
+	
+
+8–15% độ dày mesh chính
+
+Sao vàng phải có tâm kem sáng #FFF1C4, thân vàng #F8D58A. Không tint tím lên sao vàng.
+
+Không tăng số lượng particle để bù cho hình dáng mesh chưa đẹp.
+
+4. Review texture do ChatGPT tài khoản khác vẽ
+
+T01 — Energy Flow
+
+7.5/10
+Đẹp khi nhìn riêng nhưng quá đều, giống lụa và thiên hồng.
+
+T02 — Edge Mask
+
+8.0/10
+Đúng cấu trúc, nhưng cần kiểm vị trí UV và độ phủ glow.
+
+T06 — Energy Wisp
+
+8.2/10
+Dùng được, cần giảm độ sáng trong material.
+Texture nào cần vẽ lại?
+
+T01 là texture ưu tiên vẽ lại, nhưng chưa cần vẽ ngay trước khi kiểm tra blending R2.
+
+T01 mới cần:
+
+Tím xanh sâu hơn, giảm hồng khoảng 40–50%.
+
+Dòng năng lượng dài, sắc, ít uốn lượn hình sin.
+
+Có các mảng
+
+Phản hồi mới nhất
+
+
+
+
+Nghĩ nhanh

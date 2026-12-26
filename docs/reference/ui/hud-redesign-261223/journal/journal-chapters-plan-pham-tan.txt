@@ -1,0 +1,150 @@
+ChatGPT đã nói:
+Asteria Star Journal — Astral Compass Edition
+
+Tôi chốt 7 chương chính, mỗi chương là một cặp trang trái – phải. Toàn bộ chức năng quản lý nhân vật nằm trong cùng một cuốn sổ, không mở hàng loạt cửa sổ rời như MMORPG truyền thống.
+
+1. Danh sách chương chính thức
+
+Chương
+
+	
+
+Trang trái
+
+	
+
+Trang phải
+
+
+
+
+01. Profile
+
+	
+
+Nhân vật toàn thân, tên, class, chủng tộc, cấp độ, EXP
+
+	
+
+Chỉ số chiến đấu, thuộc tính, điểm tiềm năng
+
+
+
+
+02. Bag & Equipment
+
+	
+
+Nhân vật, ô trang bị, chi tiết vật phẩm đang chọn
+
+	
+
+Túi đồ, 6 bộ lọc, lưới 7×5, phân trang, tiền tệ
+
+
+
+
+03. Skills
+
+	
+
+Chòm sao kỹ năng với 8 skill, điểm skill còn lại
+
+	
+
+Chi tiết skill, cấp độ, sát thương, hồi chiêu, nâng cấp
+
+
+
+
+04. Pets
+
+	
+
+Pet đang đồng hành, cấp độ, chỉ số, kỹ năng
+
+	
+
+Bộ sưu tập pet, lựa chọn và triệu hồi
+
+
+
+
+05. Mounts
+
+	
+
+Thú cưỡi đang chọn, hình toàn thân, tốc độ
+
+	
+
+Bộ sưu tập thú cưỡi, mở khóa, trang bị
+
+
+
+
+06. Quests
+
+	
+
+Danh sách nhiệm vụ chính, phụ, hằng ngày
+
+	
+
+Nội dung, tiến độ, phần thưởng, theo dõi nhiệm vụ
+
+
+
+
+07. Settings
+
+	
+
+Đồ họa, âm thanh, hiệu năng
+
+	
+
+Điều khiển, gameplay, ngôn ngữ, tài khoản
+
+Tôi tách Pets và Mounts thành hai chương riêng vì chúng có chức năng khác nhau. Không cần chương More nữa.
+
+2. Quy chuẩn mỹ thuật chung cho cả 7 chương
+
+Bìa: da navy, góc kim loại vàng champagne, huy hiệu Astral Compass.
+
+Giấy: kem ấm, vân giấy nhẹ, viền trang thanh mảnh.
+
+Tab: 7 tab bên phải, nền navy tím dịu; chương đang mở chuyển sang vàng kem.
+
+Tiêu đề: chữ navy đậm, họa tiết thiên văn nhỏ, không trang trí quá dày.
+
+Điều hướng: giữ cơ chế lật trang đã duyệt, nút đóng thống nhất.
+
+Nền gameplay: Sunshore Beach vẫn nhìn thấy bên ngoài cuốn sổ; giảm nhẹ độ sáng để tập trung vào nội dung.
+
+Tất cả các chương sẽ giữ cùng kích thước bìa, gáy sổ, vị trí tab và vùng nội dung để thuận tiện triển khai Unity bằng một prefab chung.
+
+3. Chương 01 — Profile
+
+Tôi chọn thiết kế trang Profile như một hồ sơ nhà thám hiểm thiên văn. Trang trái thiên về nhận diện và vẻ đẹp nhân vật; trang phải thiên về số liệu, dễ đọc và so sánh.
+
+Tự chấm Profile V1: 9,2/10. Bố cục đẹp, biểu đồ thuộc tính hợp chủ đề thiên văn và đồng bộ với Astral Compass.
+
+Cần chuẩn hóa trước khi triển khai:
+
+Gộp tab Equipment và Bag thành một tab, đúng danh sách 7 chương.
+
+Tab đang chọn dùng vàng kem, các tab còn lại dùng navy.
+
+Các chỉ số và CP trong ảnh là dữ liệu minh họa, chưa xác nhận theo hệ thống game.
+
+Chưa có khu vực phân bổ điểm tiềm năng; độ phân giải xuất chính xác cũng chưa được kiểm chứng.
+
+Duyệt hướng mỹ thuật Profile. Khi ông nhắn “tiếp”, tôi sẽ vẽ chương 02 — Bag & Equipment.
+
+Phản hồi mới nhất
+
+
+
+
+Tức thì

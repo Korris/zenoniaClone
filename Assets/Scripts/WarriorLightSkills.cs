@@ -11,19 +11,19 @@ namespace ZenoniaProto
     /// strike steps of SkillTable (read through SkillSchedule, so the picture cannot drift from the numbers).
     ///  - Power Slash (here): the Bash fan on the ground + 8 thin arcs back and forth, the finisher a brighter second sweep + star;
     ///  - Whirlwind (here): faint full-circle ground light + 2 broken gold / steel air arcs spinning, a thin ring per hit (0 / 250 / 500 ms);
-    ///  - Flame Cleave, Charging Strike: WarriorLightStrikes. Earth Break, Blade Cyclone, Inferno Crash, Berserker Awakening keep their own
+    ///  - Twin Fang: WarriorTwinFang. Charging Strike: WarriorLightStrikes. Earth Break, Blade Cyclone, Inferno Crash, Berserker Awakening keep their own
     ///    timeline classes, which now draw with WarriorEarthBreakLightFx / WarriorCycloneLightFx / WarriorInfernoLightFx / WarriorBerserkerLightFx.
     /// Shake / hit-stop / punch only for the local caster (sprite-rules VFX 12). Multi-hit numbers (SkillHitSplit, 21/11): a hit shown as N damage
     /// numbers gets N-1 small extra pulses (spark + 3 sparks) on the same beat as the numbers (SplitPulses).
     /// </summary>
     public static class WarriorLightSkills
     {
-        public const string PowerSlashId = "warrior.power-slash", WhirlwindId = "warrior.whirlwind", FlameCleaveId = "warrior.flame-cleave", ChargingId = "warrior.charging-strike";
+        public const string PowerSlashId = "warrior.power-slash", WhirlwindId = "warrior.whirlwind", TwinFangId = WarriorTwinFang.Id, ChargingId = "warrior.charging-strike";
         const float H = WarriorLightLook.H;
 
         public static bool Handles(string skillId)
         {
-            return (skillId == PowerSlashId || skillId == WhirlwindId || skillId == FlameCleaveId || skillId == ChargingId) && WarriorLightLook.Ready;
+            return (skillId == PowerSlashId || skillId == WhirlwindId || skillId == TwinFangId || skillId == ChargingId) && WarriorLightLook.Ready;
         }
 
         public static void Cast(SkillContext ctx)
@@ -33,7 +33,7 @@ namespace ZenoniaProto
             {
                 case PowerSlashId: PowerSlash(ctx); break;
                 case WhirlwindId: Whirlwind(ctx); break;
-                case FlameCleaveId: WarriorLightStrikes.FlameCleave(ctx); break;
+                case TwinFangId: WarriorTwinFang.Cast(ctx); break;
                 case ChargingId: WarriorLightStrikes.ChargingStrike(ctx); break;
             }
         }

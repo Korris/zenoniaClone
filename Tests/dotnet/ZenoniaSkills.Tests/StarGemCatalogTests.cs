@@ -23,7 +23,7 @@ public class StarGemCatalogTests
     static string Expected()
     {
         var arr = new JsonArray();
-        foreach (string id in StarGemCatalog.MountIds) arr.Add(new JsonObject { ["sku"] = StarGemCatalog.Sku(id), ["mountId"] = id, ["price"] = MountRules.Get(id).Price });
+        foreach (string id in StarGemCatalog.MountIds) arr.Add(new JsonObject { ["sku"] = StarGemCatalog.Sku(id), ["mountId"] = id, ["price"] = StarGemCatalog.PriceOf(id) });
         return arr.ToJsonString(new JsonSerializerOptions { WriteIndented = true }).Replace("\r\n", "\n") + "\n";
     }
 
@@ -40,18 +40,20 @@ public class StarGemCatalogTests
     }
 
     [Fact]
-    public void EveryPremiumMountIsInTheCatalogAndNothingElse()
+    public void CatalogKeepsTheLegacyPremiumIdsAndAurora()
     {
-        var premium = MountRules.All.Where(m => m.IsPremium).Select(m => m.Id).ToArray();
-        Assert.Equal(premium, StarGemCatalog.MountIds);
-        Assert.All(StarGemCatalog.MountIds, id => Assert.True(MountRules.Get(id).Price > 0));
+        // 24/12/2026: the client table is only aurora (free), but server-api still sells the old premium ids and aurora so existing accounts stay valid
+        Assert.Equal(new[] { "leon", "frostfang", "drake", "kirin", "aurora" }, StarGemCatalog.MountIds);
+        Assert.Equal(StarGemCatalog.MountIds, MountRules.Legacy.Where(m => m.IsPremium).Select(m => m.Id).Concat(new[] { "aurora" }));
+        Assert.Empty(MountRules.All.Where(m => m.IsPremium));
+        Assert.All(StarGemCatalog.MountIds, id => Assert.True(StarGemCatalog.PriceOf(id) > 0));
     }
 
     [Fact]
     public void GoldMountOwnershipNeverAddsGems()
     {
         var a = new AccountState { gemFree = 100 };
-        AccountMounts.Buy(a, MountRules.Get("stag"), 50000);
+        AccountMounts.Buy(a, MountRules.Legacy.First(m => m.Id == "stag"), 50000);
         Assert.Equal(100, a.Gems);
     }
 }
