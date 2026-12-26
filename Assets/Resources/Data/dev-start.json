@@ -1,10 +1,11 @@
 {
     "enabled": true,
     "upgradeStones": 9999,
-    "gold": 100000,
+    "gold": 2000000,
     "hpPotions": 20,
     "mpPotions": 20,
-    "level": 1,
+    "level": 80,
+    "wings": 3,
     "skillPointBonus": 100,
     "allSkills": true,
     "noCooldowns": true,

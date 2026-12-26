@@ -171,7 +171,6 @@ namespace ZenoniaProto
                 for (int i = 0; i < SwitchKeys.Length; i++)
                 {
                     if (!InputAdapter.Pressed(SwitchKeys[i])) continue;
-                    AstralKinDemo.SelectHuman();
                     HeroClass id = HeroClassDef.All[i].Id;
                     if (hero.Class.Id != id) Spawn(id);
                     return;

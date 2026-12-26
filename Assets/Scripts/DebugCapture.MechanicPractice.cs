@@ -16,7 +16,8 @@ namespace ZenoniaProto
             Teleport(point,3);
             hp = MaxHp;
             rpg.Mp = rpg.MaxMp;
-            view.SetWings(3);
+            WingsDef w = WingsCatalog.ForClass(rpg.ClassId, 3); // sparring: both sides wear their class's tier-3 wings (user 26/12/2026)
+            if (w != null) view.SetWings(w.Id);
         }
     }
 
@@ -42,9 +43,10 @@ namespace ZenoniaProto
             HeroController bot = game.CreateProxyHero(HeroClassDef.Get(HeroClass.Mechanic),62001,false);
             bot.Retire(); // only its targetable opponent body participates in combat
             bot.PracticeBot=true;
-            bot.Rpg.Level=9;
+            bot.Rpg.Level=player.Rpg.Level; // same level as the player (user 26/12/2026: "cho con bot cùng level và mang cánh 3 như tui")
             bot.Rpg.RecomputeStats();
-            bot.View.SetWings(9);
+            WingsDef botWings = WingsCatalog.ForClass(bot.Rpg.ClassId, 3);
+            if (botWings != null) bot.View.SetWings(botWings.Id);
             var stats = new MonsterDef("Mechanic",MonsterDef.FrostSlime.Sheet,
                 Mathf.Max(900f,player.AtkStat*25f),bot.Rpg.Atk,bot.Rpg.Def,42f,9,
                 hitW:15f,hitH:22f,bodyHeightPx:240f);
@@ -53,10 +55,11 @@ namespace ZenoniaProto
                 player.PracticeReset(center-Vector2.right*35f);
                 Monster target = Monster.Create(bot.transform.parent,stats,center+Vector2.right*35f,-1);
                 target.PracticeStart(bot);
-                Debug.Log("[Practice] Ready: "+player.Rpg.Level+" vs Mechanic, skills "+string.Join(",",p.Skills.ToList())+", HP "+target.Hp);
+                Debug.Log("[Practice] Ready (old duel): you Lv "+player.Rpg.Level+", bot Lv "+bot.Rpg.Level+" Mechanic, skills "+string.Join(",",p.Skills.ToList())+", HP "+target.Hp);
                 while (player && bot && target && !target.IsDying && !player.IsDead)
                 {
-                    player.View.SetWings(3);
+                    WingsDef pw = WingsCatalog.ForClass(p.ClassId, 3);
+                    if (pw != null) player.View.SetWings(pw.Id);
                     p.Mp = Mathf.Min(p.MaxMp,p.Mp+GameClock.Dt*18f);
                     target.PracticeShow();
                     yield return null;

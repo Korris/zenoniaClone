@@ -15,10 +15,19 @@ namespace ZenoniaProto
         struct Jet { public float x, y, dx, dy, w; public Jet(float x, float y, float dx, float dy, float w) { this.x = x; this.y = y; this.dx = dx; this.dy = dy; this.w = w; } }
 
         // views: down, down-right, right (far engine hidden behind the near wing), up-right, up
-        static readonly Jet[][] Jets =
+        // down = the intact up view mirrored since 26/12/2026 (user: keep the whole wings behind the back); `--wings-old-cut` keeps the cut cell's mouths
+        // down-right = the intact up-right cell as is (seen from the opposite side, a back piece mirrors twice)
+        static readonly Jet[][] CutOld =
         {
             new[] { new Jet(255, 502, -15, 85, 34), new Jet(505, 505, 10, 85, 34) },
             new[] { new Jet(262, 507, -45, 120, 44), new Jet(480, 502, -10, 70, 18) },
+        };
+        internal static bool UsesCutOld(int view) { return view <= 1 && HeroLayeredView.OldCutWings; }
+        static Jet[] JetsOf(int view) { return UsesCutOld(view) ? CutOld[view] : Jets[view]; }
+        static readonly Jet[][] Jets =
+        {
+            new[] { new Jet(291, 507, -75, 130, 50), new Jet(498, 507, 60, 130, 50) },
+            new[] { new Jet(267, 505, -60, 105, 40), new Jet(380, 512, 10, 105, 36) },
             new[] { new Jet(252, 525, -60, 140, 46) },
             new[] { new Jet(267, 505, -60, 105, 40), new Jet(380, 512, 10, 105, 36) },
             new[] { new Jet(300, 507, -60, 130, 50), new Jet(507, 507, 75, 130, 50) },
@@ -88,7 +97,7 @@ namespace ZenoniaProto
                 bool heatOn = full && !Application.isMobilePlatform && GraphicsQuality.Current != GraphicsQuality.Level.Low;
                 if (view != shownView || flip != shownFlip || full != shownFull || heatOn != shownHeat || !Mathf.Approximately(ppu, shownPpu))
                     Layout(view, flip, full, heatOn, ppu);
-                Jet[] jets = Jets[view];
+                Jet[] jets = JetsOf(view);
                 for (int i = 0; i < nozzles.Length; i++)
                     if (i < jets.Length) nozzles[i].Tick(order, flying); else nozzles[i].Hide();
                 Vector3? rc = Reactors[view];
@@ -109,7 +118,7 @@ namespace ZenoniaProto
             void Layout(int view, bool flip, bool full, bool heatOn, float ppu)
             {
                 shownView = view; shownFlip = flip; shownFull = full; shownHeat = heatOn; shownPpu = ppu;
-                Jet[] jets = Jets[view];
+                Jet[] jets = JetsOf(view);
                 float px = Mathf.Round(PivotX(view));
                 float sx = flip ? -1f : 1f;
                 for (int i = 0; i < nozzles.Length; i++)
@@ -136,9 +145,10 @@ namespace ZenoniaProto
             }
 
             // pivots of Data/wings/mechanic-t3.json (the cut sprites hang from them); kept here so the table above stays in the same pixel frame
-            static float PivotX(int v) { return PX[v]; }
-            static float PivotY(int v) { return PY[v]; }
-            static readonly float[] PX = { 389.5f, 401f, 387f, 407f, 402.5f }, PY = { 401f, 404f, 399f, 391f, 417f };
+            static float PivotX(int v) { return UsesCutOld(v) ? OldPX[v] : PX[v]; }
+            static float PivotY(int v) { return UsesCutOld(v) ? OldPY[v] : PY[v]; }
+            static readonly float[] PX = { 395.5f, 407f, 387f, 407f, 402.5f }, PY = { 417f, 391f, 399f, 391f, 417f };
+            static readonly float[] OldPX = { 389.5f, 401f }, OldPY = { 401f, 404f };
 
             public override void Hide()
             {

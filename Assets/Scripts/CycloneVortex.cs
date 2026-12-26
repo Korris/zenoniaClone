@@ -19,7 +19,7 @@ namespace ZenoniaProto
         static SpriteRenderer Held(HeroController owner)
         {
             if (owner == null || owner.View == null) return null;
-            return AstralKinDemo.DrawsAnimal(owner) ? AstralKinDemo.HeldSword(owner) : owner.View.MainHand;
+            return owner.View.MainHand;
         }
 
         public static bool Attach(ClericLightFx fx, HeroController hero, float range, float startMs, float peakMs, float endMs)

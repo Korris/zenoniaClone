@@ -4,17 +4,17 @@
  "size": 1.0,
  "views": [
   {
-   "px": 389.5,
-   "py": 401.0,
+   "px": 395.5,
+   "py": 417.0,
    "behind": true,
    "split": true,
    "scale": 1.1184,
-   "ax": 21.0,
+   "ax": 0.0,
    "ay": 0.0
   },
   {
-   "px": 401.0,
-   "py": 404.0,
+   "px": 407.0,
+   "py": 391.0,
    "behind": true,
    "split": true,
    "scale": 1.1021,

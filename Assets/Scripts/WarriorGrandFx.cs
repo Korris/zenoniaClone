@@ -38,7 +38,7 @@ namespace ZenoniaProto
 
         /// <summary>Sword ribbon in 3 translucent layers (see the class summary); `width` = the body. Returns the body ribbon.</summary>
         public static ArcRibbonFx Slash(ClericLightFx fx, ArcRibbonFx.PathFn path, float t0, float sweepMs, float tailMs, float width, ClericLightLook.Pal p, float alpha,
-            RibbonSort sort = RibbonSort.Over, int order = 0, HeroController around = null, float splitY = 6f, bool linear = false)
+            RibbonSort sort = RibbonSort.Over, int order = 0, HeroController around = null, float splitY = 6f, bool linear = false, bool upright = false)
         {
             var parts = new List<ArcRibbonFx>(3);
             parts.Add(ArcRibbonFx.Add(fx, path, t0, sweepMs, tailMs * 1.15f, width * 1.6f, One(p, "veil", p.Rim), alpha * 0.85f, sort, order - 1, around, splitY,
@@ -48,6 +48,7 @@ namespace ZenoniaProto
             parts.Add(ArcRibbonFx.Add(fx, path, t0, sweepMs, tailMs * 0.8f, width * 0.26f, One(p, "edge", p.Light), alpha, sort, order + 1, around, splitY,
                 WarriorLightLook.TrailLayer(p.Name + "|edge", ClericLightLook.A(p.Light, 0.75f), K(p.Glow, 1.1f), 0.9f)));
             if (linear) foreach (ArcRibbonFx r in parts) if (r != null) r.Linear();
+            if (upright) foreach (ArcRibbonFx r in parts) if (r != null) r.Upright(); // a cut standing in the air (Twin Fang diagonals)
             return body;
         }
 

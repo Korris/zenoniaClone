@@ -36,12 +36,16 @@ namespace ZenoniaProto
         string wingsGlowColor; // "#RRGGBB" per class design (WingsDef.GlowColor), null = Warrior gold
         WingsSparkle sparkle;
 
+        internal static readonly bool OldCutWings = System.Array.IndexOf(System.Environment.GetCommandLineArgs(), "--wings-old-cut") >= 0;
+
         WingsArt LoadWings(string key)
         {
             WingsArt art;
             if (wingsArt.TryGetValue(key, out art)) return art;
-            TextAsset ta = Resources.Load<TextAsset>("Data/wings/" + key);
-            Texture2D tex = Resources.Load<Texture2D>("Sprites/wings/" + key);
+            // `--wings-old-cut` (user 26/12/2026, compare): Mechanic's old down view with the spine cut out (before the intact-wings fix)
+            string sub = OldCutWings && key.StartsWith("mechanic", System.StringComparison.Ordinal) ? "old-cut/" : "";
+            TextAsset ta = Resources.Load<TextAsset>("Data/wings/" + sub + key);
+            Texture2D tex = Resources.Load<Texture2D>("Sprites/wings/" + sub + key);
             art = null;
             if (ta != null && tex != null)
             {
@@ -65,7 +69,8 @@ namespace ZenoniaProto
             return art;
         }
 
-        Sprite Make(Texture2D tex, Rect r, Vector2 pivot) { return Sprite.Create(tex, r, pivot, set.Ppu); }
+        // FullRect: the default Tight mesh trims thin anti-aliased points (Mechanic T3 blade tips came out cut, user 26/12/2026)
+        Sprite Make(Texture2D tex, Rect r, Vector2 pivot) { return Sprite.Create(tex, r, pivot, set.Ppu, 0, SpriteMeshType.FullRect); }
 
         void EnsureWingRenderers()
         {

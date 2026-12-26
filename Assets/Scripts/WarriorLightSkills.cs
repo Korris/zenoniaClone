@@ -1,4 +1,4 @@
-﻿using System.Collections.Generic;
+using System.Collections.Generic;
 using UnityEngine;
 using ZenoniaProto.Rpg;
 
@@ -18,12 +18,12 @@ namespace ZenoniaProto
     /// </summary>
     public static class WarriorLightSkills
     {
-        public const string PowerSlashId = "warrior.power-slash", WhirlwindId = "warrior.whirlwind", FlameCleaveId = "warrior.flame-cleave", ChargingId = "warrior.charging-strike";
+        public const string PowerSlashId = "warrior.power-slash", WhirlwindId = "warrior.whirlwind", TwinFangId = WarriorTwinFang.Id, ChargingId = "warrior.charging-strike";
         const float H = WarriorLightLook.H;
 
         public static bool Handles(string skillId)
         {
-            return (skillId == PowerSlashId || skillId == WhirlwindId || skillId == FlameCleaveId || skillId == ChargingId) && WarriorLightLook.Ready;
+            return (skillId == PowerSlashId || skillId == WhirlwindId || skillId == TwinFangId || skillId == ChargingId) && WarriorLightLook.Ready;
         }
 
         public static void Cast(SkillContext ctx)
@@ -33,7 +33,7 @@ namespace ZenoniaProto
             {
                 case PowerSlashId: PowerSlash(ctx); break;
                 case WhirlwindId: Whirlwind(ctx); break;
-                case FlameCleaveId: WarriorLightStrikes.FlameCleave(ctx); break;
+                case TwinFangId: WarriorTwinFang.Cast(ctx); break;
                 case ChargingId: WarriorLightStrikes.ChargingStrike(ctx); break;
             }
         }

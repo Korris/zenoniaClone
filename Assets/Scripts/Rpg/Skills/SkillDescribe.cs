@@ -24,6 +24,7 @@ namespace ZenoniaProto.Rpg
         static string Core(SkillDef d, int rank)
         {
             rank = Math.Max(1, rank);
+            if (d.Id == "warrior.twin-fang") return "Two cuts tear space open (" + Math.Round(d.PctAt(d.Effects[0],rank)) + "% ATK each); space snaps shut, cutting every foe nearby for " + Math.Round(d.PctAt(d.Effects[2],rank)) + "% ATK.";
             if (d.Legacy == LegacySkill.EarthBreak)
                 return "Charge, sweep and slam " + Where(d, LegacySkillNumbers.EarthBreakRange) + ": " + LegacySkillNumbers.EarthBreakHits + " hits, "
                     + Atk(LegacySkillNumbers.EarthBreakTotalMult * 100f * d.DamageMul(rank)) + " in total within " + Tiles(LegacySkillNumbers.EarthBreakRadius / LegacySkillNumbers.TileUnits)

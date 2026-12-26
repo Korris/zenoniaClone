@@ -429,7 +429,7 @@ namespace ZenoniaProto
                     InputAdapter.BotPressed = previous;
                     for (int wait = 0; wait < 12; wait++) yield return null;
                     var current = GameSession.Hero;
-                    Debug.Log($"[ClassKeys] F{i+1} {current.Class.Id} animal={AstralKinDemo.DrawsAnimal(current)}");
+                    Debug.Log($"[ClassKeys] F{i+1} {current.Class.Id}");
                 }
                 yield return new WaitForEndOfFrame();
                 Save(shotPath + "_" + (i + 1) + ".png");

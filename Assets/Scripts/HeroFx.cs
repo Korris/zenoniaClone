@@ -47,13 +47,12 @@ namespace ZenoniaProto
                 DaggerFx.Swing(feet + new Vector2(0f, 6f) + dir * off, feet, angle, h, 1, true, false);
                 return;
             }
-            if (cls.Id == HeroClass.Warrior && owner != null && AstralKinDemo.DrawsAnimal(owner)) step = 1;
             ComboHit hit = step >= 1 && step <= cls.Hits.Length ? cls.Hits[step - 1] : null;
             bool last = step == cls.Hits.Length && cls.Hits.Length > 1;
             ClassSfx.Swing(cls.Id, cls.Hits.Length > 1 ? step : 4, false); // combo: slash1-4 per hit, the heavy one on the finisher (no shout)
             if (WarriorLightLook.Ready)
             {
-                if (cls.Id == HeroClass.Warrior && owner != null && owner == GameSession.Hero && !AstralKinDemo.DrawsAnimal(owner))
+                if (cls.Id == HeroClass.Warrior && owner != null && owner == GameSession.Hero)
                     HumanGreatswordFx.Spawn(owner, feet, angle, dist, figureScale, hit, step, last);
                 else
                     WarriorSlashLightFx.Spawn(owner, feet, angle, dist, figureScale, hit, step, last);

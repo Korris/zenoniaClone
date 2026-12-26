@@ -1,12 +1,11 @@
-﻿using UnityEngine;
+using UnityEngine;
 
 namespace ZenoniaProto
 {
     public partial class HeroController
     {
         internal InfernoCrashUltimate InfernoPose;
-        internal bool InterruptInferno => moving || dashLeft > 0 || hurt > 0 || IsBasicAttacking ||
-            AnimalThrowMs >= 0f || HasOtherSkillPose;
+        internal bool InterruptInferno => moving || dashLeft > 0 || hurt > 0 || IsBasicAttacking || HasOtherSkillPose;
     }
 
     /// <summary>

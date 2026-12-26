@@ -85,7 +85,7 @@ namespace ZenoniaProto
             if (!LockTargetRules.KeepChasing((edge - chest).magnitude, now - startedAt, now - movedAt)) { Stop(); return; }
             // Stop on the outer part of the existing reach. Never chase through
             // a planted cut if the target moves between windup and recovery.
-            bool planted = AstralKinDemo.UsesLionStance(hero);
+            bool planted = false; // the Astral Kin lion stance was removed from this branch (26/12/2026)
             if (planted && hero.IsBasicAttacking) return;
             if (hero.InLockReach(target, planted ? 1f : LockTargetRules.ChaseReachMargin))
             {

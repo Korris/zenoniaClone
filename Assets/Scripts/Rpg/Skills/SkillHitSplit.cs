@@ -42,7 +42,7 @@ namespace ZenoniaProto.Rpg
             { "warrior.power-slash", new HitSplit(1, 60, 0, 3) },
             { "warrior.whirlwind", new HitSplit(3, 70) },          // 3 real hits 250 ms apart -> 9 numbers
             { "warrior.earth-break", new HitSplit(1, 60, 0, 4) },
-            { "warrior.flame-cleave", new HitSplit(4, 80) },
+            { "warrior.twin-fang", new HitSplit(2, 70, 0, 5) },    // Twin Fang: 2 numbers per cut, the snap (Finisher) 5
             { "warrior.charging-strike", new HitSplit(4, 75) },
             { "warrior.blade-cyclone", new HitSplit(1, 60, 0, 5) },
             { "warrior.inferno-crash", new HitSplit(1, 60, 0, 6) },

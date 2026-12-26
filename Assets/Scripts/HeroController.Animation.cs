@@ -10,10 +10,30 @@ namespace ZenoniaProto
         static int ByProgress(int n, float p) { return Mathf.Min(n - 1, Mathf.FloorToInt(Mathf.Clamp01(p) * n)); }
 
         BladeCycloneUltimate cyclone;
-        internal float AnimalThrowMs { get; private set; } = -1f;
-        internal int AnimalSwing { get; private set; }
 
         internal void PlayCyclonePose(BladeCycloneUltimate cast) => cyclone = cast;
+
+        // Twin Fang (WarriorTwinFang, from cozy-fantasy 26/12/2026): the hero plays its combo swings on the skill's strike times. View only.
+        float twinFangStart = -1f;
+        /// <summary>ms since the Twin Fang cast while its pose plays (-1 = none), and the two strike times it is timed on.</summary>
+        internal float TwinFangMs { get; private set; } = -1f;
+        internal float TwinHitA { get; private set; }
+        internal float TwinHitB { get; private set; }
+        /// <summary>Twin Fang V4: the snap (every monster cut at once) - the blade is lowered just before it.</summary>
+        internal float TwinSnap { get; private set; }
+        internal const float TwinRecoverMs = 320f;
+
+        internal void PlayTwinFang(float hitAMs, float hitBMs, float snapMs) { twinFangStart = Time.time; TwinHitA = hitAMs; TwinHitB = hitBMs; TwinSnap = Mathf.Max(snapMs, hitBMs); }
+
+        bool TwinFangTick()
+        {
+            TwinFangMs = -1f;
+            if (twinFangStart < 0f) return false;
+            float ms = (Time.time - twinFangStart) * 1000f;
+            if (ms > TwinSnap + TwinRecoverMs) { twinFangStart = -1f; return false; }
+            TwinFangMs = ms;
+            return true;
+        }
 
         // The throw sheet is front-facing. Its grip exists only on frames 0, 1 and 2.
         static int CycloneFrame(float ms)
@@ -59,7 +79,7 @@ namespace ZenoniaProto
             int comboStep = proxy ? proxyStep : combo.Step;
             bool finisherStep = proxy ? comboStep == combo.HitCount : combo.IsFinisher;
             float phase = proxy ? proxyProgress : combo.PhaseProgress;
-            AnimalSwing = 0;
+            TwinFangMs = -1f; // set again below only while the Twin Fang pose wins this frame
             if (dead)
             {
                 anim = "death";
@@ -85,6 +105,21 @@ namespace ZenoniaProto
                 frame = CycloneFrame(cyclone.PoseMs);
                 drawFacing = 0;
             }
+            else if (cls.Id == HeroClass.Warrior && TwinFangTick())
+            {
+                // No Twin Fang pose sheet on this branch (user 26/12: "tạm thời lấy action khác thế vào"): the hero borrows its combo swings,
+                // timed on the skill: swing 1 up to the rising cut, swing 2 up to the reverse cut, the finisher swing into the snap.
+                float m = TwinFangMs, cut1 = TwinHitA + 100f, cut2 = TwinHitB + 150f, end = TwinSnap + TwinRecoverMs, p;
+                int step;
+                if (m < cut1) { step = 1; p = m / cut1; }
+                else if (m < cut2) { step = 2; p = (m - cut1) / (cut2 - cut1); }
+                else { step = Mathf.Max(1, cls.Hits.Length); p = (m - cut2) / Mathf.Max(1f, end - cut2); }
+                p = Mathf.Clamp01(p);
+                string[] steps = cls.ComboAnims;
+                anim = steps != null && step <= steps.Length ? steps[step - 1] : "attack1";
+                frame = ByProgress(Mathf.Max(1, view.FrameCount(anim, drawFacing)), p);
+                rigPhase = p;
+            }
             else if (CastPose(out anim, out frame)) { }
             else if (dashLeft > 0f)
             {
@@ -94,7 +129,6 @@ namespace ZenoniaProto
             }
             else if (attacking)
             {
-                AnimalSwing = comboStep;
                 string[] steps = cls.ComboAnims;
                 anim = steps != null && comboStep >= 1 && comboStep <= steps.Length ? steps[comboStep - 1]
                     : finisherStep ? "attack3" : (((comboStep - 1) % 2) + 1 == 1 ? "attack1" : "attack2");
@@ -124,7 +158,6 @@ namespace ZenoniaProto
                 anim = "idle";
                 frame = Mathf.FloorToInt(idleTimer / 200f) % Mathf.Max(1, view.FrameCount(anim, facing));
             }
-            AnimalThrowMs = anim == "cyclone" && cyclone ? cyclone.PoseMs : -1f;
             view.RigPhase = rigPhase;
             if (view.IsSoft) { UpdateDir8(); view.Dir8 = anim == "cyclone" ? 0 : dir8; view.ViewYaw = View25D.YawDeg; } // view-only 8-way facing (HeroController.Dir8.cs)
             if (!RenderMounted(GameConfig.OrderBase(y), CrowdFadeAlpha())) // riding: idle rider on the mount, 4 directions (HeroController.Mount.cs)

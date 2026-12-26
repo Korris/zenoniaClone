@@ -237,7 +237,7 @@ namespace ZenoniaProto
                 // A knockback can open a gap during the active frame. Finish the
                 // planted cut before AttackChase closes that gap on the next step.
                 if (hit != null && hit.StepPx > 0f && combo.Phase != ComboPhase.Recover &&
-                    !LockedInReach() && !(LocksTarget && AstralKinDemo.UsesLionStance(this)))
+                    !LockedInReach())
                     vel = DirVec[facing] * (hit.StepPx / ((hit.WindupMs + hit.ActiveMs) / 1000f));
             }
             else
